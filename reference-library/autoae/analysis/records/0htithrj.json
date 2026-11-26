@@ -1,0 +1,91 @@
+{
+  "code": "0htithrj",
+  "title": "0X100x Style Dark Tech Character & Title Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.12–3.71 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cluster of dark spheres with glowing red eyes, then a dashed line leads down to a vertical title and a spinning chrome coin badge",
+    "purpose": "ominous character hook that hands off to a title and brand mark",
+    "audience": "tech and finance creators",
+    "genre": ["2d-motion-graphics", "logo-brand-ident"],
+    "use_case": ["hook-opener", "title-card", "logo-reveal"],
+    "tone": ["dramatic-cinematic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; character cluster in upper third; a vertical dashed guide drops from it to a rotated title and a centred circular badge below",
+    "palette_note": "black ground; charcoal spheres with red glowing slit eyes; white title; chrome badge with cobalt inner ring",
+    "lighting": "red eye glow; specular metal highlights on the badge",
+    "depth": "layered-2.5d",
+    "texture": "brushed metal on badge",
+    "hierarchy": "red eyes > title > badge"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light neutral sans (est.)",
+    "weights_scale": "title ~5% W light, rotated 90°",
+    "placement": "right of the dashed guide, reading top-to-bottom",
+    "line_breaks": "single line",
+    "kinetic": ["letter-stagger"],
+    "readability": "medium; rotated text slows reading"
+  },
+  "motion": {
+    "summary": "Red-eyed spheres fade up out of the dark and drift upward as the camera tilts down along a dashed guide line. The guide leads to a vertical title typing in and a chrome coin that spins edge-on before facing camera, then everything exits.",
+    "techniques": ["path-draw-stroke", "card-flip", "stagger-cascade"],
+    "easing": "smooth linear-ish camera tilt; coin spin eases out to face-on (est.)",
+    "timing": "spheres fade in 0.2–0.7 s; tilt down 0.9–1.9 s; title letters ~1.8–2.2 s; coin spin 2.2–2.7 s; exit 3.2–3.6 s with flow peak ~3.4 s (estimated from sheet and strip)",
+    "principles": "overlap: the coin starts turning while the title still types; continuity via the dashed guide",
+    "relationships": "dashed line connects characters to title, acting as a visual cable the camera follows"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.9, "type": "element-carry-over", "duration": 1.0, "basis": "estimated", "note": "dashed line grows downward and the camera tilts with it to the title"}
+    ],
+    "rhythm": "fast-paced; every 0.5 s something new"
+  },
+  "camera_3d": {
+    "moves": ["tilt"],
+    "perspective": "flat 2D with a 3D coin",
+    "parallax": "none",
+    "lighting_materials": "chrome bezel badge with emissive blue ring"
+  },
+  "graphics": ["illustration-character", "logo", "coin-badge"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "red-eyed figures appear"},
+      {"t": 2.0, "role": "reveal", "what": "title along the guide"},
+      {"t": 2.7, "role": "reveal", "what": "badge faces camera"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer characters with glow, trim-path dashed stroke, camera null y-position, 3D coin layer Y-rotation",
+    "remotion_approach": "scene group translateY tied to progress; dashed SVG line height interpolation; coin as two-sided div with rotateY",
+    "assets_needed": "badge/logo artwork",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Dashed guide line pulls the camera down to the title",
+      "technique_tags": ["path-draw-stroke", "other:guide-line-tilt"],
+      "t_start": 0.9, "t_end": 2.7,
+      "what": "A thin dashed vertical line grows down from the first subject and the frame tilts with its tip, arriving at a rotated title and a badge.",
+      "why_it_works": "Gives the eye a literal path between two compositions, so a vertical camera move reads as connection rather than scroll.",
+      "sequence": ["dashed line starts under the subject", "camera tilts down following the tip", "title types along the line", "badge spins to face-on at the end of the line"],
+      "timing_easing": "~1.8 s, smooth (est.)",
+      "requirements": "two stacked compositions, one dashed stroke",
+      "suitable_for": "portrait hooks linking a problem to a brand or title",
+      "unsuitable_for": "landscape layouts with little vertical travel",
+      "variations": "horizontal guide for landscape; line branches to several labels",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "moody and fast but busy; chrome coin feels dated and rotated title is hard to read",
+  "notable": false
+}

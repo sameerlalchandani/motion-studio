@@ -1,0 +1,91 @@
+{
+  "code": "oom9qrzi",
+  "title": "Clean Phrase-by-Phrase Quote Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a quote built as a stacked typographic lockup, phrase by phrase, each phrase in its own size, weight, style or colour",
+    "purpose": "deliver a short quote or statement with emphasis on key words",
+    "audience": "design / creator / educational viewers",
+    "genre": ["kinetic-typography"],
+    "use_case": ["testimonial-quote", "title-card", "hook-opener"],
+    "tone": ["minimal-editorial", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; compact centred stack in the upper-middle, lines alternately indented left and right so the block zig-zags",
+    "palette_note": "pure white ground, near-black for connective words, saturated amber-yellow for the key noun phrase, royal blue for the closing phrase",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "amber key phrase > blue closing phrase > black connectives"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) in regular, light italic, bold and bold italic (est.)",
+    "weights_scale": "connectives ~3% W; key phrase bold ~5% W; closing phrase bold ~4% W",
+    "placement": "centred block, ragged left/right offsets",
+    "line_breaks": "1–2 words per line, 7 lines",
+    "kinetic": ["word-by-word", "kinetic-stack", "static"],
+    "readability": "high; whole quote holds ~2.5 s"
+  },
+  "motion": {
+    "summary": "Each phrase appears instantly, with no tween, on its own beat, building the zig-zag stack line by line. After the full quote holds, it hard-cuts to black with one key word left on screen.",
+    "techniques": ["stagger-cascade"],
+    "easing": "none: phrases switch on in a single frame (flow p95 = 0 and single-frame spikes on strip; measured)",
+    "timing": "phrase pops at ~0.1, ~0.3, ~1.07, ~1.74, ~2.34 s (measured from strip spikes and holds 0.33–1.07, 1.1–1.74, 1.77–2.3, 2.34–4.94 s); cut to black + key word at ~4.94 s",
+    "principles": "rhythm only: no easing, the timing between pops is the whole animation",
+    "relationships": "alternate lines step left/right so each new phrase lands in a fresh spot"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 4.94, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "to black with one key word kept"}
+    ],
+    "rhythm": "speech-like irregular beats (0.2–0.7 s apart), long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "key phrase in amber"},
+      {"t": 2.34, "role": "emphasis", "what": "closing phrase in blue"},
+      {"t": 4.94, "role": "payoff", "what": "only the key word remains on black"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) separate text layers with opacity hold keyframes, no animators",
+    "remotion_approach": "array of {text, style, showAt}; render spans with opacity frame >= showAt ? 1 : 0; timings taken from a voiceover or speech rhythm",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Hard-on phrase stack with per-phrase type styling",
+      "technique_tags": ["kinetic-stack", "word-by-word"],
+      "t_start": 0.1, "t_end": 2.34,
+      "what": "A quote is set as a zig-zag stack where each phrase has its own weight, italic and colour, and phrases switch on instantly in speech rhythm.",
+      "why_it_works": "Typographic contrast does the emphasis that motion usually does; instant pops feel like someone talking, and nothing distracts from reading.",
+      "sequence": ["phrase 1 on", "key phrase on in accent colour and bold", "connective lines in light/italic", "closing phrase in second accent", "hold", "cut to the key word alone"],
+      "timing_easing": "pops 0.2–0.7 s apart, no easing (measured)",
+      "requirements": "one family with several weights and italics, two accent colours",
+      "suitable_for": "quotes, voiceover captions, manifesto lines",
+      "unsuitable_for": "visual-heavy stories",
+      "variations": "sync pops to voiceover syllables; key word scales to fill the end card",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "disciplined, readable editorial type with a confident no-easing rhythm; plain otherwise and small on the frame",
+  "notable": false
+}

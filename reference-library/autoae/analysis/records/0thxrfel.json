@@ -1,0 +1,80 @@
+{
+  "code": "0thxrfel",
+  "title": "Animated Engagement Twitter(X) Post Mockup with Image",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an image social post card that builds, gets liked, then reverses out",
+    "purpose": "quote a social post with media as an overlay",
+    "audience": "creators referencing social posts",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["social-post", "testimonial-quote"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "white post card with a square media block, centred on black (~30% frame width), overlay-sized",
+    "palette_note": "black ground; white card; black UI text; violet sample image; pink-red heart",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "media > post text > handle > engagement row"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (est.)",
+    "weights_scale": "UI scale, small",
+    "placement": "inside the card",
+    "line_breaks": "one-line post body",
+    "kinetic": ["typewriter", "counter-roll"],
+    "readability": "low at native size; overlay to be scaled"
+  },
+  "motion": {
+    "summary": "A grey placeholder with a dark media block snaps into a white post card; author, text and counters fill in, and the like heart fills. Near the end the build plays in reverse and the card drops away.",
+    "techniques": ["other:symmetric-build-unbuild", "ease-out-entrance"],
+    "easing": "card snap ease-out; typing linear; exit ease-in (est.)",
+    "timing": "card in 0–0.5 s; text types ~1.0–2.1 s; heart ~2.7 s; holds 1.7–6.44 s measured; unbuild ~5.9–7.9 s",
+    "principles": "none notable",
+    "relationships": "parts appear in reading order, leave in reverse"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, long hold, reverse"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "photo-frames", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "card + media"},
+      {"t": 2.7, "role": "proof", "what": "liked, counters up"},
+      {"t": 7.9, "role": "ending", "what": "card drops away"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) same rig as the text-only post plus a media layer; time-reversed exit",
+    "remotion_approach": "shared PostCard component with build(p); entry p:0→1, exit p:1→0",
+    "assets_needed": "avatar, media image, generic copy",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Media post card assembles and disassembles on one reversible timeline",
+      "technique_tags": ["typewriter", "other:symmetric-build-unbuild"],
+      "t_start": 0.0, "t_end": 7.9,
+      "what": "A post card with an image fills in its UI parts in reading order, holds, then plays the same build backwards to leave.",
+      "why_it_works": "One timeline serves entry and exit, so the overlay stays consistent and cheap to change.",
+      "sequence": ["placeholder becomes card with media", "author row", "text types", "counters + like", "hold", "reverse"],
+      "timing_easing": "build ~2.7 s, exit ~2 s (est.)",
+      "requirements": "card rebuilt as UI layers",
+      "suitable_for": "quoting posts, user reviews with media",
+      "unsuitable_for": "full-screen hero moments",
+      "variations": "media scales up slightly on like; exit as a swipe",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "image version of the sibling post rig; clean but tiny and slow",
+  "notable": false
+}

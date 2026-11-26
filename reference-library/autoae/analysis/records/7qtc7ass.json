@@ -1,0 +1,80 @@
+{
+  "code": "7qtc7ass",
+  "title": "Animated Facebook Post Mockup with Image",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.80 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a portrait social post card that grows from a white square, wipes in its image and builds its UI, then reverses",
+    "purpose": "show a social post with an image and caption as an overlay",
+    "audience": "creators, social marketers",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["social-post"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait card centred on black (~25% frame width); image band in the middle with caption text over it",
+    "palette_note": "black ground; white card; deep-blue starfield sample image; white caption; small coloured reaction icons",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "caption on image > author > reactions row"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans, bold caption (est.)",
+    "weights_scale": "caption bold ~2% H; UI tiny",
+    "placement": "caption centred over the image",
+    "line_breaks": "2-line caption",
+    "kinetic": ["word-by-word"],
+    "readability": "medium; caption is the only readable element at native size"
+  },
+  "motion": {
+    "summary": "A small white square grows into a portrait card, the image wipes up from the bottom, and the caption builds word by word with reactions popping below. It then disassembles in reverse back to a white square.",
+    "techniques": ["ease-out-entrance", "mask-reveal", "other:symmetric-build-unbuild"],
+    "easing": "card grow ease-out; image wipe ease-in-out (est.)",
+    "timing": "card grows 0–0.5 s; image wipe 0.5–1.0 s; caption 1.3–2.3 s; hold 2.03–4.67 s measured; unbuild 4.5–6.4 s",
+    "principles": "overlap between card growth and image wipe",
+    "relationships": "build order: shell, media, author, caption, reactions"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, hold, reverse"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "photo-frames", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "ending"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "card with image"},
+      {"t": 2.3, "role": "proof", "what": "caption and reactions complete"},
+      {"t": 6.4, "role": "ending", "what": "card collapses"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape card with size keyframes, track-matte wipe for the image, word-based text animator, time-reversed outro",
+    "remotion_approach": "card height/width interpolate; image clip-path inset from bottom; caption words staggered; exit reuses build(1-p)",
+    "assets_needed": "avatar, image, generic caption",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Blank square grows into a post, media wipes in from below",
+      "technique_tags": ["mask-reveal", "ease-out-entrance"],
+      "t_start": 0.0, "t_end": 2.3,
+      "what": "A tiny white square scales up to the card's size; the media panel then wipes up from the bottom and the caption builds over it.",
+      "why_it_works": "Starting from a blank shape makes the post feel constructed rather than pasted, and the wipe draws the eye to the image.",
+      "sequence": ["white square scales to card size", "image wipes up inside", "author row appears", "caption words build", "reactions pop"],
+      "timing_easing": "~0.5 s grow, ~0.5 s wipe, ~1 s caption (est.)",
+      "requirements": "card UI as layers",
+      "suitable_for": "social proof overlays, quote cards",
+      "unsuitable_for": "full-screen layouts",
+      "variations": "wipe from the side; caption types instead of word-pop",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy build order; generic UI and small, slow overlay",
+  "notable": false
+}

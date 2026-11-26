@@ -1,0 +1,91 @@
+{
+  "code": "gpt5i05n",
+  "title": "4-Step Merge Display",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.00 s) + motion strip + 1 strip 2.0–3.0 s @15fps (16 frames)",
+  "content": {
+    "subject": "four coloured image cards pop into a row, then collapse into one stack whose contents vanish, leaving a single empty glowing frame that later fills with a new image",
+    "purpose": "summarise several options into one result (four inputs become one output)",
+    "audience": "explainer, product and creator viewers",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "comparison", "section-transition"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "row of four small cards across the centre; then one centred frame ~20% W",
+    "palette_note": "charcoal vignette; each card its own saturated hue (teal, red, magenta, blue) with a yellow glowing rim; final frame changes rim from yellow to magenta when filled",
+    "lighting": "outer glow on rims",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "active card / final frame > others"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Cards pop in left to right, each briefly glowing as it arrives. Then all four slide toward a point left of centre and stack, their images fading so only the rims remain, and the rims merge into one empty frame. The frame drifts, fills with a new image, swaps its rim colour, and settles at centre.",
+    "techniques": ["stagger-cascade", "scale-burst", "shape-morph"],
+    "easing": "pops with slight overshoot; merge is ease-in-out with outlines lagging the fills (measured from strip)",
+    "timing": "pops 0.1–1.2 s (~0.3 s apart); hold 1.4–2.03 s (measured); merge 2.07–2.6 s: cards begin overlapping 2.2 s, images fade by 2.47 s, single rim at 2.6 s (measured from strip); frame drift 2.8–3.6 s; fill + rim colour swap ~3.9–4.3 s; hold 4.17–6.03 s (measured)",
+    "principles": "follow-through: rims trail behind the fills during the merge; overlap between fade and slide",
+    "relationships": "all cards converge on one point; the surviving frame is the sum of the four"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.1, "type": "morph", "duration": 0.5, "basis": "measured", "note": "four cards stack and merge into one empty frame"}
+    ],
+    "rhythm": "quick build, merge, quiet fill, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.2, "role": "setup", "what": "four options in a row"},
+      {"t": 2.6, "role": "explanation", "what": "they merge into one empty frame"},
+      {"t": 4.2, "role": "payoff", "what": "frame fills with the result"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomps with position keys converging; fill opacity keyed ahead of stroke; stroke colour keyframe on the survivor",
+    "remotion_approach": "cards as divs with border+glow; interpolate x to a shared target with slight per-card delay; image opacity to 0 before borders arrive; keep one border, then fade in new image and interpolate borderColor",
+    "assets_needed": "4–5 images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Many cards stack into one empty frame that becomes the result",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 2.07, "t_end": 4.3,
+      "what": "A row of filled cards slides together into a stack; their contents fade out mid-slide so only their outlines arrive, and the outlines merge into one hollow frame. That frame then fills with a new image and changes rim colour.",
+      "why_it_works": "Emptying the cards before they land says 'these combine into something new'; the hollow frame builds a beat of suspense before the result appears.",
+      "sequence": ["row of filled cards holds", "cards slide toward one point and overlap", "images fade while moving", "outlines merge into one frame", "frame moves, then fills with the outcome and swaps rim colour"],
+      "timing_easing": "merge ~0.5 s ease-in-out; fill ~0.3 s (measured from strip / est.)",
+      "requirements": "3–5 input cards, one result image",
+      "suitable_for": "'all of these become one', tools into a workflow, ingredients into a product",
+      "unsuitable_for": "pieces where the inputs must stay visible",
+      "variations": "vertical stack; result frame larger than inputs; counter shows the sum",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the merge-to-hollow-frame beat is a good, reusable idea; glowing rims and placeholder colours are stock",
+  "notable": true
+}

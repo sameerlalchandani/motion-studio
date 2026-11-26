@@ -1,0 +1,86 @@
+{
+  "code": "etx0dqcl",
+  "title": "Interactive 3D Click Effect with Popup Text Comparison",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cursor unrolls a bevelled label bar, then red and green glossy buttons fly in to flank the dimmed bar",
+    "purpose": "set up a topic, then a bad-vs-good / no-vs-yes comparison",
+    "audience": "commentary and explainer creators",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["comparison", "title-card"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "label bar centred; red button left, green button right, overlapping the bar ends",
+    "palette_note": "charcoal grain ground; grey bevelled bar with light text; saturated glossy red and lime-green buttons",
+    "lighting": "bevel highlights and drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "background grain",
+    "hierarchy": "two coloured buttons > bar"
+  },
+  "typography": {"present": true, "faces": "rounded bold sans with emboss (est.)", "weights_scale": "bar ~3% W; buttons ~3% W", "placement": "inside bar and buttons", "line_breaks": "one line each", "kinetic": ["typewriter"], "readability": "high"},
+  "motion": {
+    "summary": "A cursor grabs a folded strip and drags it open into a long bar; the bar's text types on. The bar shrinks and blurs back, and two glossy buttons fly in from opposite corners to land either side of it, then bob gently.",
+    "techniques": ["cursor-click-sim", "hand-gesture-prop", "ease-out-entrance", "continuous-loop"],
+    "easing": "unroll follows the cursor; buttons fly in with ease-out and slight overshoot (est.)",
+    "timing": "unroll 0.0–1.0 s (strip peak ~0.1 s); click ~1.3 s; text types 1.6–2.4 s; bar shrink ~2.9 s; blur-back 3.5–4.0 s; buttons fly in 3.8–4.5 s (peak ~4.3 s); hold 4.37–10.0 s with slow bobbing (measured)",
+    "principles": "staging: blurring the bar hands focus to the buttons; overlap between blur and fly-in",
+    "relationships": "buttons arrive on mirrored diagonals and pin both ends of the bar"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 3.5, "type": "blur-transition", "duration": 0.5, "basis": "estimated", "note": "bar defocuses and dims to become the backdrop"}], "rhythm": "interactive setup, one impact, very long idle"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with bevel", "parallax": "none", "lighting_materials": "glossy plastic buttons"},
+  "graphics": ["ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 2.4, "role": "setup", "what": "topic label typed"},
+      {"t": 4.4, "role": "comparison", "what": "red vs green options land"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) bar with CC Page Turn/unfold driven by a cursor layer, bevel & emboss, buttons with position keys, camera lens blur on the bar",
+    "remotion_approach": "bar width tied to cursor x; CSS blur filter + opacity for the defocus; buttons with spring from corners; sine bob",
+    "assets_needed": "cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Cursor drags a folded strip open into a label",
+      "technique_tags": ["cursor-click-sim", "hand-gesture-prop"],
+      "t_start": 0.0, "t_end": 2.4,
+      "what": "A cursor pulls a folded paper-like strip open along its length, clicks it, and the label text types inside.",
+      "why_it_works": "The viewer sees the label being made by an 'agent', which gives a plain title card some interaction story.",
+      "sequence": ["folded strip with cursor at its corner", "cursor drags right, strip unrolls", "cursor clicks", "text types inside"],
+      "timing_easing": "unroll ~1 s; typing ~0.8 s (est.)",
+      "requirements": "strip shape, cursor",
+      "suitable_for": "topic labels, search terms, UI explainers",
+      "unsuitable_for": "premium idents",
+      "variations": "cursor highlights the text afterwards; strip unrolls vertically",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Defocused topic flanked by opposing coloured options",
+      "technique_tags": ["blur-transition", "ease-out-entrance"],
+      "t_start": 3.5, "t_end": 4.5,
+      "what": "The topic label blurs back while two colour-coded buttons fly in on mirrored diagonals and pin either end of it.",
+      "why_it_works": "Red/green with mirrored arrivals reads instantly as a two-sided choice about the topic in the middle.",
+      "sequence": ["label shrinks and blurs", "red option flies in from lower-left", "green option from upper-right", "both settle and bob"],
+      "timing_easing": "~0.8 s, ease-out with slight overshoot (est.)",
+      "requirements": "topic label, two option chips",
+      "suitable_for": "do/don't, myth/fact, old/new",
+      "unsuitable_for": "more than two options",
+      "variations": "options swap sides; one option grows to win",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear interaction idea, but heavy bevels, glossy buttons and a 5 s idle tail feel dated",
+  "notable": false
+}

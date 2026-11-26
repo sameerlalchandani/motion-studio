@@ -1,0 +1,80 @@
+{
+  "code": "660hi6sh",
+  "title": "Text Pop-Up with 4-Footage Display",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-line headline pops up, then four footage cards fly in to fill a 2x2 grid",
+    "purpose": "headline into a four-clip collage for vertical video",
+    "audience": "social creators",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["title-card", "feature-showcase"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; headline centred in the upper third; then a 2x2 grid of rounded portrait cards filling the frame with thin gutters",
+    "palette_note": "charcoal ground with radial vignette; white line 1, yellow-gradient line 2; cards in four contrasting deep tones (rust, green, purple, navy)",
+    "lighting": "glow on headline; soft card shadows",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline (beat 1), grid (beat 2)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded heavy sans (est.)",
+    "weights_scale": "~11% W per line",
+    "placement": "centred",
+    "line_breaks": "2 lines, second line in the accent",
+    "kinetic": ["scale-pop", "letter-stagger"],
+    "readability": "high 0.6–1.8 s"
+  },
+  "motion": {
+    "summary": "The headline springs out of a tiny point with letters bouncing into place. After a hold, it vanishes and four cards fly in from different edges, slightly rotated and blurred, landing one after another in a 2x2 grid.",
+    "techniques": ["spring-overshoot", "stagger-cascade", "trail-motion-blur", "grid-tile-cascade"],
+    "easing": "headline spring with overshoot; cards ease-out with a small rotation settle (est.)",
+    "timing": "headline pop 0.1–0.6 s; hold 0.6–1.67 s (measured); cards fly 1.9–3.2 s, ~0.2 s stagger (strip broad peak ~2.4–3.0 s); settled by ~3.4 s",
+    "principles": "overshoot on the headline; overlap between card arrivals",
+    "relationships": "each card comes from its own nearest edge, so they converge into the grid"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.9, "type": "push-slide", "duration": 1.3, "basis": "estimated", "note": "headline out, cards converge in"}],
+    "rhythm": "pop, hold, cascade"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof"],
+    "beats": [{"t": 0.6, "role": "hook", "what": "headline"}, {"t": 3.2, "role": "proof", "what": "four clips side by side"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text scale/position animators with bounce; four precomps with position/rotation keys and motion blur",
+    "remotion_approach": "spring headline; cards with from-edge offsets and staggered springs (damping ~14); CSS blur keyed to velocity",
+    "assets_needed": "four portrait clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Four cards converge from their nearest edges into a 2x2 grid",
+      "technique_tags": ["grid-tile-cascade", "stagger-cascade"],
+      "t_start": 1.9, "t_end": 3.4,
+      "what": "Each cell of a 2x2 grid flies in from the frame edge closest to its final slot, tilted and blurred, and straightens as it lands.",
+      "why_it_works": "Edge-nearest entry keeps paths short and uncluttered, so four elements arrive fast without crossing.",
+      "sequence": ["top-left from left", "top-right from right", "bottom-left from bottom-left", "bottom-right from bottom-right", "all straighten"],
+      "timing_easing": "~0.5 s each, ~0.2 s stagger, ease-out (est.)",
+      "requirements": "4 cards",
+      "suitable_for": "collages, 'four examples', before/after quads",
+      "unsuitable_for": "single-hero stories",
+      "variations": "3x3 grid; cards flip in place",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional collage reveal; generic styling and placeholder-heavy",
+  "notable": false
+}

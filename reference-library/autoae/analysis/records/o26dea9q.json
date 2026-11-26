@@ -1,0 +1,80 @@
+{
+  "code": "o26dea9q",
+  "title": "AutoAE SaaS Launch S2 Pt.1 · Dynamic Logo Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a white angular logo mark shuttles left and right across the frame, wiping one short line out and the next in, then sweeps off to leave the brand URL line",
+    "purpose": "brand opener that delivers a three-part slogan through the logo itself",
+    "audience": "SaaS prospects",
+    "genre": ["logo-brand-ident", "kinetic-typography", "saas-software-demo"],
+    "use_case": ["logo-reveal", "hook-opener"],
+    "tone": ["techy-futuristic", "minimal-editorial", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; mark and one line share the centre band; mark sits beside the line (left or right) and the line is revealed on the side it has just passed",
+    "palette_note": "near-black with a faint violet radial glow drifting; white mark and type; last brand word in violet",
+    "lighting": "soft violet glow blob behind",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "mark > current line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk (Inter-like) medium (est.)",
+    "weights_scale": "lines ~3–4% W; tagline-sized, mark ~12% W",
+    "placement": "centre band beside the mark",
+    "line_breaks": "one short line per beat",
+    "kinetic": ["other:wipe-reveal", "swap-replace"],
+    "readability": "high; each line holds ~1 s"
+  },
+  "motion": {
+    "summary": "The mark scales down from a huge close-up into the centre. It then slides sideways; the text behind it is revealed in its wake, as if the mark is a wiper uncovering words. Each beat the mark crosses back, erasing the old line and revealing the next. Finally it scales up and flies off left, uncovering the closing URL line.",
+    "techniques": ["mask-reveal", "ease-out-entrance", "other:logo-wiper"],
+    "easing": "slides ease-in-out, each peaking mid-move (strip peaks symmetrical) (est.)",
+    "timing": "mark scale-down 0.1–1.0 s; wipes at ~1.0, ~2.5, ~4.0, ~5.0 s (strip peaks, measured); exit sweep ~6.0–6.8 s (largest peak); hold 6.77–7.9 s (measured)",
+    "principles": "anticipation: mark eases into each pass; follow-through: glow blob lags behind",
+    "relationships": "the mark's trailing edge is the text mask edge; text only exists where the mark has passed"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 6.0, "type": "mask-wipe", "duration": 0.8, "basis": "estimated", "note": "mark sweeps off and reveals final line"}], "rhythm": "regular 1.5 s wipe beats, bigger final sweep"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "cta"],
+    "beats": [
+      {"t": 2.63, "role": "hook", "what": "line 1"},
+      {"t": 4.0, "role": "emphasis", "what": "line 2"},
+      {"t": 6.9, "role": "cta", "what": "brand URL line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) logo shape layer with position keys; text layers with track mattes driven by a rectangle parented to the logo",
+    "remotion_approach": "text container with clip-path inset whose edge = logo x position; logo translateX via spring per beat",
+    "assets_needed": "logo mark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Logo mark as a wiper that uncovers each line",
+      "technique_tags": ["other:logo-wiper", "mask-reveal"],
+      "t_start": 1.0, "t_end": 6.8,
+      "what": "The brand mark slides back and forth across the centre band; its trailing edge reveals a new line and its leading edge hides the old one, and a final big sweep exits to reveal the closing line.",
+      "why_it_works": "The logo is on screen the whole time and does the work of every transition, so brand and message are fused.",
+      "sequence": ["mark lands centre", "slides right, line 1 revealed behind it", "slides left, wiping line 1 and revealing line 2", "repeat", "mark scales up and flies off, final line revealed"],
+      "timing_easing": "~0.6 s per pass, ease-in-out (est.)",
+      "requirements": "bold, solid logo mark",
+      "suitable_for": "brand openers, slogans in parts",
+      "unsuitable_for": "thin or detailed logos",
+      "variations": "vertical wipes; mark rotates as it passes",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smart reuse of the logo as transition device; type is small and generic, typo in sample copy",
+  "notable": true
+}

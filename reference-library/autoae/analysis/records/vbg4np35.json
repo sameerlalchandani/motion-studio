@@ -1,0 +1,108 @@
+{
+  "code": "vbg4np35",
+  "title": "Boss Entrance Animation Authority Reveal with Custom Text",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–6.83 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three monochrome-violet silhouette illustrations of a businessman (on a throne atop stairs, riding a light bulb past a rising arrow, working at a desk before a giant clock), each with a headline",
+    "purpose": "motivational/authority story in three symbolic beats with captions",
+    "audience": "business-motivation short-form audiences",
+    "genre": ["social-creator", "2d-motion-graphics", "business-finance"],
+    "use_case": ["hook-opener", "list-reveal", "title-card"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; headline top-centre; one large flat vector scene filling the lower two thirds per beat",
+    "palette_note": "single-hue violet ramp (deep indigo to lilac) with black silhouettes and white headlines; final frame washes lighter blue-violet",
+    "lighting": "soft spotlight gradients that pulse between frames",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline > silhouette scene"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed grotesk bold (est.)",
+    "weights_scale": "headline ~6% W",
+    "placement": "top-centre",
+    "line_breaks": "1 line",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "high; each headline ~1–2 s"
+  },
+  "motion": {
+    "summary": "The throne scene sits under a fading-in headline with a slow push, then the camera whips right to a figure riding a light bulb as a zig-zag growth arrow draws behind him. A fast zoom out of an extreme clock close-up reveals the desk scene for the last headline, with the background light pulsing.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "glow-pulse", "parallax-layers"],
+    "easing": "fast ease-in-out whips; zoom-out with strong ease-out (est.)",
+    "timing": "24 fps; headline 1 0.1–0.9 s; slow push 0.9–1.5 s; whip to scene 2 1.5–2.3 s (flow peak ~1.9 s); arrow draws 2.7–3.2 s; cuts at ~3.5 and ~3.8 s (detector); clock zoom-out 3.75–4.3 s; headline 3 4.3–4.6 s; hold 4.62–5.75 s (measured); light shift to end 6.89 s",
+    "principles": "anticipation: scene 1 pushes slowly before the whip; overlap between whip and next headline",
+    "relationships": "each scene has one symbolic prop (throne, bulb + arrow, clock) that carries the message"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.5, "type": "whip-pan", "duration": 0.7, "basis": "estimated"},
+      {"t": 3.5, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "detector cuts ~3.5 and ~3.8 s into the clock close-up"},
+      {"t": 3.8, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "pull-out from extreme clock close-up"}
+    ],
+    "rhythm": "roughly 1.5–2 s per beat, edits on the beat (audio present)"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pan", "pull-out"],
+    "perspective": "orthographic 2D illustration",
+    "parallax": "slight between figure and background",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "arrows-callouts", "line-chart"],
+  "audio": {"present": true, "notes": "not listened; cut density around 3.5–3.8 s suggests beat-synced edits"},
+  "story": {
+    "structure": ["hook", "explanation", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "boss on throne"},
+      {"t": 3.0, "role": "explanation", "what": "idea + growth arrow"},
+      {"t": 4.5, "role": "emphasis", "what": "hard work against the clock"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) stock vector silhouette illustrations, camera/null pans with motion blur, trim-path arrow, gradient-ramp background with opacity flicker",
+    "remotion_approach": "Sequences per scene; translateX whip with blur; arrow via SVG dashoffset; clock scene starting at scale 4 springing to 1",
+    "assets_needed": "three themed silhouette illustrations in one palette",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Extreme close-up pull-out to reveal the scene's symbol",
+      "technique_tags": ["zoom-through", "pull-out"],
+      "t_start": 3.75, "t_end": 4.3,
+      "what": "A scene opens as an unreadable macro crop of one prop (a clock rim), then pulls back fast to reveal the full illustration and its figure.",
+      "why_it_works": "The abstract first frame creates a half-second of curiosity, and the reveal lands with the headline.",
+      "sequence": ["cut to ~4x crop of the prop edge", "fast ease-out pull back", "figure and prop resolve", "headline fades in"],
+      "timing_easing": "~0.5 s, strong ease-out (est.)",
+      "requirements": "vector art that holds up at 4x",
+      "suitable_for": "story beats, scene changes on a beat",
+      "unsuitable_for": "raster images at low resolution",
+      "variations": "start on the figure's eye; rotate while pulling back",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "One-hue silhouette storyboard",
+      "technique_tags": ["parallax-layers", "glow-pulse"],
+      "t_start": 0.1, "t_end": 6.8,
+      "what": "Every scene uses black silhouettes on a single violet ramp, so different illustrations read as one series; light pulses between frames add mood.",
+      "why_it_works": "Monochrome unifies mismatched stock art and keeps attention on the symbol and headline.",
+      "sequence": ["recolour all scenes to one ramp", "silhouette figures in black", "headline in white", "pulse background brightness on beats"],
+      "timing_easing": "~1.5–2 s per scene (est.)",
+      "requirements": "vector scenes that can be recoloured",
+      "suitable_for": "motivational shorts, story beats, chapter cards",
+      "unsuitable_for": "brands needing multiple colours",
+      "variations": "duotone per chapter; grain overlay",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "consistent monochrome treatment and decent beat pacing, but generic stock silhouettes and cliché symbols",
+  "notable": false
+}

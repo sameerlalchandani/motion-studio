@@ -1,0 +1,89 @@
+{
+  "code": "7svc4ate",
+  "title": "Blueprint-Style Text Network Animation",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a starting label from which a meandering dashed line draws, stopping at five small labels one after another",
+    "purpose": "slow-build chain of related points, like a journey or idea map",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "timeline", "map-route"],
+    "tone": ["calm", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "start label bottom-centre; dashed path loops up and to the left, labels at each bend; final frame fills the left two-thirds",
+    "palette_note": "near-black ground with soft vignette; single yellow for dashes and labels (#D0BA0F)",
+    "lighting": "faint glow on labels",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "start label > path > node labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (est.)",
+    "weights_scale": "~2.5% W start label; ~1.5% W node labels",
+    "placement": "labels sit at path bends, tilted to follow the line",
+    "line_breaks": "single short labels",
+    "kinetic": ["static"],
+    "readability": "low-medium; labels are small"
+  },
+  "motion": {
+    "summary": "Nothing moves except the path: every 2–3 s a new dashed segment snakes out from the last node to the next and its label appears. Between segments the frame is completely still.",
+    "techniques": ["path-draw-stroke"],
+    "easing": "each segment draws fast then eases into its node (est.)",
+    "timing": "segments draw at ~1.97–2.03, ~5.33–5.37, ~8.2–8.27, ~10.17–10.2 and ~13.5–14.2 s; long holds between (holds measured: 0–1.97, 2.03–5.33, 5.37–8.2, 8.27–10.17, 10.2–15.0 s)",
+    "principles": "none; pure sequential reveal",
+    "relationships": "each segment starts where the previous ended"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "very slow, one short burst every ~3 s"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "network-graph"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "start label alone"},
+      {"t": 2.0, "role": "explanation", "what": "first node reached"},
+      {"t": 14.97, "role": "ending", "what": "five-node chain complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one dashed stroke path with trim-path end keyframed in steps; labels toggled at each stop",
+    "remotion_approach": "SVG path, dash pattern, and a revealed-length mask stepped per node; labels appear when length passes their offset",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Narration-paced dashed path that grows node by node",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 1.97, "t_end": 14.2,
+      "what": "A dashed line grows out of a start label in short bursts, each time stopping at a new label, with long still gaps between bursts for a voice-over to fill.",
+      "why_it_works": "Spacing the bursts lets narration set the pace; the meandering line makes a plain list feel like a path of thought.",
+      "sequence": ["start label alone", "burst: segment snakes to node 1", "hold for narration", "burst to node 2", "repeat to the end"],
+      "timing_easing": "segments ~0.1–0.7 s, holds 2–3 s (measured)",
+      "requirements": "voice-over to cover the holds",
+      "suitable_for": "explainers, roadmaps, story chains",
+      "unsuitable_for": "silent social clips (feels frozen)",
+      "variations": "camera pans to keep the tip centred; nodes as icons",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and tidy, but tiny labels and 13 s of near-stillness make it a narration bed rather than motion design",
+  "notable": false
+}

@@ -1,0 +1,72 @@
+{
+  "code": "id3p92jn",
+  "title": "YouTube 3D Logo Transition with Highlighted Reveal",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "the camera flies through a cluster of glowing 3D app icons, cuts to black, then one platform logo with a crown grows in",
+    "purpose": "'among all platforms, this one wins' reveal",
+    "audience": "creators, social media marketers",
+    "genre": ["3d-motion-product-viz", "social-creator"],
+    "use_case": ["logo-reveal", "section-transition", "announcement"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; icon cluster centred and receding in depth; final logo centred with a crown on top",
+    "palette_note": "pure black ground; saturated brand-coloured rounded-square icons with strong coloured glows; final logo red with orange-gold crown",
+    "lighting": "each icon emits its own coloured bloom",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "nearest icon during flythrough; then the crowned logo"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": [], "readability": "n/a"},
+  "motion": {
+    "summary": "A tight cluster of tilted 3D icons drifts toward camera, then the camera accelerates into the cluster, passing icons that fill the frame one after another. It ends close on one icon, cuts to black, and a red spark grows into the crowned logo, which slowly scales up.",
+    "techniques": ["parallax-layers", "glow-pulse", "scale-burst"],
+    "easing": "flythrough accelerates (ease-in) toward the end; logo grow ease-out then slow drift (est.)",
+    "timing": "slow push 0–1.1 s; accelerating flythrough 1.1–2.5 s (detector cuts ~1.8, 2.4 s as icons fill frame); black ~2.6–2.8 s (detector cut ~2.6 s); spark → logo 2.7–3.6 s; slow scale-up to 5.4 s (estimated from sheet and strip)",
+    "principles": "anticipation: slow drift before the acceleration",
+    "relationships": "icons at different depths pass at different speeds (true parallax)"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [{"t": 1.1, "type": "zoom-through", "duration": 1.5, "basis": "estimated", "note": "camera flies through the icon cluster"}, {"t": 2.6, "type": "hard-cut", "duration": 0.0, "basis": "estimated", "note": "cut to black before the logo"}],
+    "rhythm": "slow-fast-black-reveal"
+  },
+  "camera_3d": {"moves": ["z-space-flythrough", "push-in"], "perspective": "true 3D perspective", "parallax": "strong, depth-based", "lighting_materials": "glossy emissive tiles"},
+  "graphics": ["3d-object", "logo", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 1.0, "role": "setup", "what": "many platform icons"}, {"t": 3.6, "role": "reveal", "what": "crowned logo"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers or Element 3D tiles with glow; AE camera dolly through; separate logo comp with scale keys",
+    "remotion_approach": "R3F: rounded-box meshes with icon textures and emissive bloom (postprocessing); camera z interpolate with Easing.in; then an HTML logo layer spring",
+    "assets_needed": "icon textures, final logo, crown",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Fly-through a cluster of options to land on the chosen one",
+      "technique_tags": ["z-space-flythrough", "parallax-layers"],
+      "t_start": 0.0, "t_end": 3.6,
+      "what": "A loose 3D cluster of many similar objects drifts slowly, then the camera dives through it, objects whipping past, and the sequence resolves on a single chosen object crowned as the winner.",
+      "why_it_works": "Depth parallax gives a genuine sense of speed and abundance, and the cut to black resets the eye for the one item that matters.",
+      "sequence": ["cluster drifts toward camera", "camera accelerates into it", "objects fill and clear the frame", "cut to black", "winner grows in with a crown"],
+      "timing_easing": "~1 s slow push, ~1.5 s accelerating flythrough, ~0.2 s black, ~0.9 s reveal (est.)",
+      "requirements": "3D scene with 6–12 objects",
+      "suitable_for": "'the best platform/tool' reveals, category intros",
+      "unsuitable_for": "flat 2D brand systems",
+      "variations": "winner is pulled out of the cluster instead of cut to; cluster orbits before the dive",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "real 3D depth and glow make the flythrough punchy; the crown and logo end card are cheap",
+  "notable": false
+}

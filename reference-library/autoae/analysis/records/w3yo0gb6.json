@@ -1,0 +1,85 @@
+{
+  "code": "w3yo0gb6",
+  "title": "Document Reveal Animation 2 Text Placeholders File Folder Graphics",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a kraft file folder slides up into frame and a labelled document card pulls out of it, revealing a title and a subtitle",
+    "purpose": "case-file style title for a story, chapter or topic",
+    "audience": "history, true-crime and documentary channels",
+    "genre": ["history-documentary", "kinetic-typography"],
+    "use_case": ["title-card", "intro", "section-transition"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; folder fills the lower half, slightly rotated; document sticks out the top with title on a brown header band and subtitle on a ruled label",
+    "palette_note": "dark sepia stained paper ground, kraft-brown folder with button-and-string clasp, aged cream document with rust header band, cream and dark brown type",
+    "lighting": "warm vignette darkening the bottom; soft shadows",
+    "depth": "layered-2.5d",
+    "texture": "paper grain, stains, worn edges",
+    "hierarchy": "header title > label subtitle > folder"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk bold on header; medium on label (est.)",
+    "weights_scale": "title bold ~8% W; subtitle ~5% W",
+    "placement": "title on header band, subtitle in first ruled box",
+    "line_breaks": "single lines",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The folder pushes up from the bottom edge with a small rotation, then the document slides up out of it and stops. The title appears letter by letter on the header and the subtitle follows on the label; the movement looks stepped, like animation on twos.",
+    "techniques": ["ease-out-entrance", "other:stepped-frame-rate"],
+    "easing": "ease-out slides; strip shows sawtooth diff (alternate frames moving), suggesting a reduced frame rate look (est.)",
+    "timing": "folder enters 0.5–1.9 s; document pulls out 2.0–2.8 s; title types 3.0–3.8 s; subtitle 4.0–4.7 s; hold 4.7–7.1 s (estimated)",
+    "principles": "overlap: document starts rising as the folder settles",
+    "relationships": "document is parented to the folder, then moves independently upward"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "measured build of three moves, short hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D with slight rotation",
+    "parallax": "none",
+    "lighting_materials": "paper and card textures"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 1.9, "role": "setup", "what": "folder in place"}, {"t": 4.7, "role": "reveal", "what": "title and subtitle on the document"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) layered folder front/back PNGs with document in between, position keyframes, Posterize Time for the stepped feel, typewriter text",
+    "remotion_approach": "folder back, document, folder front as stacked Img layers; translateY springs; frame quantised to 12–15 fps via Math.floor(frame/2)*2",
+    "assets_needed": "folder front/back and document textures",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Document pulled out of a folder sandwich to reveal the title",
+      "technique_tags": ["ease-out-entrance", "mask-reveal"],
+      "t_start": 0.5, "t_end": 4.7,
+      "what": "A folder rises into frame; a document slides up between the folder's back and front layers, and its header gets the title.",
+      "why_it_works": "Pulling a file out of a folder reads instantly as 'opening a case', so the title gets the weight of a reveal.",
+      "sequence": ["folder rises with slight tilt", "document slides up from inside", "title types on header", "subtitle on label"],
+      "timing_easing": "~1.4 s folder, ~0.8 s document, ease-out, stepped look (est.)",
+      "requirements": "folder split into back and front layers",
+      "suitable_for": "case files, chapters, dossiers, profiles",
+      "unsuitable_for": "modern tech or brand pieces",
+      "variations": "stamp 'CLASSIFIED' lands after; photo paper-clipped to the document",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing textures and a clear metaphor; generic sans on an aged document feels off-period",
+  "notable": false
+}

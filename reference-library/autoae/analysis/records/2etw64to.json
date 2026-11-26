@@ -1,0 +1,106 @@
+{
+  "code": "2etw64to",
+  "title": "Minimalist Viral Text Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an iridescent bubble logo rolling along a large curved horizon under a one-word headline",
+    "purpose": "short vertical word reveal with a soft logo bubble sign-off",
+    "audience": "social creators, light lifestyle and app brands",
+    "genre": ["kinetic-typography", "logo-brand-ident"],
+    "use_case": ["hook-opener", "logo-reveal"],
+    "tone": ["calm", "minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; a huge white circular arc fills the lower-left like a planet horizon; one word top-centre; small bubble rides the arc; later the bubble centres alone",
+    "palette_note": "pale blue-white gradient with a saturated blue glow top-right, mint tint at the base; bubble has rainbow RGB swirl; black thin type",
+    "lighting": "soft diffuse gradient glow, no hard shadows",
+    "depth": "layered-2.5d",
+    "texture": "glass (iridescent bubble)",
+    "hierarchy": "headline word > bubble > horizon arc"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light-weight geometric sans caps (est.)",
+    "weights_scale": "~5% H, light weight",
+    "placement": "top third, centred",
+    "line_breaks": "single word",
+    "kinetic": ["blur-in"],
+    "readability": "high; holds ~2.5 s"
+  },
+  "motion": {
+    "summary": "A glassy bubble rolls in from the lower-left and climbs the curved horizon while a single word fades from grey to black above it. The arc vanishes, the bubble swells and floats to centre, drifts, then drops out the bottom.",
+    "techniques": ["ease-out-entrance", "other:roll-along-curve", "continuous-loop"],
+    "easing": "soft ease-out entries, floaty drift, ease-in exit (est.)",
+    "timing": "bubble enter 0.1–0.7 s; word fade 0.6–1.1 s; hold 1.33–2.87 s; bubble slides down arc ~3.2 s, arc gone and bubble scale-up 3.6–4.0 s (flow peak ~3.7 s); hold 4.27–4.97 s; exit down from ~5.0 s (measured holds and peaks, beats estimated)",
+    "principles": "follow-through: bubble keeps drifting after the scale-up",
+    "relationships": "bubble is constrained to the arc in scene one, then freed in scene two"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.6, "type": "dissolve-crossfade", "duration": 0.3, "basis": "estimated", "note": "arc and word drop out, bubble jumps to the foreground"}
+    ],
+    "rhythm": "slow, airy; two holds split by one quick swap"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "glass bubble with rainbow interior"
+  },
+  "graphics": ["gradient-blob", "logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 1.1, "role": "hook", "what": "single word headline"},
+      {"t": 4.0, "role": "reveal", "what": "logo bubble centred and enlarged"},
+      {"t": 5.3, "role": "ending", "what": "bubble drops out"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) large ellipse shape layer, bubble precomp with fractal colour and blur, position along a mask path, text fill-colour animator",
+    "remotion_approach": "SVG circle arc; bubble div with conic/radial gradients + blur + highlight; position from a parametric arc (angle interpolate); colour interpolate on the word",
+    "assets_needed": "logo mark",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Mark rolls along a giant horizon curve",
+      "technique_tags": ["other:roll-along-curve", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 3.3,
+      "what": "A small round mark enters and travels along the edge of a huge circle that fills a corner of the frame, as if rolling on a planet.",
+      "why_it_works": "The curve gives a flat layout scale and a sense of path, and the eye follows the mark up toward the headline.",
+      "sequence": ["giant circle edge sits in a corner", "mark enters at the low end", "moves up along the arc and settles", "slides back down before the next beat"],
+      "timing_easing": "~0.6 s entry, ease-out (est.)",
+      "requirements": "one large circle, one small round mark",
+      "suitable_for": "calm openers, logo sign-offs, 'journey' metaphors",
+      "unsuitable_for": "dense layouts",
+      "variations": "several marks queued on the arc; arc rotates instead of the mark moving",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Single word fades from grey to ink",
+      "technique_tags": ["blur-in"],
+      "t_start": 0.6, "t_end": 1.1,
+      "what": "One word appears in mid grey, then darkens to full black while settling slightly upward.",
+      "why_it_works": "The two-step tone change feels like the word coming into focus, gentler than a plain fade.",
+      "sequence": ["word appears at ~40% opacity grey", "darkens to black", "nudges up a few px"],
+      "timing_easing": "~0.5 s ease-out (est.)",
+      "requirements": "light ground",
+      "suitable_for": "one-word hooks, calm titles",
+      "unsuitable_for": "long sentences",
+      "variations": "per-letter darkening left to right",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "pleasant soft palette and an interesting arc, but very little happens, and the rainbow bubble looks default",
+  "notable": false
+}

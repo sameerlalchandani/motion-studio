@@ -1,0 +1,4155 @@
+[
+ {
+  "id": "U-CAM-RIDE-DRAW-TIP-REVEAL",
+  "name": "Camera rides the drawing tip, then pulls out to the whole shape",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 10,
+   "instances": 10
+  },
+  "sources": [
+   {
+    "code": "4wuv3jes",
+    "t": [
+     1.6,
+     12.6
+    ],
+    "craft": 3,
+    "note": "Close follow-cam on a drawing line, payoff pull-out to the full map"
+   },
+   {
+    "code": "vutbovas",
+    "t": [
+     1.0,
+     2.9
+    ],
+    "craft": 3,
+    "note": "Camera rides the draw head, then pulls out to show the whole line"
+   },
+   {
+    "code": "2ljs88p0",
+    "t": [
+     0.1,
+     7.8
+    ],
+    "craft": 3,
+    "note": "Follow the drawing stroke step by step, then pull out to the full route"
+   },
+   {
+    "code": "clgxgnxj",
+    "t": [
+     0.9,
+     4.8
+    ],
+    "craft": 3,
+    "note": "Chase the drawing tip, then pull back to the whole path"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer",
+   "2d-motion-graphics",
+   "business-finance",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "process-steps",
+   "timeline",
+   "list-reveal",
+   "chart-story",
+   "stat-highlight"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "corporate-clean",
+   "bold-loud",
+   "energetic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "follow",
+   "pull-out",
+   "trail-motion-blur",
+   "mask-reveal",
+   "whip-pan"
+  ],
+  "communicates": "Each step of a process or route matters on its own, and together they form one shape the viewer only sees at the end.",
+  "why_it_works": "Withholding the overview turns a diagram into a journey: the eye is locked to the moving tip, so every label lands full-frame, and the final pull-out is a payoff that recontextualises everything already read.",
+  "visual_elements": "One continuous stroke (route, chart line, cycle, progress fill) with nodes or ticks along it, labels beside nodes, plain dark or paper ground.",
+  "layout": "World is much larger than the frame; tip stays near frame centre (slightly behind centre in the direction of travel). Portrait: route should run mostly vertical; landscape: horizontal or zig-zag.",
+  "sequence": [
+   "frame tight (2.5-4x) on the stroke origin",
+   "stroke draws; camera translation is locked to the tip position each frame",
+   "at each node the tip pauses briefly while the label writes on",
+   "after the last node, camera eases out to fit the whole shape (or hard-cuts wide)",
+   "full shape holds with a title"
+  ],
+  "timing": {
+   "duration_s": "0.5-1.5 per step; pull-out 0.4-1.0",
+   "pacing": "steady per-step rhythm, pull-out shorter and faster than the steps; hold the overview at least 1 s"
+  },
+  "easing": "Tip progress per leg C.drift (ease-in-out) or near-linear; camera follows the tip exactly (no separate ease) or with drag() lag of a few frames. Pull-out C.heavy or out.expo for a decisive land.",
+  "motion_character": "Smooth, glued follow; slight lag gives weight. The pull-out is the one big move and should feel like a breath out.",
+  "typography": "Node labels write on (TextFx TypeOn/MaskRise) as the tip arrives; keep them short so they read during the pause.",
+  "camera_3d": "Usually 2D; a tilted-plane variant (close, steep angle on the line) adds speed before cutting to the flat wide.",
+  "audio": "Soft tick or pluck per node, riser under the pull-out, hit on the overview (recommendation; source clips were not listened to)",
+  "suitable_for": "roadmaps, step lists, timelines, cycles, growth charts, journeys",
+  "unsuitable_for": "content where the overall shape is the first thing the viewer needs; very many nodes (tour becomes tedious)",
+  "complexity": 3,
+  "requirements": "an SVG path with known length and node positions",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TipFollowCamera",
+   "props": {
+    "path": "SVG path d",
+    "nodes": "array of {t, label}",
+    "zoom": "close scale (e.g. 3)",
+    "revealAt": "frame of pull-out"
+   },
+   "build": [
+    "Measure the path (getPointAtLength on a hidden path or precomputed samples).",
+    "Drive draw progress per leg with progress(frame, legStart, legDur, C.drift); stroke-dashoffset reveals it.",
+    "Camera centre = point at current length (optionally drag() for lag); scale = zoom.",
+    "At revealAt tween scale to fit-bounds and centre to bbox centre with C.heavy.",
+    "Labels: TextFx TypeOn keyed to each node's arrival frame."
+   ]
+  },
+  "variations": [
+   "hard cut to the wide instead of a pull-out",
+   "whip across to the next unvisited edge instead of following every segment",
+   "progress-bar fill head instead of a line",
+   "steep perspective chase on a chart before a flat wide"
+  ],
+  "combines_with": [
+   "U-CAM-CONNECTOR-HOP-NODE-TOUR",
+   "U-CAM-CLOSE-TO-CONTEXT-PULLBACK",
+   "U-CAM-PULLOUT-KEEPS-PACE"
+  ],
+  "aliases": [
+   "2ljs88p0#0",
+   "4wuv3jes#0",
+   "clgxgnxj#0",
+   "vutbovas#0",
+   "wh4fqk19#0",
+   "lauzlogv#0",
+   "x4msm6uz#0",
+   "o6xbwa5j#0",
+   "tgrg3u7c#0",
+   "z3pm14yc#0"
+  ],
+  "basis": "measured",
+  "notes": "Overlaps with line-draw / path-stroke patterns in the shape and data families; here the camera behaviour is the pattern. Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-CONNECTOR-HOP-NODE-TOUR",
+  "name": "Camera travels along connectors from node to node, then reveals the network",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 12,
+   "instances": 12
+  },
+  "sources": [
+   {
+    "code": "l2fyiema",
+    "t": [
+     0.5,
+     13.9
+    ],
+    "craft": 4,
+    "note": "Camera travels along the strings of a pinboard, ending at the hub"
+   },
+   {
+    "code": "2c8pv0q2",
+    "t": [
+     0.5,
+     6.2
+    ],
+    "craft": 3,
+    "note": "Camera walks the diagram node by node, then pulls back to the whole"
+   },
+   {
+    "code": "41on3m76",
+    "t": [
+     0.8,
+     7.2
+    ],
+    "craft": 3,
+    "note": "Camera follows the string from node to node, then reveals the web"
+   },
+   {
+    "code": "450wrueg",
+    "t": [
+     1.3,
+     5.5
+    ],
+    "craft": 3,
+    "note": "Camera follows a darting connector from hub to each satellite, then pulls out"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer",
+   "history-documentary",
+   "kinetic-typography",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "feature-showcase",
+   "hook-opener",
+   "comparison"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "dramatic-cinematic",
+   "playful",
+   "urgent"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "trail-motion-blur",
+   "follow",
+   "dolly-3d",
+   "element-carry-over",
+   "pull-out"
+  ],
+  "communicates": "These items are linked; follow the thread and you will see how they connect.",
+  "why_it_works": "The camera path itself draws the relationship: travelling along a string or arrow makes the link felt, each stop is a readable close-up, and the final wide proves the web exists.",
+  "visual_elements": "Cards, photos or labels spread over a large board, joined by strings, dashed lines, arrows or a darting shape; optional textured surface (cork, plaster, paper, grid).",
+  "layout": "Nodes spaced more than one frame apart. Portrait: chain nodes vertically or zig-zag so each leg stays in frame; landscape: wider spreads and diagonals.",
+  "sequence": [
+   "open wide for a beat (optional) or tight on the first node",
+   "hold on node A while its content reads",
+   "camera eases along the connector (connector may draw ahead, or a small shape darts and the camera chases it)",
+   "land on node B with a slight rotate/tilt to the connector angle",
+   "repeat; legs may speed up toward the end",
+   "pull back to the whole network or settle on the hub where connectors converge"
+  ],
+  "timing": {
+   "duration_s": "0.5-1.5 per leg, 0.6-1.5 holds; pull-back 0.5-1.6",
+   "pacing": "hold-travel-hold rhythm; shorten later legs to build momentum"
+  },
+  "easing": "Each leg C.heavy or inOut.cubic (slow push-off, decisive arrival); slight overshoot into a node is optional via spring damping 0.85. Rotation follows the connector angle with the same ease. Pull-back C.heavy.",
+  "motion_character": "Deliberate, weighted travel with motion blur at peak speed; nodes settle with a small follow-through tilt.",
+  "typography": "Each node carries its own short label or headline; type sits on the board and moves with it.",
+  "camera_3d": "Works flat or on a 3D board: a true-3D camera adds parallax between pins, strings and wall plus rack focus at each stop.",
+  "audio": "Whoosh scaled to leg length, soft thud or pin-tap on landing, tension bed for investigative tones (recommendation; source clips were not listened to)",
+  "suitable_for": "investigations, story maps, org or concept maps, feature trees, roadmaps, testimonial boards",
+  "unsuitable_for": "fast hooks under 3 s; unrelated items (connectors imply causation)",
+  "complexity": 3,
+  "requirements": "node layout with positions, connector paths, per-node content",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "NodeTourCamera",
+   "props": {
+    "nodes": "array of {x, y, rot, holdFrames}",
+    "edges": "path per leg",
+    "legFrames": "frames per leg",
+    "endMode": "'pullback' | 'hub'"
+   },
+   "build": [
+    "Lay nodes and connector paths in one world container.",
+    "Build camera keys: for each leg, centre moves along the connector path sampled with progress(frame, s, legFrames, C.heavy); rotation tweens to the connector angle.",
+    "Add directional blur proportional to camera speed (difference of positions between frames).",
+    "Draw connectors ahead of the camera with stroke-dashoffset.",
+    "End with a key that fits the whole board (or centres the hub) using C.heavy."
+   ]
+  },
+  "variations": [
+   "arrow draws toward frame edge and the camera follows it to discover the next point",
+   "darting shape fired from a hub leads the camera to each satellite",
+   "two-stop short form for a single comparison",
+   "3D evidence board with rack focus per stop"
+  ],
+  "combines_with": [
+   "U-CAM-RIDE-DRAW-TIP-REVEAL",
+   "U-CAM-EASED-TOUR-THEN-OVERVIEW",
+   "U-CAM-RACK-FOCUS-ARRIVAL"
+  ],
+  "aliases": [
+   "2c8pv0q2#0",
+   "41on3m76#0",
+   "450wrueg#0",
+   "4jituut3#0",
+   "8ox6fnxv#0",
+   "anu6lsp4#0",
+   "bktp9n0s#0",
+   "dwo5v9by#1",
+   "l2fyiema#0",
+   "lryqfc49#0",
+   "692nsad5#0",
+   "nez6s2ag#0"
+  ],
+  "basis": "estimated",
+  "notes": "Distinct from the tip ride: here nodes are the content and the camera holds on them; in the tip ride the stroke shape is the content. Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-CAM-PULLOUT-KEEPS-PACE",
+  "name": "Camera widens to keep up with something growing",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "i3xoej6f",
+    "t": [
+     0.3,
+     3.5
+    ],
+    "craft": 3,
+    "note": "Camera pulls back to keep up with an exploding curve"
+   },
+   {
+    "code": "0tpjzr0f",
+    "t": [
+     0.7,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Start at the base, pull out to reveal the summit"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "2d-motion-graphics",
+   "maps-timelines-geo"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight",
+   "hook-opener",
+   "timeline",
+   "process-steps"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "dramatic-cinematic",
+   "calm"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "ease-out-entrance"
+  ],
+  "communicates": "This is getting bigger than the frame can hold; the scale of the result is the point.",
+  "why_it_works": "When the zoom is tied to progress, the camera itself seems to struggle to contain the growth, which dramatises acceleration or distance far more than a static chart.",
+  "visual_elements": "A curve, route or climb with a moving tip; goal or peak off-frame at the start.",
+  "layout": "Start tight on the origin; the goal sits at the far end of the world. Portrait suits climbs; landscape suits curves.",
+  "sequence": [
+   "tight on the start; tip moves slowly",
+   "as the tip accelerates or climbs, camera scale decreases in step",
+   "tip stays near the frame edge, as if barely kept in",
+   "goal or peak arrives in frame; camera settles"
+  ],
+  "timing": {
+   "duration_s": "1.8-3",
+   "pacing": "slow start, fastest at the end; one continuous move"
+  },
+  "easing": "Camera scale is a function of tip position (fit tip + margin), smoothed with drag(); tip progress uses an ease-in (in.cubic or ramp.speedUp) to sell acceleration, ending on out.expo settle.",
+  "motion_character": "Elastic, slightly lagging, ends on a confident settle.",
+  "typography": "Value label rides with the tip and can count up.",
+  "camera_3d": null,
+  "audio": "Rising tone tracking the zoom, hit when the goal enters (recommendation; source clips were not listened to)",
+  "suitable_for": "exponential growth, milestones reached, distance travelled",
+  "unsuitable_for": "flat or declining data",
+  "complexity": 2,
+  "requirements": "path or data series with tip position",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "GrowthFitCamera",
+   "props": {
+    "series": "points",
+    "margin": "px kept around tip",
+    "minScale": "final fit scale"
+   },
+   "build": [
+    "Compute tip point from progress(frame, s, d, curve('ramp.speedUp')).",
+    "Target scale = min(start, frameSize / (bbox(origin, tip) + margin)).",
+    "Smooth target with drag() so the camera lags then catches up.",
+    "Clamp to minScale at the end and hold."
+   ]
+  },
+  "variations": [
+   "marker climbing a route to a summit",
+   "counter beside the tip"
+  ],
+  "combines_with": [
+   "U-CAM-RIDE-DRAW-TIP-REVEAL"
+  ],
+  "aliases": [
+   "i3xoej6f#0",
+   "0tpjzr0f#0"
+  ],
+  "basis": "estimated",
+  "notes": "Data-viz family patterns may describe the same chart; this entry is about the coupled zoom. Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-EASED-TOUR-THEN-OVERVIEW",
+  "name": "Glide tour of a fixed arrangement, item by item, ending on the wide",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "6btq5tks",
+    "t": [
+     0.5,
+     6.5
+    ],
+    "craft": 3,
+    "note": "Rhythmic camera waves through a feed"
+   },
+   {
+    "code": "31lhbacs",
+    "t": [
+     0.1,
+     3.8
+    ],
+    "craft": 3,
+    "note": "Gallery wall tour: wide, visit each frame, back to wide"
+   },
+   {
+    "code": "g850an7e",
+    "t": [
+     0.1,
+     12.4
+    ],
+    "craft": 3,
+    "note": "Hero-centred grid: reveal, close tour, overview"
+   },
+   {
+    "code": "o5dm0nyv",
+    "t": [
+     1.3,
+     8.4
+    ],
+    "craft": 3,
+    "note": "Camera tours a cross layout card by card, then pulls out to the overview"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "3d-motion-product-viz",
+   "history-documentary",
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "intro",
+   "comparison",
+   "app-demo"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "corporate-clean",
+   "techy-futuristic",
+   "retro-nostalgic",
+   "energetic"
+  ],
+  "tags": [
+   "dolly-3d",
+   "pull-out",
+   "rack-focus",
+   "orbit",
+   "pan",
+   "tilt"
+  ],
+  "communicates": "Every piece deserves a look, and they belong to one collection.",
+  "why_it_works": "One continuous world replaces cuts, so the viewer keeps spatial orientation; equal eased legs create a calm rhythm, and the final wide confirms the whole.",
+  "visual_elements": "Grid, gallery wall, cross or masonry layout of media cards; optional depth blur on non-visited cards.",
+  "layout": "Items arranged in a simple readable shape (row, grid, plus). Portrait: tour columns; landscape: tour rows.",
+  "sequence": [
+   "show the whole or a single hero first",
+   "camera eases to item 1 and holds",
+   "next leg to item 2 (slight orbit or tilt adds depth)",
+   "repeat for each item",
+   "return to the full arrangement"
+  ],
+  "timing": {
+   "duration_s": "0.8-2.5 per leg, 0.5-1.5 holds",
+   "pacing": "even beats, a slower final pull-out"
+  },
+  "easing": "C.heavy or inOut.cubic per leg; final overview C.heavy with a longer duration. Rhythmic feeds can use a periodic ease (~1.2 s period).",
+  "motion_character": "Calm, measured, no overshoot; optional slight orbit gives dimensionality.",
+  "typography": "Minimal; captions per item if any.",
+  "camera_3d": "Optional 3D wall with slight orbit and depth-of-field per stop.",
+  "audio": "Soft whoosh per leg on the beat, ambient pad (recommendation; source clips were not listened to)",
+  "suitable_for": "portfolios, galleries, feature grids, product line-ups",
+  "unsuitable_for": "urgent hooks; content with one key message",
+  "complexity": 2,
+  "requirements": "a fixed layout of 4-9 items",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "LayoutTour",
+   "props": {
+    "stops": "array of {x, y, scale, holdFrames}",
+    "legFrames": "frames per leg",
+    "endKey": "overview key"
+   },
+   "build": [
+    "Place all items in one world container.",
+    "Generate camAt keys from stops (ease C.heavy).",
+    "Optionally blur non-current items by distance from camera centre.",
+    "Append overview key; hold 1 s."
+   ]
+  },
+  "variations": [
+   "hero first, pull back to reveal grid, then tour",
+   "rhythmic evenly spaced pushes through a feed",
+   "tour around a hub step by step"
+  ],
+  "combines_with": [
+   "U-CAM-ONE-OF-MANY-PULLBACK",
+   "U-CAM-WHIP-HOP-TOUR",
+   "U-CAM-SNAP-CUT-TOUR"
+  ],
+  "aliases": [
+   "31lhbacs#0",
+   "g850an7e#0",
+   "o5dm0nyv#0",
+   "6btq5tks#2",
+   "x7o07za4#1"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-WHIP-HOP-TOUR",
+  "name": "Blurred whip-pans hop between stops on one big layout",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "rtkxs7al",
+    "t": [
+     0.0,
+     2.63
+    ],
+    "craft": 3,
+    "note": "Close-up tour of a diagram, then whip out to the whole"
+   },
+   {
+    "code": "16zw6fcl",
+    "t": [
+     0.3,
+     8.6
+    ],
+    "craft": 2,
+    "note": "Camera hops across a testimonial wall, centring one quote per stop"
+   },
+   {
+    "code": "ci0b4xpw",
+    "t": [
+     3.4,
+     8.2
+    ],
+    "craft": 2,
+    "note": "Tour the layout, then reveal it whole"
+   },
+   {
+    "code": "qdul6jtc",
+    "t": [
+     1.2,
+     4.0
+    ],
+    "craft": 2,
+    "note": "Whip, punch, settle across a tilted photo wall"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "slideshow-photo-montage",
+   "product-ad",
+   "social-creator",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "hook-opener",
+   "testimonial-quote",
+   "list-reveal",
+   "title-card"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "playful",
+   "bold-loud"
+  ],
+  "tags": [
+   "trail-motion-blur",
+   "whip-pan",
+   "pull-out",
+   "grid-tile-cascade",
+   "push-in",
+   "pan"
+  ],
+  "communicates": "Energy and abundance: lots to see, moving fast.",
+  "why_it_works": "The whip hides the in-between with blur, so the eye jumps instantly and lands on a sharp, centred item; it keeps cut-like pace without breaking world continuity.",
+  "visual_elements": "Masonry wall, photo wall, diagram or an oversized character; heavy directional motion blur during moves.",
+  "layout": "Stops far apart; each landing centres one readable item. Works in both aspects; portrait favours vertical whips.",
+  "sequence": [
+   "land on stop A, hold",
+   "whip toward stop B: fast acceleration, heavy blur",
+   "snap-settle sharp on B",
+   "repeat",
+   "optional final whip out to the whole"
+  ],
+  "timing": {
+   "duration_s": "0.15-0.5 per whip, 0.5-1 s holds",
+   "pacing": "punchy; sync whips to beats"
+  },
+  "easing": "C.whip (hang, snap, hang) or inOut.expo; blur amount = camera velocity. A small spring settle (damping 0.75) on landing reads as a hand-held whip.",
+  "motion_character": "Snappy, high energy, slight overshoot on landings.",
+  "typography": "Cards carry their own text; it must be readable during holds only.",
+  "camera_3d": null,
+  "audio": "Whoosh per whip landing on beat; tick on settle (recommendation; source clips were not listened to)",
+  "suitable_for": "testimonial walls, social proof, diagram sections, fast lists",
+  "unsuitable_for": "calm or premium-luxury tones",
+  "complexity": 2,
+  "requirements": "large layout, motion blur",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "WhipTour",
+   "props": {
+    "stops": "positions",
+    "whipFrames": "4-15",
+    "holdFrames": "frames"
+   },
+   "build": [
+    "Camera keys with ease C.whip.",
+    "Compute per-frame velocity from camAt(frame) - camAt(frame-1); apply directional blur (SVG feGaussianBlur stdDeviation on the axis, or stacked offset copies).",
+    "Optional punch: add a short scale bump on landing."
+   ]
+  },
+  "variations": [
+   "whip, punch-in, then slow settle pull-back",
+   "whip along a diagram line to each section then whip out",
+   "whips across one oversized character to reveal its parts",
+   "whip down from a success card to a contrasting failure card"
+  ],
+  "combines_with": [
+   "U-CAM-EASED-TOUR-THEN-OVERVIEW",
+   "U-CAM-STEPPED-PUNCH-ZOOM"
+  ],
+  "aliases": [
+   "16zw6fcl#0",
+   "ci0b4xpw#0",
+   "qdul6jtc#0",
+   "rtkxs7al#0",
+   "ezx6apzn#1"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-BUILD-FOLLOW-THEN-PULLOUT",
+  "name": "Camera favours the newest item as a set builds, then pulls back to all",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "70hpdvme",
+    "t": [
+     4.2,
+     7.8
+    ],
+    "craft": 3,
+    "note": "Camera favours the newest card, then pulls back to the set"
+   },
+   {
+    "code": "m2z0n9a2",
+    "t": [
+     0.1,
+     6.0
+    ],
+    "craft": 3,
+    "note": "Camera chases the typing line, then pulls back to the stack"
+   },
+   {
+    "code": "8lj6c4cz",
+    "t": [
+     0.2,
+     7.4
+    ],
+    "craft": 2,
+    "note": "Camera steps along a numbered row, one label per stop, then pulls back to all"
+   },
+   {
+    "code": "ucf3mt5l",
+    "t": [
+     1.5,
+     8.4
+    ],
+    "craft": 2,
+    "note": "Follow-cam list build, then pull out to the full set"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "educational-explainer",
+   "2d-motion-graphics",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "title-card",
+   "hook-opener",
+   "countdown"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "bold-loud",
+   "playful",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "pull-out",
+   "pan",
+   "stagger-cascade",
+   "push-in",
+   "light-sweep",
+   "typewriter"
+  ],
+  "communicates": "Here is the next one... and the next... and look how much it adds up to.",
+  "why_it_works": "Keeping the newest item large gives each addition hero treatment without separate scenes; the final pull-back converts the sequence into a total, which is satisfying closure.",
+  "visual_elements": "Row, list, stack or multi-line title that grows; each new item enters with a pop, type-on or sheen.",
+  "layout": "Items extend beyond the frame along one axis. Portrait: stack downward; landscape: row sideways. Alternate labels above/below in long rows.",
+  "sequence": [
+   "tight on item 1 as it builds",
+   "item 2 enters; camera steps toward it so it dominates",
+   "repeat per item; older items slide to the edge",
+   "after the last item, pull back to frame the full set",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.3-1.5 per item; pull-back 0.5-1.2",
+   "pacing": "steps on beats; pull-back marks the end of the list"
+  },
+  "easing": "Steps inOut.cubic or C.heavy (0.3-0.7 s); item entries C.land; pull-back C.heavy. Can step on twos for a stylised feel.",
+  "motion_character": "Rhythmic, forward-leaning; each step slightly anticipates the item's arrival.",
+  "typography": "Each line or label types or masks on while framed; future lines can stay pixelated/blurred until the camera arrives.",
+  "camera_3d": "Optional tilt: camera angled over a growing stack with parallax.",
+  "audio": "Pop per item, rising pitch through the list, settle hit on pull-back (recommendation; source clips were not listened to)",
+  "suitable_for": "numbered lists, multi-line titles, card collections, chat stacks",
+  "unsuitable_for": "items needing comparison side by side from the start",
+  "complexity": 2,
+  "requirements": "ordered items with entry frames",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BuildFollowCamera",
+   "props": {
+    "items": "array of {x, y, enterFrame}",
+    "zoom": "step scale",
+    "outroFrame": "frame of pull-back"
+   },
+   "build": [
+    "For each item, key the camera centre to the item at enterFrame - 4 (camera arrives just before content).",
+    "Ease C.heavy over 0.4-0.7 s.",
+    "Item entry via TextFx or a C.land scale.",
+    "At outroFrame tween to fit-all."
+   ]
+  },
+  "variations": [
+   "pixelated upcoming lines resolve as the camera arrives",
+   "camera chases each typing line of a multi-scale title",
+   "tilted camera over a stack of message cards"
+  ],
+  "combines_with": [
+   "U-CAM-EASED-TOUR-THEN-OVERVIEW",
+   "U-CAM-ONE-OF-MANY-PULLBACK"
+  ],
+  "aliases": [
+   "8lj6c4cz#0",
+   "ucf3mt5l#0",
+   "70hpdvme#0",
+   "m2z0n9a2#0",
+   "jbdsqmfe#1",
+   "p2kf567v#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-SNAP-CUT-TOUR",
+  "name": "Jump-cut tour of tight framings before the wide",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "6zxjkd0g",
+    "t": [
+     3.0,
+     5.4
+    ],
+    "craft": 3,
+    "note": "Snap-cut tour of nodes before the wide reveal"
+   },
+   {
+    "code": "j4rcoucy",
+    "t": [
+     2.2,
+     7.4
+    ],
+    "craft": 3,
+    "note": "Snap-cut stops along a laid-out spread with on-surface labels"
+   },
+   {
+    "code": "onibdfhc",
+    "t": [
+     1.5,
+     9.1
+    ],
+    "craft": 3,
+    "note": "Snap-zoom from the system view to each orbit node"
+   },
+   {
+    "code": "qmunr0u8",
+    "t": [
+     0.1,
+     5.3
+    ],
+    "craft": 3,
+    "note": "Close-up follow round an orbit, then pull out to the whole system"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics",
+   "history-documentary",
+   "cinematic-narrative",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "feature-showcase",
+   "hook-opener",
+   "chart-story",
+   "logo-reveal"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "techy-futuristic",
+   "retro-nostalgic",
+   "premium-luxury",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "zoom-snap",
+   "orbit-rotation",
+   "path-draw-stroke",
+   "rack-focus",
+   "zoom-through"
+  ],
+  "communicates": "Detail, detail, detail, then the whole picture.",
+  "why_it_works": "Instant reframes without travel keep pace high and feel editorial, while staying in one designed world; the wide at the end assembles the fragments.",
+  "visual_elements": "Board, spread, orbit diagram or HUD; optional selection box or ring that marks the next crop before the jump.",
+  "layout": "Each crop composes a node with neighbours cropped at the edges, hinting the larger world.",
+  "sequence": [
+   "wide or first tight crop",
+   "hard jump (0-2 frames) to the next tight framing",
+   "label builds in the crop",
+   "repeat every 0.5-1 s",
+   "cut or quick pull-out to the full board"
+  ],
+  "timing": {
+   "duration_s": "0.45-1.0 per crop",
+   "pacing": "metronomic; good on beat grids"
+  },
+  "easing": "Jumps are instant or 1-2 frame snaps (C.whip compressed); labels C.reveal; the final pull-out out.expo.",
+  "motion_character": "Staccato, graphic, confident.",
+  "typography": "Labels printed on the surface or beside nodes, building within each crop.",
+  "camera_3d": "Perspective surfaces work: labels sit in-plane.",
+  "audio": "Shutter click or hard tick on each jump (recommendation; source clips were not listened to)",
+  "suitable_for": "feature lists, mood boards, HUD/tech reveals, documentary boards",
+  "unsuitable_for": "calm narrative pieces",
+  "complexity": 1,
+  "requirements": "one large composed layout",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SnapTour",
+   "props": {
+    "crops": "array of {x, y, scale, frames}",
+    "snapFrames": "0-2"
+   },
+   "build": [
+    "Camera keys with dur 0-2 frames between crops.",
+    "Optional target box draws around the next crop just before the jump.",
+    "Final key: fit-all over 6-10 frames, out.expo."
+   ]
+  },
+  "variations": [
+   "dashed target box then zoomed crop, repeated deeper (zoom chain)",
+   "quarter-by-quarter snaps around an orbit diagram",
+   "stepped jumps further along one line of type"
+  ],
+  "combines_with": [
+   "U-CAM-STEPPED-PUNCH-ZOOM",
+   "U-CAM-EASED-TOUR-THEN-OVERVIEW"
+  ],
+  "aliases": [
+   "6zxjkd0g#1",
+   "j4rcoucy#0",
+   "onibdfhc#0",
+   "qmunr0u8#0",
+   "esj7gohe#0"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-PRESENTER-CONTENT-PUNCH",
+  "name": "Camera alternates between presenter and the content they show",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 7,
+   "instances": 7
+  },
+  "sources": [
+   {
+    "code": "6dk584i3",
+    "t": [
+     0.4,
+     5.7
+    ],
+    "craft": 2,
+    "note": "Gesture-led camera snaps to each side's reveal"
+   },
+   {
+    "code": "sddqhboz",
+    "t": [
+     2.3,
+     6.2
+    ],
+    "craft": 2,
+    "note": "Close-up first, context second for each item"
+   },
+   {
+    "code": "nv1df6es",
+    "t": [
+     2.7,
+     5.3
+    ],
+    "craft": 2,
+    "note": "Snap zoom in on a held sign, then snap back"
+   },
+   {
+    "code": "eon58oen",
+    "t": [
+     2.6,
+     5.1
+    ],
+    "craft": 2,
+    "note": "Push in on content while keeping the pointer in frame"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "educational-explainer",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "comparison",
+   "team-intro",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "push-in",
+   "zoom-snap",
+   "pull-out",
+   "collage-pop",
+   "hand-gesture-prop",
+   "pan"
+  ],
+  "communicates": "Look at what I'm showing you, then back to me.",
+  "why_it_works": "The presenter supplies trust and gesture; the punch-in supplies legibility. Keeping a hand or arm in frame preserves the link between person and content.",
+  "visual_elements": "Presenter cut-out or footage, held signs, items popping beside hands, boards.",
+  "layout": "Two-shot wide; content close-ups frame the item with the hand or arm at the edge. Portrait is natural here.",
+  "sequence": [
+   "wide two-shot",
+   "presenter gestures or points; content pops where they aim",
+   "camera punches or glides in on the content (hand stays at the edge)",
+   "hold for reading",
+   "return to the wide or whip to the next item"
+  ],
+  "timing": {
+   "duration_s": "0.3-0.7 per move, 0.5-2.2 s holds",
+   "pacing": "moves on speech emphasis"
+  },
+  "easing": "Snaps C.whip with blur; softer glides C.heavy following the pointing line.",
+  "motion_character": "Conversational and quick; overshoot is fine for energetic tones.",
+  "typography": "Content text must be readable during holds; captions stay outside the punched area.",
+  "camera_3d": null,
+  "audio": "Whoosh on snaps; pop on items (recommendation; source clips were not listened to)",
+  "suitable_for": "talking-head explainers, UGC, tutorials, reviews",
+  "unsuitable_for": "no presenter",
+  "complexity": 2,
+  "requirements": "presenter footage with gesture timings",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PresenterPunch",
+   "props": {
+    "wide": "key",
+    "targets": "array of {x, y, scale, at, hold}",
+    "style": "'snap' | 'glide'"
+   },
+   "build": [
+    "Wrap presenter + content layers in one camera container.",
+    "Key camera to each target at gesture frames (C.whip for snaps, C.heavy for glides).",
+    "Keep the hand inside frame by choosing centre offsets.",
+    "Return to wide key."
+   ]
+  },
+  "variations": [
+   "close-up first, then context beside the presenter",
+   "follow the line of a pointing arm",
+   "group entry then push-and-return"
+  ],
+  "combines_with": [
+   "U-CAM-DIVE-TO-DETAIL-RETURN"
+  ],
+  "aliases": [
+   "6dk584i3#0",
+   "sddqhboz#0",
+   "nv1df6es#0",
+   "eon58oen#0",
+   "heucrac5#0",
+   "wgkt8nf4#0",
+   "uput04l9#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-DIVE-TO-DETAIL-RETURN",
+  "name": "Dive from the overview to one key detail, then return",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "qmy0wh20",
+    "t": [
+     1.3,
+     2.5
+    ],
+    "craft": 3,
+    "note": "Snap punch-in on a tiny UI control, then snap back"
+   },
+   {
+    "code": "oqzmtwtt",
+    "t": [
+     7.8,
+     11.3
+    ],
+    "craft": 3,
+    "note": "Card tilts toward camera for the selection close-up"
+   },
+   {
+    "code": "o82tk5av",
+    "t": [
+     2.2,
+     4.7
+    ],
+    "craft": 3,
+    "note": "Dive into the save icon as it fills"
+   },
+   {
+    "code": "rhd46uao",
+    "t": [
+     4.9,
+     5.3
+    ],
+    "craft": 3,
+    "note": "Blurred dive into the document"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "tech-ai-explainer",
+   "social-creator",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "hook-opener",
+   "social-post",
+   "announcement"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "dramatic-cinematic",
+   "premium-luxury",
+   "calm"
+  ],
+  "tags": [
+   "cursor-click-sim",
+   "zoom-through",
+   "zoom-snap",
+   "dolly-3d",
+   "blur-transition",
+   "push-in"
+  ],
+  "communicates": "This small thing is the one that matters.",
+  "why_it_works": "A sudden scale change singles out a detail far smaller than readable size; returning to the overview keeps the viewer oriented about where it lives.",
+  "visual_elements": "UI screen, document or post with a small control, line or icon; cursor optional.",
+  "layout": "Target can be anywhere; dive scale 2-6x. Portrait shows small UI details better after dive.",
+  "sequence": [
+   "overview holds",
+   "fast push toward the detail (blur during travel)",
+   "detail acts: toggle switches, cursor clicks, icon fills, line highlights",
+   "hold ~1 s",
+   "return to overview (or whip off at an angle and reset)"
+  ],
+  "timing": {
+   "duration_s": "0.1-0.9 dive, 1-2 s hold, 0.3-2 s return",
+   "pacing": "dive fast, return slower"
+  },
+  "easing": "Dive C.whip or in.expo into out.expo; return C.heavy. Snap variants use 3-frame punches with a tiny spring settle (damping 0.7).",
+  "motion_character": "Punchy in, relaxed out.",
+  "typography": "Detail text becomes huge; keep it crisp (vector, not raster).",
+  "camera_3d": "Variant: the card tilts toward camera into keystone perspective as it scales.",
+  "audio": "Whoosh-in, click on the action, soft out (recommendation; source clips were not listened to)",
+  "suitable_for": "product demos, feature callouts, document evidence",
+  "unsuitable_for": "raster UI too low-res to zoom",
+  "complexity": 2,
+  "requirements": "vector or high-res UI/document",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DetailDive",
+   "props": {
+    "target": "{x, y, scale}",
+    "diveFrames": "number",
+    "holdFrames": "number",
+    "returnFrames": "number"
+   },
+   "build": [
+    "camAt keys: overview -> target (C.whip) -> hold -> overview (C.heavy).",
+    "Motion blur from velocity during the dive.",
+    "Trigger the detail action at arrival frame."
+   ]
+  },
+  "variations": [
+   "3-frame snap punch for tiny toggles",
+   "dive into an icon until huge, icon fills with accent",
+   "whip off at a steep angle before reset",
+   "card swings into perspective for the close-up"
+  ],
+  "combines_with": [
+   "U-CAM-FOLLOW-UI-ACTION",
+   "U-CAM-PRESENTER-CONTENT-PUNCH",
+   "U-CAM-ZOOM-THROUGH-PORTAL"
+  ],
+  "aliases": [
+   "qmy0wh20#0",
+   "9r2fsmkp#0",
+   "oqzmtwtt#1",
+   "o82tk5av#0",
+   "rhd46uao#1",
+   "auhbv1t8#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-FOLLOW-UI-ACTION",
+  "name": "Camera follows the cursor or caret across an oversized interface",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "assd4vsg",
+    "t": [
+     1.1,
+     4.6
+    ],
+    "craft": 3,
+    "note": "Camera follows the caret to the send button"
+   },
+   {
+    "code": "zsfsk4fh",
+    "t": [
+     0.5,
+     5.6
+    ],
+    "craft": 3,
+    "note": "Camera follows the action across an oversized UI strip"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "tech-ai-explainer",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "cursor-click-sim"
+  ],
+  "communicates": "Watch the product do its thing, step by step.",
+  "why_it_works": "Scaling the UI so only one element fits means each action is legible on a phone screen; following the caret creates a natural reading path from input to result.",
+  "visual_elements": "Interface rendered very large: input field, typing caret, cursor, buttons, result panel.",
+  "layout": "Frame holds one element; camera tracks along the UI. Excellent in portrait for wide desktop UIs.",
+  "sequence": [
+   "zoom into the input as typing starts",
+   "camera tracks the caret sideways",
+   "glide to the send/submit control just as the cursor clicks",
+   "track to the result"
+  ],
+  "timing": {
+   "duration_s": "0.3 push, 1.5 per glide; total 3-5",
+   "pacing": "camera arrives a few frames before each action"
+  },
+  "easing": "Glides C.heavy; caret follow uses drag() lag so the camera feels operated, not glued.",
+  "motion_character": "Smooth, purposeful, slightly lagged.",
+  "typography": "UI type at readable scale; typing via TextFx TypeOn.",
+  "camera_3d": null,
+  "audio": "Key clicks, button click, success chime (recommendation; source clips were not listened to)",
+  "suitable_for": "SaaS demos, prompt-to-result flows, onboarding",
+  "unsuitable_for": "dense dashboards where context is needed",
+  "complexity": 3,
+  "requirements": "vector UI mock with element positions and action timings",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "UIFollowCam",
+   "props": {
+    "uiScale": "number",
+    "waypoints": "array of {x, y, at}",
+    "lagFrames": "number"
+   },
+   "build": [
+    "Render UI at uiScale inside a camera container.",
+    "Camera centre follows caret x during typing via drag(); waypoints for button and result keyed C.heavy.",
+    "Cursor click sim at arrival frames."
+   ]
+  },
+  "variations": [
+   "single-axis strip of UI scrolled like a film",
+   "end with pull-back to full window"
+  ],
+  "combines_with": [
+   "U-CAM-DIVE-TO-DETAIL-RETURN",
+   "U-CAM-TILTED-SCREEN-DRIFT"
+  ],
+  "aliases": [
+   "assd4vsg#0",
+   "zsfsk4fh#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-ONE-OF-MANY-PULLBACK",
+  "name": "Pull back to reveal the hero is one of many",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "4lnja4ue",
+    "t": [
+     1.1,
+     3.9
+    ],
+    "craft": 3,
+    "note": "One card pulls back into a tilted infinite wall"
+   },
+   {
+    "code": "d5fwq84h",
+    "t": [
+     0.1,
+     1.8
+    ],
+    "craft": 3,
+    "note": "Pull out from one face to the whole board"
+   },
+   {
+    "code": "7so1kvy2",
+    "t": [
+     1.8,
+     5.5
+    ],
+    "craft": 3,
+    "note": "Pull back from one question to a wired cluster of many"
+   },
+   {
+    "code": "d54k5cth",
+    "t": [
+     7.9,
+     9.0
+    ],
+    "craft": 2,
+    "note": "Pull back to show the hero is one of many, others kept soft"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "3d-motion-product-viz",
+   "social-creator",
+   "2d-motion-graphics",
+   "history-documentary"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "hook-opener",
+   "section-transition",
+   "comparison",
+   "title-card"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "calm",
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "pull-out",
+   "grid-tile-cascade",
+   "parallax-layers",
+   "rack-focus",
+   "path-draw-stroke",
+   "stagger-cascade"
+  ],
+  "communicates": "This is not a one-off; there are many more like it.",
+  "why_it_works": "The viewer invests in a single item first, then the reveal multiplies that investment into scale.",
+  "visual_elements": "A single card, face or question that turns out to sit in a grid, wall, board or cluster.",
+  "layout": "Hero at world centre; the rest surrounds it. Portrait and landscape both work.",
+  "sequence": [
+   "single item full-frame, content builds",
+   "camera pulls back; neighbours enter from all edges",
+   "optional: grid tilts into a steep plane and the camera glides across",
+   "optional: only the hero stays sharp, others soft"
+  ],
+  "timing": {
+   "duration_s": "0.8-1.7 pull-back",
+   "pacing": "after the hero has been read"
+  },
+  "easing": "C.heavy or out.expo; tilt starts in the last third with C.drift.",
+  "motion_character": "Expansive, smooth.",
+  "typography": "Hero caption reads before the pull; can stay attached to the hero.",
+  "camera_3d": "Variant tilts the wall into a steep plane with parallax glide; depth-of-field keeps hero sharp.",
+  "audio": "Reverse swell into an expansive pad (recommendation; source clips were not listened to)",
+  "suitable_for": "UGC/testimonial volume, community, library size, many questions",
+  "unsuitable_for": "unique items",
+  "complexity": 2,
+  "requirements": "many similar items",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "OneOfManyReveal",
+   "props": {
+    "hero": "node",
+    "grid": "items",
+    "fromScale": "number",
+    "tilt": "deg"
+   },
+   "build": [
+    "Grid world with hero at centre.",
+    "Scale camera fromScale -> fit with C.heavy.",
+    "Optional CSS 3D rotateX on the grid plane during the last third.",
+    "Blur non-hero tiles by distance."
+   ]
+  },
+  "variations": [
+   "pull back then lines draw from the block to the frame edges",
+   "hero stays sharp, others soft"
+  ],
+  "combines_with": [
+   "U-CAM-EASED-TOUR-THEN-OVERVIEW",
+   "U-CAM-ANGLED-PLANE-TRACK"
+  ],
+  "aliases": [
+   "4lnja4ue#0",
+   "d54k5cth#0",
+   "d5fwq84h#1",
+   "7so1kvy2#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-PLUNGE-THROUGH-CROWD-TO-ONE",
+  "name": "Plunge through layers of similar objects to land on the one",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "57kaj74e",
+    "t": [
+     0.0,
+     1.1
+    ],
+    "craft": 3,
+    "note": "Dolly through a crowd to isolate one figure"
+   },
+   {
+    "code": "id3p92jn",
+    "t": [
+     0.0,
+     3.6
+    ],
+    "craft": 3,
+    "note": "Fly-through a cluster of options to land on the chosen one"
+   },
+   {
+    "code": "z2dugjhz",
+    "t": [
+     1.7,
+     2.7
+    ],
+    "craft": 3,
+    "note": "Dive through floating UI cards to a hero word"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "data-viz-infographic",
+   "3d-motion-product-viz",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "testimonial-quote",
+   "chart-story",
+   "logo-reveal",
+   "section-transition"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "energetic",
+   "techy-futuristic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "parallax-layers",
+   "z-space-flythrough"
+  ],
+  "communicates": "Out of all these options, this is the one.",
+  "why_it_works": "Objects rushing past the lens give real speed and depth; the sudden calm on a single centred subject reads as selection.",
+  "visual_elements": "Many near-identical objects or tilted UI cards at many depths; a final hero subject or huge word.",
+  "layout": "Depth layers along the camera axis; hero dead centre at the end.",
+  "sequence": [
+   "slow drift over the cluster",
+   "camera accelerates forward; near objects swing out past the edges with blur",
+   "brief clear moment",
+   "hero holds centre, crowned or backed by a colour card"
+  ],
+  "timing": {
+   "duration_s": "1-3 total; plunge ~1",
+   "pacing": "slow build, fast plunge, hard stop"
+  },
+  "easing": "Plunge in.expo or ramp.speedUp into a hard stop (out.expo over 4-6 frames).",
+  "motion_character": "Accelerating, rushing, abrupt settle.",
+  "typography": "Hero word can be the destination.",
+  "camera_3d": "True z-space: CSS perspective or R3F camera dolly through instanced objects.",
+  "audio": "Rising whoosh, silence beat, impact on the hero (recommendation; source clips were not listened to)",
+  "suitable_for": "choose-us, winner reveals, finding the signal",
+  "unsuitable_for": "neutral comparisons",
+  "complexity": 3,
+  "requirements": "instanced objects in depth",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "DepthPlunge",
+   "props": {
+    "count": "objects",
+    "depthRange": "z span",
+    "hero": "node"
+   },
+   "build": [
+    "Place objects with rand(seed) positions over a z range.",
+    "Camera z = tween(frame, s, d, z0, z1, curve('in.expo')).",
+    "Fade/blur objects as they pass behind the camera.",
+    "Hero at z1 with a hard settle."
+   ]
+  },
+  "variations": [
+   "through a crowd of figures to one",
+   "through floating UI cards to a hero word"
+  ],
+  "combines_with": [
+   "U-CAM-DEPTH-WAYPOINT-TOUR",
+   "U-CAM-ZOOM-THROUGH-PORTAL"
+  ],
+  "aliases": [
+   "57kaj74e#0",
+   "id3p92jn#0",
+   "z2dugjhz#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-CLOSE-TO-CONTEXT-PULLBACK",
+  "name": "Start too close to read, pull back to reveal the subject",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 8,
+   "instances": 8
+  },
+  "sources": [
+   {
+    "code": "vfbz0cr1",
+    "t": [
+     0.3,
+     2.4
+    ],
+    "craft": 4,
+    "note": "Roll-and-pull from steep diagonal to level lattice"
+   },
+   {
+    "code": "5x45c4u0",
+    "t": [
+     0.5,
+     1.0
+    ],
+    "craft": 3,
+    "note": "Extreme close pull-back reveal of a central figure"
+   },
+   {
+    "code": "6nqi1mjh",
+    "t": [
+     0.0,
+     1.8
+    ],
+    "craft": 3,
+    "note": "Defocused pull-back through the headline"
+   },
+   {
+    "code": "3e60qbhw",
+    "t": [
+     4.9,
+     6.6
+    ],
+    "craft": 3,
+    "note": "Punch to the key point, then pull back to the whole chart"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "educational-explainer",
+   "data-viz-infographic",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "stat-highlight",
+   "process-steps",
+   "intro"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "techy-futuristic",
+   "bold-loud",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "pull-out",
+   "hard-cut",
+   "blur-in",
+   "dutch-roll",
+   "rack-focus",
+   "trail-motion-blur"
+  ],
+  "communicates": "Curiosity first, understanding second.",
+  "why_it_works": "An abstract macro frame creates a question; the reveal answers it in one fast move, which is a strong hook.",
+  "visual_elements": "Extreme crop of type, texture, a diagram corner or a UI detail; often defocused or rotated.",
+  "layout": "Opening frame is graphic and abstract. Rotation (dutch angle) adds energy and resolves to level.",
+  "sequence": [
+   "open on an illegible macro crop (blurred, tilted or rolled)",
+   "camera pulls back fast while rotating to level and focusing",
+   "decelerates as the subject becomes readable",
+   "full subject in context"
+  ],
+  "timing": {
+   "duration_s": "0.3-2.0",
+   "pacing": "fast start, long settle; often the first second of a piece"
+  },
+  "easing": "out.expo or C.land: almost all scale change happens early. Roll and focus share the same ease.",
+  "motion_character": "Explosive start, soft landing.",
+  "typography": "Giant letters out of focus that resolve into the headline.",
+  "camera_3d": "Roll (dutch) from steep diagonal to level; 3D tilt-flatten variant.",
+  "audio": "Whoosh-out with a low boom on the reveal (recommendation; source clips were not listened to)",
+  "suitable_for": "hooks, character reveals, headline openers",
+  "unsuitable_for": "mid-sequence beats where orientation matters",
+  "complexity": 2,
+  "requirements": "high-res or vector subject",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MacroReveal",
+   "props": {
+    "fromScale": "6-12",
+    "fromRoll": "deg",
+    "fromBlur": "px",
+    "frames": "number"
+   },
+   "build": [
+    "Single key from {scale: fromScale, roll, blur} to identity with curve('out.expo').",
+    "Apply blur filter tied to the same progress.",
+    "Optional hard cut instead of the pull for the macro-to-wide."
+   ]
+  },
+  "variations": [
+   "roll 120 degrees between corners of a shape before pulling out",
+   "cut from macro to wide",
+   "punch tight on the key data point, then pull back to the full chart"
+  ],
+  "combines_with": [
+   "U-CAM-ONE-OF-MANY-PULLBACK",
+   "U-CAM-RIDE-DRAW-TIP-REVEAL",
+   "U-CAM-RACK-FOCUS-ARRIVAL"
+  ],
+  "aliases": [
+   "5x45c4u0#1",
+   "d4t8gqt7#0",
+   "6nqi1mjh#1",
+   "rxrk59cq#0",
+   "3e60qbhw#1",
+   "y4k2smjv#0",
+   "vfbz0cr1#1",
+   "nxav988j#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-CAM-PULLBACK-INTO-SCREEN",
+  "name": "Pull back to show the footage is on a screen",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "reip4xai",
+    "t": [
+     10.1,
+     12.4
+    ],
+    "craft": 3,
+    "note": "Pull-back reveals the footage is on a screen being watched"
+   },
+   {
+    "code": "cuwfdux1",
+    "t": [
+     0.2,
+     5.0
+    ],
+    "craft": 3,
+    "note": "Pull back from footage into the app that made it, then glide the timeline"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "cinematic-narrative",
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "intro",
+   "announcement",
+   "app-demo",
+   "section-transition"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "retro-nostalgic",
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "pull-out",
+   "zoom-through",
+   "dolly-3d",
+   "device-mockup-scroll"
+  ],
+  "communicates": "What you were watching lives inside something: a TV, an editor, a device.",
+  "why_it_works": "Recontextualising the full-frame image adds a narrative layer (viewers watching, the tool that made it) without a cut.",
+  "visual_elements": "Full-frame footage that becomes the screen of a TV, app preview or device; surrounding room or UI.",
+  "layout": "Screen sits at world centre; container fills the final frame.",
+  "sequence": [
+   "footage full-frame",
+   "pull back: bezel or UI edges appear",
+   "keep pulling to the room or full app",
+   "optional: tilt down and glide along a timeline"
+  ],
+  "timing": {
+   "duration_s": "1.4-2.3",
+   "pacing": "one smooth move, then a slow drift"
+  },
+  "easing": "C.heavy; follow-on drift C.drift.",
+  "motion_character": "Smooth, narrative.",
+  "typography": null,
+  "camera_3d": "Optional tilt into the container's perspective.",
+  "audio": "Audio shifts from full to through-a-speaker filter (recommendation; source clips were not listened to)",
+  "suitable_for": "documentary framing, tool demos, nostalgia",
+  "unsuitable_for": "short hooks",
+  "complexity": 2,
+  "requirements": "container artwork with a screen rectangle",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ScreenPullback",
+   "props": {
+    "screenRect": "rect in container",
+    "frames": "number"
+   },
+   "build": [
+    "Footage mapped to the screen rect.",
+    "Camera scale = fullFrame/screenRect at start -> 1 with C.heavy."
+   ]
+  },
+  "variations": [
+   "pull into an editor, then glide along its timeline"
+  ],
+  "combines_with": [
+   "U-CAM-CLOSE-TO-CONTEXT-PULLBACK",
+   "U-CAM-TILTED-SCREEN-DRIFT"
+  ],
+  "aliases": [
+   "reip4xai#0",
+   "cuwfdux1#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-REFRAME-MAKE-ROOM",
+  "name": "Reframe a settled title to make room for the next element",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "0x6xaarp",
+    "t": [
+     3.0,
+     3.7
+    ],
+    "craft": 3,
+    "note": "Title card punches in and slides aside to make room for the illustrating prop"
+   },
+   {
+    "code": "5xyxc3u5",
+    "t": [
+     1.1,
+     1.8
+    ],
+    "craft": 3,
+    "note": "Pull-back to make room for the logo"
+   },
+   {
+    "code": "8pe21iqd",
+    "t": [
+     2.6,
+     4.8
+    ],
+    "craft": 2,
+    "note": "Stepped lateral drift that crops the headline and makes room for a card"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "list-reveal",
+   "logo-reveal",
+   "stat-highlight"
+  ],
+  "tones": [
+   "bold-loud",
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "zoom-snap",
+   "element-carry-over",
+   "trail-motion-blur",
+   "parallax-layers"
+  ],
+  "communicates": "Same idea, now with its proof or partner.",
+  "why_it_works": "Moving the camera (rather than re-laying out) keeps the title as an anchor while opening negative space where the next element lands.",
+  "visual_elements": "Headline or title card; incoming prop, card or logo.",
+  "layout": "Title shifts toward a corner or partly off-edge; newcomer takes the freed half. Portrait: shift up; landscape: shift sideways.",
+  "sequence": [
+   "title settled centre",
+   "camera scales/shifts so the title moves aside (can crop it at the edge)",
+   "newcomer enters into the freed space during the move"
+  ],
+  "timing": {
+   "duration_s": "0.5-2",
+   "pacing": "newcomer starts within the reframe, not after"
+  },
+  "easing": "C.heavy for the reframe; newcomer C.land offset by 2-4 frames (react()).",
+  "motion_character": "Overlapping, efficient.",
+  "typography": "Title must stay readable through the move.",
+  "camera_3d": null,
+  "audio": "Soft whoosh, hit on the newcomer (recommendation; source clips were not listened to)",
+  "suitable_for": "title + illustration, headline + card, text + logo",
+  "unsuitable_for": "full-screen statements",
+  "complexity": 1,
+  "requirements": "title and one incoming element",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MakeRoomReframe",
+   "props": {
+    "shift": "{x, y, scale}",
+    "enterOffset": "frames"
+   },
+   "build": [
+    "camAt key to the shifted framing (C.heavy).",
+    "Incoming element enters with C.land at reframe start + react(1)."
+   ]
+  },
+  "variations": [
+   "blurred zoom-out shrinks oversized text to one side for a logo",
+   "stepped lateral drift that half-crops the headline"
+  ],
+  "combines_with": [
+   "U-CAM-HERO-TO-SATELLITE-PAN"
+  ],
+  "aliases": [
+   "0x6xaarp#0",
+   "5xyxc3u5#1",
+   "8pe21iqd#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-HERO-TO-SATELLITE-PAN",
+  "name": "Pan from a hero to smaller companions, then frame them together",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "08py7trp",
+    "t": [
+     0.7,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Camera sway discovers satellites around a hero term"
+   },
+   {
+    "code": "x7h6w42o",
+    "t": [
+     0.0,
+     2.83
+    ],
+    "craft": 2,
+    "note": "Pop then pan to a smaller companion"
+   },
+   {
+    "code": "efeim33t",
+    "t": [
+     0.3,
+     3.6
+    ],
+    "craft": 1,
+    "note": "Close on A, pan to B, pull back to A+B"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "title-card",
+   "comparison",
+   "list-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "calm"
+  ],
+  "tags": [
+   "trail-motion-blur",
+   "ease-out-entrance",
+   "scale-burst"
+  ],
+  "communicates": "Main idea, plus its supporting pieces.",
+  "why_it_works": "Each satellite gets its own discovery moment, and the final framing explains the hierarchy by relative size.",
+  "visual_elements": "One large badge or item with smaller companions on the same canvas.",
+  "layout": "Satellites to either side of the hero, out of the first frame.",
+  "sequence": [
+   "hero pops in, holds",
+   "camera sways to satellite A (blur)",
+   "sways back past the hero to satellite B",
+   "recentre and pull back to show all"
+  ],
+  "timing": {
+   "duration_s": "2-3 total",
+   "pacing": "sways ~0.5 s each"
+  },
+  "easing": "inOut.cubic sways; pull back C.heavy.",
+  "motion_character": "Pendulum-like.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Light whooshes per sway (recommendation; source clips were not listened to)",
+  "suitable_for": "brand and sub-brands, core idea and supports",
+  "unsuitable_for": "equal-weight lists",
+  "complexity": 1,
+  "requirements": "hero + 1-3 smaller items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SatellitePan",
+   "props": {
+    "hero": "pos",
+    "satellites": "pos[]"
+   },
+   "build": [
+    "camAt keys hero -> each satellite -> fit-all."
+   ]
+  },
+  "variations": [
+   "lines connect satellites on the pull-back",
+   "vertical sway"
+  ],
+  "combines_with": [
+   "U-CAM-REFRAME-MAKE-ROOM",
+   "U-CAM-CONNECTOR-HOP-NODE-TOUR"
+  ],
+  "aliases": [
+   "08py7trp#0",
+   "x7h6w42o#0",
+   "efeim33t#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-LATERAL-TRUCK-PARALLAX",
+  "name": "Sideways truck past subjects at different depths",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "fkemo744",
+    "t": [
+     0.0,
+     6.9
+    ],
+    "craft": 3,
+    "note": "Sideways truck past a row of cut-out heroes"
+   },
+   {
+    "code": "zksvp17e",
+    "t": [
+     1.5,
+     4.2
+    ],
+    "craft": 3,
+    "note": "Sideways truck past a blurred foreground figure to the next point"
+   },
+   {
+    "code": "4inf7wr8",
+    "t": [
+     1.6,
+     4.0
+    ],
+    "craft": 3,
+    "note": "Sideways pan hands the title stack to the next subject"
+   },
+   {
+    "code": "12t8wsm5",
+    "t": [
+     0.3,
+     2.3
+    ],
+    "craft": 3,
+    "note": "Close truck along a row, then pull back to the full set"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator",
+   "history-documentary",
+   "saas-software-demo",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "title-card",
+   "list-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "energetic",
+   "premium-luxury",
+   "corporate-clean",
+   "calm"
+  ],
+  "tags": [
+   "parallax-layers",
+   "ease-out-entrance",
+   "push-slide",
+   "follow-through-overlap",
+   "pan",
+   "pull-out"
+  ],
+  "communicates": "Next subject, same world.",
+  "why_it_works": "Parallax between foreground, subject and backdrop gives cheap but convincing depth, and a blurred foreground passing the lens makes handoffs feel physical.",
+  "visual_elements": "Cut-out subjects on layers, foreground props, blurred backdrop; titles riding on each subject's layer.",
+  "layout": "Subjects spaced one frame apart along x. Portrait works with tight subject crops.",
+  "sequence": [
+   "subject A framed with its title",
+   "camera trucks sideways; foreground layer moves fastest, backdrop slowest",
+   "next subject passes large and blurred in front, then settles sharp as the new hero",
+   "previous subject shrinks or slides out",
+   "repeat; optional final pull back to the whole row"
+  ],
+  "timing": {
+   "duration_s": "0.5-2 per truck",
+   "pacing": "even beats per subject"
+  },
+  "easing": "C.heavy per truck; last stop eases longer. Layer offsets = camera x * depth factor.",
+  "motion_character": "Smooth, dimensional.",
+  "typography": "Title blocks ride on the subject's layer so they parallax with it.",
+  "camera_3d": "2.5D layers with depth factors (0.3 backdrop, 1 subject, 1.8 foreground); blur by layer.",
+  "audio": "Whoosh per truck (recommendation; source clips were not listened to)",
+  "suitable_for": "lists of people/products/features, character line-ups",
+  "unsuitable_for": "flat UI-only content",
+  "complexity": 2,
+  "requirements": "cut-out subjects and layered props",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ParallaxTruck",
+   "props": {
+    "layers": "array of {depth, children}",
+    "stops": "x positions"
+   },
+   "build": [
+    "Camera x keyed per stop with C.heavy.",
+    "Each layer translateX = -camX * depth.",
+    "Blur foreground by depth; scale subject when it becomes hero."
+   ]
+  },
+  "variations": [
+   "layout slides like a conveyor, pushing title stack off one edge",
+   "close truck along angled panels then quick pull back"
+  ],
+  "combines_with": [
+   "U-CAM-ANGLED-PLANE-TRACK",
+   "U-CAM-BUILD-FOLLOW-THEN-PULLOUT"
+  ],
+  "aliases": [
+   "fkemo744#0",
+   "zksvp17e#0",
+   "4inf7wr8#1",
+   "12t8wsm5#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-LOCKED-SUBJECT-SCROLLING-WORLD",
+  "name": "Subject stays centred while the world scrolls beneath",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "tzda41co",
+    "t": [
+     0.0,
+     6.07
+    ],
+    "craft": 2,
+    "note": "Treadmill travel: fixed subject, scrolling world"
+   },
+   {
+    "code": "3z9l27tu",
+    "t": [
+     0.5,
+     3.3
+    ],
+    "craft": 2,
+    "note": "Camera locks to an object travelling a winding path"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "logo-brand-ident",
+   "maps-timelines-geo"
+  ],
+  "use_cases": [
+   "social-post",
+   "hook-opener",
+   "logo-reveal",
+   "map-route",
+   "section-transition"
+  ],
+  "tones": [
+   "playful",
+   "dramatic-cinematic",
+   "calm",
+   "warm-friendly"
+  ],
+  "tags": [
+   "parallax-layers",
+   "follow",
+   "pan"
+  ],
+  "communicates": "Ongoing travel or progress.",
+  "why_it_works": "Locking the camera to a moving subject makes the background carry the motion, so the subject is always readable and the journey feels continuous.",
+  "visual_elements": "Subject cut-out or marker; scrolling backdrop or winding route.",
+  "layout": "Subject near centre; route or ground scrolls and may rotate.",
+  "sequence": [
+   "subject centred",
+   "world scrolls/rotates at steady speed",
+   "subject bobs lightly",
+   "arrive at destination"
+  ],
+  "timing": {
+   "duration_s": "2-6",
+   "pacing": "constant"
+  },
+  "easing": "Linear travel (constant speed) with a light wiggle() bob on the subject.",
+  "motion_character": "Steady, treadmill-like.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Looping travel bed (recommendation; source clips were not listened to)",
+  "suitable_for": "journeys, maps, delivery, progress",
+  "unsuitable_for": "short punchy beats",
+  "complexity": 2,
+  "requirements": "tileable backdrop or long route path",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "FollowWorld",
+   "props": {
+    "path": "route",
+    "speed": "px/frame"
+   },
+   "build": [
+    "Subject point on path at linear progress.",
+    "World transform = -point, rotate to path tangent optionally.",
+    "Subject bob via wiggle()."
+   ]
+  },
+  "variations": [
+   "route rotates under the subject"
+  ],
+  "combines_with": [
+   "U-CAM-RIDE-DRAW-TIP-REVEAL"
+  ],
+  "aliases": [
+   "tzda41co#0",
+   "3z9l27tu#0"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-ANGLED-PLANE-TRACK",
+  "name": "Track along cards laid on a steep perspective plane",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "i07a6aip",
+    "t": [
+     0.0,
+     10.0
+    ],
+    "craft": 3,
+    "note": "Overview flash, then a perspective track along a filmstrip timeline"
+   },
+   {
+    "code": "8vyjrr07",
+    "t": [
+     0.5,
+     6.9
+    ],
+    "craft": 2,
+    "note": "Tracking past angled cards on one plane"
+   },
+   {
+    "code": "fkhvyz8s",
+    "t": [
+     0.0,
+     9.6
+    ],
+    "craft": 2,
+    "note": "Oblique conveyor of cards (infinite gallery)"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "social-creator",
+   "3d-motion-product-viz",
+   "history-documentary",
+   "maps-timelines-geo"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "intro",
+   "countdown",
+   "feature-showcase",
+   "timeline"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "energetic",
+   "calm",
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "parallax-layers",
+   "pan",
+   "trail-motion-blur",
+   "carousel-wheel",
+   "continuous-loop",
+   "follow"
+  ],
+  "communicates": "A sequence or timeline with momentum.",
+  "why_it_works": "Perspective makes each card swing through a hero position and smear away, giving speed and order at once.",
+  "visual_elements": "Row of cards or event tiles on an angled plane; optional progress line.",
+  "layout": "Plane recedes diagonally; hero position near frame centre-front.",
+  "sequence": [
+   "brief overview flash (optional)",
+   "camera swoops to a tilted close view",
+   "tracks along the row; each card passes through hero position",
+   "progress line fills between markers"
+  ],
+  "timing": {
+   "duration_s": "1.2-1.7 per card",
+   "pacing": "near-linear travel, or eased steps"
+  },
+  "easing": "Near-linear track or C.drift steps; swoop-in out.expo.",
+  "motion_character": "Flowing, conveyor-like.",
+  "typography": "Labels in-plane.",
+  "camera_3d": "CSS 3D plane (rotateY 40-60 degrees) or R3F.",
+  "audio": "Ticks as markers pass (recommendation; source clips were not listened to)",
+  "suitable_for": "timelines, galleries, feeds",
+  "unsuitable_for": "dense text",
+  "complexity": 3,
+  "requirements": "CSS 3D or R3F",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "PlaneTrack",
+   "props": {
+    "tilt": "deg",
+    "cards": "nodes",
+    "speed": "cards per second"
+   },
+   "build": [
+    "Container with perspective; plane rotateY(tilt).",
+    "translateX along plane by tween(..., C.linear) or stepped C.drift.",
+    "Infinite loop variant: modulo card positions."
+   ]
+  },
+  "variations": [
+   "infinite oblique conveyor loop"
+  ],
+  "combines_with": [
+   "U-CAM-LATERAL-TRUCK-PARALLAX",
+   "U-CAM-FLAT-TO-PERSPECTIVE-SWING"
+  ],
+  "aliases": [
+   "8vyjrr07#0",
+   "fkhvyz8s#0",
+   "i07a6aip#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-VERTICAL-TILT-HANDOFF",
+  "name": "Camera tilts down the same world to the next point",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "lztxj0lt",
+    "t": [
+     2.3,
+     3.8
+    ],
+    "craft": 3,
+    "note": "Tilt down from hero to social proof"
+   },
+   {
+    "code": "snslhxky",
+    "t": [
+     3.0,
+     5.3
+    ],
+    "craft": 3,
+    "note": "Camera whip from success card to failure card"
+   },
+   {
+    "code": "0htithrj",
+    "t": [
+     0.9,
+     2.7
+    ],
+    "craft": 2,
+    "note": "Dashed guide line pulls the camera down to the title"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ecommerce-retail",
+   "product-ad",
+   "2d-motion-graphics",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "social-post",
+   "product-hero",
+   "outro-cta",
+   "title-card"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "bold-loud",
+   "energetic",
+   "minimal-editorial",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "whip-pan",
+   "device-mockup-scroll",
+   "path-draw-stroke",
+   "trail-motion-blur",
+   "push-in"
+  ],
+  "communicates": "This leads to that.",
+  "why_it_works": "A vertical move in one continuous world links two stacked compositions; a guide line or whip makes it read as connection rather than scroll.",
+  "visual_elements": "Two stacked compositions; optional dashed guide line or colour band.",
+  "layout": "Ideal for portrait; compositions stacked vertically.",
+  "sequence": [
+   "first composition holds",
+   "guide line grows down (optional) or camera whips down with blur",
+   "arrive on second composition; card rises in or push-in on its number"
+  ],
+  "timing": {
+   "duration_s": "0.4-1.8",
+   "pacing": "single move between beats"
+  },
+  "easing": "Tilt C.heavy; whip variant C.whip with blur; arrival push C.land.",
+  "motion_character": "Directed, gravity-led.",
+  "typography": "Title may type along the guide line.",
+  "camera_3d": null,
+  "audio": "Down-whoosh, hit on arrival (recommendation; source clips were not listened to)",
+  "suitable_for": "problem to solution, hero to social proof, success vs failure contrast",
+  "unsuitable_for": "landscape layouts with little vertical room",
+  "complexity": 1,
+  "requirements": "two stacked compositions",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TiltHandoff",
+   "props": {
+    "dy": "px",
+    "guide": "bool"
+   },
+   "build": [
+    "camAt y key with C.heavy.",
+    "Guide line stroke-dashoffset tied to the same progress."
+   ]
+  },
+  "variations": [
+   "guide line leads",
+   "whip down to a contrasting card"
+  ],
+  "combines_with": [
+   "U-CAM-WHIP-HOP-TOUR",
+   "U-CAM-CONNECTOR-HOP-NODE-TOUR"
+  ],
+  "aliases": [
+   "lztxj0lt#0",
+   "0htithrj#0",
+   "snslhxky#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-ZOOM-THROUGH-PORTAL",
+  "name": "Dive into an element until it becomes the next scene",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "6y9tujk4",
+    "t": [
+     3.0,
+     3.6
+    ],
+    "craft": 3,
+    "note": "Fly through an extruded title into a new 3D space"
+   },
+   {
+    "code": "q5nqlbvx",
+    "t": [
+     10.0,
+     17.5
+    ],
+    "craft": 3,
+    "note": "Floating card cloud, then dive into one"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "3d-motion-product-viz",
+   "personal-intro-portfolio",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "intro",
+   "section-transition",
+   "feature-showcase",
+   "outro-cta"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "playful",
+   "calm",
+   "premium-luxury"
+  ],
+  "tags": [
+   "zoom-through",
+   "z-space-flythrough",
+   "3d-extrude-flip",
+   "parallax-layers"
+  ],
+  "communicates": "Go inside this.",
+  "why_it_works": "The element's face filling the frame acts as a natural wipe; the scene change feels caused by the camera's motion.",
+  "visual_elements": "Extruded title or floating card whose face colour or content becomes the next scene.",
+  "layout": "Target centred before the dive.",
+  "sequence": [
+   "target settled",
+   "camera accelerates into it",
+   "face fills the frame (washes out or holds colour)",
+   "emerge in the new space"
+  ],
+  "timing": {
+   "duration_s": "0.5-1.5 dive",
+   "pacing": "transition between scenes"
+  },
+  "easing": "in.expo or C.leave into the fill; new scene enters out.expo; land can add a short shake.",
+  "motion_character": "Accelerating, decisive.",
+  "typography": "Thick extruded letters make a strong portal.",
+  "camera_3d": "True z-dolly through extruded geometry in R3F, or scale > 20x in 2D.",
+  "audio": "Rising whoosh into an impact (recommendation; source clips were not listened to)",
+  "suitable_for": "scene transitions, title to content",
+  "unsuitable_for": "subtle tones",
+  "complexity": 3,
+  "requirements": "target with a fillable face",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "PortalDive",
+   "props": {
+    "target": "{x, y}",
+    "frames": "number"
+   },
+   "build": [
+    "Camera scale 1 -> 30 about target with curve('in.expo').",
+    "Cross over to next scene once face covers frame.",
+    "Next scene scales in from 1.15 with out.expo."
+   ]
+  },
+  "variations": [
+   "dive into a glowing card until it washes out"
+  ],
+  "combines_with": [
+   "U-CAM-PLUNGE-THROUGH-CROWD-TO-ONE",
+   "U-CAM-DIVE-TO-DETAIL-RETURN",
+   "U-CAM-IMPACT-JOLT"
+  ],
+  "aliases": [
+   "6y9tujk4#0",
+   "q5nqlbvx#1"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-DEPTH-WAYPOINT-TOUR",
+  "name": "Fly between labels hung at different depths and angles",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "lmw2l6pf",
+    "t": [
+     0.1,
+     7.9
+    ],
+    "craft": 3,
+    "note": "Camera tour between words placed in 3D space"
+   },
+   {
+    "code": "bie18hko",
+    "t": [
+     0.0,
+     8.2
+    ],
+    "craft": 3,
+    "note": "Pedestal row: fly past each pedestal to the next item"
+   },
+   {
+    "code": "m72ugvvm",
+    "t": [
+     1.4,
+     4.8
+    ],
+    "craft": 2,
+    "note": "Camera tour of labels placed around one hero plane"
+   },
+   {
+    "code": "2ouhzqg2",
+    "t": [
+     1.5,
+     5.2
+    ],
+    "craft": 2,
+    "note": "Focus-pulling fly-through of floating labels"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "3d-motion-product-viz",
+   "2d-motion-graphics",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "title-card",
+   "hook-opener",
+   "logo-reveal"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "energetic",
+   "techy-futuristic",
+   "playful",
+   "premium-luxury"
+  ],
+  "tags": [
+   "parallax-layers",
+   "z-space-flythrough",
+   "dutch-roll",
+   "trail-motion-blur",
+   "dolly-3d"
+  ],
+  "communicates": "One idea at a time, inside a spatial world.",
+  "why_it_works": "Each word or label gets its own face-on moment, and the travel between them through real depth (with roll to match tilt and focus pulls) makes a phrase feel like a place.",
+  "visual_elements": "Words, labels or pedestals placed in 3D around a central figure or along a path.",
+  "layout": "Waypoints at varied z and rotation; camera faces each squarely on arrival.",
+  "sequence": [
+   "face waypoint 1 (others blurred)",
+   "fly to waypoint 2, rolling to match its tilt; previous rushes past",
+   "focus pulls to the new waypoint",
+   "repeat",
+   "optional final wide"
+  ],
+  "timing": {
+   "duration_s": "0.8-1.5 per move, 1.2-2 s holds",
+   "pacing": "one word/label per beat"
+  },
+  "easing": "C.heavy per move; roll same ease; focus via blur tied to distance from focal plane.",
+  "motion_character": "Floating, cinematic.",
+  "typography": "Large display words with glow or emissive treatment read well in depth.",
+  "camera_3d": "R3F camera with lookAt per waypoint; depth of field.",
+  "audio": "Whoosh per move matched to the spoken word (recommendation; source clips were not listened to)",
+  "suitable_for": "kinetic phrases, feature labels around a product, pedestal showcases",
+  "unsuitable_for": "long text",
+  "complexity": 4,
+  "requirements": "3D scene",
+  "tools": [
+   "r3f",
+   "remotion"
+  ],
+  "recipe": {
+   "component": "WaypointFlight",
+   "props": {
+    "waypoints": "array of {pos, rot, holdFrames}"
+   },
+   "build": [
+    "Interpolate camera position with C.heavy per leg; slerp orientation to face each waypoint.",
+    "Blur per object by |z - focusZ|.",
+    "Use Studio for lighting if objects are 3D."
+   ]
+  },
+  "variations": [
+   "pedestal row: push past each item to the next",
+   "labels around a single footage plane"
+  ],
+  "combines_with": [
+   "U-CAM-PLUNGE-THROUGH-CROWD-TO-ONE",
+   "U-CAM-RACK-FOCUS-ARRIVAL"
+  ],
+  "aliases": [
+   "lmw2l6pf#0",
+   "m72ugvvm#0",
+   "2ouhzqg2#0",
+   "bie18hko#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-CYLINDER-CAROUSEL",
+  "name": "Cards on a rotating cylinder take turns at the front",
+  "family": "CAM",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "85g7czg8",
+    "t": [
+     0.3,
+     8.0
+    ],
+    "craft": 3,
+    "note": "Revolving cylinder carousel of vertical cards"
+   },
+   {
+    "code": "eyv9ck49",
+    "t": [
+     0.1,
+     8.0
+    ],
+    "craft": 3,
+    "note": "Curved-panel cylinder carousel with swoop-in"
+   },
+   {
+    "code": "q5nqlbvx",
+    "t": [
+     4.0,
+     7.4
+    ],
+    "craft": 3,
+    "note": "Panels on the inside of a cylinder slide past"
+   },
+   {
+    "code": "jw2nvylp",
+    "t": [
+     0.0,
+     7.3
+    ],
+    "craft": 3,
+    "note": "Fly-in from depth into a multi-row cylinder"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "3d-motion-product-viz",
+   "social-creator",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "social-post",
+   "title-card",
+   "outro-cta"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "techy-futuristic",
+   "premium-luxury",
+   "energetic"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "continuous-loop",
+   "orbit",
+   "orbit-rotation",
+   "stagger-cascade"
+  ],
+  "communicates": "A collection that keeps going.",
+  "why_it_works": "Rotation brings each item forward in turn with natural scale and depth changes; constant motion is hypnotic for backgrounds and showcases.",
+  "visual_elements": "Portrait cards on the outer (or inner) surface of an invisible cylinder; optional curvature of panels.",
+  "layout": "Ring centred below or behind a title; multi-row columns for big sets.",
+  "sequence": [
+   "cards fly in from depth or swoop in oversized",
+   "assemble on the cylinder",
+   "rotate steadily; front card grows, rear cards shrink and darken",
+   "optional slow-down"
+  ],
+  "timing": {
+   "duration_s": "~4 s per revolution; entry 0.6-2.5",
+   "pacing": "continuous loop under other content"
+  },
+  "easing": "Rotation linear; entry out.expo; settle out.expo over several seconds.",
+  "motion_character": "Hypnotic, steady.",
+  "typography": "Title static in front; cards carry media.",
+  "camera_3d": "CSS 3D (rotateY per card + translateZ radius) or R3F.",
+  "audio": "Low ambient loop (recommendation; source clips were not listened to)",
+  "suitable_for": "portfolio reels, media collections, background loops",
+  "unsuitable_for": "reading card text",
+  "complexity": 3,
+  "requirements": "N media cards",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "CylinderRing",
+   "props": {
+    "items": "nodes",
+    "radius": "px",
+    "degPerSecond": "number",
+    "inside": "bool"
+   },
+   "build": [
+    "Each card: rotateY(i*360/N + angle) translateZ(radius).",
+    "angle = frame/fps * degPerSecond.",
+    "Fade/darken by cos(angle) to fake lighting.",
+    "Entry: cards from z -2000 with out.expo staggered by react(i)."
+   ]
+  },
+  "variations": [
+   "shallow flattened ring with depth swaps",
+   "inside-cylinder panels sliding past",
+   "multi-row column assembling from specks"
+  ],
+  "combines_with": [
+   "U-CAM-SPIN-DOWN-TO-PICK",
+   "U-CAM-ORBIT-SWARM"
+  ],
+  "aliases": [
+   "85g7czg8#0",
+   "eyv9ck49#0",
+   "q5nqlbvx#0",
+   "1g70kapp#0",
+   "jw2nvylp#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-SPIN-DOWN-TO-PICK",
+  "name": "Carousel spins fast and coasts to stop on the chosen card",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "4m4n5klk",
+    "t": [
+     0.6,
+     5.1
+    ],
+    "craft": 3,
+    "note": "Scatter-to-ring gather with decelerating spin"
+   },
+   {
+    "code": "dpja3yu9",
+    "t": [
+     0.0,
+     9.1
+    ],
+    "craft": 2,
+    "note": "Slot-machine carousel spin to a chosen card"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "product-hero"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "trail-motion-blur"
+  ],
+  "communicates": "Out of all of these, this one.",
+  "why_it_works": "Slot-machine deceleration builds suspense; stopping dead centre makes the selection feel fated.",
+  "visual_elements": "Ring of cards; optional scatter that gathers into the ring first.",
+  "layout": "Ring centred; chosen card faces front at the end.",
+  "sequence": [
+   "cards scatter then rush into a ring (optional)",
+   "ring spins up fast with blur",
+   "bleeds speed",
+   "stops with the target card front"
+  ],
+  "timing": {
+   "duration_s": "3-9",
+   "pacing": "long tail of deceleration"
+  },
+  "easing": "Angle uses out.expo (or ease-in-out with long tail) solved so the final angle lands the target card.",
+  "motion_character": "Suspenseful, mechanical.",
+  "typography": null,
+  "camera_3d": "CSS 3D ring.",
+  "audio": "Ticking that slows with the spin, ding on stop (recommendation; source clips were not listened to)",
+  "suitable_for": "reveals, winners, random picks",
+  "unsuitable_for": "neutral lists",
+  "complexity": 2,
+  "requirements": "ring of cards",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SpinPick",
+   "props": {
+    "targetIndex": "int",
+    "turns": "number"
+   },
+   "build": [
+    "final = turns*360 + targetIndex*360/N; angle = tween(frame, s, d, 0, final, curve('out.expo')).",
+    "Blur by angular velocity."
+   ]
+  },
+  "variations": [
+   "scatter-to-ring gather first"
+  ],
+  "combines_with": [
+   "U-CAM-CYLINDER-CAROUSEL"
+  ],
+  "aliases": [
+   "4m4n5klk#0",
+   "dpja3yu9#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-ORBIT-SWARM",
+  "name": "Tiles orbit a centre, then collapse or keep tumbling",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "1g0d2v0b",
+    "t": [
+     0.0,
+     8.0
+    ],
+    "craft": 2,
+    "note": "Tumbling card swarm on a shared orbit"
+   },
+   {
+    "code": "s7tilswo",
+    "t": [
+     0.2,
+     2.8
+    ],
+    "craft": 2,
+    "note": "Orbiting clip ring collapses to a point"
+   }
+  ],
+  "genres": [
+   "3d-motion-product-viz",
+   "slideshow-photo-montage",
+   "saas-software-demo",
+   "social-creator"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "hook-opener",
+   "list-reveal"
+  ],
+  "tones": [
+   "calm",
+   "playful",
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "card-flip",
+   "continuous-loop",
+   "zoom-through"
+  ],
+  "communicates": "Lots of content circling one idea.",
+  "why_it_works": "Orbit around a central line or object establishes it as the hub; collapsing the ring to a point is a clean exit.",
+  "visual_elements": "Many tiles orbiting one axis, each optionally tumbling on its own axis; central text.",
+  "layout": "Centred hub.",
+  "sequence": [
+   "tiles fly in and orbit",
+   "orbit continues (tiles tumble)",
+   "camera pulls back fast so the ring shrinks to a point (exit)"
+  ],
+  "timing": {
+   "duration_s": "~4 per revolution; collapse 0.6",
+   "pacing": "loop or short sting"
+  },
+  "easing": "Orbit linear; collapse C.leave.",
+  "motion_character": "Loose, cyclonic.",
+  "typography": "Central text stays readable.",
+  "camera_3d": "3D orbit; per-tile rotation.",
+  "audio": "Swirl loop; suck-out on collapse (recommendation; source clips were not listened to)",
+  "suitable_for": "media reels, hub-of-content intros",
+  "unsuitable_for": "ordered lists",
+  "complexity": 3,
+  "requirements": "tiles",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "OrbitSwarm",
+   "props": {
+    "items": "nodes",
+    "radius": "px"
+   },
+   "build": [
+    "Positions on orbit with per-tile phase and tilt from rand(i).",
+    "Collapse: camera scale -> 0.05 with C.leave."
+   ]
+  },
+  "variations": [
+   "tumbling cyclone loop"
+  ],
+  "combines_with": [
+   "U-CAM-CYLINDER-CAROUSEL"
+  ],
+  "aliases": [
+   "1g0d2v0b#0",
+   "s7tilswo#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-TILTED-SCREEN-DRIFT",
+  "name": "Screenshot on a tilted 3D plane explored by a slow drifting camera",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "5x42zq19",
+    "t": [
+     2.9,
+     7.2
+    ],
+    "craft": 3,
+    "note": "Slow 3D drift of a UI plane through a fixed coloured beam"
+   },
+   {
+    "code": "5080r8ne",
+    "t": [
+     1.3,
+     4.6
+    ],
+    "craft": 3,
+    "note": "Shallow-focus diagonal pass over a tilted screenshot"
+   },
+   {
+    "code": "9p1zwgjj",
+    "t": [
+     0.1,
+     8.0
+    ],
+    "craft": 3,
+    "note": "Single screenshot cycles through corner-led 3D poses"
+   },
+   {
+    "code": "z3bupywr",
+    "t": [
+     0.3,
+     7.0
+    ],
+    "craft": 2,
+    "note": "Fast depth fly-in that hands off to a slow slider drift"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "app-demo",
+   "product-hero",
+   "comparison",
+   "title-card",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "corporate-clean",
+   "dramatic-cinematic",
+   "energetic",
+   "calm"
+  ],
+  "tags": [
+   "dolly-3d",
+   "parallax-layers",
+   "light-sweep",
+   "device-mockup-scroll",
+   "rack-focus",
+   "push-in"
+  ],
+  "communicates": "A premium look at the product interface.",
+  "why_it_works": "Perspective and shallow focus turn a flat screenshot into an object; slow continuous drift keeps it alive without demanding attention.",
+  "visual_elements": "UI screenshot slab, soft shadows, optional fixed coloured light beam behind.",
+  "layout": "Slab angled 15-35 degrees; diagonal compositions. Landscape preferred; portrait works with tall crops.",
+  "sequence": [
+   "slab arrives (fast fly-in from depth or fades in)",
+   "camera pushes close and glides diagonally",
+   "a focus band travels across the UI",
+   "pull back to the whole page or pose changes to lead with another corner"
+  ],
+  "timing": {
+   "duration_s": "3-6",
+   "pacing": "background-level continuous movement; moves of ~1-1.5 s if stepped"
+  },
+  "easing": "Arrival out.expo (~0.4 s), then C.drift or linear drift; pose changes inOut.cubic with no holds.",
+  "motion_character": "Calm, floating, premium.",
+  "typography": "UI text only; overlay headline separately.",
+  "camera_3d": "CSS 3D or R3F plane with Studio lighting; depth of field band.",
+  "audio": "Airy pad, soft whoosh on arrival (recommendation; source clips were not listened to)",
+  "suitable_for": "SaaS/web product showcases, landing page reveals",
+  "unsuitable_for": "reading UI detail",
+  "complexity": 3,
+  "requirements": "high-res screenshot",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "ScreenSlab",
+   "props": {
+    "src": "image",
+    "poses": "array of {rx, ry, rz, z, x, y}",
+    "focusBand": "bool"
+   },
+   "build": [
+    "Plane with perspective; tween between poses with C.drift.",
+    "Focus band: mask gradient blur that slides across.",
+    "Fixed light beam layer that does not move with camera (parallax contrast)."
+   ]
+  },
+  "variations": [
+   "corner-led pose cycle",
+   "fixed light beam behind",
+   "fast fly-in handing off to slow drift"
+  ],
+  "combines_with": [
+   "U-CAM-FOLLOW-UI-ACTION",
+   "U-CAM-FLAT-TO-PERSPECTIVE-SWING"
+  ],
+  "aliases": [
+   "5x42zq19#0",
+   "5080r8ne#0",
+   "z3bupywr#0",
+   "9p1zwgjj#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-FLAT-TO-PERSPECTIVE-SWING",
+  "name": "Flat layout swings into a perspective hero angle and keeps turning",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "97fa1k78",
+    "t": [
+     1.4,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Flat band tips into a 3D tilt and keeps drifting"
+   },
+   {
+    "code": "gm9tb0r0",
+    "t": [
+     7.5,
+     8.7
+    ],
+    "craft": 3,
+    "note": "Front view swings into a perspective hero angle"
+   },
+   {
+    "code": "29f6cnqo",
+    "t": [
+     2.6,
+     5.3
+    ],
+    "craft": 2,
+    "note": "Swoop through a finished list and leave it tilted"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "social-creator",
+   "personal-intro-portfolio",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "title-card",
+   "list-reveal",
+   "hook-opener",
+   "intro",
+   "section-transition"
+  ],
+  "tones": [
+   "energetic",
+   "retro-nostalgic",
+   "minimal-editorial",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "follow-through-overlap",
+   "card-flip",
+   "orbit-rotation",
+   "trail-motion-blur",
+   "glitch"
+  ],
+  "communicates": "It just became dimensional and important.",
+  "why_it_works": "Built flat, then tipped into 3D: the change of dimension signals a shift from information to showcase.",
+  "visual_elements": "Flat band, list or object that rotates into a steep diagonal perspective.",
+  "layout": "Start frontal; end three-quarter or steep diagonal.",
+  "sequence": [
+   "element builds flat",
+   "quick rotation into perspective (or swoop close along it with blur)",
+   "camera pushes close or the plane keeps slowly turning"
+  ],
+  "timing": {
+   "duration_s": "0.15-2.7",
+   "pacing": "fast tip, slow continuation"
+  },
+  "easing": "Tip out.expo or C.land (0.15-1.2 s), then linear drift.",
+  "motion_character": "Snap then float.",
+  "typography": "Main line rides the band into perspective.",
+  "camera_3d": "CSS 3D rotateX/rotateY.",
+  "audio": "Swoosh on the tip (recommendation; source clips were not listened to)",
+  "suitable_for": "headline bands, list finales, product hero angles",
+  "unsuitable_for": "text that must stay readable after the tip",
+  "complexity": 2,
+  "requirements": "CSS 3D",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PerspectiveTip",
+   "props": {
+    "toRot": "{x, y, z}",
+    "drift": "deg/s"
+   },
+   "build": [
+    "Tween rotation 0 -> toRot with C.land.",
+    "Continue rotation linearly by drift."
+   ]
+  },
+  "variations": [
+   "swoop through a finished list leaving it tilted"
+  ],
+  "combines_with": [
+   "U-CAM-TILTED-SCREEN-DRIFT",
+   "U-CAM-ANGLED-PLANE-TRACK"
+  ],
+  "aliases": [
+   "97fa1k78#2",
+   "gm9tb0r0#1",
+   "29f6cnqo#0"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-ROSTRUM-DOCUMENT",
+  "name": "Rostrum camera explores a printed page in slow stops",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "0g73mxs4",
+    "t": [
+     0.0,
+     4.3
+    ],
+    "craft": 3,
+    "note": "Tilted-page camera glide from face to headline"
+   },
+   {
+    "code": "942lvxw4",
+    "t": [
+     1.6,
+     8.27
+    ],
+    "craft": 3,
+    "note": "Camera roams a newspaper from story to story"
+   },
+   {
+    "code": "vl24lxux",
+    "t": [
+     0.0,
+     5.5
+    ],
+    "craft": 3,
+    "note": "Rostrum camera: eased rotate-and-slide stops over a printed document"
+   },
+   {
+    "code": "1gmd47dq",
+    "t": [
+     3.0,
+     3.7
+    ],
+    "craft": 2,
+    "note": "Defocus jump between regions of one printed page"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "educational-explainer",
+   "cinematic-narrative",
+   "social-creator",
+   "event-promo"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "intro",
+   "title-card",
+   "stat-highlight",
+   "feature-showcase"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "dramatic-cinematic",
+   "calm",
+   "urgent",
+   "playful"
+  ],
+  "tags": [
+   "dutch-roll",
+   "dolly-3d",
+   "tilt",
+   "pan",
+   "rack-focus",
+   "blur-transition"
+  ],
+  "communicates": "Evidence from the record.",
+  "why_it_works": "The documentary rostrum move (slide plus a few degrees of rotation, easing to near-stop) mimics a reader's eye over an archive and lends authority.",
+  "visual_elements": "Newspaper, document or page with photos and headlines; paper texture.",
+  "layout": "Tight crops on blocks of the page; slight dutch angles. Both aspects.",
+  "sequence": [
+   "start tight on a region (portrait, headline)",
+   "glide and rotate a few degrees to the next block",
+   "ease to near-stop",
+   "repeat; optionally defocus-jump between regions"
+  ],
+  "timing": {
+   "duration_s": "1.2-2 per move",
+   "pacing": "slow, reflective"
+  },
+  "easing": "inOut.sine / C.drift; rotation 2-8 degrees on same ease. Defocus jump: blur in/out ~0.3 s each.",
+  "motion_character": "Gentle, deliberate, never fully still (Ken Burns).",
+  "typography": "Highlight or circle key words after a stop.",
+  "camera_3d": "Optional low skim over the page in perspective.",
+  "audio": "Paper rustle, archival room tone (recommendation; source clips were not listened to)",
+  "suitable_for": "history, biographies, investigations, news",
+  "unsuitable_for": "modern product stories",
+  "complexity": 2,
+  "requirements": "a composed page",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "RostrumCam",
+   "props": {
+    "stops": "array of {x, y, scale, rot}"
+   },
+   "build": [
+    "camAt keys extended with rotation, ease C.drift.",
+    "Add a very slow continuous drift between keys so it never freezes."
+   ]
+  },
+  "variations": [
+   "defocus jump between regions",
+   "low perspective skim from face to headline"
+  ],
+  "combines_with": [
+   "U-CAM-FLAT-LAY-TOUR",
+   "U-CAM-HANDHELD-NOISE"
+  ],
+  "aliases": [
+   "0g73mxs4#0",
+   "942lvxw4#1",
+   "vl24lxux#0",
+   "1gmd47dq#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-FLAT-LAY-TOUR",
+  "name": "Overhead camera tours a desk of props, one beat per stop",
+  "family": "CAM",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "7ttpxiq2",
+    "t": [
+     0.5,
+     12.3
+    ],
+    "craft": 3,
+    "note": "Overhead flat-lay tour with copy printed on props"
+   },
+   {
+    "code": "gj27sj1h",
+    "t": [
+     0.3,
+     10.3
+    ],
+    "craft": 3,
+    "note": "Flat-lay desk tour with one event per stop"
+   },
+   {
+    "code": "jqtdwn0h",
+    "t": [
+     0.0,
+     6.53
+    ],
+    "craft": 3,
+    "note": "Rotating overhead flat-lay with type in the desk plane"
+   },
+   {
+    "code": "h3fqrj8y",
+    "t": [
+     0.3,
+     2.3
+    ],
+    "craft": 3,
+    "note": "Spotlit tabletop drift onto one object"
+   }
+  ],
+  "genres": [
+   "cinematic-narrative",
+   "history-documentary",
+   "logo-brand-ident",
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "intro",
+   "logo-reveal",
+   "product-hero"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "retro-nostalgic",
+   "playful",
+   "minimal-editorial",
+   "bold-loud"
+  ],
+  "tags": [
+   "parallax-layers",
+   "ease-out-entrance",
+   "pan",
+   "orbit-rotation",
+   "push-in"
+  ],
+  "communicates": "Pieces of a story laid out on a table.",
+  "why_it_works": "A top-down camera that glides and rolls feels tactile and curated; placing type on the props themselves makes words part of the world.",
+  "visual_elements": "Large desk or tabletop with themed props, paper, tools; hard spotlight optional.",
+  "layout": "Overhead; type in the desk plane rotating with props. Portrait suits overhead well.",
+  "sequence": [
+   "overhead wide or close on first prop",
+   "glide and roll 10-25 degrees to the next area",
+   "one event per stop (sticker lands, label appears, magnifier slides)",
+   "repeat; optional continuous slow rotation and zoom"
+  ],
+  "timing": {
+   "duration_s": "0.8-2 per glide, ~2-3 s per stop",
+   "pacing": "unhurried storytelling"
+  },
+  "easing": "C.heavy glides with overlapping roll; continuous variant C.drift.",
+  "motion_character": "Tactile, curated, overlapping.",
+  "typography": "Copy printed on props or in-plane, rotating with them.",
+  "camera_3d": "2D overhead with roll; drop shadows sell depth; spotlight via Environment.",
+  "audio": "Foley: paper, taps, slides (recommendation; source clips were not listened to)",
+  "suitable_for": "investigations, crafts, case files, product scatter",
+  "unsuitable_for": "abstract topics",
+  "complexity": 3,
+  "requirements": "prop cut-outs or 3D props",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "FlatLayTour",
+   "props": {
+    "stops": "array of {x, y, rot, scale, event}"
+   },
+   "build": [
+    "Desk world with props and in-plane text.",
+    "camAt keys with rotation; C.heavy.",
+    "Per-stop event fired at arrival frame.",
+    "Environment for key light and vignette."
+   ]
+  },
+  "variations": [
+   "continuous rotating overhead",
+   "spotlit drift settling on one object among copies"
+  ],
+  "combines_with": [
+   "U-CAM-ROSTRUM-DOCUMENT"
+  ],
+  "aliases": [
+   "7ttpxiq2#0",
+   "gj27sj1h#0",
+   "jqtdwn0h#0",
+   "h3fqrj8y#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-CAM-RACK-FOCUS-ARRIVAL",
+  "name": "Focus pulls in as the subject arrives",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "527mldth",
+    "t": [
+     0.2,
+     2.4
+    ],
+    "craft": 2,
+    "note": "Rack focus pulls a near-lens card stack into sharpness"
+   },
+   {
+    "code": "dt0bdlyd",
+    "t": [
+     0.4,
+     5.6
+    ],
+    "craft": 2,
+    "note": "Defocused orbit that resolves to a frontal sharp title"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "kinetic-typography",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "parallax-layers",
+   "orbit",
+   "rack-focus",
+   "blur-in"
+  ],
+  "communicates": "Now it's clear.",
+  "why_it_works": "Blur-to-sharp mimics a lens finding its subject; tying the snap to frontal alignment rewards waiting.",
+  "visual_elements": "Cards near the lens or a floating title; shallow depth of field.",
+  "layout": "Subject close to camera, headline above.",
+  "sequence": [
+   "subject enters close and blurred",
+   "camera orbits or holds",
+   "focus snaps or eases sharp as it reaches frontal"
+  ],
+  "timing": {
+   "duration_s": "0.2 snap to 1.5 ease; build up to 5",
+   "pacing": "resolve on the key word"
+  },
+  "easing": "Blur radius out.expo (snap) or C.drift (ease).",
+  "motion_character": "Optical.",
+  "typography": "Headline sharpens with the subject.",
+  "camera_3d": "Depth of field; slow orbit.",
+  "audio": "Soft whoosh resolving to a clean tone (recommendation; source clips were not listened to)",
+  "suitable_for": "title reveals, card stacks",
+  "unsuitable_for": "text-heavy frames",
+  "complexity": 1,
+  "requirements": "blur filter",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FocusArrive",
+   "props": {
+    "fromBlur": "px",
+    "at": "frame"
+   },
+   "build": [
+    "blur = tween(frame, at, d, fromBlur, 0, curve('out.expo')).",
+    "Combine with slow orbit rotation."
+   ]
+  },
+  "variations": [
+   "defocused orbit resolving frontal"
+  ],
+  "combines_with": [
+   "U-CAM-DEPTH-WAYPOINT-TOUR",
+   "U-CAM-CLOSE-TO-CONTEXT-PULLBACK"
+  ],
+  "aliases": [
+   "527mldth#0",
+   "dt0bdlyd#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-DEPTH-DEMOTE-PREVIOUS",
+  "name": "Previous scene recedes and blurs as the new element takes the foreground",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "tdrijyim",
+    "t": [
+     1.4,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Background recedes and blurs as a card takes the foreground"
+   },
+   {
+    "code": "7qfiqp3u",
+    "t": [
+     2.1,
+     6.8
+    ],
+    "craft": 2,
+    "note": "Locked object sinks into blurred foreground as the answer appears"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "product-ad",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "social-post",
+   "feature-showcase",
+   "title-card"
+  ],
+  "tones": [
+   "playful",
+   "bold-loud",
+   "dramatic-cinematic",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "scale-burst",
+   "rack-focus",
+   "tilt"
+  ],
+  "communicates": "That's settled; now this.",
+  "why_it_works": "Pushing the old content back in depth and focus keeps context while making the new element unmistakably primary.",
+  "visual_elements": "Existing scene; new card or label; optional lock or sticker badges.",
+  "layout": "Old content shrinks/slides low; new content takes centre or upper clear space.",
+  "sequence": [
+   "current scene resolves (e.g. a lock snaps on)",
+   "camera tilts or scene scales down and blurs",
+   "new card swings in large and sharp or label grows in the clear space"
+  ],
+  "timing": {
+   "duration_s": "0.6-0.9",
+   "pacing": "one beat"
+  },
+  "easing": "C.heavy; new element C.land with small overshoot.",
+  "motion_character": "Layered, overlapping.",
+  "typography": "New label grows in clear space.",
+  "camera_3d": "2.5D depth via scale and blur.",
+  "audio": "Whoosh-back, pop forward (recommendation; source clips were not listened to)",
+  "suitable_for": "problem then answer, step completion",
+  "unsuitable_for": "scenes where old and new must be compared side by side",
+  "complexity": 1,
+  "requirements": "two layers",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DemoteSwap",
+   "props": {
+    "backScale": "0.8",
+    "backBlur": "px"
+   },
+   "build": [
+    "Tween old layer scale and blur with C.heavy.",
+    "New layer enters with C.land at +react(1)."
+   ]
+  },
+  "variations": [
+   "tilt up so the old subject sinks into a blurred foreground"
+  ],
+  "combines_with": [
+   "U-CAM-RACK-FOCUS-ARRIVAL"
+  ],
+  "aliases": [
+   "tdrijyim#0",
+   "7qfiqp3u#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-HANDHELD-NOISE",
+  "name": "Handheld noise on the virtual camera",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "2nw9o4j7",
+    "t": [
+     0.4,
+     10.0
+    ],
+    "craft": 2,
+    "note": "Persistent handheld shake over a static split"
+   },
+   {
+    "code": "0o5gpn6f",
+    "t": [
+     0.0,
+     2.6
+    ],
+    "craft": 2,
+    "note": "Decaying hand-jitter on a photo push"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "comparison",
+   "feature-showcase",
+   "hook-opener",
+   "announcement",
+   "title-card"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "shake",
+   "push-in"
+  ],
+  "communicates": "Real, raw, in the moment.",
+  "why_it_works": "Small noisy offsets break the synthetic stillness of graphics; decaying it to zero gives a sense of settling.",
+  "visual_elements": "Any layout; small translation and rotation noise.",
+  "layout": "Overscan 3-5 percent to hide edges.",
+  "sequence": [
+   "layout enters",
+   "noise wiggle applied to the whole camera",
+   "optionally decays to stillness during a push-in"
+  ],
+  "timing": {
+   "duration_s": "~1 decay or persistent",
+   "pacing": "2-4 Hz, a few px"
+  },
+  "easing": "wiggle() with freq ~0.1-0.15 per frame, amplitude a few px; decay multiplier exp(-t/0.35 s).",
+  "motion_character": "Organic, unsettled.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "none needed (recommendation; source clips were not listened to)",
+  "suitable_for": "UGC feel, documentary, gritty edits",
+  "unsuitable_for": "clean premium tones",
+  "complexity": 1,
+  "requirements": "none",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HandheldWrap",
+   "props": {
+    "amp": "px",
+    "rotAmp": "deg",
+    "decay": "seconds | null"
+   },
+   "build": [
+    "offsets = wiggle(frame, {x: amp, y: amp, r: rotAmp}).",
+    "Multiply by decay envelope if set.",
+    "Scale up slightly to overscan."
+   ]
+  },
+  "variations": [
+   "decaying wobble on a photo push"
+  ],
+  "combines_with": [
+   "U-CAM-IMPACT-JOLT",
+   "U-CAM-ROSTRUM-DOCUMENT"
+  ],
+  "aliases": [
+   "2nw9o4j7#0",
+   "0o5gpn6f#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-IMPACT-JOLT",
+  "name": "Frame jolts and the shake dies away on impact",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "jgne3x3o",
+    "t": [
+     0.0,
+     1.2
+    ],
+    "craft": 2,
+    "note": "Bump-shake that decays as the card lands"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "intro",
+   "title-card"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "shake",
+   "scale-burst"
+  ],
+  "communicates": "That landed hard.",
+  "why_it_works": "A short exponentially decaying shake transfers the impact of an arrival to the whole frame.",
+  "visual_elements": "Card or object popping on.",
+  "layout": "Overscan to hide edges.",
+  "sequence": [
+   "element pops on",
+   "frame shakes strongly per frame",
+   "shake decays to zero in ~1 s"
+  ],
+  "timing": {
+   "duration_s": "~1.1",
+   "pacing": "on the hit"
+  },
+  "easing": "Random per-frame offsets (rand(seed+frame)) times exp decay.",
+  "motion_character": "Violent then calm.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Impact / bass hit synced to the first frame (recommendation; source clips were not listened to)",
+  "suitable_for": "stat hits, reveals, dramatic beats",
+  "unsuitable_for": "calm tones; overuse",
+  "complexity": 1,
+  "requirements": "none",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ImpactShake",
+   "props": {
+    "at": "frame",
+    "amp": "px",
+    "decayS": "seconds"
+   },
+   "build": [
+    "amp(t) = amp*exp(-t/decayS); x,y = (rand(f)-0.5)*2*amp(t)."
+   ]
+  },
+  "variations": [
+   "combine with a scale burst"
+  ],
+  "combines_with": [
+   "U-CAM-HANDHELD-NOISE",
+   "U-CAM-ZOOM-THROUGH-PORTAL"
+  ],
+  "aliases": [
+   "jgne3x3o#0"
+  ],
+  "basis": "measured",
+  "notes": "Timings are partly measured from motion strips; the rest estimated. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-CAM-STEPPED-PUNCH-ZOOM",
+  "name": "Zoom changes in hard single-frame jumps",
+  "family": "CAM",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ckvbhjfv",
+    "t": [
+     0.3,
+     1.3
+    ],
+    "craft": 2,
+    "note": "Stepped snap-zoom on a type plate"
+   },
+   {
+    "code": "fr1r7g3h",
+    "t": [
+     1.3,
+     1.8
+    ],
+    "craft": 2,
+    "note": "Pull-back then one-frame punch-in"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "dramatic-cinematic",
+   "bold-loud",
+   "energetic"
+  ],
+  "tags": [
+   "zoom-snap",
+   "anticipation",
+   "scale-burst"
+  ],
+  "communicates": "Emphasis, beat by beat.",
+  "why_it_works": "Removing in-betweens makes zoom feel like an edit, landing hard on rhythm; a tiny counter-move first adds anticipation.",
+  "visual_elements": "Type plate or settled lockup.",
+  "layout": "Centred.",
+  "sequence": [
+   "lockup settled",
+   "optional: eases slightly smaller (anticipation)",
+   "jumps to a larger scale in one frame",
+   "repeat steps tighter and further along the line, or freeze"
+  ],
+  "timing": {
+   "duration_s": "~0.25 between jumps",
+   "pacing": "on beats"
+  },
+  "easing": "Hold interpolation (step); anticipation C.wind ~0.3 s.",
+  "motion_character": "Percussive.",
+  "typography": "Type crop tightens each step.",
+  "camera_3d": null,
+  "audio": "Kick or snare per jump (recommendation; source clips were not listened to)",
+  "suitable_for": "hooks, music-driven type",
+  "unsuitable_for": "smooth premium edits",
+  "complexity": 1,
+  "requirements": "none",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "StepZoom",
+   "props": {
+    "steps": "array of {at, scale, x}"
+   },
+   "build": [
+    "Scale = last step with at <= frame (no interpolation).",
+    "Optional anticipate() before the first jump."
+   ]
+  },
+  "variations": [
+   "pull back then one-frame punch-in that freezes"
+  ],
+  "combines_with": [
+   "U-CAM-SNAP-CUT-TOUR",
+   "U-CAM-WHIP-HOP-TOUR"
+  ],
+  "aliases": [
+   "ckvbhjfv#0",
+   "fr1r7g3h#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings are estimated from contact sheets. Audio is a recommendation only.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ }
+]

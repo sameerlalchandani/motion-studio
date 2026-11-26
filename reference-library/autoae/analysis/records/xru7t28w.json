@@ -1,0 +1,72 @@
+{
+  "code": "xru7t28w",
+  "title": "Light Blade Image Slice to Reveal Hidden Picture",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.00 s) + 1 strip 0.9–2.1 s @15fps (19 frames)",
+  "content": {
+    "subject": "a full-frame image is cut by a thin light line and its pieces fall away to show the next image underneath",
+    "purpose": "punchy full-frame image-to-image transition",
+    "audience": "editors, social creators",
+    "genre": ["slideshow-photo-montage", "2d-motion-graphics"],
+    "use_case": ["section-transition"],
+    "tone": ["energetic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "full-frame images; diagonal cut lines run across the frame at shallow angles",
+    "palette_note": "placeholder images (blue then violet); the blade is a thin glowing line in the next image's colour",
+    "lighting": "glow on the blade line only",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "outgoing image > blade > incoming image"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "After a soft blur pulse on the first image, a thin bright line streaks diagonally across it. A slab below the line slides down and away, then the remaining wedge tips and falls off with blur, leaving the new image that was underneath.",
+    "techniques": ["reveal-by-shape-wipe", "trail-motion-blur", "physics-drop"],
+    "easing": "slab slides with ease-in like gravity; final wedge drops fast with rotation (measured on strip)",
+    "timing": "blur pulse ~0.45–0.6 s; blade streak 1.00–1.07 s; first slab slides 1.07–1.40 s; pause 1.40–1.67 s; second piece falls 1.70–2.07 s (measured, strip @15fps); hold 2.1–4.0 s",
+    "principles": "anticipation: blur pulse and blade before the break; overlap is avoided on purpose, the pause between pieces adds drama",
+    "relationships": "the incoming image is static underneath; only outgoing pieces move"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 1.0, "type": "split-panels", "duration": 1.07, "basis": "measured", "note": "image sliced by a light line, pieces fall away in two stages"}],
+    "rhythm": "calm, pulse, slice, pause, drop, calm"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "2D with slight rotation on falling pieces", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "first image"}, {"t": 1.0, "role": "reveal", "what": "blade cuts"}, {"t": 2.07, "role": "reveal", "what": "second image fully shown"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) outgoing image duplicated with polygon masks per piece, position/rotation keyframes with motion blur; thin solid with glow for the blade",
+    "remotion_approach": "two copies of the outgoing image with clip-path polygons; animate translate/rotate per piece with ease-in; blade as a rotated thin div with box-shadow, scaleX 0→1",
+    "assets_needed": "two images or clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Light-blade slice with staged falling pieces",
+      "technique_tags": ["split-panels", "reveal-by-shape-wipe", "physics-drop"],
+      "t_start": 1.0, "t_end": 2.07,
+      "what": "A thin glowing line cuts across the frame; the outgoing image breaks along it, one piece slides away, and after a short pause the last piece falls off to reveal the next image beneath.",
+      "why_it_works": "The blade gives the break a cause, and the pause between pieces makes the reveal feel deliberate rather than a generic wipe.",
+      "sequence": ["blade streaks across in ~2 frames", "piece 1 slides out along the cut", "short pause with the new image peeking through", "piece 2 tips and drops with blur"],
+      "timing_easing": "~1.07 s total; pieces ~0.35 s each with gravity ease-in; ~0.3 s pause (measured)",
+      "requirements": "two full-frame images",
+      "suitable_for": "chapter changes, before/after, beat drops",
+      "unsuitable_for": "calm or minimal edits",
+      "variations": "three cuts; blade colour from the next scene; pieces fly toward camera",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean staging with a good pause; simple shapes, nothing extra",
+  "notable": false
+}

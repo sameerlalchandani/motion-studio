@@ -1,0 +1,79 @@
+{
+  "code": "a1puftzi",
+  "title": "Zoom-Out Text Animation with 3 Footage Slots",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a headline types in small, grows to full size, then three tilted footage cards tumble in and line up over it",
+    "purpose": "headline followed by a three-clip proof strip",
+    "audience": "creators, editors",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "feature-showcase"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "headline centred; three cards in a row across the middle, partly covering it",
+    "palette_note": "near-black ground with violet corner gradients; white glowing headline; orange placeholder cards",
+    "lighting": "soft white glow on the type",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "footage row > headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "wide geometric sans, light-regular (est.)",
+    "weights_scale": "regular ~10% H at full size",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "scale-pop"],
+    "readability": "high until cards cover it"
+  },
+  "motion": {
+    "summary": "The headline types in small and glowing, then scales up to fill the width. Three cards tumble in with 3D tilts from different edges and settle in a row, still slightly skewed, with a gentle idle drift.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "collage-pop"],
+    "easing": "ease-out on scale-up; cards land with a short settle (est.)",
+    "timing": "type-on 0.6–1.4 s; scale-up 1.4–2.1 s; cards 3.2–5.3 s (flow peak ~4.2 s); hold with slight drift 5.3–10.0 s (from strip)",
+    "principles": "overlap: cards arrive staggered from different directions",
+    "relationships": "cards converge into a row over the headline, replacing it as the focus"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow type, quick scale, staggered card burst, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "cards rotated in 3D (Y/Z skew)", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof"],
+    "beats": [
+      {"t": 0.67, "role": "hook", "what": "headline types in"},
+      {"t": 4.67, "role": "proof", "what": "three footage cards line up"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator type-on + scale keys; 3D footage layers with rotation/position keys",
+    "remotion_approach": "slice text by characters; scale with spring; three cards with rotateY/rotateZ springing to small residual angles",
+    "assets_needed": "three short clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Tumbling cards land in a slightly skewed row over the title",
+      "technique_tags": ["collage-pop", "stagger-cascade"],
+      "t_start": 3.2, "t_end": 5.3,
+      "what": "Three cards fly in from different edges with heavy 3D tilt and land side by side, each keeping a small residual skew, covering the title behind.",
+      "why_it_works": "Residual skew keeps the row lively and hand-placed; landing over the title passes focus from claim to evidence.",
+      "sequence": ["title holds", "card 1 from left, card 2 from bottom, card 3 from right", "each rotates toward flat but stops ~10° short", "row holds with slight drift"],
+      "timing_easing": "~0.7 s each, ~0.4 s stagger, ease-out (est.)",
+      "requirements": "three clips or images",
+      "suitable_for": "proof strips, before-during-after, three examples",
+      "unsuitable_for": "precise grid layouts",
+      "variations": "vertical stack in portrait; cards flip to reveal",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the skewed row has energy; glowing type and covering the headline feel unconsidered",
+  "notable": false
+}

@@ -1,0 +1,76 @@
+{
+  "code": "w7y3q6hh",
+  "title": "Rotating Light Ball with Text Highlight",
+  "folder": "autoae-templates-10",
+  "variant_of": "08py7trp",
+  "variant_note": "structurally different",
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing ball orbits a single word and lights the letters nearest to it",
+    "purpose": "moody title where a moving light reveals the words",
+    "audience": "intros, event titles",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "intro"],
+    "tone": ["dramatic-cinematic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one centred line; the ball orbits on an ellipse around it",
+    "palette_note": "charcoal radial ground; golden yellow ball and type; unlit letters fall to dark olive",
+    "lighting": "the ball acts as a point light: letters near it are bright, far letters fade",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "lit letters > ball > unlit letters"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold sans, title case (est.)",
+    "weights_scale": "~6% W",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["other:proximity-light"],
+    "readability": "medium; parts of the word are always dim"
+  },
+  "motion": {
+    "summary": "A small glowing ball enters, circles the word on a tilted orbit, and the letters brighten and dim depending on how close it is. After one and a half orbits it streaks off with blur and the word fades with it.",
+    "techniques": ["orbit-rotation", "light-sweep", "trail-motion-blur"],
+    "easing": "steady orbit speed, accelerates on exit (est.)",
+    "timing": "hold empty 0.0–0.57 s (measured); ball enters ~0.6 s; orbit ~0.7–3.8 s; exit streak ~4.0–4.2 s (largest strip peak); empty 4.27–5.0 s (measured)",
+    "principles": "none dramatic; continuous cause-and-effect between light and letters",
+    "relationships": "letter brightness is a function of distance to the ball"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow continuous orbit, quick exit"},
+  "camera_3d": {"moves": ["static"], "perspective": "implied 3D orbit (ball passes in front of and behind the word, est.)", "parallax": "none", "lighting_materials": "point-light falloff on text"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 0.97, "role": "reveal", "what": "word lit by the ball"}, {"t": 4.13, "role": "ending", "what": "ball leaves, word fades"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ball on an orbit path; text animator with a range selector or light layer driving per-letter brightness",
+    "remotion_approach": "ball position from sin/cos of frame; per-letter opacity = f(distance between letter centre and ball); radial-gradient ball with blur on exit",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Orbiting light source drives per-letter brightness",
+      "technique_tags": ["orbit-rotation", "light-sweep"],
+      "t_start": 0.6, "t_end": 4.27,
+      "what": "A small glowing ball circles a word and each letter's brightness follows its distance from the ball, so a bright patch travels across and around the word.",
+      "why_it_works": "It reads as real light falling on type, which is moody and keeps a static word moving without moving the letters.",
+      "sequence": ["ball enters from a corner", "orbits on a tilted ellipse", "letters nearest the ball brighten", "ball streaks away and the word fades"],
+      "timing_easing": "~3 s orbit, linear; ~0.3 s exit (est.)",
+      "requirements": "short word, one light element",
+      "suitable_for": "moody intros, mystery titles, loops",
+      "unsuitable_for": "text that must be fully legible at all times",
+      "variations": "cursor or product as the light; multiple lights in colours",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple but intentional: the proximity-light link is a reusable idea; type is plain",
+  "notable": false
+}

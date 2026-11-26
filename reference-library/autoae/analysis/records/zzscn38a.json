@@ -1,0 +1,88 @@
+{
+  "code": "zzscn38a",
+  "title": "Liquid Logo Reveal Animation Flowing Water Circle with Main & Sub Text",
+  "folder": "autoae-templates-06",
+  "variant_of": "p81igziz",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a circular ring that fills with sloshing liquid over a logo, holds full, then drains back to reveal the logo",
+    "purpose": "loopable logo sting or loading-style badge with a two-line caption",
+    "audience": "brand and creator viewers",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; ring with logo inside in the upper-middle; two caption lines centred below",
+    "palette_note": "charcoal #141316 ground; dark grey ring track; neon magenta progress arc with glow; plum liquid; violet logo; white and magenta caption lines",
+    "lighting": "glow on the arc; a thin specular highlight on the liquid surface",
+    "depth": "layered-2.5d",
+    "texture": "glossy liquid surface",
+    "hierarchy": "ring + liquid > logo > two caption lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean sans, regular (est.)",
+    "weights_scale": "two lines ~2.5% W; second line in accent colour",
+    "placement": "centred under the ring",
+    "line_breaks": "2 lines",
+    "kinetic": ["static"],
+    "readability": "medium; static but small"
+  },
+  "motion": {
+    "summary": "A magenta arc sweeps clockwise around the ring while liquid rises inside with a tilted, wavy surface, swallowing the logo. It holds full for a moment, then the arc unwinds and the liquid drains, revealing the logo again so the clip loops.",
+    "techniques": ["liquid-blob", "path-draw-stroke", "glow-pulse", "continuous-loop"],
+    "easing": "arc and fill ease-in-out; surface sloshes with a slow sine wave (est.)",
+    "timing": "fill 0.1–3.0 s; full hold ~3.0–4.5 s (measured hold 2.27–5.2 s overlaps); drain 4.5–7.8 s; empty at ~7.97 s (estimated from sheet)",
+    "principles": "follow-through: the surface keeps sloshing as the level settles",
+    "relationships": "arc progress and liquid level are tied; the arc leads, the liquid lags slightly"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "symmetrical fill, hold, drain: a breath-like loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "glossy liquid with a highlight streak"
+  },
+  "graphics": ["logo", "progress-ring"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 2.6, "role": "emphasis", "what": "liquid fills the ring, logo hidden"},
+      {"t": 7.9, "role": "loop", "what": "drained, logo back, ready to loop"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) wave-warp on a solid masked by a circle, position Y keyframed; trim paths on a ring stroke; glow effect",
+    "remotion_approach": "SVG clipPath circle; liquid = path with sine-wave top edge whose phase advances per frame and whose level interpolates; ring stroke dashoffset tied to the same progress",
+    "assets_needed": "logo SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Ring progress with liquid fill that hides then returns the mark",
+      "technique_tags": ["liquid-blob", "path-draw-stroke"],
+      "t_start": 0.1, "t_end": 7.9,
+      "what": "A ring fills clockwise while liquid rises inside it with a wavy, tilted surface, covering the logo. Then both reverse and the logo reappears.",
+      "why_it_works": "Tying a progress arc to a fill level gives two readings of the same value, and the reverse makes a seamless loop for loaders or idle screens.",
+      "sequence": ["empty ring, logo visible", "arc sweeps while liquid rises", "full hold with sloshing surface", "arc unwinds, liquid drains, logo returns"],
+      "timing_easing": "~3 s fill, ~1.5 s hold, ~3 s drain, ease-in-out (est.)",
+      "requirements": "a round badge area and a simple mark",
+      "suitable_for": "loaders, logo idles, percentage reveals, water/fluid brands",
+      "unsuitable_for": "detailed logos that need to be seen at the start",
+      "variations": "stop at a percentage with a counter; liquid colour shifts as it fills",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice liquid surface and a clean loop; neon magenta glow and placeholder captions feel stock",
+  "notable": false
+}

@@ -1,0 +1,85 @@
+{
+  "code": "31lhbacs",
+  "title": "Cinematic 3D Gallery Showcase for 3 Items",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.30 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three illustrated posters hung on a dark 3D wall; the camera flies to each in turn, then pulls back to all three",
+    "purpose": "present three items, eras or places as a gallery",
+    "audience": "history, economics and documentary explainers",
+    "genre": ["history-documentary", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "list-reveal", "comparison"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; three portrait frames arranged in a triangle on a wall; each fills ~60% of frame when visited",
+    "palette_note": "near-black wall with warm rust-orange falloff, illustrations in amber, orange and red silhouette style",
+    "lighting": "warm spotlight pools on the wall; frames slightly self-lit",
+    "depth": "true-3d",
+    "texture": "faint grid on the wall",
+    "hierarchy": "current frame > other frames"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Opens on the full trio, then the camera flies in to frame one poster, slides and turns to the next with perspective swing, visits the third, and pulls back to the starting wide.",
+    "techniques": ["ease-out-entrance", "parallax-layers"],
+    "easing": "ease-in-out camera legs, each ~0.8–1.2 s (strip humps ~0.5, 1.6, 3.2 s) (est.)",
+    "timing": "fly-in 0.1–0.9 s; poster 1 held ~1.4–2.1 s; move to poster 2 ~2.3–2.9 s; pull back 3.3–3.8 s; wide hold to 4.3 s (estimated)",
+    "principles": "anticipation: slight drift before each leg; follow-through: frames swing in perspective as the camera arcs",
+    "relationships": "camera orbits slightly so frames turn toward the lens as they're visited"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "wide, three quick stops, wide; loopable"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "orbit", "pull-out"],
+    "perspective": "3D perspective camera on a flat wall",
+    "parallax": "frames separated slightly from the wall (est.)",
+    "lighting_materials": "matte wall, poster cards with soft shadows"
+  },
+  "graphics": ["photo-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "loop"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "all three visible"}, {"t": 1.5, "role": "comparison", "what": "first item framed"}, {"t": 3.8, "role": "loop", "what": "back to the wide"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with a camera on a path, depth of field off, point-of-interest keyframes per frame",
+    "remotion_approach": "CSS 3D scene (perspective on parent) or R3F planes; camera keyframes interpolated between frame poses",
+    "assets_needed": "three illustrations",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Gallery wall tour: wide, visit each frame, back to wide",
+      "technique_tags": ["dolly-3d", "orbit"],
+      "t_start": 0.1, "t_end": 3.8,
+      "what": "Frames on a 3D wall are shown together, then a camera flies to each in turn with a slight orbit and returns to the wide.",
+      "why_it_works": "The wide-close-wide loop gives context, detail and comparison in a few seconds and loops cleanly.",
+      "sequence": ["wide on all frames", "fly to frame 1", "arc to frame 2", "arc to frame 3", "pull back to wide"],
+      "timing_easing": "~0.8–1.2 s per leg, ease-in-out (est.)",
+      "requirements": "3D or CSS-3D scene, 3–5 images",
+      "suitable_for": "comparisons of eras, countries, products; portfolios",
+      "unsuitable_for": "text-heavy explanation",
+      "variations": "labels slide in at each stop; frames on a curved wall",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric warm lighting and smooth camera; short holds and no labels limit usefulness",
+  "notable": false
+}

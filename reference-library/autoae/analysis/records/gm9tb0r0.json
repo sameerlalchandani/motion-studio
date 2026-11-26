@@ -1,0 +1,93 @@
+{
+  "code": "gm9tb0r0",
+  "title": "Retro Tabbed Folder Interface",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.83 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a paper index-card box with coloured tab dividers; the camera pushes in, the dividers rise to expose their tabs, it pulls back, then tilts into a perspective view",
+    "purpose": "present categories or sections as physical folder tabs",
+    "audience": "brands, agencies, portfolio/menu content",
+    "genre": ["2d-motion-graphics", "personal-intro-portfolio"],
+    "use_case": ["list-reveal", "section-transition", "title-card"],
+    "tone": ["retro-nostalgic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; one card centred, tabs staggered left to right along the top edge",
+    "palette_note": "charcoal ground; kraft-paper card; dividers in olive, mustard, crimson and off-white; small dark labels on tabs",
+    "lighting": "soft drop shadows between dividers",
+    "depth": "layered-2.5d",
+    "texture": "paper grain and mottling",
+    "hierarchy": "stacked tabs > card body"
+  },
+  "typography": {"present": true, "faces": "small humanist sans on tabs (est.)", "weights_scale": "~1–1.5% W", "placement": "on each tab", "line_breaks": "one word per tab", "kinetic": ["static"], "readability": "medium"},
+  "motion": {
+    "summary": "A small card box scales up toward camera, then the dividers inside slide upward one after another so their colour bands stack and fill the upper frame. The view pulls back to a small card again, and finally the box swings into a 3D perspective tilt and settles close-up.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "card-flip"],
+    "easing": "soft ease-in-out on the camera moves; dividers ease-out (est.)",
+    "timing": "push-in 0.3–1.4 s (peak ~0.6 s); dividers rise 2.0–4.3 s (strongest ~3.0 s); hold 4.3–5.8 s; pull-back 5.8–7.2 s; 3D tilt and push 7.5–8.7 s (peak ~8.2 s); settle to 10.9 s (hold 9.23–10.87 measured)",
+    "principles": "overlap: dividers rise in cascade; follow-through: slow settle after the tilt",
+    "relationships": "dividers rise in back-to-front order so later tabs stack lower"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 7.5, "type": "rotate-3d-cube", "duration": 1.2, "basis": "estimated", "note": "flat front view swings into a perspective three-quarter view"}
+    ],
+    "rhythm": "slow, deliberate; three camera phases with holds between"
+  },
+  "camera_3d": {"moves": ["push-in", "pull-out", "orbit"], "perspective": "orthographic then perspective tilt", "parallax": "dividers separate slightly in the tilt", "lighting_materials": "paper with soft shadows"},
+  "graphics": ["ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "card box up close"},
+      {"t": 4.3, "role": "reveal", "what": "all category tabs visible"},
+      {"t": 8.7, "role": "ending", "what": "perspective hero view"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers for each divider with Y position keys, 3D camera push/pull and orbit, paper textures",
+    "remotion_approach": "dividers as absolutely positioned divs with tab notches (clip-path), staggered translateY; stage wrapper with perspective and rotateX/rotateY interpolation",
+    "assets_needed": "paper texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Index-tab dividers rise to reveal categories",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 2.0, "t_end": 4.3,
+      "what": "Coloured dividers with offset tabs slide up out of a card box one after another, each tab label becoming a category.",
+      "why_it_works": "A tactile, familiar filing metaphor for sections or services; staggered tab positions give natural left-to-right reading order.",
+      "sequence": ["box in close", "back divider rises", "next rises lower", "and so on until 4–5 colour bands stack"],
+      "timing_easing": "~0.5 s per divider, overlapping, ease-out (est.)",
+      "requirements": "3–6 categories with short names",
+      "suitable_for": "service menus, portfolio sections, chapter lists",
+      "unsuitable_for": "long labels",
+      "variations": "tap one tab to pull its card fully out; tabs as browser tabs",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Front view swings into a perspective hero angle",
+      "technique_tags": ["card-flip", "orbit-rotation"],
+      "t_start": 7.5, "t_end": 8.7,
+      "what": "After flat front views, the object rotates into a three-quarter perspective and the camera pushes close.",
+      "why_it_works": "Saving the 3D angle for the end turns a flat graphic into an object, giving the outro a lift.",
+      "sequence": ["small flat object", "rotates on X and Y", "push-in to fill the frame", "slow settle"],
+      "timing_easing": "~1.2 s ease-in-out (est.)",
+      "requirements": "a 3D-capable layout",
+      "suitable_for": "end cards, product-like UI objects",
+      "unsuitable_for": "text-heavy cards",
+      "variations": "rotate the other way; swing while the tabs rise",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "charming tactile concept and nice muted palette; the pacing is slow and the camera moves repeat",
+  "notable": false
+}

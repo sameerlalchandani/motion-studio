@@ -1,0 +1,104 @@
+{
+  "code": "9p1ytxvm",
+  "title": "5 Text Boxes with Animated Position Changes",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.00 s) + motion strip + 1 strip 1.0–2.0 s @15fps (16 frames)",
+  "content": {
+    "subject": "five coloured label pills reshuffle: a row parts to open a slot, the top pill drops into it, the order swaps, then they scatter into a five-point formation",
+    "purpose": "show reordering, prioritising or regrouping of five items",
+    "audience": "explainer, business and creator viewers",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["list-reveal", "process-steps", "comparison"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one pill above a row of four; then a single row of five; then a quincunx (four corners plus centre)",
+    "palette_note": "deep indigo grid ground; pills in saturated yellow, violet, green and pink with matching glow; white caps text",
+    "lighting": "soft glow per pill",
+    "depth": "flat-2d",
+    "texture": "faint grid",
+    "hierarchy": "yellow pill (the key item) > others"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold caps (est.)",
+    "weights_scale": "~1.5% H inside pills",
+    "placement": "centred in pills",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop", "swap-replace"],
+    "readability": "medium; small but held"
+  },
+  "motion": {
+    "summary": "The key pill pops in above, then four pills grow into a row below. The middle of the row parts to open a gap and the key pill drops into it. The row then reorders, sliding the key pill into second place, and finally all five scatter outward into a four-corners-plus-centre layout with the key pill in the middle.",
+    "techniques": ["scale-burst", "ease-out-entrance", "other:layout-reflow"],
+    "easing": "smooth ease-in-out slides; gap opens before the drop (measured from strip)",
+    "timing": "key pill 0.1–0.4 s; row 0.4–1.0 s; gap opens 1.07–1.33 s; key pill drops 1.6–1.93 s and sits in row by 2.0 s (measured from strip); reorder ~2.3–3.0 s; holds 2.0–2.57, 3.0–4.03 s (measured); scatter to formation 4.1–4.6 s; hold 4.53–5.03 s (measured)",
+    "principles": "anticipation: the gap opens before the drop; overlap: neighbours move as the key pill lands",
+    "relationships": "every move is a layout change, never an entrance or exit: the same five objects keep being rearranged"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three distinct reflows with short holds between"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "key item above a row of four"},
+      {"t": 2.0, "role": "explanation", "what": "key item slots into the row"},
+      {"t": 4.6, "role": "payoff", "what": "key item at the centre of the final formation"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer pills with position keyframes per state; easy-ease between layouts",
+    "remotion_approach": "define 4 layout states as arrays of {x,y}; interpolate each pill between states with Easing.inOut; FLIP-style layout tweening",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Row parts to open a slot, the key item drops in",
+      "technique_tags": ["other:layout-reflow", "ease-out-entrance"],
+      "t_start": 1.07, "t_end": 2.0,
+      "what": "Items in a row slide apart from the middle to make an empty gap; a beat later, a held item from above drops into the gap and the row closes around it.",
+      "why_it_works": "The gap is anticipation made visible: the viewer predicts where the item goes, then gets the satisfaction of seeing it land.",
+      "sequence": ["key item held above row", "middle neighbours slide apart", "short pause with visible gap", "key item drops in", "neighbours tighten"],
+      "timing_easing": "gap ~0.25 s, pause ~0.25 s, drop ~0.35 s, ease-in-out (measured from strip)",
+      "requirements": "a row of 3+ items and one held item",
+      "suitable_for": "insertions, 'missing piece', prioritising",
+      "unsuitable_for": "static lists",
+      "variations": "item drops from below; gap opens at the front for 'number one'",
+      "basis": "measured"
+    },
+    {
+      "family": "COMP",
+      "name": "Same set of items tweened through several layouts",
+      "technique_tags": ["other:layout-reflow", "stagger-cascade"],
+      "t_start": 2.3, "t_end": 4.6,
+      "what": "The same labelled objects move from a row into a new order and then into a two-dimensional formation, never leaving the screen.",
+      "why_it_works": "Persistent objects let the viewer track identity, so the change of structure carries the meaning (ranking, grouping, centrality).",
+      "sequence": ["row in initial order", "two items swap places", "hold", "all scatter outward into a formation with the key item at centre"],
+      "timing_easing": "~0.5–0.7 s per reflow, ease-in-out (est.)",
+      "requirements": "3–7 short labels",
+      "suitable_for": "rankings, clustering, org changes, priority shifts",
+      "unsuitable_for": "long text labels",
+      "variations": "pills orbit then settle; groups colour-match after regrouping",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple shapes, but the layout-as-meaning idea and the slot-opening anticipation are well executed",
+  "notable": false
+}

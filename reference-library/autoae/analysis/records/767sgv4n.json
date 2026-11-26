@@ -1,0 +1,108 @@
+{
+  "code": "767sgv4n",
+  "title": "Luminous Geometric Transition Dynamic & Tech-Savvy Effect",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five short text slots, each framed by a glowing neon outline shape that draws, rotates or shrinks between beats",
+    "purpose": "neon-styled title sequence or list of short points",
+    "audience": "tech, gaming and creator social viewers",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "list-reveal", "section-transition"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one framed label centred per beat; final beat surrounded by a lattice of long neon lines crossing the frame",
+    "palette_note": "black ground; yellow-to-orange gradient ring for the first beat, cyan/teal neon for the rest; label text white, one beat yellow",
+    "lighting": "strong neon glow on outlines, soft halo on text",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "framed label is the only focus"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded grotesk sans (est.)",
+    "weights_scale": "bold ~5% H, scaled up to ~12% H on the zoomed beat",
+    "placement": "centred inside the shape",
+    "line_breaks": "1–2 words",
+    "kinetic": ["scale-pop", "swap-replace"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A gradient ring draws itself around the first label, then the whole badge shrinks to a dot. Later beats use rounded neon rectangles that tilt in, overshoot large then shrink to rest, and finally a set of neon lines sweep in from the edges to form a cage around the last label before sliding off.",
+    "techniques": ["path-draw-stroke", "scale-burst", "glow-pulse", "spring-overshoot", "light-sweep"],
+    "easing": "draw-on ease-out; rectangle beats arrive with overshoot (large then settle); line sweeps ease-in-out (est.)",
+    "timing": "ring draws 0.1–0.8 s, shrinks out 1.3–2.2 s; cut 3.2 s; tilt beat 3.3–3.9 s; cut 4.67 s; zoomed label settles 4.8–5.3 s; lines sweep in 6.5–7.3 s, hold, sweep out 9.0–9.6 s (shots measured, rest from sheet)",
+    "principles": "overshoot on the zoomed rectangle; follow-through as lines drift after entering",
+    "relationships": "outline shapes are parented to their label; the line lattice moves independently around a static label"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.6, "type": "zoom-through", "duration": 0.6, "basis": "estimated", "note": "badge shrinks to a dot, clearing the frame"},
+      {"t": 3.2, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 4.67, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "about 1.5–2 s per label; busier finale with the line lattice"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "neon glow only"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["hook", "explanation", "ending"],
+    "beats": [
+      {"t": 0.67, "role": "hook", "what": "ring draws around first label"},
+      {"t": 4.77, "role": "emphasis", "what": "yellow label zooms in large"},
+      {"t": 7.33, "role": "ending", "what": "line lattice frames final label"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with Trim Paths and gradient stroke, Glow/Deep Glow, scale and rotation keyframes",
+    "remotion_approach": "SVG circle/rect with strokeDashoffset and filter glow; spring scale; lines as rotated divs translating across with interpolate",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Neon line lattice sweeps in to cage a label",
+      "technique_tags": ["light-sweep", "glow-pulse"],
+      "t_start": 6.5, "t_end": 9.6,
+      "what": "Five or six long glowing lines slide in from different edges at different angles and lock into a loose lattice around a framed label, then slide back out.",
+      "why_it_works": "Fills the frame with energy without touching the text; the crossing angles make a static label feel dynamic.",
+      "sequence": ["first line slides in", "more lines enter from other edges, staggered", "lattice holds and drifts slightly", "lines exit in reverse"],
+      "timing_easing": "~0.8 s in, ~2 s hold, ~0.6 s out; ease-in-out (est.)",
+      "requirements": "a central label, one neon accent colour",
+      "suitable_for": "finales, gaming/tech titles, section breaks",
+      "unsuitable_for": "calm or premium editorial looks",
+      "variations": "lines in brand colours; lines leave trails; lattice snaps into a frame",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Draw-on ring badge that collapses to a dot",
+      "technique_tags": ["path-draw-stroke", "scale-burst"],
+      "t_start": 0.1, "t_end": 2.2,
+      "what": "A gradient ring draws around a label to form a badge, holds, then the badge scales down to a point and vanishes.",
+      "why_it_works": "Drawing the frame focuses attention; collapsing to a point gives a clean exit with no cut.",
+      "sequence": ["ring stroke draws clockwise", "label fades in inside", "hold ~0.6 s", "badge scales to ~5% and fades"],
+      "timing_easing": "draw ~0.7 s ease-out; collapse ~0.8 s ease-in (est.)",
+      "requirements": "short label",
+      "suitable_for": "intros, numbered points",
+      "unsuitable_for": "long text",
+      "variations": "square frame; collapse into the next shape",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic neon look, but the beats don't connect (two hard cuts) and glow is heavy",
+  "notable": false
+}

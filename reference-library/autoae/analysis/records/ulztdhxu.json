@@ -1,0 +1,107 @@
+{
+  "code": "ulztdhxu",
+  "title": "SaaS Launch Video Collaborative Avatar Storyteller",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.00 s) + motion strip + 1 strip 1.8–4.6 s @6fps (17 frames)",
+  "content": {
+    "subject": "a thick violet ribbon carrying avatar bubbles snakes across white, straightens into a stub, then flares into a horn shape that holds the brand name",
+    "purpose": "collaboration-themed brand reveal: people ride one shared path into the product name",
+    "audience": "collaboration and creator-tool SaaS audiences",
+    "genre": ["saas-software-demo", "logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro", "outro-cta"],
+    "tone": ["playful", "warm-friendly", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; one wide stroke fills the frame as an S-wave with words placed in its bends; later the stroke enters from the left and flares to the right edge, wordmark centred in the bell",
+    "palette_note": "pure white ground, one saturated violet; avatars in circular white-ringed badges; violet then white type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "ribbon > wordmark > avatars > small words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Poppins-like) (est.)",
+    "weights_scale": "small words ~4% H bold violet; wordmark ~8% H bold white",
+    "placement": "small words in the wave's negative space; wordmark inside the ribbon bell",
+    "line_breaks": "one word at a time",
+    "kinetic": ["word-by-word", "letter-stagger", "blur-in"],
+    "readability": "high; words short, wordmark holds 2 s"
+  },
+  "motion": {
+    "summary": "A fat violet ribbon whips across the frame as an S-wave, with avatar badges riding its crests and three words popping into its bends. The tail retracts until the ribbon is a short straight stub, then its right end flares open like a trumpet bell while the wordmark letters fade in inside it.",
+    "techniques": ["ribbon-flow", "path-draw-stroke", "shape-morph", "stagger-cascade"],
+    "easing": "fluid ease-in-out on the wave; slow ease-out on the flare (strip)",
+    "timing": "ribbon wave and avatars 0.2–1.9 s (big motion peak ~1.3 s); retract to stub 1.9–3.3 s; stub holds ~3.0–3.5 s; flare grows 3.6–4.5 s; letters 4.1–5.0 s; hold 5.03–7.03 s (measured on strip/CSV holds)",
+    "principles": "follow-through: the stroke tail keeps sliding after the head stops; overlap: avatars and words arrive while the ribbon is still moving",
+    "relationships": "avatars are attached to the path; words sit in the space the curve leaves"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.6, "type": "morph", "duration": 0.9, "basis": "measured", "note": "the stroke itself becomes the logo container by flaring its end"}
+    ],
+    "rhythm": "energetic wave, a calm beat on the stub, a confident flare and hold"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "first word with an avatar on the ribbon"},
+      {"t": 1.3, "role": "setup", "what": "'together' beat with more avatars"},
+      {"t": 4.5, "role": "reveal", "what": "ribbon flares into the wordmark"},
+      {"t": 6.0, "role": "ending", "what": "hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one thick stroked path with trim paths and taper end width, avatar layers attached via path position expression, path keyframes for the wave and straightening",
+    "remotion_approach": "SVG path built from an animated bezier; head/tail via strokeDasharray; flare by drawing the end as a filled polygon whose end height interpolates; avatars placed with getPointAtLength",
+    "assets_needed": "avatar set",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Ribbon flares into a bell that holds the wordmark",
+      "technique_tags": ["shape-morph", "path-draw-stroke"],
+      "t_start": 1.9, "t_end": 5.0,
+      "what": "A wide brush-like stroke retracts to a short straight stub, pauses, then its leading end opens into a widening horn that becomes the container for the brand name.",
+      "why_it_works": "The pause on the stub sets up the flare as a release; the shape that carried the story literally opens up to present the brand.",
+      "sequence": ["tail trims from the left", "curve straightens to a short bar", "hold ~0.4 s", "right end height grows on a concave taper and extends right", "letters fade in left to right inside the bell"],
+      "timing_easing": "retract ~1.4 s; flare ~0.9 s ease-out (strip measured)",
+      "requirements": "one bold stroke shape, wordmark",
+      "suitable_for": "logo reveals, 'everything leads to' endings",
+      "unsuitable_for": "busy multi-element scenes",
+      "variations": "flare opens upward like a speech bubble; bell reveals a product shot",
+      "basis": "measured"
+    },
+    {
+      "family": "OBJ",
+      "name": "Avatars ride the crests of a moving ribbon",
+      "technique_tags": ["ribbon-flow", "stagger-cascade"],
+      "t_start": 0.2, "t_end": 1.9,
+      "what": "Circular avatar badges are pinned to a thick undulating stroke and travel with it as it sweeps across the frame; short words appear in the negative space of each bend.",
+      "why_it_works": "Shows 'people together on one path' in a single moving shape, and the words read as stops on the journey.",
+      "sequence": ["ribbon head enters with first avatar", "wave sweeps, more avatars ride along", "words pop into bends", "ribbon exits leaving a stub"],
+      "timing_easing": "~1.7 s, fluid ease-in-out (est.)",
+      "requirements": "avatar set, bold stroke",
+      "suitable_for": "community, collaboration, user-count stories",
+      "unsuitable_for": "formal corporate pieces",
+      "variations": "logos instead of avatars for integrations",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "one-colour, one-shape idea carried all the way to the logo; fluid and intentional. Avatars are generic emoji-style and the start is a bit busy",
+  "notable": true
+}

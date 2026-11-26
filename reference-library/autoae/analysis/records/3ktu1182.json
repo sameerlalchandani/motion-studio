@@ -1,0 +1,89 @@
+{
+  "code": "3ktu1182",
+  "title": "Mac Folder Animation with Storage Alert",
+  "folder": "autoae-templates-07",
+  "variant_of": "oom9qrzi",
+  "variant_note": "structurally different",
+  "sampling": "sheet 15 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a desktop-style folder list that keeps stacking upward, a cursor dragging a document onto one folder, then a 'disk almost full' system alert popping over the list",
+    "purpose": "relatable 'too much stuff' metaphor (overload, clutter) using desktop UI",
+    "audience": "creators, productivity and tech viewers",
+    "genre": ["ui-ux-walkthrough", "social-creator"],
+    "use_case": ["hook-opener", "app-demo"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; narrow left-aligned list of folder rows in the middle band, older rows fading toward the top; alert card centred over the list",
+    "palette_note": "white ground, light-blue folder icons, dark grey labels, selection blue for the target row, white alert with a yellow warning triangle",
+    "lighting": "soft shadow under the alert card",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "alert > dragged file + selected row > list"
+  },
+  "typography": {
+    "present": true,
+    "faces": "system sans (SF-like, est.)",
+    "weights_scale": "row labels ~2% W; alert title ~2.5% W",
+    "placement": "inside UI rows and alert",
+    "line_breaks": "1 line per row; alert 2 lines",
+    "kinetic": ["blur-in", "kinetic-stack"],
+    "readability": "low-medium: UI-scale type"
+  },
+  "motion": {
+    "summary": "Folder rows pop in from the bottom with blur and push the list upward, the top rows fading out as it grows. A cursor drags a document onto a folder, which highlights, and new rows keep arriving until a system alert drops in with a blur-in, the list still creeping behind it.",
+    "techniques": ["stagger-cascade", "cursor-click-sim", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "ease-out blur entries for rows; alert drops with a soft settle (est.)",
+    "timing": "rows stack 0.3–1.4 s (flow peak ~0.5 s); drag 1.6–2.5 s; list growth continues; alert enters 2.7–3.1 s (flow peak ~3.0 s on strip); slow creep to 5.0 s; hold 4.47–5.03 s (measured)",
+    "principles": "accumulation: the list never stops growing, building pressure until the alert",
+    "relationships": "each new row pushes all older rows up (stack), top rows fade like overflow"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "continuous build, one alert beat"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["notification", "icons", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "problem"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "folders pile up"},
+      {"t": 2.0, "role": "setup", "what": "file dragged into a folder"},
+      {"t": 3.0, "role": "problem", "what": "storage-full alert"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text + icon rows in a precomp with a repeater-like stack, fade gradient mask at top, cursor PNG drag, alert shape card with blur keys",
+    "remotion_approach": "rows array where row i appears at t_i, list translateY = -rowHeight * visibleCount; mask-image linear-gradient at the top; alert spring scale + blur→0",
+    "assets_needed": "folder icon, cursor, warning icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Endlessly stacking list that ends in a system alert",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.3, "t_end": 3.1,
+      "what": "Items keep stacking from the bottom of a list, older ones fading off the top, until a system alert interrupts with the consequence.",
+      "why_it_works": "Accumulation builds a sense of overload, and a familiar OS alert is an instantly understood punchline.",
+      "sequence": ["first rows pop in", "each new row pushes the list up", "top rows fade into a gradient", "user action (drag) adds more", "alert drops over everything"],
+      "timing_easing": "rows ~0.15–0.3 s apart, ease-out blur; alert ~0.4 s (est.)",
+      "requirements": "list item template, an alert card",
+      "suitable_for": "overload/clutter hooks, 'too many tabs/apps/tasks', burnout",
+      "unsuitable_for": "positive or premium brand messages",
+      "variations": "browser tabs shrinking; notification flood; inbox counter climbing",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "relatable metaphor with faithful UI styling, but the list is tiny in the frame and the ending stops rather than resolves",
+  "notable": false
+}

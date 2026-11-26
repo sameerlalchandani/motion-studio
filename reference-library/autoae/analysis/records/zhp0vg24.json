@@ -1,0 +1,89 @@
+{
+  "code": "zhp0vg24",
+  "title": "6-Logo Dynamic Drop Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a person holds a plank overhead while logo tiles rain down and pile up on it, the plank tilting under each landing",
+    "purpose": "playful 'carrying all these brands/tools' gag for a creator",
+    "audience": "YouTube creators' viewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "cut-out person bottom-centre, plank across upper-middle; pile of rounded tiles grows above it; final push-in frames the pile",
+    "palette_note": "dark navy-violet ground with faint grid; person photo in muted blues; white plank; tiles carry colour",
+    "lighting": "flat; photo cut-out lighting",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "tile pile > person"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Tiles fall one after another onto the plank; each landing tips the plank and the person sways to rebalance. Later tiles bounce off each other and settle at angles into a messy pile, then the view pushes in on the stack.",
+    "techniques": ["physics-drop", "elastic-bounce", "stagger-cascade"],
+    "easing": "gravity falls; plank tilts with damped wobble (est.)",
+    "timing": "person and plank pop in 0.2–0.4 s; first tile ~0.8 s, plank tilts ~1.2 s; second tile ~1.6 s; flurry of four 2.3–3.3 s; push-in 3.8–4.4 s (cut detected 3.83 s); hold 4.97–6.03 s (measured)",
+    "principles": "follow-through: the plank and person sway after each landing; overlap: tiles in the flurry fall before others settle",
+    "relationships": "tiles react to each other and to the plank; the person reacts to the plank"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.83, "type": "zoom-through", "duration": 0.5, "basis": "mixed", "note": "fast push-in reframes the pile; detector reads a cut"}],
+    "rhythm": "slow first drops, a flurry, a push, a hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "icons", "illustration-character"],
+  "audio": {"present": true, "notes": "not listened; landings likely have thuds"},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "person holds empty plank"},
+      {"t": 1.2, "role": "emphasis", "what": "first tile tips the plank"},
+      {"t": 4.4, "role": "payoff", "what": "pile framed close"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) physics plugin or hand-keyed rotation on plank parented to person; tiles keyed or simulated with collision",
+    "remotion_approach": "precompute a 2D rigid-body sim (e.g. matter.js offline) to JSON, play back per frame; plank as a body on a pivot; push-in via scale",
+    "assets_needed": "person cut-out holding a bar, 6 tile images",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Items pile onto a balanced load that reacts to each landing",
+      "technique_tags": ["physics-drop", "elastic-bounce", "follow-through-overlap"],
+      "t_start": 0.8, "t_end": 4.4,
+      "what": "Items drop one by one onto a plank held by a figure; each landing tips the plank and the pile grows messier until the view pushes in on the stack.",
+      "why_it_works": "Physical reactions turn a list into a gag: more items literally weigh more, so the viewer feels the quantity.",
+      "sequence": ["empty plank held up", "first item lands, plank tips", "second item, counter-tip", "rapid flurry stacks at angles", "push-in on the pile"],
+      "timing_easing": "first two drops ~0.8 s apart, flurry ~0.2 s apart; damped wobble (est.)",
+      "requirements": "a holder figure, 4–8 items",
+      "suitable_for": "'I use all these tools', workload jokes, sponsor piles",
+      "unsuitable_for": "premium or serious tones",
+      "variations": "pile collapses at the end; a scale with two pans for comparisons",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "fun, physical and readable; cut-out photo and placeholder face keep it in meme territory",
+  "notable": false
+}

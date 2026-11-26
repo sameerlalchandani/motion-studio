@@ -1,0 +1,91 @@
+{
+  "code": "pzjqpyvv",
+  "title": "Floating Phone + 3 Text Bars Red Data Chart Reveal Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.77 s) + motion strip; no close-up",
+  "content": {
+    "subject": "red label spins open into a smartphone over rising bars, then a two-line headline lands over the bar chart",
+    "purpose": "fast hook that pairs a phone/app topic with a growth chart",
+    "audience": "social creators covering apps, platforms or growth stats",
+    "genre": ["social-creator", "data-viz-infographic"],
+    "use_case": ["hook-opener", "chart-story", "stat-highlight"],
+    "tone": ["energetic", "bold-loud", "urgent"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; bars along the bottom third, phone floating upper-right, headline stacked centre over bar tops",
+    "palette_note": "near-black to oxblood gradient, saturated red bars and label, white phone screen and white type",
+    "lighting": "floor glow at the bottom; phone screen has a diagonal sheen",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline > phone > bars"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded sans (line 1) + condensed ultra-bold (line 2) (est.)",
+    "weights_scale": "line 1 ~11% W, line 2 ~18% W condensed",
+    "placement": "centred over the bars, upper-middle",
+    "line_breaks": "2 short lines, second larger",
+    "kinetic": ["scale-pop", "3d-extrude-flip"],
+    "readability": "medium; final hold ~0.8 s"
+  },
+  "motion": {
+    "summary": "A tiny red text tag spins in on its Y axis, opens into a thin phone edge that rotates to face camera while bars shoot up from the floor. The phone drifts off and a two-line headline pops in over the chart.",
+    "techniques": ["card-flip", "scale-burst", "stagger-cascade", "other:stepped-on-twos"],
+    "easing": "snappy ease-out; flow spikes alternate frame to frame, suggesting the 3D spin is animated on twos (est.)",
+    "timing": "tag spins in 0.3–0.8 s; phone flip + bar rise 0.8–1.4 s (flow peak ~1.0 s); phone exits ~1.7–2.0 s; headline 2.0–2.3 s; hold 2.03–2.8 s (measured holds, rest est.)",
+    "principles": "overlap: bars rise while the phone is still turning",
+    "relationships": "the tag becomes the phone (same pivot), bars and phone share the upward vector"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.8, "type": "morph", "duration": 0.3, "basis": "estimated", "note": "label rotates edge-on and returns as the phone"}
+    ],
+    "rhythm": "breathless; everything in under 2 s"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2.5D; phone and tag rotate in Y with perspective",
+    "parallax": "none",
+    "lighting_materials": "phone mockup with screen sheen"
+  },
+  "graphics": ["phone-mockup", "bar-chart"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["hook", "proof", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "red tag spins in"},
+      {"t": 1.2, "role": "proof", "what": "phone + rising bars"},
+      {"t": 2.1, "role": "emphasis", "what": "headline lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with Y rotation for tag/phone, rectangle shape layers scaling from the bottom with offsets, text with scale pop",
+    "remotion_approach": "CSS 3D rotateY on a card that swaps content at 90°; bars as divs with scaleY spring and per-index delay; text spring scale",
+    "assets_needed": "phone mockup PNG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Edge-on spin swaps a label into a device",
+      "technique_tags": ["card-flip", "morph"],
+      "t_start": 0.3, "t_end": 1.4,
+      "what": "A small label rotates on Y until it's a thin sliver, and when it turns back it has become a phone, larger and facing camera.",
+      "why_it_works": "The edge-on moment hides the swap, so two unrelated objects feel like one object changing.",
+      "sequence": ["label spins in small", "rotates to 90° (sliver)", "swap content and scale up", "continues rotation to face camera"],
+      "timing_easing": "~1 s total, ease-out on the final face (est.)",
+      "requirements": "two flat objects of similar aspect",
+      "suitable_for": "topic-to-device reveals, logo-to-app reveals",
+      "unsuitable_for": "objects with very different shapes",
+      "variations": "coin to app icon; ticket to phone",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "compact and punchy, but stock phone, generic bars and placeholder-heavy type; too short to breathe",
+  "notable": false
+}

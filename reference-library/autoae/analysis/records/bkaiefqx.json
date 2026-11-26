@@ -1,0 +1,105 @@
+{
+  "code": "bkaiefqx",
+  "title": "3-Pillar Concept Explainer with Character & Icon Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a thinking person cut-out pops out of a rounded card next to a headline, then three white tiles carry 3D icons for three pillars",
+    "purpose": "explainer setup: a question/idea followed by its three key factors",
+    "audience": "educational and business short-form viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "list-reveal", "feature-showcase"],
+    "tone": ["playful", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; scene 1 card left-centre with the person breaking out of its top edge, headline to the right; scene 2 three square tiles in a centred row on a full blue field",
+    "palette_note": "light grey ground, one saturated azure blue for card, headline and scene-2 field; white tiles; colourful glossy 3D icons",
+    "lighting": "flat; icons carry their own soft 3D shading",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "person > headline > three icon tiles"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans (est.)",
+    "weights_scale": "headline medium ~5% W; no other text",
+    "placement": "right of the card, upper third",
+    "line_breaks": "1 line",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "medium; single line, holds ~1 s"
+  },
+  "motion": {
+    "summary": "A thin vertical bar unfolds into a rounded card, and a person cut-out rises inside it and keeps rising past the card's top edge. The card slides left as the headline fades in word by word, then a blue fill takes the frame and three icon tiles rise one after another into a row.",
+    "techniques": ["mask-reveal", "ease-out-entrance", "stagger-cascade", "reveal-by-shape-wipe"],
+    "easing": "smooth ease-out on card unfold and tile rises; slight settle on tiles (est.)",
+    "timing": "bar to card 0.1–0.5 s; person rises 0.4–1.2 s; card shifts left + headline 1.3–2.4 s; hold 2.03–2.63 s (measured); blue takeover ~2.7–3.0 s (flow peak ~2.8 s); tiles rise 3.3, 3.8, 4.4 s; hold 5.13–6.03 s (measured)",
+    "principles": "overlap: each tile starts before the previous settles; the person 'breaks the frame' for depth",
+    "relationships": "person is masked by the card's bottom but not its top, so it reads as stepping out"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.7, "type": "shape-wipe", "duration": 0.3, "basis": "estimated", "note": "blue field floods the frame between scenes"}
+    ],
+    "rhythm": "two short scenes of ~2.5 s, quick wipe between"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "icons", "ui-cards", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "thinking person + question headline"},
+      {"t": 3.3, "role": "explanation", "what": "three pillars arrive as icon tiles"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer rounded rect with size keyframes, person PNG with a bottom-only track matte, blue solid wipe, three precomps with staggered position",
+    "remotion_approach": "card div with animated width/height and overflow-hidden wrapper clipped only at the bottom (clip-path inset with negative top); tiles with staggered spring() translateY",
+    "assets_needed": "person cut-out, three 3D icon renders",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Cut-out breaks out of the top of its card",
+      "technique_tags": ["mask-reveal", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 1.2,
+      "what": "A bar unfolds into a rounded card, and a person cut-out rises from inside it, masked at the bottom but free to overflow the top edge.",
+      "why_it_works": "The broken frame adds instant depth and personality with zero 3D; the subject feels like it steps out toward the viewer.",
+      "sequence": ["thin vertical bar appears", "bar widens/heightens into a rounded card", "cut-out rises from below the card's bottom edge", "head clears the card top and settles"],
+      "timing_easing": "~1.1 s, ease-out (est.)",
+      "requirements": "a cut-out with headroom, one accent card",
+      "suitable_for": "presenter intros, persona cards, testimonials",
+      "unsuitable_for": "full-bleed photos without cut-outs",
+      "variations": "circle frame; product breaking out; card tilts slightly",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Three icon tiles rise in a staggered row",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 3.3, "t_end": 5.1,
+      "what": "Three white rounded tiles, each holding a 3D icon, rise from below the frame one after another and lock into an evenly spaced row.",
+      "why_it_works": "A clean, readable way to say 'three things' with one visual per idea; stagger lets each icon register.",
+      "sequence": ["tile 1 rises from bottom-left", "tile 2 rises ~0.5 s later", "tile 3 rises ~0.6 s later", "row recentres and holds"],
+      "timing_easing": "~0.6 s per tile, ease-out (est.)",
+      "requirements": "three icons in one style",
+      "suitable_for": "pillars, features, agenda",
+      "unsuitable_for": "more than five items",
+      "variations": "labels under tiles; tiles flip to reveal text",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, readable explainer with a nice frame-break; stock person and icon renders keep it generic",
+  "notable": false
+}

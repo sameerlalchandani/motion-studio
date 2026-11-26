@@ -1,0 +1,107 @@
+{
+  "code": "anu6lsp4",
+  "title": "Yellow Dot Map Animation with 3-Step Text",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dashed route line that the camera follows past three numbered text steps",
+    "purpose": "three-point list or journey told as a route",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["kinetic-typography", "maps-timelines-geo"],
+    "use_case": ["list-reveal", "process-steps", "map-route"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-frame dark field; a curving dashed line snakes off-frame; each step label sits along the line, tilted a few degrees to match the path",
+    "palette_note": "charcoal ground (#292728) with dust specks; white heavy italic type; one saturated yellow-green for the dashed route",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "grain + scattered dust specks",
+    "hierarchy": "current step label > route line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed italic display sans (est.)",
+    "weights_scale": "black weight, ~7% W per line; number prefix same size",
+    "placement": "along the route, tilted 3–8°",
+    "line_breaks": "one line per step, number + label",
+    "kinetic": ["letter-stagger", "typewriter"],
+    "readability": "medium-high; each step holds ~1.5 s but text is tilted and moving"
+  },
+  "motion": {
+    "summary": "Each step's label types on letter by letter while the camera sits still, then the camera whips along the dashed route to the next step. The line keeps drawing ahead of the camera so the viewer always sees where they're going.",
+    "techniques": ["path-draw-stroke", "stagger-cascade"],
+    "easing": "camera moves ease in/out with heavy blur at mid-move (est.)",
+    "timing": "step 1 types 0.1–1.6 s; move 1→2 ~1.9–3.2 s; step 2 holds ~3.2–4.3; move 2→3 ~4.4–5.9 s; step 3 types 5.3–6.4 s, holds to 8.0 s (estimated from sheet + strip peaks)",
+    "principles": "overlap: next label starts typing before the camera fully settles",
+    "relationships": "text is locked to the route in world space; the camera is the thing that moves"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.9, "type": "whip-pan", "duration": 1.3, "basis": "estimated", "note": "camera follows the dashed line to step 2"},
+      {"t": 4.4, "type": "whip-pan", "duration": 1.4, "basis": "estimated", "note": "camera follows the line down to step 3"}
+    ],
+    "rhythm": "type, travel, type, travel, type, hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "follow"],
+    "perspective": "orthographic 2D with a 2D camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["map", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "step 01 types on"},
+      {"t": 2.3, "role": "explanation", "what": "travel to step 02"},
+      {"t": 5.3, "role": "payoff", "what": "step 3 types and holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) large comp with a dashed stroke path and text layers placed along it; 2D null camera panning between stops; alternating-frame diff spikes suggest on-twos stepping",
+    "remotion_approach": "one big world div; translate the world to each stop with interpolate and easing; SVG path with stroke-dasharray drawn by stroke-dashoffset; per-letter reveal on each label",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera follows a drawn route between list stops",
+      "technique_tags": ["path-draw-stroke", "other:camera-follow-path"],
+      "t_start": 0.1, "t_end": 6.4,
+      "what": "List items are placed along one curving dashed line in a large world. The camera pans along the line from item to item while the line keeps drawing ahead.",
+      "why_it_works": "The line turns a list into a journey and gives every move a visible reason, so whip moves never feel random.",
+      "sequence": ["item 1 types on at a stop", "camera accelerates along the line", "line draws ahead of the frame", "camera eases into stop 2, item 2 already typing", "repeat"],
+      "timing_easing": "~1.3 s per move, ease-in-out with motion blur; ~1–1.5 s dwell per stop (est.)",
+      "requirements": "a world larger than the frame, one path",
+      "suitable_for": "steps, roadmaps, journeys, chapter lists",
+      "unsuitable_for": "dense text or more than ~5 stops in a short clip",
+      "variations": "solid line with a travelling dot; the path becomes a timeline axis",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Tilted labels typed along a path",
+      "technique_tags": ["letter-stagger", "typewriter"],
+      "t_start": 0.1, "t_end": 1.6,
+      "what": "Each label sits at a slight angle matching the path direction and reveals letter by letter, number first.",
+      "why_it_works": "Matching the tilt to the route ties text to the line, and the number prefix sets order before the label reads.",
+      "sequence": ["number appears", "letters reveal left to right", "full line holds"],
+      "timing_easing": "~1.5 s per label, ~0.08 s per letter (est.)",
+      "requirements": "heavy display face",
+      "suitable_for": "numbered tips, steps",
+      "unsuitable_for": "long sentences",
+      "variations": "word-by-word instead of letters",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear idea and decent energy, but the grungy specks, stock heavy italic and choppy stepping read as cheap YouTube template",
+  "notable": false
+}

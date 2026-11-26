@@ -1,0 +1,85 @@
+{
+  "code": "nqaelv7r",
+  "title": "Digital Code Terminal Text Reveal Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a short title types on behind an angle-bracket prompt on black, with the prompt blinking through a long hold",
+    "purpose": "terminal-flavoured typed title",
+    "audience": "developer and tech creators",
+    "genre": ["kinetic-typography", "developer-content"],
+    "use_case": ["title-card"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred single small line",
+    "palette_note": "pure black ground, white semibold type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "single line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk semibold, not monospace (est.)",
+    "weights_scale": "semibold, small (~1.5% H cap height)",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["typewriter"],
+    "readability": "high but small"
+  },
+  "motion": {
+    "summary": "A '<' prompt blinks alone, then the title types out quickly beside it. The prompt keeps blinking on and off at a steady rate for the rest of the 15 s hold.",
+    "techniques": ["other:character-typing", "continuous-loop"],
+    "easing": "stepped",
+    "timing": "prompt blinks 0.1–1.0 s; typing ~1.0–1.8 s; regular blink spikes every ~0.33 s through 15 s (estimated from strip; prompt visible again at 7.5 s on sheet)",
+    "principles": "anticipation: idle blinking before typing",
+    "relationships": "line stays centred as it grows"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "short burst, very long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal"],
+    "beats": [{"t": 1.8, "role": "reveal", "what": "title typed"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) typewriter text animator with a blinking cursor layer (opacity hold keyframes or expression)",
+    "remotion_approach": "text.slice by frame; cursor opacity = Math.floor(frame/10)%2",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Prompt-symbol cursor that keeps blinking through the hold",
+      "technique_tags": ["typewriter", "continuous-loop"],
+      "t_start": 0.1, "t_end": 15.0,
+      "what": "A code-prompt glyph blinks before and after the title types, signalling a live terminal while the text sits still.",
+      "why_it_works": "One blinking glyph keeps a static title from looking frozen and sets a tech context for free.",
+      "sequence": ["prompt blinks", "text types", "prompt continues blinking during hold"],
+      "timing_easing": "blink ~0.3 s period, hard on/off (est.)",
+      "requirements": "monospace would sell it better",
+      "suitable_for": "dev content, terminal intros",
+      "unsuitable_for": "non-tech tones",
+      "variations": "block cursor; green phosphor; typed command then output",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "near-identical to a plain typewriter preset; tiny proportional font undercuts the terminal idea, 13 s static hold",
+  "notable": false
+}

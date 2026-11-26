@@ -1,0 +1,102 @@
+{
+  "code": "aky9f9zm",
+  "title": "Corrra Launch Video Pt.4 · 7 Slot Footage Grid",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three short lines built word by word on pastel panels; the last panel shrinks to a tiny tile from which a ring of footage cards bursts outward toward camera",
+    "purpose": "launch-video beat: tagline sequence that ends by exploding into sample footage",
+    "audience": "creators and marketers",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["title-card", "feature-showcase", "section-transition"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; single centred line per panel; then 7 cards distributed radially around a small central tile",
+    "palette_note": "pale peach then pale blue-white panels, black type with grey upcoming words, white ground for the card burst, muted green footage cards",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "current word > rest of line; then cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesque sans, medium (est.)",
+    "weights_scale": "~2.5% W one line",
+    "placement": "centred",
+    "line_breaks": "one sentence per panel",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high; each line holds ~0.6–1 s"
+  },
+  "motion": {
+    "summary": "Each sentence builds word by word, with the next word showing in grey before it turns black, and panels swap with a hard cut or a word sliding off. The final panel shrinks to a small rounded tile, footage cards pop out around it in a tight cluster and then fly outward and forward as the camera pushes through.",
+    "techniques": ["stagger-cascade", "scale-burst", "parallax-layers", "ease-out-entrance"],
+    "easing": "word reveals ease-out; panel shrink ease-in-out; card fly-out accelerates (rising flow from ~6 s) (est.)",
+    "timing": "line 1 0.4–1.4 s; cut 1.6 s (measured); line 2 1.8–2.4 s, hold 2.33–3.03 s; line 3 3.8–4.4 s, holds 4.3–5.47 s (measured); panel shrink 4.7–5.2 s; cluster 5.7 s; fly-out 6.0–7.17 s (est.)",
+    "principles": "anticipation: the panel collapses to a point before the burst",
+    "relationships": "cards radiate from the collapsed panel, so the tagline 'contains' the footage"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.6, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 4.7, "type": "zoom-through", "duration": 2.4, "basis": "estimated", "note": "panel shrinks to a tile, cards burst out and fly past camera"}
+    ],
+    "rhythm": "even word cadence, then one accelerating burst"
+  },
+  "camera_3d": {"moves": ["static", "push-in"], "perspective": "2.5D cards at varying Z", "parallax": "cards at different depths during fly-out", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "proof"],
+    "beats": [
+      {"t": 1.4, "role": "hook", "what": "first line complete"},
+      {"t": 4.4, "role": "setup", "what": "brand line complete"},
+      {"t": 6.63, "role": "proof", "what": "footage cards burst out"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Text animator with opacity range selector, grey-to-black fill; panel precomp scaled down; 3D card layers with Z and scale keyframes from a common centre",
+    "remotion_approach": "words map with color interpolate per index; panel div scale to ~0.06 with border-radius; cards positioned at angle i*2π/7, radius and translateZ interpolate with Easing.in",
+    "assets_needed": "7 footage thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Ghost-next-word reveal",
+      "technique_tags": ["word-by-word"],
+      "t_start": 0.4, "t_end": 4.4,
+      "what": "The upcoming word appears in light grey just before it darkens to full black, so the sentence reads ahead of itself.",
+      "why_it_works": "Pulls the eye forward through the line and makes a slow reveal feel active.",
+      "sequence": ["word N black", "word N+1 fades in grey", "word N+1 turns black, word N+2 appears grey"],
+      "timing_easing": "~0.25 s per word (est.)",
+      "requirements": "short sentence, high-contrast ground",
+      "suitable_for": "taglines, calm product intros",
+      "unsuitable_for": "fast energetic edits",
+      "variations": "ghost word blurred instead of grey; ghost line below the active one",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Scene collapses to a tile, content bursts out of it",
+      "technique_tags": ["scale-burst", "zoom-through"],
+      "t_start": 4.7, "t_end": 7.17,
+      "what": "The full-frame text panel shrinks to a small rounded tile at centre, a cluster of cards pops out around it, then the cards fly outward and toward camera.",
+      "why_it_works": "A contraction before an expansion gives a strong release, and the tile reads as the source of everything that follows.",
+      "sequence": ["panel shrinks to a small rounded tile", "cards cluster tightly around it", "cluster expands radially", "cards fly past the frame edges"],
+      "timing_easing": "shrink ~0.5 s ease-in-out; fly-out ~1.2 s accelerating (est.)",
+      "requirements": "a set of cards; a full-frame panel",
+      "suitable_for": "title-to-gallery transitions, launch reels",
+      "unsuitable_for": "slow documentary pacing",
+      "variations": "tile becomes the logo; cards reconverge at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "calm, well-paced type and a satisfying contract-then-burst; visually plain and the cards are generic",
+  "notable": false
+}

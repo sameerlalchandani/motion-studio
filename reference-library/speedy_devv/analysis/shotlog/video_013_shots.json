@@ -1,0 +1,397 @@
+{
+  "video": "video_013",
+  "topic": "How these reels are made with Claude in five steps (one line, sources, code not AI video, self-check, local render), framed as a 3D moon-set dialogue",
+  "sampling": "3 contact sheets at 1 fps (57 frames) + 15 frame_strip grids at 30 fps (600 frames: 0-1.3, 1.6-2.9, 3.0-4.3, 4.4-5.7, 7.3-8.6, 9.5-10.8, 11.2-12.5, 13.6-14.9, 15.9-17.2, 20.6-21.9, 22.3-23.6, 25.6-26.9, 28.9-30.2, 31.4-32.7, 37.1-38.4) + 9 custom-crop grids (339 frames, every 1-3 frames: 16.0-18.6, 24.5-27.2, 39.3-45.3, 47.4-50.0, 51.7-56.5, caption-pop bbox on f339-346/416-423/886-893) + pixel measurements on frames 350, 700, 750, 1340. Shots 3, 10, 12, 16, 18 cut points come from the sheets and events.json only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 3.133,
+      "narration": "Claude, my videos are not going viral.",
+      "visual_concept": "Hook: a 3:12 AM lock screen floats over a 3D moon set; notification cards stack up reporting tiny view counts (6, 13, 8 views). The failure is shown as phone UI, not stated.",
+      "layout": "Lock-screen clock centred at ~0.10 H, notification stack 0.13-0.27 H, caption chunk at 0.68 H. Full-bleed 3D close-up behind (sun top-left, earth top-right).",
+      "elements": ["lockscreen-clock", "notification-card x3", "3d-moon-set"],
+      "caption_style": "other: 1-3 word white bold chunks, CAP-KEYWORD-PILL on 'viral'",
+      "animations": [
+        {"what": "2nd notification card enters", "type": "slide from right + motion blur", "from": "right", "start": 1.1, "end": 1.233, "easing": "ease-out, no overshoot", "basis": "measured: frames 33-37", "notes": "Blurred ghost at f33, settled by f36-37; the first card is already present at f0"},
+        {"what": "3rd notification card enters", "type": "slide from right + motion blur", "from": "right", "start": 1.667, "end": 1.767, "easing": "ease-out", "basis": "measured: frames 50-53", "notes": "Lands under card 2; spacing ~0.55 s matches 'my videos' / 'are not'"},
+        {"what": "stack exits", "type": "blur-fade out", "from": "in place", "start": 3.0, "end": 3.1, "easing": "linear", "basis": "measured: frames 90-93", "notes": "Cards blur and fade over 3 frames, then a hard cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f93 to f94"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-LOCKSCREEN-NOTIF-STACK", "CAP-PHRASE-SCALE-POP", "CAP-KEYWORD-PILL", "CAM-DIALOGUE-COVERAGE"]
+    },
+    {
+      "id": 2, "start": 3.133, "end": 6.1,
+      "narration": "Really? Mine got almost 40 million views!",
+      "visual_concept": "Wide shot: a giant wall of reel thumbnails (each with a view count) rises out of the ground behind the set under a 'CLAUDE MADE THIS' pill; a total-views counter rolls up to 39.2M while the camera pushes into the wall.",
+      "layout": "Chapter pill top-centre (~0.125 H). Wall fills 0.05-0.90 H after the push. Counter card at ~0.18-0.25 H, full card width.",
+      "elements": ["chapter-pill", "thumbnail-wall", "views-counter-card", "3d-moon-set"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'forty'",
+      "animations": [
+        {"what": "thumbnail wall rises", "type": "rise from ground + grow", "from": "bottom (behind set)", "start": 3.167, "end": 3.367, "easing": "ease-out (est.)", "basis": "measured: frames 95-101", "notes": "Starts as a short slab near the floor at f95, full height by f101"},
+        {"what": "camera push-in to wall", "type": "3D dolly-in", "from": "wide", "start": 4.3, "end": 5.3, "easing": "ease-in-out (est.)", "basis": "estimated from frames 129-159", "notes": "Set and props leave frame bottom-left; wall ends full-bleed"},
+        {"what": "counter card enters", "type": "blur-in", "from": "in place", "start": 4.033, "end": 4.1, "easing": "n/a", "basis": "measured: frames 121-123", "notes": "Card shows 0 with '35 reels · total views' label"},
+        {"what": "views counter 0 -> 39,209,613", "type": "count-up", "from": "0", "start": 4.2, "end": 5.3, "easing": "easeInOutCubic (fits within ~0.05 at every 3rd frame)", "basis": "measured: frames 126-159", "notes": "t=0.36 -> 0.162, t=0.545 -> 0.564, t=0.727 -> 0.894. At f160 the full number swaps in 1 frame to the abbreviated '39.2M views'"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "estimated: events.json 6.1, sheets"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-CHAPTER-PILL", "OBJ-WALL-RISE-GRID", "TXT-LIVE-COUNTER", "CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 3, "start": 6.1, "end": 7.5,
+      "narration": "Wait, you made those?!",
+      "visual_concept": "Reaction close-up with the wall behind; the 39.2M counter card and the pill survive the cut as a screen-space overlay.",
+      "layout": "Overlay card at ~0.18-0.25 H, caption at 0.68 H.",
+      "elements": ["views-counter-card", "chapter-pill", "thumbnail-wall"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'those?!'",
+      "animations": [],
+      "transition_out": {"type": "hard cut (overlay persists)", "duration": 0.0, "basis": "measured: f224 to f225"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-OVERLAY-RESLOT", "CAM-DIALOGUE-COVERAGE", "CAP-KEYWORD-PILL"]
+    },
+    {
+      "id": 4, "start": 7.5, "end": 11.333,
+      "narration": "Yep, every single frame. This one alone got 18 million.",
+      "visual_concept": "Over-the-shoulder at the wall; pill now reads '35 REELS · 39.2M VIEWS'. One thumbnail lifts out of the grid and grows into a playing 9:16 card whose view counter climbs from 0 to 18,169,287.",
+      "layout": "Pill top-centre; promoted card centred, ~0.30-0.95 W, 0.17-0.57 H; wall stays behind undimmed.",
+      "elements": ["chapter-pill", "thumbnail-wall", "embedded-reel-card", "view-counter"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'frame', 'eighteen'",
+      "animations": [
+        {"what": "counter card fades out after the cut", "type": "blur-fade out", "from": "in place", "start": 7.5, "end": 7.633, "easing": "linear", "basis": "measured: frames 225-229", "notes": "The total now lives in the pill text"},
+        {"what": "tile lifts and grows to card", "type": "promote: scale + translate to centre", "from": "grid slot (centre-left)", "start": 9.567, "end": 9.867, "easing": "ease-in then hard settle (accelerating)", "basis": "measured: frames 287-296", "notes": "'18.2M' label scales with the tile, then blurs out at f298-300 and the card starts playing"},
+        {"what": "in-card views counter", "type": "count-up", "from": "0", "start": 10.4, "end": 11.0, "easing": "ease-in (est., accelerating while sampled)", "basis": "measured: frames 312-324 values 1,137 -> 14,360,937", "notes": "Starts on playback; ends at 18,169,287 (sheet 11.0 s)"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f339 to f340"},
+      "sfx_guess": "candidate: click/pop at 10.53 (transient 1.87, 0.19 s from any word) as the reel starts",
+      "pattern_ids": ["TRN-HERO-PROMOTE", "UI-EMBEDDED-REEL-CARD", "TXT-LIVE-COUNTER", "TXT-CHAPTER-PILL"]
+    },
+    {
+      "id": 5, "start": 11.333, "end": 13.833,
+      "narration": "Okay, nobody ever shows how. Show me.",
+      "visual_concept": "Close-up; pill re-titles to 'NOBODY SHOWS YOU HOW' (bold 'HOW') on the cut.",
+      "layout": "Pill 0.125 H, caption 0.68 H.",
+      "elements": ["chapter-pill"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'nobody', 'Show'",
+      "animations": [
+        {"what": "caption chunk pop", "type": "scale pop", "from": "0.89 width", "start": 11.367, "end": 11.467, "easing": "back-out, ~1.5% overshoot", "basis": "measured: bbox widths f341-345 433/481/496/489/486 px", "notes": "Appears 1 frame after the cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f414 to f415"},
+      "sfx_guess": "candidate: 12.32 (transient 1.74, 0.14 s from a word)",
+      "pattern_ids": ["TXT-CHAPTER-PILL", "CAP-PHRASE-SCALE-POP", "CAP-KEYWORD-PILL"]
+    },
+    {
+      "id": 6, "start": 13.833, "end": 16.0,
+      "narration": "Step one, you give me one line.",
+      "visual_concept": "Step 1 opens: pill 'STEP 1 · ONE LINE' with a 5-dash progress row (dash 1 white).",
+      "layout": "Pill centre 0.126 H, dashes at 0.156-0.160 H, caption 0.68 H.",
+      "elements": ["chapter-pill", "step-progress-dashes"],
+      "caption_style": "standard chunks",
+      "animations": [
+        {"what": "caption 'Step one' pop", "type": "scale pop", "from": "0.93 width", "start": 13.933, "end": 14.033, "easing": "back-out, ~1% overshoot", "basis": "measured: f418-421 widths 283/302/305/301 px", "notes": "3 frames after the cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f479 to f480"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-CHAPTER-PILL", "TXT-STEP-PROGRESS-DASHES", "CAP-PHRASE-SCALE-POP"]
+    },
+    {
+      "id": 7, "start": 16.0, "end": 19.167,
+      "narration": "Hmm, how does my iPhone keyboard know which key I meant?",
+      "visual_concept": "Desk shot; a terminal card under the pill types the user's one-line prompt as he says it.",
+      "layout": "Terminal card full width at ~0.14-0.20 H (grows to 2 lines), pill above.",
+      "elements": ["terminal-card", "block-cursor", "chapter-pill", "step-progress-dashes"],
+      "caption_style": "standard chunks, CAP-KEYWORD-PILL on 'keyboard'",
+      "animations": [
+        {"what": "terminal card enters", "type": "blur-in", "from": "in place", "start": 16.0, "end": 16.067, "easing": "n/a", "basis": "measured: frames 480-482", "notes": "Three grey window dots, '>' prompt, white block cursor"},
+        {"what": "cursor blink", "type": "on/off", "start": 16.067, "end": 16.7, "easing": "step", "basis": "measured: on f482-496, off f498-504", "notes": "~0.5 s period"},
+        {"what": "prompt typing", "type": "typewriter", "start": 16.7, "end": 19.0, "easing": "linear ~0.75 char/frame (~22 chars/s)", "basis": "measured: frames 501-554 for 39 chars", "notes": "Trails the spoken words by ~0.1-0.3 s; wraps to a 2nd line"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "estimated: events.json 19.167, sheets"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-PROMPT-TYPING", "TXT-CHAPTER-PILL", "TXT-STEP-PROGRESS-DASHES"]
+    },
+    {
+      "id": 8, "start": 19.167, "end": 23.533,
+      "narration": "Ooh, good one. I'll write five openings and you pick the one that stops the scroll.",
+      "visual_concept": "Wide shot; pill 'STEP 1 · FIVE OPENINGS'. A 'HOOK · FIVE OPENINGS, YOU PICK' panel fills five empty slots with opening thumbnails, then a white outline selects #4 and the rest dim.",
+      "layout": "Panel full card width at ~0.16-0.36 H; characters below.",
+      "elements": ["chapter-pill", "dark-panel-card", "thumbnail-slot x5", "you-pick-label", "selection-outline"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'openings', 'scroll'",
+      "animations": [
+        {"what": "slots fill", "type": "stagger fade/blur-in", "start": 21.0, "end": 21.5, "easing": "ease-out per tile (est.)", "basis": "measured: tiles start f631, f634, f637, f640, f643", "notes": "3-frame stagger, left to right, on 'five openings'"},
+        {"what": "'→ YOU PICK' label", "type": "fade in", "start": 21.833, "end": 21.9, "easing": "linear", "basis": "measured: frames 655-657", "notes": "Top-right of panel"},
+        {"what": "pick #4", "type": "outline + dim others", "start": 22.667, "end": 22.733, "easing": "instant (2 frames)", "basis": "measured: frames 680-681", "notes": "Lands on 'pick'"}
+      ],
+      "transition_out": {"type": "panel blur-dissolve + pill text swap (3D background continuous)", "duration": 0.1, "basis": "measured: frames 705-708"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-OPTION-PICKER", "OBJ-STAGGER-POP", "FX-FOCUS-DIM", "TXT-SPEC-LABEL-FADE"]
+    },
+    {
+      "id": 9, "start": 23.533, "end": 27.367,
+      "narration": "Step two, I find a source for every fact, down to Apple's patent.",
+      "visual_concept": "Pill 'STEP 2 · SOURCES', dash 2 lit. An 'EVERY NUMBER GETS A SOURCE' list adds claims, each earning a green SOURCE ✓ chip; the unsourced claim is struck through and stamped 'CUT · NO SOURCE'; a 'US Patent 8,232,973' row gets a grey PATENT ✓ chip.",
+      "layout": "Panel full card width, 0.16-0.30 H, grows downward row by row.",
+      "elements": ["chapter-pill", "step-progress-dashes", "source-row x4", "source-chip", "cut-stamp", "patent-chip"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'patent'",
+      "animations": [
+        {"what": "row enters", "type": "fade 40% -> 100% + slight slide from right", "start": 24.7, "end": 24.8, "easing": "ease-out", "basis": "measured: frames 741-744 (row 1), 759-762 (row 2)", "notes": "Chip arrives 1 frame after the text and slides left into place"},
+        {"what": "struck row enters already greyed", "type": "fade in", "start": 25.6, "end": 25.667, "easing": "linear", "basis": "measured: frames 768-770", "notes": "Grey text with strikethrough"},
+        {"what": "'CUT · NO SOURCE' stamp", "type": "stamp: ghost to oversize to settle, tilted ~-5°", "start": 25.733, "end": 25.8, "easing": "fast settle, no ring", "basis": "measured: frames 772-774", "notes": "White pill, red bold text"},
+        {"what": "patent row + chip", "type": "blur-in, chip pops", "start": 26.5, "end": 26.867, "easing": "ease-out", "basis": "measured: row f795-797, chip f805-806", "notes": "Lands on 'patent'"}
+      ],
+      "transition_out": {"type": "hard cut (pill persists)", "duration": 0.0, "basis": "estimated: events.json 27.367, sheets"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-SOURCE-CHECKLIST", "OBJ-STAMP-SLAM", "UI-CHECKLIST-CHIP", "TXT-STEP-PROGRESS-DASHES"]
+    },
+    {
+      "id": 10, "start": 27.367, "end": 29.033,
+      "narration": "So then you generate the video?",
+      "visual_concept": "Reaction close-up under the still-live 'STEP 2 · SOURCES' pill.",
+      "layout": "Pill 0.125 H, caption 0.68 H.",
+      "elements": ["chapter-pill"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'generate'",
+      "animations": [],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f870 to f871"},
+      "sfx_guess": "candidate: whoosh at 29.18 (transient 1.28, 0.32 s from any word) just after the cut",
+      "pattern_ids": ["CAM-DIALOGUE-COVERAGE", "CAP-KEYWORD-PILL"]
+    },
+    {
+      "id": 11, "start": 29.033, "end": 35.4,
+      "narration": "Nope, not AI video. I write the code that draws every frame. One keyboard, 26 invisible zones.",
+      "visual_concept": "Pill 'STEP 3 · NOT AI VIDEO'. A tilted 'AI VIDEO ⊗' tag slides in to say what it is not. The pill changes to 'IT'S CODE'; a scene.js editor card types code and, line by line, the world assembles: navy 3D keycaps rise from the ground around the set and giant iMessage bubbles slide in above. Then a '26 ZONES' label and a phone render showing the zoned keyboard.",
+      "layout": "Pill 0.125 H; code card full width at 0.14-0.24 H; set fills 0.25-0.90 H.",
+      "elements": ["chapter-pill", "negation-tag", "code-editor-card", "3d-keycaps", "giant-message-bubbles", "zone-count-label", "phone-render"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'AI', 'code', 'twenty-six'",
+      "animations": [
+        {"what": "'AI VIDEO ⊗' tag", "type": "slide-in from left with motion blur, ~-8° tilt", "from": "left", "start": 29.933, "end": 30.067, "easing": "ease-out, no overshoot", "basis": "measured: frames 898-902", "notes": "Lands 0.1 s after the word 'AI'; white pill, black bold text, red circled X"},
+        {"what": "code typing", "type": "typewriter, line by line", "start": 31.0, "end": 32.7, "easing": "linear", "basis": "measured: frames 942-981", "notes": "Syntax colours: keywords pink, strings green, numbers orange (est.)"},
+        {"what": "keycaps rise", "type": "stagger rise from ground", "from": "below floor", "start": 31.6, "end": 32.3, "easing": "ease-out per key (est.)", "basis": "measured: frames 948-968", "notes": "Keys appear as the 'keys: 26' line completes; letters land as the 'typed' line types"},
+        {"what": "message bubbles slide in", "type": "slide from right", "from": "right", "start": 32.3, "end": 32.5, "easing": "ease-out", "basis": "measured: frames 968-975", "notes": "Giant blue/grey bubbles in the sky above the set"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "estimated: events.json 35.4, sheets"},
+      "sfx_guess": "candidate: 31.93 (transient 1.28, 0.19 s from a word) as the keys rise",
+      "pattern_ids": ["TXT-NEGATION-TAG", "DIA-CODE-BUILDS-WORLD", "TXT-CHAPTER-PILL", "TXT-STEP-PROGRESS-DASHES"]
+    },
+    {
+      "id": 12, "start": 35.4, "end": 37.0,
+      "narration": "But I can't code.",
+      "visual_concept": "Reaction close-up; pill '26 ZONES'.",
+      "layout": "Pill 0.125 H, caption 0.68 H.",
+      "elements": ["chapter-pill"],
+      "caption_style": "standard chunks",
+      "animations": [],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "estimated: events.json 37.0, sheets"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-DIALOGUE-COVERAGE"]
+    },
+    {
+      "id": 13, "start": 37.0, "end": 38.067,
+      "narration": "You don't even touch it.",
+      "visual_concept": "Low angle on the keycap field; pill 'YOU NEVER TOUCH THE CODE' while the dashes stay on step 3.",
+      "layout": "Pill 0.125 H, caption 0.68 H.",
+      "elements": ["chapter-pill", "3d-keycaps"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'touch'",
+      "animations": [],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f1141 to f1142"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-CHAPTER-PILL"]
+    },
+    {
+      "id": 14, "start": 38.067, "end": 41.1,
+      "narration": "Step four, I check my own frames and fix what's weak.",
+      "visual_concept": "Pill 'STEP 4 · IT FIXES ITS OWN WORK'. An 'IT CHECKS ITS OWN FRAMES' panel shows two frames; red rings draw around each flaw (labelled 'frame is mostly empty', 'fingerprint hides the keys'), then each frame crossfades to its fixed version with a green FIXED ✓ chip.",
+      "layout": "Panel full width 0.13-0.34 H, two 16:10 thumbnails side by side.",
+      "elements": ["chapter-pill", "dark-panel-card", "frame-thumb x2", "red-ring", "flaw-caption", "fixed-chip"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'check', 'fix'",
+      "animations": [
+        {"what": "panel enters", "type": "blur + rise from below", "from": "below", "start": 38.1, "end": 38.233, "easing": "ease-out", "basis": "measured: frames 1143-1148", "notes": "Starts as a red-tinted blur over the subject"},
+        {"what": "red rings draw", "type": "stroke draw-on (arc)", "start": 39.8, "end": 40.233, "easing": "ease-in-out (est.)", "basis": "measured: frames 1195-1207 (right ring leads the left by ~2 frames)", "notes": "~3 px red stroke, ~#E5484D (est.)"},
+        {"what": "fix swap", "type": "crossfade to fixed frame + green chip", "start": 40.3, "end": 40.567, "easing": "linear", "basis": "measured: left f1209-1211, right f1213-1217", "notes": "Ring fades with the old frame; ~0.13 s stagger between thumbnails; lands on 'fix'"}
+      ],
+      "transition_out": {"type": "panel blur-dissolve over a hard cut + pill swap", "duration": 0.13, "basis": "measured: frames 1229-1235"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-QA-CIRCLE-FIX", "UI-CHECKLIST-CHIP", "TRN-BLUR-DISSOLVE", "TXT-STEP-PROGRESS-DASHES"]
+    },
+    {
+      "id": 15, "start": 41.1, "end": 45.233,
+      "narration": "Step five, your laptop renders it. 4,700 frames.",
+      "visual_concept": "Pill 'STEP 5 · YOUR LAPTOP RENDERS IT', all five dashes lit. A render panel ('RENDERING · 1080 × 1920 · 60 FPS') counts 0 → 4,714 frames while a filmstrip of slots fills left to right under a white playhead box and a preview thumbnail flips through the reel's frames.",
+      "layout": "Panel full width 0.20-0.30 H; counter digits ~100 px at x 0.10 W.",
+      "elements": ["chapter-pill", "render-panel", "frame-counter", "filmstrip-slots", "playhead-box", "preview-thumb"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'laptop', 'Four'",
+      "animations": [
+        {"what": "frame counter 0 -> 4,714", "type": "count-up", "start": 43.133, "end": 44.7, "easing": "easeInOutCubic (est. fit; midpoint at ~f1317 of f1295-1341)", "basis": "measured: values every 3rd frame f1296-1341", "notes": "Held at 0 for 1.2 s first; filmstrip and playhead advance with the count"},
+        {"what": "panel exit", "type": "blur-fade", "start": 45.1, "end": 45.233, "easing": "linear", "basis": "measured: frames 1353-1356"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f1356 to f1359"},
+      "sfx_guess": "candidate: 42.34 (transient 1.63, 0.14 s from a word)",
+      "pattern_ids": ["UI-RENDER-PROGRESS", "TXT-LIVE-COUNTER", "TXT-STEP-PROGRESS-DASHES"]
+    },
+    {
+      "id": 16, "start": 45.233, "end": 47.5,
+      "narration": "Okay, so how much does that cost?",
+      "visual_concept": "Reaction close-up; pill 'THE COST', no dashes (outside the steps).",
+      "layout": "Pill 0.125 H, caption 0.68 H.",
+      "elements": ["chapter-pill"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'cost?'",
+      "animations": [],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f1424 to f1426"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-CHAPTER-PILL", "CAM-DIALOGUE-COVERAGE"]
+    },
+    {
+      "id": 17, "start": 47.5, "end": 50.9,
+      "narration": "It just runs on your Claude plan. The voice costs less than a dollar.",
+      "visual_concept": "Pill 'LESS THAN $1'. Terminal types '/cost' and replies that you're on your subscription ('subscription' gets the white keyword pill). Then a light voice-generation card ('Text to dialogue') plays the line: the waveform fills, credits climb 0 → 361 and the price steps $0.00 → $0.06.",
+      "layout": "Terminal 0.15-0.22 H, light card 0.24-0.36 H, both full card width.",
+      "elements": ["chapter-pill", "terminal-card", "inline-keyword-pill", "voice-cost-card", "waveform", "credit-counter", "price-counter"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'Claude'",
+      "animations": [
+        {"what": "'/cost' typed", "type": "typewriter", "start": 47.6, "end": 47.867, "easing": "linear ~0.6 char/frame", "basis": "measured: frames 1428-1436"},
+        {"what": "reply lines", "type": "typed in 2 lines", "start": 48.2, "end": 48.333, "easing": "linear", "basis": "measured: frames 1446-1450"},
+        {"what": "'subscription' highlight", "type": "inverted pill appears", "start": 48.733, "end": 48.767, "easing": "instant", "basis": "measured: frame 1462", "notes": "Same white pill as the caption keyword, applied inside stage text"},
+        {"what": "voice card enters", "type": "frosted translucent -> solid white", "start": 49.333, "end": 49.467, "easing": "ease-out", "basis": "measured: frames 1480-1484"},
+        {"what": "price/credit count", "type": "count-up in steps", "start": 49.667, "end": 50.0, "easing": "linear with playback", "basis": "measured: frames 1490-1500 ($0.01 -> $0.06, credits 60 -> 361)", "notes": "Grey $0.00 placeholder turns black once counting starts"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "estimated: events.json 50.9, sheets"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-PROMPT-TYPING", "UI-REDRAWN-INTERFACE", "TXT-LIVE-COUNTER", "CAP-KEYWORD-PILL", "TXT-CHAPTER-PILL"]
+    },
+    {
+      "id": 18, "start": 50.9, "end": 51.767,
+      "narration": "That's it?!",
+      "visual_concept": "Reaction close-up under 'LESS THAN $1'.",
+      "layout": "Pill 0.125 H, caption 0.68 H.",
+      "elements": ["chapter-pill"],
+      "caption_style": "other: chunk with CAP-KEYWORD-PILL on 'That's'",
+      "animations": [],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f1551 to f1553"},
+      "sfx_guess": "candidate: 51.5 (transient 1.12, 0.16 s from a word)",
+      "pattern_ids": ["CAM-DIALOGUE-COVERAGE"]
+    },
+    {
+      "id": 19, "start": 51.767, "end": 54.433,
+      "narration": "That's it! One sentence and you pick the opening.",
+      "visual_concept": "Recap: pill '1 SENTENCE'. The same prompt retypes fast, five opening cards with radio circles pop in below, #4 is ticked, and the ticked card expands full-screen straight into that reel's real opening ('Every key' over a macro keyboard), closing the loop.",
+      "layout": "Terminal 0.10-0.15 H, five 9:16 cards 0.16-0.24 H, then full-bleed reel.",
+      "elements": ["chapter-pill", "terminal-card", "option-card x5", "radio-circle", "selected-card"],
+      "caption_style": "other: chunks, CAP-KEYWORD-PILL on 'One'",
+      "animations": [
+        {"what": "prompt retype", "type": "fast typewriter", "start": 51.833, "end": 52.7, "easing": "linear ~1.5 chars/frame", "basis": "measured: frames 1555-1581"},
+        {"what": "cards pop", "type": "stagger pop", "start": 52.767, "end": 53.233, "easing": "ease-out (est.)", "basis": "measured: frames 1583-1597, ~3-frame stagger"},
+        {"what": "pick #4", "type": "radio fills blue + outline", "start": 53.7, "end": 53.733, "easing": "instant", "basis": "measured: frame 1611"},
+        {"what": "card to full screen", "type": "expand", "start": 53.767, "end": 53.967, "easing": "ease-in-out (est.)", "basis": "measured: frames 1613-1619", "notes": "Lands on 'the opening'; the embedded reel's own pill and text take over"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f1631 to f1633"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-OPTION-PICKER", "UI-PROMPT-TYPING", "OBJ-STAGGER-POP", "TRN-CARD-TO-FULLSCREEN"]
+    },
+    {
+      "id": 20, "start": 54.433, "end": 56.47,
+      "narration": "Comment folder and I'll send you the link.",
+      "visual_concept": "CTA: pill 'COMMENT FOLDER → GET THE LINK'. A comment composer blurs in and types FOLDER; on the cut to the wide shot the composer stays and confetti bursts from it.",
+      "layout": "Composer full width at ~0.27 H in close-up, ~0.29 H in wide; caption 0.68 H.",
+      "elements": ["chapter-pill", "comment-composer", "post-button", "confetti"],
+      "caption_style": "other: chunks, 'FOLDER' in CAP-KEYWORD-PILL",
+      "animations": [
+        {"what": "composer enters", "type": "blur-in", "start": 54.5, "end": 54.567, "easing": "n/a", "basis": "measured: frames 1635-1637"},
+        {"what": "'FOLDER' typed", "type": "typewriter, caps", "start": 54.833, "end": 55.1, "easing": "linear, 1 char / 2 frames", "basis": "measured: frames 1645-1653", "notes": "Matches the spoken 'folder' (54.8-55.12)"},
+        {"what": "confetti burst", "type": "particle burst + ballistic fall", "start": 55.233, "end": 56.0, "easing": "gravity", "basis": "measured: frames 1657-1680"},
+        {"what": "composer exit", "type": "fade", "start": 56.3, "end": 56.367, "easing": "linear", "basis": "measured: frames 1689-1691"}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-COMMENT-CTA-SHEET", "FX-CONFETTI-BURST", "OBJ-OVERLAY-RESLOT", "TXT-CHAPTER-PILL"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "UI-LOCKSCREEN-NOTIF-STACK", "name": "Lock-screen notification stack states the problem", "time_range": "0.00–3.10",
+      "description": "Big lock-screen clock with dark translucent notification cards ('Your last video · 6 views', 'The one before · 13 views'...). Each card slides in from the right with motion blur and stacks below the last, one per spoken phrase.",
+      "sequence": ["f0: clock + card 1 present", "f33: card 2 ghost from right", "f36: card 2 settled", "f50-53: card 3", "f90-93: stack blur-fades out before the cut"],
+      "duration_s": 0.13, "easing": "ease-out, no overshoot",
+      "visual_requirements": "Clock type (SF Pro-like bold), dark translucent rounded cards with thumbnail, small grey label over a large bold number",
+      "reproduction": "Remotion: per card translateX interpolate(frame,[s,s+4],[120,0], easeOut) + blur 8->0 px; clock static",
+      "measurements": {"position": "clock ~0.10 H, cards 0.13-0.27 H, centred ~0.45 W", "colors": ["#FFFFFF", "card ~#1C1C1E 80% (est.)"]},
+      "basis": "measured (timing), estimated (colours)"
+    },
+    {
+      "id": "OBJ-WALL-RISE-GRID", "name": "Portfolio wall rises out of the ground", "time_range": "3.17–3.37",
+      "description": "A slab of reel thumbnails, each with a ▸ view count, rises from behind the set to full height as proof. The camera then pushes in until the wall is full-bleed and the wall becomes the backdrop for later shots.",
+      "sequence": ["f95: short slab at floor right", "f98: half height", "f101: full height", "f129-159: dolly-in to full-bleed"],
+      "duration_s": 0.2, "easing": "ease-out (est.)",
+      "visual_requirements": "Grid of real thumbnails with small white view counts on near-black tiles",
+      "reproduction": "Remotion/three: scaleY from 0 anchored at the base, or translateY up from under a floor mask; spring({damping: 200})",
+      "measurements": {"position": "wall 0.12-0.90 W in wide shot"},
+      "basis": "measured (frames), estimated (easing)"
+    },
+    {
+      "id": "TXT-STEP-PROGRESS-DASHES", "name": "Five-dash step progress under the chapter pill", "time_range": "13.83–45.23",
+      "description": "Row of 5 short rounded dashes centred under TXT-CHAPTER-PILL. Completed/current steps are white, the rest dark grey. They advance on the cut that opens each step, and stay put while the pill text changes for sub-beats ('YOU NEVER TOUCH THE CODE' still shows step 3). They're hidden outside the steps (THE COST, CTA).",
+      "sequence": ["step 1: dash 1 white", "step 2 (f706): dash 2 white", "... step 5: all white"],
+      "duration_s": 0.0, "easing": "instant swap",
+      "visual_requirements": "none",
+      "reproduction": "Five 44x8 px divs, radius 4, gap 14 px, colour by index <= step",
+      "measurements": {"size_px": "44 x 8 each, gap 14-15 px, row 276 px wide", "colors": ["#FCFCFC active", "#4C4C49 inactive"], "position": "y 300-307 px (0.156-0.160 H), centred"},
+      "basis": "measured (frame 700)"
+    },
+    {
+      "id": "UI-OPTION-PICKER", "name": "N options fill, then one is picked", "time_range": "21.00–22.73, 52.77–53.97",
+      "description": "Dark panel with a small uppercase title and N empty slots. Options fade in left to right on a 3-frame stagger, a '→ YOU PICK' label appears, then the pick gets a white outline (or a blue radio tick) and the others dim. In the recap the picked card expands to full screen.",
+      "sequence": ["f631-645: tiles fill, 3-frame stagger", "f655: '→ YOU PICK'", "f680: outline on #4, others dim ~50%"],
+      "duration_s": 0.5, "easing": "ease-out per tile (est.)",
+      "visual_requirements": "Thumbnails of the options",
+      "reproduction": "Map tiles with delay i*3 frames: opacity + blur(6->0); selection = 2 px white border radius 10 + others opacity 0.45",
+      "measurements": {"position": "panel ~0.07-0.94 W, 0.16-0.36 H", "colors": ["panel #141316", "outline #FFFFFF", "radio #3B82F6 (est.)"]},
+      "basis": "measured (timing), estimated (dim level)"
+    },
+    {
+      "id": "UI-SOURCE-CHECKLIST", "name": "Every claim earns a source chip; unsourced claim is cut", "time_range": "24.70–26.87",
+      "description": "Panel 'EVERY NUMBER GETS A SOURCE'. Claim rows (white bold claim, tiny grey domain below) arrive about 0.6 s apart, each with a green 'SOURCE ✓' chip at the right. The unsourced row arrives grey and struck through and gets a tilted white 'CUT · NO SOURCE' stamp in red. A primary source (patent) gets a neutral 'PATENT ✓' chip.",
+      "sequence": ["f741-744: row 1 fades/slides in, chip 1 frame later", "f759: row 2", "f768: struck row", "f772-774: stamp", "f795: patent row", "f805: patent chip"],
+      "duration_s": 0.13, "easing": "ease-out",
+      "visual_requirements": "none (all type + chips)",
+      "reproduction": "Rows: opacity 0.4->1 + translateX 12->0 over 4 frames; chip delayed 1 frame; stamp = OBJ-STAMP-SLAM at rotate(-5deg)",
+      "measurements": {"colors": ["chip text #4ADE80-ish on dark green (est.)", "stamp text red ~#E5484D on #FFFFFF (est.)", "struck text ~#6B6B6B (est.)"]},
+      "basis": "measured (timing), estimated (colours)"
+    },
+    {
+      "id": "TXT-NEGATION-TAG", "name": "Tilted 'X' label says what it is NOT", "time_range": "29.93–30.07",
+      "description": "White pill with black bold caps ('AI VIDEO') and a red circled X, tilted about -8°. It slides in from the left with motion blur, lands beside the subject as the word is spoken, and holds.",
+      "sequence": ["f898: blurred ghost, left", "f900: mid-slide", "f902: settled"],
+      "duration_s": 0.13, "easing": "ease-out, no overshoot",
+      "visual_requirements": "none",
+      "reproduction": "translateX(-200 -> 0) + blur(10 -> 0) over 4-5 frames, rotate -8deg fixed",
+      "measurements": {"position": "~0.06-0.42 W, ~0.46 H in the wide shot (est.)", "colors": ["#FFFFFF", "#111111", "red ~#E5484D (est.)"]},
+      "basis": "measured (frames), estimated (colours)"
+    },
+    {
+      "id": "DIA-CODE-BUILDS-WORLD", "name": "Typed code assembles the 3D set", "time_range": "31.00–32.70",
+      "description": "A dark editor card (filename centred, 'written by Claude' right, line numbers, syntax colours) types the scene's code, and each line materialises in the world beneath it. 'keys: 26' raises navy keycaps out of the floor around the props, 'typed: \"what time works\"' brings giant message bubbles into the sky, and 'camera.orbit' moves the view.",
+      "sequence": ["f942: 'keys: 26' typing", "f948: first keycaps rise", "f956: 'sizes:' line, more keys", "f968: bubbles slide in", "f977+: 'camera.orbit(...)'"],
+      "duration_s": 1.7, "easing": "keys ease-out per item, stagger ~1-2 frames (est.)",
+      "visual_requirements": "3D keycap models (navy with white legends), message bubble shapes",
+      "reproduction": "Remotion: one timeline drives both the typed string length and per-object spring() entrances, keyed to the frame each line finishes",
+      "measurements": {"position": "editor 0.04-0.96 W, 0.14-0.24 H"},
+      "basis": "measured (sync), estimated (easing)"
+    },
+    {
+      "id": "UI-QA-CIRCLE-FIX", "name": "Red ring flags a flaw, the frame swaps to the fixed version", "time_range": "39.80–40.57",
+      "description": "Panel 'IT CHECKS ITS OWN FRAMES' with two thumbnails and a grey caption under each naming the flaw. A thin red ring draws on around each problem area, then each thumbnail crossfades to the corrected frame and a green 'FIXED ✓' chip appears top-left. The two run about 4 frames apart.",
+      "sequence": ["f1195: right ring starts drawing", "f1199: left ring starts", "f1207: rings closed", "f1209-1211: left swaps + FIXED", "f1213-1217: right swaps + FIXED"],
+      "duration_s": 0.77, "easing": "ring draw ease-in-out (est.), swap linear crossfade",
+      "visual_requirements": "Before/after frame pairs",
+      "reproduction": "SVG circle strokeDashoffset 1->0 over 12 frames; crossfade images over 3-4 frames; chip fade",
+      "measurements": {"colors": ["ring red ~#E5484D (est.)", "FIXED chip green (as SOURCE chip)"]},
+      "basis": "measured (timing), estimated (colour)"
+    },
+    {
+      "id": "UI-RENDER-PROGRESS", "name": "Render panel: frame counter, filmstrip, live preview", "time_range": "41.10–44.70",
+      "description": "Dark panel with a small spec label ('RENDERING · 1080 × 1920 · 60 FPS'), a huge bold counter with a small grey '/ 4,714 frames' suffix, a row of empty slots that fill with frame thumbnails under a white playhead box, and a top-right preview thumbnail that flips through the frames. The counter holds at 0, then runs easeInOutCubic to the total.",
+      "sequence": ["f1233: panel in at 0", "f1296: 4", "f1308: 612", "f1317: 2,504 (midpoint)", "f1329: 4,472", "f1341: 4,714 hold"],
+      "duration_s": 1.53, "easing": "easeInOutCubic (est. fit)",
+      "visual_requirements": "Sequence of the reel's own frames for slots and preview",
+      "reproduction": "Remotion: n = Math.round(total * easeInOutCubic(p)); slot i filled if i/slots < p; playhead x = p * width; preview = frame index n",
+      "measurements": {"size_px": "digit cap height ~72 px (font ~100 px)", "position": "digits at x 110-328, y 449-520", "colors": ["#FFFFFF digits", "grey suffix ~#9A9A9A (est.)", "panel #141316"]},
+      "basis": "measured"
+    }
+  ]
+}

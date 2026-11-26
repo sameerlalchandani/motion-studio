@@ -1,0 +1,88 @@
+{
+  "code": "6ix84ugr",
+  "title": "Glowing Line Graph Animation for Upward Trend",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.12–2.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "jagged white line graph drawing up and to the right over a grid, with a blurred colour glow under it that turns from violet to green",
+    "purpose": "quick 'it's going up' stat sting",
+    "audience": "finance, growth and creator-stats posts",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; small chart card in the upper-middle (~80% W), title above, lots of black below",
+    "palette_note": "pure black, thin grey grid, white line, a dim red tag bar under the title, blurred violet then vivid green glow",
+    "lighting": "soft coloured bloom below the line",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "line > glow > title > grid"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic sans (est.)",
+    "weights_scale": "title ~5% W",
+    "placement": "centred above chart",
+    "line_breaks": "1 line",
+    "kinetic": ["static"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A white line draws left to right through zig-zag steps, while a blurred violet glow tracks under it. As the line breaks upward the glow flips to bright green and widens, and the final long diagonal finishes the climb.",
+    "techniques": ["path-draw-stroke", "glow-pulse"],
+    "easing": "draw roughly linear with a speed-up on the final diagonal (est.)",
+    "timing": "draw 0.38–1.75 s; glow turns green ~1.3–1.5 s (diff peak ~1.4 s); hold 1.75–3.0 s (measured holds and strip)",
+    "principles": "staging: colour change marks the moment the trend turns",
+    "relationships": "glow follows the line head horizontally"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "single draw, single hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "line starts drawing, violet glow"},
+      {"t": 1.4, "role": "reveal", "what": "glow turns green as the line breaks up"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with trim paths, blurred solid with colour keyframes following the path end",
+    "remotion_approach": "SVG polyline with stroke-dashoffset; blurred div positioned at getPointAtLength(x); colour interpolated violet→green at the break index",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Under-glow that changes colour when the trend turns",
+      "technique_tags": ["path-draw-stroke", "glow-pulse"],
+      "t_start": 0.38, "t_end": 1.75,
+      "what": "A heavily blurred colour patch sits under the drawing line and travels with it; it's a neutral or cool colour while the line wobbles and switches to a 'good' colour as the line breaks upward.",
+      "why_it_works": "Emotion is carried by colour, not labels, so the viewer feels the turn before reading any number.",
+      "sequence": ["grid and title present", "line draws, cool glow underneath", "at the breakout point the glow crossfades to green and widens", "line finishes, hold"],
+      "timing_easing": "~1.4 s draw, ~0.2 s colour switch (est.)",
+      "requirements": "one series with a visible turning point",
+      "suitable_for": "growth stats, recovery stories, before/after metrics",
+      "unsuitable_for": "multi-series charts",
+      "variations": "green to red for a crash; glow intensity mapped to slope",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the colour-turn idea is good, but the chart is tiny, unlabeled and the glow is a muddy blob",
+  "notable": false
+}

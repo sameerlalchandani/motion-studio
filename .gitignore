@@ -1,0 +1,37 @@
+# --- secrets / local ---
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# --- engine build / deps ---
+engine/node_modules/
+engine/out/
+engine/dist/
+engine/.remotion/
+
+# --- third-party source media: NEVER committed (fetch with scripts/, see INSTALL.md "Full install") ---
+# Layer A: speedy_devv reels (creator's work, personal-use analysis only)
+reference-library/speedy_devv/videos/
+reference-library/speedy_devv/audio/
+reference-library/speedy_devv/extracted_frames/
+reference-library/speedy_devv/analysis/data/*_transcript.json
+# Layer B: AutoAE template previews (commercial templates, analysis only)
+reference-library/autoae/videos/
+reference-library/autoae/frames/
+reference-library/autoae/data/*_motion.csv
+reference-library/autoae/data/_thumbs.npz
+reference-library/autoae/download_log.jsonl
+reference-library/autoae/*.log
+
+# --- generated renders and heavy intermediates (re-render from code) ---
+projects/*/renders/
+assets/music/
+
+# --- scratch ---
+*.tmp
+tmp/
+projects/_audio-test/*.mp4

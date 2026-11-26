@@ -1,0 +1,103 @@
+{
+  "code": "yvu0ekaw",
+  "title": "Character Story Intro Portrait Montage and Kinetic Typography",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "editorial-style intro: cut-out portraits on a single green accent block, rapid portrait swaps, and staggered green headlines",
+    "purpose": "creator or brand-story intro that feels like a magazine layout",
+    "audience": "creators, personal brands, agencies",
+    "genre": ["kinetic-typography", "personal-intro-portfolio", "social-creator"],
+    "use_case": ["intro", "team-intro", "title-card", "outro-cta"],
+    "tone": ["minimal-editorial", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; headline top-centre, cut-out person centred breaking out of a green rectangle, small body copy bottom; later text-only frames with stepped left/right indents",
+    "palette_note": "warm putty-grey ground, one emerald green for blocks and type, a red script accent once; photos in natural tones",
+    "lighting": "flat; soft fade at the bottom of cut-outs",
+    "depth": "layered-2.5d",
+    "texture": "none; thin hairline curves as decoration",
+    "hierarchy": "green headline > portrait > hairlines > tiny body copy"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded grotesque sans (heavy) + red script accent + small sans body (est.)",
+    "weights_scale": "headlines ~12–15% W; body ~2% W; end lock-up mixes light 'Create with' and bold brand",
+    "placement": "centred or stepped indents; captions top and bottom around the portrait",
+    "line_breaks": "2–3 short lines, staggered indents",
+    "kinetic": ["letter-stagger", "typewriter", "underline-draw", "kinetic-stack"],
+    "readability": "medium; body copy is tiny, headlines read well"
+  },
+  "motion": {
+    "summary": "A ghosted portrait sharpens as a green bar slides across behind it and body-copy letters scatter into place. A cut reframes to a portrait whose head breaks out of the top of its green box, then after a hand-drawn underline beat, portraits swap rapidly on the same green box while hairline curves draw around top and bottom captions, ending on staggered text cards.",
+    "techniques": ["mask-reveal", "path-draw-stroke", "stagger-cascade", "ease-out-entrance"],
+    "easing": "crisp ease-out on blocks; portrait swaps are hard frame swaps on a ~0.25–0.3 s grid (strip spikes) (est.)",
+    "timing": "ghost to sharp 0.1–0.6 s; letters assemble 0.6–1.8 s; cut ~2.2 s; underline beat 3.4–4.2 s (hold measured); swaps ~4.8–6.0 s, about 5 spikes; cut ~6.1 s; 'made for' 6.2–7.2 s; end lock-up holds 7.8–9.07 s (measured)",
+    "principles": "overlap: hairlines draw while swaps continue",
+    "relationships": "green box stays put while people swap inside it; it is the anchor that makes the montage feel like one layout"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 2.2, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 6.1, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "editorial build, staccato portrait swaps, calm type end"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "geometric-shapes", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "proof", "cta"],
+    "beats": [
+      {"t": 1.07, "role": "hook", "what": "title over the first portrait"},
+      {"t": 3.0, "role": "setup", "what": "'your story' with break-out portrait"},
+      {"t": 5.4, "role": "proof", "what": "rapid swaps of different people"},
+      {"t": 9.03, "role": "cta", "what": "brand lock-up"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cut-out PNGs with a rectangle matte only on the lower body for the break-out; text animators with random position for the scatter; Trim Paths on hairlines; hold-keyframe image swaps",
+    "remotion_approach": "Img cut-out layered twice: once clipped to the box, once with clip-path covering only head area above the box; swaps via Sequence of 8–9 frames each; SVG hairlines with dashoffset",
+    "assets_needed": "5–6 cut-out portraits",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Head breaks out of the colour box",
+      "technique_tags": ["mask-reveal"],
+      "t_start": 2.2, "t_end": 3.4,
+      "what": "A cut-out portrait sits in a solid colour rectangle, but the head extends above the box's top edge.",
+      "why_it_works": "Breaking the frame adds depth and energy to an otherwise flat editorial grid.",
+      "sequence": ["box appears", "portrait fills it with head overflowing the top", "caption sits overlapping the head"],
+      "timing_easing": "box ~0.3 s ease-out (est.)",
+      "requirements": "cut-out portrait with clean edges",
+      "suitable_for": "speaker cards, team intros, creator profiles",
+      "unsuitable_for": "rectangular photos without cut-outs",
+      "variations": "arm or prop breaks out of the side; box slides while subject stays",
+      "basis": "estimated"
+    },
+    {
+      "family": "STORY",
+      "name": "Rapid portrait swaps inside a fixed frame",
+      "technique_tags": ["swap-replace", "stagger-cascade"],
+      "t_start": 4.8, "t_end": 6.0,
+      "what": "Several different people replace each other every few frames inside the same box while the captions stay fixed.",
+      "why_it_works": "Says 'for everyone' in about a second; the constant box makes the change readable.",
+      "sequence": ["caption and box fixed", "portrait swaps on a regular beat", "hairlines draw around", "last portrait scales up slightly"],
+      "timing_easing": "~0.25–0.3 s per swap, hard cuts (est. from strip spikes)",
+      "requirements": "4–6 portraits shot in similar framing",
+      "suitable_for": "community, audience, team or customer montages",
+      "unsuitable_for": "single-subject stories",
+      "variations": "swaps accelerate; box colour changes per person",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "confident editorial palette and type, smart break-out and swap devices; stock cut-outs and tiny body copy keep it ordinary",
+  "notable": false
+}

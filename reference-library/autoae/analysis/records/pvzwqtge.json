@@ -1,0 +1,89 @@
+{
+  "code": "pvzwqtge",
+  "title": "3-Point Numbered Dot Path Animation",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five dots in a zig-zag get joined by a dashed line drawn left to right; the three inner dots get labels and turn yellow",
+    "purpose": "three-step path or milestone diagram",
+    "audience": "explainer and presentation viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "timeline"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-width zig-zag across mid-height; two end dots at the frame edges, three labelled nodes in the middle",
+    "palette_note": "near-black vignette; magenta dashed line; nodes white then yellow; white labels",
+    "lighting": "soft radial vignette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "nodes > labels > line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded sans (est.)",
+    "weights_scale": "labels ~2% H bold",
+    "placement": "below low nodes, above high nodes (alternating)",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop"],
+    "readability": "high; labels hold ~2 s"
+  },
+  "motion": {
+    "summary": "Dots sit in place, then a dashed line draws from the left edge through each node; labels grow in as the line passes, the nodes swell, and then all three nodes flip to yellow at once. A slow push-in runs throughout.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "scale-burst"],
+    "easing": "steady draw; soft scale-up on nodes and labels (est.)",
+    "timing": "hold 0–1.17 s (measured); line draw ~0.5–1.4 s; labels 1.2–2.0 s; colour flip ~2.2–2.4 s; second hold 3.1–3.97 s (measured); net zoom +1.77 (measured)",
+    "principles": "the line leads, labels follow it (lead/follow)",
+    "relationships": "label placement alternates with node height so labels sit outside the path"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "calm and even"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["timeline", "flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "line begins drawing"},
+      {"t": 2.0, "role": "explanation", "what": "all three labels visible"},
+      {"t": 2.37, "role": "emphasis", "what": "nodes turn yellow"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with trim paths and dashes; node circles with scale/fill keyframes; slow camera or scale on a null",
+    "remotion_approach": "SVG polyline with strokeDasharray dashes plus a mask path for the draw; nodes as circles keyed to the draw progress; whole SVG scale 1→1.05",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Dashed path draws through pre-placed nodes, labels triggered as it passes",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.5, "t_end": 2.4,
+      "what": "Nodes are visible first as bare dots; a dashed line draws through them in order, each node's label appearing as the line reaches it, then all nodes change colour together to mark completion.",
+      "why_it_works": "Showing the dots first sets up the shape of the journey; the line then 'walks' it, so sequence and connection are explained without words.",
+      "sequence": ["bare dots on a zig-zag", "dashed line draws from the left edge", "label grows at each node on arrival", "all nodes switch to accent colour"],
+      "timing_easing": "draw ~0.9 s, labels ~0.2 s each, colour flip ~0.2 s (est.)",
+      "requirements": "3–5 points, short labels",
+      "suitable_for": "roadmaps, steps, journeys, simple line charts",
+      "unsuitable_for": "dense data or long labels",
+      "variations": "nodes flip colour one by one as the line arrives; solid line with a travelling dot",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean and readable, but plain magenta-on-black styling and a tiny idea",
+  "notable": false
+}

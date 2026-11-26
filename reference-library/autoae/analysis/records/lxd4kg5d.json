@@ -1,0 +1,80 @@
+{
+  "code": "lxd4kg5d",
+  "title": "Reverse Text Shatter Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "headline shards fly together to form the text, hold, then the text shatters back out",
+    "purpose": "symmetrical in/out text effect for social edits",
+    "audience": "short-form creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred one-line headline; dark grey 3D debris chunks ring the frame edges during the in and out",
+    "palette_note": "charcoal ground with centre lift; lemon-yellow glowing type; mid-grey debris",
+    "lighting": "glow on type; debris lit flat-grey",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline only"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded caps (est.)",
+    "weights_scale": "single black weight, ~4.5% H",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["split-reveal"],
+    "readability": "high 1.0–3.5 s"
+  },
+  "motion": {
+    "summary": "Angular yellow fragments converge from around the frame into the headline while grey debris chunks swirl at the edges. After a hold, the debris returns and the text breaks apart outward again.",
+    "techniques": ["particle-burst", "other:reverse-shatter"],
+    "easing": "assembly ease-out (pieces slow as they lock); exit ease-in (pieces accelerate away) (est.)",
+    "timing": "assembly 0.2–1.0 s (strip peak ~0.6 s); holds 1.27–2.2 and 2.63–3.2 s (measured); shatter out 3.4–4.0 s",
+    "principles": "mirror symmetry: the exit is the entry played forward",
+    "relationships": "foreground text shards and background debris move together, adding depth"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.4, "type": "other:shatter", "duration": 0.6, "basis": "estimated"}],
+    "rhythm": "assemble, hold ~2.4 s, shatter"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "2D text with 3D debris layer", "parallax": "debris vs text (est.)", "lighting_materials": "matte grey debris"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 1.0, "role": "reveal", "what": "text assembled"}, {"t": 3.7, "role": "ending", "what": "text shatters out"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Shatter effect rendered then time-reversed for the intro; separate debris element layer",
+    "remotion_approach": "precompute polygon shards (voronoi of the text box) with random velocity; position = target + v*(1-p)^2 for entry; reuse the same function forward for exit",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Reverse-shatter entrance mirrored by a shatter exit",
+      "technique_tags": ["other:reverse-shatter", "particle-burst"],
+      "t_start": 0.2, "t_end": 4.0,
+      "what": "Text is built from fragments flying in and locking together, then leaves by breaking apart the same way.",
+      "why_it_works": "One shard system gives both bookends, and the reversed physics reads as 'pulling together'.",
+      "sequence": ["shards converge from all sides", "lock into text", "hold", "text breaks apart outward"],
+      "timing_easing": "in ~0.8 s ease-out; out ~0.6 s ease-in (est.)",
+      "requirements": "shard generator",
+      "suitable_for": "gaming, sports, impact titles",
+      "unsuitable_for": "minimal or premium tones",
+      "variations": "shards come from a single point; shards form a logo",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional stock shatter; yellow glow type and grey debris look cheap",
+  "notable": false
+}

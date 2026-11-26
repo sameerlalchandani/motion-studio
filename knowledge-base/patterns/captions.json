@@ -1,0 +1,609 @@
+[
+  {
+    "id": "CAP-WORD-BLUR-IN",
+    "name": "Karaoke caption: word-by-word blur-in, active word bold white, earlier words dim",
+    "family": "CAP",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 34,
+      "uses": 46
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "0.20–1.07",
+        "note": "base spec, measured: 1 blur frame at 30 fps, instant re-centre"
+      },
+      {
+        "video": "006",
+        "time_range": "5.53–5.60",
+        "note": "first top-band phrase after the low-band opening (60 fps)"
+      },
+      {
+        "video": "024",
+        "time_range": "throughout",
+        "note": "same system on light/dark flipping grounds, see CAP-LIGHT-BG-INVERT"
+      },
+      {
+        "video": "007",
+        "time_range": "0.00–3.98",
+        "note": "usage log, shot 1 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "002",
+        "time_range": "0.00–3.53",
+        "note": "usage log, shot 1 (F1-DARK-STAGE-EXPLAINER)"
+      },
+      {
+        "video": "003",
+        "time_range": "0.00–6.30",
+        "note": "usage log, shot 1 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "The house caption. One spoken phrase of 1–5 words (max 2 lines) sits centred in a fixed top band. Each word mounts on its spoken onset with a single blurred frame, then goes sharp. The word being spoken is bold white; every earlier word in the phrase drops to a regular-weight mid grey, so the eye always lands on the current word. The line re-centres instantly (no tween) each time a word is added. It is the reading spine of every narrated reel and leaves the stage below free for the visual.",
+    "when_to_use": "Every narrated reel (F1–F4). Default caption whenever there is a voiceover; skip only in music-only template demos (F5).",
+    "animation_sequence": [
+      "word onset −2…0 f: word mounts at blur(6px), opacity 0.7; the whole line snaps to its new centred layout",
+      "+1 f: word sharp, opacity 1, weight 700, #FFFFFF; the previously active word drops to weight 400, #6E6E6E",
+      "repeat per word; a keyword gets CAP-KEYWORD-SELECT-BOX 2–3 f after its blur-in",
+      "phrase end: hand off to CAP-PHRASE-CLEAR"
+    ],
+    "duration_s": "0.033 per word (1 blur frame at 30 fps; 1–2 frames at 60 fps)",
+    "easing": "step (no tween on the blur or the re-centre)",
+    "visual_requirements": "Figtree (closest match) or Inter. 64–68 px at 1080 width ('because' ascender-to-baseline 52 px, 272 px wide). Active word Bold #FFFFFF, prior words Regular #6C6C6C–#6E6E6E (measured p95 luma 108). Centred x, centre y ≈358 px (0.186–0.188 H). Word gap 0.25 em. Dark ground; on light grounds switch to CAP-LIGHT-BG-INVERT, on bright footage add CAP-SCRIM-BAND.",
+    "reproduction": "Remotion: <Caption words={[{text, startFrame, keyword?, icon?, legend?}]} />. Render the current phrase's visible words (startFrame <= frame) as a centred flex row, gap 0.25em, flex-wrap, maxWidth ~900 px, no layout transition. For each word t = frame - startFrame: t==0 -> style {filter:'blur(6px)', opacity:0.7}; t>=1 -> {filter:'none', opacity:1}. Active word = last visible word: fontWeight 700, color '#FFFFFF'; others fontWeight 400, color '#6E6E6E'. Position: absolute, top = 0.188*1920 - lineHeight/2. Feed startFrame from word-level timestamps (whisper), shifted 0–2 frames early.",
+    "parameters": {
+      "words": "[{text, startFrame, keyword?: bool, icon?: string, legend?: string}]",
+      "bandY": 0.188,
+      "fontSizePx": 66,
+      "activeColor": "#FFFFFF",
+      "priorColor": "#6E6E6E",
+      "blurPx": 6,
+      "blurFrames": 1,
+      "leadFrames": "0–2",
+      "maxWordsPerPhrase": 5,
+      "maxLines": 2,
+      "theme": "dark | light"
+    },
+    "measurements": {
+      "position": "centre y 358 px (0.186–0.188 H), centred x",
+      "font_size_px": "64–68 at 1080 w",
+      "colors": [
+        "#FFFFFF active",
+        "#6C6C6C–#6E6E6E prior (p95 luma 108, max 130)"
+      ],
+      "blur": "6 px for 1 frame (30 fps)"
+    },
+    "variants": [
+      "Light ground: palette inverts (CAP-LIGHT-BG-INVERT)",
+      "Low or bottom band when the top band is taken (CAP-LOWER-RELOCATE)",
+      "Inline emoji token before a noun (CAP-INLINE-EMOJI-ICON)"
+    ],
+    "basis": "measured",
+    "notes": "Caption changes median 19.3/min across reels (up to 66/min). Pairs with AUD-CUT-ON-PHRASE: text leads picture by 1–2 frames."
+  },
+  {
+    "id": "CAP-PHRASE-CLEAR",
+    "name": "Phrase exit: whole line greys for 1 frame, 1–2 blank frames, next phrase starts",
+    "family": "CAP",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 22,
+      "uses": 30
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "1.70–1.80",
+        "note": "measured: f51 all grey, f52–53 blank, f54 next word blurred"
+      },
+      {
+        "video": "001",
+        "time_range": "7.37–7.43",
+        "note": "same, keyword box greys with the line"
+      },
+      {
+        "video": "007",
+        "time_range": "6.72–8.13",
+        "note": "usage log, shot 3 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "019",
+        "time_range": "3.17–5.20",
+        "note": "usage log, shot 3 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "032",
+        "time_range": "10.60–21.50",
+        "note": "usage log, shot 3 (F3-PHOTOREAL-CAMERA-JOURNEY)"
+      }
+    ],
+    "description": "How a karaoke phrase leaves. On its last frame the whole line, including the active word and the keyword box, drops to grey. Then the band is empty for 1–2 frames, and the first word of the next phrase blurs in. The micro-gap makes each phrase read as a separate thought without any animated exit.",
+    "when_to_use": "At every phrase boundary of CAP-WORD-BLUR-IN. Also clear 2–6 frames before a hard picture cut so the caption doesn't straddle it.",
+    "animation_sequence": [
+      "phraseEnd−1: every word (and the keyword box stroke/fill) set to #6E6E6E",
+      "phraseEnd … phraseEnd+1: band renders nothing",
+      "phraseEnd+2 (or +1): first word of the next phrase at blur(6px)"
+    ],
+    "duration_s": "0.067–0.1 (1 grey frame + 1–2 blank frames at 30 fps)",
+    "easing": "step",
+    "visual_requirements": "None beyond CAP-WORD-BLUR-IN.",
+    "reproduction": "Remotion: in the Caption component, if frame === phraseEnd-1 force all word colours to '#6E6E6E' (and the box to its grey); if phraseEnd <= frame < nextPhraseStart render null. Schedule nextPhraseStart = max(nextWordOnset - 2, phraseEnd + 1).",
+    "parameters": {
+      "greyFrames": 1,
+      "blankFrames": "1–2",
+      "greyColor": "#6E6E6E",
+      "preCutClearFrames": "2–6"
+    },
+    "measurements": {
+      "sequence_frames": "f51 grey / f52–53 blank / f54 blurred / f55 sharp (video 001, 30 fps)"
+    },
+    "variants": [
+      "In the phrase-pop system (CAP-PHRASE-SCALE-POP) there is no grey frame: the chunk unmounts instantly and the band stays blank through speech pauses."
+    ],
+    "basis": "measured",
+    "notes": "Kept separate from CAP-WORD-BLUR-IN because it is the exit timing rule an engine must schedule on its own (between phrases, before cuts). Also seen in excluded F6 skit reels (004). Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "CAP-KEYWORD-SELECT-BOX",
+    "name": "Figma-style selection box (2 corner handles) drawn around the keyword",
+    "family": "CAP",
+    "aliases": [
+      "CAP-KEYWORD-LEGEND-COLOUR"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 36,
+      "uses": 161
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "6.83–6.97",
+        "note": "base spec, measured: handles, stroke draw, fill over 4 frames"
+      },
+      {
+        "video": "012",
+        "time_range": "9.17–61.0",
+        "note": "legend-colour variant: box tinted per entity (CPU purple, GPU green, RAM gold, bad red)"
+      },
+      {
+        "video": "007",
+        "time_range": "4.02–6.70",
+        "note": "light-palette box (pale blue fill) on white footage"
+      },
+      {
+        "video": "006",
+        "time_range": "0.00–3.77",
+        "note": "usage log, shot 1 (F3-PHOTOREAL-CAMERA-JOURNEY)"
+      },
+      {
+        "video": "019",
+        "time_range": "0.00–2.13",
+        "note": "usage log, shot 1 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "002",
+        "time_range": "0.00–3.53",
+        "note": "usage log, shot 1 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "The keyword of each phrase (usually one) gets a near-square rectangle with a thin stroke and two circular handles at top-left and bottom-right only, like a selected text layer in Figma. Handles appear first, the stroke draws from the top-left, then the fill lands. The keyword stays white even after later words become active, so the argument's key noun or number keeps glowing for the rest of the phrase. With a legend, the box takes the colour of the matching stage entity and the caption becomes a live legend for the diagram.",
+    "when_to_use": "The one noun or number per phrase that carries the argument. Use the legend-colour variant whenever the stage has colour-coded entities (CPU vs GPU, good vs bad) and the spoken word names one of them.",
+    "animation_sequence": [
+      "keyword blurs in with CAP-WORD-BLUR-IN (frame 0)",
+      "+2…+3 f: two handle dots appear at 0.4 scale",
+      "+3…+4 f: handles at full size; stroke draws from the top-left (dashoffset perimeter→0) over ~2 f",
+      "+5…+6 f: fill opacity 0→1; box holds until the phrase clears",
+      "legend variant: the stage element of the same colour lights 0.1–0.3 s after the box"
+    ],
+    "duration_s": "0.1–0.13 (4 frames at 30 fps)",
+    "easing": "linear draw over 4 frames (step-like)",
+    "visual_requirements": "Default dark palette: fill #081528, stroke #4375CD ~2 px, handles 10–12 px circles light-blue fill. Padding ~6×3 px around the word bbox, near-square corners. Light palette: fill #D8E8F8, stroke #3878C8. Legend palette defined once per reel and shared with the stage.",
+    "reproduction": "Remotion: absolutely positioned SVG over the keyword's measured bbox inflated by 6×3 px. Let t = frame - (keywordStart + 2). t 0–1: handle circles r = interpolate(t,[0,1],[4,6]); t 1–3: rect strokeDasharray=perimeter, strokeDashoffset = interpolate(t,[1,3],[perimeter,0]); t>=3: fillOpacity = interpolate(t,[3,4],[0,1]). Colours from theme map: {neutral:{stroke:'#4375CD',fill:'#081528'}, cpu:{stroke:'#B888E8',fill:'#281838'}, gpu:{stroke:'#88B828',fill:'#182808'}, ram:{stroke:'#E8C858',fill:'#282808'}, bad:{stroke:'#E84868',fill:'#280808'}, light:{stroke:'#3878C8',fill:'#D8E8F8'}}. Keep the keyword's text colour at #FFFFFF regardless of active state.",
+    "parameters": {
+      "legend": "neutral | <entity key>",
+      "legendMap": "{key: {stroke, fill}}",
+      "delayFrames": "2–3",
+      "drawFrames": 4,
+      "padPx": [
+        6,
+        3
+      ],
+      "strokePx": 2,
+      "handleDiameterPx": "10–12",
+      "handles": "top-left + bottom-right"
+    },
+    "measurements": {
+      "colors": [
+        "#081528 fill / #4375CD stroke (neutral)",
+        "purple ~#B888E8 / #281838",
+        "green ~#88B828 / #182808",
+        "gold ~#E8C858 / #282808",
+        "red ~#E84868 / #280808",
+        "light theme #D8E8F8 / #3878C8"
+      ],
+      "position": "inline in caption at 0.188 H",
+      "frames": "f206 handles, f207 full, f208 stroke, f209–210 fill (001)"
+    },
+    "variants": [
+      "neutral blue (default)",
+      "legend colour: box hue = stage entity colour (012, 029)",
+      "light theme on white grounds (see CAP-LIGHT-BG-INVERT)"
+    ],
+    "basis": "measured",
+    "notes": "CAP-KEYWORD-LEGEND-COLOUR merged in: identical mechanics, only the colour comes from a legend key. Legend colours quantised to 16-level bins in 012."
+  },
+  {
+    "id": "CAP-INLINE-EMOJI-ICON",
+    "name": "Colour emoji inline before a concrete keyword in the caption",
+    "family": "CAP",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 17,
+      "uses": 54
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "002",
+        "time_range": "2.87",
+        "note": "thumbs-up before 'thumb', then select box builds"
+      },
+      {
+        "video": "003",
+        "time_range": "0.25 / 11.0 / 32.0",
+        "note": "phone, lightning, droplet; icon stays full colour after the word dims"
+      },
+      {
+        "video": "006",
+        "time_range": "15.0 / 45.7",
+        "note": "suitcase, eyes"
+      },
+      {
+        "video": "015",
+        "time_range": "11.23–13.37",
+        "note": "usage log, shot 8 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "024",
+        "time_range": "36.47–43.40",
+        "note": "usage log, shot 13 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "014",
+        "time_range": "0.00–5.90",
+        "note": "usage log, shot 1 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "A small colour emoji sits in the caption line directly before a concrete noun and arrives in the same frame as its word's blur-in. It keeps full colour after the word dims. It gives a picture to the noun for a split second at no layout cost.",
+    "when_to_use": "Concrete, picturable nouns (phone, book, rain, suitcase). Max one per phrase; never on abstract words.",
+    "animation_sequence": [
+      "frame 0: icon + word mount together at blur(6px)",
+      "+1 f: both sharp; the word follows normal dim rules, the icon stays full colour",
+      "if the word is also the keyword, the select box builds around the word only, 2–3 f later"
+    ],
+    "duration_s": "0.033",
+    "easing": "step (shares the word's blur-in)",
+    "visual_requirements": "Apple-style (or Noto) colour emoji at ~0.8–0.9 em, ~45–55 px tall at 1080 w; gap ~12 px before the word.",
+    "reproduction": "Remotion: caption token {text, icon}. Render <span style={{display:'inline-flex',alignItems:'center',gap:12}}><img src={emojiPng(icon)} style={{height:'0.85em'}}/>{text}</span> and apply the word's blur/opacity keyframes to the whole span; exclude the img from the dim colour.",
+    "parameters": {
+      "icon": "emoji char or asset",
+      "sizeEm": "0.8–0.9",
+      "gapPx": 12,
+      "maxPerPhrase": 1
+    },
+    "measurements": {
+      "size_px": "~45–55 px tall (est.)",
+      "position": "inline, ~12 px before the word (est.)"
+    },
+    "variants": [],
+    "basis": "mixed",
+    "notes": "Timing measured (002, 003); size estimated."
+  },
+  {
+    "id": "CAP-LIGHT-BG-INVERT",
+    "name": "Caption palette inverts to dark-on-light over light grounds",
+    "family": "CAP",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 9,
+      "uses": 14
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "007",
+        "time_range": "4.02–6.70",
+        "note": "measured palette on a white clip; switches on the clip's first frame"
+      },
+      {
+        "video": "019",
+        "time_range": "2.13–3.17",
+        "note": "usage log, shot 2 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "010",
+        "time_range": "3.65–6.25",
+        "note": "usage log, shot 3 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "024",
+        "time_range": "10.40–12.80",
+        "note": "usage log, shot 6 (F2-CHAPTER-FLIP-SYSTEM)"
+      }
+    ],
+    "description": "The same karaoke caption with its palette flipped for light grounds: active word near-black, prior words mid grey, keyword box pale-blue fill with a blue stroke. The swap happens on the first frame the light ground shows, with no transition, so the caption never loses contrast through a theme flip.",
+    "when_to_use": "Any shot whose ground is light (#F8–#FAFAFA chapter grounds in F2, white product clips in F4). Drive it from a per-shot luminance flag.",
+    "animation_sequence": [
+      "cut / theme-flip frame: caption tokens switch to the light palette in the same frame",
+      "keyword box builds in the light palette as usual"
+    ],
+    "duration_s": "0 (instant swap)",
+    "easing": "instant",
+    "visual_requirements": "Per-shot background luminance flag (theme: 'light' | 'dark').",
+    "reproduction": "Remotion: Caption reads theme from the active shot. light = {active:'#181818', prior:'#686868', boxFill:'#D8E8F8', boxStroke:'#3878C8'}; dark = {active:'#FFFFFF', prior:'#6E6E6E', boxFill:'#081528', boxStroke:'#4375CD'}. No interpolation between them.",
+    "parameters": {
+      "theme": "light | dark",
+      "light": {
+        "active": "#181818",
+        "prior": "#686868",
+        "boxFill": "#D8E8F8",
+        "boxStroke": "#3878C8"
+      }
+    },
+    "measurements": {
+      "colors": [
+        "#181818 active",
+        "#686868 prior",
+        "#D8E8F8 box fill",
+        "#3878C8 box stroke"
+      ],
+      "position": "centre y 0.187 H"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Signature of F2 chapter-flip reels where grounds alternate #111111 / #F8–FAFAFA."
+  },
+  {
+    "id": "CAP-SCRIM-BAND",
+    "name": "Soft dark band behind the caption over bright imagery",
+    "family": "CAP",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 13
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "006",
+        "time_range": "1.8–3.7, 28.6–31",
+        "note": "radial ellipse, luma 16–60 inside vs 120–187 around"
+      },
+      {
+        "video": "007",
+        "time_range": "11.5–17.3",
+        "note": "linear feathered band on campfire / LED clips"
+      },
+      {
+        "video": "003",
+        "time_range": "16.20–19.25",
+        "note": "usage log, shot 4 (F1-DARK-STAGE-EXPLAINER)"
+      },
+      {
+        "video": "010",
+        "time_range": "7.68–8.73",
+        "note": "usage log, shot 5 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "034",
+        "time_range": "75.90–79.10",
+        "note": "usage log, shot 25 (F3-PHOTOREAL-CAMERA-JOURNEY)"
+      }
+    ],
+    "description": "A feathered dark band or ellipse sits behind the caption band on bright or busy footage so the white and grey words stay legible. It arrives with the bright scene and has no animation of its own.",
+    "when_to_use": "Any shot where the caption band region has mean luma above ~100 or busy texture. Not needed on dark stages. Note: on mid-luma sets grey prior words can still fail; check contrast.",
+    "animation_sequence": [
+      "appears and disappears with the bright shot; no separate animation"
+    ],
+    "duration_s": "0 (static, shot-length)",
+    "easing": "n/a",
+    "visual_requirements": "Gradient element only, behind the caption, y ≈0.12–0.26 H.",
+    "reproduction": "Remotion: absolute div behind the caption, top 0.12 H to 0.26 H, full width. Radial variant: background radial-gradient(ellipse 60% 100% at 50% 50%, rgba(0,0,0,0.75), transparent). Linear variant: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.35) 20%, rgba(0,0,0,.35) 80%, transparent 100%). Opacity from the shot's band luma (0 on dark shots).",
+    "parameters": {
+      "shape": "radial | linear",
+      "maxAlpha": "0.35–0.75",
+      "yRange": [
+        0.12,
+        0.26
+      ]
+    },
+    "measurements": {
+      "radial": "band y ~260–480 px; luma 16–60 inside vs 120–187 around (006 f1740, f7560)",
+      "linear": "y ~0.12–0.26 H; row-median luma 31–37 vs 43–71 below (007 f795)"
+    },
+    "variants": [
+      "radial ellipse, strong (0.75 alpha) on photoreal renders",
+      "linear band, light (0.35 alpha) on live footage"
+    ],
+    "basis": "mixed",
+    "notes": "006 measured, 007 estimated."
+  },
+  {
+    "id": "CAP-LOWER-RELOCATE",
+    "name": "Caption relocates to a low/bottom band when the top band is taken",
+    "family": "CAP",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 7
+    },
+    "formats": [
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "009",
+        "time_range": "19.85–21.97",
+        "note": "end card: caption drops to ~0.86 H under the CTA headline"
+      },
+      {
+        "video": "006",
+        "time_range": "0.00–5.53",
+        "note": "opening: caption low at 0.74 H, jumps to the top band at a phrase boundary"
+      },
+      {
+        "video": "032",
+        "time_range": "0.00–2.97",
+        "note": "low at ~0.74 H while TXT-HOOK-HEADLINE-HOLD owns the top slot"
+      },
+      {
+        "video": "008",
+        "time_range": "20.10–22.20",
+        "note": "usage log, shot 13 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "010",
+        "time_range": "19.03–21.22",
+        "note": "usage log, shot 14 (F4-UI-PRODUCT-PROMO)"
+      }
+    ],
+    "description": "The same karaoke caption (size, colours, keyword box) moves between bands depending on what else owns the frame: low (~0.74 H) or bottom (~0.83–0.86 H) while a headline, hook or CTA card occupies the top, and back to the house top band (0.188 H) once that clears. The move happens at a phrase boundary, in one frame, with no animation.",
+    "when_to_use": "End cards (TXT-CTA-KEYWORD-ENDCARD), silent hook headlines (TXT-HOOK-HEADLINE-HOLD), and any scene whose top band carries a headline. Only relocate at phrase boundaries.",
+    "animation_sequence": [
+      "phrase N clears in the old band (CAP-PHRASE-CLEAR)",
+      "phrase N+1 starts in the new band, same frame grammar; no tween"
+    ],
+    "duration_s": "0 (instant)",
+    "easing": "instant",
+    "visual_requirements": "None.",
+    "reproduction": "Remotion: Caption takes band: 'top' (0.188 H) | 'low' (0.74 H) | 'bottom' (0.86 H), resolved per phrase at its start frame from scene flags (headlineMounted, endCard). Never change band mid-phrase.",
+    "parameters": {
+      "band": "top | low | bottom",
+      "topY": 0.188,
+      "lowY": "0.734–0.740",
+      "bottomY": "0.83–0.86"
+    },
+    "measurements": {
+      "position": "low centre y 0.734–0.740 H (006 f18, f60); bottom lines y 1565–1730 px, centre ~0.86 H (009); end-card caption 0.80–0.86 H (007, 008)"
+    },
+    "variants": [
+      "low band during a silent hook headline",
+      "bottom band on CTA end cards"
+    ],
+    "basis": "measured",
+    "notes": "In 006 the trigger was the presenter layer entering; that presenter is not part of this library. Generalised trigger: the top band is occupied."
+  },
+  {
+    "id": "CAP-PHRASE-SCALE-POP",
+    "name": "Phrase-chunk caption that scale-pops, keyword in a solid white pill",
+    "family": "CAP",
+    "aliases": [
+      "CAP-KEYWORD-PILL"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 36
+    },
+    "formats": [],
+    "references": [
+      {
+        "video": "005",
+        "time_range": "0.18–0.30",
+        "note": "measured spring: 0.887→1.016 peak→1.000 over 7 f at 60 fps"
+      },
+      {
+        "video": "005",
+        "time_range": "throughout",
+        "note": "keyword pill: white fill, #0A0909 text, radius ~22 px"
+      },
+      {
+        "video": "004",
+        "time_range": "9.83–9.90",
+        "note": "ease-out 4 f, no visible overshoot; clears 2–6 f before cuts"
+      }
+    ],
+    "description": "An alternative, punchier caption system. 1–4 word chunks on one line, every word bold white (no dimming), with at most one keyword set as near-black text inside a solid white rounded pill. Each chunk replaces the previous one instantly and pops from ~0.88–0.9 scale to 1.0 with a tiny overshoot; it exits with a hard 1-frame unmount. The pill arrives fully formed with the chunk.",
+    "when_to_use": "High-energy promos or footage-heavy reels where the stage sits behind the caption and the karaoke dim grammar would be too quiet. Do not mix with CAP-WORD-BLUR-IN in one reel.",
+    "animation_sequence": [
+      "frame 0: chunk mounts at scale 0.887, full opacity, pill already filled",
+      "frames 1–4: 0.938, 0.989, 1.005, 1.016 (peak)",
+      "frames 5–7: 1.011, 1.005, 1.000 (settled, 60 fps)",
+      "chunk end: instant unmount; band blank during pauses; clear 2–6 f before a picture cut, next chunk lands 2–4 f after"
+    ],
+    "duration_s": "0.067–0.117 (4–7 frames at 60 fps)",
+    "easing": "underdamped spring, ~1.6% overshoot (005); ease-out cubic, no overshoot (004)",
+    "visual_requirements": "Bold geometric sans (Figtree / Inter Display Bold), ~72–80 px at 1080 w, white #FDFCFB–#FFFFFF, soft dark text-shadow for busy backgrounds. Pill: white fill, text #0A0909–#181818, radius 16–22 px, ~14 px horizontal padding, ~86–88 px tall. Centred x, centre y 0.675–0.685 H.",
+    "reproduction": "Remotion (60 fps): per chunk <Sequence from={firstWordFrame - 3} durationInFrames={len}>; s = spring({frame, fps, config:{damping:14, stiffness:300, mass:0.5}}); scale = interpolate(s,[0,1],[0.88,1]); no opacity ramp. Keyword: <span style={{background:'#fff', color:'#0a0909', borderRadius:22, padding:'0 14px'}}>. textShadow '0 2px 18px rgba(0,0,0,.45)'. At 30 fps use interpolate(frame,[0,2],[0.9,1],{easing:Easing.out(Easing.cubic)}).",
+    "parameters": {
+      "chunkWords": "1–4",
+      "fromScale": "0.88–0.9",
+      "spring": {
+        "damping": 14,
+        "stiffness": 300,
+        "mass": 0.5
+      },
+      "overshoot": "0–1.6%",
+      "bandY": 0.68,
+      "keywordStyle": "pill",
+      "pillRadiusPx": "16–22",
+      "leadSeconds": 0.05
+    },
+    "measurements": {
+      "scale_curve_60fps": "0.887, 0.938, 0.989, 1.005, 1.016, 1.011, 1.005, 1.000",
+      "size_px": "ascender 56 px, x-height 40 px (~76–80 px font); phrase width 235–615 px",
+      "pill": "320×86 px for 'hundred'; height 88 px in 004",
+      "colors": [
+        "#FFFFFF / #FDFCFB text",
+        "#FDFCFD pill",
+        "#0A0909–#181818 pill text"
+      ],
+      "position": "centre y 0.675–0.685 H (1315 px)"
+    },
+    "variants": [
+      "spring with 1.6% overshoot (005)",
+      "ease-out cubic, no overshoot (004)"
+    ],
+    "basis": "measured",
+    "notes": "CAP-KEYWORD-PILL merged in: it has no motion of its own, it is the keyword style of this system. Numbers are spelled out as words in the pill. The caption system itself is generic and reusable outside skits. Only seen in excluded F6 skit reels (004, 005, 013); formats left empty. Only the text/caption mechanics are kept, nothing character-specific."
+  }
+]

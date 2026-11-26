@@ -1,0 +1,103 @@
+{
+  "code": "g6ks4xng",
+  "title": "0X100x Style 3D Pie Chart Highlight",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–3.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single highlighted slice on a soft gradient pie, labelled by a drawn callout",
+    "purpose": "isolate one share or percentage in an explainer",
+    "audience": "explainer and business-content viewers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["stat-highlight", "chart-story"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; pie at upper-middle, off-centre left; callout elbow to the upper right; large empty lower half",
+    "palette_note": "light grey ground, pie disc in soft periwinkle-to-white radial blobs, slice in saturated ultramarine, thin dark label type",
+    "lighting": "soft radial gradients inside the disc fake a rounded 3D surface",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "dark slice > pie body > callout label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans (Lato/Myriad-like) regular (est.)",
+    "weights_scale": "one small label, ~3% W",
+    "placement": "at the end of the callout elbow, above-right of the slice",
+    "line_breaks": "single short line",
+    "kinetic": ["word-by-word", "other:baseline-settle"],
+    "readability": "low-medium; label is very small for portrait social"
+  },
+  "motion": {
+    "summary": "A thin wedge sweeps round the disc from the left and settles at twelve o'clock. A thin callout line then draws up and across to an elbow, and the label's words drop in staggered, each from a different height, before settling onto one baseline.",
+    "techniques": ["orbit-rotation", "path-draw-stroke", "stagger-cascade"],
+    "easing": "slice sweep ease-out; callout draws linear; words ease-out to baseline (est.)",
+    "timing": "slice sweep 0–0.7 s; callout draws 0.7–1.5 s; words 1.8–3.0 s; holds 0.63–1.87 and 2.4–3.37 s (measured from metrics); exit ~3.5 s",
+    "principles": "follow-through: words float down onto the baseline after arriving; anticipation: none",
+    "relationships": "callout starts at the slice tip, so the label is visually tied to the wedge"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.5, "type": "dissolve-crossfade", "duration": 0.13, "basis": "estimated", "note": "quick vanish to blank"}],
+    "rhythm": "single beat: sweep, point, label, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D with gradient shading",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["emphasis"],
+    "beats": [
+      {"t": 0.7, "role": "emphasis", "what": "slice locks at top"},
+      {"t": 3.0, "role": "emphasis", "what": "label fully settled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer circle with gradient fills, wedge via trim paths or rotation, stroke with trim-paths draw, text animator with per-word Y offset",
+    "remotion_approach": "SVG circle with radial gradients; wedge as SVG path with interpolated start/end angles; stroke-dashoffset callout; words with staggered translateY",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Sweeping wedge settles, then a callout draws to its label",
+      "technique_tags": ["orbit-rotation", "path-draw-stroke"],
+      "t_start": 0.0, "t_end": 1.5,
+      "what": "A single wedge rotates around the disc and stops at the top, then a thin elbow line draws from its tip to an empty label slot.",
+      "why_it_works": "The sweep draws the eye around the whole pie before landing on the one share that matters; the callout ties number to wedge.",
+      "sequence": ["wedge enters as a hairline at nine o'clock", "rotates clockwise, widening", "stops at twelve", "elbow line draws up then right"],
+      "timing_easing": "~0.7 s sweep ease-out; ~0.8 s line draw (est.)",
+      "requirements": "pie or donut shape",
+      "suitable_for": "one-stat highlights, market share",
+      "unsuitable_for": "multi-slice comparisons",
+      "variations": "wedge grows in angle as a counter rolls",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Scattered words settle onto one baseline",
+      "technique_tags": ["stagger-cascade", "other:baseline-settle"],
+      "t_start": 1.8, "t_end": 3.0,
+      "what": "Label words appear at different vertical offsets and drift down until they sit on a common line.",
+      "why_it_works": "Gentle, unhurried arrival suits annotation text and adds life to a tiny label.",
+      "sequence": ["first word appears low", "second and third appear higher, stepped", "all drift to the baseline"],
+      "timing_easing": "~1.2 s, soft ease-out (est.)",
+      "requirements": "short label",
+      "suitable_for": "callouts, chart labels",
+      "unsuitable_for": "headlines needing punch",
+      "variations": "settle from below; letters instead of words",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean and calm, but the '3D' is only a gradient and the label is too small to read on a phone",
+  "notable": false
+}

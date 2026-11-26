@@ -1,0 +1,172 @@
+{
+  "code": "c159utsp",
+  "title": "Dynamic Eye Animation with Text Highlights",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip + 1 strip 4.8–7.2 s @8fps (19 frames)",
+  "content": {
+    "subject": "a realistic eyeball in a dark side panel watches as headline, subline and a highlighted final line build, then all but the final line disperse",
+    "purpose": "editorial text sequence that ends on one highlighted takeaway",
+    "audience": "commentary, education and design creators",
+    "genre": [
+      "kinetic-typography",
+      "educational-explainer"
+    ],
+    "use_case": [
+      "hook-opener",
+      "stat-highlight",
+      "title-card"
+    ],
+    "tone": [
+      "minimal-editorial",
+      "dramatic-cinematic"
+    ]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "dark panel with an eyeball at the right edge; text block left of centre; tiny label top of the panel",
+    "palette_note": "light grey to white gradient ground, black panel, greyscale photoreal eye; dark grey text; one acid-yellow highlight bar",
+    "lighting": "soft top vignette",
+    "depth": "layered-2.5d",
+    "texture": "drifting dust specks",
+    "hierarchy": "highlighted final line > headline > subline > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "wide grotesque caps for headline, heavy condensed caps for the highlighted line (est.)",
+    "weights_scale": "headline ~3% W regular; final line ~2.5% W black weight on yellow",
+    "placement": "left-centre, left-aligned",
+    "line_breaks": "headline, subline, final line stacked",
+    "kinetic": [
+      "word-by-word",
+      "typewriter",
+      "highlight-box"
+    ],
+    "readability": "medium: small sizes but long holds"
+  },
+  "motion": {
+    "summary": "The panel with the eye slides in from the right edge. The headline builds word by word with each word scaling up from small, the subline types with a cursor, then a yellow bar wipes ahead of the final line as it types. The other lines vanish and break into specks, and the highlighted line drifts toward the middle.",
+    "techniques": [
+      "reveal-by-shape-wipe",
+      "stagger-cascade",
+      "particle-burst",
+      "ease-out-entrance"
+    ],
+    "easing": "panel slide ease-out (flow spikes 0.2–0.7 s); highlight bar leads the typing; drift ease-in-out (est.)",
+    "timing": "panel 0.2–0.7 s; headline 1.97–3.3 s; subline 3.3–4.0 s; highlight + final line 5.0–5.6 s (measured); headline and label vanish 5.6–5.9 s (measured); subline disperses 6.3–6.6 s (measured); final line drifts to centre 6.4–7.2 s (measured); holds 7.17–8.97, 9.0–9.67 s",
+    "principles": "anticipation: the yellow bar runs ahead of the letters it will hold",
+    "relationships": "eye faces into the text area, directing attention leftward"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow build of three lines, then a subtraction leaving one"
+  },
+  "camera_3d": {
+    "moves": [
+      "static"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "photoreal eye asset"
+  },
+  "graphics": [
+    "photo-frames",
+    "geometric-shapes"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "hook",
+      "explanation",
+      "emphasis"
+    ],
+    "beats": [
+      {
+        "t": 0.7,
+        "role": "hook",
+        "what": "eye panel enters"
+      },
+      {
+        "t": 3.3,
+        "role": "explanation",
+        "what": "headline set"
+      },
+      {
+        "t": 5.6,
+        "role": "emphasis",
+        "what": "highlighted takeaway"
+      },
+      {
+        "t": 7.2,
+        "role": "payoff",
+        "what": "only the takeaway remains"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) eye PNG in a panel, text animators (scale per word, typewriter), shape-layer highlight with trim, particle dissolve on exit",
+    "remotion_approach": "words with spring scale stagger; highlight div width interpolated slightly ahead of character count; exit lines via opacity + small dot particles",
+    "assets_needed": "eye image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Highlight bar runs ahead of the typing",
+      "technique_tags": [
+        "highlight-box",
+        "typewriter"
+      ],
+      "t_start": 5.0,
+      "t_end": 5.6,
+      "what": "A coloured marker bar extends from the left a few characters ahead of the text, and the letters type into it.",
+      "why_it_works": "The bar announces 'this one matters' before the words arrive, like a highlighter pen in motion.",
+      "sequence": [
+        "empty space",
+        "bar starts at the line's left edge",
+        "bar extends with a small lead",
+        "letters type into the bar",
+        "bar stops at the line's end"
+      ],
+      "timing_easing": "~0.6 s for ~20 characters, linear (measured)",
+      "requirements": "one short key line, high-contrast marker colour",
+      "suitable_for": "key takeaways, quotes, stats",
+      "unsuitable_for": "multiple highlights at once",
+      "variations": "bar wipes after the text; bar animates as a scribble",
+      "basis": "measured"
+    },
+    {
+      "family": "STORY",
+      "name": "Build three, keep one",
+      "technique_tags": [
+        "particle-burst",
+        "stagger-cascade"
+      ],
+      "t_start": 1.97,
+      "t_end": 7.2,
+      "what": "Several lines build up as context; then everything except the highlighted line vanishes or crumbles and the survivor moves to centre.",
+      "why_it_works": "Subtraction makes the takeaway feel like the conclusion of the build.",
+      "sequence": [
+        "headline builds",
+        "subline types",
+        "highlighted final line",
+        "others vanish or disperse",
+        "survivor recentres"
+      ],
+      "timing_easing": "build ~3.5 s, subtraction ~1 s, recentre ~0.8 s (mixed)",
+      "requirements": "2–4 lines with one clear takeaway",
+      "suitable_for": "summaries, myth-busting, conclusions",
+      "unsuitable_for": "lists where all items matter",
+      "variations": "lines strike through before vanishing",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "editorial restraint, strong photoreal eye and a good subtraction beat; small text and dust specks hold it back",
+  "notable": false
+}

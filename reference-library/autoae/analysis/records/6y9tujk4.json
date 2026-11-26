@@ -1,0 +1,187 @@
+{
+  "code": "6y9tujk4",
+  "title": "Horizontal-to-Vertical Image Transition with Shake Effect",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.30 s) + motion strip + 1 strip 2.6–4.0 s @10fps (15 frames)",
+  "content": {
+    "subject": "a stack of landscape cards with a title, then a fly-through of extruded 3D text into a space of hanging portrait tags",
+    "purpose": "energetic montage opener moving from landscape media to portrait media",
+    "audience": "creator and social viewers",
+    "genre": [
+      "social-creator",
+      "3d-motion-product-viz"
+    ],
+    "use_case": [
+      "intro",
+      "section-transition"
+    ],
+    "tone": [
+      "energetic",
+      "bold-loud",
+      "playful"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "act 1: three landscape cards stacked centrally with a title over the middle; act 2: portrait tags hung on dashed orange strings scattered in 3D space",
+    "palette_note": "dark charcoal ground; title in yellow-to-orange gradient with thick extrusion; tags carry media colour; strings dashed orange-red",
+    "lighting": "soft shadows behind tags; extrusion shading on type",
+    "depth": "true-3d",
+    "texture": "heavy motion blur and camera shake",
+    "hierarchy": "title > tags"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded display caps with 3D extrusion (est.)",
+    "weights_scale": "~6% H at rest, fills frame during fly-through",
+    "placement": "centred over the middle card",
+    "line_breaks": "single line",
+    "kinetic": [
+      "3d-extrude-flip",
+      "letter-stagger"
+    ],
+    "readability": "brief; ~1 s readable"
+  },
+  "motion": {
+    "summary": "Three cards fade up stacked; a title builds letter by letter over them. The camera then rushes into the extruded title until its gradient face fills the frame and bursts through into a 3D field of hanging portrait tags, then swings between tags with shake.",
+    "techniques": [
+      "trail-motion-blur",
+      "stagger-cascade",
+      "parallax-layers"
+    ],
+    "easing": "camera accelerates hard into the text (ease-in), lands with shake; later moves ease-in-out (est.)",
+    "timing": "cards fade 0.3–1.1 s; title 2.0–2.6 s; push into text 3.0–3.5 s (measured on strip, face fills frame ~3.5 s); tag field from 3.6 s; swings ~4.7–5.5 s and ~6.8–7.4 s (strip peaks); settle on one tag 7.8–8.3 s",
+    "principles": "anticipation: slow creep before the fly-through; follow-through: tags swing on strings after each camera move",
+    "relationships": "camera is the main actor; tags swing in response to camera moves"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {
+        "t": 3.4,
+        "type": "zoom-through",
+        "duration": 0.2,
+        "basis": "measured",
+        "note": "camera passes through the extruded title into new space"
+      },
+      {
+        "t": 5.0,
+        "type": "whip-pan",
+        "duration": 0.5,
+        "basis": "estimated"
+      },
+      {
+        "t": 7.1,
+        "type": "whip-pan",
+        "duration": 0.3,
+        "basis": "estimated"
+      }
+    ],
+    "rhythm": "slow quiet first half, three violent camera bursts in the second"
+  },
+  "camera_3d": {
+    "moves": [
+      "push-in",
+      "z-space-flythrough",
+      "shake",
+      "pan"
+    ],
+    "perspective": "3D camera with wide FOV",
+    "parallax": "strong between near and far tags",
+    "lighting_materials": "flat cards, extruded text with simple shading"
+  },
+  "graphics": [
+    "video-footage-frames",
+    "photo-frames",
+    "3d-object"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "setup",
+      "reveal"
+    ],
+    "beats": [
+      {
+        "t": 2.2,
+        "role": "setup",
+        "what": "title over stacked cards"
+      },
+      {
+        "t": 3.5,
+        "role": "reveal",
+        "what": "burst through text into tag space"
+      },
+      {
+        "t": 8.0,
+        "role": "ending",
+        "what": "settle on a single portrait tag"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) extruded 3D text (Cinema 4D renderer or plugin), 3D camera with wiggle shake, hanging tags with rotation pendulum expressions",
+    "remotion_approach": "R3F: TextGeometry with gradient material, camera z animated through it; planes with video textures hanging from Line curves; small damped-sine rotation per tag after each camera move; camera shake via noise",
+    "assets_needed": "3 landscape + 3–4 portrait clips; display font for extrusion",
+    "complexity": 4
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Fly through an extruded title into a new 3D space",
+      "technique_tags": [
+        "z-space-flythrough",
+        "zoom-through",
+        "3d-extrude-flip"
+      ],
+      "t_start": 3.0,
+      "t_end": 3.6,
+      "what": "The camera accelerates into a thick extruded headline until its coloured face fills the frame, then emerges on the far side in a different scene.",
+      "why_it_works": "The title doubles as the wipe; its colour-filled frame hides the scene change.",
+      "sequence": [
+        "title holds over scene A",
+        "camera push accelerates",
+        "letter face fills frame (~2 frames)",
+        "scene B revealed beyond with shake"
+      ],
+      "timing_easing": "~0.5 s, strong ease-in, land with shake (measured on strip)",
+      "requirements": "3D text with depth, 3D camera",
+      "suitable_for": "chapter changes, high-energy openers",
+      "unsuitable_for": "calm or premium pieces",
+      "variations": "fly through a logo or a number",
+      "basis": "measured"
+    },
+    {
+      "family": "OBJ",
+      "name": "Hanging tags that swing after camera moves",
+      "technique_tags": [
+        "follow-through-overlap",
+        "parallax-layers"
+      ],
+      "t_start": 3.6,
+      "t_end": 8.3,
+      "what": "Portrait media cards hang on curved strings at different depths; every fast camera move leaves them swinging and settling.",
+      "why_it_works": "Secondary motion makes the space feel physical and turns vertical media into props.",
+      "sequence": [
+        "tags hang still",
+        "camera whips to a new tag",
+        "tags swing with damped pendulum",
+        "settle"
+      ],
+      "timing_easing": "swing damps over ~1 s (est.)",
+      "requirements": "3D scene; string curves",
+      "suitable_for": "portrait clip galleries, merch/price tags",
+      "unsuitable_for": "landscape media",
+      "variations": "tags on a single clothesline",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "ambitious 3D with a good fly-through wipe; heavy blur and busy shake make the second half hard to read",
+  "notable": false
+}

@@ -1,0 +1,99 @@
+{
+  "code": "0pdnucv6",
+  "title": "6 Text Retro Camera & 3D Coin Promo",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a vintage rangefinder camera swings toward the viewer over a red viewfinder HUD with four diagonal lines; a coin appears in its lens and an iris opens through the lens onto a dark scene with the bronze coin and two lines",
+    "purpose": "punchy promo opener that transitions into a hero object reveal",
+    "audience": "creators, social promo viewers",
+    "genre": ["product-ad", "social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "product-hero", "list-reveal"],
+    "tone": ["bold-loud", "energetic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; part 1: camera top-right cropped, four rotated lines stacked diagonally from centre to lower-right; part 2: coin centred, two lines above, blurred coin foreground bottom-left",
+    "palette_note": "part 1: saturated brick-red ground with white HUD marks and white/pink type; part 2: deep brown-black cosmic ground, copper-gold coin, white and amber type",
+    "lighting": "product-shot light on camera; warm rim on coin; out-of-focus foreground coin adds depth",
+    "depth": "mixed",
+    "texture": "camera viewfinder overlay (REC, shutter, battery), film grain on red",
+    "hierarchy": "camera/coin > diagonal stack > HUD"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans regular (est.)",
+    "weights_scale": "diagonal lines ~11% W alternating white and pale pink; part 2 lines ~4% W white and amber",
+    "placement": "part 1 diagonal stack rotated ~-30°; part 2 centred above coin",
+    "line_breaks": "4 single-word lines; then 2 lines",
+    "kinetic": ["word-by-word", "blur-in", "kinetic-stack"],
+    "readability": "medium in part 1 (rotated, overlapping camera); high in part 2"
+  },
+  "motion": {
+    "summary": "A small camera tumbles and swings toward the lens, filling the top-right while four rotated lines stack beneath it. It then turns face-on, a coin appears inside its lens, and a circular iris grows from the lens to reveal a dark scene where the coin floats and two lines settle above it.",
+    "techniques": ["orbit-rotation", "stagger-cascade", "reveal-by-shape-wipe"],
+    "easing": "camera swing ease-out; iris ease-in-out (est.)",
+    "timing": "camera swing 0.1–0.8 s (flow peak ~0.4 s); lines 1.0–2.8 s (~0.5 s apart); camera turns face-on 3.2–3.9 s (flow peak ~3.5 s); iris 3.9–4.4 s (peak ~4.2 s); coin scene lines 5.6–6.8 s; holds 4.37–5.37 and 6.33–8.33 s (measured)",
+    "principles": "anticipation: coin visible in the lens before the iris; follow-through: coin keeps a slow drift",
+    "relationships": "the lens is the transition portal; the coin is carried from one scene to the next"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.95, "type": "iris-circle", "duration": 0.45, "basis": "estimated", "note": "iris opens from the camera lens into the coin scene"}],
+    "rhythm": "busy first half, clean held second half"
+  },
+  "camera_3d": {"moves": ["push-in"], "perspective": "3D object turns, flat backgrounds", "parallax": "foreground blurred coin vs hero coin", "lighting_materials": "metal and leather camera, copper coin"},
+  "graphics": ["3d-object", "coin-badge", "other:viewfinder-hud"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "payoff"],
+    "beats": [
+      {"t": 2.8, "role": "hook", "what": "four-line diagonal stack"},
+      {"t": 3.9, "role": "reveal", "what": "coin in lens"},
+      {"t": 6.7, "role": "payoff", "what": "two lines over coin"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) camera photo sequence or 3D render with rotation, circle mask growing from lens position, coin 3D render, HUD overlay",
+    "remotion_approach": "camera Img with rotate/scale springs; scene 2 wrapped in clip-path circle centred on lens coords, radius interpolate; coin Img or R3F coin",
+    "assets_needed": "camera cut-out frames, coin render, HUD overlay",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Iris opens through an object's lens into the next scene",
+      "technique_tags": ["iris-circle", "element-carry-over"],
+      "t_start": 3.2, "t_end": 4.4,
+      "what": "A round feature of an object (a camera lens) shows a preview of the next subject, then a circle expands from it to become the new full scene.",
+      "why_it_works": "The object becomes a portal, so the scene change is motivated and the preview builds anticipation.",
+      "sequence": ["object turns to face camera", "next subject appears inside the round feature", "circle mask grows from that point", "new scene fills frame"],
+      "timing_easing": "~0.5 s iris, ease-in-out (est.)",
+      "requirements": "object with a round element, next scene ready",
+      "suitable_for": "chapter changes, promo reveals",
+      "unsuitable_for": "objects without a natural portal",
+      "variations": "porthole, eye pupil, phone camera, keyhole",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Diagonal word stack under a tumbling hero object",
+      "technique_tags": ["kinetic-stack", "stagger-cascade"],
+      "t_start": 1.0, "t_end": 2.8,
+      "what": "Single words stack diagonally on a tilted baseline, alternating two tones, while a large object hangs cropped in the corner.",
+      "why_it_works": "The diagonal echoes the object's tilt and gives the frame energy without extra elements.",
+      "sequence": ["word 1 blurs in", "words 2–4 step down-right", "tones alternate"],
+      "timing_easing": "~0.5 s per word (est.)",
+      "requirements": "short words",
+      "suitable_for": "hooks, lists of 3–5",
+      "unsuitable_for": "full sentences",
+      "variations": "stack rotates level on the payoff",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the lens-iris transition is a strong reusable idea and colour blocking is bold; HUD overlay and stock coin feel templated",
+  "notable": true
+}

@@ -1,0 +1,88 @@
+{
+  "code": "w7t9fv94",
+  "title": "Animated Character with Click-to-Reveal Image Sequence",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a presenter points at a pill button; a cursor clicks it and image cards spill out one by one and scatter around it",
+    "purpose": "host introduces a set of examples, results or screenshots",
+    "audience": "YouTube viewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter cut-out left third, pointing right; yellow pill button centre-right; four small image cards end around the button",
+    "palette_note": "near-black ground with soft vignette; yellow pill (#AAB013 family) as the single accent; presenter in grey suit; cards carry colour",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "button > cards > presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans in the pill (est.)",
+    "weights_scale": "~2% W",
+    "placement": "inside the pill",
+    "line_breaks": "single label",
+    "kinetic": ["static"],
+    "readability": "medium; small label"
+  },
+  "motion": {
+    "summary": "The presenter slides in pointing, the button appears with a cursor on it, and each click sends an image card spinning out of the button to its spot. Cards keep a gentle float after landing.",
+    "techniques": ["cursor-click-sim", "collage-pop", "stagger-cascade", "continuous-loop"],
+    "easing": "cards fly out on ease-out arcs with spin settling to a slight tilt (est.)",
+    "timing": "presenter whip-in 0–0.5 s; button ~0.5 s; cards emerge ~1.0, ~1.6, ~2.4, ~3.2 s; float to 4.1 s (estimated from sheet; strip shows low steady motion after 0.8 s)",
+    "principles": "follow-through: cards rotate a little past their resting angle and drift",
+    "relationships": "every card originates at the button, so the button reads as the source"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "fast entry, then an even ~0.7 s click beat"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "photo-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.53, "role": "setup", "what": "host points at button"},
+      {"t": 3.23, "role": "explanation", "what": "four cards out"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cursor PNG with scale-on-click; image layers with position/rotation/scale keys starting at the button anchor",
+    "remotion_approach": "cursor component with click scale; cards as Img with spring position from button origin to target, rotate settle; sine float after landing",
+    "assets_needed": "presenter cut-out, 4 images, cursor icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Each click spits a card out of the button",
+      "technique_tags": ["cursor-click-sim", "collage-pop", "stagger-cascade"],
+      "t_start": 0.5, "t_end": 3.5,
+      "what": "A cursor sits on a button; each click launches one card from behind the button, which spins out to its own resting spot around it.",
+      "why_it_works": "Cause and effect: the viewer sees exactly where each example comes from, so the grid of results feels generated rather than placed.",
+      "sequence": ["cursor on button", "click (button dips)", "card emerges, spins out on an arc", "lands tilted and floats", "repeat"],
+      "timing_easing": "~0.7 s per card, ~0.4 s flight, ease-out (est.)",
+      "requirements": "a button, a cursor, 3–6 images",
+      "suitable_for": "AI tool results, generators, 'press to see examples'",
+      "unsuitable_for": "slow, detailed image viewing",
+      "variations": "cards stack into a grid; button counter increments with each click",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the click-to-spawn idea is clear; stock presenter and tiny pill label weaken it",
+  "notable": false
+}

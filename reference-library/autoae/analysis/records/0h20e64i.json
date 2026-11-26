@@ -1,0 +1,80 @@
+{
+  "code": "0h20e64i",
+  "title": "3-Step Progress Bar Animation",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing progress bar that travels through three labelled story stages",
+    "purpose": "show where a video or story is in its arc (hook, climax, resolution)",
+    "audience": "YouTube viewers, editors teaching story structure",
+    "genre": ["educational-explainer", "social-creator"],
+    "use_case": ["timeline", "process-steps", "section-transition"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single horizontal bar across the lower-middle; stage labels float above the fill head; frame tracks the bar so it is always cropped at the left edge",
+    "palette_note": "pure black ground with a faint grey grid; neon lime-yellow fill with strong glow; dark grey unfilled track; white small-caps labels",
+    "lighting": "heavy neon glow around the fill",
+    "depth": "flat-2d",
+    "texture": "faint film grain on the track",
+    "hierarchy": "bar fill > current stage label > previous labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean geometric sans, uppercase (est.)",
+    "weights_scale": "medium weight, small (~2.5% H)",
+    "placement": "above the bar, roughly over the stage it names",
+    "line_breaks": "single words",
+    "kinetic": ["letter-stagger"],
+    "readability": "medium; small labels, but each holds 2 s+"
+  },
+  "motion": {
+    "summary": "A neon bar fills continuously while the framing slides along with it, so new stage labels arrive from the right. Each label assembles letter by letter, with letters tumbling into place on small arcs.",
+    "techniques": ["other:progress-fill", "stagger-cascade", "ease-out-entrance"],
+    "easing": "bar fill near-linear; letters ease-out with slight rotation settle (est.)",
+    "timing": "stage 1 label at start; stage 2 letters 1.4–2.3 s; framing re-steps ~5.0 s; stage 3 letters 6.0–7.4 s; bar ends ~7.9 s (estimated from sheet)",
+    "principles": "follow-through: letters rotate past and settle; overlap: label assembly runs while the bar keeps filling",
+    "relationships": "labels are anchored to points on the bar; the camera keeps the fill head in view"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow continuous progress punctuated by three label beats"},
+  "camera_3d": {"moves": ["pan", "push-in"], "perspective": "flat 2D", "parallax": "none (grid moves with the bar)", "lighting_materials": "n/a"},
+  "graphics": ["timeline", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "first stage label on a partly filled bar"},
+      {"t": 1.7, "role": "explanation", "what": "middle stage label assembles"},
+      {"t": 6.2, "role": "ending", "what": "final stage label; bar nears end"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer trim/scale for the fill, glow effect, text animator with per-character rotation/position, 2D camera pan",
+    "remotion_approach": "bar width interpolate over duration; container translateX to follow the head; per-letter spring with random rotation offsets",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Tracking progress bar with stage labels that assemble at the fill head",
+      "technique_tags": ["other:progress-fill", "letter-stagger"],
+      "t_start": 0.1, "t_end": 7.9,
+      "what": "A single glowing bar fills across the video length while the frame tracks it. When the fill reaches a stage, that stage's name builds letter by letter above it.",
+      "why_it_works": "Gives viewers a sense of position in a longer piece; tracking keeps the bar big instead of a tiny full-width line.",
+      "sequence": ["bar partly filled, first label set", "fill advances, frame slides right", "next label letters tumble in above the fill head", "repeat for final stage"],
+      "timing_easing": "fill linear; letters ~0.05 s stagger, ~0.4 s each with rotation settle (est.)",
+      "requirements": "stage names, one accent colour",
+      "suitable_for": "chapter markers, story-arc explainers, onboarding steps",
+      "unsuitable_for": "precise numeric progress",
+      "variations": "tick marks at stages; label flips to a check when passed; vertical bar for portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear idea and nice tumbling letters; neon glow is generic and the long linear fill drags",
+  "notable": false
+}

@@ -1,0 +1,79 @@
+{
+  "code": "yaufarul",
+  "title": "7-Logo Grid into Portrait Reveal Partner and Team Intro",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.93 s) + motion strip; no close-up",
+  "content": {
+    "subject": "partner logos scattered on a rotating technical grid, then cut-out portraits whose backgrounds assemble from rectangular tiles, with a pixelate swap between people",
+    "purpose": "fast partner and team intro for a company or event",
+    "audience": "B2B, events, startup social",
+    "genre": ["personal-intro-portfolio", "2d-motion-graphics"],
+    "use_case": ["team-intro", "intro"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; logos on grid intersections across the frame; person centred waist-up, scaled to fill the lower two-thirds",
+    "palette_note": "teal-green blueprint grid with thin guide lines; logo tiles in assorted brand colours; grey studio sweep; tech-blue server and space plates behind people",
+    "lighting": "studio key on portraits; environment plates add cool blue",
+    "depth": "layered-2.5d",
+    "texture": "fine scanline texture on the studio sweep; pixelation in the swap",
+    "hierarchy": "person > background plate > logos"
+  },
+  "typography": {"present": false, "faces": "n/a (logo placeholders only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A tilted green grid rotates and zooms to square-on as logo tiles pop onto its nodes. A cut to a grey studio brings a person in scaling up from below, then the backdrop is replaced by an environment photo that appears in random rectangular blocks; a pixel-mosaic swap brings in the second person and their own block-built backdrop.",
+    "techniques": ["grid-tile-cascade", "collage-pop", "scale-burst", "ease-out-entrance"],
+    "easing": "grid rotation ease-out; portrait scale-up ease-out; tile blocks snap on (est.)",
+    "timing": "grid settles 0–0.8 s; cut 1.33 s; portrait scales 1.4–2.0 s; tile backdrop 2.3–3.6 s; pixelate swap ~3.9 s (cut 3.93 s); second backdrop 4.2–4.97 s (cuts measured, rest estimated)",
+    "principles": "overlap: backdrop tiles start before the portrait finishes settling",
+    "relationships": "portrait stays fixed while the world assembles behind it"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.33, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 3.93, "type": "pixel-tile", "duration": 0.3, "basis": "estimated", "note": "mosaic pixelation swaps person A for person B"}
+    ],
+    "rhythm": "rapid, ~1.3 s per beat"
+  },
+  "camera_3d": {"moves": ["static", "push-in"], "perspective": "grid shown in perspective at the start, then flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "grid-background", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.63, "role": "setup", "what": "partner logos on the grid"},
+      {"t": 1.97, "role": "reveal", "what": "first person scales up"},
+      {"t": 4.37, "role": "reveal", "what": "second person after pixel swap"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D-rotated grid layer; logo comps with scale pops; Card Wipe or randomised rectangle masks for the tile backdrop; Mosaic effect keyframed for the swap",
+    "remotion_approach": "CSS grid background with rotate/scale interpolate; backdrop revealed by a grid of divs each with random delay opacity; pixelation via canvas downscale or SVG feMorphology-like mosaic",
+    "assets_needed": "logo set; cut-out portraits; environment plates per person",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Environment assembles behind a subject in random blocks",
+      "technique_tags": ["grid-tile-cascade", "mask-reveal"],
+      "t_start": 2.3, "t_end": 3.6,
+      "what": "A plain backdrop behind a cut-out person is replaced by a photo that appears in irregular rectangular patches until it fills the frame.",
+      "why_it_works": "The subject stays anchored while their world 'loads in', a techy reveal that suits team or bio intros.",
+      "sequence": ["subject on neutral sweep", "first blocks of the new plate appear at the edges", "blocks fill in randomly", "plate complete"],
+      "timing_easing": "~1.3 s, blocks snap on with no easing (est.)",
+      "requirements": "a cut-out subject; an environment plate",
+      "suitable_for": "team intros, speaker cards, persona introductions",
+      "unsuitable_for": "calm, organic brands",
+      "variations": "blocks follow a scan direction; blocks are rounded tiles; plate assembles from the subject outward",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic but stitched together: the green grid opening, studio and pixelate swap feel unrelated, and there is no type system",
+  "notable": false
+}

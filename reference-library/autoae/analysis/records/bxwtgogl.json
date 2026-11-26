@@ -1,0 +1,72 @@
+{
+  "code": "bxwtgogl",
+  "title": "Glitch Motion Text with Logo & Footage Transition",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame footage that glitch-wipes away to a textured card with typed copy, a logo tile and a yellow payoff phrase",
+    "purpose": "vertical reel beat that hands off from footage to a quote card with a logo",
+    "audience": "short-form creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["section-transition", "testimonial-quote", "social-post"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; after the transition a centred stack: small headline, yellow subline, square logo tile, big yellow phrase",
+    "palette_note": "speckled light-grey ground; near-black caps; mustard-yellow accent lines; logo tile in deep violet with RGB-split edges",
+    "lighting": "flat; chromatic fringe",
+    "depth": "flat-2d",
+    "texture": "speckle noise ground",
+    "hierarchy": "logo tile > payoff phrase > headline > subline"
+  },
+  "typography": {"present": true, "faces": "condensed bold grotesk caps (est.)", "weights_scale": "headline ~8% W; subline ~4% W; payoff ~12% W", "placement": "centred around the tile", "line_breaks": "headline / subline above, payoff below", "kinetic": ["typewriter", "letter-stagger"], "readability": "medium; fast"},
+  "motion": {
+    "summary": "Footage holds, then slices into vertical streaks and smears off while a white flash-frame of noise passes. The card arrives with the logo tile popping in and the lines typing on one after another.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance", "stagger-cascade"],
+    "easing": "glitch is abrupt; tile and type settle with ease-out (est.)",
+    "timing": "footage hold 0–0.73 s (measured); glitch streak 0.9–1.2 s; headline types 1.3–2.1 s; subline 1.6–2.4 s; payoff 2.1–2.8 s; static after ~2.9 s (cut detected ~1.0 s and ~1.4 s on strip)",
+    "principles": "overlap: three text lines type in overlapping windows",
+    "relationships": "text builds above and below the tile, framing it"
+  },
+  "editing": {"shot_count": 3, "transitions": [{"t": 0.9, "type": "glitch", "duration": 0.35, "basis": "estimated", "note": "vertical slice streaks plus a noisy white frame"}], "rhythm": "very fast: 0.8 s footage, 0.3 s glitch, 1.5 s type build"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "footage"},
+      {"t": 1.4, "role": "emphasis", "what": "logo tile and headline"},
+      {"t": 2.8, "role": "payoff", "what": "yellow payoff phrase complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) displacement/slice glitch preset on an adjustment layer, RGB split, typewriter text animators",
+    "remotion_approach": "glitch via several clip-path slices with random translateY per frame (seeded); shader or CSS channel offset for RGB split; char slice typewriter",
+    "assets_needed": "one clip, one logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Vertical slice-smear glitch from footage to text card",
+      "technique_tags": ["glitch", "trail-motion-blur"],
+      "t_start": 0.9, "t_end": 1.3,
+      "what": "The footage breaks into tall vertical strips that smear downward, a noisy blank frame passes, and the next card is already there with an RGB-split logo tile.",
+      "why_it_works": "Very short and violent, so it reads as an edit point rather than an effect, and the RGB split on the next card keeps the glitch language going.",
+      "sequence": ["footage holds", "vertical strips displace and streak", "1–2 frames of noisy blank", "card with logo tile appears", "text starts typing"],
+      "timing_easing": "~0.35 s, no easing (est.)",
+      "requirements": "slice/displacement effect",
+      "suitable_for": "reel hand-offs, tech/edgy content",
+      "unsuitable_for": "calm or premium pieces",
+      "variations": "horizontal slices; glitch on the beat; glitch reveals footage instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "same textured-card language as other clips in this set; glitch is stock and the stacked layout is cramped",
+  "notable": false
+}

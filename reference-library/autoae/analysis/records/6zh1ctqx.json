@@ -1,0 +1,80 @@
+{
+  "code": "6zh1ctqx",
+  "title": "Text with Dynamic Background Transition",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single word grows on a deep violet field, the field collapses into a soft circle and flips to white grain, then a second phrase bounces in bold",
+    "purpose": "two-beat text statement with a dark-to-light mood flip",
+    "audience": "social creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; one word centred, later a two-word line centred and full-width",
+    "palette_note": "first half deep violet gradient with white thin text; second half white speckled paper with black thin, then black heavy type",
+    "lighting": "soft glow on the white word; the violet field contracts into a soft-edged circle",
+    "depth": "flat-2d",
+    "texture": "speckled grain on the white half",
+    "hierarchy": "single word, then the phrase"
+  },
+  "typography": {
+    "present": true,
+    "faces": "one geometric sans in light and black weights (est.)",
+    "weights_scale": "thin word grows from ~2% to ~30% W; final phrase black weight ~45% W",
+    "placement": "centred",
+    "line_breaks": "one line each",
+    "kinetic": ["scale-pop", "letter-stagger", "swap-replace"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A tiny glowing word slowly scales up on a violet field. The field shrinks into a soft circle and vanishes, leaving white grain and the word in thin black, still creeping larger. The word then swaps for a heavy phrase whose letters bounce up in a wave.",
+    "techniques": ["scale-burst", "reveal-by-shape-wipe", "stagger-cascade", "elastic-bounce"],
+    "easing": "slow continuous push on the first word; iris collapse ease-in; letters with overshoot (est.)",
+    "timing": "word grows 0.3–2.7 s; iris collapse 1.3–1.6 s (detector cut ~1.45 s, peak); hold 0–1.3 s by motion (measured); swap ~2.9 s; letters 3.0–3.6 s; hold 4.03–5.03 s (measured)",
+    "principles": "overlap: word keeps scaling through the background change; overshoot on the letter wave",
+    "relationships": "background inversion flips text colour so contrast holds"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 1.3, "type": "iris-circle", "duration": 0.3, "basis": "estimated", "note": "dark field collapses to a circle, revealing light paper"}],
+    "rhythm": "slow push, quick flip, bouncy finish"
+  },
+  "camera_3d": {"moves": ["push-in"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; the flip at ~1.45 s likely lands on a hit"},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [{"t": 0.7, "role": "setup", "what": "single word"}, {"t": 3.6, "role": "payoff", "what": "bold phrase"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) solid with elliptical feathered mask scaling down; text scale keys; per-character position animator with bounce",
+    "remotion_approach": "violet layer with radial mask (clip-path circle with feather via mask-image radial-gradient) shrinking; word scale via interpolate; letter spans with staggered springs",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Dark field collapses into a soft iris to flip the theme",
+      "technique_tags": ["iris-circle", "swap-replace"],
+      "t_start": 1.3, "t_end": 1.6,
+      "what": "The coloured background contracts into a soft-edged circle around the text and disappears, revealing a light ground underneath while the text inverts to dark.",
+      "why_it_works": "A tonal flip resets attention for the second beat without a cut, and the text never leaves the centre.",
+      "sequence": ["text on dark field", "field turns into a shrinking soft circle", "light ground revealed", "text colour inverts"],
+      "timing_easing": "~0.3 s, ease-in (est.)",
+      "requirements": "two background states",
+      "suitable_for": "question → answer, before → after, mood switch",
+      "unsuitable_for": "brand-locked colour schemes",
+      "variations": "iris expands instead; split the iris around two words",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple, tasteful two-beat with a confident type change; grain overlay is generic",
+  "notable": false
+}

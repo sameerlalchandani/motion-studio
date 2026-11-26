@@ -1,0 +1,65 @@
+{
+  "code": "o0e8sl8d",
+  "title": "Tech 2 Data Set Line Chart Animation Percentage Data Visual",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a frosted-glass chart card tilted in 3D under diagonal light shafts; two stepped line series draw in one after another, each led by an icon badge, ending with percentage labels",
+    "purpose": "show growth of two data sets in a premium, tech look",
+    "audience": "SaaS, fintech and tech marketers",
+    "genre": ["data-viz-infographic", "saas-software-demo"],
+    "use_case": ["chart-story", "stat-highlight", "comparison"],
+    "tone": ["techy-futuristic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; glass card centred ~70% W in the middle; light shafts from the upper left; reflection under the card",
+    "palette_note": "black ground, steel-blue glass card with cyan-blue top glow, thin white lines, small dark badges with violet and mint icons",
+    "lighting": "volumetric diagonal light shafts, card lit from the top, floor reflection",
+    "depth": "layered-2.5d",
+    "texture": "frosted glass with faint grid",
+    "hierarchy": "line heads + badges > percentage labels > card"
+  },
+  "typography": {"present": true, "faces": "neutral sans numerals (est.)", "weights_scale": "~2.5% W labels", "placement": "next to the line ends", "line_breaks": "n/a", "kinetic": ["counter-roll", "static"], "readability": "low to medium; labels small"},
+  "motion": {
+    "summary": "A badge travels along the first line as it draws in steps across the card, and a percentage appears at its end. The second line then draws below-then-above with its own badge, ending higher, while the card slowly rotates toward camera and finally slides out right.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "parallax-layers"],
+    "easing": "steady draw with slight ease-out at the line ends; slow card rotation; exit accelerates (flow ramps 4.1–4.5 s on strip)",
+    "timing": "series 1 draws 0.1–1.5 s, label ~1.5 s; series 2 draws 2.2–3.9 s, label ~3.6 s; card exit 4.1–4.53 s (est. + measured strip)",
+    "principles": "staging: one series at a time; follow-through: card keeps turning slowly throughout",
+    "relationships": "badge rides the head of each path, so the eye follows growth"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 4.2, "type": "push-slide", "duration": 0.33, "basis": "estimated", "note": "card exits right"}], "rhythm": "calm draws, quick exit"},
+  "camera_3d": {"moves": ["orbit"], "perspective": "card plane in perspective, slowly rotating", "parallax": "light shafts vs card", "lighting_materials": "frosted glass, volumetric light, floor reflection"},
+  "graphics": ["line-chart", "kpi-card", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "comparison", "payoff"], "beats": [{"t": 1.5, "role": "setup", "what": "first series lands at its value"}, {"t": 3.6, "role": "comparison", "what": "second series overtakes"}, {"t": 3.9, "role": "payoff", "what": "both labels shown"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer paths with Trim Paths, badges on the path via expression, 3D card layer with camera, light-shaft solids with blur",
+    "remotion_approach": "SVG polylines with stroke-dashoffset; badge positioned with getPointAtLength(progress); card div with rotateY/rotateX; CSS gradient light shafts with blur",
+    "assets_needed": "two icons, two values",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Icon badge rides the head of a drawing line",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 0.1, "t_end": 3.9,
+      "what": "Each data line draws on with a small branded badge stuck to its tip; when the line ends, the value label appears beside the badge. Two series draw one after the other.",
+      "why_it_works": "The badge personifies the series and gives the eye a clear point to follow, so the comparison reads without a legend.",
+      "sequence": ["empty card", "series A draws with badge at tip", "label A appears", "series B draws with its badge", "label B appears above A"],
+      "timing_easing": "~1.4–1.7 s per series, near-linear with ease-out at end (est.)",
+      "requirements": "two series, icon per series",
+      "suitable_for": "growth comparisons, us vs them, before/after metrics",
+      "unsuitable_for": "dense multi-series charts",
+      "variations": "badge pulses at milestones; area fill rises behind the line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "attractive glass-and-light-shaft styling; chart is small and labels hard to read",
+  "notable": false
+}

@@ -1,0 +1,198 @@
+{
+  "fragment": "audio_2d_3d",
+  "docs": ["knowledge-base/audio-synchronization.md", "knowledge-base/2d-animation-guide.md", "knowledge-base/3d-animation-guide.md"],
+  "frame_rate": {"value": 30, "unit": "fps", "basis": "measured", "source_videos": ["37 of 44 reels at 30 fps; 003,004,005,006,007,009,010 at 60"]},
+  "audio": {
+    "vo": {
+      "wpm_default": {"value": 202, "range": [184, 226], "unit": "words/min", "basis": "measured", "source_videos": ["stats.json, all VO reels; min 044, max 031"]},
+      "wpm_by_format": {"value": {"F1": 206.6, "F2": 210.2, "F3": 199.5, "F4": 203.0}, "unit": "words/min median", "basis": "measured", "source_videos": ["F1: 001,002,003,012,014,016,021,029,031,036,038,040,041", "F2: 019,024,025,026,042,043,044", "F3: 006,032,033,034,035,037", "F4: 007,008,009,010,015,017,018,028,030,039"]},
+      "pauses_per_min": {"value": 20, "range": [12.0, 31.3], "unit": "pauses >=0.25 s per min", "basis": "measured", "source_videos": ["36 VO reels; min 037, max 001"]},
+      "pause_median_s": {"value": 0.36, "range": [0.31, 0.44], "unit": "s", "basis": "measured", "source_videos": ["36 VO reels, per-reel medians"]},
+      "pause_p90_s": {"value": 0.52, "range": [0.5, 0.56], "unit": "s", "basis": "measured", "source_videos": ["per-format p90"]}
+    },
+    "caption": {
+      "lead_frames": {"value": 1, "range_s": [-0.27, 0.3], "unit": "frames before word start", "basis": "measured", "source_videos": ["001","002","003","006","009","012","014","015","019","025","028","032","034","035","036","037","038","039","041","044"]},
+      "event_offset_aggregate_s": {"value": {"median": -0.033, "p10": -0.18, "p25": -0.113, "p75": 0.033, "p90": 0.097}, "unit": "s (caption-zone change minus nearest word start; includes phrase clears)", "basis": "measured", "source_videos": ["1206 events, 36 VO reels"]},
+      "prev_word_dim_lead_frames": {"value": 1, "unit": "frames", "basis": "measured", "source_videos": ["002","003","014","021","028"]},
+      "word_blur_in_frames": {"value": 1, "range": [1, 2], "unit": "frames", "basis": "measured", "source_videos": ["001","012","014","019","028","033","037","038","006 (2 f)","040 (2 f)"]},
+      "keyword_box_delay_frames": {"value": 2, "range": [1, 6], "unit": "frames after word", "basis": "measured", "source_videos": ["001","009","012","035","037"]},
+      "keyword_box_build_frames": {"value": 4, "range": [3, 5], "unit": "frames", "basis": "measured", "source_videos": ["001","015","033","037","042"]},
+      "phrase_clear": {"value": {"grey_frames": 1, "blank_frames": 2}, "variants": ["2 blank, no grey (014, 016, 028, 038)", "1 blank (016, 018)"], "basis": "measured", "source_videos": ["001","029","033","039"]},
+      "blank_in_pause_min_s": {"value": 0.9, "unit": "s", "basis": "measured", "source_videos": ["007","009","010"]},
+      "typed_opening_lag_s": {"value": [0.2, 0.3], "unit": "s", "basis": "measured", "source_videos": ["007","010"]}
+    },
+    "stage": {
+      "entrance_lead_frames": {"value": 3, "range": [0, 9], "unit": "frames before keyword", "basis": "measured", "source_videos": ["001","024","026","029","040"]},
+      "entrance_lead_max_s": {"value": 0.5, "unit": "s", "basis": "measured", "source_videos": ["016","043"]},
+      "reaction_lag_s": {"value": [0.15, 0.7], "unit": "s after word", "basis": "measured", "source_videos": ["012","019","033","038","044"]},
+      "counter_start": {"value": "spoken number word start", "basis": "measured", "source_videos": ["004","006","035","043"]},
+      "counter_land": {"value": "unit word ('million', ',000') or before next phrase", "basis": "measured", "source_videos": ["008","015","028","039","043"]}
+    },
+    "scene_change": {
+      "in_pause_share": {"value": 0.63, "by_format": {"F1": 0.65, "F2": 0.67, "F3": 0.61, "F4": 0.54}, "unit": "share of 669 shot boundaries inside [pause start -0.15 s, pause end +0.35 s]", "basis": "measured", "source_videos": ["36 VO reels"]},
+      "boundary_to_next_word_s": {"value": {"median": 0.02, "p25": -0.18, "p75": 0.12, "p10": -0.29, "p90": 0.24}, "unit": "s", "basis": "measured", "source_videos": ["36 VO reels"]},
+      "scene_lead_frames": {"value": 5, "range": [3, 13], "unit": "frames before next phrase", "basis": "measured", "source_videos": ["001","030","019","024","042","043","044"]},
+      "chapter_flip_lead_s": {"value": [0.1, 0.45], "unit": "s before chapter word", "basis": "measured", "source_videos": ["019","024","025","026","042","043","044"]},
+      "chapter_flip_frames": {"value": 4, "range": [3, 6], "unit": "frames", "basis": "measured", "source_videos": ["019","024","025","026","042","043","044"]},
+      "silent_punchline_pause_s": {"value": 0.42, "unit": "s", "basis": "measured", "source_videos": ["007","008","009","010"]},
+      "silent_build_pause_s": {"value": [0.44, 2.12], "unit": "s", "basis": "measured", "source_videos": ["015","017","018","004 (F6 overlay)"]}
+    },
+    "cut_on_phrase": {
+      "cut_vs_phrase_word_s": {"value": [0.0, 0.1], "unit": "s (cut at or before word)", "basis": "measured", "source_videos": ["008","009","010"]},
+      "caption_before_cut_frames": {"value": 1, "range": [1, 2], "unit": "frames (2 at 60 fps)", "basis": "measured", "source_videos": ["008","010"]},
+      "montage_clip_s": {"value": [0.6, 1.4], "unit": "s", "basis": "measured", "source_videos": ["007","008","009","010"]},
+      "wall_subdivide_step_s": {"value": [0.33, 0.37], "unit": "s", "basis": "measured", "source_videos": ["007","009","010"]}
+    },
+    "music": {
+      "bpm": {"value": 124, "range": [100, 124], "unit": "BPM", "basis": "mixed", "source_videos": ["011 (124, measured)", "022","023 (~102, est.)", "020","027 (~100, est.)"]},
+      "beat_trail_max_s": {"value": 0.1, "unit": "s after transient", "basis": "measured", "source_videos": ["011","022"]},
+      "montage_clip_beats": {"value": 2, "unit": "beats", "basis": "measured", "source_videos": ["011"]},
+      "slot_frames": {"value": 130, "range": [130, 142], "unit": "frames", "basis": "measured", "source_videos": ["020 (130)", "027 (142/131/132)"]},
+      "cta_line_stagger_frames": {"value": 3, "unit": "frames per line (or one line per beat in 011)", "basis": "measured", "source_videos": ["011","020","027"]}
+    },
+    "sfx": {
+      "status": {"value": "unverified; audio never listened to", "basis": "measured", "source_videos": ["all"]},
+      "transients_near_words_share": {"value": 0.77, "unit": "share of 2886 transients within 0.1 s of a word start", "basis": "measured", "source_videos": ["36 VO reels"]}
+    },
+    "structure": {
+      "hook_end_s": {"value": 4.2, "range": [1.3, 7.9], "unit": "s", "basis": "measured", "source_videos": ["36 VO reels"]},
+      "turn_s": {"value": 7.9, "range": [3.4, 10.4], "unit": "s (negation word)", "basis": "measured", "source_videos": ["002","003","006","014","028","033","034","035","036","037","038","039","040","041","042"]},
+      "recap_before_cta_s": {"value": 6, "range": [3.7, 11.8], "unit": "s", "basis": "measured", "source_videos": ["002","003","014","029","032","033","034","035","036","037","038","040","041"]},
+      "cta_s": {"value": 3.5, "range": [1.2, 7.5], "unit": "s", "basis": "measured", "source_videos": ["all VO reels"]},
+      "cta_by_type_s": {"value": {"follow_only": [1.2, 1.7], "follow_and_send": [3.3, 5.2], "send_only": [3.1, 4.0], "comment_keyword": [1.9, 2.7], "comment_with_promise": [3.6, 7.5]}, "basis": "measured", "source_videos": ["001,006,012,016", "002,003,014,019,021,026,033,034,035,037,038,040,041,044", "032,036,042,043", "007,008,009,010,017,018,028", "024,025,031"]}
+    },
+    "layout": {
+      "low_caption_y": {"value": 0.737, "unit": "H (centre)", "basis": "measured", "source_videos": ["006","032"]},
+      "cta_caption_y": {"value": [0.83, 0.86], "unit": "H", "basis": "measured", "source_videos": ["007","008","009","010"]}
+    }
+  },
+  "anim2d": {
+    "grounds": {
+      "dark": {"value": "#111111", "variants": ["#101010", "#0A1219", "#1B1B16", "#000000"], "basis": "measured", "source_videos": ["019","024","026","028","036","040","041","044"]},
+      "light": {"value": "#F9F9F9", "range": ["#F8F8F8", "#FAFAFA"], "basis": "measured", "source_videos": ["019","024","025","026","042","043","044"]},
+      "grid": {"value": {"pitch_px": 60, "line": "#181818", "on": "#111111"}, "basis": "measured", "source_videos": ["024","044"]}
+    },
+    "stage_band": {"value": [0.26, 0.78], "unit": "H", "basis": "measured", "source_videos": ["015","042","043"]},
+    "easing": {
+      "ease_out": {"value": "cubic-bezier(0.16,1,0.3,1)", "basis": "est.", "source_videos": ["001"]},
+      "counter_total": {"value": "expo-out", "basis": "measured", "source_videos": ["001","002","016","021","035","036","043","044"]},
+      "counter_views": {"value": "easeOutQuart, 20 f", "basis": "measured", "source_videos": ["027"]},
+      "counter_stars": {"value": "easeOutQuad, 20 f", "basis": "measured", "source_videos": ["031"]},
+      "counter_in_progress": {"value": "linear", "basis": "measured", "source_videos": ["001","009","012","024","036","042"]},
+      "counter_usage_meter": {"value": "ease-in-out, 16 f", "basis": "measured", "source_videos": ["008","010"]},
+      "counter_render": {"value": "easeInOutCubic, 33-50 f", "basis": "measured", "source_videos": ["004","013"]}
+    },
+    "counter": {
+      "expo_duration_frames": {"value": 30, "range": [10, 51], "unit": "frames", "basis": "measured", "source_videos": ["001","016","021","035","043","044"]},
+      "drum_roll_digits_s": {"value": 0.33, "unit": "s for a 10-digit roll, left to right", "basis": "measured", "source_videos": ["019"]},
+      "big_stat_digit_px": {"value": [134, 149], "unit": "px digit height", "basis": "measured", "source_videos": ["016","019","021"]}
+    },
+    "leader_callout": {
+      "line_frames": {"value": 3, "range": [2, 5], "unit": "frames", "basis": "measured", "source_videos": ["002","023","032","035"]},
+      "label_blur_frames": {"value": 2, "unit": "frames", "basis": "measured", "source_videos": ["002","003","032","035","041"]},
+      "label_delay_frames": {"value": 2, "range": [0, 4], "unit": "frames after line", "basis": "measured", "source_videos": ["003","035"]},
+      "label_px": {"value": 24, "range": [18, 30], "unit": "px, uppercase, tracking 0.12em", "basis": "mixed", "source_videos": ["001","016","033","037","041"]},
+      "label_colors": {"value": {"primary": "#DADADA", "secondary": "#ADADAD"}, "basis": "measured", "source_videos": ["012"]},
+      "exit_blur_frames": {"value": 3, "unit": "frames", "basis": "measured", "source_videos": ["032"]}
+    },
+    "legend": {
+      "spec_tokens": {"value": {"tier": "#59F58D", "generation": "#F6CB44", "rank": "#D27CF9", "suffix": "#EE4761", "dash": "#8A8A8A", "base": "#F2F2F2"}, "basis": "measured", "source_videos": ["001"]},
+      "entity_keyword_box": {"value": {"cpu": ["#B888E8", "#281838"], "gpu": ["#88B828", "#182808"], "ram": ["#E8C858", "#282808"], "negative": ["#E84868", "#280808"], "neutral": ["#4878D8", "#081828"]}, "unit": "[stroke, fill]", "basis": "measured", "source_videos": ["012"]},
+      "pc_pills": {"value": {"pc1": "#4898D8", "pc2": "#E87818"}, "basis": "measured", "source_videos": ["029"]},
+      "players": {"value": {"p1": "#3878D8", "p2": "#D8A848"}, "basis": "measured", "source_videos": ["031"]},
+      "cumulative_row": {"value": {"y": 0.855, "px": [11, 12]}, "unit": "H / px", "basis": "measured", "source_videos": ["041"]},
+      "region_tint": {"value": {"opacity": 0.8, "frames": [4, 6]}, "basis": "est.", "source_videos": ["012","038","044"]}
+    },
+    "ui": {
+      "claude_ground": {"value": "#1B1B16", "basis": "measured", "source_videos": ["007","008","009","010","017","018","020","027"]},
+      "claude_coral": {"value": "#CE6C52", "variants": ["#D77351", "#D97251", "#D87858"], "basis": "measured", "source_videos": ["011","017","018","020","022","023","027"]},
+      "composer": {"value": {"w": 798, "h": 182, "y": 0.5, "fill": "#252520", "send": "#D36856", "idle": "#494743"}, "basis": "measured", "source_videos": ["017"]},
+      "chat_bubbles": {"value": {"out": "#005B4A", "in": "#1E2A32", "out_width_frac": 0.69, "build_frames": [4, 9], "stack_push_px": [193, 200]}, "basis": "measured", "source_videos": ["007","008","010"]},
+      "typing_chars_per_frame": {"value": {"app": 1.0, "composer_vo": [0.7, 1.0], "typewriter": 1.3, "terminal": [2.0, 2.6], "prompt_cli": 1.6, "hex": [4, 6], "code_burst": [20, 35], "script": [5, 8], "cta_keyword": 0.5}, "basis": "measured", "source_videos": ["020","027","017","018","002","031","039","011","025","022","023","030","028"]},
+      "send_flight_frames": {"value": [6, 8], "unit": "frames", "basis": "measured", "source_videos": ["009","020","027"]},
+      "pixel_resolve_s": {"value": [0.17, 0.45], "unit": "s", "basis": "measured", "source_videos": ["007","008","009","020","027"]},
+      "card_expand_frames": {"value": 2, "range": [2, 6], "unit": "frames at 30 fps", "basis": "measured", "source_videos": ["007","008","009","010","020","027"]},
+      "command_chip": {"value": {"from_scale": 0.35, "peak": 1.1, "s": [0.2, 0.35]}, "basis": "mixed", "source_videos": ["007","009","010"]},
+      "follow_crossfade_frames": {"value": 4, "basis": "est.", "source_videos": ["006","016","021","040","041"]},
+      "chapter_rail": {"value": {"y": [0.28, 0.31], "x": [50, 998], "label_px": 11, "accents": ["#6848F8", "#E85818"]}, "basis": "measured", "source_videos": ["019","026","044"]},
+      "cube_turn_frames": {"value": [9, 10], "basis": "measured", "source_videos": ["030"]}
+    },
+    "code_editor": {"value": {"bg": "#0F141A", "text": "#CCCFD6", "font_px": [24, 26], "line_pitch_px": 37.6, "split_y": [0.575, 0.594], "active_line_frames": [4, 6]}, "basis": "measured", "source_videos": ["022","023"]},
+    "mono_spec_string": {"value": {"font": "JetBrains Mono Bold", "px": 110, "cap_px": 80, "underline_px": 8, "token_stagger_frames": 2, "gap_px": 18, "gap_frames": 9}, "basis": "measured", "source_videos": ["001"]},
+    "stamp": {
+      "slam": {"value": {"from_scale": 2.6, "frames": [3, 4], "rotate_deg": [-12, -20], "ring_r_px": [70, 220], "ring_frames": [4, 5]}, "basis": "measured", "source_videos": ["001","012"]},
+      "status_tag": {"value": {"slide_px": 60, "frames": 4, "rotate_deg": -8, "stroke": "#98B8E8", "fill": "#1D2764", "text": "#C9DBF8"}, "basis": "measured", "source_videos": ["031"]},
+      "negation_tag": {"value": {"slide_px": -200, "frames": [4, 5], "rotate_deg": -8, "red": "#E5484D"}, "basis": "mixed", "source_videos": ["013"]},
+      "check_chip": {"value": {"frames": [3, 4], "overshoot": 0.04}, "basis": "measured", "source_videos": ["004","013","019","025"]},
+      "accents": {"value": {"highlighter": "#F8E868", "check_green": "#38E848"}, "basis": "measured", "source_videos": ["030"]}
+    },
+    "cta_endcard": {
+      "ground": {"value": "#1B1B16", "basis": "measured", "source_videos": ["007","008","009","010","017","018","020","022","023","027"]},
+      "asterisk_px": {"value": 120, "range": [117, 120], "basis": "measured", "source_videos": ["008","020","022","023","027"]},
+      "comment_px": {"value": 69, "range": [58, 90], "basis": "measured", "source_videos": ["007","008","010","011","022","027"]},
+      "keyword_px": {"value": 144, "range": [140, 146], "unit": "px block height incl. quotes", "basis": "measured", "source_videos": ["007","008","009","010","020","022","027"]},
+      "keyword_width_frac": {"value": [0.66, 0.9], "basis": "measured", "source_videos": ["008","011","020","022","023","027"]},
+      "line_stagger_frames": {"value": 3, "basis": "measured", "source_videos": ["020","022","023","027"]},
+      "carousel": {"value": {"y": [0.5, 0.75], "drift_w_per_s": 0.13, "side_lag_frames": [2, 4]}, "basis": "mixed", "source_videos": ["020","022","023","027"]}
+    },
+    "footnote": {"value": {"px": [16, 18], "color": "#8E8E8E", "top_left": [49, 238], "bottom_y": [0.8, 0.86]}, "basis": "measured", "source_videos": ["014","030","033","041"]},
+    "safe_zone": {"value": {"max_critical_y": 0.8, "right_gutter_px": 120, "below_y": 0.55}, "basis": "est.", "source_videos": [], "note": "[studio recommendation] Instagram UI; not reference-derived"}
+  },
+  "anim3d": {
+    "luma": {
+      "clean_on_dark": {"value": [25.5, 49.8], "basis": "measured", "source_videos": ["001","003","012","016","021","036"]},
+      "photoreal_set": {"value": [28.5, 72.8], "basis": "measured", "source_videos": ["006","032","033","034","035","037"]},
+      "scrim_threshold_luma": {"value": 50, "basis": "est.", "source_videos": ["006","034","035"]}
+    },
+    "grounds": {"value": {"warm": "#14100A", "warm_grey": "#121314", "spotlight": ["#121212", "#222123"], "navy_radial": ["#050407", "#0C141B"], "near_black_warm": "#030100"}, "basis": "measured", "source_videos": ["035","037","029","015","014"]},
+    "flyin_spring": {"value": {"damping": 27, "stiffness": 260, "mass": 0.7, "settle_frames": 9, "from_y_px": 700, "from_rot_deg": -8}, "basis": "est.", "source_videos": ["001"]},
+    "camera": {
+      "zoom_dive": {"value": {"frames": 23, "range_s": [0.5, 0.8], "scale": [1, 2.5], "bezier": [0.5, 0, 0.2, 1], "vignette": 0.85}, "basis": "measured", "source_videos": ["001","006","033"]},
+      "pull_out_s": {"value": [0.37, 0.7], "basis": "measured", "source_videos": ["033"]},
+      "truck_s": {"value": [0.35, 0.8], "basis": "measured", "source_videos": ["003","033"]},
+      "orbit_s": {"value": [0.2, 0.87], "basis": "measured", "source_videos": ["002","003","014","021"]},
+      "crane_tilt_s": {"value": [0.5, 1.2], "easing": "ease-in-out cubic", "basis": "measured", "source_videos": ["006","033"]},
+      "whip_frames": {"value": [4, 7], "basis": "measured", "source_videos": ["028","034","037"]},
+      "powers_of_ten_swap_frames": {"value": [4, 6], "basis": "measured", "source_videos": ["021","035","043"]},
+      "snap_zoom": {"value": {"step_scale": [1.4, 1.6], "every_frames": 4}, "basis": "measured", "source_videos": ["012","040"]},
+      "pullback_multiply_s": {"value": 1.5, "basis": "measured", "source_videos": ["011"]},
+      "dive_roll": {"value": {"frames": [8, 10], "roll_deg": 45, "scale": [3, 1]}, "basis": "mixed", "source_videos": ["022","041","042"]}
+    },
+    "cutaway": {
+      "xray_toggle_frames": {"value": [1, 6], "basis": "measured", "source_videos": ["002","032","036","041"]},
+      "xray_fill_opacity": {"value": 0.15, "basis": "est.", "source_videos": ["002"]},
+      "scan_ring_frames": {"value": [5, 14], "basis": "measured", "source_videos": ["035","037","042"]},
+      "section_cut_frames": {"value": 11, "basis": "measured", "source_videos": ["033"]},
+      "lid_lift_frames": {"value": 12, "basis": "measured", "source_videos": ["041"]},
+      "component_lift_out": {"value": {"frames": 8, "derotate_deg": 35, "scale": 10}, "basis": "measured", "source_videos": ["036"]},
+      "section_palette": {"value": {"base": "#0F1015", "gold_core": "#F8E8B8", "gold_edge": "#887848", "copper": "#986838"}, "basis": "measured", "source_videos": ["003","037"]}
+    },
+    "iso": {
+      "css_transform": {"value": "perspective(1600px) rotateX(60deg) rotateZ(-45deg)", "basis": "est.", "source_videos": ["026","044"]},
+      "explode_frames": {"value": [5, 12], "label_stagger_frames": 2, "basis": "measured", "source_videos": ["019","026","044"]},
+      "station_zoom_scale": {"value": [1, 2.5], "basis": "est.", "source_videos": ["043"]}
+    },
+    "accents": {
+      "gold": {"value": ["#E9A026", "#F6B43D", "#F8E8B8", "#F6C337", "#F8C868"], "basis": "measured", "source_videos": ["002","003","035","022"]},
+      "lime_hologram": {"value": {"stroke": "#D8F898", "fill": "#80985A"}, "basis": "measured", "source_videos": ["034"]},
+      "magenta_wave": {"value": ["#D040C0", "#FF60E0"], "basis": "est.", "source_videos": ["006"]},
+      "copper": {"value": "#986838", "basis": "measured", "source_videos": ["037"]}
+    },
+    "light_fx": {
+      "contact_bloom": {"value": {"attack_frames": 1, "decay_frames": 5}, "basis": "measured", "source_videos": ["022","042"]},
+      "flare": {"value": {"attack_frames": [1, 3], "decay_s": [0.4, 1.0]}, "basis": "measured", "source_videos": ["035"]},
+      "all_flash_decay_s": {"value": 0.27, "basis": "measured", "source_videos": ["006"]},
+      "whiteout_hold_frames": {"value": 7, "basis": "measured", "source_videos": ["035"]},
+      "heat_crack_spread_frames": {"value": [4, 6], "basis": "measured", "source_videos": ["018","022","042"]},
+      "relight_frames": {"value": [1, 4], "basis": "measured", "source_videos": ["040"]}
+    },
+    "particles": {
+      "swarm": {"value": {"count": 10000, "converge_s": [0.4, 0.9], "per_item_delay_frames": [0, 6], "tile_px": [6, 10]}, "basis": "measured", "source_videos": ["029"]},
+      "reform_s": {"value": [0.67, 2.53], "basis": "measured", "source_videos": ["024","028"]},
+      "prompt_disintegrate_frames": {"value": [12, 15], "basis": "measured", "source_videos": ["017","018"]},
+      "stream_color": {"value": "#F6B43D", "basis": "measured", "source_videos": ["002"]},
+      "hologram_build_frames": {"value": {"fan": 6, "outline": 3, "fill": 2}, "basis": "measured", "source_videos": ["034"]}
+    },
+    "pipeline": {"value": {"tierA": "CSS 3D, wrapper cameras, two-layer cutaways, canvas particles, simple @remotion/three geometry", "tierB": "@remotion/three + sourced GLTF", "tierC": "external DCC renders for photoreal sets, organics, physics FX"}, "basis": "est.", "source_videos": [], "note": "[studio recommendation]"}
+  }
+}

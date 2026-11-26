@@ -1,0 +1,191 @@
+{
+  "code": "4jzc01jj",
+  "title": "Problem & Solution Storytelling with Instagram Post Mockup",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a social post card tumbling in front of giant words, a joke caption about one like, then an analytics card showing a big reach number",
+    "purpose": "problem/solution hook for a social-media growth service",
+    "audience": "creators and small businesses on social",
+    "genre": [
+      "social-creator",
+      "kinetic-typography",
+      "ui-ux-walkthrough"
+    ],
+    "use_case": [
+      "hook-opener",
+      "comparison",
+      "stat-highlight"
+    ],
+    "tone": [
+      "playful",
+      "energetic"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one lilac disc fixed at centre as an anchor; huge words overlap behind/in front of a floating card; small two-line caption left",
+    "palette_note": "deep violet-black with vertical light streaks, flat lilac disc, white cards, grey and white giant type, one amber accent word",
+    "lighting": "vertical purple light shafts, soft card shadows",
+    "depth": "layered-2.5d",
+    "texture": "light streaks, fine noise on the disc",
+    "hierarchy": "giant word / card > disc > small caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic grotesk for giant words (solid and outline versions), light sans caption with an amber lead phrase (est.)",
+    "weights_scale": "giant word ~40–60% W; caption ~5% W",
+    "placement": "giant words centred behind the card; caption left-aligned",
+    "line_breaks": "1 giant word at a time; 2-line caption",
+    "kinetic": [
+      "kinetic-stack",
+      "outline-to-fill",
+      "word-by-word",
+      "swap-replace"
+    ],
+    "readability": "medium; words overlap the card and swap quickly"
+  },
+  "motion": {
+    "summary": "Giant words swap behind a lilac disc while a post card spins in on a 3D tilt and grows toward camera until it's cropped. A small caption builds word by word for the joke, then the card swings away and an insights card with a big number flips in, scales up and fades back into the disc.",
+    "techniques": [
+      "card-flip",
+      "scale-burst",
+      "stagger-cascade",
+      "other:giant-word-backdrop"
+    ],
+    "easing": "snappy ease-out flips, pushes with ease-in (est.)",
+    "timing": "giant word 0.4–1.0 s; card spins in 0.8–1.6 s (flow peak ~1.4 s); crop/push 1.9–2.4 s; caption 1.9–2.6 s; cut 2.6 s; card swing 2.7–3.1 s (flow peak ~3.0 s); cut 3.57 s to insights card; card exits 4.6–5.0 s; empty disc hold 4.97–6.03 s (cuts and holds measured)",
+    "principles": "anticipation: empty disc before and after acts as a breath; overlap of word swaps and card motion",
+    "relationships": "the disc is a fixed anchor; everything enters and exits through it"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {
+        "t": 2.6,
+        "type": "hard-cut",
+        "duration": 0.0,
+        "basis": "measured"
+      },
+      {
+        "t": 3.57,
+        "type": "other:card-flip",
+        "duration": 0.3,
+        "basis": "estimated",
+        "note": "problem card flips to the analytics card"
+      }
+    ],
+    "rhythm": "fast, beat-like hits every ~0.5–1 s, then a held empty disc"
+  },
+  "camera_3d": {
+    "moves": [
+      "push-in"
+    ],
+    "perspective": "2.5D cards with perspective tilt",
+    "parallax": "card in front of giant word",
+    "lighting_materials": "flat UI cards with soft shadows"
+  },
+  "graphics": [
+    "social-ui",
+    "ui-cards",
+    "kpi-card",
+    "photo-frames",
+    "geometric-shapes"
+  ],
+  "audio": {
+    "present": true,
+    "notes": "not listened; cut timing suggests beat sync"
+  },
+  "story": {
+    "structure": [
+      "hook",
+      "problem",
+      "payoff",
+      "loop"
+    ],
+    "beats": [
+      {
+        "t": 0.5,
+        "role": "hook",
+        "what": "giant question words"
+      },
+      {
+        "t": 2.2,
+        "role": "problem",
+        "what": "joke caption about one like"
+      },
+      {
+        "t": 4.0,
+        "role": "payoff",
+        "what": "analytics card with big reach number"
+      },
+      {
+        "t": 5.5,
+        "role": "loop",
+        "what": "empty disc ready to loop"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layers with Y/X rotation and scale, giant text layers with outline/fill duplicates, solid circle anchor",
+    "remotion_approach": "fixed circle div; Sequence per beat; card div with rotateX/Y and scale springs; giant words as absolutely positioned text with -webkit-text-stroke for outline versions",
+    "assets_needed": "post UI mock, analytics UI mock, profile photo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Fixed disc anchor that everything passes through",
+      "technique_tags": [
+        "card-flip",
+        "scale-burst"
+      ],
+      "t_start": 0.0,
+      "t_end": 6.03,
+      "what": "A plain coloured disc stays at frame centre for the whole piece; cards and words fly in over it, and the piece starts and ends on the disc alone.",
+      "why_it_works": "Gives a chaotic montage one stable reference and makes the clip loop seamlessly.",
+      "sequence": [
+        "empty disc",
+        "content enters over it",
+        "content swaps",
+        "content exits into it",
+        "empty disc"
+      ],
+      "timing_easing": "~1 s empty at each end (measured hold)",
+      "requirements": "one simple shape in the brand colour",
+      "suitable_for": "looping social posts, problem/solution hooks",
+      "unsuitable_for": "long narratives",
+      "variations": "disc pulses on beats; disc becomes the avatar frame",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Giant word behind a floating UI card, outline/solid swaps",
+      "technique_tags": [
+        "kinetic-stack",
+        "outline-to-fill"
+      ],
+      "t_start": 0.4,
+      "t_end": 3.1,
+      "what": "A frame-filling word sits behind a tilted UI card; the word swaps between solid and outline versions and new words while the card tumbles in front.",
+      "why_it_works": "The word sets the topic at poster scale while the card carries the detail; the overlap creates depth with two layers.",
+      "sequence": [
+        "giant word appears",
+        "card tumbles in front",
+        "word swaps or turns to outline",
+        "card pushes toward camera"
+      ],
+      "timing_easing": "~0.5 s per swap (est.)",
+      "requirements": "one short word per beat",
+      "suitable_for": "social hooks, app features, kinetic intros",
+      "unsuitable_for": "long words or sentences",
+      "variations": "word split by the card; letters scroll",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "energetic and well-layered with a smart loop anchor; busy overlaps hurt legibility and UI mocks are generic",
+  "notable": false
+}

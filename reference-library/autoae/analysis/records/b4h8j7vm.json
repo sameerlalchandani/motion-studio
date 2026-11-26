@@ -1,0 +1,106 @@
+{
+  "code": "b4h8j7vm",
+  "title": "$10,000 Channel Earnings Reveal 3D Graph Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.24 s) + motion strip; no close-up",
+  "content": {
+    "subject": "channel profile row and an earnings card whose balance counts up as an area chart draws, then a 3D currency coin",
+    "purpose": "creator earnings/milestone reveal for short-form video",
+    "audience": "creator-economy and side-hustle viewers",
+    "genre": ["social-creator", "business-finance", "data-viz-infographic"],
+    "use_case": ["stat-highlight", "chart-story", "hook-opener"],
+    "tone": ["techy-futuristic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; profile row (avatar + name pill) upper third, dark glass card with balance label and area chart below it; later a single coin centred on a reflective floor",
+    "palette_note": "graphite gradient ground with a cool horizon streak; black glass cards; one saturated green for the chart fill; pale rose rim light on avatar and coin",
+    "lighting": "horizon light band across the middle; glossy reflections under the coin",
+    "depth": "true-3d",
+    "texture": "glass/gloss on cards and coin",
+    "hierarchy": "balance figure > chart > channel name > coin"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans (SF-like), bold for values (est.)",
+    "weights_scale": "small UI scale: name ~4% W, balance ~4% W",
+    "placement": "inside cards, left-aligned",
+    "line_breaks": "single-line labels",
+    "kinetic": ["counter-roll"],
+    "readability": "medium; UI-scale type in portrait, legible only during the ~1 s chart beat"
+  },
+  "motion": {
+    "summary": "The profile row slides in from the left, rises, and an earnings card grows beneath it while the balance counts up and the chart line draws to its end point. The cards tilt away in 3D and exit as a glossy coin swings in, spins and settles over a reflective floor, then sits still for most of the clip.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "orbit-rotation", "physics-drop"],
+    "easing": "smooth ease-out on card entries; coin spin decelerates into its rest pose (est.)",
+    "timing": "profile row 0.1–0.7 s; card + chart + counter 1.2–2.1 s; cards tilt/exit 2.5–2.9 s; coin entry and spin 2.9–4.1 s; static hold 4.1–9.91 s (measured); coin vanishes ~10.1 s",
+    "principles": "follow-through: coin wobbles slightly before settling; overlap between card exit and coin entry",
+    "relationships": "counter and line draw are locked together, so the number and the curve end at the same moment"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.6, "type": "element-carry-over", "duration": 0.4, "basis": "estimated", "note": "UI cards rotate away in 3D as the coin swings into the same space"}
+    ],
+    "rhythm": "busy first 4 s, then a ~6 s dead hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D perspective on tilted cards and coin",
+    "parallax": "none",
+    "lighting_materials": "glossy black glass cards, metallic coin with rim light, floor reflection"
+  },
+  "graphics": ["line-chart", "counter-number", "kpi-card", "social-ui", "coin-badge", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "channel identity appears"},
+      {"t": 1.5, "role": "proof", "what": "balance climbs as the chart draws"},
+      {"t": 3.4, "role": "payoff", "what": "coin lands as the symbol of earnings"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers for cards with Y-rotation, trim-path line + masked area fill, slider-driven number, Element 3D or pre-rendered coin",
+    "remotion_approach": "card divs with CSS perspective rotateY; SVG polyline with stroke-dashoffset and an area clip-path both driven by one progress value that also drives the counter; coin in R3F with a damped rotation",
+    "assets_needed": "avatar image, coin model or render",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Counter and line chart driven by one progress value",
+      "technique_tags": ["counter-roll", "path-draw-stroke"],
+      "t_start": 1.2, "t_end": 2.1,
+      "what": "A balance figure counts up while an area chart draws left to right, a dot riding the line's tip, and both finish on the same frame.",
+      "why_it_works": "Binding the number to the curve makes the growth feel causal and measurable rather than decorative.",
+      "sequence": ["card scales in empty", "dot starts at chart origin", "line + area fill track the dot as the number rolls", "dot and number land together"],
+      "timing_easing": "~0.9 s, ease-out (est.)",
+      "requirements": "one value, a handful of data points",
+      "suitable_for": "earnings, growth stats, KPI reveals",
+      "unsuitable_for": "data that falls, multi-series comparisons",
+      "variations": "bar chart variant; final value pops in scale; colour shifts from red to green on crossing a target",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "UI cards tilt away as a 3D emblem swings into their space",
+      "technique_tags": ["element-carry-over", "orbit-rotation"],
+      "t_start": 2.5, "t_end": 4.1,
+      "what": "The flat UI tilts back in perspective and clears, and a single glossy coin rotates in, spins a few times and settles on a reflective floor.",
+      "why_it_works": "Moves from evidence (the chart) to symbol (the coin) in one continuous 3D space, so the payoff feels like the data turned into an object.",
+      "sequence": ["cards rotate on Y ~20° and drift up", "coin enters edge-on from the right", "spin decelerates", "coin rests face-on with reflection"],
+      "timing_easing": "~1.5 s, ease-out spin (est.)",
+      "requirements": "a 3D object or pre-rendered spin",
+      "suitable_for": "money, rewards, achievement payoffs",
+      "unsuitable_for": "abstract stats with no physical symbol",
+      "variations": "trophy, badge, phone; coin flips to show a logo on the back",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice glossy material and tight chart/counter sync; the 6 s static coin hold is padding and the UI type is too small for portrait",
+  "notable": false
+}

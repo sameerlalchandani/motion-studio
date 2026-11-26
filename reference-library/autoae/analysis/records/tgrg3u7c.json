@@ -1,0 +1,106 @@
+{
+  "code": "tgrg3u7c",
+  "title": "Growth Curve Reveal with Custom Text",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dip-then-rocket curve drawing on a tilted glass card, with one headline below",
+    "purpose": "illustrate 'it gets worse before it gets better' growth in one image",
+    "audience": "creators, coaches, startup and finance content",
+    "genre": ["data-viz-infographic", "social-creator"],
+    "use_case": ["chart-story", "hook-opener", "stat-highlight"],
+    "tone": ["dramatic-cinematic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; card ~85% W in the upper-middle, slightly rotated in 3D; headline centred below",
+    "palette_note": "near-black ground, green top glow inside the card, curve graded white → red → green along its length, white condensed type",
+    "lighting": "green light source at the card's top edge; thin bright rim on the card border",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "curve > headline > card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (Bebas/Anton-like, est.)",
+    "weights_scale": "headline ~13% W",
+    "placement": "centred below card",
+    "line_breaks": "1 line",
+    "kinetic": ["blur-in"],
+    "readability": "high; holds ~3 s"
+  },
+  "motion": {
+    "summary": "It opens on an extreme close-up of the card's corner, tracking along the dashed axis as the red curve starts to draw. A cut pulls back to the whole tilted card, where the curve dips and then shoots up in green while the headline fades in below and a light runs around the card's rim.",
+    "techniques": ["path-draw-stroke", "light-sweep", "ease-out-entrance"],
+    "easing": "slow tracking in the macro shot; curve draw eases out at the top (est.)",
+    "timing": "macro tracking shot 0.0–1.63 s (sustained flow); cut at 1.63 s; curve finishes ~2.6 s; headline fades 1.7–2.0 s; rim light circulates 2.6–4.3 s; hold 4.3–5.0 s (measured cut/holds, rest est.)",
+    "principles": "anticipation: the macro shot withholds the shape; payoff when the wide shows the full curve",
+    "relationships": "curve colour changes along its path, so the drawing head reads as the 'mood' of the moment"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.63, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "macro to wide reveal"}
+    ],
+    "rhythm": "slow mysterious open, single reveal, calm hold"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "pull-out"],
+    "perspective": "3D card tilted a few degrees in X/Y",
+    "parallax": "none",
+    "lighting_materials": "glassy card with rim highlight"
+  },
+  "graphics": ["line-chart", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "hook", "what": "macro on the axis"},
+      {"t": 1.7, "role": "reveal", "what": "wide shows the card and the dip"},
+      {"t": 2.6, "role": "payoff", "what": "curve rockets up in green"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card precomp, camera dolly on the macro, trim-path curve with gradient stroke, trim-path rim light",
+    "remotion_approach": "SVG path with stroke-dashoffset and linearGradient along x; macro = same SVG scaled 6x with translate; CSS 3D rotate on the card; rim light via dash offset",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Macro track on the axis, then cut wide to reveal the curve",
+      "technique_tags": ["dolly-3d", "path-draw-stroke"],
+      "t_start": 0.0, "t_end": 2.6,
+      "what": "The chart is first seen so close that only the dashed axis and the start of the line are visible; the camera tracks along it. A hard cut to wide reveals the whole curve shape as it finishes drawing.",
+      "why_it_works": "Withholding the shape creates curiosity, and the cut delivers it as a single reveal beat.",
+      "sequence": ["extreme close-up on axis corner", "track along the baseline as the line starts", "cut to wide, tilted card", "curve finishes, headline fades in"],
+      "timing_easing": "macro ~1.6 s, wide reveal ~1 s ease-out (cut measured, rest est.)",
+      "requirements": "a chart with one meaningful shape",
+      "suitable_for": "J-curves, crashes, any 'look what happened' chart",
+      "unsuitable_for": "charts that need reading of values",
+      "variations": "continuous pull-back instead of cut; macro follows the line head",
+      "basis": "mixed"
+    },
+    {
+      "family": "DATA",
+      "name": "Stroke colour graded along the path to tell the mood",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 1.63, "t_end": 2.63,
+      "what": "The curve is white at the start, red through the dip and green on the climb, so colour marks the phases of the story.",
+      "why_it_works": "No labels needed: the viewer reads struggle then success from colour.",
+      "sequence": ["white start", "red dip", "gradient to green on the rise"],
+      "timing_easing": "draw ~1 s with ease-out at the top (est.)",
+      "requirements": "one curve, gradient stroke",
+      "suitable_for": "growth stories, recovery charts",
+      "unsuitable_for": "neutral data reporting",
+      "variations": "glow intensifies on the rise; particles at the head",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear story in one shape and a nice macro-to-wide reveal; card styling and font are stock",
+  "notable": false
+}

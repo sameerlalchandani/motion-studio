@@ -1,0 +1,88 @@
+{
+  "code": "tctpcd2b",
+  "title": "2-Folder Mockup with Highlighted Mac Folder",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.33 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single highlighted desktop folder drifts toward centre, then a second greyed folder appears beside it",
+    "purpose": "highlight one item among file-system choices (e.g. 'the one folder that matters')",
+    "audience": "tech, productivity and tutorial creators",
+    "genre": ["ui-ux-walkthrough", "tech-ai-explainer"],
+    "use_case": ["comparison", "feature-showcase"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "small folder icons near the centre with tiny captions under each; huge empty dark field",
+    "palette_note": "near-black with a soft vignette; highlighted folder in sky blue, others in neutral grey",
+    "lighting": "soft radial vignette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "blue folder > grey folder > captions"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small condensed caps caption (est.)",
+    "weights_scale": "captions ~1% H",
+    "placement": "under each icon",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter"],
+    "readability": "low; captions very small"
+  },
+  "motion": {
+    "summary": "The blue folder pops in small at upper-left and drifts slowly toward centre while scaling up a little. Around 2.6 s a grey folder pops in beside it and the pair re-centres, then everything holds.",
+    "techniques": ["ease-out-entrance", "scale-burst"],
+    "easing": "slow linear-ish drift; quick pop on the second folder (est.)",
+    "timing": "first pop ~0.1 s; drift 0.2–2.5 s; second folder ~2.6–2.8 s (flow peak on strip); holds per data 0.2–1.17, 1.2–2.57, 2.8–5.37 s (measured)",
+    "principles": "colour carries the hierarchy, not motion",
+    "relationships": "the pair recentres together when the second item arrives"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "very slow, mostly still"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "highlighted folder appears"},
+      {"t": 2.7, "role": "comparison", "what": "grey folder joins it"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) icon layers with position/scale keyframes; group null recentres",
+    "remotion_approach": "flex row centred; items spring in by index; colour by `active` prop",
+    "assets_needed": "folder icon in two tints",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "One tinted item among neutral siblings; row re-centres as items join",
+      "technique_tags": ["ease-out-entrance", "other:active-tint"],
+      "t_start": 0.1, "t_end": 2.8,
+      "what": "A single coloured icon arrives first, and grey copies of it pop in beside it; the row recentres each time so the coloured one stays the focal point.",
+      "why_it_works": "Same shape, different tint: the eye instantly finds the odd one out without any arrow or label.",
+      "sequence": ["coloured icon appears and drifts to centre", "grey sibling pops in beside it", "row recentres", "hold"],
+      "timing_easing": "pop ~0.2 s, recentre ~0.3 s, ease-out (est.)",
+      "requirements": "one icon in an accent and a neutral tint",
+      "suitable_for": "'pick this one', recommended option, file or app highlight",
+      "unsuitable_for": "scenes that need many equal items",
+      "variations": "accent item gains a glow or label; siblings dim further",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "tiny icons in a vast empty field; almost no motion design beyond pops",
+  "notable": false
+}

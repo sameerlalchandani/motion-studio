@@ -1,0 +1,95 @@
+{
+  "code": "x7o07za4",
+  "title": "Fragmented Stone 4-Step Flowchart Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four labelled steps placed around an X of glowing dashed lines; a stone assembles from fragments, one piece per step",
+    "purpose": "explain a four-part process or framework with a build-up metaphor",
+    "audience": "explainer and education viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; two crossing diagonal dashed lines form an X; a 3D stone at the crossing; four quadrants (top, left, bottom, right) each hold a big ghost numeral with a label",
+    "palette_note": "black honeycomb-textured ground; neon yellow dashed lines; saturated violet stone; amber labels; grey ghost numerals",
+    "lighting": "glow on the lines; soft-lit 3D stone",
+    "depth": "mixed",
+    "texture": "faint hexagon mesh in the ground",
+    "hierarchy": "stone > current label > numeral > lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold sans caps for labels, heavy rounded numerals (est.)",
+    "weights_scale": "numerals ~20% H in grey; labels ~5% H in amber",
+    "placement": "each label beside its numeral in its quadrant",
+    "line_breaks": "one short line per step",
+    "kinetic": ["slide-in", "typewriter"],
+    "readability": "medium; labels are partly cropped while the camera is pushed in"
+  },
+  "motion": {
+    "summary": "The camera sits close on the crossing and pans to each quadrant in turn; each time a new fragment of the stone joins and that step's numeral and label appear. At the end it pulls out to show all four steps around the completed stone.",
+    "techniques": ["ease-out-entrance", "follow-through-overlap"],
+    "easing": "camera moves ease-in-out with short bursts; constant small jitter throughout (est.)",
+    "timing": "step 1 ~0.5–1.8 s; step 2 ~2.2–3.8 s; step 3 ~4.3–5.9 s; step 4 ~6.0–7.0 s; pull-out to overview ~7.0–8.4 s; hold to 10 s (estimated from sheet; strip shows four activity bursts at ~1.9, 4.3, 6.6, 7.6 s)",
+    "principles": "follow-through: fragments drift slightly after joining; overlap between camera move and label entry",
+    "relationships": "each new fragment arrives with its step, so the stone's completeness tracks progress through the list"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 7.0, "type": "zoom-through", "duration": 1.4, "basis": "estimated", "note": "pull-out from the stone to the full overview"}],
+    "rhythm": "four evenly spaced beats, then one wide reveal and a long hold. Detector reported 9 shots, but the sheet shows one continuous move; the extra cuts look like false positives from frame-to-frame jitter/flicker"
+  },
+  "camera_3d": {"moves": ["pan", "pull-out", "shake"], "perspective": "2.5D camera over a flat diagram with one 3D object", "parallax": "slight between numerals and lines (est.)", "lighting_materials": "glossy faceted violet stone"},
+  "graphics": ["flow-diagram", "3d-object", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [{"t": 1.0, "role": "setup", "what": "step 1 with first fragment"}, {"t": 4.3, "role": "explanation", "what": "steps 2–3 add fragments"}, {"t": 8.4, "role": "payoff", "what": "overview shows a whole stone and all steps"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D camera in AE moving between quadrant nulls; stone pre-rendered (Element 3D or C4D) in fragments; dashed strokes with glow",
+    "remotion_approach": "parent container with translate/scale keyed per step; R3F stone with N fragments lerping into place by step index; SVG dashed lines with drop-shadow glow",
+    "assets_needed": "a fragmentable 3D model or pre-split cut-outs",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Object assembles one fragment per step as the camera visits each step",
+      "technique_tags": ["follow-through-overlap", "ease-out-entrance"],
+      "t_start": 0.5, "t_end": 8.4,
+      "what": "A central object is incomplete at the start. The camera pans to each step's quadrant and a new fragment snaps into the object with it, until the final pull-out shows a whole object surrounded by every step.",
+      "why_it_works": "Progress is shown physically: the viewer watches the 'whole' get built from its parts, which is exactly what a framework diagram claims.",
+      "sequence": ["close on the hub, step 1 label and fragment", "pan to the next quadrant, fragment 2 joins", "repeat for steps 3 and 4", "pull out to show the completed hub and all labels"],
+      "timing_easing": "~1.5 s per step; pull-out ~1.4 s ease-in-out (est.)",
+      "requirements": "a hub object that can be split into N parts",
+      "suitable_for": "frameworks, pillars, 'the 4 ingredients of'",
+      "unsuitable_for": "linear sequences where order matters more than the whole",
+      "variations": "puzzle pieces; a ring of segments; a logo built from parts",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Close-on-hub tour ending in an overview pull-out",
+      "technique_tags": ["other:camera-tour", "zoom-through"],
+      "t_start": 0.0, "t_end": 8.4,
+      "what": "The camera stays tight so only one step is readable at a time, then backs out once all are filled so the full map is the final frame.",
+      "why_it_works": "It forces sequential reading, then rewards it with the whole picture at once.",
+      "sequence": ["start tight on hub", "pan quadrant to quadrant", "wide pull-out and hold"],
+      "timing_easing": "pans ~0.6 s, ease-in-out; final pull-out slower (est.)",
+      "requirements": "a diagram laid out larger than the frame",
+      "suitable_for": "any radial or grid diagram",
+      "unsuitable_for": "dense diagrams that need constant context",
+      "variations": "orbit around a 3D hub instead of panning",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the assembly idea is good, but neon dashed lines, honeycomb texture and constant jitter feel busy and dated",
+  "notable": false
+}

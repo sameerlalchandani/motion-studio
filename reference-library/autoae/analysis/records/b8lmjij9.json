@@ -1,0 +1,93 @@
+{
+  "code": "b8lmjij9",
+  "title": "Fluorescent Text Transition Dynamic Glow Effect",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–2.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a short hook phrase shown one word per beat in glowing yellow type",
+    "purpose": "fast single-word kinetic hook that punches a 4–5 word phrase",
+    "audience": "short-form social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one word centred per beat; word size varies so short words fill more width",
+    "palette_note": "pure black ground, saturated fluorescent yellow type with a warm olive outer glow; no other colour",
+    "lighting": "soft outer glow on the type only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "the single current word; the shortest word gets the largest size"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold humanist/grotesk sans for most words, a heavy slab-like face for the 2-letter word (est.)",
+    "weights_scale": "bold throughout; size ~12% W for long words up to ~40% H for the 2-letter word",
+    "placement": "centred",
+    "line_breaks": "one word per screen",
+    "kinetic": ["word-by-word", "scale-pop", "swap-replace"],
+    "readability": "high; each word holds ~0.4 s"
+  },
+  "motion": {
+    "summary": "Each word hard-cuts in slightly oversized and eases down to rest while its glow settles, then the next word cuts in. The rhythm is a steady 0.5 s per word with a quick motion spike at every cut.",
+    "techniques": ["scale-burst", "glow-pulse", "ease-out-entrance"],
+    "easing": "fast ease-out scale-down on each word, settles within ~0.2 s (est.)",
+    "timing": "cuts at 0.5, 1.5, 2.0, 2.5 s plus an in-shot swap ~1.0 s; each motion spike decays in ~5 frames (measured from strip shot cuts and diff curve)",
+    "principles": "no overshoot; each word lands then holds still",
+    "relationships": "one element at a time; size scales inversely with word length so every word occupies similar visual weight"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 0.5, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "word swap on cut, new word pops from larger scale"},
+      {"t": 1.5, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 2.0, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "metronomic 0.5 s word beats; ends on black"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "first verb word"},
+      {"t": 1.6, "role": "emphasis", "what": "shortest word shown largest"},
+      {"t": 2.1, "role": "payoff", "what": "final time word, then black"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one text layer per word cut on a timeline, scale keyframes with easy ease, Glow effect",
+    "remotion_approach": "Series of Sequences 15 frames each; interpolate scale 1.15→1 with Easing.out; text-shadow glow; font-size computed from word length",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "One word per beat, sized inversely to word length",
+      "technique_tags": ["word-by-word", "scale-pop", "swap-replace"],
+      "t_start": 0.1, "t_end": 2.5,
+      "what": "A phrase plays one word per screen on a fixed beat. Each word cuts in slightly large and settles; short words are scaled up so every word fills similar width.",
+      "why_it_works": "Equal visual mass per word keeps the beat even and makes tiny function words punch instead of disappearing.",
+      "sequence": ["word cuts in ~110% scale", "eases to 100% in ~0.2 s with glow settling", "holds", "hard cut to next word"],
+      "timing_easing": "~0.5 s per word, ease-out settle (est.)",
+      "requirements": "short phrase, one bold face, glow or colour accent",
+      "suitable_for": "hooks, slogans, beat-synced reels",
+      "unsuitable_for": "long sentences, information that must be read together",
+      "variations": "alternate two faces per word; colour flips on the stressed word; sync cuts to a beat map",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and punchy but the glow is a stock effect and the font switch on one word looks accidental",
+  "notable": false
+}

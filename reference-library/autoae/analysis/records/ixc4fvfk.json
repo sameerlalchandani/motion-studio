@@ -1,0 +1,162 @@
+{
+  "code": "ixc4fvfk",
+  "title": "Circular Text Reveal Animation Orbital Motion Typography Effect",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glossy ball bounces around the frame, then orbits and leaves a ring of text behind it",
+    "purpose": "short circular-text reveal where a moving object 'writes' a phrase onto a circle",
+    "audience": "social creators, explainer editors needing a playful title beat",
+    "genre": [
+      "kinetic-typography",
+      "2d-motion-graphics"
+    ],
+    "use_case": [
+      "title-card",
+      "hook-opener"
+    ],
+    "tone": [
+      "playful",
+      "minimal-editorial"
+    ]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; ball wanders the upper and middle frame, then a text ring settles centre-low (~45% W diameter)",
+    "palette_note": "flat mid-grey ground with a slight vertical gradient; single saturated yellow-orange accent for both ball and type",
+    "lighting": "ball has a baked top highlight and soft drop shadow; type is flat",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "ball (leader) > text ring"
+  },
+  "typography": {
+    "present": true,
+    "faces": "wide bold geometric sans, all caps, wide tracking (est.)",
+    "weights_scale": "single bold weight, letters ~3% W, generous letter spacing so the ring reads evenly",
+    "placement": "on a circular path, centred lower-middle",
+    "line_breaks": "one phrase wrapped around a full circle",
+    "kinetic": [
+      "text-on-path",
+      "letter-stagger"
+    ],
+    "readability": "medium; circular reading is slow, ring holds ~0.8 s at end"
+  },
+  "motion": {
+    "summary": "A ball pops in and bounces from point to point across the frame like a pinball, pausing between hits. It then dives into an orbit and each letter appears in its wake, so the ball literally draws the circular line of text before dropping to the centre and vanishing.",
+    "techniques": [
+      "scale-burst",
+      "orbit-rotation",
+      "physics-drop",
+      "ease-out-entrance"
+    ],
+    "easing": "snappy hops with short holds between (est.); orbit roughly constant speed with ease-out into the last letter (est.)",
+    "timing": "ball pops in ~0.3–0.8 s with a scale overshoot; hops 1.4–2.8 s; orbit and letter reveal ~2.9–4.5 s (densest flow peaks on strip); ball drops to centre and disappears ~5.0–5.4 s; hold 5.5–6.0 s (measured holds)",
+    "principles": "overshoot on the ball's pop-in (0.77 s frame larger than settled); follow-through: text keeps appearing behind the ball's path",
+    "relationships": "ball leads, letters follow its angular position like a trail"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "playful stop-start hops, one continuous orbit, quick exit, short hold"
+  },
+  "camera_3d": {
+    "moves": [
+      "static"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "faked sphere shading on the ball"
+  },
+  "graphics": [
+    "geometric-shapes"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "hook",
+      "reveal",
+      "ending"
+    ],
+    "beats": [
+      {
+        "t": 0.4,
+        "role": "hook",
+        "what": "ball pops in"
+      },
+      {
+        "t": 3.0,
+        "role": "reveal",
+        "what": "ball starts writing the text ring"
+      },
+      {
+        "t": 5.2,
+        "role": "ending",
+        "what": "ball drops out, ring holds"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text on a circular mask path with per-character opacity animator driven by the ball's rotation; ball position keyframes with holds",
+    "remotion_approach": "SVG textPath on a circle; per-glyph opacity from interpolate(frame) keyed to the ball's angle; ball as a div with spring() hops between waypoints",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Leader object writes text onto a circular path",
+      "technique_tags": [
+        "text-on-path",
+        "orbit-rotation"
+      ],
+      "t_start": 2.9,
+      "t_end": 4.6,
+      "what": "An object travels around a circle and each character appears the moment the object passes its position. The text ring is left complete when the object leaves.",
+      "why_it_works": "The viewer's eye is already locked on the moving object, so it drags the reading order around the ring for free.",
+      "sequence": [
+        "object enters the orbit at the top-right",
+        "letters fade/pop in behind it as it sweeps",
+        "object completes one lap",
+        "object leaves the ring toward the centre"
+      ],
+      "timing_easing": "~1.6 s per lap, near-linear angular speed (est.)",
+      "requirements": "short phrase that fills a full circle, one leader object",
+      "suitable_for": "badges, circular stamps, playful titles, logo rings",
+      "unsuitable_for": "long sentences, critical information",
+      "variations": "leader is a cursor, pen tip or comet; ring keeps rotating after reveal",
+      "basis": "estimated"
+    },
+    {
+      "family": "OBJ",
+      "name": "Stop-start hop sequence as a pre-roll",
+      "technique_tags": [
+        "physics-drop",
+        "scale-pop"
+      ],
+      "t_start": 0.3,
+      "t_end": 2.8,
+      "what": "Before anything is revealed, the object pops in and hops between a few points with brief pauses, building curiosity about where it is heading.",
+      "why_it_works": "Short holds between hops create rhythm and anticipation, so the eventual reveal feels like a payoff.",
+      "sequence": [
+        "pop-in with overshoot",
+        "3–4 hops to scattered points",
+        "brief hold at each",
+        "final hop into the reveal path"
+      ],
+      "timing_easing": "hops ~0.3–0.4 s, holds ~0.4–0.9 s (holds measured, hop lengths est.)",
+      "requirements": "one simple object",
+      "suitable_for": "openers, mascot-led titles",
+      "unsuitable_for": "fast-paced edits where 2.5 s of wandering is too long",
+      "variations": "hops leave ink dots; hops follow beat markers",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear single idea that reads well; baked-shading ball and grey ground look dated and the 'writing' link between ball and letters is loose",
+  "notable": false
+}

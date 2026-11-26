@@ -1,0 +1,172 @@
+{
+  "code": "29xr66ck",
+  "title": "Inspirational Growth Chart Animation 2-Phase Quote & Logo Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–5.33 s) + motion strip + 1 strip 2.3–3.6 s @12fps (16 frames)",
+  "content": {
+    "subject": "a short red downtrend captioned as a bad day, then the camera pulls back to show it is a small dip in a long purple uptrend, ending on a logo at the line's peak",
+    "purpose": "two-phase motivational quote told through a chart reframe",
+    "audience": "motivational, finance and brand social posts",
+    "genre": [
+      "data-viz-infographic",
+      "kinetic-typography",
+      "social-creator"
+    ],
+    "use_case": [
+      "chart-story",
+      "testimonial-quote",
+      "logo-reveal"
+    ],
+    "tone": [
+      "calm",
+      "minimal-editorial",
+      "warm-friendly"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; caption upper third, chart line in the middle third; logo badge locks to the line's end point",
+    "palette_note": "near-black with a soft violet floor glow; red line for the bad phase, violet for the good phase; grey-white italic type",
+    "lighting": "soft radial violet glow behind the chart",
+    "depth": "layered-2.5d",
+    "texture": "faint offset echo line under the main line",
+    "hierarchy": "line shape > caption > logo"
+  },
+  "typography": {
+    "present": true,
+    "faces": "italic humanist sans, medium (est.)",
+    "weights_scale": "caption ~5% W",
+    "placement": "upper third, centred then left of the logo",
+    "line_breaks": "1 line per phase",
+    "kinetic": [
+      "word-by-word",
+      "slide-in"
+    ],
+    "readability": "high; each phrase holds ~1.2–2 s"
+  },
+  "motion": {
+    "summary": "A red jagged line draws downward under a caption that grows word by word. The line then turns violet and spikes up while the camera pulls back, revealing a long rising history either side, and a new caption drops in word by word as a logo badge rides the line's tip.",
+    "techniques": [
+      "path-draw-stroke",
+      "stagger-cascade"
+    ],
+    "easing": "smooth ease-in-out pull-back; words drop with a short ease-out (measured spacing ~0.08 s per word)",
+    "timing": "caption 1 builds 0.1–0.9 s; red line draws to ~1.7 s; hold 0.88–2.12 s; violet up-stroke from 2.46 s; pull-back 2.7–3.3 s; caption 2 words at 2.79, 2.96, 3.04, 3.21 s; logo pops ~3.8 s; hold 3.33–5.21 s (measured from strip and holds)",
+    "principles": "anticipation: the bad phase is held long enough to feel; overlap: caption 2 starts while the camera is still pulling back",
+    "relationships": "camera scale and line extension are coupled: the more history revealed, the smaller the red dip becomes"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {
+        "t": 2.7,
+        "type": "zoom-through",
+        "duration": 0.6,
+        "basis": "measured",
+        "note": "pull-back reframes the same line"
+      }
+    ],
+    "rhythm": "slow sad beat, one turn, calm resolution"
+  },
+  "camera_3d": {
+    "moves": [
+      "pull-out"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "echo line offset slightly, like a shadow",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "line-chart",
+    "logo"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "problem",
+      "reveal",
+      "payoff"
+    ],
+    "beats": [
+      {
+        "t": 0.7,
+        "role": "problem",
+        "what": "'bad day' caption over red downtrend"
+      },
+      {
+        "t": 2.7,
+        "role": "reveal",
+        "what": "pull-back shows the long uptrend"
+      },
+      {
+        "t": 3.3,
+        "role": "payoff",
+        "what": "reframed caption + logo at the peak"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one long shape path with trim paths, stroke colour switch at a vertex, parent null scaled down for the pull-back, text animators per word",
+    "remotion_approach": "SVG polyline in a group with transform scale/translate interpolated; dashoffset for the draw; two strokes split at the dip index (red/violet); per-word spring translateY",
+    "assets_needed": "logo badge",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Zoom-out reframe: the dip becomes a blip",
+      "technique_tags": [
+        "pull-out",
+        "path-draw-stroke"
+      ],
+      "t_start": 0.1,
+      "t_end": 3.33,
+      "what": "Start tight on a short negative segment of a line with a downbeat caption. The line turns, then the frame pulls back to show a long positive trend around it, and the caption is rewritten.",
+      "why_it_works": "Perspective literally changes on screen; the same data tells the opposite story, which is the message.",
+      "sequence": [
+        "tight frame, red down segment draws",
+        "downbeat caption holds",
+        "line turns up and changes colour",
+        "pull-back reveals history both sides",
+        "upbeat caption replaces the first"
+      ],
+      "timing_easing": "phase 1 ~2.3 s; turn + pull-back ~0.9 s ease-in-out (measured)",
+      "requirements": "one long series with a local dip",
+      "suitable_for": "motivation, long-term investing, resilience, brand stories",
+      "unsuitable_for": "precise data reporting",
+      "variations": "reverse: zoom out to show a rise was a blip in a crash; add a time axis that appears on pull-back",
+      "basis": "measured"
+    },
+    {
+      "family": "LOGO",
+      "name": "Logo rides the tip of the line",
+      "technique_tags": [
+        "path-draw-stroke",
+        "ease-out-entrance"
+      ],
+      "t_start": 3.5,
+      "t_end": 5.33,
+      "what": "A small glowing logo badge pops onto the last point of the line and stays locked there as the frame settles.",
+      "why_it_works": "Puts the brand at the 'peak' of the story without a separate end card.",
+      "sequence": [
+        "line finishes",
+        "badge pops at the end vertex",
+        "hold"
+      ],
+      "timing_easing": "pop ~0.2 s (est.)",
+      "requirements": "circular logo badge",
+      "suitable_for": "brand outros on chart stories",
+      "unsuitable_for": "neutral data pieces",
+      "variations": "badge leads the line as it draws; avatar instead of logo",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong, simple concept executed cleanly; visuals are thin (tiny caption, murky glow) so it rests on the idea",
+  "notable": true
+}

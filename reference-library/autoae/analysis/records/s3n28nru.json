@@ -1,0 +1,96 @@
+{
+  "code": "s3n28nru",
+  "title": "SaaS Prompt Bar Animation Logo and Footage Reveal",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.37 s) + motion strip + 1 strip 1.2–2.9 s @12fps (26 frames)",
+  "content": {
+    "subject": "logo intro whose glowing horizon arc morphs into an AI prompt box; a prompt is typed and sent, a generated clip card pops out and fills the frame, then a logo end card",
+    "purpose": "AI video tool launch: brand, prompt, result, brand",
+    "audience": "AI/SaaS product marketers",
+    "genre": ["saas-software-demo", "logo-brand-ident", "tech-ai-explainer"],
+    "use_case": ["logo-reveal", "app-demo", "outro-cta"],
+    "tone": ["techy-futuristic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; logo top-centre; prompt pill centred under it; electric-blue horizon glow bottom third; result card centred then full frame",
+    "palette_note": "deep navy-black ground, electric blue rim/horizon glow fading to pale sky blue, white logo and UI text",
+    "lighting": "emissive blue rim light on box edges, atmospheric horizon bloom",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "logo > prompt pill > generated card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans wordmark + small UI sans (est.)",
+    "weights_scale": "wordmark ~6% W medium; UI ~1.5% W",
+    "placement": "logo top-centre, prompt inside pill",
+    "line_breaks": "single",
+    "kinetic": ["slide-in", "typewriter"],
+    "readability": "high for logo; low for UI text"
+  },
+  "motion": {
+    "summary": "The logo mark appears and the wordmark slides out beside it, then a glowing arc rises from below, swells into a full-frame rounded box and shrinks back into a prompt pill under the logo while a blue horizon blooms. The camera tracks along as the prompt types; a click sends it, a clip card pops up, expands to full frame, and the scene whips down to the logo end card.",
+    "techniques": ["shape-morph", "glow-pulse", "cursor-click-sim", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "arc rise ease-out; box shrink ease-in-out with slight settle; whip exit hard ease-in (measured strip + est.)",
+    "timing": "logo 0.5–1.2 s; arc rises 1.2–1.5 s; full-frame box 1.5–1.8 s; shrink to pill 1.8–2.2 s; typing 2.4–4.4 s; click ~4.8 s; card 5.2–5.6 s; full-frame clip 6.2–7.4 s; whip 7.4–7.7 s; end card 8.3–10.4 s (measured from strip/sheet; holds 6.33–7.4, 8.53–10.4 measured)",
+    "principles": "follow-through: pill overshoots slightly when shrinking; anticipation: hover before click",
+    "relationships": "one shape (arc → box → pill) carries the whole first half"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.5, "type": "morph", "duration": 0.7, "basis": "measured", "note": "horizon arc becomes full-frame box, then prompt pill"},
+      {"t": 5.6, "type": "zoom-through", "duration": 0.6, "basis": "estimated", "note": "result card expands to fill frame"},
+      {"t": 7.4, "type": "whip-pan", "duration": 0.3, "basis": "estimated", "note": "vertical blur exit to end card"}
+    ],
+    "rhythm": "quick logo beat, calm typing, quick result reveal, held ending"
+  },
+  "camera_3d": {"moves": ["pan", "push-in"], "perspective": "flat 2D with camera tracking along the pill", "parallax": "none", "lighting_materials": "emissive rim glow"},
+  "graphics": ["logo", "search-bar", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "explanation", "payoff", "ending"], "beats": [{"t": 0.67, "role": "hook", "what": "logo mark"}, {"t": 3.4, "role": "explanation", "what": "prompt typed"}, {"t": 4.8, "role": "cta", "what": "send clicked"}, {"t": 6.2, "role": "payoff", "what": "generated clip fills frame"}, {"t": 9.0, "role": "ending", "what": "logo over horizon glow"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rectangle shape layer with animated size/roundness and stroke glow, camera null for tracking, CC Force Motion Blur on exit",
+    "remotion_approach": "single div whose width/height/border-radius/top interpolate through arc → full-frame → pill keyframes; box-shadow glow; radial-gradient horizon; typewriter text; card scale to full frame",
+    "assets_needed": "logo, one footage clip",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Horizon arc swells into a frame-filling box that shrinks into the UI",
+      "technique_tags": ["shape-morph", "element-carry-over", "glow-pulse"],
+      "t_start": 1.2, "t_end": 2.2,
+      "what": "A glowing arc rises like a planet edge, keeps growing until its rounded box fills the screen, then contracts into a slim prompt pill under the logo while the glow spreads into a horizon.",
+      "why_it_works": "One continuous shape turns a brand atmosphere into the product UI, so the logo and the tool feel like the same thing.",
+      "sequence": ["arc rises from bottom edge", "becomes rounded box filling frame", "box shrinks in width and height to a pill", "blue horizon blooms behind"],
+      "timing_easing": "~1.0 s total; rise 0.3 s ease-out, shrink 0.4 s ease-in-out with small settle (measured)",
+      "requirements": "one rounded-rect shape with glow",
+      "suitable_for": "AI prompt intros, search bars, any 'brand becomes tool' moment",
+      "unsuitable_for": "light themes where glow disappears",
+      "variations": "arc morphs into a phone screen; pill expands back out for the result",
+      "basis": "measured"
+    },
+    {
+      "family": "UI",
+      "name": "Prompt sent, result card grows to full frame",
+      "technique_tags": ["cursor-click-sim", "zoom-through"],
+      "t_start": 4.8, "t_end": 7.4,
+      "what": "After the send click, a small result card pops up in place of the bar and then scales to fill the frame so the output plays full screen.",
+      "why_it_works": "It ties input to output in one gesture: you see what you asked for become the video.",
+      "sequence": ["cursor clicks send", "bar fades, card pops with slight scale overshoot", "card expands to full frame", "mini prompt chip lingers over the footage"],
+      "timing_easing": "pop ~0.3 s, expand ~0.6 s ease-in-out (est.)",
+      "requirements": "one output clip",
+      "suitable_for": "AI generation demos, before/after",
+      "unsuitable_for": "tools with text output only",
+      "variations": "card flips to reveal output; several cards fan out as options",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the arc-to-pill morph is a smart, reusable continuity move; the rest is standard prompt-demo fare",
+  "notable": true
+}

@@ -1,0 +1,88 @@
+{
+  "code": "h4doerde",
+  "title": "Envelope Reveal Text Animation Retro Grainy Ribbon Style",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–6.92 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one italic text line inside a glowing envelope-shaped panel with a light running around its border",
+    "purpose": "looping title card / text plate for a single line",
+    "audience": "creators needing a moody title slot",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "announcement"],
+    "tone": ["retro-nostalgic", "techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred rectangle ~60% W, two diagonals from the frame corners cross behind it like envelope folds",
+    "palette_note": "deep indigo ground, violet panel with lighter centre, hot magenta glints, white italic type",
+    "lighting": "magenta point glows riding the panel edge; soft inner gradient in the panel",
+    "depth": "flat-2d",
+    "texture": "grain / film noise over everything",
+    "hierarchy": "text line > glowing border > fold diagonals"
+  },
+  "typography": {
+    "present": true,
+    "faces": "italic geometric sans, medium weight (est.)",
+    "weights_scale": "single line ~10% W",
+    "placement": "centred in the panel",
+    "line_breaks": "1 line",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high; line holds for ~6.4 s"
+  },
+  "motion": {
+    "summary": "The line fades in word by word in the first half-second, then the card simply breathes: two magenta glints travel around the panel's border in a loop while grain flickers.",
+    "techniques": ["light-sweep", "continuous-loop", "glow-pulse"],
+    "easing": "linear travel of the glints along the border (est.)",
+    "timing": "text in 0.0–0.5 s (only flow peak ~0.4 s); glints loop for the rest, roughly one lap per ~2.5–3 s (est. from sheet positions)",
+    "principles": "none beyond secondary motion; the loop keeps a static card alive",
+    "relationships": "two glints travel the border offset from each other"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one quick entrance, then an ambient hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 0.3, "role": "reveal", "what": "text line appears"},
+      {"t": 2.5, "role": "loop", "what": "glints circulate the border"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer rectangle with a trim-path stroke offset animated for the glints plus Glow, Noise/grain adjustment layer",
+    "remotion_approach": "SVG rect with two short stroke-dasharray segments animated via stroke-dashoffset on frame; CSS drop-shadow glow; SVG feTurbulence grain reseeded per frame",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Border-running glints keep a static title plate alive",
+      "technique_tags": ["light-sweep", "continuous-loop"],
+      "t_start": 0.5, "t_end": 6.95,
+      "what": "Short bright segments of light travel along the outline of a text panel on a constant loop while the type stays still.",
+      "why_it_works": "The eye gets steady secondary motion at the edges, so the centre text can hold for seconds without the frame feeling frozen.",
+      "sequence": ["panel and text settle", "two glints start at different points on the border", "both travel the perimeter at constant speed", "loop seamlessly"],
+      "timing_easing": "~2.5–3 s per lap, linear (est.)",
+      "requirements": "a bordered panel",
+      "suitable_for": "title plates, quote cards, looping backgrounds behind a single line",
+      "unsuitable_for": "busy scenes where edge motion competes with content",
+      "variations": "one comet with a fading tail; glints sync to beat; border draws on first",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "pleasant mood and grain, but the envelope idea barely reads and nothing happens after the first half-second",
+  "notable": false
+}

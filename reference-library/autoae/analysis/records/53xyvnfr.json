@@ -1,0 +1,86 @@
+{
+  "code": "53xyvnfr",
+  "title": "Hand-Drawn Circle-to-Square Logo Transformation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.97 s) + 1 strip 1.85–2.85 s @30fps (31 frames)",
+  "content": {
+    "subject": "a pencil-sketched circle badge with a word that morphs into a rounded square while the word is erased and rewritten",
+    "purpose": "sketch-style 'before to after' ident or reframing beat",
+    "audience": "explainers, coaches, brand storytellers",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "comparison"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "single centred badge; lots of empty paper around",
+    "palette_note": "off-white paper with a strong grey vignette; graphite-grey strokes and lettering",
+    "lighting": "embossed/pencil-pressed look with soft inner shadow",
+    "depth": "flat-2d",
+    "texture": "paper grain, pencil grain in strokes",
+    "hierarchy": "badge word > badge shape"
+  },
+  "typography": {"present": true, "faces": "hand-drawn italic caps, graphite (est.)", "weights_scale": "~5% W", "placement": "inside the badge, centred", "line_breaks": "one word", "kinetic": ["typewriter", "swap-replace"], "readability": "high"},
+  "motion": {
+    "summary": "A pencil circle draws and settles with a slight wobble, and a word writes into it. The circle squashes into a rounded square in three frames while the word deletes letter by letter and a new word writes back in.",
+    "techniques": ["path-draw-stroke", "shape-morph", "squash-stretch"],
+    "easing": "morph is near-instant with a squash; text delete/type is linear; everything steps on twos (measured from strip: duplicate frame pairs)",
+    "timing": "circle 0.3–0.9 s; first word 1.0–1.4 s; hold 1.37–1.87 s (measured); morph f59–f62 (1.97–2.07 s); delete 2.03–2.23 s (~1 letter per 2 frames); retype 2.27–2.53 s; settle wobble to ~4.6 s; hold 3.63–7.0 s (measured)",
+    "principles": "squash on the morph; follow-through wobble after; the delete-then-retype has clear cause and effect",
+    "relationships": "shape change and word change happen together, so the new shape owns the new word"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.97, "type": "morph", "duration": 0.1, "basis": "measured", "note": "circle to rounded square in 3 frames"}], "rhythm": "draw, read, quick swap, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "embossed paper"},
+  "graphics": ["hand-drawn-doodle", "geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "first word in a circle"},
+      {"t": 2.53, "role": "reveal", "what": "new word in a square"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer with path keyframes (circle to rounded rect), Trim Paths draw, text animator for delete/retype, Turbulent Displace + posterize time for boil, emboss/bevel",
+    "remotion_approach": "SVG rect with animated rx (50%→15%) and scaleY squash; stroke dashoffset draw; string slice for delete/retype; frame-step to 15 fps; feTurbulence displacement for boil",
+    "assets_needed": "paper texture, hand-drawn font",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Badge shape morphs while its word is erased and retyped",
+      "technique_tags": ["shape-morph", "typewriter", "swap-replace"],
+      "t_start": 1.97, "t_end": 2.53,
+      "what": "A round badge squashes into a rounded square in three frames; at the same time its word deletes backwards and a new word types in.",
+      "why_it_works": "Coupling the container change to the content change makes the transformation feel total, and the backspace-retype is a familiar editing gesture.",
+      "sequence": ["f59: circle starts squashing", "f62: rounded square, word deleting", "f66–67: empty but one letter", "f68–76: new word types, ~2 frames per letter", "slight boil wobble afterwards"],
+      "timing_easing": "morph 0.1 s; delete 0.2 s; retype 0.27 s; on twos (measured)",
+      "requirements": "one shape, two words",
+      "suitable_for": "rebrands, 'from X to Y' reframes, before/after",
+      "unsuitable_for": "long phrases",
+      "variations": "square to triangle; three successive words; colour change on the final word",
+      "basis": "measured"
+    },
+    {
+      "family": "FX",
+      "name": "Pencil boil on twos over embossed paper",
+      "technique_tags": ["path-draw-stroke", "continuous-loop"],
+      "t_start": 0.3, "t_end": 4.6,
+      "what": "Everything is drawn in graphite on vignetted paper and animated on twos with a faint line boil, giving a hand-made feel.",
+      "why_it_works": "Stepped timing and texture make simple vector moves read as hand-crafted.",
+      "sequence": ["paper vignette", "strokes draw with Trim Paths", "boil jitter while animating", "boil stops on the final hold"],
+      "timing_easing": "15 fps step (measured duplicate frames)",
+      "requirements": "displacement + posterize time",
+      "suitable_for": "explainers, sketch-note style",
+      "unsuitable_for": "high-tech or luxury brands",
+      "variations": "chalkboard; marker on whiteboard",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained and well-timed; the morph-plus-retype is neat. Heavy vignette and emboss are a bit stock",
+  "notable": false
+}

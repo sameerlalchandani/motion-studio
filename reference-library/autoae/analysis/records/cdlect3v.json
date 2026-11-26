@@ -1,0 +1,76 @@
+{
+  "code": "cdlect3v",
+  "title": "Yellow Box Collision Effect with Text Shift",
+  "folder": "autoae-templates-10",
+  "variant_of": "08py7trp",
+  "variant_note": "structurally different",
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a small glowing square zips around a word, grows into a block that knocks it into a second word, then the text decays away",
+    "purpose": "playful two-word title swap driven by a bouncing object",
+    "audience": "social edits, playful intros",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred word; square moves around its perimeter and later sits beside it",
+    "palette_note": "charcoal radial ground; yellow glowing type; solid yellow glowing square",
+    "lighting": "glow on type and square",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "word > square"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold sans, title case (est.)",
+    "weights_scale": "~6% W",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "swap-replace", "letter-stagger"],
+    "readability": "high during holds"
+  },
+  "motion": {
+    "summary": "The square zips in as letters type on behind it, then darts around the word like a bouncing pixel. It grows into a block on one side, hits the word across the frame, and the word arrives as the second title; the block shrinks away and the letters drop out one by one.",
+    "techniques": ["trail-motion-blur", "physics-drop", "scale-burst", "stagger-cascade"],
+    "easing": "snappy linear darts; block hit with ease-in impact (est.)",
+    "timing": "letters type 0.3–0.9 s; square darts ~0.6–2.0 s; block grows ~2.3–2.6 s; hit and swap ~2.6–3.0 s (strip peak); jitter ~3.1–3.4 s; hold 3.43–4.13 s (measured); letter decay ~4.2–4.5 s; empty 4.5–5.0 s",
+    "principles": "anticipation: block grows before striking; follow-through: jitter after the hit",
+    "relationships": "the square physically pushes the text, so the swap has a visible cause"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.7, "type": "element-carry-over", "duration": 0.3, "basis": "estimated", "note": "block collision carries word 1 out and word 2 in"}], "rhythm": "busy zips, one hit, short hold, decay"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [{"t": 0.63, "role": "setup", "what": "word 1 typed"}, {"t": 2.97, "role": "reveal", "what": "block knocks in word 2"}, {"t": 4.3, "role": "ending", "what": "letters drop out"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer square with position/scale keyframes and motion blur; text animators for type-on and random-order removal",
+    "remotion_approach": "square path as keyframed points with linear segments; scale up before impact; translateX of text tied to the block's contact; per-letter opacity for type-on/off",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Collider block knocks one word into the next",
+      "technique_tags": ["scale-burst", "element-carry-over"],
+      "t_start": 2.3, "t_end": 3.4,
+      "what": "A small shape that has been darting around grows into a block next to the word, then slams across, and the word that settles after the hit is the new one.",
+      "why_it_works": "The block gives the text swap a physical cause, which is more fun and easier to follow than a crossfade.",
+      "sequence": ["shape darts around the word", "shape grows on one side", "fast lateral hit", "new word settles with a jitter", "shape shrinks away"],
+      "timing_easing": "grow ~0.3 s, hit ~0.3 s, jitter ~0.3 s (est.)",
+      "requirements": "two short words, one simple shape",
+      "suitable_for": "playful swaps, myth/fact, before/after words",
+      "unsuitable_for": "serious tone",
+      "variations": "ball instead of block; hit from above; multiple hits through a word list",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the collision idea is fun; motion is a bit busy and the glow styling cheap",
+  "notable": false
+}

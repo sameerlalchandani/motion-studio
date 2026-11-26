@@ -1,0 +1,88 @@
+{
+  "code": "k34llxw9",
+  "title": "3D Pop-Up Card Transition",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a playing-card-style image card is tossed onto a surface, slides flat, then flips up to stand facing camera",
+    "purpose": "reveal a single image or 'card' (character, product, tip) with a physical toss",
+    "audience": "YouTube and gaming viewers",
+    "genre": ["2d-motion-graphics", "3d-motion-product-viz"],
+    "use_case": ["announcement", "feature-showcase"],
+    "tone": ["playful", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card small and lying in perspective at mid-frame, ends upright centred ~13% W x 40% H",
+    "palette_note": "near-black ground with a dim radial spotlight; card is warm sand with a subtle diamond pattern",
+    "lighting": "spotlight pool; glint sweeps across the card's corner after it stands",
+    "depth": "true-3d",
+    "texture": "card pattern",
+    "hierarchy": "the card"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none added (placeholder on card)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The card drops onto an invisible table and skids, spinning slowly, until it lies almost edge-on. It then flips up off the surface in one quick turn and lands standing upright facing camera, followed by a light glint across its face.",
+    "techniques": ["physics-drop", "card-flip", "light-sweep", "anticipation"],
+    "easing": "drop and skid decelerate naturally; flip-up is a fast ease-in-out with blur (est.)",
+    "timing": "drop 0.3–0.8 s; skid/spin 0.8–2.5 s; flip-up 2.7–3.4 s (flow peak ~3.0 s); settle ~3.6 s; glint ~4.4 s; hold 4.57–6.0 s (holds measured, rest est.)",
+    "principles": "anticipation: the card goes nearly flat before snapping up; follow-through: a small settle after standing",
+    "relationships": "single object; glint arrives after the move as a punctuation"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow toss and slide, one fast flip, glint, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "perspective 3D, high-angle on the table",
+    "parallax": "none",
+    "lighting_materials": "matte card, spotlight, specular glint"
+  },
+  "graphics": ["photo-frames", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.37, "role": "setup", "what": "card tossed onto table"},
+      {"t": 3.57, "role": "reveal", "what": "card stands face-on"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layer with X/Y/Z rotation and position keys, camera looking down; glint via gradient light sweep matte",
+    "remotion_approach": "R3F plane with rounded texture; keyframed rotation (lying → upright) with an ease; CSS-style glint as a moving gradient on the face",
+    "assets_needed": "card face image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Tossed card skids flat, then snaps upright",
+      "technique_tags": ["physics-drop", "card-flip", "light-sweep"],
+      "t_start": 0.3, "t_end": 4.5,
+      "what": "A card lands on a table in perspective and slides almost edge-on, then flips up to face camera and catches a glint.",
+      "why_it_works": "The flat, nearly unreadable phase builds curiosity; the snap-up delivers the face as a reveal.",
+      "sequence": ["card drops into a lit pool", "skids and rotates slowly to near edge-on", "fast flip up toward camera", "lands upright with a small settle", "glint sweeps the corner"],
+      "timing_easing": "slide ~1.7 s decelerating; flip ~0.7 s fast ease-in-out (est.)",
+      "requirements": "one card face",
+      "suitable_for": "character or item cards, tips, 'draw a card' reveals",
+      "unsuitable_for": "multiple items at once",
+      "variations": "several cards tossed, one flips up; card flips to show the back first",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "physical feel and anticipation are good; the slide phase is long and the card design is plain",
+  "notable": false
+}

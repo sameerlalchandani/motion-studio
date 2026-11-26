@@ -1,0 +1,89 @@
+{
+  "code": "6gv1bf8c",
+  "title": "Chart Comparison Animation Data Drop vs Growth Highlight",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a jagged line that climbs, crashes in a highlighted magenta segment, then recovers to a new high with a badge at the tip",
+    "purpose": "tell a dip-and-comeback story in one chart",
+    "audience": "business, finance and creator-growth viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "comparison", "stat-highlight"],
+    "tone": ["minimal-editorial", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; title in a soft grey circle at the top; L-shaped axes with arrowheads in the middle; trough label at the bottom of the drop; badge at the top-right end of the line",
+    "palette_note": "charcoal #141316 with radial vignette and a faint glow following the line; white line and axes; magenta drop segment and trough label; dark grey circular badges",
+    "lighting": "soft glow pool that follows the line tip",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "drop segment > final rise + badge > title > trough label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean sans; tiny caps for labels (est.)",
+    "weights_scale": "title ~3% W; labels ~1% W",
+    "placement": "title top in a disc; labels in small pills/discs on the line",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "scale-pop"],
+    "readability": "title high; labels low"
+  },
+  "motion": {
+    "summary": "A white line zig-zags upward to a peak, then the next segment drops steeply and is drawn in magenta, with a small label blooming at the trough. The line turns white again, wobbles, then shoots up steeply past the old peak, and a circular badge pops at its tip.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "scale-burst"],
+    "easing": "steady draw with a slower, heavier drop segment and a fast final climb (est.)",
+    "timing": "climb 0.3–2.3 s; drop 2.4–3.3 s; trough label 3.5–4.4 s; recovery 4.6–6.3 s (flow hump ~5.6–6.0 s); badge 6.6–7.2 s; settled after ~7.3 s (measured: still_ratio very high; long near-static stretches)",
+    "principles": "anticipation: the drop sets up the comeback; colour change marks the turning points",
+    "relationships": "glow pool follows the line tip; labels attach to the turning points"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "rise, fall, pause, rise; three-act shape in under 8 s"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "problem", "payoff"],
+    "beats": [
+      {"t": 2.3, "role": "setup", "what": "steady growth to a peak"},
+      {"t": 3.3, "role": "problem", "what": "sharp drop highlighted in magenta"},
+      {"t": 6.9, "role": "payoff", "what": "recovery to a new high, badge pops"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one path split into segments with trim paths; segment colours set per layer; glow on a null that follows the tip; label discs scale in",
+    "remotion_approach": "array of segments each drawn with dashoffset in sequence; stroke colour per segment; radial gradient positioned at the current tip; labels spring in at segment ends",
+    "assets_needed": "data path points",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Colour-coded drop segment in a dip-and-recovery line",
+      "technique_tags": ["path-draw-stroke", "glow-pulse"],
+      "t_start": 2.3, "t_end": 7.2,
+      "what": "A single line draws in white, but the falling segment is drawn in an accent colour with a label at its trough. The line then returns to white and climbs past the previous peak to a badge.",
+      "why_it_works": "Changing colour only on the drop turns one line into a story with a villain and a comeback; the reader never needs a legend.",
+      "sequence": ["white climb to a peak", "accent-coloured drop", "trough label blooms", "white recovery to a new high", "badge pops at the tip"],
+      "timing_easing": "drop ~0.9 s; recovery ~1.7 s; badge ~0.5 s spring (est.)",
+      "requirements": "data with a clear dip and recovery",
+      "suitable_for": "comeback stories, before/after a change, crisis then growth",
+      "unsuitable_for": "steady trends",
+      "variations": "recovery drawn in a second accent; camera nudges in on the trough",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good restraint: one accent colour carries the story, nice tip glow; labels too small and the end is static",
+  "notable": false
+}

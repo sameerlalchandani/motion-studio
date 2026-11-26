@@ -1,0 +1,80 @@
+{
+  "code": "e8mk3st9",
+  "title": "3D Text Splash Animation with Rotating Bowl",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a bowl tilts and sloshes, flinging three short text labels out in arcs, which then fall back into it",
+    "purpose": "playful list of three points or a fun title sting",
+    "audience": "food, lifestyle and casual creators",
+    "genre": ["kinetic-typography", "3d-motion-product-viz"],
+    "use_case": ["list-reveal", "title-card"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "bowl centre-low; labels fly in arcs above and around it",
+    "palette_note": "dark olive-charcoal ground with top glow; green bowl with inner glow; green labels",
+    "lighting": "top spotlight; bowl interior glows",
+    "depth": "true-3d",
+    "texture": "subtle ground noise",
+    "hierarchy": "bowl > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded sans, regular-medium (est.)",
+    "weights_scale": "~4–6% H, varies with depth",
+    "placement": "free-floating in 3D around the bowl",
+    "line_breaks": "short labels",
+    "kinetic": ["other:3d-fling-arc"],
+    "readability": "low; labels are rotated and moving, same colour as bowl"
+  },
+  "motion": {
+    "summary": "The bowl rocks and tilts as if tossing its contents, and short labels fly out in arcs, tumbling in 3D. They hang briefly around the bowl, then drop back in as it settles upright.",
+    "techniques": ["physics-drop", "orbit-rotation", "follow-through-overlap"],
+    "easing": "projectile-like arcs; bowl rocks with damped wobble; stepped on alternate frames (est.)",
+    "timing": "fling 0.5–2.5 s (#1 ~0.6 s, #2 ~1.6 s, #3 ~2.5 s); hang 2.5–3.8 s; fall back 3.9–4.4 s; settled 4.4–5.0 s (from sheet + strip)",
+    "principles": "follow-through: bowl keeps rocking after each fling; overlap between labels",
+    "relationships": "each label's launch is tied to a tilt of the bowl"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three flings, brief hang, collapse"},
+  "camera_3d": {"moves": ["static"], "perspective": "3D perspective", "parallax": "labels at various depths", "lighting_materials": "glowing matte bowl"},
+  "graphics": ["3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "loop"],
+    "beats": [
+      {"t": 0.63, "role": "setup", "what": "first label flung out"},
+      {"t": 2.97, "role": "explanation", "what": "all three labels airborne"},
+      {"t": 4.63, "role": "loop", "what": "bowl empty again"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D text layers with position/rotation keys around a 3D bowl render, posterize time",
+    "remotion_approach": "R3F bowl mesh with rotation wobble; Text3D or HTML labels following parabolic paths (x linear, y quadratic)",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Container flings labels out on arcs and catches them back",
+      "technique_tags": ["physics-drop", "other:3d-fling-arc"],
+      "t_start": 0.5, "t_end": 4.4,
+      "what": "A tilting container tosses words up on projectile arcs; they tumble, hang, then drop back in.",
+      "why_it_works": "Physical cause and effect (tilt, then launch) makes plain text feel lively and fun.",
+      "sequence": ["container tilts", "label 1 launches on an arc", "labels 2–3 follow on further tilts", "labels hang, then fall back as container rights itself"],
+      "timing_easing": "~0.8 s between launches; ballistic ease (est.)",
+      "requirements": "a container object, short labels",
+      "suitable_for": "playful lists, recipe or product ingredients",
+      "unsuitable_for": "text that must be read carefully",
+      "variations": "labels land on a shelf to form a list; confetti instead of words",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun idea, but monochrome green makes labels unreadable and the stepped motion looks low-budget",
+  "notable": false
+}

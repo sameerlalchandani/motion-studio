@@ -1,0 +1,73 @@
+[
+ {
+  "video": "video_004",
+  "id": "AUD-SILENT-BEAT-REVEAL",
+  "name": "Narration pause filled by a wordless visual build",
+  "time_range": "20.80-22.92",
+  "description": "The voice stops for 2.12 s after '18 million views.' and the comparison is built in silence (flash, second card, VS, tabs, winner glow); speech resumes only once the layout is complete.",
+  "sequence": [
+   "20.80: last word ends",
+   "21.03-21.88: build",
+   "22.92: next line"
+  ],
+  "duration_s": 2.12,
+  "easing": "-",
+  "visual_requirements": "-",
+  "reproduction": "Script: leave a gap in the VO track and schedule the reveal inside it",
+  "measurements": {
+   "size_px": "-",
+   "colors": [],
+   "position": "-"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_010",
+  "id": "AUD-CUT-ON-PHRASE",
+  "name": "Picture cut on the phrase's first word, caption 1-2 frames early",
+  "time_range": "6.25, 9.80, 16.55, 17.27-17.95",
+  "description": "Showreel cuts land on the onset of a phrase-initial word (or, You, With, make/many/your) within about +/-0.1 s. The new caption word starts blurring in 1-2 frames (60 fps) before the picture cut, so text leads image.",
+  "sequence": [
+   "6.217 'Or' blurs in on the old clip",
+   "6.250 cut",
+   "9.783 'You'",
+   "9.800 cut",
+   "16.517 'With'",
+   "16.550 cut"
+  ],
+  "duration_s": 0.033,
+  "easing": "n/a",
+  "visual_requirements": "word-timed transcript; clip list",
+  "reproduction": "Remotion: place each <Sequence> boundary at wordStart(phraseFirstWord) and start the caption word 2 frames earlier",
+  "measurements": {
+   "offsets_s": "cut - word onset: 6.25/6.26, 7.683/7.70, 9.80/9.80, 11.033/11.10, 16.55/16.60, 17.267/17.28, 17.95/17.96"
+  },
+  "basis": "measured",
+  "status": "NEW in patterns_seen.txt (ID first proposed in video_009 analysis but never appended)"
+ },
+ {
+  "video": "video_011",
+  "id": "AUD-BEAT-GRID-SYNC",
+  "name": "Visual events locked to the music beat grid",
+  "time_range": "0.00-35.01",
+  "description": "Music-driven reel at ~124 BPM (beat 0.484 s, from transients 21.39-29.13). Cuts, the pull-backs, the status wave and each CTA line start on or within ~0.1 s after a beat transient. The green wave lands on the drop (19.94). Montage clips are exactly 2 beats each.",
+  "sequence": [
+   "8.32 transient: pull-back starts 8.30",
+   "19.94 drop: green wave 20.07",
+   "21.87: zoom-in 21.80",
+   "25.74 / 26.71 / 27.68: cuts 25.80 / 26.77 / 27.73",
+   "29.13: pull-back 29.10",
+   "32.52 / 33.00 / 33.48: CTA lines 32.63 / 33.03 / 33.50"
+  ],
+  "duration_s": 0.0,
+  "easing": "n/a",
+  "visual_requirements": "Beat map of the track",
+  "reproduction": "Remotion: precompute beatFrames from the track (or BPM + offset); snap every scene start to the nearest beat frame; clip durations = n * beatFrames.",
+  "measurements": {
+   "size_px": "n/a",
+   "colors": [],
+   "position": "n/a"
+  },
+  "basis": "measured (audio transients vs frame times); musical intent est."
+ }
+]

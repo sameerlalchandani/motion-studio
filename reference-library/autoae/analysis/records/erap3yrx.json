@@ -1,0 +1,105 @@
+{
+  "code": "erap3yrx",
+  "title": "Dynamic Circular Text Animation Around Central Logo",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a gradient ring with arched text scrambles into a readable name while a logo disc spins inside, then the whole badge drains to grey like an embossed coin",
+    "purpose": "badge-style logo reveal",
+    "audience": "brands, channels",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "badge centred: disc inside a thin ring, name arched over the top",
+    "palette_note": "starts colourful (violet disc, orange-to-lime gradient ring, orange text) on light grey paper; ends monochrome grey embossed disc with grey arched text",
+    "lighting": "top-left key with soft drop shadow; bright centre vignette",
+    "depth": "layered-2.5d",
+    "texture": "paper grain + drifting white specks",
+    "hierarchy": "disc > arched name"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small bold caps with wide tracking (est.)",
+    "weights_scale": "~2% W",
+    "placement": "on an arc over the disc",
+    "line_breaks": "single arched line",
+    "kinetic": ["text-on-path", "scramble-decode"],
+    "readability": "medium: small"
+  },
+  "motion": {
+    "summary": "A blurred gradient ring sharpens and spins while random letters on its arc cycle and lock into the name; a logo disc spins up inside it. After a pause, colour drains from the badge so it settles as a quiet embossed grey coin.",
+    "techniques": ["orbit-rotation", "ease-out-entrance", "other:colour-drain"],
+    "easing": "spin and focus strong ease-out in the first 1.4 s (flow spike 0–0.5 s); desaturation slow ease-in-out 2.4–3.3 s (est.)",
+    "timing": "ring focus + spin 0.0–1.4 s; letters decode 0.1–1.4 s; hold 1.1–2.17 s; colour drain 2.4–3.3 s; hold with specks 3.3–7.23 s (measured holds, rest estimated)",
+    "principles": "follow-through: ring spin decays after the disc settles",
+    "relationships": "text ring and disc spin in the same direction, ring slower"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.4, "type": "other:colour-drain", "duration": 0.9, "basis": "estimated", "note": "full-colour badge desaturates to monochrome"}
+    ],
+    "rhythm": "fast colourful reveal, pause, slow monochrome settle"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "embossed coin finish at the end"
+  },
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [
+      {"t": 1.4, "role": "reveal", "what": "name decoded, logo set"},
+      {"t": 3.3, "role": "ending", "what": "badge settles in grey"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text on a circular path with a character-offset (random) animator, rotation keys, Tint/Hue-Saturation keyed to 0",
+    "remotion_approach": "SVG textPath with characters cycled from a random pool until their lock frame; filter: saturate() interpolated 1→0",
+    "assets_needed": "logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Arched text scrambles into the name while spinning",
+      "technique_tags": ["text-on-path", "scramble-decode"],
+      "t_start": 0.0, "t_end": 1.4,
+      "what": "Characters on a circular arc show random letters that cycle and lock into the real name one by one while the ring rotates into position.",
+      "why_it_works": "Motion plus decoding creates a short 'tuning in' moment before the name resolves.",
+      "sequence": ["ring blurred and spinning", "random letters on the arc", "letters lock left to right", "rotation settles with the name at the top"],
+      "timing_easing": "~1.3 s, ease-out spin (est.)",
+      "requirements": "short name on an arc, round badge",
+      "suitable_for": "badges, seals, channel idents",
+      "unsuitable_for": "long names",
+      "variations": "decode clockwise; full 360° ring text",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Colour drains to a monochrome finish",
+      "technique_tags": ["other:colour-drain"],
+      "t_start": 2.4, "t_end": 3.3,
+      "what": "After the reveal plays in full colour, the badge slowly desaturates and gains an embossed grey look.",
+      "why_it_works": "Energy first, restraint second: the end frame looks premium and neutral enough to sit under any content.",
+      "sequence": ["colourful badge holds", "saturation fades over ~1 s", "grey embossed finish holds"],
+      "timing_easing": "~0.9 s ease-in-out (est.)",
+      "requirements": "an element designed to read in both colour and greyscale",
+      "suitable_for": "idents that end on watermark-like frames",
+      "unsuitable_for": "brands that rely on colour recognition",
+      "variations": "reverse: grey to colour as the payoff",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "decode-on-arc and colour drain are nice ideas; clashing gradient ring and specks cheapen it",
+  "notable": false
+}

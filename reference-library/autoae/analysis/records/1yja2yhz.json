@@ -1,0 +1,124 @@
+{
+  "code": "1yja2yhz",
+  "title": "SaaS Launch Video Clean Brand Reveal & Showcase",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a 3D cursor arrow writes a wordmark, tilted footage cards around a 'make with' line, a 'trusted by [icon] creators' line, and a pastel grid of many templates",
+    "purpose": "SaaS launch teaser: name, value line, social proof, catalogue size",
+    "audience": "creators and marketers buying templates or tools",
+    "genre": ["saas-software-demo", "logo-brand-ident"],
+    "use_case": ["logo-reveal", "feature-showcase", "intro"],
+    "tone": ["playful", "corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; wordmark centred over a giant faint outline monogram; three rotated cards scattered around a centred line; centred inline line with an app-icon tile in the middle; full-frame 7x4 grid",
+    "palette_note": "white; electric blue 3D arrow; cyan-to-royal-blue gradient scene; blue app tile; pastel pink/blue/green/peach/lilac grid tiles",
+    "lighting": "flat; soft 3D shading on the arrow",
+    "depth": "mixed",
+    "texture": "none",
+    "hierarchy": "brand > value line > proof > catalogue grid"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Poppins-like) (est.)",
+    "weights_scale": "wordmark ~6% H bold; lines ~5% H bold white; proof line ~3% H",
+    "placement": "centred",
+    "line_breaks": "one or two short lines",
+    "kinetic": ["typewriter", "blur-in", "slide-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A glossy 3D cursor arrow flies around a white frame, and letters of the wordmark appear in its wake. A gradient scene shows tilted cards bobbing around a line that types, then an icon tile opens a gap in a sentence that slides apart around it, and finally a grid of pastel tiles cascades in.",
+    "techniques": ["cursor-click-sim", "grid-tile-cascade", "stagger-cascade", "ease-out-entrance"],
+    "easing": "snappy ease-out (est.)",
+    "timing": "arrow and wordmark 0.2–1.3 s; cut 1.37 s (measured); cards + line 1.4–3.7 s; proof line 4.0–5.2 s with a strong motion burst ~4.0–4.3 s (strip); fade 5.4–5.8 s; grid cascade 5.9–6.5 s; hold 6.47–7.0 s (measured)",
+    "principles": "overlap: sentence halves slide out as the tile grows",
+    "relationships": "the arrow leads, letters follow; sentence halves push away from the central tile"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.37, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 4.0, "type": "dissolve-crossfade", "duration": 0.3, "basis": "estimated"},
+      {"t": 5.5, "type": "dissolve-crossfade", "duration": 0.4, "basis": "estimated", "note": "proof line fades, grid fills"}
+    ],
+    "rhythm": "four quick ideas, ~1.5 s each"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2D with a 3D-rendered arrow",
+    "parallax": "none",
+    "lighting_materials": "glossy plastic arrow"
+  },
+  "graphics": ["logo", "video-footage-frames", "icons", "ui-cards", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation", "proof", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "reveal", "what": "wordmark written by the arrow"},
+      {"t": 3.2, "role": "explanation", "what": "make-with line"},
+      {"t": 5.1, "role": "proof", "what": "trusted-by line"},
+      {"t": 6.5, "role": "payoff", "what": "grid of many templates"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D arrow render or Element 3D with position path, text reveals keyed to arrow position, inline icon layer with text pushed by expression, grid via repeater/stagger",
+    "remotion_approach": "arrow Img/R3F along a bezier path; letters revealed when arrow.x passes; flex row with icon whose width springs open pushing text; CSS grid tiles with staggered scale",
+    "assets_needed": "3D arrow render, footage thumbnails, app icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Inline icon pushes a sentence open",
+      "technique_tags": ["slide-in", "scale-pop"],
+      "t_start": 4.0, "t_end": 5.2,
+      "what": "A rounded app tile scales up in the middle of a line, and the words on either side slide outward to make room until the sentence reads around it.",
+      "why_it_works": "The brand becomes a word in the sentence, which reads more naturally than a logo stamped beside a claim.",
+      "sequence": ["tile outline appears", "fills and grows", "left words slide left, right words slide right", "sentence complete"],
+      "timing_easing": "~1 s, ease-out (est.)",
+      "requirements": "icon tile, short sentence",
+      "suitable_for": "social proof, 'powered by' lines, taglines",
+      "unsuitable_for": "long sentences",
+      "variations": "the tile cycles through several icons",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "3D cursor arrow writes the wordmark",
+      "technique_tags": ["cursor-click-sim", "typewriter"],
+      "t_start": 0.2, "t_end": 1.3,
+      "what": "A chunky glossy pointer arrow swoops around the frame, and each letter of the brand name appears just after it passes.",
+      "why_it_works": "Gives a static wordmark a 'made by a user' feel and fits interface products.",
+      "sequence": ["arrow enters bottom", "loops past text line", "letters appear in its wake", "arrow exits"],
+      "timing_easing": "~1.1 s, fluid (est.)",
+      "requirements": "3D arrow asset",
+      "suitable_for": "SaaS and design-tool brands",
+      "unsuitable_for": "non-digital brands",
+      "variations": "arrow clicks to stamp each word",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Catalogue grid cascades in to show volume",
+      "technique_tags": ["grid-tile-cascade"],
+      "t_start": 5.9, "t_end": 6.5,
+      "what": "A full-frame grid of pastel cards fills in quickly by columns to imply a large library.",
+      "why_it_works": "Quantity reads instantly as proof without a number.",
+      "sequence": ["blank", "columns appear with slight offset", "grid complete"],
+      "timing_easing": "~0.6 s stagger (est.)",
+      "requirements": "20-30 thumbnails",
+      "suitable_for": "libraries, marketplaces, template packs",
+      "unsuitable_for": "single product",
+      "variations": "grid scrolls slowly after filling",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "lively and clear, with a nice inline-icon sentence; style jumps between scenes and placeholders weaken the end",
+  "notable": false
+}

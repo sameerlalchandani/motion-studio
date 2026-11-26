@@ -1,0 +1,103 @@
+{
+  "code": "ckvbhjfv",
+  "title": "Glitch Typography Animation Multiple Headline Reveals",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.90 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three stacked lines of distressed ink type on crumpled paper",
+    "purpose": "text-style preset preview: printed, bleeding headline lines framed by a stepped camera move",
+    "audience": "editors wanting a gritty print-type look",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; three full-width text rows (small top, large middle, small bottom), lines bleed off the frame edges",
+    "palette_note": "warm grey crumpled-paper ground, near-black ink type; no accent colour",
+    "lighting": "soft top-left light raking across paper creases, darker vignette at bottom",
+    "depth": "flat-2d",
+    "texture": "paper (crumpled), ink bleed on glyph edges",
+    "hierarchy": "middle headline > upper and lower filler lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "classic serif caps with rough ink-bleed edges, like a worn letterpress or photocopy (est.)",
+    "weights_scale": "middle line ~6% H caps, outer lines ~4% H; all one weight",
+    "placement": "three rows, left-anchored, cropped at the right edge",
+    "line_breaks": "one phrase per line, deliberately cut off by the frame",
+    "kinetic": ["static"],
+    "readability": "medium; the crop makes it texture as much as copy"
+  },
+  "motion": {
+    "summary": "The type itself barely animates; the frame jumps in five hard steps, each a small zoom and shift toward the right of the lines, then locks for a long hold. It reads like a series of rostrum-camera snaps rather than a smooth move.",
+    "techniques": ["other:stepped-jump-zoom"],
+    "easing": "none; each step is a 1-2 frame jump between held positions (est.)",
+    "timing": "five flow spikes ~0.25 s apart, roughly 0.3, 0.55, 0.8, 1.05, 1.3 s; hold 1.3–3.93 s (measured from CSV holds + strip spikes)",
+    "principles": "none of the classic principles; the rhythm comes from regular stepped jumps",
+    "relationships": "all three lines move together as one plate"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "five quick staccato jumps, then a long still hold"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; the five evenly spaced jumps suggest they are cut to beats or hits"},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "three lines already on screen, wide"},
+      {"t": 1.3, "role": "emphasis", "what": "final step lands; frame holds on the cropped headline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text over a paper plate with roughen-edges/turbulent displace; scale/position keyframes set to hold interpolation for the jumps",
+    "remotion_approach": "one AbsoluteFill plate; scale/translate from a stepped lookup (Math.floor(frame/8)); SVG feTurbulence + feDisplacementMap for ink bleed; paper texture image",
+    "assets_needed": "crumpled paper texture",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Stepped snap-zoom on a type plate",
+      "technique_tags": ["zoom-snap"],
+      "t_start": 0.3, "t_end": 1.3,
+      "what": "The camera pushes in on a block of type in discrete jumps with no in-betweens, each step a little tighter and further along the line, then stops.",
+      "why_it_works": "Hold-keyframe jumps feel percussive and analogue, like stills on a rostrum, and they hit harder than a smooth push on short beats.",
+      "sequence": ["wide on full lines", "4-5 equal jumps, each ~10% tighter and shifted", "last jump lands on a crop", "long hold"],
+      "timing_easing": "~0.25 s between jumps, hold interpolation (measured spacing from strip)",
+      "requirements": "a static type plate with some texture so the jumps read",
+      "suitable_for": "beat-synced openers, gritty or documentary titles",
+      "unsuitable_for": "calm or premium brand reveals",
+      "variations": "steps on every beat of a track; steps that pull out instead; add a slight rotation per step",
+      "basis": "mixed"
+    },
+    {
+      "family": "TXT",
+      "name": "Ink-bleed distressed type on paper",
+      "technique_tags": ["static"],
+      "t_start": 0.1, "t_end": 3.9,
+      "what": "Serif caps have rough, blotted edges as if printed badly or photocopied, sitting on a crumpled-paper ground with raking light.",
+      "why_it_works": "The texture does the mood work, so even static type reads as archival.",
+      "sequence": ["paper plate", "type with edge displacement multiplied on top"],
+      "timing_easing": "static",
+      "requirements": "displacement filter, paper texture",
+      "suitable_for": "history, true-crime, retro editorial",
+      "unsuitable_for": "clean SaaS or UI content",
+      "variations": "animate the displacement seed per frame for a boiling print look",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice paper/ink texture, but the 'glitch' is just stepped jumps and the filler lines are cropped awkwardly; very thin preset",
+  "notable": false
+}

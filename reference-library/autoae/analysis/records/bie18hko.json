@@ -1,0 +1,84 @@
+{
+  "code": "bie18hko",
+  "title": "Rising Columns Video with Logo Display",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a row of classical pillars along a road in fog, each crowned with an app/logo icon as the camera moves along the row",
+    "purpose": "present a sequence of tools, brands or partners as if on pedestals",
+    "audience": "creator / tool-review social viewers",
+    "genre": ["logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["logo-reveal", "feature-showcase", "comparison"],
+    "tone": ["dramatic-cinematic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "pillars receding diagonally to the right along a dashed road; the nearest pillar lower-left with a logo floating above it",
+    "palette_note": "monochrome greys: dark smoky sky, white marble pillars and road lines; colour only on the logos",
+    "lighting": "soft fog, light ground haze, faint diagonal light streaks",
+    "depth": "true-3d",
+    "texture": "volumetric fog/smoke",
+    "hierarchy": "current logo > nearest pillar > receding row"
+  },
+  "typography": {"present": false, "faces": "", "weights_scale": "", "placement": "", "line_breaks": "", "kinetic": [], "readability": ""},
+  "motion": {
+    "summary": "A logo rises above the nearest pillar and holds. The camera then pushes forward and the near pillar and its logo rush past the lens, revealing the next pillar which has its own logo, and so on.",
+    "techniques": ["parallax-layers", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "camera moves ease-in-out with blur at peak speed; logos rise with ease-out (est.)",
+    "timing": "logo 1 rises ~0.9–1.1 s; hold 0–0.77 s (measured); push 1 ~2.8–3.8 s; hold 4.1–5.57 s (measured); push 2 ~5.9–7.0 s; hold 7.1–8.23 s (measured)",
+    "principles": "follow-through: the passing pillar blurs out of frame after the camera stops",
+    "relationships": "each logo is parented to its pillar; foreground pillars move faster than the background (parallax)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.2, "type": "zoom-through", "duration": 0.9, "basis": "estimated", "note": "camera flies past the near pillar to the next"},
+      {"t": 6.3, "type": "zoom-through", "duration": 0.8, "basis": "estimated"}
+    ],
+    "rhythm": "hold ~1.5–2 s per pedestal, ~1 s camera moves"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "z-space-flythrough"],
+    "perspective": "3D perspective, low angle",
+    "parallax": "strong: near pillar sweeps past, far pillars shift slowly",
+    "lighting_materials": "matte white marble, fog volume"
+  },
+  "graphics": ["logo", "3d-object"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "reveal", "comparison"],
+    "beats": [
+      {"t": 1.07, "role": "reveal", "what": "first logo on its pillar"},
+      {"t": 4.1, "role": "reveal", "what": "second logo after fly-past"},
+      {"t": 7.1, "role": "reveal", "what": "third logo"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers or Element 3D pillars on a ground plane, AE camera keyframed along the row, fog stock footage",
+    "remotion_approach": "R3F scene: instanced column meshes along a line, PerspectiveCamera animated in z with eased keyframes, Fog, logo planes as Billboard textures",
+    "assets_needed": "column model, fog texture, logo images",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Pedestal row: fly past each pedestal to the next item",
+      "technique_tags": ["z-space-flythrough", "parallax-layers"],
+      "t_start": 0.0, "t_end": 8.2,
+      "what": "Items sit on pedestals spaced along a diagonal path. The camera holds on one, then pushes forward so it rushes past the lens and the next pedestal becomes the hero.",
+      "why_it_works": "Physical travel between items makes a list feel like a journey or ranking, and the foreground rush gives strong depth for free.",
+      "sequence": ["hero item rises above near pedestal", "hold ~1.5 s", "camera accelerates forward; near pedestal blurs past", "decelerate onto next pedestal; next item already in place", "repeat"],
+      "timing_easing": "~1 s move, ease-in-out; ~1.5–2 s holds (holds measured)",
+      "requirements": "3D scene or 2.5D layered plates, 3+ items",
+      "suitable_for": "tool roundups, rankings, timelines, partner logos",
+      "unsuitable_for": "items that need text explanation on screen",
+      "variations": "pedestals rise from the ground as camera approaches; items rotate on their pedestal; arches or doors instead of pillars",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "genuine depth and a clear journey; fog and marble look stock and the logos float without grounding",
+  "notable": false
+}

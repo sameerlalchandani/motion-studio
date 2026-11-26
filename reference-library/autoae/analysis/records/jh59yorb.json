@@ -1,0 +1,88 @@
+{
+  "code": "jh59yorb",
+  "title": "5-Bar Percentage Animation Horizontal Progress Display",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five horizontal percentage bars with a pill-shaped 0–100 scale ruler beneath them",
+    "purpose": "show five percentages as a ranked list",
+    "audience": "business, survey and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "list-reveal"],
+    "tone": ["corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; row labels left, bars centre, percentages right; a red pill with tick numbers 0–100 sits under the last bar as the axis",
+    "palette_note": "deep maroon #300002 ground with a red vignette; saturated red fills over light grey tracks; white labels",
+    "lighting": "none beyond vignette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "bar fills > percentages > row labels > scale ruler"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean sans (est.)",
+    "weights_scale": "labels and values ~1.5% W; ruler numbers ~1% W",
+    "placement": "labels left-aligned, values right of bars",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "counter-roll"],
+    "readability": "medium-high"
+  },
+  "motion": {
+    "summary": "Red bar shapes slide in first, then the grey tracks extend behind them to full length so the red reads as a fill. The scale ruler pill grows under them with its numbers typing out, and percentage values fade in per row; the chart floats gently afterwards.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "continuous-loop"],
+    "easing": "ease-out on tracks and ruler (est.)",
+    "timing": "fills 0.1–0.7 s; tracks 0.6–1.9 s; ruler 0.8–2.4 s; values 2.6–4.0 s staggered; float to 10 s (estimated from sheet; strip shows continuous low-level motion)",
+    "principles": "stagger overlap",
+    "relationships": "rows cascade top to bottom; ruler shares the bars' x scale"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "4 s build, 6 s hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 1.9, "role": "setup", "what": "bars and tracks in place"},
+      {"t": 4.0, "role": "proof", "what": "all five values shown"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rect fills and tracks with scale X keyframes; ruler pill with tick text; wiggle drift",
+    "remotion_approach": "flex rows; track width interpolate after fill; ruler as a flex of tick numbers revealed by clip-path; values fade with stagger",
+    "assets_needed": "five values",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Pill ruler as the axis for horizontal bars",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.8, "t_end": 2.4,
+      "what": "Instead of an axis line, a filled pill carrying 0–100 tick numbers grows under the bars, aligned to their scale.",
+      "why_it_works": "It gives the eye a scale reference without grid lines, and it doubles as a decorative footer.",
+      "sequence": ["bars present", "ruler pill grows left to right", "tick numbers type out along it"],
+      "timing_easing": "~1.5 s ease-out (est.)",
+      "requirements": "bars on a shared 0–100 scale",
+      "suitable_for": "percentage lists, skill bars, survey results",
+      "unsuitable_for": "mixed scales",
+      "variations": "ruler sits on top; ticks highlight as each bar reaches them",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy and readable; red-on-maroon is heavy and the reverse build (fill before track) is slightly confusing",
+  "notable": false
+}

@@ -1,0 +1,90 @@
+{
+  "code": "fpcrb96d",
+  "title": "3D Camera Text Transition with Folder Click Effect",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–8.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a tilted title on a puff of smoke turns to face camera, then a zoom lands on a folder icon that a cursor clicks to reveal a label",
+    "purpose": "playful title-to-UI transition for 'open the folder' / 'inside this pack' moments",
+    "audience": "creators, digital-product sellers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["title-card", "section-transition", "feature-showcase"],
+    "tone": ["playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "subject centred atop a soft blue smoke cloud; secondary smoke wisp lower-left; anamorphic light streak at right edge",
+    "palette_note": "near-black navy ground, icy blue smoke, pale cyan folder, white italic text, small red accent badge",
+    "lighting": "cool backlight on smoke, horizontal lens streak",
+    "depth": "layered-2.5d",
+    "texture": "volumetric smoke sprite",
+    "hierarchy": "title/folder > smoke > cursor"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic sans caps (est.)",
+    "weights_scale": "title ~8% W; folder label ~2% W",
+    "placement": "centred above the smoke; label inside folder",
+    "line_breaks": "small kicker over big word",
+    "kinetic": ["3d-extrude-flip", "typewriter"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The title sits tilted in 3D and swings round to face the viewer while the smoke churns. A fast zoom pushes through a giant folder that settles small on the cloud; a cursor glides in, clicks, and a label writes onto the folder face.",
+    "techniques": ["cursor-click-sim", "trail-motion-blur", "continuous-loop"],
+    "easing": "title rotation ease-out; zoom snaps with blur (strip spike ~2.0 s) (est.)",
+    "timing": "title rotate 0.1–1.6 s; zoom-through 1.9–2.4 s (detected cut 2.0 s); cursor in 3.2–4.3 s; click ~5.3 s; label 5.4–6.0 s; hold to 8.2 s (measured cut, rest estimated)",
+    "principles": "anticipation: cursor hovers before the click; follow-through: smoke keeps churning",
+    "relationships": "cursor leaves after the click so the label owns the end"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 2.0, "type": "zoom-through", "duration": 0.4, "basis": "measured", "note": "big folder fills frame then pulls back to its place"}
+    ],
+    "rhythm": "slow title, one snap, slow interaction beat, hold"
+  },
+  "camera_3d": {
+    "moves": ["orbit", "zoom-snap"],
+    "perspective": "3D text layer rotated in Y",
+    "parallax": "smoke vs subject",
+    "lighting_materials": "volumetric-looking smoke, flat UI icon"
+  },
+  "graphics": ["icons", "logo", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.6, "role": "hook", "what": "title faces camera"},
+      {"t": 5.3, "role": "reveal", "what": "click reveals the label"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D text layer with Y-rotation, stock smoke element, lens flare plug-in, cursor PNG keyed with a scale click",
+    "remotion_approach": "CSS 3D rotateY on title; looping smoke video; cursor div on a bezier path with scale dip on click; label clip-path",
+    "assets_needed": "smoke loop, folder icon, cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Cursor clicks an icon to write its label",
+      "technique_tags": ["cursor-click-sim", "typewriter"],
+      "t_start": 3.2, "t_end": 6.0,
+      "what": "A cursor glides onto an icon, pauses, presses (small squash), and the icon's face reveals a label; the cursor drifts away.",
+      "why_it_works": "Simulated interaction makes the reveal feel caused by a person, the way a real UI would respond.",
+      "sequence": ["cursor enters from frame edge", "eases onto the icon and pauses", "click press", "label writes on", "cursor exits"],
+      "timing_easing": "approach ~1 s ease-out, pause ~0.4 s, click ~0.15 s (est.)",
+      "requirements": "an icon or button and a cursor",
+      "suitable_for": "downloads, 'open the pack', tutorials",
+      "unsuitable_for": "non-digital topics",
+      "variations": "double-click opens to show contents; drag-and-drop instead of click",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "cute interaction beat; stock smoke and lens streak feel dated",
+  "notable": false
+}

@@ -1,0 +1,72 @@
+{
+  "code": "4jlboxyg",
+  "title": "Google Search Animation with 2 Floating Images (Neon Style)",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a neon search-engine wordmark and search bar that types a query, then two tilted image cards swing in over it",
+    "purpose": "'I searched for X' beat that then shows two results as images",
+    "audience": "YouTube explainers, commentary channels",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["hook-opener", "feature-showcase"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "wordmark centred upper-middle, search bar below; image cards stack over the right half of the wordmark at opposite tilts",
+    "palette_note": "charcoal ground with a violet radial glow; wordmark recoloured to violet/lilac; lilac outline search bar; image placeholders orange/white",
+    "lighting": "violet bloom behind the wordmark",
+    "depth": "layered-2.5d",
+    "texture": "faint noise in the ground",
+    "hierarchy": "image cards > query text > wordmark"
+  },
+  "typography": {"present": true, "faces": "clean sans in the search field (est.)", "weights_scale": "query ~2% W", "placement": "inside the search bar, left", "line_breaks": "one line", "kinetic": ["typewriter"], "readability": "medium; small query text"},
+  "motion": {
+    "summary": "The wordmark fades up small, the search bar stretches open beneath it and both scale up together, then a query types into the bar. Two image cards swing in from above and below at opposite angles and keep a slight sway.",
+    "techniques": ["ease-out-entrance", "scale-burst", "spring-overshoot", "continuous-loop"],
+    "easing": "bar width and group scale ease-out; cards swing in with overshoot and settle (est.)",
+    "timing": "wordmark 0.4–0.8 s; bar opens ~1.1 s; group scale-up 1.2–1.8 s; typing 1.8–2.4 s; card 1 swings in 3.6–4.5 s; hold 4.53–5.1 s (measured); card 2 5.1–5.9 s; hold 5.97–9.0 s (measured)",
+    "principles": "overshoot on card landings; staggered pacing gives each card its own beat",
+    "relationships": "cards tilt in opposite directions so the pair feels like a scattered stack over the search UI"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "UI build, then two separate card beats, long hold"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["search-bar", "logo", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 2.0, "role": "hook", "what": "query types into the bar"},
+      {"t": 4.2, "role": "reveal", "what": "first result image"},
+      {"t": 5.6, "role": "reveal", "what": "second result image"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer search bar with size keys, typewriter text, image precomps with rotation/position keys and overshoot expression",
+    "remotion_approach": "search bar div width interpolate, group scale spring; char slice typing; card divs with spring() rotate+translate entries and sine sway",
+    "assets_needed": "two images, a wordmark",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Typed search followed by result cards swinging in over the UI",
+      "technique_tags": ["typewriter", "spring-overshoot"],
+      "t_start": 1.8, "t_end": 5.9,
+      "what": "A query types into a search bar, then result images swing in one at a time at opposite angles over the search UI.",
+      "why_it_works": "Search is a universal 'question' gesture, and dropping results on top of it answers it visually without leaving the scene.",
+      "sequence": ["bar types the query", "beat", "card 1 swings in from above, overshoots, settles tilted", "~1 s hold", "card 2 swings in from below at the opposite tilt"],
+      "timing_easing": "typing ~0.6 s; each card ~0.8 s with overshoot (est.)",
+      "requirements": "search-bar UI, 2–3 images",
+      "suitable_for": "'I googled this' hooks, research reveals",
+      "unsuitable_for": "brand-neutral corporate content (recognisable search UI)",
+      "variations": "results as text snippets; cards fan out from the bar",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and reusable, but the neon recolour is generic and the cards cover the UI awkwardly",
+  "notable": false
+}

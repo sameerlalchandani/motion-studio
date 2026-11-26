@@ -1,0 +1,91 @@
+{
+  "code": "ctw1f7us",
+  "title": "Cinematic 3D Intro with 2 Powerful Text Lines Sci-Fi Hook Animation for Storytelling",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a role title assembles from vertically smeared letters with a 3D megaphone icon, then a swoop into a blurred social-profile screen with a second line ('also a creator' type statement) over it",
+    "purpose": "personal-brand intro stating two roles of a person",
+    "audience": "creators / personal-brand short-form viewers",
+    "genre": ["personal-intro-portfolio", "kinetic-typography", "social-creator"],
+    "use_case": ["intro", "hook-opener", "title-card"],
+    "tone": ["dramatic-cinematic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; line 1 upper third with icon above-right; line 2 centred over a dimmed, blurred profile screenshot with two red highlight circles at the bottom",
+    "palette_note": "black with faint dust particles, electric-blue italic condensed type, white sub-word, grey-white italic second line, profile UI with pink-red story circles",
+    "lighting": "dark; no scene light, screen dimmed and blurred",
+    "depth": "true-3d",
+    "texture": "floating dust specks; depth blur on the screen",
+    "hierarchy": "line 1 > icon > line 2 > profile screen"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed italic sans (est.) for both lines; small regular for the sub-word",
+    "weights_scale": "line 1 ~12% W; line 2 ~10% W, two-word stack",
+    "placement": "line 1 upper third; line 2 centre",
+    "line_breaks": "line 2 split in 2 (small first word, bigger second)",
+    "kinetic": ["stretch-squash", "letter-stagger", "blur-in"],
+    "readability": "medium: letters are smeared during build; line 2 sits on busy UI"
+  },
+  "motion": {
+    "summary": "Letters appear out of order as tall vertical smears that snap down to normal height, forming the title while a 3D megaphone swings in. The camera then rushes forward past the title into a tilted, blurred profile screen that settles flat as the second line fades and sharpens over it.",
+    "techniques": ["squash-stretch", "stagger-cascade", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "snappy settle on letter heights; long ease-out on the camera rush (est.)",
+    "timing": "smears 0.3–1.3 s; icon 1.1–1.5 s; push past title 1.6–2.0 s; cuts at ~1.9 and ~2.3 s (detector); screen settles 2.0–2.8 s (flow peak ~2.4 s); line 2 builds 2.3–3.3 s; slow drift to 4.43; hold 4.43–5.07 s (measured)",
+    "principles": "squash and stretch on letters; anticipation in the dark empty start",
+    "relationships": "line 2 is anchored on the screen layer, so it travels in with it"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.6, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "camera rushes past the title"},
+      {"t": 1.9, "type": "blur-transition", "duration": 0.5, "basis": "estimated", "note": "blurred, tilted screen sweeps in and settles"}
+    ],
+    "rhythm": "fast: two beats in ~3 s, short hold"
+  },
+  "camera_3d": {
+    "moves": ["z-space-flythrough", "dutch-roll"],
+    "perspective": "3D camera",
+    "parallax": "dust vs title vs screen",
+    "lighting_materials": "3D icon with plastic/metal shading"
+  },
+  "graphics": ["3d-object", "social-ui", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "role title forms"},
+      {"t": 2.9, "role": "reveal", "what": "second role over the profile"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) per-character Y-scale animators with randomised order, 3D icon render, 3D camera move, screen recording on a 3D layer with camera lens blur",
+    "remotion_approach": "per-letter spans with scaleY from 6 to 1 in random order (seeded) and transform-origin bottom; camera via CSS perspective translateZ; screen Img with blur interpolate",
+    "assets_needed": "3D icon render, profile screenshot",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Smeared letters snap down into a word, out of order",
+      "technique_tags": ["stretch-squash", "letter-stagger"],
+      "t_start": 0.3, "t_end": 1.3,
+      "what": "Each letter enters as a tall, faint vertical smear and snaps to normal height; letters land in a random order until the word is complete.",
+      "why_it_works": "Random order creates a sci-fi 'assembling' feel and the smear reads as speed without needing motion blur.",
+      "sequence": ["ghost smears flicker in", "random letters snap to height and colour", "remaining letters fill gaps", "sub-word fades under"],
+      "timing_easing": "~1 s total, ~0.1 s per letter, hard ease-out (est.)",
+      "requirements": "one bold condensed face",
+      "suitable_for": "titles, role names, sci-fi intros",
+      "unsuitable_for": "long phrases",
+      "variations": "horizontal smears; colour shift on landing; glitch offset",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the letter-smear build is fresh and the camera rush is energetic; the second scene is murky and its text competes with busy UI",
+  "notable": false
+}

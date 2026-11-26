@@ -1,0 +1,92 @@
+{
+  "code": "zd7xfgnd",
+  "title": "Dynamic 4-Footage Scaling Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.77 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four tilted footage cards take turns slamming toward the camera and receding, each new one arriving huge as the previous shrinks into the background",
+    "purpose": "high-energy clip sequence for montages or promos",
+    "audience": "editors, creators",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "intro"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one dominant tilted card near centre with previous cards small in the background at varied positions",
+    "palette_note": "black with violet glows top-right and bottom-left; striped blue/white placeholder cards",
+    "lighting": "flat",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "current card > receding cards"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A card starts filling the frame and pulls back to a tilted mid-size frame; then a new card swings in very large from the side while the old one shrinks into depth. This repeats four times with fast slams and short settles.",
+    "techniques": ["scale-burst", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "each slam is a fast ease-out from oversized (sharp spikes ~0.6, 2.1, 3.0, 4.3–4.5 s on strip) (measured times)",
+    "timing": "card 1 0.6–1.9 s; card 2 2.1–2.9 s; card 3 3.0–4.0 s; card 4 4.3–5.0 s; settle 4.9–5.6 s (detected cuts 0.6, 1.0, 2.1, 2.37, 3.0, 4.5 s are slams) (measured)",
+    "principles": "anticipation: slight drift before each slam; overlap between incoming and outgoing cards",
+    "relationships": "incoming card moves toward camera while the old one recedes, a push-pull pair"
+  },
+  "editing": {
+    "shot_count": 7,
+    "transitions": [
+      {"t": 2.1, "type": "zoom-through", "duration": 0.3, "basis": "measured", "note": "new card slams in oversized"},
+      {"t": 3.0, "type": "zoom-through", "duration": 0.3, "basis": "measured"},
+      {"t": 4.5, "type": "zoom-through", "duration": 0.3, "basis": "measured"}
+    ],
+    "rhythm": "slam roughly every 1 s; beat-sync friendly"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap", "dutch-roll"],
+    "perspective": "3D tilted planes",
+    "parallax": "strong between near and far cards",
+    "lighting_materials": "flat"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": "slam rhythm implies music sync"},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "first clip"},
+      {"t": 4.5, "role": "emphasis", "what": "fourth clip slams in"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D footage layers with Z-position keys and rotation, motion blur",
+    "remotion_approach": "cards with translateZ/scale keyframes per beat; incoming from scale ~3 to 1 with easeOutExpo; CSS blur proportional to speed",
+    "assets_needed": "four clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Push-pull slam: new card in big, old card recedes",
+      "technique_tags": ["zoom-through", "scale-burst"],
+      "t_start": 0.6, "t_end": 5.0,
+      "what": "Each new clip enters oversized and tilted, crashing down to its frame size, while the previous clip shrinks away into the background where it stays visible.",
+      "why_it_works": "Each change is a physical hit and the receding cards build a sense of accumulated content.",
+      "sequence": ["clip A settles mid-size", "clip B enters at ~250% from an edge", "B shrinks to mid-size as A recedes small", "repeat"],
+      "timing_easing": "~0.3 s slam, ~0.6 s settle, ease-out with blur (est.)",
+      "requirements": "3–6 clips",
+      "suitable_for": "trailers, recaps, beat-synced edits",
+      "unsuitable_for": "calm or informational content",
+      "variations": "receded cards form a grid by the end",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "strong energy and depth; placeholder content, violet glows and busy tilts look stock",
+  "notable": false
+}

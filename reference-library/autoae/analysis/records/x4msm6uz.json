@@ -1,0 +1,89 @@
+{
+  "code": "x4msm6uz",
+  "title": "5 Step Video Flowchart Animation – Minimal UI Style",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing white track that fills with violet from left to right past five tick-marked steps, seen up close and then pulled out to the full bar",
+    "purpose": "show a five-stage progress line as a single horizontal bar",
+    "audience": "explainer, SaaS and course viewers",
+    "genre": ["2d-motion-graphics", "ui-ux-walkthrough"],
+    "use_case": ["process-steps", "timeline"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one thick horizontal rounded bar across the middle; orange tick markers at step boundaries; small caps step labels above",
+    "palette_note": "charcoal top with a violet haze rising from the bottom-left; glowing white track; electric violet fill; orange ticks; white labels",
+    "lighting": "strong bloom on the white track that fades as it fills",
+    "depth": "flat-2d",
+    "texture": "soft bloom haze",
+    "hierarchy": "fill progress > tick markers > step labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small bold caps sans (est.)",
+    "weights_scale": "~2% W in close-up, ~1% W in the wide",
+    "placement": "above each tick",
+    "line_breaks": "one short label per step",
+    "kinetic": ["blur-in"],
+    "readability": "high in close-up, low in the wide"
+  },
+  "motion": {
+    "summary": "A bright white bar slides in, and the camera tracks along it close up while a violet fill sweeps left to right, passing orange ticks as step labels fade in. Once the fill reaches the end the camera pulls back so the whole five-step bar fits the frame, and it holds.",
+    "techniques": ["mask-reveal", "glow-pulse", "trail-motion-blur"],
+    "easing": "camera tracking eases between steps; pull-out ease-in-out (est.)",
+    "timing": "bar enters 0.2–0.9 s; fill and tracking 1.0–4.0 s (high flow bursts, p95 flow 11.75); pull-out ~4.0–4.9 s; holds from 4.8 s to end (measured holds)",
+    "principles": "the white glow dims as the fill passes, giving a sense of energy being used up",
+    "relationships": "camera locked to the fill head during the sweep"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 4.0, "type": "zoom-through", "duration": 0.9, "basis": "estimated", "note": "pull-out from close tracking to the full bar"}],
+    "rhythm": "fast 5 s build, then a 10 s static hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out"],
+    "perspective": "orthographic 2D with a virtual camera",
+    "parallax": "none",
+    "lighting_materials": "emissive bar"
+  },
+  "graphics": ["timeline", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "reveal"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "white track arrives"},
+      {"t": 2.0, "role": "explanation", "what": "fill passes steps 1–2"},
+      {"t": 4.9, "role": "reveal", "what": "full five-step bar shown"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) bar shape with a trim or mask on the fill; 2D camera or parent scale/position following the fill head; glow effect",
+    "remotion_approach": "fill width interpolate; world transform = scale(zoom) translateX(-fillHead); zoom interpolates down at the end; CSS filter glow on the track",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Track the fill head up close, then pull out to the full bar",
+      "technique_tags": ["mask-reveal", "trail-motion-blur"],
+      "t_start": 1.0, "t_end": 4.9,
+      "what": "The camera rides the leading edge of a progress fill so each tick and label passes large in frame, then pulls back to show the completed bar in one view.",
+      "why_it_works": "A thin bar is dull at full frame; tracking makes it feel fast, and the pull-out supplies the overview.",
+      "sequence": ["close on bar start", "fill sweeps, camera follows the edge", "labels blur in at each tick", "pull-out to fit the whole bar"],
+      "timing_easing": "~3 s sweep, ~0.9 s pull-out, ease-in-out (est.)",
+      "requirements": "a long horizontal progress element with 3–7 markers",
+      "suitable_for": "progress bars, timelines, onboarding steps",
+      "unsuitable_for": "dense detail at each step",
+      "variations": "pause at each tick for a callout card; vertical bar for portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic tracking and nice bloom-to-fill change; final bar is small and plain, and the 10 s hold is dead",
+  "notable": false
+}

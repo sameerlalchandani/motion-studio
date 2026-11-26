@@ -1,0 +1,65 @@
+{
+  "code": "fkhvyz8s",
+  "title": "Rotating Footage Showcase Pt.5 · 7 Card Loop",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.57 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a row of large footage cards receding in perspective, conveyor-scrolling past the camera in a loop",
+    "purpose": "endless gallery scroll for showcasing many clips",
+    "audience": "creators and studios",
+    "genre": ["slideshow-photo-montage", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase"],
+    "tone": ["calm", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; cards fill most of the frame, line receding to the upper left, nearest card cropped right",
+    "palette_note": "grainy off-white with faint pastel swirl; footage colour dominates",
+    "lighting": "flat",
+    "depth": "true-3d",
+    "texture": "grain",
+    "hierarchy": "nearest card > receding row"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Cards stand in a line angled away from the camera and slide forward one slot at a time, the front card leaving frame right while a new one appears at the far end. Speed rises then eases off over the clip.",
+    "techniques": ["carousel-wheel", "continuous-loop", "parallax-layers"],
+    "easing": "flow ramps up to ~3 s then decays (measured strip), steps between cards are smooth",
+    "timing": "conveyor motion 0–9.6 s, faster 1.5–3.5 s, slowing after 4 s (measured from strip)",
+    "principles": "slow-in/slow-out over the whole pass",
+    "relationships": "cards move on one shared track, near ones move faster on screen"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "continuous loop with a speed swell"},
+  "camera_3d": {"moves": ["dolly-3d"], "perspective": "strong perspective, oblique row", "parallax": "strong along the row", "lighting_materials": "unlit planes"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "loop"], "beats": [{"t": 0.1, "role": "setup", "what": "row of cards"}, {"t": 9.5, "role": "loop", "what": "row returns to start framing"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers along a z/x line, a camera dolly or layer offset expression with looping",
+    "remotion_approach": "R3F: planes at x_i = i*gap along an angled line; offset = (t*speed) % gap; wrap indices for infinite loop",
+    "assets_needed": "7 clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Oblique conveyor of cards (infinite gallery)",
+      "technique_tags": ["carousel-wheel", "continuous-loop", "parallax-layers"],
+      "t_start": 0.0, "t_end": 9.6,
+      "what": "A long row of cards set at an angle slides toward the camera, front card exiting, new one entering far back.",
+      "why_it_works": "Deep perspective makes a flat list feel like a corridor of work; loops cleanly.",
+      "sequence": ["row angled into depth", "row advances one slot", "front card exits, back card fades in", "repeat"],
+      "timing_easing": "~1.2 s per slot at peak (est.)",
+      "requirements": "5+ clips",
+      "suitable_for": "portfolio backgrounds, product catalogues",
+      "unsuitable_for": "single-hero beats",
+      "variations": "row curves; a title sits over the vanishing point",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but plain; cards crowd the frame and nothing anchors the eye",
+  "notable": false
+}

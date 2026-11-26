@@ -1,0 +1,77 @@
+{
+  "code": "cfyc8bqy",
+  "title": "Dynamic Ranking & Comparison Animation - 4 Footage",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four circular avatars cascade down a zig-zag staircase of bands with labels, then a panel wipes in a single headline",
+    "purpose": "rank or pair several people/items, then land on a single conclusion line",
+    "audience": "social creators, explainer channels",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["comparison", "list-reveal", "section-transition"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; avatars on a diagonal zig-zag from top-centre to lower-centre, each pair joined by a darker horizontal band holding a label; ends on centred headline",
+    "palette_note": "muted sea-green ground with deep green bands; navy/purple avatar circles; one small red plus icon as the only warm accent; white type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "avatars > labels > red connector icon; then headline alone"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric/grotesk sans (Inter-like, est.)",
+    "weights_scale": "labels regular ~2.5% W; closing headline medium ~6% W",
+    "placement": "labels inside bands beside avatars; headline centred",
+    "line_breaks": "single short lines",
+    "kinetic": ["slide-in", "blur-in"],
+    "readability": "high; labels hold ~1.5 s, headline ~2.3 s"
+  },
+  "motion": {
+    "summary": "Avatars drop in one after another along a zig-zag path, each pulling a dark band behind it that a label slides out of. A dark panel then sweeps in from the right, pushing the staircase out, and the headline blurs in on it.",
+    "techniques": ["stagger-cascade", "mask-reveal", "ease-out-entrance"],
+    "easing": "ease-out on avatar drops; faster ease-in-out on the panel sweep (est.)",
+    "timing": "avatars 0.3–1.2 s; label 1 ~1.2 s, label 2 1.6–2.4 s; hold 1.77–2.57 s (measured); panel sweep ~3.0–3.6 s; headline settles ~4.0 s; hold 3.73–6.0 s; a one-frame flash at the very end (strip spike)",
+    "principles": "overlap: the next avatar starts before the band of the previous one finishes; anticipation is absent",
+    "relationships": "each band grows out of its avatar, so labels look like they are spoken by the avatar"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.0, "type": "push-slide", "duration": 0.7, "basis": "estimated", "note": "dark panel enters from the right, pushing the avatar staircase off left"}],
+    "rhythm": "two beats: cascade build, then a single sweep to the conclusion"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "geometric-shapes", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "comparison", "payoff"], "beats": [{"t": 0.4, "role": "setup", "what": "avatars cascade in"}, {"t": 1.6, "role": "comparison", "what": "paired labels with plus connector"}, {"t": 3.6, "role": "payoff", "what": "headline on a fresh panel"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) circle-masked footage precomps with position keyframes; rectangle bands with scale-X from the avatar edge; text revealed by band track matte",
+    "remotion_approach": "array of avatars mapped to zig-zag coordinates; each with spring() y-drop and delay i*6 frames; band width interpolates from 0; label clip-path inside band; final panel translateX 100%→0",
+    "assets_needed": "four square photos or clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Zig-zag avatar staircase with labels growing out of each node",
+      "technique_tags": ["stagger-cascade", "mask-reveal"],
+      "t_start": 0.3, "t_end": 2.4,
+      "what": "Circular avatars drop in on alternating left/right steps; a band extends from each one and a label slides out of the band, with a small icon marking the relation between pairs.",
+      "why_it_works": "The alternating path gives a list a sense of order and pairing without arrows or numbers, and labels feel attached to their owners.",
+      "sequence": ["avatar 1 drops at top", "avatars 2–4 follow down the zig-zag", "band grows from an avatar edge", "label slides out from under the avatar", "connector icon pops between pairs"],
+      "timing_easing": "~0.2 s stagger per avatar, ~0.4 s per label reveal, ease-out (est.)",
+      "requirements": "4 circular media slots, short labels",
+      "suitable_for": "rankings, head-to-head pairs, who-vs-who explainers",
+      "unsuitable_for": "more than ~6 items; long labels",
+      "variations": "numbers instead of avatars; vertical portrait ladder; connectors as arrows or VS badges",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear structure and restrained palette; flat avatars and a generic sweep-to-headline ending keep it stock",
+  "notable": false
+}

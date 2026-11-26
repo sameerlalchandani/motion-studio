@@ -1,0 +1,103 @@
+{
+  "code": "942lvxw4",
+  "title": "Documentary News Animation 3-Footage & 3-Text Showcase",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.27 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a full-frame photo burns out through a warm light leak into a vintage newspaper page, then the camera roams the page between three photos and three headlines",
+    "purpose": "present three clips and headlines as an old newspaper story",
+    "audience": "history, true-crime and documentary channels",
+    "genre": ["history-documentary", "cinematic-narrative"],
+    "use_case": ["hook-opener", "feature-showcase", "intro"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; newspaper columns fill frame; photo boxes with bold headline under each; camera crops tight so only one story block is fully seen at a time",
+    "palette_note": "aged off-white newsprint with grey body text, dark moody photos (warm amber, red-blue neon), black headlines; heavy dark vignette; orange-red light leak",
+    "lighting": "dark vignette, warm light-leak flare in the transition",
+    "depth": "layered-2.5d",
+    "texture": "newsprint, creases, paper grain",
+    "hierarchy": "photo > headline > newsprint filler"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk bold headlines over newspaper body text texture (est.)",
+    "weights_scale": "headlines bold ~6–8% W; filler columns tiny",
+    "placement": "under each photo, left-aligned within the column",
+    "line_breaks": "single-line headlines",
+    "kinetic": ["static"],
+    "readability": "high for headlines in close framing"
+  },
+  "motion": {
+    "summary": "A dark photo holds, then a hot orange light leak floods the frame and it cuts into a newspaper where the same photo sits as a printed image. The camera then glides and rotates across the page to the second and third stories and finally pulls back to show the layout.",
+    "techniques": ["light-sweep", "ease-out-entrance"],
+    "easing": "slow ease-in-out camera legs, each ~2 s (strip flow humps ~3.9, 5.7, 7.6 s) (est.)",
+    "timing": "photo hold 0.0–1.2 s; light leak and flicker cuts 1.2–1.6 s (measured cut cluster); page settle 1.6–2.6 s; move to story 2 ~3.3–4.4 s; to story 3 ~4.9–6.0 s; drift to footage 6.0–7.7 s; pull-out to full page ~8.0 s (estimated)",
+    "principles": "follow-through: camera eases past each block before settling",
+    "relationships": "the opening full-frame photo becomes the printed photo on the page (carry-over)"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.25, "type": "flash-white", "duration": 0.35, "basis": "estimated", "note": "warm light-leak burn with flicker cuts"},
+      {"t": 1.5, "type": "element-carry-over", "duration": 0.2, "basis": "estimated", "note": "full-frame photo reappears as the newspaper photo"}
+    ],
+    "rhythm": "held opener, flashy burst, then three slow page moves; audio track likely drives the burst"
+  },
+  "camera_3d": {
+    "moves": ["pan", "dutch-roll", "pull-out"],
+    "perspective": "2D page with slight perspective tilt",
+    "parallax": "none",
+    "lighting_materials": "newsprint"
+  },
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": true, "notes": "not listened; flicker cuts at ~1.2–1.6 s suggest a hit or whoosh"},
+  "story": {
+    "structure": ["hook", "explanation", "ending"],
+    "beats": [{"t": 0.1, "role": "hook", "what": "moody full-frame image"}, {"t": 2.2, "role": "explanation", "what": "story 1 on the page"}, {"t": 5.5, "role": "explanation", "what": "story 3"}, {"t": 8.27, "role": "ending", "what": "pull back to the page"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) newspaper precomp with footage slots, 2D camera moves with rotation, light-leak stock overlay in Screen mode",
+    "remotion_approach": "large page div with transform keyframes per story; light-leak video or radial gradient in mix-blend screen; OffthreadVideo slots",
+    "assets_needed": "newspaper texture, 3 clips or photos, light-leak overlay",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Full-frame image burns into its printed copy on a newspaper",
+      "technique_tags": ["flash-white", "element-carry-over"],
+      "t_start": 1.2, "t_end": 1.6,
+      "what": "The opening full-screen image is overexposed by a warm light leak and, as it clears, the same image is now a printed photo in a newspaper layout.",
+      "why_it_works": "It turns 'live' footage into 'reported history' in one beat, framing the story as something documented.",
+      "sequence": ["full-frame image holds", "orange leak floods in with flicker", "cut to page with same image as a print"],
+      "timing_easing": "~0.4 s burst (est.)",
+      "requirements": "one image reused in two contexts, light-leak overlay",
+      "suitable_for": "documentary openers, 'headline' moments",
+      "unsuitable_for": "clean corporate tones",
+      "variations": "image shrinks into the print slot instead of a flash; reverse to go back into the footage",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Camera roams a newspaper from story to story",
+      "technique_tags": ["pan", "dutch-roll"],
+      "t_start": 1.6, "t_end": 8.27,
+      "what": "Framed tight on a page, the camera glides and slightly rotates between story blocks, each holding a photo and headline.",
+      "why_it_works": "Turns a static layout into a guided read, one story per beat.",
+      "sequence": ["story 1 framed", "glide with rotation to story 2", "glide to story 3", "pull back to whole page"],
+      "timing_easing": "~1.5–2 s per leg, ease-in-out (est.)",
+      "requirements": "page layout bigger than the frame",
+      "suitable_for": "timelines of events, multi-clip recaps",
+      "unsuitable_for": "fast hype edits",
+      "variations": "headline typewrites on arrival; page tears to the next",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric and well textured; slow camera and dense vignette make middle beats murky",
+  "notable": false
+}

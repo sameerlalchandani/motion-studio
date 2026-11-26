@@ -1,0 +1,87 @@
+{
+  "code": "tzda41co",
+  "title": "Cinematic Horse Riding Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a rider cut-out on horseback stays in place while a desert backdrop scrolls past continuously",
+    "purpose": "comic 'riding off' / journey gag with a swappable face",
+    "audience": "meme and short-form creators",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["social-post", "hook-opener"],
+    "tone": ["playful", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "rider and horse fixed left-centre, cropped at the bottom; landscape fills the frame",
+    "palette_note": "warm dusty sand and haze, dark green cacti, brown leather and horse tones; tan placeholder head disc",
+    "lighting": "hazy backlight from the plate",
+    "depth": "layered-2.5d",
+    "texture": "photographic plate",
+    "hierarchy": "rider > landscape"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The backdrop slides steadily right-to-left behind a rider who only bobs slightly, creating a treadmill illusion of travel. Motion never stops for the whole clip.",
+    "techniques": ["parallax-layers", "continuous-loop"],
+    "easing": "linear, constant speed (flow is flat-high across the clip; still ratio 0.005) (measured)",
+    "timing": "constant scroll 0.0–6.07 s; small periodic dips in diff roughly every 0.4 s suggest a loop or gait cycle (measured from strip)",
+    "principles": "secondary bob on the rider sells the ride",
+    "relationships": "background moves, subject stays: classic treadmill parallax"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even, continuous"
+  },
+  "camera_3d": {
+    "moves": ["follow"],
+    "perspective": "2D layers",
+    "parallax": "background scroll vs fixed subject",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["loop"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "rider already in motion"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) photo cut-out over a wide plate with linear position keys (or Motion Tile), small bob expression",
+    "remotion_approach": "background Img translateX = -speed*frame with wrap; subject Img with sin() bob",
+    "assets_needed": "wide landscape plate, rider cut-out",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Treadmill travel: fixed subject, scrolling world",
+      "technique_tags": ["parallax-layers", "follow"],
+      "t_start": 0.0, "t_end": 6.07,
+      "what": "A subject cut-out holds its position while the backdrop scrolls at constant speed behind it, with a light bob on the subject.",
+      "why_it_works": "Cheapest way to show a journey; the eye reads the background motion as the subject moving.",
+      "sequence": ["subject fixed", "background scrolls linearly", "subject bobs on a gait cycle"],
+      "timing_easing": "linear throughout (measured)",
+      "requirements": "subject cut-out, a wide or tileable backdrop",
+      "suitable_for": "journeys, 'on my way', progress metaphors",
+      "unsuitable_for": "static explainers",
+      "variations": "multiple parallax layers at different speeds; speed ramps up for comedy",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "works as a gag; flat single-layer scroll with no depth layers and a placeholder face",
+  "notable": false
+}

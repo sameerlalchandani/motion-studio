@@ -1,0 +1,72 @@
+{
+  "code": "iugw9b97",
+  "title": "SaaS Launch Video 10 Media Cursor Selection Showcase",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a deck of media tiles deals in as an overlapping row, a hand cursor scrubs along it, picks one tile that lifts out, and the rest slide away",
+    "purpose": "show choosing one asset from a large library",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one horizontal overlapping row of tiles across the upper-middle, later one tile centred",
+    "palette_note": "dark navy ground with a steel-blue glow; tiles shading from grey through teal and blue to violet along the row",
+    "lighting": "soft centre glow, slight drop shadows between tiles",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "picked tile > row"
+  },
+  "typography": {"present": false, "faces": "n/a (labels on tiles only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Tiles tumble in from the left one after another, tilted, and straighten into a tight overlapping row like a dealt deck. A hand cursor slides along the row, each hovered tile nudging up; it clicks one, which lifts above the row, the others slide off both edges, and the chosen tile glides to centre.",
+    "techniques": ["stagger-cascade", "carousel-wheel", "cursor-click-sim", "follow-through-overlap"],
+    "easing": "deal-in ease-out with rotation unwinding; exits ease-in sideways (est.)",
+    "timing": "deal 0.3–2.3 s (long flow hump 0.5–2.0 s); hover scrub 2.5–3.6 s; pick and lift ~3.8–4.2 s; row exits + tile centres 4.2–5.1 s (peak ~4.5 s); hold 5.0–7.0 s (measured)",
+    "principles": "overlap: each dealt tile starts before the previous settles; follow-through: the rotation unwinds after landing",
+    "relationships": "the row splits around the picked tile: left part exits left, right part exits right"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 4.2, "type": "element-carry-over", "duration": 0.9, "basis": "estimated", "note": "selected tile carries over into the next layout as the row clears"}], "rhythm": "long deal, brief browse, decisive pick, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 2.3, "role": "setup", "what": "full library row"},
+      {"t": 3.9, "role": "explanation", "what": "cursor picks one"},
+      {"t": 5.1, "role": "payoff", "what": "chosen tile alone"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) tile precomps with staggered position/rotation keys (or a repeater-like offset), cursor PNG, per-tile hover lift keyed manually",
+    "remotion_approach": "map tiles with index-based delay; rotation from -25° to 0; hover lift computed from distance between cursor x and tile x; on pick, tiles left/right of index translate out in opposite directions",
+    "assets_needed": "10–14 media thumbnails, hand cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Dealt-deck row with hover lift and a pick",
+      "technique_tags": ["stagger-cascade", "cursor-click-sim", "carousel-wheel"],
+      "t_start": 0.3, "t_end": 5.1,
+      "what": "Many thumbnails are dealt in tilted from one side to form an overlapping row; a cursor scrubs across, tiles lift under it, and one is picked while the rest part and slide off.",
+      "why_it_works": "The deal shows abundance, the scrub shows browsing, and the parting row isolates the choice: a whole 'choose from your library' story with no text.",
+      "sequence": ["tiles deal in left to right, tilted", "row straightens and tightens", "cursor scrubs; hovered tile lifts", "click; tile rises", "neighbours split and exit", "chosen tile centres"],
+      "timing_easing": "deal ~2 s with ~0.12 s stagger; pick-to-centre ~1 s ease-in-out (est.)",
+      "requirements": "10+ thumbnails",
+      "suitable_for": "media libraries, templates, product pickers",
+      "unsuitable_for": "fewer than 5 items",
+      "variations": "arc fan instead of a row; picked tile expands to full screen",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the deal, scrub and part sequence is well choreographed and readable; placeholder tiles and stock hand cursor hold it back",
+  "notable": false
+}

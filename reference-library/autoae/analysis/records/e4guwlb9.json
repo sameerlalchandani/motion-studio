@@ -1,0 +1,100 @@
+{
+  "code": "e4guwlb9",
+  "title": "3-Step Progress Bar Transitions to a CTA Button Reveal",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glass card with a three-step progress bar fills step by step, then collapses into a single CTA button",
+    "purpose": "walk through three steps and land on a follow/subscribe call to action",
+    "audience": "social creators, SaaS onboarding promos",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["process-steps", "outro-cta"],
+    "tone": ["techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; card centred upper-middle with a tilted tag pinned to its top-left corner; CTA button centred after the morph",
+    "palette_note": "charcoal-to-deep-purple diagonal gradient ground with faint swirl, translucent dark card with thin light border, violet progress line and dots, violet gradient button with white border",
+    "lighting": "flat; card is semi-transparent glass",
+    "depth": "layered-2.5d",
+    "texture": "faint swirling gradient lines in the ground",
+    "hierarchy": "card title > progress steps > tag; then button alone"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like) (est.)",
+    "weights_scale": "card title medium ~3% W, step labels ~2% W, button label medium ~7% W",
+    "placement": "title centred top of card; step labels under dots; button label centred",
+    "line_breaks": "single lines",
+    "kinetic": ["swap-replace", "blur-in"],
+    "readability": "medium for card text (small), high for button"
+  },
+  "motion": {
+    "summary": "The tag pops onto the card corner, then a progress line fills dot to dot as each step label fades in. The card and tag then slide together and merge into one button, with the tag text cross-blurring into the CTA word.",
+    "techniques": ["ease-out-entrance", "shape-morph", "stagger-cascade"],
+    "easing": "smooth ease-out on tag entry; ease-in-out on the merge with a small scale settle (est.)",
+    "timing": "tag enters 0.4–1.0 s; steps fill ~1.0, 2.0, 3.0 s; merge 4.0–4.9 s (strip peak ~4.3–4.6 s); button holds 5.0–10.0 s (estimated from sheet and strip)",
+    "principles": "overlap: tag and card converge on the same vector; follow-through: button scales slightly after merge",
+    "relationships": "tag and card move toward each other and become one object"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 4.0, "type": "morph", "duration": 0.9, "basis": "estimated", "note": "card + tag collapse into the CTA button"}],
+    "rhythm": "steady one-step-per-second build, one morph, long CTA hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "glassy translucent card"
+  },
+  "graphics": ["ui-cards", "timeline"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "cta"],
+    "beats": [{"t": 0.6, "role": "setup", "what": "card and tag in"}, {"t": 3.3, "role": "explanation", "what": "all three steps complete"}, {"t": 5.0, "role": "cta", "what": "follow button holds"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with rounded-rect size keyframes, Trim Paths on the progress line, text crossfade with blur",
+    "remotion_approach": "one container whose width/height/borderRadius interpolate from card to button; progress via scaleX; text swap with opacity + filter blur",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Completed progress card collapses into the CTA button",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 4.0, "t_end": 4.9,
+      "what": "After the last step fills, the card and its corner tag slide together and shrink into one button; the tag's text blurs into the CTA word.",
+      "why_it_works": "Finishing the steps naturally leads to the action, and the morph keeps the same object in focus so the CTA feels like the result of the process.",
+      "sequence": ["last step lit", "tag slides toward card centre", "card shrinks to button size", "text cross-blurs to CTA", "button settles"],
+      "timing_easing": "~0.9 s, ease-in-out with soft settle (est.)",
+      "requirements": "a card and a button sharing the same rounded-rect styling",
+      "suitable_for": "onboarding, tutorials, end-of-video CTAs",
+      "unsuitable_for": "content with no action at the end",
+      "variations": "progress line itself shrinks into the button outline; checkmark before morph",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Step-by-step progress line fill with labels lighting on arrival",
+      "technique_tags": ["stagger-cascade", "path-draw-stroke"],
+      "t_start": 0.6, "t_end": 3.3,
+      "what": "A thin line fills between three dots, and each step label brightens when the fill reaches its dot.",
+      "why_it_works": "Even pacing reads as progress; tying labels to the fill head links text to the motion.",
+      "sequence": ["step 1 lit", "fill to dot 2, label 2 in", "fill to dot 3, label 3 in"],
+      "timing_easing": "~1 s per step, ease-in-out (est.)",
+      "requirements": "line, dots, labels",
+      "suitable_for": "onboarding, checkout, tutorial steps",
+      "unsuitable_for": "non-sequential lists",
+      "variations": "vertical stepper; dots pop to checkmarks",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the card-to-button morph is a nice idea; small text and generic purple gradient keep it at stock level",
+  "notable": false
+}

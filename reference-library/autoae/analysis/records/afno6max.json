@@ -1,0 +1,91 @@
+{
+  "code": "afno6max",
+  "title": "Dynamic Facebook Mockup Animation with ROI Data",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a social-feed post card playing a video, a bold category title above it, then the post slides up and three white KPI cards (bars, a big number, percentage breakdown) stack in beneath",
+    "purpose": "show a marketing post alongside its performance/ROI results",
+    "audience": "B2B marketers, agencies, social media managers",
+    "genre": ["social-creator", "data-viz-infographic", "business-finance"],
+    "use_case": ["social-post", "stat-highlight", "feature-showcase"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; title top-left; post card centred upper half; KPI cards below in a 1-wide + 2-column grid",
+    "palette_note": "pale grey-lavender gradient with soft clouds, white cards, black title, cyan and indigo bars, blue percentage figures; the embedded video brings black/red",
+    "lighting": "soft shadows under cards",
+    "depth": "layered-2.5d",
+    "texture": "soft cloud gradient background",
+    "hierarchy": "post video > title > KPI cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "grotesk bold for title; system sans inside cards (est.)",
+    "weights_scale": "title ~14% W; subtitle ~4% W; card labels ~2% W; KPI number ~6% W",
+    "placement": "title top-left, card text left-aligned",
+    "line_breaks": "title 1 word + 2-word subtitle",
+    "kinetic": ["slide-in", "blur-in", "static"],
+    "readability": "medium: card labels small"
+  },
+  "motion": {
+    "summary": "A feed post rises from the bottom and settles under a title that slides in; the post's video plays its own animation inside. The title then clears, the post slides up, and KPI cards rise in one after another below it, bars growing as they arrive.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "device-mockup-scroll"],
+    "easing": "smooth ease-out rises (est.)",
+    "timing": "post rises 0.3–1.2 s (flow peak ~0.6 s); title 1.6–2.6 s; post moves up + cards 3.4–5.0 s (flow peak ~3.8 s); inner video keeps playing; small jump ~7.0 s; holds 6.67–8.33 and 8.37–9.07 s (measured)",
+    "principles": "overlap: cards rise while the post is still moving up",
+    "relationships": "post and KPI cards share one column, so the layout reads like scrolling a single feed"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.4, "type": "push-slide", "duration": 1.0, "basis": "estimated", "note": "feed scrolls up to bring in the KPI cards"}
+    ],
+    "rhythm": "two movements: post reveal, then data reveal"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "kpi-card", "bar-chart", "video-footage-frames", "ui-cards"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "the post"},
+      {"t": 2.4, "role": "setup", "what": "category title"},
+      {"t": 4.5, "role": "proof", "what": "ROI cards"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomped post UI with nested video, shape-layer KPI cards with scaled bars, position keys with ease",
+    "remotion_approach": "post card component with <OffthreadVideo> inside; column container translateY for the scroll; KPI cards with staggered spring and bar widths interpolated",
+    "assets_needed": "post video/image, KPI values",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Post card scrolls up to reveal its results cards",
+      "technique_tags": ["device-mockup-scroll", "stagger-cascade"],
+      "t_start": 3.4, "t_end": 5.0,
+      "what": "A social post sits alone, then the column scrolls up and result cards (bars, big number, breakdown) rise in beneath it.",
+      "why_it_works": "Pairing the creative with its metrics in one scrolling column tells a 'this post did this' story with no extra explanation.",
+      "sequence": ["post alone with a title", "title clears", "post slides up", "KPI card 1 rises, bars grow", "cards 2–3 rise in a grid"],
+      "timing_easing": "~1.6 s, ~0.3 s stagger, ease-out (est.)",
+      "requirements": "post mockup, 2–4 KPI card templates",
+      "suitable_for": "case studies, ad results, agency proof",
+      "unsuitable_for": "stories without data",
+      "variations": "counters roll on cards; side-by-side layout in landscape",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, believable UI and a sensible story order; data cards are tiny and the background clouds are generic",
+  "notable": false
+}

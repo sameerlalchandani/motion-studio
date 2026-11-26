@@ -1,0 +1,89 @@
+{
+  "code": "k4s8zviu",
+  "title": "Newspaper-Style Story Animation Character Intro with Vintage Motion",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "news-card layout on aged grid paper: date tag, two-line headline, body line, source masthead, and a greyscale cut-out of a person rising in on the right",
+    "purpose": "editorial 'breaking story' card introducing a person and a claim",
+    "audience": "news commentary and business-story channels",
+    "genre": ["history-documentary", "educational-explainer", "kinetic-typography"],
+    "use_case": ["intro", "title-card", "lower-third"],
+    "tone": ["retro-nostalgic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; text block upper-left ~55% W; cut-out portrait bottom-right cropped at the chest; rule + masthead under the text",
+    "palette_note": "aged parchment with fine grid and stains, near-black type, red date tag, yellow marker highlights",
+    "lighting": "flat, slight vignette",
+    "depth": "layered-2.5d",
+    "texture": "parchment, grid, halftone portrait, stepped jitter",
+    "hierarchy": "headline > portrait > body > masthead"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans headline, light sans body, blackletter masthead (est.)",
+    "weights_scale": "headline ~3.5% W bold; body ~1.5% W; tag ~1.5% W caps",
+    "placement": "top-left aligned block",
+    "line_breaks": "2-line headline, 2-line body",
+    "kinetic": ["typewriter", "highlight-box", "underline-draw"],
+    "readability": "medium; text is small for 720p"
+  },
+  "motion": {
+    "summary": "Date tag pops, headline and body type on, then a greyscale cut-out slides up from the bottom right. A rule draws under the text, the masthead fades in, and yellow highlights swipe across key phrases while the whole frame jitters slightly like stop-motion paper.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "mask-reveal", "other:stop-motion-jitter"],
+    "easing": "soft ease-out on the portrait rise; highlights ease-out (est.)",
+    "timing": "tag 0.5–0.8 s; headline 0.8–2.7 s; portrait rises ~2.2–3.0 s (flow peak ~2.6 s); rule + masthead 3.4–5.2 s; highlights 5.6–8.6 s with a small portrait move ~7.5 s; jitter every ~0.4 s throughout (est. from strip)",
+    "principles": "staging: text builds in reading order before decoration",
+    "relationships": "portrait and text sit on opposite diagonals and never overlap"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow, read-friendly build; long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "grid-background", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "emphasis"],
+    "beats": [
+      {"t": 1.7, "role": "hook", "what": "headline types"},
+      {"t": 2.7, "role": "setup", "what": "person rises in"},
+      {"t": 6.0, "role": "emphasis", "what": "highlighter on key phrases"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animators for typing, shape-layer rule with trim paths, highlighter shapes in multiply, portrait PNG with position key, posterized wiggle on a parent null",
+    "remotion_approach": "Flex text block with per-line substring typing; Img portrait spring from bottom; SVG rule dashoffset; highlight spans with background-size animation; stepped random translate on a wrapper",
+    "assets_needed": "greyscale cut-out portrait, parchment grid texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Editorial news card: tag, headline, source rule, side portrait",
+      "technique_tags": ["typewriter", "underline-draw", "highlight-box"],
+      "t_start": 0.5, "t_end": 8.6,
+      "what": "A small coloured date tag, a two-line bold headline and a short body paragraph build top-left; a cut-out person rises bottom-right; a rule draws out to a source masthead; marker highlights land on the key phrases.",
+      "why_it_works": "Mimics a news article's anatomy, so it borrows credibility; building in reading order keeps it calm.",
+      "sequence": ["date tag", "headline types", "body types", "portrait rises", "rule + source", "highlights"],
+      "timing_easing": "~8 s build, ease-out (est.)",
+      "requirements": "short headline, cut-out portrait, source name",
+      "suitable_for": "story intros, quotes from a person, news recaps",
+      "unsuitable_for": "punchy hooks under 3 s",
+      "variations": "portrait left/text right; tag shows a category instead of date",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy editorial structure and texture, but the type is far too small for video and the build is slow",
+  "notable": false
+}

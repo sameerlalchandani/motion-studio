@@ -1,0 +1,89 @@
+{
+  "code": "ehwfhho7",
+  "title": "0X100x Style Smooth Character Jump Animation",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–7.96 s) + motion strip + 1 strip 2.4–4.6 s @8fps (18 frames)",
+  "content": {
+    "subject": "a simple stick figure walks to the edge of a floating ledge, winds up and leaps along a dotted arc to a lower ledge while captions swap above",
+    "purpose": "metaphor for 'making the leap' to a faster workflow",
+    "audience": "creators and editors",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["hook-opener", "announcement"],
+    "tone": ["calm", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; caption top-centre; two floating ledges at staggered heights, upper-left and lower-right; figure travels diagonally between them",
+    "palette_note": "pale lavender-grey ground with periwinkle vignette; glossy sky-blue ledges with darker shaded undersides; navy-teal figure; black caption",
+    "lighting": "soft highlight glow on ledge tops",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "caption > figure + jump arc > ledges"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk regular (Inter-like) (est.)",
+    "weights_scale": "~5% W regular",
+    "placement": "top-centre",
+    "line_breaks": "one short phrase per caption",
+    "kinetic": ["swap-replace"],
+    "readability": "high; ~2–3 s per caption"
+  },
+  "motion": {
+    "summary": "The camera rises as the figure walks up to the ledge edge, then the figure swings an arm back, launches and leaves a dotted arc behind it. The rise is quick and the fall is slow and floaty as the frame drifts down to the next ledge, where it lands and settles.",
+    "techniques": ["anticipation", "path-draw-stroke", "follow-through-overlap"],
+    "easing": "fast ease-out rise to apex, slow hang and ease-in descent; soft landing (measured from strip)",
+    "timing": "walk + camera rise 0.0–1.6 s (flow peak ~1.0 s); hold 1.5–2.29 s (measured); wind-up 2.375–2.625 s; takeoff ~2.65 s; apex ~3.4–3.5 s; landing ~4.6–4.8 s (measured from strip @8fps); hold 5.33–8.0 s (measured)",
+    "principles": "anticipation: arm swings back before takeoff; follow-through: arm stays raised through the arc; slow-out at apex (hang time)",
+    "relationships": "dotted trail draws behind the figure, recording the arc; camera drifts down with the descent so the landing ledge rises into frame"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow, single action beat; captions change at takeoff and after landing"
+  },
+  "camera_3d": {
+    "moves": ["tilt", "follow"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "figure approaches the edge"},
+      {"t": 2.65, "role": "reveal", "what": "takeoff, caption changes"},
+      {"t": 4.7, "role": "payoff", "what": "landing, final caption"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer rig (Duik-style) with position keyframes on a motion path, trim-path dotted trail, camera null y",
+    "remotion_approach": "SVG figure with rotate per limb; position from a quadratic path sampled with an asymmetric easing (fast up, slow down); dotted trail as dasharray path revealed to current t",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Character leap with drawn trajectory trail",
+      "technique_tags": ["anticipation", "path-draw-stroke", "follow-through-overlap"],
+      "t_start": 2.375, "t_end": 4.8,
+      "what": "A figure winds up, jumps from one ledge to another, and a dotted line traces its arc as it flies, staying on screen afterwards as a record of the journey.",
+      "why_it_works": "The trail makes an abstract 'leap' legible and leaves evidence of progress; asymmetric timing (snappy rise, floaty fall) feels weightless and confident.",
+      "sequence": ["arm swings back (anticipation)", "launch, arm up", "fast rise with trail drawing", "hang at apex", "slow descent as frame drifts down", "land and settle"],
+      "timing_easing": "~0.25 s wind-up, ~0.8 s rise, ~1.2 s descent (measured from strip)",
+      "requirements": "simple rig, two platforms, dotted path",
+      "suitable_for": "progress metaphors, level-ups, 'make the switch' messages",
+      "unsuitable_for": "data-heavy content",
+      "variations": "multi-hop staircase of steps; trail in accent colour with labels at each landing",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good use of anticipation and hang time with a calm palette; stick figure is basic and the scene is sparse",
+  "notable": false
+}

@@ -1,0 +1,80 @@
+{
+  "code": "f4460m1o",
+  "title": "Flip Animation for Dual Perspectives",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a titled media card flips on its vertical axis to show a second titled card",
+    "purpose": "two-sided reveal: two views, two options or before/after",
+    "audience": "social creators, explainers",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["comparison", "section-transition"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one landscape card centred, ~70% W; title slot overlaps its top edge",
+    "palette_note": "charcoal ground; card placeholder blue/white stripes; pale yellow title with a dark drop shadow",
+    "lighting": "flat; slight shading on the card while turned",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "card media > title tab"
+  },
+  "typography": {
+    "present": true,
+    "faces": "chunky display caps with bouncy baseline (est.)",
+    "weights_scale": "one heavy weight, ~6% W",
+    "placement": "centred over the card's top edge",
+    "line_breaks": "one short line",
+    "kinetic": ["3d-extrude-flip", "swap-replace"],
+    "readability": "high on each face"
+  },
+  "motion": {
+    "summary": "The card slowly tilts in perspective, accelerates into a fast spin around its vertical axis with heavy blur, and decelerates to face the viewer with a new title and image. The title travels with the card.",
+    "techniques": ["card-flip", "trail-motion-blur", "anticipation"],
+    "easing": "ease-in build over ~1 s, ease-out landing over ~1 s; symmetric (est.)",
+    "timing": "tilt starts ~0.8 s; edge-on blur ~1.5 s (strip minimum at midpoint); settled ~2.6 s (estimated from sheet)",
+    "principles": "anticipation: slow lean before the spin",
+    "relationships": "title is parented to the card and flips with it"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.5, "type": "page-flip", "duration": 1.6, "basis": "estimated", "note": "Y-axis card flip swaps content"}],
+    "rhythm": "slow-fast-slow single move"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "single-layer 3D rotation with perspective", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "first side shown"}, {"t": 1.8, "role": "reveal", "what": "second side lands"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer pre-comps for each face, Y rotation keyframes with easy-ease, motion blur",
+    "remotion_approach": "CSS 3D: perspective parent, rotateY interpolate 0→180 with ease-in-out, backface-visibility hidden on two faces",
+    "assets_needed": "two images or clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Lean-then-spin card flip",
+      "technique_tags": ["card-flip", "anticipation"],
+      "t_start": 0.8, "t_end": 2.6,
+      "what": "A card leans slightly in perspective, then whips around its vertical axis and decelerates onto its back face, which carries the next title and media.",
+      "why_it_works": "The slow lean announces the flip, so the fast middle reads as intentional; one object holding two states makes the comparison feel direct.",
+      "sequence": ["slow perspective lean", "acceleration into the spin", "blurred edge-on moment", "ease-out onto the back face"],
+      "timing_easing": "~1.8 s total, ease-in-out, fastest at midpoint (est.)",
+      "requirements": "two images and two title strings",
+      "suitable_for": "before/after, myth/fact, two perspectives",
+      "unsuitable_for": "more than two states",
+      "variations": "horizontal-axis flip; title flips a beat after the card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "solid basic flip with sensible easing; nothing premium in the styling",
+  "notable": false
+}

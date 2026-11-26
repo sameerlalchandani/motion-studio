@@ -1,0 +1,76 @@
+{
+  "code": "1b38fpyq",
+  "title": "Glowing Point-to-Point Transition",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a start dot draws a glowing line across to an end dot, each with a tiny label",
+    "purpose": "show a journey or link from A to B",
+    "audience": "explainers, simple process or route graphics",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "map-route", "timeline"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "horizontal line across the upper-middle, ~65% W; dots at both ends with labels above",
+    "palette_note": "charcoal radial ground; yellow start dot and line with warm glow; red end dot",
+    "lighting": "glow on line and dots",
+    "depth": "flat-2d",
+    "texture": "slightly hand-wobbly line edge",
+    "hierarchy": "line > endpoint dots > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small bold sans labels (est.)",
+    "weights_scale": "~1.5% W, very small",
+    "placement": "above each dot",
+    "line_breaks": "one word",
+    "kinetic": ["scale-pop"],
+    "readability": "low; labels tiny"
+  },
+  "motion": {
+    "summary": "A glowing dot pops in with its label, then a line draws from it to the right at steady speed and a red dot pops at the end with the second label. The line keeps a faint shimmer during the hold.",
+    "techniques": ["path-draw-stroke", "scale-burst", "glow-pulse"],
+    "easing": "start dot pop with slight overshoot; line draw close to linear (est.)",
+    "timing": "start dot 0.0–0.3 s; line draw ~0.5–1.3 s (flow plateau on strip); end dot ~1.2–1.37 s; holds 1.37–2.63 and 3.03–5.0 s (measured)",
+    "principles": "follow-through: end dot lands as the stroke finishes",
+    "relationships": "stroke head leads the eye from A to B"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick setup, one steady draw, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "start point"}, {"t": 1.3, "role": "payoff", "what": "end point reached"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer stroke with Trim Paths, glow, scale keyframes on dots",
+    "remotion_approach": "SVG path with strokeDashoffset interpolation; circles spring() scale; drop-shadow filter glow",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Colour-shift A-to-B connector draw",
+      "technique_tags": ["path-draw-stroke", "scale-burst"],
+      "t_start": 0.0, "t_end": 1.4,
+      "what": "A start node appears, a glowing stroke draws out of it, and a differently coloured end node pops exactly as the stroke arrives.",
+      "why_it_works": "The colour change between start and end tells the viewer the line represents change or travel, not just a link.",
+      "sequence": ["start node pops", "stroke grows toward the end point", "end node pops on arrival", "labels sit above both nodes"],
+      "timing_easing": "~1.3 s, linear draw (est.)",
+      "requirements": "two points and two short labels",
+      "suitable_for": "from/to, routes, cause-effect, step links",
+      "unsuitable_for": "complex multi-node diagrams on its own",
+      "variations": "curved path; gradient stroke from start to end colour; chain of several nodes",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and readable but very thin: tiny labels, flat composition",
+  "notable": false
+}

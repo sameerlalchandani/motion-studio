@@ -1,0 +1,89 @@
+{
+  "code": "79c9wp1l",
+  "title": "3D Rotating Text Effect Surrounding Logo Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glossy logo disc spins in edge-on, then a ring of 3D letters orbits around it while a subline types beneath",
+    "purpose": "logo reveal with name wrapped around the mark",
+    "audience": "brands, channels",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["playful", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "disc centred; text ring wraps its equator; subline centred below",
+    "palette_note": "light grey paper with dark vignette; glossy violet disc with white glyph; white extruded letters with grey sides; mid-grey thin subline",
+    "lighting": "top highlight on disc, soft shadows",
+    "depth": "true-3d",
+    "texture": "paper grain",
+    "hierarchy": "disc > orbiting name > subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy grotesque caps, extruded; light sans subline (est.)",
+    "weights_scale": "ring letters ~4% W; subline ~2.5% W light, wide tracking",
+    "placement": "ring on the disc's equator; subline below",
+    "line_breaks": "one line each",
+    "kinetic": ["text-on-path", "3d-extrude-flip", "typewriter"],
+    "readability": "medium: ring letters are readable only as they pass the front"
+  },
+  "motion": {
+    "summary": "A thin violet sliver turns into a full disc as it spins to face camera. Extruded letters then orbit around its equator in 3D, passing behind and in front, while a subline types out with a blinking cursor.",
+    "techniques": ["orbit-rotation", "card-flip", "continuous-loop"],
+    "easing": "disc spin ease-out (strip flow hump 0.6–1.4 s); ring rotation slows into a slow drift (est.)",
+    "timing": "disc 0.6–1.4 s; ring reveal 1.2–2.5 s; subline types 2.4–3.6 s; slow ring drift and cursor blink to 6.23 s (holds 0–0.5, 1.33–1.83, 3.0–6.23 s measured)",
+    "principles": "overlap: ring starts before disc has settled",
+    "relationships": "letters occluded by the disc on the far side, giving depth"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow emergence, single reveal, long calm hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D text ring around a flat disc",
+    "parallax": "near vs far letters",
+    "lighting_materials": "glossy disc, extruded matte letters"
+  },
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [
+      {"t": 1.4, "role": "reveal", "what": "disc faces camera"},
+      {"t": 2.5, "role": "emphasis", "what": "name orbits the disc"},
+      {"t": 3.6, "role": "ending", "what": "subline typed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D text on a circular path (or Element 3D), disc layer with Y rotation, typewriter preset",
+    "remotion_approach": "R3F: text characters placed on a circle around a disc mesh, group rotation on Y; or CSS 3D letters with rotateY(i*step) translateZ(r)",
+    "assets_needed": "logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Name orbits the mark as a 3D ring",
+      "technique_tags": ["text-on-path", "orbit-rotation"],
+      "t_start": 1.2, "t_end": 6.2,
+      "what": "Letters arranged on a horizontal circle around a logo rotate slowly so the name passes across the front and hides behind the mark.",
+      "why_it_works": "Turns a static lock-up into a living emblem; occlusion makes the 3D obvious.",
+      "sequence": ["mark settles", "ring of letters scales in at the equator", "ring rotates, decelerating to a slow drift", "subline types below"],
+      "timing_easing": "~1.3 s reveal, then slow linear drift (est.)",
+      "requirements": "short name (one to three words), round mark",
+      "suitable_for": "badges, channel idents, product seals",
+      "unsuitable_for": "long names or text that must be read at once",
+      "variations": "tilted ring; two counter-rotating rings; ring becomes a flat stamp at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice 3D ring idea but glossy violet disc and grey paper feel dated; ring legibility is weak",
+  "notable": false
+}

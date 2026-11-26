@@ -1,0 +1,107 @@
+{
+  "code": "8vyjrr07",
+  "title": "5 Footages YouTube Channel Sliding Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–8.70 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five numbered footage cards slide past a tracking camera on angled 3D planes, ending on a flickering red neon title",
+    "purpose": "channel trailer or top-5 countdown intro",
+    "audience": "video creators",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["intro", "list-reveal", "countdown"],
+    "tone": ["dramatic-cinematic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one tilted card at a time, offset left or right of centre; final title centred",
+    "palette_note": "dark canvas-texture ground with vignette; cards in violet, royal blue, steel blue placeholders; red italic title with red bloom",
+    "lighting": "vignette; title glow lights the canvas",
+    "depth": "true-3d",
+    "texture": "woven canvas",
+    "hierarchy": "current card > number > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic sans caps (est.)",
+    "weights_scale": "~10% W",
+    "placement": "centre",
+    "line_breaks": "one line",
+    "kinetic": ["other:neon-flicker"],
+    "readability": "high after flicker settles"
+  },
+  "motion": {
+    "summary": "The camera tracks sideways along a wall of cards set at a steep angle, each card swinging into a hero framing then blurring away as the next arrives. After the fifth, a red title flickers on and off like a failing neon sign before staying lit.",
+    "techniques": ["trail-motion-blur", "parallax-layers", "glow-pulse"],
+    "easing": "camera track ease-in-out per card with blur at the hand-offs (est.)",
+    "timing": "card 1 0.5–1.7 s; card 2 1.8–3.0 s; card 3 3.0–4.0 s; card 4 4.0–5.3 s; card 5 5.3–6.9 s; title flicker 7.43–8.43 s (detected cuts are flicker on/off); hold 9.2–10.0 s (measured cuts and holds, rest estimated)",
+    "principles": "anticipation in the slow drift before each whip",
+    "relationships": "all cards share one tilted plane so the camera move alone sequences them"
+  },
+  "editing": {
+    "shot_count": 10,
+    "transitions": [
+      {"t": 1.73, "type": "whip-pan", "duration": 0.3, "basis": "measured", "note": "track to next card"},
+      {"t": 7.43, "type": "other:neon-flicker", "duration": 1.0, "basis": "measured", "note": "title blinks on/off several times"}
+    ],
+    "rhythm": "five ~1.2 s card beats, then a stuttered title hit"
+  },
+  "camera_3d": {
+    "moves": ["pan", "dolly-3d"],
+    "perspective": "3D camera tracking along angled planes",
+    "parallax": "cards vs textured background",
+    "lighting_materials": "flat cards, emissive title"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": "visual cut rhythm implies a music beat"},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "first card"},
+      {"t": 5.4, "role": "setup", "what": "fifth card"},
+      {"t": 8.2, "role": "reveal", "what": "title lit"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D footage layers in a row, camera on a path with motion blur; opacity hold keys for flicker",
+    "remotion_approach": "CSS 3D row of cards with rotateY; camera = translateX of container with blur; title opacity from a flicker keyframe array",
+    "assets_needed": "five clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Tracking past angled cards on one plane",
+      "technique_tags": ["pan", "trail-motion-blur", "parallax-layers"],
+      "t_start": 0.5, "t_end": 6.9,
+      "what": "Cards sit side by side on a steeply angled plane; the camera slides along it so each card swings through a hero position before smearing away.",
+      "why_it_works": "One continuous move replaces five cuts and the angle gives depth for free.",
+      "sequence": ["first card drifts into view", "holds near centre", "camera accelerates with blur", "next card lands"],
+      "timing_easing": "~1.2 s per card, ease-in-out (est.)",
+      "requirements": "3–6 cards",
+      "suitable_for": "top-N lists, trailers, portfolios",
+      "unsuitable_for": "cards with fine text",
+      "variations": "vertical track; cards on a curved wall",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Neon flicker-on title",
+      "technique_tags": ["other:neon-flicker", "glow-pulse"],
+      "t_start": 7.43, "t_end": 8.7,
+      "what": "The title blinks on and off irregularly, sometimes showing only fragments, before staying lit with a bloom.",
+      "why_it_works": "Irregular flicker reads as a real neon tube warming up and adds suspense to a plain title.",
+      "sequence": ["title flashes on", "off", "a single letter on", "off", "full on, steady"],
+      "timing_easing": "~1 s of 4–5 irregular blinks (measured cut times)",
+      "requirements": "one-line title, glow",
+      "suitable_for": "dramatic or nightlife titles",
+      "unsuitable_for": "calm or corporate pieces",
+      "variations": "flicker one letter only after lighting",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the track and flicker are effective; canvas texture and placeholder cards look dated",
+  "notable": false
+}

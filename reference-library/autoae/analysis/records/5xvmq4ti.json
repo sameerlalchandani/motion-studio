@@ -1,0 +1,71 @@
+{
+  "code": "5xvmq4ti",
+  "title": "Rotating Logo Animation with 6 Text Elements",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a round portrait/logo that rises in, then numbered wedge segments fan out around it into a slowly turning wheel",
+    "purpose": "present a person or brand with 6–7 numbered points around them",
+    "audience": "personal-brand and list-style creators",
+    "genre": ["2d-motion-graphics", "personal-intro-portfolio"],
+    "use_case": ["list-reveal", "team-intro"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "wheel centred, portrait disc in the hub, seven wedges radiating with numbers set radially",
+    "palette_note": "black ground with a strong violet diagonal gradient; violet wedges with dark gaps; white italic numerals",
+    "lighting": "soft glow around the wheel",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "hub portrait > numbered wedges"
+  },
+  "typography": {"present": true, "faces": "bold italic sans numerals (est.)", "weights_scale": "~2% W", "placement": "one per wedge, rotated radially", "line_breaks": "n/a", "kinetic": ["static"], "readability": "medium; rotated numerals"},
+  "motion": {
+    "summary": "The hub disc floats up from below out of a blur, then wedges unfold one by one around it like a fan opening, each carrying a number. The finished wheel keeps turning slowly while the frame drifts.",
+    "techniques": ["stagger-cascade", "carousel-wheel", "orbit-rotation", "continuous-loop"],
+    "easing": "hub rise ease-out; wedges sweep open with ease-out; idle rotation linear (est.)",
+    "timing": "hold 0–0.87 s (measured); hub rises 1.0–1.5 s (strip peak ~1.2 s); wedges fan 1.6–2.9 s (peak ~2.6 s); slow rotation 3.0–7.0 s; hold 6.33–7.03 s (measured)",
+    "principles": "follow-through: the wheel keeps rotating after the fan completes",
+    "relationships": "wedges sweep out clockwise from the first one; all orbit the hub"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow open, one build, gentle idle"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["photo-frames", "geometric-shapes", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "hub portrait appears"},
+      {"t": 2.9, "role": "explanation", "what": "numbered wheel complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) wedge shapes with rotation offsets and staggered rotation keys, portrait in a circle mask, slow rotation expression",
+    "remotion_approach": "SVG wedges (arc paths) with per-index rotate from 0 to i*360/n staggered; hub Img with spring; whole group rotate = frame * k",
+    "assets_needed": "portrait or logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Numbered wedges fan out around a hub",
+      "technique_tags": ["stagger-cascade", "carousel-wheel"],
+      "t_start": 1.6, "t_end": 2.9,
+      "what": "Wedge segments unfold one after another around a central disc like a fan opening, each with a number, then the wheel turns slowly.",
+      "why_it_works": "A radial layout groups many points around one subject compactly, and the fan motion counts them for the viewer.",
+      "sequence": ["hub disc in place", "first wedge appears at 12 o'clock", "following wedges sweep out clockwise", "wheel completes and idles in rotation"],
+      "timing_easing": "~1.3 s for 7 wedges, ease-out (est.)",
+      "requirements": "hub image, N segments",
+      "suitable_for": "'7 things about me/us', service wheels, ecosystems",
+      "unsuitable_for": "long text per segment",
+      "variations": "wheel turns to highlight one wedge at a time; wedges pull out on selection",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "workable radial list, but rotated labels hurt reading and the gradient is generic",
+  "notable": false
+}

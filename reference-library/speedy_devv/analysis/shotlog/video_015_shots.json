@@ -1,0 +1,303 @@
+{
+  "video": "video_015",
+  "topic": "Meta reel: the 'keyframes' folder of motion-design rules that Claude Code reads to make these videos (comment-bait payoff + product demo)",
+  "sampling": "2 contact sheets at 1 fps (21 frames) + 13 frame_strip close-ups at 30 fps (520 frames, ~17.3 s of the 21 s frame by frame): 0-1.3, 1.3-2.6, 3.0-4.3, 4.7-6.0, 6.6-7.9, 7.9-9.2 (stage crop), 9.5-10.8, 11.1-12.4, 13.3-14.6, 15.0-16.3, 16.9-18.2, 18.2-19.5, 19.5-20.97. measure_frame on f29, f130, f170, f355, f565, f620 + OpenCV samples (bg, card bbox, pill bbox) on f60, f130, f240, f355, f420, f565, f600. Gaps not seen frame by frame: 2.6-3.0, 6.0-6.6, 9.2-9.5, 10.8-11.1, 12.4-13.3, 14.6-15.0, 16.3-16.9 (sheets only).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 0.33,
+      "narration": "My last",
+      "visual_concept": "Cold open on a full-bleed macro of the previous reel (3D thumb over a gold-rimmed iPhone keyboard). It is the payoff reel shown again at 17.5 s, so the video opens on its own result.",
+      "layout": "Full-bleed render under the caption band; no narrator anywhere in this reel.",
+      "elements": ["full-bleed-3d-macro", "caption"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "caption 'My' appears", "type": "word blur-in", "from": "in place", "start": 0.033, "end": 0.067, "easing": "1 frame", "basis": "measured: f1", "notes": "first word on frame 1, speech at 0.00"}
+      ],
+      "transition_out": {"type": "snap pull-out into a phone screen (CAM-PULLOUT-INTO-UI), heavy blur on the 2 intermediate frames", "duration": 0.1, "basis": "measured: f9 sharp full-bleed, f10-f11 blurred shrinking, f12 settled inside phone"},
+      "sfx_guess": "unverifiable (transient 0.36 sits 0.08 s from 'video')",
+      "pattern_ids": ["CAP-WORD-BLUR-IN", "CAM-PULLOUT-INTO-UI", "TRN-LOOP-BOOKEND"]
+    },
+    {
+      "id": 2, "start": 0.33, "end": 3.0,
+      "narration": "video got almost 14,000 comments,",
+      "visual_concept": "Redrawn Instagram Reels screen of that reel with a large comment-count pill drum-rolling up; the comment sheet slides up and fills with 'FOLDER' replies. The caption says 14,000, the counter honestly lands at 13,883 ('almost').",
+      "layout": "Phone mockup centred, ~0.30-0.80 H at first; pushes in until the comment sheet fills the stage. Counter pill floats at ~0.31 H, ~425 px wide (est.), over the phone edge.",
+      "elements": ["phone-mockup", "redrawn-reels-ui", "comment-sheet", "counter-pill-with-comment-icon", "caption-keyword-box"],
+      "caption_style": "keyword-box on '14,000'",
+      "animations": [
+        {"what": "comment counter", "type": "digit drum-roll count-up with vertical blur on rolling digits", "from": "1,240", "start": 0.43, "end": 2.17, "easing": "ease-out (expo-like): 7,007 by f22, 11,07x by f30, 13,6xx by f48, lands 13,883 at f65", "basis": "measured: f13-f65", "notes": "Landing value deliberately below the spoken 14,000."},
+        {"what": "comment sheet slides up inside phone", "type": "slide-up", "from": "bottom of phone", "start": 0.87, "end": 1.0, "easing": "ease-out", "basis": "measured: f26-f30", "notes": ""},
+        {"what": "camera push-in on phone", "type": "scale-up", "from": "phone ~22% W", "start": 1.13, "end": 1.6, "easing": "ease-in-out (est.)", "basis": "measured: f34-f48 by eye", "notes": "phone chrome leaves frame; comment list now full stage"},
+        {"what": "comment list", "type": "continuous upward scroll", "from": "-", "start": 1.0, "end": 3.0, "easing": "linear (est.)", "basis": "estimated", "notes": "new 'FOLDER'/'Folder'/'FOLDER please' rows keep entering from below"}
+      ],
+      "transition_out": {"type": "continuous pull-back (shot 3)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate ticks at 0.85, 1.55 (strongest transient in the reel, 0.17 s from ',000') and 1.87 during the drum-roll",
+      "pattern_ids": ["CAM-PULLOUT-INTO-UI", "UI-REDRAWN-INTERFACE", "OBJ-DIGIT-DRUM-ROLL", "UI-STAT-PILL-COUNTUP", "CAP-KEYWORD-SELECT-BOX", "CAP-WORD-BLUR-IN"]
+    },
+    {
+      "id": 3, "start": 3.0, "end": 4.8,
+      "narration": "and they all asked for the same thing.",
+      "visual_concept": "The single comment list pulls back into an endless perspective wall of comment columns, all scrolling, all saying FOLDER. On 'same' every FOLDER in the wall and the counter pill recolour from white to gold.",
+      "layout": "Wall fills 0.26-1.0 H; centre column brightest, side columns smaller and darker (depth). Counter pill stays fixed at ~0.31 H as a screen-space overlay.",
+      "elements": ["comment-wall", "counter-pill", "keyword-recolor"],
+      "caption_style": "keyword-box on 'thing:'",
+      "animations": [
+        {"what": "list to wall pull-back", "type": "camera pull-back revealing more columns", "from": "single column", "start": 3.03, "end": 3.37, "easing": "ease-out (est.)", "basis": "measured: f91-f101", "notes": "side columns are perspective-tilted, scroll accelerates"},
+        {"what": "FOLDER words + counter turn gold", "type": "colour recolour", "from": "white", "start": 4.13, "end": 4.27, "easing": "2-4 frames (est.)", "basis": "measured: counter gold at f125, wall golden by f126-f129", "notes": "lands on 'same' (4.20). Gold counter text ~#BBB683 at f130 (measured median, includes AA)."}
+      ],
+      "transition_out": {"type": "in-scene: folder rises into the same scene (shot 4)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-PULLBACK-MULTIPLY", "FX-KEYWORD-RECOLOR", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 4, "start": 4.8, "end": 6.6,
+      "narration": "This folder.",
+      "visual_concept": "A gold macOS-style folder labelled 'keyframes' (rule cards peeking out, tabs GRAB/SHOW/CHECK) rises into the wall; the wall fades away and the 13,883 counter drops into the folder. The folder is the answer to every comment.",
+      "layout": "Folder centred, 613 px wide (57% W), centre y 0.54 H (measured f170). Background back to navy-black vignette.",
+      "elements": ["gold-folder-3d", "rule-cards-peeking", "counter-pill"],
+      "caption_style": "keyword-box on 'folder.'",
+      "animations": [
+        {"what": "folder rises from bottom", "type": "fly-in from below, no overshoot", "from": "below frame", "start": 4.8, "end": 5.27, "easing": "strong ease-out: centre at 0.95/0.87/0.81/0.75/0.71 H on f145-f149, 0.58 at f158", "basis": "measured: f144-f158", "notes": "already at speed on first frame"},
+        {"what": "comment wall fades out", "type": "fade + dim", "from": "-", "start": 5.27, "end": 5.5, "easing": "linear (est.)", "basis": "measured: f159-f165", "notes": ""},
+        {"what": "counter drops into folder", "type": "shrink + fall into container, folder glows", "from": "0.31 H", "start": 5.53, "end": 5.73, "easing": "ease-in (est.)", "basis": "measured: f166-f172", "notes": "warm glow on the folder lip when it lands"},
+        {"what": "sheen over folder", "type": "diagonal specular sweep", "from": "left", "start": 5.9, "end": 6.0, "easing": "linear (est.)", "basis": "measured: f177-f180", "notes": ""}
+      ],
+      "transition_out": {"type": "continuous (folder opens in place)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable (5.69 is 0.05 s from 'folder.')",
+      "pattern_ids": ["OBJ-FLYIN-BLUR", "OBJ-ABSORB-INTO", "FX-SHEEN-SWEEP"]
+    },
+    {
+      "id": 5, "start": 6.6, "end": 7.6,
+      "narration": "So let's open it.",
+      "visual_concept": "The folder's front flap hinges forward and down; the camera pushes through the opening so the flap swells and falls out of the bottom of frame while the card stack rises to fill the stage.",
+      "layout": "Card stack ends centred, ~0.30-0.68 H (est.).",
+      "elements": ["gold-folder-3d", "rule-card-stack"],
+      "caption_style": "keyword-box on 'open'",
+      "animations": [
+        {"what": "front flap hinges open", "type": "3D rotateX on bottom hinge", "from": "closed", "start": 6.67, "end": 6.77, "easing": "ease-out (est.)", "basis": "measured: f200-f203", "notes": "lands on 'open' (6.78)"},
+        {"what": "push-through: flap scales past camera and drops out bottom", "type": "camera dolly-in, flap exits down", "from": "-", "start": 7.03, "end": 7.67, "easing": "ease-in on the flap exit (est.)", "basis": "measured: f211-f230", "notes": "warm gold light floods lower half f216-f222 then decays"}
+      ],
+      "transition_out": {"type": "continuous (stack fans out, shot 6)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-FOLDER-OPEN-PUSHTHROUGH"]
+    },
+    {
+      "id": 6, "start": 7.6, "end": 9.8,
+      "narration": "Inside, the rules a senior motion designer works by.",
+      "visual_concept": "The stack fans into a 3D carousel of cream rule cards (centre card flat, neighbours rotated back). Each card is a markdown rule file with a live demo window; the demo windows wake up left, centre, right on 'senior', 'motion', 'designer'.",
+      "layout": "Centre card 824 px wide (76% W), x 128-952, y 536-1496 (0.28-0.78 H; measured f355). Neighbour cards cropped at frame edges.",
+      "elements": ["rule-file-card", "card-carousel", "demo-media-window", "mono-filename", "tab-label"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "stack fans into carousel", "type": "neighbours slide out left/right with blur and rotate back", "from": "stacked behind centre card", "start": 7.93, "end": 8.2, "easing": "ease-out", "basis": "measured: f238-f246", "notes": ""},
+        {"what": "demo windows start playing", "type": "media wakes from black, staggered", "from": "left card", "start": 8.37, "end": 8.93, "easing": "step", "basis": "measured: left f251, centre f259, right f268", "notes": "stagger ~8-9 frames, roughly on 'senior'(8.46) 'motion'(8.66) 'designer'(8.92)"}
+      ],
+      "transition_out": {"type": "carousel rotate one slot (card swap)", "duration": 0.2, "basis": "measured: f294-f300"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-CARD-CAROUSEL-FAN", "UI-RULE-FILE-CARD", "CAP-WORD-BLUR-IN"]
+    },
+    {
+      "id": 7, "start": 9.8, "end": 11.23,
+      "narration": "Grab people in the first second,",
+      "visual_concept": "GRAB card (02-sentence-to-picture.md, 'Grab people in the first second.') rotates to centre; its window plays the keyboard reel's first second with a mono timecode 0:00.01 -> 0:01.00 and a progress bar labelled 'first second'.",
+      "layout": "Same carousel layout as shot 6.",
+      "elements": ["rule-file-card", "demo-media-window", "timecode-scrubber"],
+      "caption_style": "keyword-box on 'grab'",
+      "animations": [
+        {"what": "carousel rotates GRAB card to centre", "type": "horizontal slide + rotateY with motion blur", "from": "left slot", "start": 9.8, "end": 10.0, "easing": "ease-in-out (est.)", "basis": "measured: f294-f300 (6 frames)", "notes": "flagged by events as hard change 9.867; it is a blur swap, not a cut"},
+        {"what": "timecode + progress bar", "type": "linear scrub", "from": "0:00.01", "start": 10.03, "end": 11.03, "easing": "linear", "basis": "measured: 0:00.01 at f301 to 0:00.90 at f324", "notes": "real time, 1 s = 1 s"},
+        {"what": "keyword box on 'grab'", "type": "selection box build", "from": "-", "start": 10.17, "end": 10.23, "easing": "3 frames", "basis": "measured: f305-f307", "notes": ""}
+      ],
+      "transition_out": {"type": "carousel rotate one slot", "duration": 0.2, "basis": "measured: f337-f343"},
+      "sfx_guess": "unverifiable (11.0 is 0.08 s from 'second,')",
+      "pattern_ids": ["UI-CARD-CAROUSEL-FAN", "UI-RULE-FILE-CARD", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 8, "start": 11.23, "end": 13.37,
+      "narration": "show every word the moment you hear it,",
+      "visual_concept": "SHOW card (03-motion-and-sync.md, 'Show every word the moment you hear it.') to centre; its window plays a nested caption demo 'is smaller than your thumb' with an inline thumbs-up emoji and a mono '0.00 s' sync readout.",
+      "layout": "Same carousel layout.",
+      "elements": ["rule-file-card", "demo-media-window", "nested-caption-demo", "sync-readout"],
+      "caption_style": "keyword-box on 'show'",
+      "animations": [
+        {"what": "carousel rotate", "type": "horizontal slide + rotateY with blur", "from": "right slot", "start": 11.23, "end": 11.43, "easing": "ease-in-out (est.)", "basis": "measured: f337-f343", "notes": ""},
+        {"what": "nested caption inside demo", "type": "word blur-in, grey prior words, inline emoji", "from": "-", "start": 11.5, "end": 12.1, "easing": "1 frame per word", "basis": "measured: f345-f363", "notes": "the rule demonstrates itself"}
+      ],
+      "transition_out": {"type": "carousel rotate one slot", "duration": 0.17, "basis": "measured: f401-f406"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-CARD-CAROUSEL-FAN", "UI-RULE-FILE-CARD", "CAP-INLINE-EMOJI-ICON", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 9, "start": 13.37, "end": 15.1,
+      "narration": "and check every frame before anyone sees it.",
+      "visual_concept": "CHECK card (SKILL.md, 'Check every frame before anyone sees it.') to centre; its window is a QA contact grid of frame thumbnails with a 'frames checked N / 4,714' counter. Thumbnails get green checks and red flags, a red 'flickers every 4 frames' pill appears, then flips to green '0 flickers in 4,714'.",
+      "layout": "Same carousel layout; 2x5 thumbnail grid + tick ruler inside the window.",
+      "elements": ["rule-file-card", "qa-thumbnail-grid", "frames-checked-counter", "status-pill-red-green"],
+      "caption_style": "keyword-box on 'check'",
+      "animations": [
+        {"what": "carousel rotate", "type": "horizontal slide + rotateY with blur", "from": "right slot", "start": 13.37, "end": 13.53, "easing": "ease-in-out (est.)", "basis": "measured: f401-f406", "notes": ""},
+        {"what": "frames-checked counter", "type": "count-up 0 -> 4,714", "from": "0", "start": 13.87, "end": 14.53, "easing": "ease-in then fast (est.)", "basis": "measured: 0 at f416, 34 f417, 399 f419, 1,366 f423, 3,069 f427, 4,714 f435", "notes": "checks/flags stamp onto thumbnails as it runs"},
+        {"what": "status pill red -> green", "type": "colour + text swap", "from": "red 'flickers'", "start": 14.03, "end": 14.57, "easing": "1-frame swap", "basis": "measured: red from f422, green at f437", "notes": "swap lands on 'before' (14.56)"}
+      ],
+      "transition_out": {"type": "folder rises under the card and swallows the deck (reverse of shot 4-5)", "duration": 0.6, "basis": "measured: f453-f470"},
+      "sfx_guess": "candidate at 13.91 (0.11 s from 'every', during the QA count)",
+      "pattern_ids": ["UI-CARD-CAROUSEL-FAN", "UI-QA-FRAME-GRID", "TXT-LIVE-COUNTER", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 10, "start": 15.1, "end": 16.9,
+      "narration": "Claude reads them,",
+      "visual_concept": "Cards drop back into the gold folder; a redrawn Claude Code terminal dissolves in behind; the folder shrinks and drops into the terminal composer, becoming a 'keyframes/' path chip. Tool-call lines stream in: Read(keyframes/02-sentence-to-picture.md) with the quoted rule highlighted, status 'Reading the rules...' in orange.",
+      "layout": "Terminal window ~86% W, centred ~0.30-0.68 H (est.).",
+      "elements": ["gold-folder-3d", "redrawn-claude-code-terminal", "path-chip", "tool-call-lines", "status-text"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "folder rises, deck sinks into it", "type": "fly-in from below + card drop", "from": "below frame", "start": 15.1, "end": 15.67, "easing": "ease-out (est.)", "basis": "measured: f453-f470", "notes": ""},
+        {"what": "terminal appears behind", "type": "blur dissolve in", "from": "-", "start": 15.8, "end": 15.93, "easing": "4 frames", "basis": "measured: f474-f478", "notes": "caption clears to blank at f476 (event 15.8)"},
+        {"what": "folder shrinks into composer as chip", "type": "scale-down + translate into input field", "from": "centre", "start": 15.97, "end": 16.17, "easing": "ease-in (est.)", "basis": "measured: f479-f485", "notes": ""},
+        {"what": "Read lines appear", "type": "line pop-in, quoted text highlighted", "from": "-", "start": 16.2, "end": 16.9, "easing": "per-line step (est.)", "basis": "measured from f486; rest from sheet", "notes": ""}
+      ],
+      "transition_out": {"type": "terminal dims; reel cards fan out of it (shot 11)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "UI-FOLDER-DROP-ATTACH", "TRN-BLUR-DISSOLVE", "OBJ-ABSORB-INTO"]
+    },
+    {
+      "id": 11, "start": 16.9, "end": 17.5,
+      "narration": "and makes videos like",
+      "visual_concept": "Rendered reels fly out of the dimmed terminal as a fanned row of 9:16 cards with view chips (16M, 1.3M, 217K, 9M); the 9M keyboard reel is promoted and grows to full-bleed.",
+      "layout": "Fan across ~0.30-0.62 H, then centre card expands to full frame.",
+      "elements": ["embedded-reel-cards", "views-chip", "dimmed-terminal"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "reel cards fan out", "type": "fly-out + spread with blur", "from": "terminal centre", "start": 16.93, "end": 17.2, "easing": "ease-out (est.)", "basis": "measured: f508-f516", "notes": ""},
+        {"what": "9M card promotes to full-bleed", "type": "card-to-fullscreen", "from": "centre slot", "start": 17.37, "end": 17.53, "easing": "ease-in (est.)", "basis": "measured: f521-f526", "notes": "events hard change 17.467 = mid-expansion, not a cut"}
+      ],
+      "transition_out": {"type": "card-to-fullscreen", "duration": 0.17, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-EMBEDDED-REEL-CARD", "TRN-CARD-TO-FULLSCREEN", "TRN-HERO-PROMOTE"]
+    },
+    {
+      "id": 12, "start": 17.5, "end": 19.27,
+      "narration": "this one: 9 million views.",
+      "visual_concept": "The keyboard reel plays full-frame (leader callout 'touch zone, invisible', footnotes 'Magnified illustration' / 'Zones drawn visible...'). A dark pill with a play icon and gold stroke pops in and drum-rolls 0 -> 9,000,000, landing with a warm flash and gold sparkles.",
+      "layout": "Full-bleed; view pill 586 px wide (54% W), centre y 0.70 H (measured f565). Gold text ~#F8E4A4 (measured median).",
+      "elements": ["full-bleed-3d-macro", "views-pill-play-icon", "leader-callout", "source-footnote", "sparkle-particles"],
+      "caption_style": "keyword-box on 'this'",
+      "animations": [
+        {"what": "views pill pops in", "type": "scale pop", "from": "small", "start": 18.23, "end": 18.27, "easing": "2 frames", "basis": "measured: f547-f548", "notes": "shows '0' first"},
+        {"what": "view count", "type": "digit drum-roll count-up", "from": "0", "start": 18.27, "end": 18.63, "easing": "expo-out: 2,636,030 f549, 7,409,010 f551, 8,900,563 f555, 9,987,57x f558, 9,000,000 f559", "basis": "measured: f548-f559", "notes": "roll overshoots the millions digit visually (9,987,xxx) before snapping to 9,000,000"},
+        {"what": "landing flash + sparkles", "type": "warm bloom on scene + rising gold particles", "from": "-", "start": 18.63, "end": 19.0, "easing": "decay (est.)", "basis": "measured: f559-f570", "notes": "lands on 'million' (18.62)"}
+      ],
+      "transition_out": {"type": "pull-out: macro zooms back to keyboard, then shrinks into the terminal's output thumbnail (CAM-PULLOUT-INTO-UI)", "duration": 0.4, "basis": "measured: f578-f590"},
+      "sfx_guess": "unverifiable (18.37 is 0.07 s from '9')",
+      "pattern_ids": ["UI-STAT-PILL-COUNTUP", "OBJ-DIGIT-DRUM-ROLL", "TXT-LEADER-CALLOUT", "TXT-SOURCE-FOOTNOTE", "CAM-PULLOUT-INTO-UI"]
+    },
+    {
+      "id": 13, "start": 19.27, "end": 20.97,
+      "narration": "You just tell it the topic.",
+      "visual_concept": "Back in Claude Code: Read(...) lines, Render(videos/) '5 of 5 videos . 1080 x 1920 . 60 fps', output row 'iphone-keyboard.mp4 ... ready to post' with the reel thumbnail. A new prompt types 'how does my phone's keyboard really work?', the composer border turns gold, and it is sent. That prompt is the topic of the reel at the start, so the video loops.",
+      "layout": "Terminal ~0.30-0.80 H (est.); caption above.",
+      "elements": ["redrawn-claude-code-terminal", "output-thumbnail-row", "prompt-composer", "typing-indicator"],
+      "caption_style": "keyword-box on 'topic.'",
+      "animations": [
+        {"what": "prompt typing", "type": "character typing with block cursor", "from": "empty", "start": 19.73, "end": 20.43, "easing": "linear ~2 chars/frame", "basis": "measured: f592-f613 (~41 chars in 21 frames)", "notes": "'typing' label in orange bottom-right"},
+        {"what": "composer border turns gold", "type": "stroke colour swap", "from": "grey", "start": 20.43, "end": 20.47, "easing": "1 frame", "basis": "measured: f613", "notes": ""},
+        {"what": "send", "type": "composer clears, text moves into thread", "from": "-", "start": 20.67, "end": 20.8, "easing": "ease-out (est.)", "basis": "measured: f620-f624", "notes": "reel ends here; loops to the opening keyboard shot"}
+      ],
+      "transition_out": {"type": "end (loop)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-PROMPT-TYPING", "UI-REDRAWN-INTERFACE", "TRN-LOOP-BOOKEND", "CAP-KEYWORD-SELECT-BOX"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "CAM-PULLBACK-MULTIPLY", "name": "Comment list pulls back into an endless perspective wall (existing ID, video_011)", "time_range": "3.03-4.80",
+      "description": "Social proof as scale. One redrawn comment column pulls back to reveal many columns of the same comment scrolling upward, side columns smaller and darker for depth. The headline counter stays fixed as a screen-space overlay.",
+      "sequence": ["f91: single comment sheet fills stage", "f95: neighbour columns appear at edges", "f101: 5+ columns, perspective tilt, scroll accelerating", "f101-f144: steady scroll"],
+      "duration_s": 0.33, "easing": "ease-out pull-back (est.), linear scroll",
+      "visual_requirements": "Comment row component (avatar, handle, age, keyword, reply, heart); 40+ fake rows; dark UI.",
+      "reproduction": "Remotion: render N columns of the same list component with per-column translateY = speed*frame (offset seeds), wrap in a 3D container (perspective 1200px, columns rotateY by x position), animate container scale 1 -> 0.35 with spring({damping:200}); dim columns by distance from centre.",
+      "measurements": {"position": "wall 0.26-1.0 H; counter overlay ~0.31 H"},
+      "basis": "measured (frame range) / estimated (easing)"
+    },
+    {
+      "id": "FX-KEYWORD-RECOLOR", "name": "Every instance of a keyword recolours on cue", "time_range": "4.13-4.27",
+      "description": "On the spoken cue word every occurrence of the keyword in a busy field (and the linked counter) switches from white to gold within a few frames, turning noise into one signal.",
+      "sequence": ["f124: all white", "f125: counter gold", "f126-f129: wall FOLDER words gold"],
+      "duration_s": 0.13, "easing": "near-instant (2-4 frames)",
+      "visual_requirements": "Keyword rendered as its own span in every row.",
+      "reproduction": "Remotion: color = interpolate(frame, [cue, cue+3], [white, gold]) on keyword spans; optional small per-column delay.",
+      "measurements": {"colors": ["#BBB683 (counter median incl. AA)", "folder gold #DAB14D-#F1D795"]},
+      "basis": "measured"
+    },
+    {
+      "id": "TRN-FOLDER-OPEN-PUSHTHROUGH", "name": "Folder flap opens and the camera pushes through it", "time_range": "6.67-7.67",
+      "description": "Container metaphor as transition. The folder's front flap hinges forward, then the camera dollies in so the flap swells and falls out of the bottom of frame with a warm light spill, leaving the contents filling the stage.",
+      "sequence": ["f200-f203: flap rotates open on bottom hinge", "f211: flap starts growing", "f216-f222: flap fills lower half, gold light", "f230: flap gone, card stack centred"],
+      "duration_s": 1.0, "easing": "flap open ease-out; flap exit ease-in (est.)",
+      "visual_requirements": "Folder in layers: back, contents, front flap (separate PNG or 3D).",
+      "reproduction": "Remotion: front flap rotateX 0 -> 60deg (transform-origin bottom) over 4f, then flap scale 1 -> 3 + translateY +900px with Easing.in(cubic) over ~18f while contents scale 1 -> 1.35.",
+      "measurements": {"size_px": "folder 613 px wide pre-open (57% W)", "colors": ["#F1D795", "#E8C868", "#DAB14D"]},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-CARD-CAROUSEL-FAN", "name": "Card stack fans into a 3D carousel that rotates one slot per keyword", "time_range": "7.93-15.10",
+      "description": "A stack splits into centre card plus rotated-back neighbours cropped at the frame edges. On each new rule word the carousel turns one slot with horizontal motion blur so the matching card lands centre.",
+      "sequence": ["f238-f246: fan-out (8f)", "f294-f300: swap to GRAB (6f)", "f337-f343: swap to SHOW", "f401-f406: swap to CHECK"],
+      "duration_s": 0.2, "easing": "ease-in-out swap, blur peaks mid-swap (est.)",
+      "visual_requirements": "3+ cards of identical size.",
+      "reproduction": "Remotion: cards positioned by slot index s: x = s*620px, rotateY = -s*35deg, z = -abs(s)*200; animate a float 'active' with spring({damping:30, stiffness:200}) on the swap frame; filter blur proportional to |d active/dt|.",
+      "measurements": {"size_px": "centre card 824x960 (76% W)", "position": "x 128-952, y 536-1496 (0.28-0.78 H)"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-RULE-FILE-CARD", "name": "Rule card: tab label, mono filename, bold rule, demo window", "time_range": "7.6-15.1",
+      "description": "Cream paper card styled as a markdown file: tab on top-right (GRAB/SHOW/CHECK), mono filename, bold black rule sentence, mono grey note, then a dark rounded media window that demonstrates the rule live (timecode scrubber, nested caption, QA grid).",
+      "sequence": ["static card; media window plays"],
+      "duration_s": 0, "easing": "-",
+      "visual_requirements": "Cream paper texture, mono + sans faces.",
+      "reproduction": "React component: <RuleCard tab filename rule note>{demo}</RuleCard>; demo slot is any Sequence.",
+      "measurements": {"colors": ["card #ECE6CF-#F4F1E2", "window ~#111"], "size_px": "rule title ~40-44 px bold (est.), filename ~20 px mono (est.)"},
+      "basis": "measured (colours, bbox) / estimated (type sizes)"
+    },
+    {
+      "id": "UI-QA-FRAME-GRID", "name": "QA frame grid with checks, flags and a frames-checked counter", "time_range": "13.53-14.57",
+      "description": "Thumbnail grid of frames gets stamped with green checks and red flags while a 'frames checked N / total' counter runs; a red error pill appears then flips to a green '0 flickers' pass on the cue word.",
+      "sequence": ["f416: counter 0", "f422: red pill + first flags", "f435: 4,714 / 4,714", "f437: pill green"],
+      "duration_s": 0.7, "easing": "counter ease-in then fast (est.)",
+      "visual_requirements": "Frame thumbnails from the reel itself.",
+      "reproduction": "Remotion: interpolate counter; mark thumbnails i when counter passes i*total/n; pill colour swap at cue frame.",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-FOLDER-DROP-ATTACH", "name": "Folder shrinks into a chat composer as a path chip", "time_range": "15.97-16.17",
+      "description": "The 3D folder used as the story's container scales down and drops into the redrawn agent's input field, becoming a small 'keyframes/' chip; tool-call lines then read its files.",
+      "sequence": ["f479: folder over terminal", "f482: small folder icon in composer", "f485: chip with label"],
+      "duration_s": 0.2, "easing": "ease-in (est.)",
+      "visual_requirements": "Redrawn terminal/chat UI.",
+      "reproduction": "Remotion: shared-element tween from folder rect to chip rect (scale + translate), cross-fade folder art to chip at the end.",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-STAT-PILL-COUNTUP", "name": "Stat pill (icon + number) drum-rolls to its target and lands with a flash", "time_range": "0.43-2.17; 18.23-19.0",
+      "description": "Dark rounded pill with a leading icon (comment bubble or play triangle) and large tracked digits that drum-roll up; it lands on the spoken number. The 9M version has a gold stroke and a warm bloom + sparkles on landing; the comment version lands just below the round number spoken.",
+      "sequence": ["pop in showing 0", "digits roll with vertical blur", "land + flash"],
+      "duration_s": 0.4, "easing": "expo-out",
+      "visual_requirements": "Pill, icon, tabular digits.",
+      "reproduction": "Remotion: value = target*(1-2^(-10t)); per-digit roll with translateY + blur(px) from digit velocity; on land, glow opacity 1 -> 0 over 10f + particle burst.",
+      "measurements": {"size_px": "9M pill 586 px wide (54% W)", "position": "9M pill centre y 0.70 H; comment pill ~0.31 H", "colors": ["#F8E4A4 digits (median)"]},
+      "basis": "measured"
+    },
+    {
+      "id": "TRN-LOOP-BOOKEND", "name": "Reel opens on its own payoff and ends on the prompt that makes it", "time_range": "0-0.33; 19.73-20.97",
+      "description": "First frame is the 9M reel shown again at 17.5 s; the last beat types the topic of that reel into the tool, so the end hands back to the start for a seamless loop.",
+      "sequence": ["0.0: keyboard macro", "17.5: same macro", "20.4: prompt about the keyboard sent"],
+      "duration_s": 0, "easing": "-",
+      "visual_requirements": "-",
+      "reproduction": "Edit structure; reuse the same asset at start and payoff.",
+      "measurements": {},
+      "basis": "estimated (structure)"
+    }
+  ]
+}

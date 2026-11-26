@@ -1,0 +1,94 @@
+{
+  "code": "tgbafz03",
+  "title": "6-Bar Growth Chart Animation 2-Line Milestone Headline",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "six glowing ascending bars on a floor, with a two-line claim building word by word above them",
+    "purpose": "growth or 'fastest way' claim backed by an abstract rising chart",
+    "audience": "social viewers; product and business audiences",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "chart-story", "hook-opener"],
+    "tone": ["premium-luxury", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; bars centred on a horizon at ~60% H with a dark grey floor below; headline above the tallest bar; dashed target line at the top bar's height",
+    "palette_note": "pure black backdrop, charcoal floor; bars graded from warm white-peach at the base to cool grey at the top; white type",
+    "lighting": "bars appear lit from below, with a soft bloom where they meet the floor",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline > bars > dashed line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), regular line 1, bold line 2 (est.)",
+    "weights_scale": "~4% W both lines; weight change carries emphasis",
+    "placement": "centred above the chart",
+    "line_breaks": "2 lines: light setup / bold payoff",
+    "kinetic": ["word-by-word", "slide-in", "blur-in"],
+    "readability": "high; full line holds ~1.9 s"
+  },
+  "motion": {
+    "summary": "Six thin bars start packed together and fan out sideways while growing to their heights, with the floor sliding into place. Words of the headline rise into position one at a time on slightly staggered baselines, then the frame settles.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "glow-pulse"],
+    "easing": "long ease-out: most motion in the first 0.5 s, then a slow settle (diff and flow decay on strip)",
+    "timing": "bars fan out 0–0.8 s; words 0.5–2.3 s at ~0.2 s per word; hold 2.33–4.2 s (measured)",
+    "principles": "overlap: headline starts before bars finish; follow-through: words drift into baseline after landing",
+    "relationships": "bars spread from a shared centre, so they read as one group expanding"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "fast open, gentle build, held end"},
+  "camera_3d": {"moves": ["static"], "perspective": "front-on with a floor horizon", "parallax": "none", "lighting_materials": "satin bars with gradient emission"},
+  "graphics": ["bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof"],
+    "beats": [
+      {"t": 0.1, "role": "proof", "what": "bars burst open and grow"},
+      {"t": 2.1, "role": "hook", "what": "claim reads in full"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangles with gradient fills, X position and Y scale keyframes from a shared anchor; text animator with Y offset and opacity per word",
+    "remotion_approach": "flex row of divs; interpolate gap and height with Easing.out(Easing.exp); per-word translateY + opacity stagger; radial gradient at the floor for bloom",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Bars fan out from a bunch while growing",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.0, "t_end": 0.8,
+      "what": "The bars begin stacked tightly at the centre and spread to their spacing while extending to their heights.",
+      "why_it_works": "A combined horizontal and vertical expansion feels like an explosion of growth, livelier than bars rising in place.",
+      "sequence": ["bars clustered, short", "spacing opens outward from centre", "heights reach final values", "slow settle"],
+      "timing_easing": "~0.8 s, exponential ease-out (est.)",
+      "requirements": "4–8 bars with ascending values",
+      "suitable_for": "growth claims, stat openers",
+      "unsuitable_for": "precise charts with axes and labels",
+      "variations": "bars fan from the left edge; heights overshoot then settle",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Under-lit bars on a floor horizon",
+      "technique_tags": ["glow-pulse"],
+      "t_start": 0.0, "t_end": 4.2,
+      "what": "Bars use a vertical gradient that is brightest at the floor and dims upward, with a soft bloom on a dark floor plane.",
+      "why_it_works": "Turns a basic chart into an object on a stage, giving premium depth without 3D.",
+      "sequence": ["floor plane and horizon established", "bars appear with gradient and base glow"],
+      "timing_easing": "static styling",
+      "requirements": "dark scene",
+      "suitable_for": "premium stat cards, finance or product hero charts",
+      "unsuitable_for": "light themes",
+      "variations": "reflections on a glossy floor; glow tracks the tallest bar",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "elegant lighting on the bars and restrained type; the chart has no data meaning and the clip is brief",
+  "notable": false
+}

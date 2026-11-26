@@ -1,0 +1,71 @@
+{
+  "code": "9hjqtlmo",
+  "title": "Orbiting Text Animation with Jump Ramp Effect",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.93 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing ring with a title inside and a semicircular gradient arc below, drawn by a travelling dot, carrying two labels along its path",
+    "purpose": "one main idea with two supporting points arranged on an arc",
+    "audience": "explainer and tech creators",
+    "genre": ["2d-motion-graphics", "kinetic-typography"],
+    "use_case": ["title-card", "list-reveal"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "ring centred upper-middle; U-shaped arc below it, end dots at both rims; labels rotated along the arc's sides",
+    "palette_note": "black ground with a violet top-down glow; violet neon ring; arc gradient magenta to blue; magenta and blue end dots; white italic labels",
+    "lighting": "neon glow on the ring",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "ring title > arc labels"
+  },
+  "typography": {"present": true, "faces": "bold italic sans (est.)", "weights_scale": "title ~2.5% W; labels ~1.5% W", "placement": "title inside the ring; labels follow the arc tangent", "line_breaks": "one short line each", "kinetic": ["typewriter", "text-on-path"], "readability": "medium; labels small and rotated"},
+  "motion": {
+    "summary": "A big glowing ring shrinks down from frame-filling to its final size while its title types in. A dot drops in at the left and runs down and around a U-shaped ramp, drawing the arc behind it, with labels appearing along the path.",
+    "techniques": ["scale-burst", "path-draw-stroke", "glow-pulse"],
+    "easing": "ring shrink is a long ease-out; dot accelerates down the ramp and decelerates up the far side like gravity (est.)",
+    "timing": "ring shrink 0.4–1.3 s (strip peak ~0.9 s); title types 0.7–2.0 s; dot appears ~1.3 s; ramp draw 1.5–2.9 s (second peak ~2.2 s); labels ~1.9 and ~2.5 s; hold 1.8–4.97 s partially (measured)",
+    "principles": "physics-like ease on the ramp; overlap of ring settle and type-on",
+    "relationships": "the dot is the drawing head of the arc; labels are placed where the dot has passed"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one big settle, one ramp run, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "neon glow"},
+  "graphics": ["geometric-shapes", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "ring with main title"},
+      {"t": 2.9, "role": "explanation", "what": "both supporting labels on the arc"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse with scale keys and glow, arc shape with gradient stroke and Trim Paths, dot on the trim end, Path Text for labels",
+    "remotion_approach": "ring div scale interpolate; SVG arc with linearGradient stroke and dashoffset; dot via getPointAtLength; textPath labels",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Dot rides a U-shaped ramp drawing an arc of sub-points",
+      "technique_tags": ["path-draw-stroke", "text-on-path"],
+      "t_start": 1.3, "t_end": 2.9,
+      "what": "A dot drops onto one rim of a U-shaped path and runs down and up the other side like a skate ramp, drawing a gradient arc with labels set along it.",
+      "why_it_works": "Gravity-style easing makes a simple arc draw feel alive, and the U shape cradles the main title above it.",
+      "sequence": ["dot appears at left rim", "accelerates down the curve, arc drawing behind", "label appears on the left side", "decelerates up the right side", "end dot and label settle"],
+      "timing_easing": "~1.4 s; ease-in on descent, ease-out on ascent (est.)",
+      "requirements": "one arc path, 2 labels",
+      "suitable_for": "one idea plus two supporting points, cause/effect pairs",
+      "unsuitable_for": "more than 3 points",
+      "variations": "dot jumps off the far rim to a third label; full circle orbit",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "pleasant path physics; generic neon look, tiny rotated labels",
+  "notable": false
+}

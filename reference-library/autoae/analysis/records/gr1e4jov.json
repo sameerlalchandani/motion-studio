@@ -1,0 +1,89 @@
+{
+  "code": "gr1e4jov",
+  "title": "Efficient vs Complex Path Animation",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two parallel tracks of four nodes; a straight magenta line races node to node while a tangled white scribble line loops its way up the other track",
+    "purpose": "show a direct method beating a convoluted one to the same milestones",
+    "audience": "business, productivity and educational explainer viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["comparison", "process-steps"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; two vertical tracks at ~25% and ~75% W, four nodes each, bottom to top; tiny labels at the top",
+    "palette_note": "near-black ground; magenta glowing nodes and line for the efficient path; white/grey nodes and thin white line for the complex path",
+    "lighting": "soft bloom around nodes; reached nodes glow stronger",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "racing lines > nodes > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small regular sans (est.)",
+    "weights_scale": "labels ~2% W, cropped by top edge in portrait",
+    "placement": "top of each track",
+    "line_breaks": "one short label each",
+    "kinetic": ["static"],
+    "readability": "low; labels tiny and partially off-frame"
+  },
+  "motion": {
+    "summary": "Both lines start at the bottom node together. The magenta line draws straight up, each node it reaches pinging with a ring, and it tops out around 6.4 s; the white line wanders in loops and curls and only reaches the top node near 10 s.",
+    "techniques": ["path-draw-stroke", "glow-pulse"],
+    "easing": "straight line moves in near-linear segments with a brief pause per node; scribble draws at steady pen speed (est.)",
+    "timing": "start ~1.3 s; magenta reaches node 2 ~2.0 s, node 3 ~4.7 s, node 4 ~6.3 s; white reaches node 2 ~3.9 s, node 3 ~7.1 s, node 4 ~10.0 s (est. from sheet ticks; ring pings visible as diff spikes on strip)",
+    "principles": "contrast of path shape and arrival time carries the message; each arrival gets a ring ping",
+    "relationships": "same start, same milestones, different route; the lag between pings grows"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow, steady race with ping accents; ends on a short hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "geometric-shapes", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "both lines leave the start node"},
+      {"t": 6.3, "role": "comparison", "what": "direct path reaches the top first"},
+      {"t": 10.0, "role": "payoff", "what": "tangled path finally arrives"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two shape paths with Trim Paths end keyframed; scribble path hand-drawn with pen tool; ring pulse precomp triggered per node",
+    "remotion_approach": "SVG paths with strokeDashoffset driven by frame; pre-drawn scribble path whose length progress is mapped so node arrivals hit chosen frames (getPointAtLength for timing); ring pulses as scaling circles",
+    "assets_needed": "a hand-drawn scribble SVG path",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Straight vs scribble race between shared milestones",
+      "technique_tags": ["path-draw-stroke", "glow-pulse"],
+      "t_start": 1.3, "t_end": 10.0,
+      "what": "Two paths connect the same set of milestone nodes. One draws as a clean straight line, the other as a looping scribble, and each node pings when reached so the time gap is visible.",
+      "why_it_works": "Same start and same checkpoints isolate the one variable (route), and the growing gap between pings makes 'efficiency' measurable at a glance.",
+      "sequence": ["both lines leave node 1", "direct line hits node 2, ring ping", "scribble loops and arrives later", "gap widens at each node", "direct line finishes with a stronger glow; scribble arrives last"],
+      "timing_easing": "direct ~1.5 s per segment, scribble ~2.5–3 s per segment, roughly constant pen speed (est.)",
+      "requirements": "3–5 milestones, one pre-drawn messy path",
+      "suitable_for": "simple vs complicated method, focus vs distraction, roadmap comparisons",
+      "unsuitable_for": "outcomes that differ in destination, not route",
+      "variations": "horizontal tracks for landscape; counters show elapsed time at each node; scribble frays or breaks",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "elegant concept with a clear metaphor and nice bloom; labels are tiny and cropped in portrait and the pace drags for social",
+  "notable": false
+}

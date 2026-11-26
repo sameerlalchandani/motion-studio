@@ -1,0 +1,88 @@
+{
+  "code": "450wrueg",
+  "title": "Viral Text Transition Simple & Fluid Strategy",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a central label and three satellite labels, each visited by the camera along a small leaf-shaped connector, then all shown as a mini mind map",
+    "purpose": "introduce a brand or idea and its three key benefits",
+    "audience": "creator / SaaS social viewers",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal", "title-card"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "close-ups centre one label at a time; final wide has the hub label centre with satellites right, upper-left and lower-left, joined by small petal-shaped connectors",
+    "palette_note": "black ground; red-orange hub label and connector, cyan satellite label and connectors, white satellite labels; each with soft glow",
+    "lighting": "glow on type and petals",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "hub label > satellites > petal connectors"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Poppins-like) (est.)",
+    "weights_scale": "bold ~6% H in close-ups, ~2% H in the wide",
+    "placement": "one label centred per close-up",
+    "line_breaks": "1–2 words per label",
+    "kinetic": ["typewriter", "letter-stagger"],
+    "readability": "high in close-ups; small in the final wide"
+  },
+  "motion": {
+    "summary": "The hub label types on letter by letter, then a small petal shape shoots out and the camera follows it to the first satellite, which types on in its own colour. The camera returns to the hub, follows a second petal to the next satellite, and so on; finally it pulls back to show the whole map at once.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "camera pans ease-in-out; petals dart with ease-out (est.)",
+    "timing": "hub types 0.1–1.0 s; petal + pan 1.3–2.0 s; satellite 1 at 2.0 s; cut 2.7 s (measured); satellites 2–3 ~3.5–4.6 s; pull-out ~4.8–5.5 s; hold 5.5–7.5 s",
+    "principles": "lead/follow: the petal leads, the camera follows",
+    "relationships": "satellites take the colour of their connector; the hub stays the anchor for every move"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.33, "type": "element-carry-over", "duration": 0.6, "basis": "estimated", "note": "petal shape leads the pan to the next label"},
+      {"t": 4.8, "type": "zoom-through", "duration": 0.7, "basis": "estimated", "note": "pull-out to the full map"}
+    ],
+    "rhythm": "~1.2 s per label, then a long held wide"
+  },
+  "camera_3d": {"moves": ["pan", "pull-out", "follow"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["network-graph", "flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "hub label"},
+      {"t": 2.0, "role": "explanation", "what": "first benefit"},
+      {"t": 4.6, "role": "explanation", "what": "third benefit"},
+      {"t": 5.5, "role": "payoff", "what": "whole map visible"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp map with an animated null/camera moving between label positions, typewriter text animators, shape-layer petals with position keyframes",
+    "remotion_approach": "map coordinates in one SVG/div plane; camera transform interpolated between label keyframes; petal shapes translate along short paths; per-letter typewriter",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera follows a darting connector from hub to each satellite, then pulls out",
+      "technique_tags": ["element-carry-over", "pull-out"],
+      "t_start": 1.3, "t_end": 5.5,
+      "what": "A small shape shoots out from a hub label and the camera chases it to a satellite label; this repeats per satellite, and the closing pull-out shows the whole hub-and-spoke map.",
+      "why_it_works": "Each label gets full-screen focus, and the darting shape gives every pan a reason. The final wide pays off the spatial memory built during the tour.",
+      "sequence": ["hub types on", "connector darts out", "camera pans after it, satellite types on", "back to hub, next connector", "pull-out to full map"],
+      "timing_easing": "~0.6 s pans, ease-in-out; ~1.2 s per satellite (est.)",
+      "requirements": "hub + 2–5 short satellite labels",
+      "suitable_for": "brand + benefits intros, mind maps, concept breakdowns",
+      "unsuitable_for": "long labels or more than ~6 satellites",
+      "variations": "connectors as arrows or dotted lines; satellites as icons; camera rotates between satellites",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear spatial storytelling with a nice lead-follow camera; the final wide is too small to read and the glow is generic",
+  "notable": false
+}

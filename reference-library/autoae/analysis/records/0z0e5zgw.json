@@ -1,0 +1,89 @@
+{
+  "code": "0z0e5zgw",
+  "title": "3-Step Timeline Animation Highlighted Milestones with Text",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three glossy balls dropping one below the other on a dotted string, each bouncing to rest beside a label",
+    "purpose": "three-step vertical timeline or checklist",
+    "audience": "general explainer viewers",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["timeline", "process-steps", "list-reveal"],
+    "tone": ["playful", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; a vertical dotted line on the left third hangs from the top edge; balls and labels stack downward at even intervals",
+    "palette_note": "flat mid-grey gradient ground; orange-to-yellow glossy spheres; yellow labels with dark outline/bevel",
+    "lighting": "baked specular highlight and dark rim on spheres",
+    "depth": "layered-2.5d",
+    "texture": "glossy plastic",
+    "hierarchy": "balls > labels > string"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded display sans with bevel/outline (est.)",
+    "weights_scale": "labels ~5% W",
+    "placement": "right of each ball, vertically centred",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter"],
+    "readability": "medium; bevelled yellow on grey has weak contrast"
+  },
+  "motion": {
+    "summary": "A ball drops in on its string and bounces like a yo-yo until it settles, then its label types on. The next ball detaches from below the previous one and drops further down the same string, repeating the bounce.",
+    "techniques": ["physics-drop", "elastic-bounce", "stagger-cascade"],
+    "easing": "elastic spring with 4–6 decaying oscillations (measured as decaying flow peaks on the strip)",
+    "timing": "ball 1 drop 0.3–1.5 s; ball 2 1.8–3.0 s; ball 3 3.8–5.0 s (flow bursts at ~0.4, ~2.4, ~4.2 s, decaying over ~1.2 s); labels type ~0.5 s after each settle; hold 5.03–8.0 s",
+    "principles": "follow-through via elastic bounce; overlap: next ball emerges while the previous label is typing",
+    "relationships": "each ball spawns from the one above and stays tethered by the dotted string"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three equal drops ~2 s apart, then hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "baked glossy sphere shading"
+  },
+  "graphics": ["timeline", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "first milestone lands"},
+      {"t": 3.2, "role": "explanation", "what": "second milestone"},
+      {"t": 5.3, "role": "ending", "what": "third milestone, list complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) position keyframes with an elastic/bounce expression; dashed stroke from top to the ball; text typewriter",
+    "remotion_approach": "spring({damping: low, stiffness: high}) on translateY per ball with delay; SVG dashed line to the lowest ball; label char reveal",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Yo-yo drop: markers spring down a tether one by one",
+      "technique_tags": ["physics-drop", "elastic-bounce"],
+      "t_start": 0.3, "t_end": 5.0,
+      "what": "Each marker falls from the one above on a dotted tether and bounces on the string before settling, then its label appears.",
+      "why_it_works": "The bounce gives each step a little impact, and the tether visibly links steps into one sequence.",
+      "sequence": ["marker drops from the previous marker", "overshoots and bounces 4–6 times", "settles", "label types on"],
+      "timing_easing": "~1.2 s elastic settle per marker, ~2 s spacing (measured from strip peaks)",
+      "requirements": "short step labels; vertical space",
+      "suitable_for": "playful timelines, checklists, kids or casual explainers",
+      "unsuitable_for": "serious or premium tones",
+      "variations": "fewer bounces for a calmer read; horizontal tether with sideways swing",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "elastic physics is fine but glossy clip-art spheres, bevelled yellow text and flat grey ground look dated",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "8yz63ayc",
+  "title": "4-Image Reveal with Character Twist",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.00 s) + motion strip + motion CSV rows 0–0.93 s; no close-up",
+  "content": {
+    "subject": "four tilted image cards thrown into a pile, question marks popping around them, then a person cut-out with a circular face slot rises in front",
+    "purpose": "quick 'who is behind these?' setup that reveals a person after a burst of images",
+    "audience": "short-form social viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["hook-opener", "social-post"],
+    "tone": ["energetic", "playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; overlapping tilted cards centre, yellow question marks scattered around the edges, person cut-out bottom-centre in front",
+    "palette_note": "charcoal grid ground with specks; placeholder cards in loud blue/magenta/red/green stripes; bright yellow question marks; cut-out in natural colours",
+    "lighting": "flat; background blurs when the person enters",
+    "depth": "layered-2.5d",
+    "texture": "dust specks on the ground",
+    "hierarchy": "person > question marks > image pile"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none (placeholder labels only)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Cards fly in from depth one after another, each landing at a different tilt, while question marks pop around them. The pile then blurs back and a person cut-out rises up in front as the twist.",
+    "techniques": ["collage-pop", "scale-burst", "stagger-cascade", "ease-out-entrance"],
+    "easing": "snappy ease-out with stepped on-twos timing (measured: CSV diff alternates ~10–43 / ~0.1 every other frame from 0.13 s)",
+    "timing": "cards 0.1–0.8 s (~0.15 s apart); question marks 0.8–1.1 s; blur-back + person rise 1.3–1.7 s; hold to 2.03 s (est. from sheet + CSV)",
+    "principles": "overlap: cards land while the next is already flying; stepped timing for punch",
+    "relationships": "background pile defocuses as the foreground figure arrives (rack-focus-like)"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.3, "type": "blur-transition", "duration": 0.3, "basis": "estimated", "note": "pile blurs as the person enters; detector also flags an early cut near 0.2 s from the burst"}
+    ],
+    "rhythm": "very fast: one 2 s burst"
+  },
+  "camera_3d": {
+    "moves": ["rack-focus"],
+    "perspective": "2.5D with scale-from-depth",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "illustration-character", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "images burst in"},
+      {"t": 1.0, "role": "hook", "what": "question marks raise the question"},
+      {"t": 1.6, "role": "reveal", "what": "person rises as the answer"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D image layers scaling from far Z with rotation, question-mark PNGs with scale pops, Gaussian blur on a pile precomp, Posterize Time 15 fps",
+    "remotion_approach": "cards as divs with scale/rotate springs, staggered; CSS blur on the pile group; quantise frame to twos",
+    "assets_needed": "4 images, person cut-out, question-mark graphic",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Image burst + question marks, then the figure rises as the answer",
+      "technique_tags": ["collage-pop", "rack-focus", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 1.8,
+      "what": "A pile of images is thrown in, question marks pop around it, then the pile defocuses and a person rises in front, answering the visual question.",
+      "why_it_works": "The burst raises curiosity fast, the question marks name the feeling, and defocusing the pile hands all attention to the reveal.",
+      "sequence": ["cards fly from depth at alternating tilts", "question marks pop at the edges", "pile blurs back", "person rises from the bottom edge"],
+      "timing_easing": "~1.7 s total, snappy ease-out, stepped on twos (est. + CSV)",
+      "requirements": "3–5 images, one cut-out",
+      "suitable_for": "'who did this', 'guess the creator', mystery hooks",
+      "unsuitable_for": "calm or premium brand pieces",
+      "variations": "images are headlines; the figure is a product; silhouette first then colour",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic and well paced for a hook, but clip-art question marks and a cheap face-slot cut-out",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "ta7h57ed",
+  "title": "3D Cube Reveal with Logo & Particle Burst Text Effect",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a soft clay tile flips in, a logo disc rolls onto it, then the tile dissolves into grain leaving the logo and a tagline",
+    "purpose": "minimal logo reveal with tagline",
+    "audience": "brands, studios",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["minimal-editorial", "calm", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "tile centred; logo disc inside it lower-right, then centred alone with a line of text beneath",
+    "palette_note": "monochrome greys: dark vignette, bright centre, pale clay tile, mid-grey disc with white glyph, grey text",
+    "lighting": "top-left key, soft drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "noise grain during the dissolve",
+    "hierarchy": "logo > tagline > tile labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light grotesque (est.)",
+    "weights_scale": "tagline ~3.5% W light; tile labels ~1% W",
+    "placement": "centred under the logo",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "high for tagline"
+  },
+  "motion": {
+    "summary": "A tile flips in like a page turning over and settles, then a disc rolls in from the left edge and parks in its corner. The tile then breaks into grain and blows away while the disc glides to centre and a tagline fades up through the noise.",
+    "techniques": ["card-flip", "particle-burst", "ease-out-entrance"],
+    "easing": "flip ease-out (strip spike 0–0.3 s); dissolve slow and linear-ish 2.3–3.9 s (est.)",
+    "timing": "flip 0.0–0.35 s; disc roll 0.8–1.4 s; dissolve 2.2–3.9 s; disc to centre 2.4–3.0 s; tagline 3.4–4.0 s; hold 4.03–6.0 s (measured hold, rest estimated)",
+    "principles": "overlap: the disc moves while the tile dissolves",
+    "relationships": "the container disappears and the logo inherits its place"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.3, "type": "other:grain-dissolve", "duration": 1.6, "basis": "estimated", "note": "tile turns to noise and disperses"}
+    ],
+    "rhythm": "quick entry, calm assembly, slow dissolve, short hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat with one 3D flip",
+    "parallax": "none",
+    "lighting_materials": "soft clay bevel"
+  },
+  "graphics": ["logo", "ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "logo parked on tile"},
+      {"t": 3.0, "role": "reveal", "what": "tile dissolves, logo centres"},
+      {"t": 4.0, "role": "ending", "what": "tagline set"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer flip, CC Pixel Polly or noise-displace dissolve on the tile, bevel/shadow styles",
+    "remotion_approach": "CSS 3D flip; dissolve via an SVG turbulence filter animating threshold plus opacity; disc rotate + translate",
+    "assets_needed": "logo glyph",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Container dissolves to grain, logo inherits the stage",
+      "technique_tags": ["particle-burst", "other:grain-dissolve"],
+      "t_start": 2.2, "t_end": 4.0,
+      "what": "The tile holding the logo breaks into a field of fine noise that spreads and fades, while the logo glides to centre and a tagline condenses beneath.",
+      "why_it_works": "Grain dissolve feels soft and material rather than digital-shattery, fitting a minimal monochrome brand.",
+      "sequence": ["logo sits in a container", "container surface turns grainy", "grain spreads outward and thins", "logo moves to centre", "tagline fades up"],
+      "timing_easing": "~1.6 s dissolve, ~0.6 s logo move ease-in-out (est.)",
+      "requirements": "logo plus a container shape",
+      "suitable_for": "calm idents, product intros",
+      "unsuitable_for": "high-energy edits",
+      "variations": "dissolve upward like sand; reverse it to assemble the container",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained monochrome and soft dissolve feel considered; the grain field looks a bit muddy mid-transition",
+  "notable": false
+}

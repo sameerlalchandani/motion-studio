@@ -1,0 +1,108 @@
+{
+  "code": "oqzmtwtt",
+  "title": "SaaS Style AI Tool Selection UI Animation",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.90 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a plus button grows into a prompt bar, which becomes a 'select your platform' card of four tool tiles; a cursor picks one and presses Select",
+    "purpose": "demo a tool-picker step in an AI product, as a loopable UI sequence",
+    "audience": "AI tool buyers, SaaS demos",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough", "tech-ai-explainer"],
+    "use_case": ["app-demo", "feature-showcase", "process-steps"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred circle button, then a full-width input bar, then a narrow centred card with a 2x2 tile grid and a pill button; later the card fills the frame in perspective",
+    "palette_note": "deep navy-black; thin grey outlines with a red-to-violet gradient edge glow; multicolour tool marks (sample content); teal-blue gradient button",
+    "lighting": "edge glows only",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "selected tile > Select button > card title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans light (est.)",
+    "weights_scale": "prompt ~3% H light; card titles tiny",
+    "placement": "inside UI",
+    "line_breaks": "single lines",
+    "kinetic": ["typewriter"],
+    "readability": "prompt medium; card labels low"
+  },
+  "motion": {
+    "summary": "A small plus button stretches into a wide prompt bar that types a request while the frame slides along it, then the cursor taps the plus and the bar collapses into a tall card. Tiles fill the card one by one, the card tilts toward the viewer in perspective and the cursor hovers, highlights and selects a tile, presses the button, and the sequence returns to the plus button.",
+    "techniques": ["shape-morph", "cursor-click-sim", "stagger-cascade", "glow-pulse"],
+    "easing": "smooth ease-in-out on morphs and the 3D tilt (est.)",
+    "timing": "button to bar 0.3–0.9 s; typing 0.9–3.0 s; holds 0.83–1.33 and 6.07–7.77 s (measured); click + bar to card ~3.4–4.3 s; tiles 4.6–6.0 s; tilt-in 7.8–8.4 s (flow peak ~8.1 s); hover/click 8.6–10.1 s (peak ~9.9 s); Select press ~11.2 s (peak ~11.3 s); back to plus ~12.2 s; hold 12.17–12.93 s",
+    "principles": "anticipation: hover glow before each click",
+    "relationships": "each UI state morphs from the previous one; cursor is the only actor"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.6, "type": "morph", "duration": 0.7, "basis": "estimated", "note": "input bar collapses into the selection card"},
+      {"t": 12.0, "type": "morph", "duration": 0.3, "basis": "estimated", "note": "returns to the plus button: loop point"}
+    ],
+    "rhythm": "slow, demo-paced, three peaks for the three interactions"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "dolly-3d"],
+    "perspective": "card tilts in perspective (keystoned) during the close-up",
+    "parallax": "none",
+    "lighting_materials": "outline glows"
+  },
+  "graphics": ["ui-cards", "search-bar", "icons", "other:cursor"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff", "loop"],
+    "beats": [
+      {"t": 2.6, "role": "setup", "what": "prompt typed"},
+      {"t": 6.0, "role": "explanation", "what": "tool options shown"},
+      {"t": 11.2, "role": "payoff", "what": "selection confirmed"},
+      {"t": 12.5, "role": "loop", "what": "back to the start button"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rect shape morphs between states, 3D layer card with camera, cursor precomp with click scale, gradient stroke glows",
+    "remotion_approach": "one div whose width/height/radius interpolate between states; card with perspective rotateX/Y; tiles spring stagger; cursor sprite on a keyframed path",
+    "assets_needed": "tool icons (use generic), cursor",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "One container morphs through every UI state",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 0.3, "t_end": 6.0,
+      "what": "A circular button stretches into an input bar, and the bar later folds into a tall selection card, so the UI never cuts: it is always the same outlined shape changing size and radius.",
+      "why_it_works": "Continuity makes the flow feel like one product, and it reads as smooth app transitions.",
+      "sequence": ["circle button", "width grows to a bar", "content types", "bar shrinks width, grows height into a card", "content fills"],
+      "timing_easing": "each morph ~0.6-0.8 s ease-in-out (est.)",
+      "requirements": "consistent outline style",
+      "suitable_for": "app flows, onboarding, step demos",
+      "unsuitable_for": "unrelated scenes",
+      "variations": "card morphs into a toast confirmation at the end",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Card tilts toward camera for the selection close-up",
+      "technique_tags": ["dolly-3d", "cursor-click-sim"],
+      "t_start": 7.8, "t_end": 11.3,
+      "what": "The flat card swings into a keystoned perspective and scales up so the tile grid fills the frame while the cursor hovers and clicks.",
+      "why_it_works": "Moving into 3D for the key moment separates it from the setup and makes tiny UI readable.",
+      "sequence": ["card flat, small", "tilts and scales up", "hover highlight on a tile", "click", "Select press"],
+      "timing_easing": "tilt ~0.6 s ease-in-out (est.)",
+      "requirements": "card UI",
+      "suitable_for": "pick/choose moments, pricing selection",
+      "unsuitable_for": "dense data tables",
+      "variations": "tilt follows the cursor position",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "coherent morph-based flow and tidy outline style; slow, tiny labels and sample third-party marks hold it back",
+  "notable": false
+}

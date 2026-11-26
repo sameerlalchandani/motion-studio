@@ -1,0 +1,108 @@
+{
+  "code": "2drye1v5",
+  "title": "4-Point Glitch Animation with Greek Statue Highlights Retro Futuristic Visual Hook",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "classical bust rising from clouds in front of a red disc, eye-bar over the face, four short text points, a pan across to ruins, and a closing giant word set behind the bust",
+    "purpose": "moody 'stoic / dark motivation' hook card with four points and a one-word punchline",
+    "audience": "motivation / philosophy short-form audiences",
+    "genre": ["social-creator", "kinetic-typography", "cinematic-narrative"],
+    "use_case": ["hook-opener", "list-reveal", "title-card"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; red disc and bust centre then offset left; text block right; mid-clip a white sky panel with ruins on the left; final: huge caps word across the frame with the bust overlapping its middle",
+    "palette_note": "black ground, deep textured red disc and eye-bar, cool white stone and cloud, amber outlined text, then red text on white, final heavy white caps",
+    "lighting": "low cloud bank lit from above; stone has soft key light",
+    "depth": "layered-2.5d",
+    "texture": "grain/speckle on the red disc, cloud footage, film specks",
+    "hierarchy": "final word > bust > points"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light geometric sans for points (outlined/amber); ultra-bold condensed grotesk caps for the final word (est.)",
+    "weights_scale": "points ~5% W; final word ~22% W, bleeding to the frame edges",
+    "placement": "points stair-stepped right of the bust; final word centred upper half",
+    "line_breaks": "1 short point per line, offset in a stair",
+    "kinetic": ["typewriter", "outline-to-fill", "scale-pop"],
+    "readability": "medium for points (thin, outlined); very high for the final word"
+  },
+  "motion": {
+    "summary": "A red disc grows over clouds and a stone bust rises into it, then an eye-bar slaps across the face as the camera slides right to make room for typed points. The frame pans to a white sky with ruins for two more points, and finally cuts to a giant word with the bust in front of it.",
+    "techniques": ["ease-out-entrance", "parallax-layers", "mask-reveal", "scale-burst"],
+    "easing": "slow ease-out rises; pans are smooth ease-in-out (est.)",
+    "timing": "disc 0.1–0.8 s; bust rises 0.9–1.8 s; eye-bar + pan right ~2.2–2.7 s; points 1–2 type 2.6–4.0 s; pan to white panel ~4.0–5.0 s (flow peak ~4.6 s); points 3–4 ~5.0–5.4 s; move to final ~5.8–6.3 s with a cut at ~6.1 s (detector); hold 6.93–10.0 s (measured)",
+    "principles": "anticipation: slow rise before the eye-bar snap; overlap between pan and typing",
+    "relationships": "clouds, bust and disc move at different rates during pans (parallax); final word sits behind the bust (depth sandwich)"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 4.0, "type": "push-slide", "duration": 1.0, "basis": "estimated", "note": "lateral pan reveals a white sky panel"},
+      {"t": 6.1, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "detector cut into the final word frame"}
+    ],
+    "rhythm": "slow build, two pans, a hard punchline, long hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "2.5D layered",
+    "parallax": "clouds vs bust vs disc",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "geometric-shapes", "video-footage-frames"],
+  "audio": {"present": true, "notes": "not listened; the hard cut to the final word likely hits a beat"},
+  "story": {
+    "structure": ["hook", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.3, "role": "hook", "what": "bust rises into the red disc"},
+      {"t": 3.0, "role": "explanation", "what": "points 1–2"},
+      {"t": 5.3, "role": "explanation", "what": "points 3–4 over ruins"},
+      {"t": 6.2, "role": "payoff", "what": "one huge word behind the bust"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) stock cloud footage, statue PNG, circle with grain fractal noise, rectangle eye-bar, null-driven camera pans, text behind subject via layer order",
+    "remotion_approach": "layers in a translateX container with per-layer speed factors; eye-bar as a div scaleX from 0; final word z-index below the bust cut-out",
+    "assets_needed": "statue cut-out, cloud footage, ruins image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Giant word sandwiched behind the subject",
+      "technique_tags": ["scale-pop", "other:depth-sandwich"],
+      "t_start": 6.1, "t_end": 6.9,
+      "what": "A single ultra-bold word spans the frame, and the subject cut-out sits in front of it, covering the middle letters.",
+      "why_it_works": "The word stays readable from the visible letters while the overlap makes the type feel like part of the scene, not a caption.",
+      "sequence": ["cut or push into the final framing", "word scales in behind the subject", "subject overlaps the middle letters", "hold"],
+      "timing_easing": "~0.5 s scale-in, ease-out (est.)",
+      "requirements": "a clean cut-out, a short word in heavy caps",
+      "suitable_for": "punchlines, one-word themes, posters",
+      "unsuitable_for": "long words that become unreadable when covered",
+      "variations": "word slides in from the side; word in outline only; two-line stack",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Eye-bar slap on a classical bust",
+      "technique_tags": ["mask-reveal"],
+      "t_start": 2.2, "t_end": 2.7,
+      "what": "A flat red rectangle snaps across the eyes of a stone bust, echoing the red disc behind it.",
+      "why_it_works": "A single graphic gesture turns a stock statue into an anonymous, provocative icon and ties the colour scheme together.",
+      "sequence": ["bust settled", "bar wipes on left to right", "camera begins its pan"],
+      "timing_easing": "~0.2 s, hard ease-out (est.)",
+      "requirements": "a face cut-out, one accent colour",
+      "suitable_for": "edgy hooks, anonymity themes, mood boards",
+      "unsuitable_for": "real-person content where censoring reads as accusation",
+      "variations": "glitch-displaced bar; text inside the bar",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong poster-like final frame and coherent red/stone palette; thin outlined points are weak and the 'glitch' in the title barely shows",
+  "notable": false
+}

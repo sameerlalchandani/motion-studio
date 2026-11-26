@@ -1,0 +1,90 @@
+{
+  "code": "djxn43qg",
+  "title": "Blue-Purple Glow with Yellow Text Highlight",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a gradient disc grows, a white centre punches out of it to make a glowing ring badge, a short word pops inside, swaps to another word, then the badge flies off to the right",
+    "purpose": "short word or tag sting",
+    "audience": "social creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred ring badge ~25% H with text inside",
+    "palette_note": "near-black; violet-to-sky-blue gradient ring with soft glow; white inner disc; warm gradient text; ring hue shifts to cyan-blue on exit",
+    "lighting": "outer glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "word > ring"
+  },
+  "typography": {
+    "present": true,
+    "faces": "chunky display sans with gradient fill and slight 3D shadow (est.)",
+    "weights_scale": "~3% H",
+    "placement": "centred in disc",
+    "line_breaks": "one short line",
+    "kinetic": ["scale-pop", "swap-replace"],
+    "readability": "medium; small inside the badge"
+  },
+  "motion": {
+    "summary": "A gradient disc scale-pops, then a white disc grows from a dot at its centre, leaving a thick ring. A word pops in, holds, then is replaced by a second word as the ring rotates its gradient; finally the badge accelerates off to the right with motion blur.",
+    "techniques": ["scale-burst", "reveal-by-shape-wipe", "trail-motion-blur"],
+    "easing": "pop with overshoot; inner disc grows ease-out; exit ease-in (est.)",
+    "timing": "disc pop 0.0–0.3 s; inner disc 0.37–0.7 s; word ~0.8 s; hold 0.87–1.97 s (measured); swap + exit 2.0–2.8 s (flow peak ~2.4 s); empty by 2.8 s",
+    "principles": "anticipation: the dot at the centre before the punch-out",
+    "relationships": "inner disc grows from the centre of the outer, making a ring by subtraction"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "badge flies off right"}
+    ],
+    "rhythm": "pop, hold, swap-and-go"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["emphasis"],
+    "beats": [
+      {"t": 0.8, "role": "emphasis", "what": "word appears"},
+      {"t": 2.3, "role": "ending", "what": "badge exits"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two circle shape layers with scale keys; gradient fill with angle animation; text swap on a cut",
+    "remotion_approach": "outer div with conic/linear gradient and spring scale; inner white circle scale 0→0.8; text Sequence swap; translateX exit with CSS blur",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Ring badge made by punching a disc out of a disc, then word swap",
+      "technique_tags": ["scale-burst", "reveal-by-shape-wipe", "swap-replace"],
+      "t_start": 0.0, "t_end": 2.8,
+      "what": "A coloured disc pops up, a white disc grows out of a dot at its centre to turn it into a ring, a word pops inside, swaps once, and the whole badge flies away.",
+      "why_it_works": "The punch-out is a satisfying two-step build that frames the word; the swap gives a mini punchline.",
+      "sequence": ["gradient disc pops", "dot appears at centre", "white disc grows to make a ring", "word pops in", "word swaps", "badge exits sideways"],
+      "timing_easing": "~0.3 s per step; exit ~0.5 s ease-in (est.)",
+      "requirements": "two short words",
+      "suitable_for": "tags, reactions, quick transitions",
+      "unsuitable_for": "long phrases",
+      "variations": "ring rotates continuously; badge splits in two on exit",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean shape build, but the gradient-glow badge and blurry gradient text feel generic",
+  "notable": false
+}

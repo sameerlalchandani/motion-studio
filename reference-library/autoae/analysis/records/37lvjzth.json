@@ -1,0 +1,73 @@
+{
+  "code": "37lvjzth",
+  "title": "Retro Red-Tinted Image with Text Reveal",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.57 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame red-tinted footage that shrinks to a small card, with three text lines emphasised one by one",
+    "purpose": "short three-point caption over a moody clip",
+    "audience": "creator and commentary viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["list-reveal", "title-card"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card shrinks from full-bleed to ~20% W at centre; three centred lines inside it",
+    "palette_note": "charcoal grid ground with dust; footage tinted deep red; small yellow type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "dust, faint grid",
+    "hierarchy": "active line > other lines > card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light-to-regular geometric sans (est.)",
+    "weights_scale": "~2–3% H; active line scales up ~1.3x",
+    "placement": "centred over the card",
+    "line_breaks": "three short lines",
+    "kinetic": ["scale-pop", "kinetic-stack"],
+    "readability": "low: small type over busy red footage"
+  },
+  "motion": {
+    "summary": "A red-tinted full-frame clip shrinks in stepped jumps into a small card at centre. Three lines then appear one after another, each enlarging while active and shrinking back as the next takes focus.",
+    "techniques": ["stagger-cascade", "other:stop-motion-stepping", "other:active-line-scale"],
+    "easing": "stepped on twos (est.)",
+    "timing": "shrink 0.1–1.6 s; line 1 ~1.8 s, line 2 ~2.2 s, line 3 ~2.6 s; emphasis cycles to ~5.6 s (est.)",
+    "principles": "none notable",
+    "relationships": "only one line is emphasised at a time"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.3, "type": "element-carry-over", "duration": 1.3, "basis": "estimated", "note": "full-frame clip becomes the card; detector logs false cuts"}], "rhythm": "even, pulse-like line emphasis (possibly on audio beats; not listened)"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": true, "notes": "not listened; evenly spaced line pops could be timed to beats"},
+  "story": {"structure": ["setup", "explanation"], "beats": [{"t": 0.5, "role": "setup", "what": "clip shrinks to card"}, {"t": 2.2, "role": "explanation", "what": "three points emphasised in turn"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) footage with Tint/Fill red, scale keyframes, Posterize Time, text lines with scale keyed per line",
+    "remotion_approach": "Video with CSS filter sepia+hue-rotate or overlay red multiply; lines mapped with active index from frame; scale interpolate",
+    "assets_needed": "one clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Three-line stack with a moving active-line scale",
+      "technique_tags": ["kinetic-stack", "scale-pop"],
+      "t_start": 1.8, "t_end": 5.6,
+      "what": "Three centred lines sit stacked; whichever is 'current' scales up and the others settle back, stepping through the list.",
+      "why_it_works": "Lets narration point at each line in turn without moving the layout.",
+      "sequence": ["line 1 appears large", "line 2 appears, takes the large size", "line 3 appears, takes the large size", "focus continues to cycle"],
+      "timing_easing": "~0.4 s per step, stepped (est.)",
+      "requirements": "three short lines",
+      "suitable_for": "three-part claims, ingredients, rules",
+      "unsuitable_for": "long lines",
+      "variations": "highlight colour instead of scale; karaoke underline",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "moody tint is nice but the type is tiny and hard to read on the footage",
+  "notable": false
+}

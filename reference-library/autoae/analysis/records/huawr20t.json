@@ -1,0 +1,88 @@
+{
+  "code": "huawr20t",
+  "title": "Video Editor Intro Pt.1 · Tagline Portfolio Board",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "italic serif words swapped inside a small grey label box framed by dotted layout guides, then a typed tagline with footage thumbnails popping around it into a collage, then a new typed word",
+    "purpose": "editor/creative intro: what I make, then the work",
+    "audience": "video editors, freelancers, studios",
+    "genre": ["personal-intro-portfolio", "kinetic-typography"],
+    "use_case": ["intro", "title-card", "feature-showcase"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; small label box dead centre on a crosshair of dotted guides; later a centred condensed serif line with thumbnails clustering above and around it",
+    "palette_note": "white ground, thin grey dotted guides, light grey label fill, one mustard-yellow highlight box at the start, black type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "dotted construction lines",
+    "hierarchy": "label word > guides > thumbnails"
+  },
+  "typography": {
+    "present": true,
+    "faces": "italic transitional serif for labels; condensed serif display for tagline (est.)",
+    "weights_scale": "labels ~3% W; tagline ~6% W; final word ~8% W",
+    "placement": "centred",
+    "line_breaks": "single words/phrases",
+    "kinetic": ["swap-replace", "highlight-box", "typewriter"],
+    "readability": "medium; small labels, each held ~0.7 s"
+  },
+  "motion": {
+    "summary": "A yellow highlight box wipes over the brand name, then dotted guides draw a crosshair and the centre label box swaps through a list of words, resizing to fit each. Next a tagline types with a cursor, footage thumbnails pop in one by one around it into a loose collage, and the frame clears for a new word to type.",
+    "techniques": ["stagger-cascade", "collage-pop", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "snappy swaps and pops (regular sharp spikes on strip); guide lines ease-out (est.)",
+    "timing": "highlight 0.4–0.7 s; label swaps every ~0.7 s 1.0–4.4 s; tagline types 4.4–4.9 s; thumbnails pop ~5.1–7.6 s at ~0.35 s intervals; clear and new word 8.0–10.4 s (holds measured at 3.23–4.4, 5.03–6.47, 9.53–10.43)",
+    "principles": "staging: guides frame the one changing word; rhythmic stagger on thumbnails",
+    "relationships": "label box width follows its word; thumbnails cluster around the tagline without covering it at first"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 4.3, "type": "dissolve-crossfade", "duration": 0.2, "basis": "estimated", "note": "guides clear for tagline"}], "rhythm": "metronomic word swaps, then pop-pop collage build, calm end"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "photo-frames", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup", "proof", "ending"], "beats": [{"t": 0.67, "role": "hook", "what": "highlight on name"}, {"t": 2.1, "role": "setup", "what": "word list swaps"}, {"t": 6.93, "role": "proof", "what": "work collage"}, {"t": 10.4, "role": "ending", "what": "final word"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) text layer with sourceText keyframes and a box sized by sourceRectAtTime, dashed shape-layer guides with trim paths, footage precomps with scale pops",
+    "remotion_approach": "array of words indexed by frame; box width from measured text; SVG dashed lines with dashoffset draw; thumbnails with staggered spring scale at preset positions",
+    "assets_needed": "6–8 thumbnails or clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Word swaps inside a label box on layout guides",
+      "technique_tags": ["swap-replace", "highlight-box", "path-draw-stroke"],
+      "t_start": 1.0, "t_end": 4.4,
+      "what": "Dotted guides form a crosshair and a small grey label box at their intersection cycles through words, resizing to each, like a design file being edited.",
+      "why_it_works": "Construction-line framing signals craft and precision; one fixed slot lets the viewer read a list fast.",
+      "sequence": ["guides draw across", "label box appears at intersection", "word swaps every ~0.7 s, box resizes", "lands on name"],
+      "timing_easing": "~0.7 s per word, instant swap with quick resize (est.)",
+      "requirements": "4–6 single words",
+      "suitable_for": "designer/editor intros, service lists",
+      "unsuitable_for": "long phrases",
+      "variations": "guides shift position per word; box colour changes per word",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Thumbnails pop around a typed tagline into a loose collage",
+      "technique_tags": ["collage-pop", "stagger-cascade"],
+      "t_start": 5.1, "t_end": 7.6,
+      "what": "After a tagline types, small work thumbnails pop in one at a time at overlapping positions around and over it, building a messy board.",
+      "why_it_works": "Shows volume of work quickly and gives a tactile moodboard feel.",
+      "sequence": ["tagline typed", "thumb 1 pops above right", "thumbs 2–6 pop at intervals", "collage overlaps the tagline"],
+      "timing_easing": "~0.35 s apart, quick scale pop (est. from strip spikes)",
+      "requirements": "6+ thumbnails",
+      "suitable_for": "portfolio intros, reel openers",
+      "unsuitable_for": "single-product focus",
+      "variations": "thumbnails play video; collage clears by flying to a grid",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful editorial serif and construction-line idea; small scale and empty white make it feel sparse",
+  "notable": false
+}

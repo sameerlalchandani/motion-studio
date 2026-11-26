@@ -1,0 +1,107 @@
+{
+  "code": "t70oxcpm",
+  "title": "0X100x Style Investment Strategy Growth Comparison",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a faceless figure in front of a wall of trading-dashboard cards; one card's chart draws, then ink blobs clear the wall and a two-line statement decodes letter by letter",
+    "purpose": "contrast two investing mindsets with a punchy closing line",
+    "audience": "retail investors on short-form",
+    "genre": ["business-finance", "kinetic-typography"],
+    "use_case": ["hook-opener", "comparison", "testimonial-quote"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; figure bottom-centre on a horizon floor; grid of blurred dashboard cards behind; later two-line text upper-left on clean navy",
+    "palette_note": "deep navy ground and floor, desaturated slate cards with blue line charts, one cobalt highlight dot; white text; violet rim glow on the figure",
+    "lighting": "soft violet rim on the figure, dim screen glow",
+    "depth": "layered-2.5d",
+    "texture": "subtle floor noise",
+    "hierarchy": "statement > figure > card wall"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed neutral sans (Oswald/Bebas-light-like) (est.)",
+    "weights_scale": "regular, ~9% W, two lines",
+    "placement": "upper-left, ragged right",
+    "line_breaks": "2 lines, contrast word on line 2",
+    "kinetic": ["scramble-decode", "swap-replace"],
+    "readability": "high once resolved, ~1.5 s per line"
+  },
+  "motion": {
+    "summary": "The camera settles on a figure before a softly blurred wall of finance dashboards while one card in front draws its rising line. Dark ink blobs then splash across and wipe the wall away, and short lines resolve letter by letter in random order before the figure rises out of frame.",
+    "techniques": ["path-draw-stroke", "liquid-blob", "other:random-letter-reveal"],
+    "easing": "soft ease-out on the opening settle; organic blob wipe; quick ease-in exit (est.)",
+    "timing": "settle 0.0–0.6 s; card line draws 1.5–3.7 s; blob wipe 4.0–4.7 s (diff spike ~4.0 s); holds 5.17–5.67 and 6.47–7.3 s (measured); letters resolve ~4.7–5.3 and ~5.8–6.9 s; figure exits up 7.4–8.0 s (flow peak ~7.6 s)",
+    "principles": "staging: busy context is blurred so the figure stays readable; clean slate for the statement",
+    "relationships": "letters appear in scattered order rather than left-to-right"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.0, "type": "ink-liquid", "duration": 0.7, "basis": "estimated", "note": "dark blobs splash in and clear the dashboard wall"},
+      {"t": 7.4, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "figure and text lift out of frame"}
+    ],
+    "rhythm": "slow build, one wipe, two text beats, quick exit"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "2.5D with a floor plane",
+    "parallax": "slight between card wall and figure",
+    "lighting_materials": "glassy figure with violet rim"
+  },
+  "graphics": ["illustration-character", "ui-cards", "line-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 1.5, "role": "setup", "what": "chart line draws in front of the dashboard wall"},
+      {"t": 4.8, "role": "comparison", "what": "first line of the statement"},
+      {"t": 6.4, "role": "payoff", "what": "contrast word lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-comp card wall with camera blur, trim-path chart, liquid/blob matte transition, text animator with randomised opacity order",
+    "remotion_approach": "grid of card divs with CSS blur, SVG path dashoffset, SVG blob mask animating scale, per-letter opacity with seeded random order",
+    "assets_needed": "dashboard card UI art",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Random-order letter resolve on a clean slate",
+      "technique_tags": ["scramble-decode", "other:random-letter-reveal"],
+      "t_start": 4.7, "t_end": 7.0,
+      "what": "After a busy scene is wiped clean, each word appears with its letters popping in scattered order rather than left to right, settling into a two-line statement.",
+      "why_it_works": "The random order slows reading just enough to build anticipation for the final word; the empty background makes it unmissable.",
+      "sequence": ["background clears", "line 1 letters appear in random order", "line 1 holds", "line 2 letters resolve, contrast word last"],
+      "timing_easing": "~0.6–1.0 s per line, opacity steps (est.)",
+      "requirements": "short words, condensed display face",
+      "suitable_for": "contrasts, mottos, punchlines",
+      "unsuitable_for": "long sentences",
+      "variations": "letters flicker through glyphs; final word in accent colour",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Ink blobs splash to clear a busy backdrop",
+      "technique_tags": ["liquid-blob"],
+      "t_start": 4.0, "t_end": 4.7,
+      "what": "Dark organic blobs grow from several points and merge, wiping a detailed background to a flat colour while the foreground subject stays.",
+      "why_it_works": "A soft, organic way to declutter that keeps the subject continuous.",
+      "sequence": ["blobs spawn at edges", "they grow and merge", "background fully covered"],
+      "timing_easing": "~0.7 s, ease-out (est.)",
+      "requirements": "a blob matte; subject on its own layer",
+      "suitable_for": "moving from context to statement",
+      "unsuitable_for": "crisp geometric brands",
+      "variations": "blobs in accent colour; reverse to reveal",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice depth-blurred context and a decent text reveal; figure and dashboard art are stock",
+  "notable": false
+}

@@ -1,0 +1,110 @@
+{
+  "code": "4jituut3",
+  "title": "Problem-Solution Storyboard Animation 5 Animated Comparison Cards",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.33 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five square cards linked by dashed connector lines; the camera travels card to card, and one card peels off like a sticker to reveal the next",
+    "purpose": "step-through of a sequence of images or logos (storyboard / process)",
+    "audience": "designers and brands showing iterations or steps",
+    "genre": ["2d-motion-graphics", "personal-intro-portfolio"],
+    "use_case": ["process-steps", "comparison", "feature-showcase"],
+    "tone": ["energetic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one card centred at a time; dashed lines leave card edges toward neighbours off-frame",
+    "palette_note": "near-black ground, beige dashed connectors, each card a different saturated fill (violet, blue, black, green, orange)",
+    "lighting": "flat; motion blur on travel",
+    "depth": "layered-2.5d",
+    "texture": "motion blur, slight pixel smear on fast moves",
+    "hierarchy": "current card > connector lines"
+  },
+  "typography": {
+    "present": false,
+    "faces": "type only inside the placeholder cards",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The camera rests on a card, then whips along a dashed connector with heavy motion blur and tilts into the next card in perspective. Later it slides horizontally along a dashed line to a dark card, and a green card peels away from its corner like a sticker to reveal the final orange card.",
+    "techniques": ["trail-motion-blur", "path-draw-stroke", "other:sticker-peel"],
+    "easing": "strong ease-in-out travel with blur; peel quick ease-in (est.)",
+    "timing": "hold 0.0–0.9 s; travel to card 2 1.0–1.6 s (cut 1.0 s, flow peak ~1.3 s); travel to card 3 2.0–2.5 s (cut 2.27 s); hold 2.7–3.57 s; card 4 arrives ~3.7–4.1 s (cut 4.0 s); peel 4.3–4.7 s; hold to 5.37 s (cuts/holds measured)",
+    "principles": "anticipation: each hold primes the next whip; follow-through via perspective settle",
+    "relationships": "connector lines give each move a visible path, so the camera seems to follow wires"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.0, "type": "whip-pan", "duration": 0.5, "basis": "estimated", "note": "diagonal along a dashed connector"},
+      {"t": 2.27, "type": "whip-pan", "duration": 0.4, "basis": "estimated"},
+      {"t": 4.0, "type": "push-slide", "duration": 0.3, "basis": "estimated"},
+      {"t": 4.4, "type": "page-flip", "duration": 0.3, "basis": "estimated", "note": "sticker peel to the last card"}
+    ],
+    "rhythm": "hold, whip, hold, whip; final peel as a different accent"
+  },
+  "camera_3d": {
+    "moves": ["pan", "dolly-3d", "tilt"],
+    "perspective": "cards in 3D space with perspective on travel",
+    "parallax": "connector lines vs cards",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "flow-diagram", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "first card"},
+      {"t": 1.6, "role": "explanation", "what": "travel to card 2"},
+      {"t": 2.8, "role": "explanation", "what": "card 3"},
+      {"t": 4.7, "role": "payoff", "what": "peel reveals the final card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layers placed on a board with dashed stroke shape layers, camera keyframed between them with motion blur, CC Page Turn for the peel",
+    "remotion_approach": "board div of cards and SVG dashed lines; camera = board transform interpolated between card coordinates with blur on velocity; peel via a rotated clip-path fold with a gradient underside",
+    "assets_needed": "5 card images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera travels along dashed connectors between cards",
+      "technique_tags": ["path-draw-stroke", "trail-motion-blur"],
+      "t_start": 0.0, "t_end": 4.1,
+      "what": "Cards sit on a large board connected by dashed lines. The camera holds on one, then flies along the connector to the next with motion blur, arriving at a slight perspective angle.",
+      "why_it_works": "The visible connectors explain the relationship between items, and the travel turns a list into a journey.",
+      "sequence": ["hold on card", "whip along connector", "arrive tilted, settle", "repeat; directions vary"],
+      "timing_easing": "~0.5 s travel, ~0.8–1 s holds (measured cuts/holds)",
+      "requirements": "a board layout with item coordinates",
+      "suitable_for": "process steps, storyboards, mind maps, version histories",
+      "unsuitable_for": "items that need long reading",
+      "variations": "connector draws ahead of the camera; zoom out at the end to show the whole map",
+      "basis": "mixed"
+    },
+    {
+      "family": "TRN",
+      "name": "Sticker peel reveals the next card",
+      "technique_tags": ["page-flip"],
+      "t_start": 4.3, "t_end": 4.7,
+      "what": "A card's corner lifts and the card peels away like a sticker, uncovering a different card underneath in the same spot.",
+      "why_it_works": "Tactile and playful; signals 'the final answer was underneath'.",
+      "sequence": ["card holds", "corner curls", "peel sweeps across diagonally", "new card revealed"],
+      "timing_easing": "~0.4 s ease-in (est.)",
+      "requirements": "two same-size cards",
+      "suitable_for": "reveals, before/after, final logo",
+      "unsuitable_for": "serious corporate contexts",
+      "variations": "peel toward the viewer; multiple stacked peels",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear spatial idea with connectors and a nice peel accent; heavy blur smears and placeholder cards look rough",
+  "notable": false
+}

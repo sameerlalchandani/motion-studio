@@ -1,0 +1,88 @@
+{
+  "code": "jbdsqmfe",
+  "title": "UI Text Sequence Animation 5 Key Points",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "text typed inside an editor-style text box with selection handles, then a dark tooltip-style card stacks above it as the camera tilts and tracks in 3D",
+    "purpose": "deliver short key messages styled as editing-software text layers",
+    "audience": "video editors, creator-tool marketers",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["list-reveal", "feature-showcase"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; text box centred at ~45% H, small at first; later boxes cropped as the camera moves in close",
+    "palette_note": "deep indigo-violet to orchid pink vertical gradient, translucent lavender text box with blue handles, near-black tooltip card with white text and violet play arrow",
+    "lighting": "gradient ground glow at bottom right; soft shadows under cards",
+    "depth": "layered-2.5d",
+    "texture": "translucent glass boxes",
+    "hierarchy": "current message > previous message box > ground"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) regular/medium (est.)",
+    "weights_scale": "~2% W in first box (tiny); ~6% W once camera is close",
+    "placement": "inside boxes, left aligned",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "highlight-box", "kinetic-stack"],
+    "readability": "low at first (tiny), better after push-in"
+  },
+  "motion": {
+    "summary": "A selection box with handles stretches wider as text types into it, word by word. Then the camera swings into a close, tilted angle, a dark tooltip card drops in on top of the first box, and the view tracks across both with motion blur.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "parallax-layers"],
+    "easing": "box width grows with the typed text, steady; camera swings ease-in-out with blur (flow bursts ~4.2, 4.8, 5.8, 6.4 s on strip)",
+    "timing": "typing in box 0.2–2.1 s; hold 2.1–3.9 s (measured hold 0.2–3.9 incl. slow typing); camera swing + card 4.0–4.8 s; tracking 4.8–6.5 s",
+    "principles": "overlap: card arrives during camera move",
+    "relationships": "new card stacks above the old box, both share one tilted plane"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 4.1, "type": "other:camera-swing", "duration": 0.6, "basis": "estimated", "note": "camera swings into a close tilted angle"}], "rhythm": "very slow, readable start; busier second half"},
+  "camera_3d": {"moves": ["dolly-3d", "push-in", "pan"], "perspective": "tilted perspective plane", "parallax": "between stacked cards", "lighting_materials": "translucent UI"},
+  "graphics": ["ui-cards", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation"], "beats": [{"t": 2.13, "role": "setup", "what": "first message complete"}, {"t": 4.73, "role": "explanation", "what": "second message card"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) text layer with typewriter + shape box via sourceRectAtTime expression, 3D camera with eased dolly",
+    "remotion_approach": "measure text width (or monospace estimate) to size the box; 3D container with perspective + rotateX/Y interpolate; stacked cards with spring y",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Editor selection box that grows with typed text",
+      "technique_tags": ["typewriter", "highlight-box"],
+      "t_start": 0.2, "t_end": 2.1,
+      "what": "A translucent box with corner handles, like a selected text layer in an editor, widens as each word types inside it.",
+      "why_it_works": "Borrowing editing-software UI says 'this is about making videos' and gives typing a tangible container.",
+      "sequence": ["small empty box with handles", "first word types", "box stretches to fit", "line completes"],
+      "timing_easing": "~0.3 s per word, box width eased to fit (est.)",
+      "requirements": "short line of text",
+      "suitable_for": "creator tools, design/editing products, captions",
+      "unsuitable_for": "non-software brands",
+      "variations": "cursor drags a handle to resize; box shows a timeline bar under it",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Tilted camera tracks a growing stack of message cards",
+      "technique_tags": ["dolly-3d", "parallax-layers"],
+      "t_start": 4.0, "t_end": 6.5,
+      "what": "The camera tilts into a close, angled view and slides across a stack of messages as each new card drops on top of the last.",
+      "why_it_works": "Angled, moving framing adds energy to plain text lines and shows progression as a pile.",
+      "sequence": ["first box at rest", "camera swings close and tilted", "new card drops above", "camera tracks across both"],
+      "timing_easing": "~0.6 s swings, ease-in-out with motion blur (est.)",
+      "requirements": "3+ short messages",
+      "suitable_for": "feature lists, key-point sequences",
+      "unsuitable_for": "long copy needing steady reading",
+      "variations": "cards fan out at the end into a list",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice gradient and UI concept, but type is unreadably small for most of the clip and pacing is uneven",
+  "notable": false
+}

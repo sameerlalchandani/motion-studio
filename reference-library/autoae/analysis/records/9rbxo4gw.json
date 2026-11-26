@@ -1,0 +1,90 @@
+{
+  "code": "9rbxo4gw",
+  "title": "AutoAE SaaS Launch S3 Pt.2 · Content Card Grid",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–3.30 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a tagline under light rays, then a tall rounded panel rises with a 3×2 grid of colourful content cards that resolve from pixel noise as the camera pushes in and tilts up",
+    "purpose": "show a library of templates/results in a SaaS launch",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "app-demo"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred tagline; then centred tall panel with a pill label on top and a 3-column card grid",
+    "palette_note": "deep indigo ground with soft diagonal light rays; cards in terracotta, coral, mauve, cobalt, rose, violet; thin white panel outline",
+    "lighting": "diagonal volumetric rays from top-left; a vertical white light streak on the left during the push",
+    "depth": "layered-2.5d",
+    "texture": "pixel-glitch noise on cards while resolving",
+    "hierarchy": "card grid > pill label > tagline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (est.)",
+    "weights_scale": "tagline ~2% W regular with bold key words",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "medium"
+  },
+  "motion": {
+    "summary": "The tagline fades in and shrinks slightly back. A tall panel rises into view and its cards resolve out of colourful pixel noise one after another, while the camera pushes in and drifts up the grid with a white light streak passing on the edge.",
+    "techniques": ["grid-tile-cascade", "stagger-cascade", "light-sweep"],
+    "easing": "ease-out on panel rise; accelerating push at the end (est.)",
+    "timing": "tagline 0.3–0.8 s, hold 0.77–1.3 s (measured); panel rises 1.4–1.7 s (diff spike ~1.5 s); cards resolve 1.6–2.4 s; push-in/tilt 2.4–3.33 s with flow peak ~3.1 s (estimated)",
+    "principles": "stagger gives each card its moment; push-in adds escalation toward the next part",
+    "relationships": "cards resolve in reading order top-left to bottom-right (est.)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.4, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "panel rises in as tagline retreats"}
+    ],
+    "rhythm": "short tagline, quick build, accelerating push into the next part"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "tilt"],
+    "perspective": "2D with scale-based push",
+    "parallax": "light rays vs panel",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "video-footage-frames", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "tagline"},
+      {"t": 2.2, "role": "reveal", "what": "full card grid"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-comp grid with per-card pixel/glitch transition preset, scale/position camera move, light-ray overlay layer",
+    "remotion_approach": "grid of card divs; per-card reveal via canvas pixelation (block size shrinking) or CSS mask of random squares, staggered by index; container scale/translateY",
+    "assets_needed": "card thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Content grid resolves out of pixel noise",
+      "technique_tags": ["grid-tile-cascade", "stagger-cascade"],
+      "t_start": 1.6, "t_end": 2.4,
+      "what": "Each card in a grid starts as coloured pixel blocks and noise that settle into the final thumbnail, card after card.",
+      "why_it_works": "Suggests content being generated or loaded live, which suits AI and template products, and keeps a static grid lively.",
+      "sequence": ["panel with empty slots", "card 1 bursts as pixel blocks", "blocks shrink and resolve", "next cards follow in reading order"],
+      "timing_easing": "~0.3 s per card, ~0.08 s stagger (est.)",
+      "requirements": "grid of thumbnails, pixelation effect",
+      "suitable_for": "galleries, AI generation, template libraries",
+      "unsuitable_for": "photo-real premium brands that avoid glitch",
+      "variations": "blocks in brand colours; resolve on hover-style cursor pass",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "lively grid reveal and nice light rays; placeholder cards and very short scene",
+  "notable": false
+}

@@ -1,0 +1,101 @@
+{
+  "code": "1hnhy5i3",
+  "title": "SaaS Launch Video Minimalist Typography Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three type cards: a giant word zooms down to size, a line whose spaced-out words close up, and a metallic gradient title wiping in",
+    "purpose": "minimal typographic intro for a SaaS/AI product",
+    "audience": "SaaS/AI prospects",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["intro", "title-card"],
+    "tone": ["minimal-editorial", "techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; single line centred per card",
+    "palette_note": "deep teal-black ground with large out-of-focus teal blobs drifting; last card flat charcoal; white type, last title in a chrome white-to-grey vertical gradient",
+    "lighting": "defocused teal bokeh as ambient light",
+    "depth": "layered-2.5d",
+    "texture": "heavy blur blobs",
+    "hierarchy": "one line per card; final title largest"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "regular ~6% W for cards 1–2 (small ~3.5% for line 2); final title medium ~9% W",
+    "placement": "centred",
+    "line_breaks": "one line each",
+    "kinetic": ["scale-pop", "letter-stagger", "other:gap-close", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The first word starts enormous and shrinks to normal size, then the second word's letters fade in with wide spacing that tightens. The next line arrives word by word with large gaps that close as each word lands, and the last card swaps the blurred ground for flat charcoal as a metallic title wipes in from the left.",
+    "techniques": ["scale-burst", "ease-out-entrance", "mask-reveal"],
+    "easing": "very fast ease-out zoom at the start; slow ease-out on spacing (est.)",
+    "timing": "zoom 0–0.5 s (strip peak ~0.2 s); word 2 letters 0.8–1.5 s; line 2 words 2.1–3.3 s; final title wipe 3.8–4.2 s; holds 3.07–3.57 and 4.0–4.5 s (measured)",
+    "principles": "contrast of scale: one violent zoom, then everything slow",
+    "relationships": "background blobs drift continuously and independently of the type"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.8, "type": "dissolve-crossfade", "duration": 0.2, "basis": "estimated", "note": "teal bokeh ground swaps to flat charcoal"}
+    ],
+    "rhythm": "slam then calm, ~1.5 s per card"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D", "parallax": "drifting bokeh behind type", "lighting_materials": "n/a"},
+  "graphics": ["gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "brand word zooms down"},
+      {"t": 3.3, "role": "setup", "what": "promise line"},
+      {"t": 4.2, "role": "reveal", "what": "metallic product title"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text scale keys, text animators on tracking and per-word position, blurred solids drifting, gradient overlay with linear wipe on the last title",
+    "remotion_approach": "scale interpolate 12→1 with Easing.out(expo); per-word translateX offsets that ease to 0; blurred radial divs drifting; last title with background-clip text gradient and a clip-path wipe",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Spaced words close the gaps as they land",
+      "technique_tags": ["other:gap-close", "word-by-word"],
+      "t_start": 2.1, "t_end": 3.3,
+      "what": "Words of a line appear one by one already in reading order but far apart, and the gaps shrink until the line is set normally.",
+      "why_it_works": "Gives a plain line gentle momentum without letters flying around; reads as 'coming together'.",
+      "sequence": ["word 1 and 3 dim at wide spacing", "word 2 fades in", "gaps tighten", "last word slides in and the line locks"],
+      "timing_easing": "~1.2 s total, ease-out (est.)",
+      "requirements": "3–5 word line",
+      "suitable_for": "taglines, product promises",
+      "unsuitable_for": "long sentences",
+      "variations": "letters instead of words; gaps open on exit",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Giant word zooms down to reading size",
+      "technique_tags": ["scale-burst", "ease-out-entrance"],
+      "t_start": 0.0, "t_end": 0.5,
+      "what": "The opening word fills and overflows the frame, then shrinks fast to its normal centred size.",
+      "why_it_works": "An instant attention spike in the first frames, then calm for reading.",
+      "sequence": ["word at ~10× overflowing", "rapid scale-down", "lands centred"],
+      "timing_easing": "~0.4 s, expo ease-out (est.)",
+      "requirements": "short word",
+      "suitable_for": "openers, brand names",
+      "unsuitable_for": "multi-line titles",
+      "variations": "rotate slightly during the zoom",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained, well-paced type with nice teal bokeh; the chrome-gradient final card is a little stock",
+  "notable": false
+}

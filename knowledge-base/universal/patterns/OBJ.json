@@ -1,0 +1,3715 @@
+[
+ {
+  "id": "U-OBJ-DROP-IMPACT-SETTLE",
+  "name": "Gravity drop that lands and settles on a surface",
+  "family": "OBJ",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "yshrhc3r",
+    "t": [
+     0.1,
+     1.4
+    ],
+    "craft": 3,
+    "note": "Card drops onto a surface with a damped wobble under fixed window light"
+   },
+   {
+    "code": "gdma0jek",
+    "t": [
+     3.1,
+     4.5
+    ],
+    "craft": 3,
+    "note": "Top-down object slam onto a desk"
+   },
+   {
+    "code": "mqe46i3b",
+    "t": [
+     0.0,
+     2.9
+    ],
+    "craft": 3,
+    "note": "Cards drop onto a tilted floor and stack, with a landing flash"
+   },
+   {
+    "code": "ogdkjfsu",
+    "t": [
+     0.0,
+     0.67
+    ],
+    "craft": 2,
+    "note": "Drop-in with blur and tilted settle"
+   },
+   {
+    "code": "o1k5hp3e",
+    "t": [
+     1.7,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Padlock slam over content as a 'locked' metaphor"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "history-documentary",
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "intro",
+   "hook-opener",
+   "title-card",
+   "logo-reveal"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "physics-drop",
+   "trail-motion-blur",
+   "follow-through-overlap",
+   "spring-overshoot",
+   "glow-pulse"
+  ],
+  "communicates": "This thing has arrived and has weight; it is now on the table for discussion.",
+  "why_it_works": "Gravity is the one motion every viewer reads without learning. An ease-in fall plus a damped landing proves mass, and the contact moment gives the eye a hard point to lock onto.",
+  "visual_elements": "One flat object (card, badge, note, padlock, book) plus a receiving surface: a desk, floor or framed clip. Optional contact shadow, landing flash outline, fixed world-space light (window blinds) that the object passes under.",
+  "layout": "Centre or slightly above centre so the bounce has room. Portrait: drop from above the safe area. Landscape: top-down desk view allows several objects to overlap on the diagonal. Seen in: landscape, portrait.",
+  "sequence": [
+   "object starts above frame (or near the lens for a z-drop) slightly rotated, with vertical blur",
+   "falls on an ease-in so it is fastest at contact",
+   "contact: scale or y overshoot, a small rotation correction, optional thin outline flash",
+   "damped settle (2-8 decaying wobbles) while the shadow tightens",
+   "rest; the next object, if any, lands on top and partly covers it"
+  ],
+  "timing": {
+   "duration_s": "0.4-1.0 per object; stacks 0.6-1.1 s apart",
+   "pacing": "an opener or a beat-marker inside a scene; the settle can run under the first words of the caption"
+  },
+  "easing": "Fall: LIB['in.cubic'] or C.leave wrapped in withBounce(base, seconds, {freq: 2.4-4, decay: 5-7}) so the arrival speed rings. Paper z-drop: spring({response: 0.35, damping: 0.35-0.5}) on scale for the many-wobble settle.",
+  "motion_character": "Heavy in, quick decisive contact, small fast settle. Rotation settles a few frames after position (overlap). Blur only while fast.",
+  "typography": "Text printed on the object rides with it; captions arrive after contact, often letter by letter beneath.",
+  "camera_3d": "Top-down or slight perspective on a ground plane; the z-drop version scales from ~1.6 to 1 so it falls from the lens.",
+  "audio": "Low thud or paper slap on contact, tiny ticks on bounces (recommendation; clips were not listened to)",
+  "suitable_for": "hooks, announcing a document/offer/metaphor object, building a pile of evidence",
+  "unsuitable_for": "calm, weightless or luxury pacing where a slam feels crude",
+  "complexity": 2,
+  "requirements": "one cut-out or flat object with alpha; a surface or shadow to land on",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "DropSettle",
+   "props": {
+    "from": "{x,y,rot,scale} start pose",
+    "landAt": "frame of contact",
+    "bounce": "withBounce options",
+    "flash": "boolean outline flash on contact"
+   },
+   "build": [
+    "y = mix(from.y, restY, withBounce(LIB['in.cubic'], durS)(progress(f, start, d)))",
+    "rotation settles with springTo from from.rot to restRot, starting 2 f after contact",
+    "motion blur = blur(px) proportional to |dy/df| from the same pure function (sample f and f-1)",
+    "ContactShadow opacity and size keyed to height above surface",
+    "for stacks, offset each item's start by react(i, 3) and raise its zIndex"
+   ]
+  },
+  "variations": [
+   "z-drop from the lens with underdamped scale wobble under fixed light",
+   "top-down desk toss of several flat items at angles",
+   "cards stacking on an isometric floor with an outline flash per landing",
+   "metaphor object (padlock with chains) slamming over content"
+  ],
+  "combines_with": [
+   "U-OBJ-RAIN-PILE-UP",
+   "U-OBJ-LOAD-REACTS-TO-LANDINGS",
+   "letter-by-letter caption drop",
+   "camera micro-shake on impact"
+  ],
+  "aliases": [
+   "ogdkjfsu#1",
+   "o1k5hp3e#0",
+   "yshrhc3r#0",
+   "gdma0jek#1",
+   "mqe46i3b#0"
+  ],
+  "basis": "estimated",
+  "notes": "Keep the blur direction matched to velocity; a static blur reads as a smear.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-SPIN-LAND-CARD-ENTRANCE",
+  "name": "Card spins through 3D and lands flat and readable",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "ranxk7fw",
+    "t": [
+     0.0,
+     0.6
+    ],
+    "craft": 3,
+    "note": "Spin-from-sliver card entrance"
+   },
+   {
+    "code": "s1p9gwf0",
+    "t": [
+     1.8,
+     3.8
+    ],
+    "craft": 3,
+    "note": "Tossed card: up from below, drift back, spin-settle"
+   },
+   {
+    "code": "k34llxw9",
+    "t": [
+     0.3,
+     4.5
+    ],
+    "craft": 3,
+    "note": "Tossed card skids flat, then snaps upright"
+   },
+   {
+    "code": "5cqtpzbb",
+    "t": [
+     1.5,
+     2.3
+    ],
+    "craft": 2,
+    "note": "Full-turn travel spin that lands in a tilted pose for the caption"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "social-post",
+   "stat-highlight",
+   "title-card",
+   "hook-opener"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "card-flip",
+   "trail-motion-blur",
+   "physics-drop",
+   "ease-out-entrance",
+   "follow-through-overlap"
+  ],
+  "communicates": "Here is the thing to read; it arrived with energy and is now still.",
+  "why_it_works": "Big rotation hides the card's face until the last moment, so landing flat becomes a reveal. Hard deceleration puts almost all the spin in the first third, leaving the rest of the time for reading.",
+  "visual_elements": "A media or info card with thickness or a soft shadow; optional curled corner, glint sweep on landing, headline that overlaps its lower edge.",
+  "layout": "Centre; landscape allows lateral travel during the spin. When it lands in a slight perspective tilt, place a headline overlapping the bottom edge. Seen in: landscape, portrait.",
+  "sequence": [
+   "card appears edge-on as a thin sliver (or is tossed up from the bottom edge, or skids in flat on a table)",
+   "rotates 360-540 degrees on Y (or X) while scaling up / travelling",
+   "decelerates hard so rotation is mostly done in the first 30-40 %",
+   "lands flat or in a gentle tilt with a 2-4 frame wobble",
+   "optional glint sweep; caption follows"
+  ],
+  "timing": {
+   "duration_s": "0.5-0.9 for the spin; toss versions up to 2.0 total",
+   "pacing": "first beat of a scene; caption enters ~0.3 s after landing"
+  },
+  "easing": "LIB['out.expo'] on rotation and scale (measured: 0.5 s exponential ease-out, ~540 degrees); landing wobble spring({response: 0.25, damping: 0.6}). Toss arc: arc() up with C.land, then C.heavy fall.",
+  "motion_character": "Fast, decisive, nearly all motion up front; tiny follow-through wobble only. Motion blur during the fastest frames.",
+  "typography": "Headline overlaps the card's lower edge after it lands, sliding in on C.land.",
+  "camera_3d": "Card rotates in CSS 3D (perspective 1200-1800px) or R3F; keep backface a darker plain colour.",
+  "audio": "Short whoosh peaking at mid-spin, soft click at landing (recommendation; clips were not listened to)",
+  "suitable_for": "product/feature card intros, testimonial cards, social media cards",
+  "unsuitable_for": "dense UI cards that must stay legible throughout",
+  "complexity": 2,
+  "requirements": "card art with front/back; perspective container",
+  "tools": [
+   "remotion",
+   "css-3d",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "SpinLandCard",
+   "props": {
+    "turns": "1-1.5 rotations",
+    "axis": "'y' | 'x'",
+    "path": "'sliver' | 'toss' | 'skid' | 'travel'",
+    "restTilt": "final rotateX/Y degrees"
+   },
+   "build": [
+    "r = progress(f, start, 15, LIB['out.expo'])",
+    "rotateY = mix(turns*360, restTilt, r); scale = mix(0.1, 1, r)",
+    "add a small post-landing wobble with springTo on rotateZ",
+    "backface: render a separate back plane, toggled by cos(rotateY) < 0",
+    "optional light sweep: gradient band translated across once after landing"
+   ]
+  },
+  "variations": [
+   "spin from sliver (measured)",
+   "full-turn spin while travelling across, landing tilted under a headline",
+   "toss up from bottom, overshoot past centre, fall back, spin-settle",
+   "skids flat on a table in perspective then snaps upright with a glint"
+  ],
+  "combines_with": [
+   "U-OBJ-FACE-DOWN-FLIP-REVEAL",
+   "U-OBJ-DROP-IMPACT-SETTLE",
+   "headline mask-rise"
+  ],
+  "aliases": [
+   "ranxk7fw#0",
+   "5cqtpzbb#0",
+   "s1p9gwf0#0",
+   "k34llxw9#0"
+  ],
+  "basis": "measured",
+  "notes": "Exit should be cheaper than entrance (C.leave, 65 % duration).",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-FACE-DOWN-FLIP-REVEAL",
+  "name": "Face-down cards flip to reveal, alone or as a ripple",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "9srx7u6j",
+    "t": [
+     3.1,
+     4.1
+    ],
+    "craft": 3,
+    "note": "Right-to-left flip ripple across a row of face-down cards"
+   },
+   {
+    "code": "1sipqo42",
+    "t": [
+     3.1,
+     4.2
+    ],
+    "craft": 2,
+    "note": "Two-card staggered flip for A vs B"
+   },
+   {
+    "code": "d8s001f0",
+    "t": [
+     0.7,
+     4.1
+    ],
+    "craft": 2,
+    "note": "Long face-down tease before a single flip"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "comparison",
+   "announcement",
+   "list-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "playful",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "card-flip",
+   "stagger-cascade",
+   "follow-through-overlap",
+   "anticipation"
+  ],
+  "communicates": "Something hidden is about to be shown; compare these, or here is the answer.",
+  "why_it_works": "A face-down card is a promise. Holding it creates curiosity; flipping pays it off. A staggered row turns many reveals into one wave the eye can ride.",
+  "visual_elements": "One to five cards with a patterned back and image/text front, on a dark or neutral stage; slight shadow.",
+  "layout": "Row centred horizontally; two cards side by side for A vs B; single card centred for a tease. Portrait: stack 2-3 vertically or tighten the row. Seen in: landscape.",
+  "sequence": [
+   "cards arrive face-down (rise or slide in)",
+   "hold: optionally shrink slightly or breathe to tease (up to ~2 s)",
+   "flip on Y, one after another (0.15-0.2 s offsets), right-to-left or left-to-right",
+   "each lands face-up with a small wobble",
+   "group holds, then exits together (drop out the bottom)"
+  ],
+  "timing": {
+   "duration_s": "~0.3 per flip, 0.15-0.2 s offsets, ~1 s total for a row incl. settle (measured)",
+   "pacing": "flip on the spoken reveal word; for A vs B, the second flip answers the first"
+  },
+  "easing": "Flip: C.whip or LIB['inOut.cubic'] over 9 f; landing wobble spring({response: 0.3, damping: 0.6}) on rotateZ; offsets via react(i) for a natural, uneven ripple.",
+  "motion_character": "Crisp hinge, quick wobble, no drift. Tease hold is nearly still.",
+  "typography": "Labels live on the card faces; avoid captions moving during the ripple.",
+  "camera_3d": "Shallow perspective so the flip reads as a turn, not a squash.",
+  "audio": "Card snap per flip; for a ripple, a quick run of snaps (recommendation; clips were not listened to)",
+  "suitable_for": "reveals, comparisons, 'three reasons', results, before/after",
+  "unsuitable_for": "content that must be visible immediately",
+  "complexity": 2,
+  "requirements": "front and back art per card",
+  "tools": [
+   "remotion",
+   "css-3d"
+  ],
+  "recipe": {
+   "component": "FlipReveal",
+   "props": {
+    "cards": "array of {front, back}",
+    "order": "'ltr' | 'rtl'",
+    "holdFrames": "tease length",
+    "start": "frame of first flip"
+   },
+   "build": [
+    "flipStart_i = start + react(order==='rtl' ? n-1-i : i, 1.4)",
+    "rotY = mix(180, 0, progress(f, flipStart_i, 9, C.whip))",
+    "show back face when rotY > 90",
+    "landing wobble: rotateZ = springTo(f, flipStart_i+9, 3, 0, {response: 0.3, damping: 0.55})",
+    "tease: scale = 1 - 0.04*progress(f, holdStart, holdFrames, C.drift)"
+   ]
+  },
+  "variations": [
+   "ripple across a row (measured)",
+   "two cards for A vs B",
+   "single card with a long tease hold then a quick flip"
+  ],
+  "combines_with": [
+   "U-OBJ-SPIN-LAND-CARD-ENTRANCE",
+   "U-OBJ-INCREMENTAL-STACK-BUILD"
+  ],
+  "aliases": [
+   "1sipqo42#0",
+   "9srx7u6j#0",
+   "d8s001f0#0"
+  ],
+  "basis": "measured",
+  "notes": "Keep wobble below 4 degrees or the cards look flimsy.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-PAPER-FALL-SETTLE",
+  "name": "Paper sheet falls, curls and settles like real paper",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ri5bk39v",
+    "t": [
+     0.0,
+     1.2
+    ],
+    "craft": 3,
+    "note": "Media card drifts in like falling paper"
+   },
+   {
+    "code": "6v8a6x36",
+    "t": [
+     0.6,
+     3.6
+    ],
+    "craft": 3,
+    "note": "Paper-curl companion that orbits behind the hero"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "title-card",
+   "social-post"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "follow-through-overlap",
+   "ease-out-entrance",
+   "continuous-loop"
+  ],
+  "communicates": "Tactile, crafted, human; a note or clipping rather than a UI card.",
+  "why_it_works": "Paper falls with drag: it slows, rocks and curls, which reads as real material and gives a premium hand-made feel.",
+  "visual_elements": "Media card or sheet with a curled corner and soft shadow; optional rolled companion sheet that tucks behind and later flutters away.",
+  "layout": "Lands centre or slightly off; a companion orbits behind the hero sheet. Works in both aspects. Seen in: landscape.",
+  "sequence": [
+   "sheet enters from a frame corner, rotating",
+   "decelerates hard while still rotating; rocks back past rest once",
+   "settles with curled corners and a gentle hover",
+   "optional companion: a rolled sheet flutters in, slips behind the hero, later unrolls and flies off the other side"
+  ],
+  "timing": {
+   "duration_s": "settle 0.4-1.2; companion exit ~1.5 with flutter",
+   "pacing": "opener for a media card; idle hover underneath copy"
+  },
+  "easing": "Entry LIB['out.quart'] on position, rotation lagging by 2-3 f via drag(); rock spring({response: 0.5, damping: 0.55}); hover wiggle({y: 4, rot: 1}, {freq: 0.3}).",
+  "motion_character": "Light, airy, with lag and overshoot on rotation; never a hard stop.",
+  "typography": null,
+  "camera_3d": "Curl faked with a bent mesh (R3F plane with vertex bend) or a skewed corner overlay in 2.5D.",
+  "audio": "Soft paper rustle on entry, very quiet (recommendation; clips were not listened to)",
+  "suitable_for": "scrapbook, editorial, story-driven explainers, social posts",
+  "unsuitable_for": "clean tech UI or data-heavy scenes",
+  "complexity": 3,
+  "requirements": "paper texture with alpha; optional bend shader or segmented plane",
+  "tools": [
+   "remotion",
+   "r3f?",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PaperDrop",
+   "props": {
+    "fromCorner": "'tl'|'tr'|'bl'|'br'",
+    "curl": "0-1 corner curl",
+    "companion": "boolean"
+   },
+   "build": [
+    "pos = tween(f, start, 30, offscreen, rest, LIB['out.quart'])",
+    "rot = rest + drag(f, start, 30, 25) plus springTo rock",
+    "hover with wiggle after settle",
+    "curl: corner triangle with gradient, its size eased with C.land",
+    "companion: zIndex flips behind the hero at the crossing frame"
+   ]
+  },
+  "variations": [
+   "single falling card with hover",
+   "rolled companion that tucks behind and exits fluttering"
+  ],
+  "combines_with": [
+   "U-OBJ-PINNED-CORNER-FLUTTER",
+   "U-OBJ-DROP-IMPACT-SETTLE"
+  ],
+  "aliases": [
+   "ri5bk39v#0",
+   "6v8a6x36#0"
+  ],
+  "basis": "estimated",
+  "notes": "Companion exit is the measured part of the source; settle timing is estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-PINNED-CORNER-FLUTTER",
+  "name": "Sheet pinned at one corner swings open or flutters",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "7fu9hu66",
+    "t": [
+     0.2,
+     0.9
+    ],
+    "craft": 2,
+    "note": "Taped note unfolds onto the wall from its corner"
+   },
+   {
+    "code": "ze2800ud",
+    "t": [
+     0.0,
+     12.0
+    ],
+    "craft": 2,
+    "note": "Pinned notes fluttering in a breeze as an idle loop"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "title-card",
+   "process-steps",
+   "feature-showcase"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "follow-through-overlap",
+   "continuous-loop"
+  ],
+  "communicates": "A note on the wall, alive and handmade; a 'write this down' moment.",
+  "why_it_works": "A fixed pin plus a moving free edge is instant physical logic; irregular gusts keep a still layout breathing without demanding attention.",
+  "visual_elements": "Torn or plain notes taped/pinned at one corner on a textured wall or board.",
+  "layout": "Wall plane filling frame; notes spaced on a loose grid. Portrait: stack two or three notes vertically. Seen in: landscape.",
+  "sequence": [
+   "note starts folded or edge-on at its pin",
+   "swings open around the pinned corner and overshoots slightly",
+   "settles flat",
+   "idle: free corners lift and drop in irregular gusts"
+  ],
+  "timing": {
+   "duration_s": "unfold ~0.7; gusts 0.5-1 s, irregular",
+   "pacing": "entry at the start of a list; loop under VO"
+  },
+  "easing": "Unfold LIB['out.cubic'] + spring({damping: 0.6}) swing; idle gusts from noise1 so no two notes sync.",
+  "motion_character": "Hinge rotation around a corner pivot, small overshoot, irregular idle.",
+  "typography": "Text handwritten or typed onto the note after it settles.",
+  "camera_3d": "Corner lift is a small rotateX/rotateY around the pin with a shading gradient.",
+  "audio": "Paper flap on unfold; quiet room tone (recommendation; clips were not listened to)",
+  "suitable_for": "lists, to-dos, brainstorm boards, idle backgrounds",
+  "unsuitable_for": "fast cuts; nothing to read if the notes keep moving a lot",
+  "complexity": 2,
+  "requirements": "note art; wall texture",
+  "tools": [
+   "remotion",
+   "css-3d"
+  ],
+  "recipe": {
+   "component": "PinnedNote",
+   "props": {
+    "pin": "corner",
+    "gust": "amplitude in degrees",
+    "seed": "per-note noise seed"
+   },
+   "build": [
+    "transform-origin at the pin corner",
+    "open = springTo(f, start, -80, 0, {response: 0.45, damping: 0.6}) on rotateY",
+    "idle lift = 6 * max(0, noise1(f/18, seed)) degrees on rotateX of the free edge",
+    "shade overlay opacity tied to lift"
+   ]
+  },
+  "variations": [
+   "taped note unfolding onto a wall",
+   "board of notes fluttering as an idle loop"
+  ],
+  "combines_with": [
+   "U-OBJ-PAPER-FALL-SETTLE"
+  ],
+  "aliases": [
+   "7fu9hu66#0",
+   "ze2800ud#0"
+  ],
+  "basis": "estimated",
+  "notes": "Keep gust amplitude small if text sits on the notes.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-TETHERED-HANG-SWING",
+  "name": "Objects hang on strings and swing with spring physics",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "6y9tujk4",
+    "t": [
+     3.6,
+     8.3
+    ],
+    "craft": 3,
+    "note": "Hanging tags that swing after camera moves"
+   },
+   {
+    "code": "0z0e5zgw",
+    "t": [
+     0.3,
+     5.0
+    ],
+    "craft": 1,
+    "note": "Yo-yo drop: markers spring down a tether one by one"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer",
+   "social-creator",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "timeline",
+   "process-steps",
+   "list-reveal",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "retro-nostalgic",
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "physics-drop",
+   "elastic-bounce",
+   "follow-through-overlap",
+   "parallax-layers"
+  ],
+  "communicates": "Connected items in a chain or a gallery that feels physical and alive.",
+  "why_it_works": "A tether gives every motion a pivot, so drops become bounces and camera moves become swings: secondary motion for free that sells depth and weight.",
+  "visual_elements": "Markers or portrait cards on dotted/curved strings; in 3D, cards hang at different depths.",
+  "layout": "Vertical chain down the frame (portrait friendly) or scattered hanging cards through depth (landscape 3D). Seen in: landscape, portrait.",
+  "sequence": [
+   "first item hangs from the top",
+   "next item drops from it on a tether, overshoots and bounces on the string",
+   "label appears once it settles",
+   "repeat down the chain; or: on each camera move, hanging items lag and swing, then damp"
+  ],
+  "timing": {
+   "duration_s": "~1.2 s elastic settle per item, ~2 s spacing (measured); swing damps over ~1 s",
+   "pacing": "one item per spoken point; swings follow camera moves"
+  },
+  "easing": "Drop: spring({response: 0.5, damping: 0.4}) on tether length; swing: rotation = drag-like damped sine driven by camera acceleration (withBounce on a linear base).",
+  "motion_character": "Elastic, pendulum, overlapping: the object lags its pivot.",
+  "typography": "Labels appear beside each settled item, not during the bounce.",
+  "camera_3d": "Hanging-card version needs real depth and parallax; strings drawn as curves from the top edge.",
+  "audio": "Light boing per drop, or none; whoosh on camera moves (recommendation; clips were not listened to)",
+  "suitable_for": "timelines, steps, galleries, playful explainers",
+  "unsuitable_for": "formal or financial content",
+  "complexity": 3,
+  "requirements": "string drawing (SVG path), item art",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "TetherChain",
+   "props": {
+    "items": "array of {label}",
+    "spacing": "frames between drops",
+    "stiffness": "spring options"
+   },
+   "build": [
+    "item i start = i*spacing",
+    "len_i = springTo(f, start_i, 0, L, {response: 0.5, damping: 0.4})",
+    "y_i = y_{i-1} + len_i; path = dotted SVG line between them",
+    "swing variant: angle = A*exp(-k*t)*sin(w*t) where t counts from each camera move start"
+   ]
+  },
+  "variations": [
+   "yo-yo chain of markers dropping one by one",
+   "hanging media cards in 3D that swing after camera moves"
+  ],
+  "combines_with": [
+   "U-OBJ-PIVOT-OSCILLATION-LOOP"
+  ],
+  "aliases": [
+   "0z0e5zgw#0",
+   "6y9tujk4#1"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-PIVOT-OSCILLATION-LOOP",
+  "name": "Pivot-driven pendulum or rocking loop",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "28i2lo6r",
+    "t": [
+     0.0,
+     5.33
+    ],
+    "craft": 3,
+    "note": "Pendulum chain loop with impact flash"
+   },
+   {
+    "code": "urs8zn7a",
+    "t": [
+     0.0,
+     7.97
+    ],
+    "craft": 2,
+    "note": "Perpetual see-saw on a spinning fulcrum"
+   },
+   {
+    "code": "zkomloq1",
+    "t": [
+     0.6,
+     4.7
+    ],
+    "craft": 2,
+    "note": "Split-limb loop keeps a still cut-out alive"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "science-engineering",
+   "3d-motion-product-viz",
+   "social-creator"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "comparison",
+   "title-card"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "techy-futuristic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "continuous-loop",
+   "physics-drop",
+   "hand-gesture-prop"
+  ],
+  "communicates": "Balance, back-and-forth, cause and effect, or simply 'alive'; the loop stands for an ongoing process.",
+  "why_it_works": "Motion around a fixed pivot with cosine timing is predictable, so the eye relaxes; slow extremes and fast middles feel physically right and loop seamlessly.",
+  "visual_elements": "Newton's cradle row, a see-saw on a fulcrum, or one limb of a photo cut-out rotating at its joint.",
+  "layout": "Centred object; strings or beams long enough to read the arc. Portrait works well for the cradle and see-saw. Seen in: landscape, portrait.",
+  "sequence": [
+   "system at rest",
+   "end element swings out on a cosine curve",
+   "strike or reversal at the low/extreme point, with an impact flash for the cradle",
+   "opposite element swings out",
+   "repeat seamlessly"
+  ],
+  "timing": {
+   "duration_s": "half-cycle 0.5-2.0 (measured 1.33 s for the cradle)",
+   "pacing": "background loop under narration; can be phase-locked to beat"
+  },
+  "easing": "Angle = A*cos(2*pi*t/T): pure sine, no bezier; for the cradle use |sin| halves so the struck ball starts at the contact moment.",
+  "motion_character": "Smooth, symmetric, weighty; only the ends move, middle elements stay still.",
+  "typography": "Small labels under balls or on beam ends.",
+  "camera_3d": "Optional slow rotating fulcrum (see-saw on a spinning pyramid) to add depth.",
+  "audio": "Click at each strike; soft tick at reversals (recommendation; clips were not listened to)",
+  "suitable_for": "trade-offs, momentum, cause/effect, idle loops for a still photo",
+  "unsuitable_for": "scenes that need a clear ending",
+  "complexity": 2,
+  "requirements": "pivot points; for split-limb, a cut-out with the limb on its own layer",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PivotLoop",
+   "props": {
+    "period": "frames per full cycle",
+    "amp": "degrees",
+    "mode": "'cradle' | 'seesaw' | 'limb'"
+   },
+   "build": [
+    "t = (f % period)/period",
+    "cradle: left angle = -amp*max(0, sin(2*pi*t)), right = amp*max(0, -sin(2*pi*t)); flash when angle crosses 0",
+    "seesaw: beam rotation = amp*sin(2*pi*t)",
+    "limb: transform-origin at the joint, rotation = amp*sin(2*pi*t)"
+   ]
+  },
+  "variations": [
+   "Newton's cradle with impact flash (measured)",
+   "see-saw with two coloured weights for two options",
+   "single waving hand on a still photo"
+  ],
+  "combines_with": [
+   "U-OBJ-TETHERED-HANG-SWING",
+   "U-OBJ-LOAD-REACTS-TO-LANDINGS"
+  ],
+  "aliases": [
+   "28i2lo6r#0",
+   "urs8zn7a#0",
+   "zkomloq1#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-HAND-TO-HAND-HANDOFF",
+  "name": "Object passed or tossed between two hands",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ah71jy6j",
+    "t": [
+     2.5,
+     3.9
+    ],
+    "craft": 3,
+    "note": "Hand-to-hand toss swaps the disc's face"
+   },
+   {
+    "code": "x5zjdmbp",
+    "t": [
+     0.3,
+     4.0
+    ],
+    "craft": 2,
+    "note": "Parent switch: object handed between two hands"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "abstract-experimental",
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "product-hero",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "premium-luxury",
+   "playful",
+   "warm-friendly"
+  ],
+  "tags": [
+   "hand-gesture-prop",
+   "card-flip",
+   "ease-out-entrance"
+  ],
+  "communicates": "Transfer: ownership, a swap, a hand-over from one party to another.",
+  "why_it_works": "Two hands make the change of owner literal; the toss arc gives a clear before/after and lets the object change face mid-air.",
+  "visual_elements": "Two cut-out or drawn hands from opposite sides; a disc or object between them on a dark spotlight stage.",
+  "layout": "Hands enter from opposite edges; landscape is ideal. Portrait: hands from bottom-left and top-right. Seen in: landscape.",
+  "sequence": [
+   "first hand presents the object and waits",
+   "object flips/rotates (optional face change)",
+   "tossed in an arc, or second hand arrives and takes it",
+   "catch with a slight dip",
+   "first hand withdraws empty"
+  ],
+  "timing": {
+   "duration_s": "1.4-3.7 per hand-off; ~0.5 s per hand move",
+   "pacing": "one hand-off per idea; the swap lands on the key word"
+  },
+  "easing": "Hand moves C.land in, C.leave out; toss arc() with a C.heavy y-curve; catch dip spring({response: 0.3, damping: 0.6}).",
+  "motion_character": "Human, overlapping: the object lags the hand slightly (drag), catch absorbs energy.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Soft whoosh on toss, light catch tap (recommendation; clips were not listened to)",
+  "suitable_for": "handover, trade, switching providers, giving/receiving",
+  "unsuitable_for": "abstract data with no human angle",
+  "complexity": 3,
+  "requirements": "two hand cut-outs (open palm, gripping), object art with two faces",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HandOff",
+   "props": {
+    "from": "side",
+    "to": "side",
+    "mode": "'toss' | 'take'",
+    "faceSwap": "boolean"
+   },
+   "build": [
+    "hand A pos = tween(...C.land); hold",
+    "object pos = arc(f, tossStart, A, B, {weight: 0.8})",
+    "flip on Y during the arc; swap face at 90 degrees",
+    "catch dip: y += 12 * (1 - springTo(...))",
+    "hand A exits with C.leave at exitDur"
+   ]
+  },
+  "variations": [
+   "toss with a mid-air face flip",
+   "second hand takes it, first leaves empty"
+  ],
+  "combines_with": [
+   "U-OBJ-HELD-PROP-PRESENT"
+  ],
+  "aliases": [
+   "ah71jy6j#0",
+   "x5zjdmbp#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-HELD-PROP-PRESENT",
+  "name": "Hand or presenter holds the prop up into frame",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "2hbwakwc",
+    "t": [
+     0.3,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Illustrated hand swings a device up into a halo disc"
+   },
+   {
+    "code": "reip4xai",
+    "t": [
+     3.3,
+     5.7
+    ],
+    "craft": 3,
+    "note": "Held newspaper rises into frame as the headline carrier"
+   },
+   {
+    "code": "8lxk2tnf",
+    "t": [
+     0.4,
+     5.0
+    ],
+    "craft": 2,
+    "note": "Host presents a floating card on an open palm"
+   }
+  ],
+  "genres": [
+   "product-ad",
+   "2d-motion-graphics",
+   "history-documentary",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "product-hero",
+   "app-demo",
+   "hook-opener",
+   "intro"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "warm-friendly",
+   "dramatic-cinematic",
+   "playful"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "scale-burst",
+   "push-slide",
+   "push-in",
+   "hand-gesture-prop"
+  ],
+  "communicates": "Look at this; a person is showing it to you.",
+  "why_it_works": "A hand implies a presenter and a point of view; swinging the prop upright from a pivot at the wrist reads as natural presentation, and a halo disc behind it frames the subject.",
+  "visual_elements": "Drawn or photo hand holding a phone, newspaper or card; optional large disc or halo behind; textured paper or wall background.",
+  "layout": "Prop centred; hand enters from a lower corner. Portrait is natural for a phone; landscape suits a newspaper held by two hands. Seen in: landscape.",
+  "sequence": [
+   "background disc grows from a dot (optional)",
+   "hand with prop sweeps up from a corner, rotating upright around the wrist",
+   "prop lands centred in front of the disc",
+   "camera eases in onto the prop's content, or the prop gently floats above an open palm"
+  ],
+  "timing": {
+   "duration_s": "swing 1.0-1.5; push-in ~1",
+   "pacing": "scene opener for the 'show me' moment"
+  },
+  "easing": "Swing C.land with rotation lagging via drag(); disc scale C.reveal; float wiggle({y: 6}, {freq: 0.3}).",
+  "motion_character": "Arcing, wrist-pivot rotation with slight overshoot and settle; hover is slow and small.",
+  "typography": "Headline on the prop's screen/page; camera push makes it readable.",
+  "camera_3d": "Optional push-in (scale 1 to 1.15 on C.heavy) after the prop settles.",
+  "audio": "Whoosh on the swing; paper rustle for a newspaper (recommendation; clips were not listened to)",
+  "suitable_for": "app reveals, news hooks, testimonials, presenter cut-outs",
+  "unsuitable_for": "scenes without a human angle",
+  "complexity": 2,
+  "requirements": "hand art aligned to the prop; screen content",
+  "tools": [
+   "remotion",
+   "three? (Phone3D for the device)"
+  ],
+  "recipe": {
+   "component": "HeldProp",
+   "props": {
+    "prop": "ReactNode (Phone3D screen, card)",
+    "fromCorner": "'bl'|'br'|'bottom'",
+    "halo": "boolean",
+    "pushIn": "boolean"
+   },
+   "build": [
+    "halo scale = tween(f, s, 30, 0, 1, C.reveal)",
+    "group transform-origin at the wrist; rotate from -60 to 0 with C.land, translate from off-frame with arc()",
+    "pushIn: wrap scene in Camera keyframes ending at scale 1.15",
+    "float variant: translateY = wiggle(f, {y: 6}).y"
+   ]
+  },
+  "variations": [
+   "illustrated hand swings a phone in front of a halo disc",
+   "newspaper held by two hands rises over the previous scene",
+   "presenter with a card hovering over an open palm"
+  ],
+  "combines_with": [
+   "U-OBJ-HAND-TO-HAND-HANDOFF",
+   "Phone3D",
+   "camera push-in"
+  ],
+  "aliases": [
+   "2hbwakwc#1",
+   "reip4xai#1",
+   "8lxk2tnf#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-POCKET-EMERGE-REVEAL",
+  "name": "Content slides out of a container that masks it",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "lds8nxu4",
+    "t": [
+     0.4,
+     2.6
+    ],
+    "craft": 3,
+    "note": "Envelope opens and the message card slides up out of the pocket"
+   },
+   {
+    "code": "oifbl59y",
+    "t": [
+     2.4,
+     3.3
+    ],
+    "craft": 3,
+    "note": "Envelope open: flap flips, card rises from the pocket"
+   },
+   {
+    "code": "w3yo0gb6",
+    "t": [
+     0.5,
+     4.7
+    ],
+    "craft": 3,
+    "note": "Document pulled out of a folder sandwich to reveal the title"
+   },
+   {
+    "code": "ue5j4pv2",
+    "t": [
+     0.1,
+     7.0
+    ],
+    "craft": 2,
+    "note": "Padlock fused with a document as a security metaphor"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "event-promo",
+   "history-documentary",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "title-card",
+   "announcement",
+   "feature-showcase",
+   "intro"
+  ],
+  "tones": [
+   "warm-friendly",
+   "minimal-editorial",
+   "playful",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "mask-reveal",
+   "card-flip",
+   "ease-out-entrance"
+  ],
+  "communicates": "A message, document or file is being delivered or unlocked.",
+  "why_it_works": "The container's front layer acts as a physical mask, so the reveal has a real-world reason. The flap opening is a clear 'about to' beat before the payoff.",
+  "visual_elements": "Envelope with a hinged flap, folder with back and front layers, or a padlock body enclosing a document; the inner card or document carries the title.",
+  "layout": "Container in the lower-middle; content rises upward into the top half. Portrait gives more travel for the rise. Seen in: landscape, portrait.",
+  "sequence": [
+   "container approaches or rises into frame",
+   "flap folds back on its hinge in 3D (or shackle opens)",
+   "inner card slides up, clipped by the front layer",
+   "card clears the pocket with a slight overshoot",
+   "title/header fills in on the card"
+  ],
+  "timing": {
+   "duration_s": "flap 0.3-0.6; card rise 0.5-0.8; whole 0.9-2.2",
+   "pacing": "an invite, announcement or 'here's the file' beat"
+  },
+  "easing": "Flap C.whip; card rise C.land with spring({response: 0.4, damping: 0.75}) at the end; container approach C.heavy.",
+  "motion_character": "Sequential: flap then card, each finishing before the next starts; small overshoot on the card.",
+  "typography": "Title writes or masks in on the card after it clears.",
+  "camera_3d": "Flap is a rotateX around its top hinge with perspective; layers stack back-card-front.",
+  "audio": "Paper slide; small click for a lock (recommendation; clips were not listened to)",
+  "suitable_for": "invitations, announcements, documents, secure files, newsletters",
+  "unsuitable_for": "fast list content",
+  "complexity": 2,
+  "requirements": "container split into back, flap and front layers",
+  "tools": [
+   "remotion",
+   "css-3d",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PocketReveal",
+   "props": {
+    "container": "'envelope' | 'folder' | 'lock'",
+    "content": "ReactNode",
+    "rise": "px"
+   },
+   "build": [
+    "render back layer, content, then front layer in that order",
+    "flap rotateX = mix(0, -180, progress(f, s, 9, C.whip)) with transform-origin top",
+    "content translateY = springTo(f, s+9, rise, 0, {response: 0.4, damping: 0.75})",
+    "front layer clips the content naturally by stacking order; no mask needed"
+   ]
+  },
+  "variations": [
+   "envelope flap and card rise",
+   "document pulled out of a folder sandwich",
+   "padlock fused with a document, shackle locks and later releases it"
+  ],
+  "combines_with": [
+   "U-OBJ-FROSTED-FOLDER-FAN",
+   "type mask-rise"
+  ],
+  "aliases": [
+   "lds8nxu4#0",
+   "oifbl59y#0",
+   "w3yo0gb6#0",
+   "ue5j4pv2#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-FROSTED-FOLDER-FAN",
+  "name": "Cards fan out of a glassy folder and tuck back",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "wqjsarni",
+    "t": [
+     0.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Frosted folder fans its cards and tucks them back"
+   },
+   {
+    "code": "n5strzsf",
+    "t": [
+     0.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Frosted folder fans its cards and tucks them back"
+   }
+  ],
+  "genres": [
+   "3d-motion-product-viz",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "app-demo"
+  ],
+  "tones": [
+   "playful",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "continuous-loop"
+  ],
+  "communicates": "A collection: files, projects, options kept in one place.",
+  "why_it_works": "The frosted front keeps the cards visible but softened while inside, so the fan-out feels like the content stepping forward; the tuck-back closes the loop cleanly.",
+  "visual_elements": "Translucent folder with a blurred front panel, three coloured cards, coloured glow behind.",
+  "layout": "Centre; works in both aspects (portrait and landscape versions seen). Seen in: landscape, portrait.",
+  "sequence": [
+   "folder tilts open",
+   "three cards rise and fan (rotations -15, 0, +15 degrees), staggered",
+   "hold",
+   "cards drop back in with reverse stagger; folder closes"
+  ],
+  "timing": {
+   "duration_s": "~1 each way, ~1 hold",
+   "pacing": "loopable; use as section opener for a portfolio or file topic"
+  },
+  "easing": "LIB['inOut.cubic'] for the fan; react(i) offsets; frosted panel = backdrop blur over the lower half of the cards.",
+  "motion_character": "Smooth, symmetrical, soft glass; no bounce.",
+  "typography": "Card titles small; main text outside the folder.",
+  "camera_3d": "Slight 3D tilt of the folder; true 3D in the source, 2.5D works.",
+  "audio": "Soft glassy swish (recommendation; clips were not listened to)",
+  "suitable_for": "portfolios, file/asset management, 'our projects', collections",
+  "unsuitable_for": "single-item reveals",
+  "complexity": 3,
+  "requirements": "card art; blur support (CSS backdrop-filter or a blurred duplicate)",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "FolderFan",
+   "props": {
+    "cards": "3 nodes",
+    "spread": "degrees",
+    "hold": "frames"
+   },
+   "build": [
+    "card i: rise = tween(f, s+react(i), 30, 0, -H, LIB['inOut.cubic']); rot = (i-1)*spread",
+    "front panel above the cards with blurred copy of the cards clipped to its rect",
+    "reverse for the tuck"
+   ]
+  },
+  "variations": [
+   "portrait and landscape staging"
+  ],
+  "combines_with": [
+   "U-OBJ-POCKET-EMERGE-REVEAL"
+  ],
+  "aliases": [
+   "wqjsarni#0",
+   "n5strzsf#0"
+  ],
+  "basis": "estimated",
+  "notes": "Two sources are aspect variants of one design.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-RAIN-PILE-UP",
+  "name": "Objects rain in, collide and settle into a pile",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "dcrtya2k",
+    "t": [
+     0.1,
+     1.57
+    ],
+    "craft": 2,
+    "note": "Mixed-physics pile-up on a reflective floor"
+   },
+   {
+    "code": "s85iaia1",
+    "t": [
+     0.3,
+     2.2
+    ],
+    "craft": 2,
+    "note": "Branded objects rain into a container and pile up"
+   },
+   {
+    "code": "fj7fqz09",
+    "t": [
+     0.6,
+     1.9
+    ],
+    "craft": 2,
+    "note": "Stage rises, then props drop onto it"
+   },
+   {
+    "code": "nh2gi30h",
+    "t": [
+     1.2,
+     2.92
+    ],
+    "craft": 2,
+    "note": "Falling objects knock out the headline and pile into the subject"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator",
+   "business-finance",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "list-reveal",
+   "product-hero",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "warm-friendly",
+   "bold-loud"
+  ],
+  "tags": [
+   "physics-drop",
+   "stagger-cascade",
+   "elastic-bounce",
+   "squash-stretch",
+   "element-carry-over"
+  ],
+  "communicates": "Abundance, many items, 'all of this'; or the items literally pushing the old message aside.",
+  "why_it_works": "Each object behaving physically (drop, tumble, roll) sells a real world; varied timings stop it looking like a stagger, and the final pile is a satisfying composition.",
+  "visual_elements": "Several product objects or props, a floor (often reflective), a container or a stage that rises first.",
+  "layout": "Pile in the lower half; headline above. Portrait: taller pile; landscape: wider spread. Seen in: landscape.",
+  "sequence": [
+   "optional: stage or container slides up into the lower third",
+   "objects drop one by one with uneven spacing",
+   "each falls ease-in, bounces with squash, knocks the others",
+   "optional: falling objects hit the headline and push it out of frame",
+   "pile settles; small final wobble"
+  ],
+  "timing": {
+   "duration_s": "1.3-2.2 total; 0.2-0.5 s between drops",
+   "pacing": "hook or abundance beat; let the last object land on the key word"
+  },
+  "easing": "Per object: LIB['in.cubic'] fall wrapped in withBounce; squash on contact; offsets from rand(seed) not even steps. For true collisions, pre-bake a 2D physics sim to keyframes (frame-pure).",
+  "motion_character": "Varied, heavy, chaotic then calm; each object has a different behaviour.",
+  "typography": "Headline above the pile, or knocked out by it.",
+  "camera_3d": "Reflective floor adds depth; slight camera tilt down.",
+  "audio": "Cascade of thuds with slight pitch variation (recommendation; clips were not listened to)",
+  "suitable_for": "product range, 'everything you need', abundance hooks",
+  "unsuitable_for": "single-hero minimal scenes",
+  "complexity": 3,
+  "requirements": "3-10 object cut-outs or models; optional pre-baked physics",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "PileUp",
+   "props": {
+    "items": "array of {node, restX, restY, restRot}",
+    "mode": "'drop' | 'tumble' | 'roll' per item",
+    "seed": "number"
+   },
+   "build": [
+    "start_i = s + Math.round(sum of rand(seed+i)*8 + 6)",
+    "y = mix(-200, restY, withBounce(LIB['in.cubic'], 0.5)(progress(...)))",
+    "tumble: rotation increases with fall progress then springs to restRot",
+    "squash: scaleY = 1 - 0.15*bump(contact window)",
+    "headline knock: when an item crosses its y, tween the headline off with C.leave"
+   ]
+  },
+  "variations": [
+   "mixed physics behaviours on a mirrored floor",
+   "objects into a vessel",
+   "props onto a stage that rose first",
+   "objects knock the hook headline away"
+  ],
+  "combines_with": [
+   "U-OBJ-DROP-IMPACT-SETTLE",
+   "U-OBJ-LOAD-REACTS-TO-LANDINGS"
+  ],
+  "aliases": [
+   "dcrtya2k#0",
+   "s85iaia1#0",
+   "fj7fqz09#0",
+   "nh2gi30h#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-LOAD-REACTS-TO-LANDINGS",
+  "name": "A load or balance reacts to every landing",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "p81igziz",
+    "t": [
+     0.5,
+     5.5
+    ],
+    "craft": 3,
+    "note": "Balance scale tips as weights drop on each side"
+   },
+   {
+    "code": "zhp0vg24",
+    "t": [
+     0.8,
+     4.4
+    ],
+    "craft": 3,
+    "note": "Items pile onto a balanced load that reacts to each landing"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer",
+   "social-creator"
+  ],
+  "use_cases": [
+   "comparison",
+   "hook-opener",
+   "logo-reveal",
+   "list-reveal"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "energetic"
+  ],
+  "tags": [
+   "physics-drop",
+   "follow-through-overlap",
+   "elastic-bounce"
+  ],
+  "communicates": "Weighing, burden, trade-off: each new item changes the balance.",
+  "why_it_works": "The reaction (beam dips, plank tips) makes each item's weight visible, so accumulation becomes a story of cause and effect rather than a list.",
+  "visual_elements": "A two-pan scale hanging from above, or a plank held by a figure; labelled blocks or items dropping onto it.",
+  "layout": "Scale centred; items labelled. Portrait suits a hanging scale; landscape a held plank. Seen in: landscape, portrait.",
+  "sequence": [
+   "system hangs level",
+   "item drops onto one side; beam dips and overshoots",
+   "damped settle at a new tilt",
+   "second item on the other side: beam swings over and settles the other way",
+   "flurry: later items arrive faster, the pile gets messier; camera pushes in"
+  ],
+  "timing": {
+   "duration_s": "drops ~0.3; beam settle ~0.8 damped; flurry ~0.2 s apart",
+   "pacing": "first drops spaced (~0.8 s), then accelerate for overwhelm"
+  },
+  "easing": "Drops LIB['in.cubic']; beam angle springTo with {response: 0.6, damping: 0.5}; items on the pans follow the beam end (child of the beam pivot).",
+  "motion_character": "Weighty, pendulum overshoot, accumulating chaos.",
+  "typography": "Labels on blocks ('Text 1', 'Text 2' style); headline above.",
+  "camera_3d": "Push-in at the end of the accumulation.",
+  "audio": "Thud per drop, creak on beam swing (recommendation; clips were not listened to)",
+  "suitable_for": "pros/cons, workload, comparisons, risk vs reward",
+  "unsuitable_for": "neutral lists with no weighting",
+  "complexity": 3,
+  "requirements": "pivoted beam rig; item art",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "BalanceRig",
+   "props": {
+    "drops": "array of {side, frame, weight}",
+    "maxTilt": "degrees"
+   },
+   "build": [
+    "target(f) = clamp(sum of weights landed by f, -maxTilt, maxTilt)",
+    "angle = chain of springTo calls, each starting at a landing frame from the previous target to the new one",
+    "pan positions = pivot +/- (L*cos a, L*sin a); pans hang vertical",
+    "item y before landing: fall to the pan's current position"
+   ]
+  },
+  "variations": [
+   "hanging two-pan scale",
+   "plank on a figure's head with a growing messy pile"
+  ],
+  "combines_with": [
+   "U-OBJ-RAIN-PILE-UP",
+   "U-OBJ-PIVOT-OSCILLATION-LOOP"
+  ],
+  "aliases": [
+   "p81igziz#0",
+   "zhp0vg24#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-INCREMENTAL-STACK-BUILD",
+  "name": "Parts arrive one by one and build a structure",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "j2kr3s63",
+    "t": [
+     1.2,
+     2.9
+    ],
+    "craft": 3,
+    "note": "Blocks slide in from alternating sides to build a pyramid"
+   },
+   {
+    "code": "eg5c64uv",
+    "t": [
+     0.4,
+     4.9
+    ],
+    "craft": 3,
+    "note": "Pieces interlock while the group re-centres"
+   },
+   {
+    "code": "w0medora",
+    "t": [
+     0.1,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Stacks grow beside a minimal mascot as the copy builds"
+   },
+   {
+    "code": "o7yc4m8p",
+    "t": [
+     1.9,
+     3.6
+    ],
+    "craft": 2,
+    "note": "Path builds itself up out of the floor ahead of the traveller"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "educational-explainer",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "process-steps",
+   "title-card",
+   "list-reveal"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean",
+   "playful",
+   "bold-loud"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance"
+  ],
+  "communicates": "Growth, building up, pieces fitting together, a path forming.",
+  "why_it_works": "Each new piece is a countable step; locking into place shows progress. Re-centring the group after each addition keeps the composition balanced, so it always looks finished.",
+  "visual_elements": "Gradient blocks, puzzle pieces, coin discs or step platforms; reflective floor; small labels.",
+  "layout": "Under the headline (pyramid), centre (puzzle chain), beside a mascot (coin stacks), floor line (staircase). Portrait suits vertical stacks. Seen in: landscape, portrait.",
+  "sequence": [
+   "first piece lands",
+   "next piece arrives from alternating sides (or rises from the floor) and snaps to its slot",
+   "whole group slides so it stays centred",
+   "repeat until complete; labels pop beside finished pieces",
+   "optional: a traveller uses the built steps"
+  ],
+  "timing": {
+   "duration_s": "0.1-0.8 per piece (measured 0.27 s for blocks)",
+   "pacing": "steady cadence; speed up for many small parts (coin discs ~0.1 s)"
+  },
+  "easing": "Pieces C.land with a 2-3 f settle via spring({response: 0.25, damping: 0.7}); re-centre group with C.heavy over the piece's duration.",
+  "motion_character": "Crisp, mechanical, contact snaps; small settle, no wobble.",
+  "typography": "Headline above; each piece can carry a short label that pops on lock.",
+  "camera_3d": "Reflective floor for blocks; staircase seen in profile.",
+  "audio": "Click or block tap per piece, rising pitch for growth (recommendation; clips were not listened to)",
+  "suitable_for": "growth, frameworks, integrations, savings, 'step by step'",
+  "unsuitable_for": "unrelated items that do not form a whole",
+  "complexity": 2,
+  "requirements": "piece art with clear interlock edges",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "StackBuild",
+   "props": {
+    "pieces": "array of {slotX, slotY, from}",
+    "cadence": "frames per piece",
+    "recentre": "boolean"
+   },
+   "build": [
+    "start_i = s + i*cadence",
+    "pos_i = tween(f, start_i, cadence, from_i, slot_i, C.land) + small springTo settle",
+    "groupX = -centroid of pieces landed so far, tweened with C.heavy",
+    "labels: scale-pop after lock"
+   ]
+  },
+  "variations": [
+   "blocks from alternating sides into a pyramid (measured)",
+   "interlocking puzzle pieces with re-centring",
+   "coin stacks growing beside a mascot",
+   "steps rising from the floor ahead of a traveller"
+  ],
+  "combines_with": [
+   "U-OBJ-BOUNCE-HOP-GUIDE",
+   "U-OBJ-FACE-DOWN-FLIP-REVEAL"
+  ],
+  "aliases": [
+   "j2kr3s63#0",
+   "eg5c64uv#0",
+   "w0medora#0",
+   "o7yc4m8p#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-BOUNCE-HOP-GUIDE",
+  "name": "Bouncing ball hops between points to guide attention",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "o8f31vh7",
+    "t": [
+     1.3,
+     3.4
+    ],
+    "craft": 2,
+    "note": "Ball hops up a staircase of steps to a goal"
+   },
+   {
+    "code": "xgy2xy9c",
+    "t": [
+     2.4,
+     3.8
+    ],
+    "craft": 2,
+    "note": "Bouncing ball carries attention to the conclusion"
+   },
+   {
+    "code": "ixc4fvfk",
+    "t": [
+     0.3,
+     2.8
+    ],
+    "craft": 2,
+    "note": "Stop-start hop sequence as a pre-roll"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "title-card",
+   "process-steps",
+   "timeline",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "physics-drop",
+   "squash-stretch",
+   "element-carry-over",
+   "scale-pop"
+  ],
+  "communicates": "Follow me: progression from one point to the next, toward a goal or conclusion.",
+  "why_it_works": "A bouncing actor is a natural pointer; its arcs read as effort, pauses build curiosity about the next destination, and landing on the final element marks the conclusion.",
+  "visual_elements": "Small ball or object, steps or options, a goal icon or conclusion line.",
+  "layout": "Diagonal staircase (landscape), between two options, or across points of a layout; portrait: vertical hops. Seen in: landscape, portrait.",
+  "sequence": [
+   "actor pops in",
+   "hops to point A with squash on landing",
+   "brief pause (0.4-0.9 s)",
+   "hops onward; repeat",
+   "final leap lands on the goal or the next layout's key line"
+  ],
+  "timing": {
+   "duration_s": "hops 0.3-0.4 each; holds 0.4-0.9 (holds measured)",
+   "pacing": "stop-start; each landing on a word or point"
+  },
+  "easing": "arc() per hop with y on a parabola (frame-pure: y = h*4p(1-p)); squash 3 f on landing; holds static.",
+  "motion_character": "Bouncy, playful, rhythmic; squash and stretch.",
+  "typography": "Labels appear where the ball lands.",
+  "camera_3d": null,
+  "audio": "Boing or tap per hop, chime on the goal (recommendation; clips were not listened to)",
+  "suitable_for": "step lists, journeys, comparisons, pre-roll curiosity",
+  "unsuitable_for": "serious or premium tone",
+  "complexity": 1,
+  "requirements": "ball; point coordinates",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HopGuide",
+   "props": {
+    "points": "array of {x,y,hold}",
+    "hopFrames": "per hop",
+    "height": "arc px"
+   },
+   "build": [
+    "build a schedule of hop and hold windows from points",
+    "in a hop: p = progress(...); x = mix(a.x, b.x, p); y = mix(a.y, b.y, p) - height*4*p*(1-p)",
+    "squash: scaleX 1.2 / scaleY 0.8 for 3 f after landing, back with spring"
+   ]
+  },
+  "variations": [
+   "ball climbs a staircase to a goal",
+   "ball carries attention to the conclusion in the next layout",
+   "stop-start hops as a pre-roll before the reveal"
+  ],
+  "combines_with": [
+   "U-OBJ-INCREMENTAL-STACK-BUILD",
+   "U-OBJ-LEAP-TRAJECTORY-TRAIL"
+  ],
+  "aliases": [
+   "o8f31vh7#0",
+   "xgy2xy9c#1",
+   "ixc4fvfk#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-LEAP-TRAJECTORY-TRAIL",
+  "name": "Character leap that leaves its trajectory drawn behind",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "ehwfhho7",
+    "t": [
+     2.375,
+     4.8
+    ],
+    "craft": 3,
+    "note": "Character leap with drawn trajectory trail"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "announcement"
+  ],
+  "tones": [
+   "calm",
+   "playful"
+  ],
+  "tags": [
+   "anticipation",
+   "path-draw-stroke",
+   "follow-through-overlap"
+  ],
+  "communicates": "A journey from A to B, and proof of the distance covered.",
+  "why_it_works": "Anticipation sells the effort, and the dotted trail stays as a record, turning a moment of motion into a diagram of progress.",
+  "visual_elements": "Simple figure, two ledges or platforms, dotted line tracing the arc.",
+  "layout": "Ledges at different heights; portrait gives a tall arc. Seen in: portrait.",
+  "sequence": [
+   "figure crouches (wind-up)",
+   "leaps; rise slower than a pure parabola",
+   "dotted path draws behind as it flies",
+   "lands on the far ledge with a squash",
+   "trail remains"
+  ],
+  "timing": {
+   "duration_s": "~0.25 wind-up, ~0.8 rise, ~1.2 descent (measured)",
+   "pacing": "one leap per transition or milestone"
+  },
+  "easing": "anticipate() for the wind-up; arc() with C.land on x and C.heavy on y; trail = stroke-dashoffset following the same sampled path.",
+  "motion_character": "Anticipation, hang time at the apex, firm landing.",
+  "typography": "Milestone labels at each ledge.",
+  "camera_3d": null,
+  "audio": "Small jump whoosh, landing tap (recommendation; clips were not listened to)",
+  "suitable_for": "career journeys, milestones, before/after",
+  "unsuitable_for": "dense data scenes",
+  "complexity": 2,
+  "requirements": "figure art; SVG path",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LeapTrail",
+   "props": {
+    "from": "{x,y}",
+    "to": "{x,y}",
+    "apex": "px"
+   },
+   "build": [
+    "wind-up: scaleY 0.85 over 7 f with C.wind",
+    "pos = arc(f, s+7, from, to, {dur: 60})",
+    "trail: precompute path samples; draw dashed polyline up to current p",
+    "landing squash with springTo"
+   ]
+  },
+  "variations": [
+   "multiple leaps forming a dotted journey map"
+  ],
+  "combines_with": [
+   "U-OBJ-BOUNCE-HOP-GUIDE"
+  ],
+  "aliases": [
+   "ehwfhho7#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-ORBIT-AROUND-SUBJECT",
+  "name": "Labels or media orbit a still central subject",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "9myndgr1",
+    "t": [
+     0.1,
+     4.27
+    ],
+    "craft": 3,
+    "note": "Labels orbiting a calm central figure"
+   },
+   {
+    "code": "hxx8q666",
+    "t": [
+     1.2,
+     6.0
+    ],
+    "craft": 2,
+    "note": "Footage band orbiting a figure's body"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "2d-motion-graphics",
+   "social-creator",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "testimonial-quote",
+   "team-intro",
+   "feature-showcase"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "continuous-loop",
+   "orbit-rotation",
+   "carousel-wheel"
+  ],
+  "communicates": "Everything revolves around this; many things surround a calm centre.",
+  "why_it_works": "Tilted elliptical orbits pass in front of and behind the subject, creating depth with simple 2D, while the subject stays calm and readable.",
+  "visual_elements": "Central figure or person; tilted ellipses or a curved band of video panels; small labels.",
+  "layout": "Subject centred; ellipses wider than tall. Portrait: two ellipses stacked at different tilts. Seen in: landscape, portrait.",
+  "sequence": [
+   "subject in place",
+   "orbit paths draw or the band forms (~0.4 s)",
+   "items travel slowly along the orbits, switching z-order behind the subject at the far side",
+   "continuous until the scene changes"
+  ],
+  "timing": {
+   "duration_s": "one revolution several seconds; band ~1 panel per second",
+   "pacing": "background loop under narration"
+  },
+  "easing": "Linear around the orbit (constant angular speed); formation C.land.",
+  "motion_character": "Calm, constant, meditative.",
+  "typography": "Small labels riding the orbits; main line above.",
+  "camera_3d": "Z-order flip at the back half of the ellipse; scale items 0.85 at the back for depth.",
+  "audio": "Ambient pad (recommendation; clips were not listened to)",
+  "suitable_for": "ecosystems, focus/calm metaphors, features around a core",
+  "unsuitable_for": "more than ~6 orbiting items (clutter)",
+  "complexity": 2,
+  "requirements": "subject cut-out split into front and back layers if items pass through",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "OrbitRing",
+   "props": {
+    "items": "nodes",
+    "rx": "px",
+    "ry": "px",
+    "tilt": "deg",
+    "period": "frames"
+   },
+   "build": [
+    "a_i = 2*pi*(f/period + i/n)",
+    "x = rx*cos a, y = ry*sin a, rotated by tilt",
+    "zIndex: behind subject when sin a < 0; scale = 0.9 + 0.1*sin a",
+    "band variant: panels placed on a cylinder in R3F rotating at constant speed"
+   ]
+  },
+  "variations": [
+   "two tilted orbits with labels",
+   "video band wrapping a person like a belt"
+  ],
+  "combines_with": [
+   "U-OBJ-IDLE-HERO-LOOP"
+  ],
+  "aliases": [
+   "9myndgr1#0",
+   "hxx8q666#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-MASCOT-MOOD-SWAP",
+  "name": "Minimal mascot face changes mood as factors build",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "11p6feq3",
+    "t": [
+     1.97,
+     7.3
+    ],
+    "craft": 3,
+    "note": "Character face reacts as factors accumulate"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "stat-highlight"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "glow-pulse"
+  ],
+  "communicates": "How this situation feels: the emotional verdict of the data.",
+  "why_it_works": "A two-feature face is instantly readable; its slow shift from smile to frown makes abstract factors feel personal.",
+  "visual_elements": "Glowing sphere or simple head with dot eyes and a line mouth; factors orbiting it.",
+  "layout": "Centre; factors around. Seen in: landscape.",
+  "sequence": [
+   "face neutral or smiling",
+   "factors arrive one by one",
+   "mouth curve and eyes shift gradually",
+   "final mood holds over the result"
+  ],
+  "timing": {
+   "duration_s": "~3 gradual",
+   "pacing": "spans a whole explanation beat"
+  },
+  "easing": "Mouth curvature interpolated with C.drift; glow pulses with sine.",
+  "motion_character": "Slow, continuous, emotional.",
+  "typography": null,
+  "camera_3d": "Sphere in 3D in the source; 2D works.",
+  "audio": "Tone shift from bright to minor pad (recommendation; clips were not listened to)",
+  "suitable_for": "risk, sentiment, health of a system",
+  "unsuitable_for": "serious medical or tragic topics",
+  "complexity": 2,
+  "requirements": "face drawn as SVG paths",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "MoodFace",
+   "props": {
+    "mood": "-1..1 over time"
+   },
+   "build": [
+    "mouth path: quadratic curve with control y = mix(-k, k, mood)",
+    "eyes squash slightly with negative mood",
+    "mood(f) = tween over the factor beats with C.drift"
+   ]
+  },
+  "variations": [],
+  "combines_with": [
+   "U-OBJ-ORBIT-AROUND-SUBJECT"
+  ],
+  "aliases": [
+   "11p6feq3#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-IMPACT-PAYOFF-STRIKE",
+  "name": "Actor teases, then strikes a target and the payoff replaces it",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "dey8zfxc",
+    "t": [
+     0.0,
+     3.7
+    ],
+    "craft": 3,
+    "note": "Teasing orbit before an impact"
+   },
+   {
+    "code": "isnfluhi",
+    "t": [
+     0.6,
+     7.8
+    ],
+    "craft": 2,
+    "note": "Near-miss bounces build up to a breaking strike"
+   },
+   {
+    "code": "cdlect3v",
+    "t": [
+     2.3,
+     3.4
+    ],
+    "craft": 2,
+    "note": "Collider block knocks one word into the next"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "section-transition"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "anticipation",
+   "orbit-rotation",
+   "physics-drop",
+   "particle-burst",
+   "scale-burst"
+  ],
+  "communicates": "Breakthrough: after effort or hesitation, the change happens.",
+  "why_it_works": "Repeated near-misses or a slowing orbit build anticipation; the final hit releases it, and swapping the target for the payoff makes the cause visible.",
+  "visual_elements": "A small actor (ball, block, dot), a target (bar, word, square), shatter particles.",
+  "layout": "Centre stage; landscape gives room for wide orbits. Seen in: landscape.",
+  "sequence": [
+   "actor circles the target or bumps it without effect (1-3 times)",
+   "slowing at extremes, building tension",
+   "final strike: actor accelerates in",
+   "target shatters or is knocked aside",
+   "payoff word or object settles in its place"
+  ],
+  "timing": {
+   "duration_s": "tease 1-4; strike ~0.3; shatter ~0.8",
+   "pacing": "strike on the key word of the line"
+  },
+  "easing": "Tease: sine with slow extremes; strike C.whip or ease-in; shatter pieces LIB['out.expo'] outward with gravity; payoff spring({damping: 0.7}).",
+  "motion_character": "Teasing, then violent, then settled.",
+  "typography": "Payoff word replaces the target; jitter 0.3 s after the hit.",
+  "camera_3d": "Optional camera shake on the hit.",
+  "audio": "Light taps on near-misses, big crack on the strike (recommendation; clips were not listened to)",
+  "suitable_for": "breakthroughs, problem-solution, swapping an old word for a new one",
+  "unsuitable_for": "gentle, calm tones",
+  "complexity": 3,
+  "requirements": "shatter pieces (pre-cut shapes)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "StrikePayoff",
+   "props": {
+    "teases": "number of near-misses",
+    "strikeAt": "frame",
+    "payoff": "ReactNode"
+   },
+   "build": [
+    "tease path: angle = A*sin(...) around target with slowing at extremes",
+    "strike: pos = tween(..., C.whip)",
+    "shatter: pieces get velocity from rand(seed+i) and y += g*t^2",
+    "payoff: scale springTo from 0.6 to 1 starting at strike"
+   ]
+  },
+  "variations": [
+   "teasing orbit then strike",
+   "near-miss bounces then break",
+   "collider block slams a word and the new word settles"
+  ],
+  "combines_with": [
+   "U-OBJ-CONVERGE-HOLD-SNAP-LOCK"
+  ],
+  "aliases": [
+   "dey8zfxc#1",
+   "isnfluhi#0",
+   "cdlect3v#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-CONVERGE-HOLD-SNAP-LOCK",
+  "name": "Pieces converge, hold just short, then lock together on one beat",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "19v9y3ml",
+    "t": [
+     0.3,
+     4.3
+    ],
+    "craft": 3,
+    "note": "Many inputs hover, then plug in on one beat"
+   },
+   {
+    "code": "g57nqbn4",
+    "t": [
+     0.1,
+     4.3
+    ],
+    "craft": 2,
+    "note": "Ticking alignment, then a flash-lock merge"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "stat-highlight",
+   "comparison"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "scale-burst",
+   "glow-pulse",
+   "anticipation"
+  ],
+  "communicates": "Integration: many parts connect into one system at once.",
+  "why_it_works": "Stopping just short creates suspense; the simultaneous snap with a punch-in and ring turns connection into an event. The pause is what makes the hit land.",
+  "visual_elements": "Central object (device, shape), labelled connectors or two halves, a shockwave ring, a glow or fill after locking.",
+  "layout": "Centre; connectors from all sides. Portrait fits a tall device with inputs top and bottom. Seen in: portrait.",
+  "sequence": [
+   "inputs approach on C.land and stop just short",
+   "hold ~1.3 s (or tick-rotate pieces into alignment)",
+   "all snap in on a single frame",
+   "camera punches in slightly; ring expands; flash",
+   "centre fills or glows (state 'on')"
+  ],
+  "timing": {
+   "duration_s": "approach ~1.5; wait ~1.3; snap 1 frame; ring ~0.8 (measured)",
+   "pacing": "snap on the key word or a beat drop"
+  },
+  "easing": "Approach C.land; ticks C.whip in 3 f steps; snap is a cut; ring scale LIB['out.expo'], opacity linear fade; punch-in springTo scale 1 to 1.04 {response: 0.3, damping: 0.8}.",
+  "motion_character": "Calm, then decisive single-frame snap, then energy outward.",
+  "typography": "Main text stays fixed above; labels on connectors.",
+  "camera_3d": "Small punch-in only.",
+  "audio": "Silence or riser during the hold, impact on the snap (recommendation; clips were not listened to)",
+  "suitable_for": "integrations, merges, power-on, 'it all connects'",
+  "unsuitable_for": "gradual processes",
+  "complexity": 2,
+  "requirements": "central object; connector art",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SnapLock",
+   "props": {
+    "inputs": "array of {from, dock}",
+    "holdFrames": "number",
+    "ring": "boolean"
+   },
+   "build": [
+    "approach: pos = tween(f, s, 45, from, dock - gap, C.land)",
+    "at snapFrame: pos = dock (hard step)",
+    "ring: scale = mix(0.5, 3, progress(f, snap, 24, LIB['out.expo'])), opacity = 1 - progress",
+    "punch: wrap in a group with scale springTo after snap",
+    "fill: tween fill level after snap"
+   ]
+  },
+  "variations": [
+   "many labelled connectors plug in at once (measured)",
+   "two pieces tick-rotate into alignment, then accelerate and flash-lock"
+  ],
+  "combines_with": [
+   "U-OBJ-IMPACT-PAYOFF-STRIKE",
+   "U-OBJ-CONTAINER-SPILLS-CONTENTS"
+  ],
+  "aliases": [
+   "19v9y3ml#0",
+   "g57nqbn4#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-CONTAINER-SPILLS-CONTENTS",
+  "name": "Container opens and ejects what builds the next graphic",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "0xdw3f3n",
+    "t": [
+     1.0,
+     2.0
+    ],
+    "craft": 2,
+    "note": "Object splits open and spills its contents"
+   },
+   {
+    "code": "oq9u0uyf",
+    "t": [
+     1.3,
+     4.9
+    ],
+    "craft": 2,
+    "note": "Clicked container ejects a shape that builds the next graphic"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "feature-showcase",
+   "title-card",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "scale-burst",
+   "particle-burst",
+   "mask-reveal",
+   "cursor-click-sim",
+   "shape-morph"
+  ],
+  "communicates": "What's inside: the contents of a product, file or idea, unpacked.",
+  "why_it_works": "Opening a container gives a reason for new elements to appear, and ejected pieces carry the layout into the next graphic, so the cut feels caused.",
+  "visual_elements": "A central object or icon, a seam or click point, icons or bars that burst out with glow and rotation.",
+  "layout": "Container centre; contents scatter or rearrange into a row/timeline. Seen in: landscape, portrait.",
+  "sequence": [
+   "container sits (optionally clicked by a cursor)",
+   "it parts along a seam or pops open",
+   "contents burst out with overshoot and slight rotation",
+   "pieces regroup into the next graphic (timeline, icon row)"
+  ],
+  "timing": {
+   "duration_s": "open ~0.3; burst ~0.7; regroup ~1-2",
+   "pacing": "click/open on the cue word"
+  },
+  "easing": "Open C.whip; burst overshoot via spring({response: 0.35, damping: 0.6}); regroup C.land with react(i) offsets.",
+  "motion_character": "Pop, overshoot, then orderly.",
+  "typography": "Labels attach once pieces settle in the new graphic.",
+  "camera_3d": null,
+  "audio": "Pop on open, sparkle on burst (recommendation; clips were not listened to)",
+  "suitable_for": "feature unpacking, 'what's inside', data breakdowns",
+  "unsuitable_for": "minimal single-message scenes",
+  "complexity": 2,
+  "requirements": "container split in two halves; content icons",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SpillOut",
+   "props": {
+    "items": "nodes with target positions",
+    "openAt": "frame"
+   },
+   "build": [
+    "halves translateY +/- gap with C.whip",
+    "item i: from centre to burst point via springTo, then to final slot via tween C.land at react(i)",
+    "glow: drop-shadow opacity pulse during burst"
+   ]
+  },
+  "variations": [
+   "object splits on a seam and icons spill",
+   "clicked icon ejects a bar that splits into a timeline"
+  ],
+  "combines_with": [
+   "U-OBJ-HERO-SATELLITE-POPS",
+   "cursor click simulation"
+  ],
+  "aliases": [
+   "0xdw3f3n#0",
+   "oq9u0uyf#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-HERO-SATELLITE-POPS",
+  "name": "Hero arrives, then satellite items pop out around it",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "5oq9n9bv",
+    "t": [
+     0.2,
+     1.8
+    ],
+    "craft": 2,
+    "note": "Character bursts in with a radial ring of themed icons"
+   },
+   {
+    "code": "vn9anubh",
+    "t": [
+     0.8,
+     2.0
+    ],
+    "craft": 2,
+    "note": "Phone swings upright with notification chips around it"
+   },
+   {
+    "code": "lzb9jdep",
+    "t": [
+     0.5,
+     3.2
+    ],
+    "craft": 2,
+    "note": "Faceless avatar shoots up and frames two choices"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "business-finance",
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "social-post",
+   "app-demo",
+   "list-reveal"
+  ],
+  "tones": [
+   "playful",
+   "bold-loud",
+   "warm-friendly",
+   "corporate-clean"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "trail-motion-blur",
+   "scale-burst",
+   "ease-out-entrance"
+  ],
+  "communicates": "This subject, and what comes with it: options, notifications, themes.",
+  "why_it_works": "The hero sets the anchor; satellites radiating from it show relationships without lines, and their stagger reads as the hero 'producing' them.",
+  "visual_elements": "Person cut-out, phone or faceless avatar; icons, notification chips or option pills around it.",
+  "layout": "Hero centre; satellites radial or at left/right. Portrait: two pills left/right under the hero. Seen in: landscape, portrait.",
+  "sequence": [
+   "hero rockets in (from bottom with blur, or swings upright from the edge)",
+   "settles centre",
+   "satellites pop out from behind/around it with stagger",
+   "optional key word drops over the hero"
+  ],
+  "timing": {
+   "duration_s": "hero 0.5-1.2; pops ~0.3 each, 0.15-0.6 s apart",
+   "pacing": "hook opener; pills timed to spoken options"
+  },
+  "easing": "Hero C.land (with blur proportional to speed); satellites spring({response: 0.3, damping: 0.6}) on scale from the hero's centre, react(i) offsets.",
+  "motion_character": "Energetic arrival, bouncy satellites.",
+  "typography": "Key word letter by letter over the hero, or labels in pills.",
+  "camera_3d": null,
+  "audio": "Whoosh for hero, pops for satellites (recommendation; clips were not listened to)",
+  "suitable_for": "choices, app notifications, persona intros",
+  "unsuitable_for": "more than ~6 satellites",
+  "complexity": 2,
+  "requirements": "hero cut-out; satellite icons/chips",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HeroSatellites",
+   "props": {
+    "hero": "node",
+    "satellites": "array of {node, angle, radius}"
+   },
+   "build": [
+    "hero y = tween(f, s, 15, H, 0, C.land); blur from velocity",
+    "satellite i: r = springTo(f, s+15+react(i,2), 0, radius_i); pos = polar(angle_i, r); scale same spring"
+   ]
+  },
+  "variations": [
+   "person bursts in with a radial ring of themed 3D icons",
+   "phone swings upright with notification chips",
+   "faceless avatar shoots up and frames two choice pills"
+  ],
+  "combines_with": [
+   "U-OBJ-CONTAINER-SPILLS-CONTENTS",
+   "U-OBJ-ABSTRACT-CROWD-SWELL"
+  ],
+  "aliases": [
+   "5oq9n9bv#0",
+   "vn9anubh#1",
+   "lzb9jdep#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-ABSTRACT-CROWD-SWELL",
+  "name": "Simple head shapes swell up to form a crowd",
+  "family": "OBJ",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "99fwv53b",
+    "t": [
+     2.0,
+     3.5
+    ],
+    "craft": 3,
+    "note": "Faceless avatar crowd rises behind a hero object"
+   },
+   {
+    "code": "ogxd1viu",
+    "t": [
+     0.3,
+     1.6
+    ],
+    "craft": 2,
+    "note": "Abstract crowd mound with phones raised behind it"
+   },
+   {
+    "code": "vbgx8h2p",
+    "t": [
+     0.3,
+     1.8
+    ],
+    "craft": 2,
+    "note": "Crowd swell that literalises the copy"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "educational-explainer",
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "social-post",
+   "feature-showcase"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "calm",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "scale-burst",
+   "ease-out-entrance"
+  ],
+  "communicates": "People: users, community, audience, scale of adoption.",
+  "why_it_works": "Faceless circles read as people without casting or identity issues; popping them up in growing numbers literalises 'more and more people'.",
+  "visual_elements": "Rounded heads (circles, sphere-heads with tiny accent eyes), optionally phones raised behind; a hero object (globe) behind.",
+  "layout": "Bottom of frame as a mound; heads overlap. Portrait gives a tall mound under a globe or headline. Seen in: landscape, portrait.",
+  "sequence": [
+   "first heads rise from below the frame edge",
+   "more pop up faster in growing numbers and colours",
+   "mound fills; optional phones pop up behind as if raised",
+   "hold with subtle bobbing"
+  ],
+  "timing": {
+   "duration_s": "1.2-1.5; pops ~0.15, 0.1-0.3 s apart, accelerating",
+   "pacing": "under 'thousands of users' type lines"
+  },
+  "easing": "Each head springTo on y {response: 0.3, damping: 0.65}; start offsets from an accelerating schedule (ramp) + rand jitter.",
+  "motion_character": "Bubbly, accelerating, friendly.",
+  "typography": "Headline above the mound.",
+  "camera_3d": null,
+  "audio": "Rising pops, crowd murmur (recommendation; clips were not listened to)",
+  "suitable_for": "community, user growth, events",
+  "unsuitable_for": "specific named people",
+  "complexity": 1,
+  "requirements": "none beyond shapes",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CrowdSwell",
+   "props": {
+    "count": "number",
+    "colors": "theme meaning colours",
+    "seed": "number"
+   },
+   "build": [
+    "positions: poisson-ish mound from rand(seed)",
+    "start_i = s + round(total * ramp-curve(i/count))",
+    "y_i = springTo(f, start_i, +200, rest_i, {response: 0.3, damping: 0.65})"
+   ]
+  },
+  "variations": [
+   "sphere-head avatars rising in front of a globe",
+   "heads with phones raised behind",
+   "colourful crowd swell"
+  ],
+  "combines_with": [
+   "U-OBJ-HERO-SATELLITE-POPS"
+  ],
+  "aliases": [
+   "99fwv53b#1",
+   "ogxd1viu#0",
+   "vbgx8h2p#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-RIDE-THE-RIBBON",
+  "name": "Items ride a sweeping ribbon across the frame",
+  "family": "OBJ",
+  "tier": "signature",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ulztdhxu",
+    "t": [
+     0.2,
+     1.9
+    ],
+    "craft": 4,
+    "note": "Avatars ride the crests of a moving ribbon"
+   },
+   {
+    "code": "ji58ebgd",
+    "t": [
+     0.7,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Product rides in on a colour swoosh with corner text pairs"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "product-ad"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "outro-cta",
+   "product-hero"
+  ],
+  "tones": [
+   "playful",
+   "warm-friendly",
+   "minimal-editorial",
+   "energetic"
+  ],
+  "tags": [
+   "ribbon-flow",
+   "stagger-cascade",
+   "kinetic-stack"
+  ],
+  "communicates": "Flow, togetherness, momentum: things carried along one path.",
+  "why_it_works": "The ribbon is both path and graphic; items pinned to its crests move with it, so one stroke animates the whole composition, and the bends make negative space for words.",
+  "visual_elements": "Thick undulating stroke or colour swoosh; avatar badges or a tilted product cut-out; short words in the gaps.",
+  "layout": "Ribbon crosses the frame diagonally or as an S; words sit in bends. Portrait: S-curve top to bottom. Seen in: landscape, portrait.",
+  "sequence": [
+   "ribbon head sweeps in, drawing its length",
+   "items ride its crests (positioned by path length)",
+   "short words appear in the negative space of each bend",
+   "ribbon exits or widens into the next scene"
+  ],
+  "timing": {
+   "duration_s": "~1.7-2 total",
+   "pacing": "words timed per bend"
+  },
+  "easing": "Draw progress LIB['inOut.cubic']; items positioned at path.getPointAtLength(L*p - offset_i); fluid, no stops.",
+  "motion_character": "Fluid, continuous, wave-like.",
+  "typography": "Short words in bends; two-tier corner text for product versions.",
+  "camera_3d": null,
+  "audio": "Whoosh following the sweep (recommendation; clips were not listened to)",
+  "suitable_for": "community, collaboration, product flow",
+  "unsuitable_for": "static data",
+  "complexity": 3,
+  "requirements": "SVG path with precomputed length samples",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RibbonRide",
+   "props": {
+    "d": "SVG path",
+    "riders": "array of {node, offset}",
+    "width": "stroke px"
+   },
+   "build": [
+    "precompute samples of the path once (useMemo)",
+    "dashoffset = L*(1-p), p = progress(f, s, 51, LIB['inOut.cubic'])",
+    "rider i position = sample(L*p - offset_i); rotation = tangent angle",
+    "words: fade/scale in when p passes their bend"
+   ]
+  },
+  "variations": [
+   "avatars on crests",
+   "product on a colour swoosh with corner text pairs"
+  ],
+  "combines_with": [
+   "U-OBJ-CURVED-PATH-TRAVEL"
+  ],
+  "aliases": [
+   "ulztdhxu#1",
+   "ji58ebgd#0"
+  ],
+  "basis": "estimated",
+  "notes": "Highest craft source in this family (craft 4).",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-OBJ-PROP-WEDGE-IN-CAPTION",
+  "name": "Prop whips in and wedges between caption lines",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "0h8mlpk7",
+    "t": [
+     0.3,
+     0.9
+    ],
+    "craft": 2,
+    "note": "Prop whips in and wedges between caption lines"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "trail-motion-blur",
+   "ease-out-entrance"
+  ],
+  "communicates": "The topic as an object, sitting inside the sentence.",
+  "why_it_works": "The prop's stopping point becomes the hinge of the type layout; it illustrates the caption without extra words.",
+  "visual_elements": "One cut-out prop; 2-3 word caption split around it.",
+  "layout": "Word 1 top-left, prop centre gap, words 2-3 below; portrait. Seen in: portrait.",
+  "sequence": [
+   "first word pops",
+   "prop sweeps in from the edge with velocity blur",
+   "decelerates into the gap",
+   "remaining words pop around it"
+  ],
+  "timing": {
+   "duration_s": "sweep ~0.5",
+   "pacing": "hook in the first second"
+  },
+  "easing": "LIB['out.expo'] with blur tied to velocity.",
+  "motion_character": "Snappy whip, hard stop.",
+  "typography": "Caption lines leave a gap sized to the prop.",
+  "camera_3d": null,
+  "audio": "Whip whoosh (recommendation; clips were not listened to)",
+  "suitable_for": "social hooks about money, food, gadgets",
+  "unsuitable_for": "corporate captions",
+  "complexity": 1,
+  "requirements": "cut-out prop",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PropWedge",
+   "props": {
+    "prop": "node",
+    "from": "'left' | 'right' | 'top'"
+   },
+   "build": [
+    "x = tween(f, s, 15, offscreen, gapX, LIB['out.expo'])",
+    "blur = k*|x(f)-x(f-1)|",
+    "words scale-pop with react(i)"
+   ]
+  },
+  "variations": [
+   "prop drops from top with bounce",
+   "two props from opposite sides"
+  ],
+  "combines_with": [
+   "U-OBJ-DROP-IMPACT-SETTLE"
+  ],
+  "aliases": [
+   "0h8mlpk7#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-CURVED-PATH-TRAVEL",
+  "name": "Object travels a curved path while growing into place",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "87azrfc8",
+    "t": [
+     0.1,
+     2.3
+    ],
+    "craft": 2,
+    "note": "Icon floats in from a corner on an arc and grows into place"
+   },
+   {
+    "code": "2etw64to",
+    "t": [
+     0.1,
+     3.3
+    ],
+    "craft": 2,
+    "note": "Mark rolls along a giant horizon curve"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "title-card",
+   "intro",
+   "hook-opener",
+   "logo-reveal"
+  ],
+  "tones": [
+   "playful",
+   "techy-futuristic",
+   "calm",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "ease-out-entrance"
+  ],
+  "communicates": "Arrival from far away; a small thing on a big world.",
+  "why_it_works": "Curved paths feel natural and organic compared to straight lines; growing scale on the way sells approach from depth.",
+  "visual_elements": "Small icon or round mark; optional huge circle edge (planet horizon).",
+  "layout": "Starts in a corner, arcs to centre; or rolls along the edge of a giant circle filling a corner. Seen in: landscape, portrait.",
+  "sequence": [
+   "object tiny in a corner",
+   "travels an arc toward its spot, scaling up (or rolling along the curve)",
+   "settles; headline slides in beside it"
+  ],
+  "timing": {
+   "duration_s": "0.6-2.2",
+   "pacing": "opener; headline follows quickly"
+  },
+  "easing": "arc() from motion.ts (different curves on x and y); rolling = rotation = distance / radius.",
+  "motion_character": "Smooth, organic, gentle.",
+  "typography": "Headline slides in beside the settled object.",
+  "camera_3d": null,
+  "audio": "Soft rising whoosh (recommendation; clips were not listened to)",
+  "suitable_for": "logos, icons, brand marks",
+  "unsuitable_for": "urgent or punchy beats",
+  "complexity": 1,
+  "requirements": "none",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ArcTravel",
+   "props": {
+    "from": "{x,y,scale}",
+    "to": "{x,y,scale}"
+   },
+   "build": [
+    "pos = arc(f, s, from, to)",
+    "scale = tween(f, s, d, from.scale, to.scale, C.land)",
+    "roll variant: angle along a circle; self-rotation = arcLength/r"
+   ]
+  },
+  "variations": [
+   "icon floats in on an arc and grows",
+   "mark rolls along a giant horizon curve"
+  ],
+  "combines_with": [
+   "U-OBJ-RIDE-THE-RIBBON"
+  ],
+  "aliases": [
+   "87azrfc8#0",
+   "2etw64to#0"
+  ],
+  "basis": "estimated",
+  "notes": "Close to a generic entrance; kept for the arc-plus-scale and rolling-on-curve principle.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-SCREEN-PROP-GLOW-REVEAL",
+  "name": "Screen prop flares white and the answer resolves from the glow",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "jivcmhgz",
+    "t": [
+     0.6,
+     1.6
+    ],
+    "craft": 3,
+    "note": "Retro screen prop flares to reveal its own line"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "glow-pulse",
+   "ease-out-entrance"
+  ],
+  "communicates": "The answer appears on the screen, like a broadcast.",
+  "why_it_works": "The bloom hides the swap and draws the eye to the screen; resolving text out of light feels like a signal coming in.",
+  "visual_elements": "Retro TV or monitor prop, halftone texture, white bloom, answer text.",
+  "layout": "Prop tilted, centre; portrait. Seen in: portrait.",
+  "sequence": [
+   "TV swings up into place",
+   "screen blooms white",
+   "answer text resolves out of the glow"
+  ],
+  "timing": {
+   "duration_s": "~1",
+   "pacing": "the answer to a question in the previous line"
+  },
+  "easing": "Swing C.land; bloom opacity C.reveal up then LIB['out.cubic'] down; text blur 12px to 0.",
+  "motion_character": "Swing then glow, soft resolve.",
+  "typography": "Answer text inside the screen, blur-to-sharp.",
+  "camera_3d": null,
+  "audio": "CRT power-on hum (recommendation; clips were not listened to)",
+  "suitable_for": "Q&A reveals, retro themes",
+  "unsuitable_for": "clean minimal UI",
+  "complexity": 2,
+  "requirements": "TV prop with screen mask",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ScreenFlare",
+   "props": {
+    "text": "string"
+   },
+   "build": [
+    "rotation springTo from -20 to -6",
+    "white overlay on screen mask: opacity peak at 6 f then fade 12 f",
+    "text filter blur = mix(12, 0, ...)"
+   ]
+  },
+  "variations": [
+   "phone screen bloom"
+  ],
+  "combines_with": [
+   "U-OBJ-HELD-PROP-PRESENT"
+  ],
+  "aliases": [
+   "jivcmhgz#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-SAME-SLOT-STATE-CHAIN",
+  "name": "One object stays in place while its state changes to tell a story",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "bxm98q37",
+    "t": [
+     1.4,
+     4.8
+    ],
+    "craft": 3,
+    "note": "Rotate-to-swap generational flat lay"
+   },
+   {
+    "code": "m9vx463x",
+    "t": [
+     2.0,
+     4.5
+    ],
+    "craft": 2,
+    "note": "Icon morph chain tells a micro-story"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "tech-ai-explainer",
+   "product-ad"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "hook-opener",
+   "timeline"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "dramatic-cinematic",
+   "minimal-editorial",
+   "premium-luxury"
+  ],
+  "tags": [
+   "shape-morph",
+   "ease-out-entrance",
+   "orbit-rotation"
+  ],
+  "communicates": "Evolution: versions, generations or steps of the same thing.",
+  "why_it_works": "Keeping position fixed isolates the change; a rotation or morph between states hides the swap and makes each change feel like a step.",
+  "visual_elements": "One product or circular object on a textured surface; annotation frame; one caption per state.",
+  "layout": "Centre top-down flat lay (portrait), or a circular icon centred with caption below. Seen in: portrait.",
+  "sequence": [
+   "object state 1 with caption",
+   "rotate (or morph) in place; swap the asset at the midpoint",
+   "annotation frame rotates along",
+   "state 2 with new caption; repeat"
+  ],
+  "timing": {
+   "duration_s": "0.6-1 per state change",
+   "pacing": "one state per spoken step"
+  },
+  "easing": "LIB['inOut.cubic'] on rotation; swap at peak motion blur; morphs C.whip.",
+  "motion_character": "Controlled turns, steady rhythm.",
+  "typography": "Caption per state, swapped with the object.",
+  "camera_3d": "Top-down flat lay with fixed window shadows on the surface.",
+  "audio": "Click or tick per state (recommendation; clips were not listened to)",
+  "suitable_for": "product history, version comparisons, step changes",
+  "unsuitable_for": "unrelated items",
+  "complexity": 2,
+  "requirements": "aligned assets per state (same pivot and footprint)",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "StateChain",
+   "props": {
+    "states": "array of {node, caption}",
+    "perState": "frames"
+   },
+   "build": [
+    "k = floor((f-s)/perState); local progress p",
+    "rotation = k*90 + 90*progress(..., LIB['inOut.cubic'])",
+    "render state k before p=0.5, state k+1 after",
+    "captions crossfade at the swap"
+   ]
+  },
+  "variations": [
+   "rotate-to-swap product generations",
+   "icon morph chain: badge to sphere to clock"
+  ],
+  "combines_with": [
+   "U-OBJ-RAPID-VARIANT-CYCLE"
+  ],
+  "aliases": [
+   "m9vx463x#0",
+   "bxm98q37#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-RAPID-VARIANT-CYCLE",
+  "name": "Locked frame, product hard-cuts through its variants",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "vsuyfc19",
+    "t": [
+     1.03,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Locked frame, rapid variant cycling"
+   }
+  ],
+  "genres": [
+   "product-ad",
+   "ecommerce-retail"
+  ],
+  "use_cases": [
+   "product-hero",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "swap-replace"
+  ],
+  "communicates": "Range: it comes in many colours/styles.",
+  "why_it_works": "Everything else is locked, so the only change is the variant; a fast steady beat makes the range feel big.",
+  "visual_elements": "Product in a fixed position; static background and type.",
+  "layout": "Centre product; type fixed. Seen in: portrait.",
+  "sequence": [
+   "frame locked",
+   "product hard-cuts to the next variant every 0.233 s",
+   "lands on the hero variant"
+  ],
+  "timing": {
+   "duration_s": "0.233 per variant (measured)",
+   "pacing": "~7 frames at 30 fps; can sync to beat"
+  },
+  "easing": "None: hard cuts.",
+  "motion_character": "Staccato, rhythmic.",
+  "typography": "Static; optional variant name swapping with each cut.",
+  "camera_3d": null,
+  "audio": "Tick or hi-hat on every cut (recommendation; clips were not listened to)",
+  "suitable_for": "colour ranges, styles, options",
+  "unsuitable_for": "variants that need explanation",
+  "complexity": 1,
+  "requirements": "variant assets perfectly aligned",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "VariantCycle",
+   "props": {
+    "variants": "nodes",
+    "framesPer": "7"
+   },
+   "build": [
+    "i = min(n-1, floor((f-s)/framesPer))",
+    "render variants[i]; no tween"
+   ]
+  },
+  "variations": [
+   "slowing cadence to land on the hero"
+  ],
+  "combines_with": [
+   "U-OBJ-SAME-SLOT-STATE-CHAIN"
+  ],
+  "aliases": [
+   "vsuyfc19#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-ROUNDEL-RING-BUILD",
+  "name": "Spinning seed snaps into a disc and rings pop outward",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "8xo14lq7",
+    "t": [
+     0.5,
+     2.0
+    ],
+    "craft": 2,
+    "note": "Spinning seed snaps into a concentric roundel"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "title-card",
+   "announcement"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "playful"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "scale-burst"
+  ],
+  "communicates": "A badge, target or seal being stamped into existence.",
+  "why_it_works": "A small spinning element gives a focus; the snap to a large disc and outward rings is a satisfying build that ends as a clean emblem.",
+  "visual_elements": "Small badge, outline stroke drawing, large plain disc, concentric rings.",
+  "layout": "Centre. Seen in: landscape.",
+  "sequence": [
+   "badge spins in while its outline draws",
+   "snaps to a large disc",
+   "concentric rings pop outward one by one"
+  ],
+  "timing": {
+   "duration_s": "~1.5; pops ~0.1 each",
+   "pacing": "logo or badge moment"
+  },
+  "easing": "Spin LIB['out.expo']; ring pops spring({response: 0.25, damping: 0.6}).",
+  "motion_character": "Spin, snap, pop-pop-pop.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Pops per ring (recommendation; clips were not listened to)",
+  "suitable_for": "badges, stickers, targets, seals",
+  "unsuitable_for": "long content",
+  "complexity": 1,
+  "requirements": "none",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RoundelBuild",
+   "props": {
+    "rings": "number"
+   },
+   "build": [
+    "rotation = mix(360, 0, progress(..., LIB['out.expo']))",
+    "outline stroke-dashoffset with C.land",
+    "ring i scale springTo at s + 6 + 3i"
+   ]
+  },
+  "variations": [],
+  "combines_with": [
+   "U-OBJ-CONVERGE-HOLD-SNAP-LOCK"
+  ],
+  "aliases": [
+   "8xo14lq7#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-IDLE-HERO-LOOP",
+  "name": "Single hero object stays alive with a slow idle loop",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "q8arhz2n",
+    "t": [
+     0.1,
+     3.8
+    ],
+    "craft": 2,
+    "note": "Idle-rotating 3D glyph under a question"
+   },
+   {
+    "code": "ezx6apzn",
+    "t": [
+     2.6,
+     6.0
+    ],
+    "craft": 2,
+    "note": "Breathing gradient orb as the 'solution' character"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "tech-ai-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "outro-cta",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "continuous-loop",
+   "word-by-word",
+   "liquid-blob"
+  ],
+  "communicates": "This is the subject; it is alive while you read.",
+  "why_it_works": "Constant gentle motion keeps attention without competing with text; a slow rotation shows 3D form, a breathing blob feels organic.",
+  "visual_elements": "A 3D glyph or a soft gradient blob; one line of text.",
+  "layout": "Hero centre or left of centre; text above or sliding out from behind it. Seen in: portrait.",
+  "sequence": [
+   "hero enters (drop or ease-out)",
+   "settles",
+   "idle: constant slow rotation or outline morph",
+   "text arrives alongside"
+  ],
+  "timing": {
+   "duration_s": "loop indefinitely; rotation ~20 deg/s; blob ~1 s period",
+   "pacing": "under a question or a statement"
+  },
+  "easing": "Linear rotation; blob outline from noise1 per control point.",
+  "motion_character": "Calm, continuous, never stops.",
+  "typography": "Words brighten in one by one, or slide out from behind the hero.",
+  "camera_3d": "R3F for the glyph (Studio lighting).",
+  "audio": "Ambient pad (recommendation; clips were not listened to)",
+  "suitable_for": "questions, concept intros, solution characters",
+  "unsuitable_for": "busy scenes",
+  "complexity": 2,
+  "requirements": "3D glyph or blob path",
+  "tools": [
+   "remotion",
+   "r3f?",
+   "svg"
+  ],
+  "recipe": {
+   "component": "IdleHero",
+   "props": {
+    "mode": "'rotate' | 'blob'",
+    "speed": "deg per second"
+   },
+   "build": [
+    "rotate: rotationY = (f/fps)*speed in R3F Studio",
+    "blob: 8 control points, radius_i = R*(1+0.06*noise1(f/30, i)); smooth closed path",
+    "text: slides from behind with z-order below the hero"
+   ]
+  },
+  "variations": [
+   "idle-rotating 3D symbol",
+   "breathing gradient orb"
+  ],
+  "combines_with": [
+   "U-OBJ-ORBIT-AROUND-SUBJECT"
+  ],
+  "aliases": [
+   "q8arhz2n#0",
+   "ezx6apzn#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-TILT-AND-SLICE",
+  "name": "Flat image tilts into perspective and slices into panels",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "0tfysofu",
+    "t": [
+     2.0,
+     3.6
+    ],
+    "craft": 2,
+    "note": "Flat image tilts into perspective and slices into panels"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "social-post"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "spring-overshoot"
+  ],
+  "communicates": "How one wide asset breaks into parts (carousel, panels).",
+  "why_it_works": "The tilt signals 'object', the slices show the structure; dashed guides make it diagrammatic.",
+  "visual_elements": "Wide image, three slices, dashed gap guides.",
+  "layout": "Landscape centred. Seen in: landscape.",
+  "sequence": [
+   "image flat",
+   "tilts back into shallow 3D",
+   "splits into equal slices with gaps",
+   "dashed guides appear in the gaps"
+  ],
+  "timing": {
+   "duration_s": "tilt ~1; split ~0.3",
+   "pacing": "explanatory beat"
+  },
+  "easing": "Tilt LIB['inOut.cubic']; split spring({response: 0.3, damping: 0.7}).",
+  "motion_character": "Measured then crisp.",
+  "typography": null,
+  "camera_3d": "Shallow perspective rotateX ~20 degrees.",
+  "audio": "Slice swish (recommendation; clips were not listened to)",
+  "suitable_for": "carousel posts, panoramas, modular layouts",
+  "unsuitable_for": "portrait-only content",
+  "complexity": 2,
+  "requirements": "wide image",
+  "tools": [
+   "remotion",
+   "css-3d"
+  ],
+  "recipe": {
+   "component": "TiltSlice",
+   "props": {
+    "slices": "number",
+    "gap": "px"
+   },
+   "build": [
+    "parent rotateX tween",
+    "each slice = same image with background-position offset",
+    "slice x offset = (i - (n-1)/2)*gap*spring progress"
+   ]
+  },
+  "variations": [],
+  "combines_with": [],
+  "aliases": [
+   "0tfysofu#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-OBJ-SLOW-FALL-DRIFT",
+  "name": "Cut-out falls in slow motion through empty space",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "a55wgk8t",
+    "t": [
+     0.3,
+     2.9
+    ],
+    "craft": 3,
+    "note": "Slow-motion falling cut-out in empty white"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "physics-drop",
+   "ease-out-entrance"
+  ],
+  "communicates": "Loss of control, suspension, a dreamlike pause.",
+  "why_it_works": "Slow, near-linear motion in an empty frame feels like time stretched; slight growth suggests approach toward the viewer.",
+  "visual_elements": "Grainy photographic cut-out of a person; blank white frame.",
+  "layout": "Diagonal across the frame; portrait. Seen in: portrait.",
+  "sequence": [
+   "cut-out enters from one side",
+   "drifts slowly across, rotating a little",
+   "grows slightly as it approaches camera"
+  ],
+  "timing": {
+   "duration_s": "~2.6 continuous",
+   "pacing": "atmospheric hook"
+  },
+  "easing": "Near-linear (LIB['inOut.sine'] at most); scale 1 to 1.1 linear.",
+  "motion_character": "Weightless, slow, uninterrupted.",
+  "typography": "Minimal text in the empty space.",
+  "camera_3d": null,
+  "audio": "Low drone, no hits (recommendation; clips were not listened to)",
+  "suitable_for": "editorial, emotional hooks",
+  "unsuitable_for": "energetic promos",
+  "complexity": 1,
+  "requirements": "cut-out with grain",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SlowFall",
+   "props": {
+    "from": "{x,y}",
+    "to": "{x,y}"
+   },
+   "build": [
+    "pos = mix(from, to, progress(f, s, 78, LIB['inOut.sine']))",
+    "rotation slow linear drift",
+    "scale linear 1 to 1.1"
+   ]
+  },
+  "variations": [],
+  "combines_with": [],
+  "aliases": [
+   "a55wgk8t#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-OBJ-WHIP-LINE-FETCH",
+  "name": "Flexible line lashes out and fetches content into its slot",
+  "family": "OBJ",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "dafpqnbx",
+    "t": [
+     1.2,
+     3.6
+    ],
+    "craft": 2,
+    "note": "Whip rope fetches content into place"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "comparison",
+   "feature-showcase",
+   "title-card"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "follow-through-overlap"
+  ],
+  "communicates": "Grabbing what you need; the tool pulls content in for you.",
+  "why_it_works": "A lashing line has clear cause and effect; the fast-out, eased-back rhythm reads like a whip or a tongue and gives the content an energetic arrival.",
+  "visual_elements": "Anchor element, flexible stroke, fetched content.",
+  "layout": "Anchor fixed; line extends to off-screen and back. Seen in: landscape.",
+  "sequence": [
+   "line lashes out from the anchor",
+   "hooks an item off-screen",
+   "pulls it into its slot",
+   "retracts"
+  ],
+  "timing": {
+   "duration_s": "0.6-1.2 per fetch",
+   "pacing": "fast out, ease-out arrival"
+  },
+  "easing": "Out C.whip; return C.land; line shape follows a lagging bezier via drag().",
+  "motion_character": "Elastic, whippy, follow-through on the line.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Whip crack and pull (recommendation; clips were not listened to)",
+  "suitable_for": "automation, fetching data, playful tools",
+  "unsuitable_for": "calm scenes",
+  "complexity": 3,
+  "requirements": "SVG path with animated control points",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "WhipFetch",
+   "props": {
+    "anchor": "{x,y}",
+    "target": "{x,y}",
+    "slot": "{x,y}"
+   },
+   "build": [
+    "tip = tween to target with C.whip, then to slot with C.land",
+    "control point lags tip via drag()",
+    "item attaches to tip after the hook frame"
+   ]
+  },
+  "variations": [],
+  "combines_with": [
+   "U-OBJ-CONTAINER-SPILLS-CONTENTS"
+  ],
+  "aliases": [
+   "dafpqnbx#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ }
+]

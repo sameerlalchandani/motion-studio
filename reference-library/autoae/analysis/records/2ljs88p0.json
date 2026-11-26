@@ -1,0 +1,91 @@
+{
+  "code": "2ljs88p0",
+  "title": "6-Step Process Animation Clean & Structured Workflow Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "six numbered nodes joined by a thick right-angled line; the camera follows the line node to node close-up, then pulls out to show the whole serpentine route",
+    "purpose": "present a six-step process or workflow in order, then as a whole",
+    "audience": "business, education and how-to viewers",
+    "genre": ["educational-explainer", "data-viz-infographic", "2d-motion-graphics"],
+    "use_case": ["process-steps", "timeline", "list-reveal"],
+    "tone": ["bold-loud", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; close-ups frame one node + label with the line running off-frame; the overview fits a zig-zag (snake) route of six nodes in the centre",
+    "palette_note": "black ground with a faint warped grid, thick white route line, saturated yellow number discs with black numerals, white caps labels",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "subtle wavy grid lines",
+    "hierarchy": "current number > label > line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold caps (est.)",
+    "weights_scale": "numerals ~5% W in close-up; labels ~2.5% W in close-up, ~1% W in the overview",
+    "placement": "label beside or under each node",
+    "line_breaks": "1 short label per node",
+    "kinetic": ["typewriter", "slide-in"],
+    "readability": "high in close-ups; overview labels too small"
+  },
+  "motion": {
+    "summary": "A yellow node pops, its label types on, and the white line draws out of it with the camera following its head around right-angle corners to the next node. After node six the camera pulls back so the whole snake route sits in frame.",
+    "techniques": ["path-draw-stroke", "scale-burst", "stagger-cascade"],
+    "easing": "ease-in-out camera follow; nodes pop with slight overshoot (est.)",
+    "timing": "node 1 0.1–0.9 s; travel bursts at ~1.5, ~2.5, ~3.4, ~4.4, ~5.4 s (flow peaks on strip); node 6 holds ~6.0–6.9 s; pull-out ~7.0–7.8 s (flow peak ~7.4 s); hold 8.0–13.0 s (measured)",
+    "principles": "follow-through: camera eases into each node slightly after the line arrives",
+    "relationships": "camera is locked to the line's drawing head, so the stroke always leads the eye"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 7.0, "type": "zoom-through", "duration": 0.8, "basis": "estimated", "note": "pull-out from node 6 close-up to the full overview"}
+    ],
+    "rhythm": "steady ~1 s per step, then a 5 s overview hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "timeline", "counter-number", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "step 1"},
+      {"t": 3.4, "role": "explanation", "what": "steps 2–5 in order"},
+      {"t": 7.8, "role": "payoff", "what": "whole route revealed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one shape path with trim-paths end keyframed, 2D camera/null parented to a point following the path, number discs with scale pops",
+    "remotion_approach": "SVG polyline with stroke-dashoffset; compute the head point via getPointAtLength; transform the scene so the head stays near centre (lerped), then interpolate scale down for the overview",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Follow the drawing stroke step by step, then pull out to the full route",
+      "technique_tags": ["follow", "path-draw-stroke", "pull-out"],
+      "t_start": 0.1, "t_end": 7.8,
+      "what": "The camera stays close on the tip of a line as it draws between numbered nodes, so each step gets a full-frame moment; at the end it pulls back to show the full zig-zag route.",
+      "why_it_works": "Close-ups keep each step readable, and the final pull-out gives the satisfying 'here's the whole journey' overview the viewer has been assembling in their head.",
+      "sequence": ["node 1 pops, label types", "line draws out; camera tracks its tip around corners", "node 2 pops on arrival", "repeat to the last node", "camera pulls back to fit all nodes"],
+      "timing_easing": "~1 s per step; pull-out ~0.8 s ease-in-out (est.)",
+      "requirements": "a single connected path with node positions",
+      "suitable_for": "processes, roadmaps, journeys, timelines",
+      "unsuitable_for": "non-sequential sets",
+      "variations": "curved path; completed nodes dim; final overview highlights the current step",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear, reusable structure with bold contrast; overview labels become unreadable and the 5 s end hold is long",
+  "notable": false
+}

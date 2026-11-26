@@ -1,0 +1,89 @@
+{
+  "code": "2q38453m",
+  "title": "Progress Bar Comparison Animation 4 Paths, Same Outcome",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four labelled progress bars; the first races ahead while the others stall near zero, then all three laggards surge and every bar ends at the same level as the whole graphic turns magenta",
+    "purpose": "show different paths converging on the same outcome",
+    "audience": "coaching, self-improvement and business explainer viewers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["comparison", "chart-story"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; title top-centre, four stacked thin bars with left labels, mark below; compact central block (~30% W)",
+    "palette_note": "charcoal ground with faint concentric rings; white/grey bars and labels that recolour entirely to magenta at the payoff",
+    "lighting": "soft glow on bars and title",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title > lead bar > other bars"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans caps (est.)",
+    "weights_scale": "title ~3% W; labels ~1% W",
+    "placement": "title centred above; labels left of bars",
+    "line_breaks": "one line each",
+    "kinetic": ["static"],
+    "readability": "medium; labels small"
+  },
+  "motion": {
+    "summary": "All bars start empty; bar one fills steadily to about 75% while the others creep only a few percent and stall. Then the three lagging bars shoot up to match and everything, including the title, sweeps from white to magenta as they finish level.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "glow-pulse"],
+    "easing": "slow steady fill on the leader; fast ease-out surge on the laggards (est.)",
+    "timing": "leader fills 0.4–2.3 s; stall 1.27–3.7 s (low-motion measured); surge and colour sweep 3.8–4.9 s (flow peak ~4.3 s); hold 4.9–7.0 s (holds measured, rest est.)",
+    "principles": "anticipation: the long stall makes the surge land; colour change marks the shared outcome",
+    "relationships": "laggards move together; leader is static during their surge"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow, a long wait, a sudden payoff, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "problem", "payoff"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "bars start filling"},
+      {"t": 2.3, "role": "problem", "what": "three bars stuck near zero"},
+      {"t": 4.3, "role": "payoff", "what": "laggards surge, all equal and recoloured"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) bar shape layers with scale X keys; fill effect colour keyed white → magenta across all layers",
+    "remotion_approach": "bars as divs with width via interpolate per bar; shared colour interpolateColors for the payoff",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Laggards stall, then surge to match the leader",
+      "technique_tags": ["stagger-cascade", "other:colour-sweep-payoff"],
+      "t_start": 0.4, "t_end": 4.9,
+      "what": "One progress bar advances steadily while the rest barely move; after a pause the stalled bars jump to the same level and the whole group changes colour together.",
+      "why_it_works": "The stall builds tension and a sense of 'falling behind'; the shared jump and unified recolour say 'different timing, same result'.",
+      "sequence": ["all empty", "leader fills steadily", "others creep and stall", "pause", "others surge to match", "all recolour together"],
+      "timing_easing": "leader ~2 s linear-ish; surge ~0.6 s ease-out (est.)",
+      "requirements": "3–5 bars, one title",
+      "suitable_for": "late bloomers, different paths same goal, patience messages",
+      "unsuitable_for": "real data where values differ",
+      "variations": "each laggard surges at a different time; bars end at 100% with a check",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear narrative in a bar chart; very small in frame with thin bars and tiny labels",
+  "notable": false
+}

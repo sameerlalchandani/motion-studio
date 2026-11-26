@@ -1,0 +1,85 @@
+{
+  "code": "kndnqw8x",
+  "title": "Dynamic 3-Point Donut Chart Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a three-segment donut completes its ring under a heading, then leader lines draw out to percentage labels on the left",
+    "purpose": "show a three-part split with labelled percentages",
+    "audience": "explainer, business and education content",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["chart-story", "comparison", "stat-highlight"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; heading and paragraph top-centre; donut right-of-centre; percentage + label rows stacked left, joined to segments by long leader lines",
+    "palette_note": "off-white graph paper with soft vignette, steel-blue / red / light-grey segments, dark grey type and hairline leaders",
+    "lighting": "soft centre-bright vignette",
+    "depth": "flat-2d",
+    "texture": "graph-paper grid",
+    "hierarchy": "donut > heading > labels > paragraph"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk medium heading, italic percentages, small regular labels (est.)",
+    "weights_scale": "heading ~3.5% W; labels and percentages ~1.2% W",
+    "placement": "heading centred top; label rows left",
+    "line_breaks": "heading 1 line; paragraph 3 lines",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "heading high; labels small"
+  },
+  "motion": {
+    "summary": "Blue and grey arcs are already partly drawn; the heading fades up, then a red segment sweeps round to close the ring while the paragraph types. Leader lines then draw from each segment to the left with label and percentage fading in at the ends.",
+    "techniques": ["path-draw-stroke", "stagger-cascade"],
+    "easing": "ease-in-out red sweep (strip burst ~2.0–3.3 s); leaders near-linear (est.)",
+    "timing": "heading 0.6–1.3 s; blue arc grows 0.1–1.3 s; red sweep 2.0–3.4 s; paragraph types 2.1–6.7 s; leaders + labels ~4.6, 5.5, 6.5 s; hold to 10.1 s (estimated)",
+    "principles": "overlap: typing runs under the chart build",
+    "relationships": "each leader originates on its own segment"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow continuous build, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "arrows-callouts", "grid-background"],
+  "audio": {"present": false, "notes": "constant low diff flicker on the strip suggests a grain/flicker overlay"},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [{"t": 1.3, "role": "setup", "what": "heading in"}, {"t": 3.4, "role": "explanation", "what": "ring complete"}, {"t": 6.7, "role": "explanation", "what": "all labels shown"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) stroked ellipse segments with Trim Paths, leader paths with Trim Paths, typewriter text, flicker adjustment layer",
+    "remotion_approach": "SVG circles with dasharray per segment; leaders as polylines by dashoffset with stagger; label opacity tied to leader progress",
+    "assets_needed": "grid texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Donut segments close the ring, then long leaders fan out to a label column",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 2.0, "t_end": 6.7,
+      "what": "The last segment sweeps to close the ring, then thin elbow lines extend from each segment to an aligned label column with percentages.",
+      "why_it_works": "A label column is easier to scan than labels scattered around a ring, and leaders keep the link to each slice.",
+      "sequence": ["ring completes", "leader 1 draws, label fades", "leader 2", "leader 3"],
+      "timing_easing": "~1 s per leader (est.)",
+      "requirements": "donut, aligned label column",
+      "suitable_for": "survey splits, budget shares",
+      "unsuitable_for": "many slices (leaders cross)",
+      "variations": "labels on both sides; percentages count up",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional but leaders cross the ring and labels are tiny; generic chart styling",
+  "notable": false
+}

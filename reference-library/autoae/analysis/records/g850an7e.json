@@ -1,0 +1,90 @@
+{
+  "code": "g850an7e",
+  "title": "Central Image with 3D Camera and 8 Surrounding Images",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–13.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a 3×3 grid of image cards with a larger centre image; a 3D camera starts on the centre, reveals the grid, tours sections close up, then settles on the full grid",
+    "purpose": "gallery showcase with a hero image at the centre",
+    "audience": "portfolio, event and product-gallery viewers",
+    "genre": ["slideshow-photo-montage", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase", "intro"],
+    "tone": ["dramatic-cinematic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "3×3 grid, centre card largest, corners smallest; camera alternates between grid overview and two-to-four-card close framings",
+    "palette_note": "deep charcoal vignette; all colour from images",
+    "lighting": "soft vignette",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "centre image > edge images > corner images"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The centre card resolves from blur, the camera pulls back to show the grid, then dollies close and drifts across quadrants with depth blur on the cards at different z, before a final pull-back to the full grid that holds.",
+    "techniques": ["parallax-layers", "trail-motion-blur"],
+    "easing": "ease-in-out on every camera leg, wave-like flow curve (est.)",
+    "timing": "centre resolve 0–1.0 s; grid reveal ~2.5–3.0 s (flow spike); camera legs peaking ~4.5, 7.0, 8.5, 9.9, 11.5 s on strip; final overview ~11.9 s; hold 12.37–13.1 s (measured hold)",
+    "principles": "anticipation and settle on each leg",
+    "relationships": "cards sit at slightly different depths so the camera move reveals parallax"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "long, even camera waves; detector's 11 'shots' are camera legs"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "pan", "pull-out", "rack-focus"],
+    "perspective": "3D camera with perspective",
+    "parallax": "between card depths",
+    "lighting_materials": "flat cards"
+  },
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "hero image alone"},
+      {"t": 3.0, "role": "reveal", "what": "full grid shown"},
+      {"t": 8.0, "role": "explanation", "what": "close tour of sections"},
+      {"t": 12.4, "role": "payoff", "what": "final overview holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers in a grid with varied z, AE camera keyframes, depth of field",
+    "remotion_approach": "R3F planes in a 3×3 grid with small z offsets; camera keyframes with easeInOut; DoF postprocessing; or CSS 3D",
+    "assets_needed": "nine images",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Hero-centred grid: reveal, close tour, overview",
+      "technique_tags": ["dolly-3d", "pull-out", "rack-focus"],
+      "t_start": 0.1, "t_end": 12.4,
+      "what": "A single hero image appears first, the camera pulls back to reveal it as the centre of a grid, tours neighbouring images up close with depth blur, and returns to the full grid at the end.",
+      "why_it_works": "Bookending with the hero and the overview gives the gallery a beginning and end; varied card sizes keep the hero dominant even in the overview.",
+      "sequence": ["hero resolves from blur", "pull back to the grid", "dolly to a quadrant", "drift across other quadrants", "pull back to overview, hold"],
+      "timing_easing": "legs ~1.5–2.5 s each, ease-in-out (est.)",
+      "requirements": "9 images, one hero",
+      "suitable_for": "portfolios, event recaps, product catalogues",
+      "unsuitable_for": "short social cuts (too long)",
+      "variations": "hero zooms to full frame at the end instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smooth, cinematic camera with a clear hero; long and purely image-dependent",
+  "notable": false
+}

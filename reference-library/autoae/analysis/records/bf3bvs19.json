@@ -1,0 +1,76 @@
+{
+  "code": "bf3bvs19",
+  "title": "Yellow Background Text with Final Purple Highlight",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-line yellow headline whips in, then defocuses into the background as a purple second line lands on top of it",
+    "purpose": "headline with a punchline/answer layered over it",
+    "audience": "social creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; two-line centred headline in the middle; second line centred over it, slightly above its middle",
+    "palette_note": "charcoal ground with faint grid and dust; yellow condensed type with warm glow; violet second line with a darker purple shadow",
+    "lighting": "glow on both lines",
+    "depth": "layered-2.5d",
+    "texture": "dust specks, faint grid",
+    "hierarchy": "purple line > blurred yellow headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans caps (est.)",
+    "weights_scale": "headline ~9% H per line; second line ~7% H",
+    "placement": "centred",
+    "line_breaks": "headline 2 lines; second line 1",
+    "kinetic": ["slide-in", "blur-in", "scale-pop"],
+    "readability": "high; the defocused headline stays semi-legible behind"
+  },
+  "motion": {
+    "summary": "The headline smears in from the right with heavy directional blur and snaps into place. After a long hold, it goes soft-focus into the background and the purple line pops on top with a quick bounce.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance", "scale-burst"],
+    "easing": "whip-in very fast ease-out; pop with small overshoot (est.)",
+    "timing": "whip-in 0–0.3 s (strip spikes 0–0.3 s); hold 0.3–2.9 s (measured hold 1.83–2.4); defocus + pop 2.95–3.3 s (strip spikes ~3.0–3.2 s); hold to 5.53 s",
+    "principles": "none strong",
+    "relationships": "the old line becomes the backdrop for the new line instead of leaving"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.95, "type": "blur-transition", "duration": 0.3, "basis": "estimated", "note": "headline defocuses, second line pops over"}], "rhythm": "hit, long read, hit, long read"},
+  "camera_3d": {"moves": ["rack-focus"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [{"t": 0.3, "role": "setup", "what": "headline"}, {"t": 3.2, "role": "payoff", "what": "second line over the blurred headline"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) directional blur on a position keyframe; camera lens blur / fast box blur on the first text layer at the swap; scale keys on the second line",
+    "remotion_approach": "translateX spring with filter blur ∝ velocity; at swap animate filter: blur(0→8px) and opacity 1→0.6 on headline; second line spring scale",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Rack-focus layering: old line blurs back, new line lands on top",
+      "technique_tags": ["blur-in", "scale-burst"],
+      "t_start": 2.95, "t_end": 3.3,
+      "what": "Instead of removing the first statement, it defocuses into the background and the follow-up line lands on top in a contrasting colour.",
+      "why_it_works": "It reads like a camera rack focus: the old idea stays as context, the new one is clearly 'in front'.",
+      "sequence": ["headline sharp and held", "headline blurs and dims", "second line pops in over it in a contrast colour"],
+      "timing_easing": "~0.3 s, ease-out (est.)",
+      "requirements": "two text layers, blur",
+      "suitable_for": "setup → punchline, myth → fact",
+      "unsuitable_for": "dense copy",
+      "variations": "old line also scales up slightly as it blurs; chain three layers deep",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the rack-focus layering is useful; yellow/purple glow styling is loud stock and holds are long",
+  "notable": false
+}

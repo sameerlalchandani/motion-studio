@@ -1,0 +1,87 @@
+{
+  "code": "vsuyfc19",
+  "title": "Dynamic Product Showcase Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–3.50 s) + motion strip + shot list from data json; no close-up",
+  "content": {
+    "subject": "a framed product card that rapid-fire swaps through colourways under a two-part caption, after a person card exits",
+    "purpose": "show product variants quickly in a vertical ad",
+    "audience": "apparel and merch sellers, e-commerce",
+    "genre": ["product-ad", "ecommerce-retail"],
+    "use_case": ["product-hero", "feature-showcase"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; heading top; framed square-ish card centre; caption split below (small word + big red word)",
+    "palette_note": "white ground with black speckle grain; deep indigo card with faint violet triangle; black heading; red display word; product colours change (white, black, yellow)",
+    "lighting": "flat; product cut-outs carry their own shading",
+    "depth": "flat-2d",
+    "texture": "speckle grain",
+    "hierarchy": "product > red word > heading"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy grotesk; red condensed display (est.)",
+    "weights_scale": "heading ~5% H; red word ~6% H; small word ~2.5% H",
+    "placement": "heading above card, caption below",
+    "line_breaks": "heading / card / small + big",
+    "kinetic": ["swap-replace", "blur-in"],
+    "readability": "high; text stays fixed while product swaps"
+  },
+  "motion": {
+    "summary": "The previous card and headline whip upward out of frame with blur and a new card lands. The product inside then hard-cuts through colour variants every 7 frames while frame and text stay locked.",
+    "techniques": ["trail-motion-blur", "other:rapid-variant-swap"],
+    "easing": "fast whip; swaps are hard cuts with no easing",
+    "timing": "exit + entry 0.43–1.03 s; variant cuts at 1.03, 1.27, 1.50, 1.73, 1.97, 2.20, 2.43, 2.67, 2.90 s (measured, 0.233 s = 7 frames each); hold 2.9–3.53 s",
+    "principles": "none; rhythm is the device",
+    "relationships": "frame and copy fixed; only the product changes"
+  },
+  "editing": {
+    "shot_count": 11,
+    "transitions": [
+      {"t": 0.43, "type": "whip-pan", "duration": 0.6, "basis": "estimated", "note": "previous card exits upward with blur"},
+      {"t": 1.03, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "start of 7-frame variant cuts"}
+    ],
+    "rhythm": "metronomic 7-frame cuts (~4.3 per second)"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "ending"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "previous scene (person card)"},
+      {"t": 1.37, "role": "proof", "what": "variants cycle"},
+      {"t": 3.0, "role": "ending", "what": "settles on one variant"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) product precomp with sequenced layers 7 frames each; position keys + motion blur for the whip",
+    "remotion_approach": "Img src = variants[Math.floor((frame - start)/7) % n]; static frame + text; whip via translateY + blur",
+    "assets_needed": "product cut-outs in several colourways",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Locked frame, rapid variant cycling",
+      "technique_tags": ["swap-replace", "other:rapid-variant-swap"],
+      "t_start": 1.03, "t_end": 2.9,
+      "what": "Everything stays fixed except the product, which hard-cuts through its colour or style variants at a steady fast beat.",
+      "why_it_works": "Fixed framing makes the variants directly comparable; the fast steady beat reads as 'so many options' and feels like a flip-book.",
+      "sequence": ["frame + copy settle", "variant 1", "cut every 7 frames to next variant", "land on hero variant and hold"],
+      "timing_easing": "0.233 s per variant, hard cuts (measured)",
+      "requirements": "cut-outs aligned to the same position and scale",
+      "suitable_for": "colourways, product ranges, before/after sets",
+      "unsuitable_for": "items that need time to read",
+      "variations": "sync cuts to beats; speed ramp the cadence",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the flip-book cadence is effective; speckle ground and stock cut-outs look cheap",
+  "notable": false
+}

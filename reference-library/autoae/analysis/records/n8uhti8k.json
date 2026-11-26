@@ -1,0 +1,83 @@
+{
+  "code": "n8uhti8k",
+  "title": "Dynamic Exploding Thumbnail Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a video thumbnail flies in with two pop-up labels, then blows up in a cartoon explosion that leaves an arched headline",
+    "purpose": "punchy thumbnail tease ending on a statement",
+    "audience": "YouTubers, gaming creators",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "thumbnail centred upper-middle; labels at its lower corners; final headline centred",
+    "palette_note": "charcoal ground with faint rings; blue striped placeholder; yellow labels; red/orange/yellow explosion; yellow-to-orange gradient headline",
+    "lighting": "explosion flash",
+    "depth": "flat-2d",
+    "texture": "hand-drawn FX",
+    "hierarchy": "headline > thumbnail > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy italic sans, arched (est.)",
+    "weights_scale": "headline ~12% H; labels ~3% H",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop", "text-on-path"],
+    "readability": "high for headline"
+  },
+  "motion": {
+    "summary": "A thumbnail flies up from below with blur and tilts into place, small labels pop at its corners and wobble. A hand-drawn explosion bursts over it and the thumbnail is replaced by a big arched headline that settles.",
+    "techniques": ["particle-burst", "scale-burst", "ease-out-entrance"],
+    "easing": "fast ease-out entry; hard cut-like burst (est.)",
+    "timing": "thumbnail 0.1–0.6 s; labels 0.8–1.6 s; explosion 2.3–2.6 s (cut ~2.4 s); headline settle 2.6–2.9 s; hold 2.77–4.0 s (measured hold)",
+    "principles": "anticipation: thumbnail sits still briefly before the burst",
+    "relationships": "explosion hides the swap from thumbnail to headline"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.4, "type": "other:fx-burst-swap", "duration": 0.3, "basis": "estimated", "note": "cartoon explosion masks the content swap"}],
+    "rhythm": "build, pause, burst, hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "thumbnail + labels"},
+      {"t": 2.47, "role": "payoff", "what": "explosion into headline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-made 2D FX explosion element, layer swap under the flash, arc warp on text",
+    "remotion_approach": "Sequence swap at the burst frame; FX as a sprite sheet or Lottie; headline with SVG textPath arc + spring scale",
+    "assets_needed": "explosion FX sprite, thumbnail",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Cartoon burst hides a content swap",
+      "technique_tags": ["particle-burst", "other:fx-burst-swap"],
+      "t_start": 2.3, "t_end": 2.9,
+      "what": "A hand-drawn explosion covers the current element for a few frames, and when it clears a different element (the headline) is in its place.",
+      "why_it_works": "The burst is both punctuation and cover, so the swap reads as a transformation.",
+      "sequence": ["element holds", "burst FX covers it", "element swapped under the burst", "new element scales in as FX fades"],
+      "timing_easing": "~0.3 s burst, ~0.3 s settle (est.)",
+      "requirements": "a burst FX asset",
+      "suitable_for": "punchlines, reveals, gaming content",
+      "unsuitable_for": "premium or calm brands",
+      "variations": "smoke puff; ink splat; confetti",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun payoff; clip-art explosion and arched text feel cheap",
+  "notable": false
+}

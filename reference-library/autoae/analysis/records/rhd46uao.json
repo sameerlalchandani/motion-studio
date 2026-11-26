@@ -1,0 +1,92 @@
+{
+  "code": "rhd46uao",
+  "title": "Top-Secret Document Reveal Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": "g7chm2m4",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–8.07 s) + motion strip; no close-up (family base g7chm2m4 is a 1-frame render, so this is the full analysis)",
+  "content": {
+    "subject": "a headline is circled in red marker whose tail becomes an arrow pointing down to a dossier card that slides up; the camera then dives into the dossier",
+    "purpose": "mystery hook that points from a claim to a 'classified' file",
+    "audience": "true-crime, paranormal and documentary creators",
+    "genre": ["history-documentary", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "title-card", "section-transition"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; headline top-centre, marker loop around it with a long tail curling down-right; aged dossier card enters bottom-centre; final frame fills with the dossier, arrow pointing at its emblem top-right",
+    "palette_note": "off-white grid paper with grey vignette; black bold headline; deep red marker; aged beige dossier with black redaction bars",
+    "lighting": "central light pool, darker corners; paper has slight sheen",
+    "depth": "layered-2.5d",
+    "texture": "grid paper, aged document, redaction marker",
+    "hierarchy": "headline > marker arrow > dossier"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold grotesk headline (Inter-like); typewriter mono on the dossier (est.)",
+    "weights_scale": "headline ~10% W; dossier text ~1% W (texture)",
+    "placement": "headline top-centre",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in", "underline-draw"],
+    "readability": "headline high; dossier intentionally illegible"
+  },
+  "motion": {
+    "summary": "The headline comes into focus from a heavy blur while the view drifts up. A red marker loops around it and its tail continues down into an arrow just as a dossier card slides up from the bottom to meet it. The camera then pushes in fast through a blur into the dossier, landing on a close view with the arrow pointing at its emblem.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "de-focus ease-out; marker draw ease-in-out; dossier slide ease-out; push-in with blur peak ~5.1 s (est.)",
+    "timing": "headline de-blur 0.0–0.5 s; marker loop 0.9–2.1 s; tail/arrow 2.1–3.0 s; dossier slide 2.1–3.7 s; push-in + blur 4.9–5.3 s (strip spike ~5.1 s); hold 5.33–8.1 s (measured)",
+    "principles": "overlap: the arrow and the dossier arrive together so cause and target land as one beat",
+    "relationships": "the marker stroke physically connects the claim (headline) to the evidence (dossier)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 4.9, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "fast push-in with blur into the dossier"}],
+    "rhythm": "claim, point, dive, hold"
+  },
+  "camera_3d": {"moves": ["tilt", "push-in", "rack-focus"], "perspective": "2D with camera scale", "parallax": "none", "lighting_materials": "aged paper"},
+  "graphics": ["hand-drawn-doodle", "arrows-callouts", "grid-background", "other:document-paper"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "reveal"], "beats": [{"t": 0.5, "role": "hook", "what": "headline sharp"}, {"t": 2.1, "role": "emphasis", "what": "headline circled"}, {"t": 3.7, "role": "reveal", "what": "dossier arrives under the arrow"}, {"t": 5.3, "role": "payoff", "what": "close on the file"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) marker path with Trim Paths; dossier PNG with position keyframes; 2D camera null scale + Camera Lens Blur for the dive",
+    "remotion_approach": "SVG marker path (loop + tail + arrowhead) with dashoffset; dossier Img spring from below; stage container scale 1→2.4 with CSS blur peaking mid-move",
+    "assets_needed": "dossier/document image with redactions",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Circle-and-tail arrow links a claim to the evidence",
+      "technique_tags": ["path-draw-stroke", "underline-draw", "element-carry-over"],
+      "t_start": 0.9, "t_end": 3.7,
+      "what": "A hand-drawn marker loop circles a headline and, without lifting, continues into a long tail ending in an arrowhead that points at an object arriving below.",
+      "why_it_works": "One continuous gesture says 'this claim, see here', building a cause-and-effect link that feels handwritten and investigative.",
+      "sequence": ["headline sharp", "marker loops around it", "stroke exits the loop and curls downward", "arrowhead forms", "target object slides up under the arrow"],
+      "timing_easing": "~2.8 s total; loop ~1.2 s, tail ~0.9 s, ease-in-out (est.)",
+      "requirements": "headline, a target image, a marker stroke",
+      "suitable_for": "investigations, myth-busting, 'proof' beats",
+      "unsuitable_for": "clean corporate or luxury looks",
+      "variations": "arrow points to a stat; arrow leads the camera to the next scene",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Blurred dive into the document",
+      "technique_tags": ["zoom-through", "blur-transition"],
+      "t_start": 4.9, "t_end": 5.3,
+      "what": "The view pushes in fast with motion blur from the overview to a close crop of the document, landing sharp on a detail the arrow already pointed at.",
+      "why_it_works": "The short blurred push feels like leaning in to read, and reuses the arrow as an anchor across the jump.",
+      "sequence": ["overview holds", "scale up ~2.5x over ~0.4 s with blur peak mid-move", "land sharp on the document detail"],
+      "timing_easing": "~0.4 s, ease-in-out (est.)",
+      "requirements": "a high-res document asset",
+      "suitable_for": "chapter changes into detail, 'look closer' beats",
+      "unsuitable_for": "low-res assets",
+      "variations": "dive into a photo; dive into a map pin",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear investigative storytelling through one continuous marker gesture; generic dossier asset and plain grid paper",
+  "notable": false
+}

@@ -1,0 +1,92 @@
+{
+  "code": "ptviu6mv",
+  "title": "8+8+8 Time Breakdown Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a handwritten '8+8+8' title, then three 24-hour clock faces stacked vertically, each with a red arc marking its 8-hour block and a label",
+    "purpose": "explain a split of the day into three 8-hour blocks",
+    "audience": "productivity / self-improvement viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["list-reveal", "process-steps", "stat-highlight"],
+    "tone": ["minimal-editorial", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; title top-left; three clocks in a left column with labels to the right and a thin vertical rule; two big orange half-discs cropped at the left edge and bottom-right corner",
+    "palette_note": "white ground, bold orange half-discs, black line clocks with red arc highlights, black handwritten type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title > clocks > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "casual handwritten marker font for title and labels (est.)",
+    "weights_scale": "title ~14% W in close-up; labels ~5% W",
+    "placement": "title top-left; labels right of each clock",
+    "line_breaks": "1-line title, 1 label per clock",
+    "kinetic": ["typewriter", "scale-pop", "blur-in"],
+    "readability": "high; labels hold several seconds"
+  },
+  "motion": {
+    "summary": "Digits of the title pop in one by one large in the centre, then the view eases out and down so the title sits at the top as clocks fade in below. Each clock's hands spin and a red arc draws around its 8-hour block as its label types in, and the view finally settles to fit everything.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "ease-out-entrance", "orbit-rotation"],
+    "easing": "ease-in-out framing moves; linear hand sweeps (est.)",
+    "timing": "title digits 0.1–1.7 s; reframe 2.1–2.6 s (flow peak ~2.3 s); clocks 2.6–4.4 s; labels 1–3 type ~4.6, ~7.0, ~8.0 s; holds 4.5–6.7, 7.03–7.87, 8.43–9.67 s (measured); final reframe ~9.8–10.6 s (flow peak ~10.2 s); hold 11.07–13.0 s (measured)",
+    "principles": "staging: one clock 'activates' at a time while others stay grey; slow pacing",
+    "relationships": "each red arc length equals one third of the dial, so the three arcs together make the whole day"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.1, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "scale-down reframe from title close-up to layout"}
+    ],
+    "rhythm": "slow and even, lots of holds"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "tilt"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["progress-ring", "icons", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "ending"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "'8+8+8' rule title"},
+      {"t": 4.6, "role": "explanation", "what": "block 1 arc + label"},
+      {"t": 8.0, "role": "explanation", "what": "block 3 arc + label"},
+      {"t": 10.6, "role": "ending", "what": "full layout"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) clock face artwork with hand rotation keyframes, red arc via trim paths on a circle, null-scaled layout reframes",
+    "remotion_approach": "SVG clocks: hands rotate via interpolate; arc via stroke-dasharray on a circle with an offset per block; wrapper scale/translate for reframes",
+    "assets_needed": "none (clock drawn in SVG)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Clock-face arcs as time-share chart",
+      "technique_tags": ["path-draw-stroke", "orbit-rotation"],
+      "t_start": 2.6, "t_end": 9.7,
+      "what": "Three identical 24-hour dials each draw a coloured arc over a different third of the day while their hands sweep, with a label beside each.",
+      "why_it_works": "A clock face is an instantly understood pie chart for time; repeating it per block avoids a cluttered single dial.",
+      "sequence": ["dials appear greyed", "dial 1 hands sweep + arc draws over its block", "label types", "repeat for dials 2 and 3"],
+      "timing_easing": "~0.8 s per arc, ease-out (est.)",
+      "requirements": "a clock dial graphic, block start/end times",
+      "suitable_for": "routines, schedules, time-allocation explainers",
+      "unsuitable_for": "non-time data",
+      "variations": "single dial with three coloured arcs; 12-hour dial; arcs fill as wedges",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the clock-arc idea is clear, but the decorative half-discs clash with the layout, the reframes feel arbitrary and pacing is slow",
+  "notable": false
+}

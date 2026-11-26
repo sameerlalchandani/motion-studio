@@ -1,0 +1,68 @@
+{
+  "code": "3z9l27tu",
+  "title": "Logo Path Animation with Smooth Motion Tracking",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a round logo badge travels along a winding dashed-edged road while the camera tracks it",
+    "purpose": "journey / roadmap logo sting",
+    "audience": "brands, explainers about progress or routes",
+    "genre": ["logo-brand-ident", "maps-timelines-geo"],
+    "use_case": ["logo-reveal", "map-route", "section-transition"],
+    "tone": ["calm", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; an S-curved road runs diagonally bottom-left to top-right; the badge stays near frame centre as the road scrolls",
+    "palette_note": "dark olive-charcoal ground; slightly lighter warm-grey road; tan/orange dashed edge lines; violet badge",
+    "lighting": "soft vignette; subtle shadow beside the road edges",
+    "depth": "flat-2d",
+    "texture": "faint ground noise",
+    "hierarchy": "badge > road"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": [], "readability": "n/a"},
+  "motion": {
+    "summary": "A badge rolls along a curving road and the frame pans and rotates to keep it near centre, so the road appears to slide under it. It shrinks as it heads up-right and disappears, leaving the empty road.",
+    "techniques": ["other:follow-path", "continuous-loop"],
+    "easing": "near-linear travel along the path; badge scale-down at the end ease-in (est.)",
+    "timing": "badge appears ~0.4 s; travels 0.5–3.3 s; gone by ~3.6 s. Strip shows strongly alternating frame diff/flow for the whole clip, which suggests the animation updates on twos (every second frame) (measured pattern, interpretation estimated)",
+    "principles": "none strong; steady travel",
+    "relationships": "camera and badge share the path tangent, so the badge feels steady while the world moves"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "even, continuous travel"},
+  "camera_3d": {"moves": ["follow", "pan"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "map"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "ending"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "badge joins the road"}, {"t": 3.3, "role": "ending", "what": "badge exits up the road"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) badge pasted onto a mask path (position from path) with auto-orient; camera/null parented to follow; posterize-time to 15 fps",
+    "remotion_approach": "SVG road path; getPointAtLength for badge position; wrapper transform inverse-tracks the point; optionally quantise frame to even frames for an on-twos look",
+    "assets_needed": "logo badge",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera locks to an object travelling a winding path",
+      "technique_tags": ["other:follow-path", "pan"],
+      "t_start": 0.5, "t_end": 3.3,
+      "what": "An object moves along a curved route while the camera follows it, so the object stays near centre and the route scrolls and rotates beneath.",
+      "why_it_works": "Keeping the subject still and moving the world reads as a journey and keeps the logo legible the whole time.",
+      "sequence": ["empty road", "badge enters lower-left", "camera follows along the curve", "badge recedes up-right and vanishes"],
+      "timing_easing": "~2.8 s linear-ish travel; possibly stepped on twos (est.)",
+      "requirements": "an SVG path, a follow-camera transform",
+      "suitable_for": "roadmaps, journeys, delivery/route explainers, logo stings",
+      "unsuitable_for": "static information",
+      "variations": "milestone pins along the road; leave a coloured trail behind the badge",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and readable, but flat, muddy palette and little secondary motion",
+  "notable": false
+}

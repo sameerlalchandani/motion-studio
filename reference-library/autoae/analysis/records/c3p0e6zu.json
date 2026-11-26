@@ -1,0 +1,73 @@
+{
+  "code": "c3p0e6zu",
+  "title": "Red Marker Emphasis Animation (1-Text Circle)",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a short phrase blurs in, then a red marker loop draws around it",
+    "purpose": "emphasise one key phrase as if circled by hand",
+    "audience": "explainer, education and commentary creators",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["stat-highlight", "title-card"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; phrase centred upper-middle; loop ~1.4x text width",
+    "palette_note": "charcoal grid background with soft light pools; white bold text; deep red marker stroke",
+    "lighting": "two soft light pools on the background",
+    "depth": "flat-2d",
+    "texture": "faint grid; marker stroke has slight tapered ends",
+    "hierarchy": "phrase > red loop"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans, bold (Arial/Helvetica-like, est.)",
+    "weights_scale": "single line ~6% W",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["letter-stagger", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The phrase reveals left to right with blur, then a red marker stroke starts at the top, swings around the text in one loop and overshoots slightly past its start with a little hook. Everything then holds.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance"],
+    "easing": "text blur-in ease-out; marker draws fast in the middle and slows at the end (ease-in-out, est.)",
+    "timing": "text 0.1–0.9 s; marker 1.0–2.5 s; still from ~2.6 s (flow near zero after ~3 s; listed hold 0–5 s is luma-based)",
+    "principles": "overshoot: the loop crosses past its start like a real hand-drawn circle",
+    "relationships": "stroke waits for the text to finish, then wraps it"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "two beats then hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["hand-drawn-doodle", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["emphasis"], "beats": [{"t": 0.9, "role": "setup", "what": "phrase visible"}, {"t": 2.5, "role": "emphasis", "what": "circle complete"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) hand-drawn path with Trim Paths end keyframes and tapered stroke; text animator with blur + opacity by character",
+    "remotion_approach": "SVG path (slightly irregular ellipse with overlap tail); strokeDasharray = length, dashoffset interpolated with Easing.inOut; text characters staggered opacity + blur",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Hand-drawn circle with overshoot tail",
+      "technique_tags": ["path-draw-stroke", "underline-draw"],
+      "t_start": 1.0, "t_end": 2.5,
+      "what": "After the text settles, an irregular marker ellipse draws around it in one stroke and finishes past its start point with a small tail.",
+      "why_it_works": "The overshoot and irregular shape read as a human gesture, which signals 'this is the important bit' more warmly than a box or highlight.",
+      "sequence": ["text in", "stroke starts at top-centre", "wraps clockwise around text", "passes start point and ends in a small hook"],
+      "timing_easing": "~1.5 s, ease-in-out (est.)",
+      "requirements": "a short phrase, a red/accent stroke",
+      "suitable_for": "highlighting a word in an explainer, prices, key stats",
+      "unsuitable_for": "long sentences; formal corporate tone",
+      "variations": "underline scribble; double loop; arrow from the circle to a second item",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the stroke is convincing, but the stroke is the whole clip and the setting is a plain grid",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "heucrac5",
+  "title": "3D Dynamic Character Pointing at Two Footage Elements",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cut-out presenter rises, turns to point left, two footage cards pop where he points, and the camera reframes onto the cards",
+    "purpose": "presenter-style 'look at these two' setup",
+    "audience": "creators, explainer editors",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["comparison", "feature-showcase"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "figure right third pointing left; two stacked landscape cards left; final framing centres cards with only the pointing arm at right",
+    "palette_note": "black ground with violet corner glows; denim-shirt cut-out; orange-striped placeholder cards and head disc",
+    "lighting": "none beyond background glow",
+    "depth": "layered-2.5d",
+    "texture": "photo cut-out",
+    "hierarchy": "cards > pointing hand > figure"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The presenter pops up from the bottom and swings into a pointing pose on the right. Two cards pop in one above the other where he points, then the camera pans left and pushes in so the cards fill the frame with just his arm still pointing.",
+    "techniques": ["collage-pop", "spring-overshoot", "hand-gesture-prop", "trail-motion-blur"],
+    "easing": "pops with overshoot; camera pan ease-in-out with blur (est.)",
+    "timing": "figure rises 0.4–1.0 s; turns to point 1.3–2.0 s; card 1 ~2.4 s; card 2 ~2.9 s; camera reframe 4.1–4.8 s (detected cuts 4.1, 4.67 s); hold to 7.57 s (measured cuts, rest estimated)",
+    "principles": "anticipation: the point comes before the cards; overlap between card pops",
+    "relationships": "pointing direction motivates both the card placement and the camera move"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 4.1, "type": "whip-pan", "duration": 0.6, "basis": "measured", "note": "detected cuts are a blurred camera reframe"}
+    ],
+    "rhythm": "setup, two quick pops, reframe, long hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "2.5D over cut-out layers",
+    "parallax": "slight",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "comparison"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "presenter appears"},
+      {"t": 2.9, "role": "reveal", "what": "both cards in place"},
+      {"t": 4.8, "role": "comparison", "what": "cards fill the frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) photo cut-outs (two poses swapped), scale pops, camera null pan with motion blur",
+    "remotion_approach": "swap figure images at the gesture beat; spring() pops for cards; container translate/scale for camera",
+    "assets_needed": "presenter cut-out in two poses, two clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera follows the pointing hand to its subject",
+      "technique_tags": ["hand-gesture-prop", "pan", "push-in"],
+      "t_start": 1.3, "t_end": 4.8,
+      "what": "A presenter points; content pops where the finger aims; then the camera travels along the line of the point and settles on the content, leaving only the arm in frame.",
+      "why_it_works": "The arm stays as a visual link, so the viewer never loses why they are looking at the cards.",
+      "sequence": ["presenter rises", "swings into a point", "items pop in the pointed area", "camera pans/pushes toward the items", "arm remains at frame edge"],
+      "timing_easing": "pops ~0.3 s apart with overshoot; reframe ~0.7 s ease-in-out (est.)",
+      "requirements": "a presenter cut-out with a pointing pose",
+      "suitable_for": "comparisons, 'check this out' hooks",
+      "unsuitable_for": "text-only scenes",
+      "variations": "presenter points up and camera tilts; two presenters point at each other's item",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the gesture-led reframe works; stock cut-out and placeholder art are cheap",
+  "notable": false
+}

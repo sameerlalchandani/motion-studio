@@ -1,0 +1,71 @@
+{
+  "code": "d31sndi5",
+  "title": "Spinning Wheel Logo Animation with Dynamic Text Reveal",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a large logo wheel cropped at the left edge spins slowly while three text lines appear to its right, the last one handwritten in a scribbled oval",
+    "purpose": "lower-key logo plus headline card",
+    "audience": "brands, creators",
+    "genre": ["logo-brand-ident", "kinetic-typography"],
+    "use_case": ["title-card", "logo-reveal"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "logo wheel bleeds off the left edge at ~40% H; text block right of centre",
+    "palette_note": "monochrome greys: mid-grey wall, lighter floor band, embossed grey wheel with dashed outer ring, dark grey text; faint white dust specks",
+    "lighting": "embossed relief on the wheel",
+    "depth": "flat-2d",
+    "texture": "dust particles",
+    "hierarchy": "wheel > headline > handwritten tag > subline"
+  },
+  "typography": {"present": true, "faces": "thin italic sans headline; handwritten script tag (est.)", "weights_scale": "headline ~3% W; subline ~0.8% W; tag ~1.5% W", "placement": "right-centre stack", "line_breaks": "headline / subline / tag", "kinetic": ["typewriter", "other:handwrite-on"], "readability": "medium; low contrast grey on grey"},
+  "motion": {
+    "summary": "The oversized logo wheel turns slowly at the left edge throughout. A headline grows in from small, a tiny subline follows, then a handwritten tag writes on and a loose oval is scribbled around it.",
+    "techniques": ["continuous-loop", "orbit-rotation", "path-draw-stroke"],
+    "easing": "wheel rotation linear; headline scales up with ease-out (est.)",
+    "timing": "wheel spins 0–4.0 s; headline 1.5–2.4 s; subline ~2.4 s; tag 2.8–3.2 s; oval 3.2–3.5 s (strip peak ~2.8–3.0 s); hold 0.7–1.27 s (measured)",
+    "principles": "secondary constant motion keeps the static layout alive",
+    "relationships": "wheel motion is independent of the text build"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow and steady"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "embossed relief"},
+  "graphics": ["logo", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 2.3, "role": "setup", "what": "headline in"},
+      {"t": 3.5, "role": "emphasis", "what": "handwritten tag circled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) logo with rotation expression (time*n), bevel/emboss, text animators, write-on for the script and oval",
+    "remotion_approach": "Img/SVG with rotate = frame*k positioned half off-frame; headline scale spring; SVG stroke reveal for tag and oval",
+    "assets_needed": "logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Oversized spinning mark cropped at the frame edge",
+      "technique_tags": ["continuous-loop", "orbit-rotation"],
+      "t_start": 0.0, "t_end": 4.0,
+      "what": "The logo is scaled up so it bleeds off one edge and rotates slowly the whole time, while the message builds in the open space beside it.",
+      "why_it_works": "Cropping a big mark feels editorial and confident, and the slow spin adds life without competing with the text.",
+      "sequence": ["large mark half off-frame, rotating", "headline grows in to its right", "subline", "handwritten accent last"],
+      "timing_easing": "rotation ~10–15°/s linear (est.)",
+      "requirements": "a round or radially symmetric mark",
+      "suitable_for": "title cards, lower-energy intros, end cards",
+      "unsuitable_for": "asymmetric logos (spin reads badly)",
+      "variations": "mark in an accent colour; spin speeds up on a beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "editorial crop is a good instinct, but grey-on-grey type and dust overlay make it murky",
+  "notable": false
+}

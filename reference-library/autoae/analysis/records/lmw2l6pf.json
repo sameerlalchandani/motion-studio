@@ -1,0 +1,89 @@
+{
+  "code": "lmw2l6pf",
+  "title": "3D Camera Flow Through Four Key Points",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four glowing words placed at different depths and angles; a camera travels from one to the next",
+    "purpose": "kinetic phrase where each word is a stop on a camera path",
+    "audience": "social and YouTube viewers",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["energetic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one word centred at a time; neighbouring words visible at frame edges, tilted, at other depths",
+    "palette_note": "near-black ground; yellow-to-orange glowing display type with warm bloom",
+    "lighting": "strong orange outer glow on all type",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "the current word; others are peripheral teasers"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy grotesk with fiery glow (est.)",
+    "weights_scale": "~8–10% W per word; size varies with depth",
+    "placement": "words scattered in 3D, each centred when visited",
+    "line_breaks": "one word per stop",
+    "kinetic": ["3d-extrude-flip", "static"],
+    "readability": "medium-high at stops; blurred in transit"
+  },
+  "motion": {
+    "summary": "The camera rests on a word, then accelerates sideways and through z to the next word, which is rotated relative to the last so the camera also rolls. Four stops, each held about 1.5 s, with long eased moves between.",
+    "techniques": ["trail-motion-blur", "parallax-layers"],
+    "easing": "long ease-in-out moves, fastest mid-transit (est.)",
+    "timing": "stop 1 0–0.8 s; move to 2 ~1.0–1.6 s; stop 2 to ~3.0 s; long fast move 3.3–4.4 s (peak ~4.0 s, cut detected 4.03 s); stop 3 ~4.8–5.6 s; move to 4 ~5.8–6.9 s; stop 4 to 8.0 s (estimated from strip)",
+    "principles": "anticipation: next word peeks at the frame edge before the move",
+    "relationships": "all words are fixed in world space; only the camera moves, giving natural parallax between near and far words"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 4.03, "type": "zoom-through", "duration": 0.8, "basis": "estimated", "note": "camera rushes past a near word; detector flags it as a cut"}],
+    "rhythm": "even stops with one big rush in the middle"
+  },
+  "camera_3d": {
+    "moves": ["z-space-flythrough", "dutch-roll", "dolly-3d"],
+    "perspective": "perspective 3D camera",
+    "parallax": "strong between words at different depths",
+    "lighting_materials": "emissive glow text, no lighting"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "first word"},
+      {"t": 2.0, "role": "emphasis", "what": "key word centred"},
+      {"t": 7.43, "role": "payoff", "what": "final word held"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D text layers scattered in z with rotations; AE camera with position/POI keys and motion blur; glow effect",
+    "remotion_approach": "R3F Text meshes at preset positions; camera position/quaternion interpolated between stop poses with easeInOut; bloom postprocessing",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera tour between words placed in 3D space",
+      "technique_tags": ["z-space-flythrough", "dutch-roll", "trail-motion-blur"],
+      "t_start": 0.1, "t_end": 7.9,
+      "what": "Each word of a phrase is a sign hung at its own depth and angle; the camera flies to face each in turn, rolling to match its tilt.",
+      "why_it_works": "Reading order becomes a journey, and peripheral words at the edges promise the next stop.",
+      "sequence": ["camera faces word 1", "word 2 visible tilted at edge", "camera dollies and rolls to square up on word 2", "repeat to the final word, which holds longest"],
+      "timing_easing": "~0.8–1.1 s moves, ~1.2–1.5 s holds, ease-in-out (est.)",
+      "requirements": "3D text and camera",
+      "suitable_for": "short slogans, 3–5 word hooks, trailer titles",
+      "unsuitable_for": "long sentences; calm or corporate tones",
+      "variations": "words on a spiral; final pull-out reveals the whole phrase in 3D",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "solid 3D camera choreography; the fiery glow type is dated but the spatial idea is reusable",
+  "notable": false
+}

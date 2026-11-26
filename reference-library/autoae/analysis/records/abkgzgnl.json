@@ -1,0 +1,106 @@
+{
+  "code": "abkgzgnl",
+  "title": "Tech-Style Text & Footage Reveal Sequence",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.97 s) + motion strip + 1 strip 3.9–6.5 s @6fps (16 frames)",
+  "content": {
+    "subject": "an arrow icon leads a typed subscribe line, edge gibberish decodes, the arrow turns up, and footage resolves out of an LED dot grid",
+    "purpose": "tech-style text sting that hands off to footage",
+    "audience": "tech channels, creators",
+    "genre": ["kinetic-typography", "tech-ai-explainer", "abstract-experimental"],
+    "use_case": ["title-card", "outro-cta", "section-transition"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred arrow + line; faint scrambled text strings in the corners; then full-frame dot matrix and footage with a centred card",
+    "palette_note": "charcoal ground, white arrow and type with a grey second word; warm orange-red LED dots; then natural dusk footage with a violet card",
+    "lighting": "dot grid glows; footage natural",
+    "depth": "flat-2d",
+    "texture": "dot matrix / halftone",
+    "hierarchy": "arrow + line > footage > corner gibberish"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk (Inter-like) + tiny mono-ish corner strings (est.)",
+    "weights_scale": "~3% H regular; corner strings ~1% H",
+    "placement": "centred after the arrow",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "scramble-decode"],
+    "readability": "high for the main line"
+  },
+  "motion": {
+    "summary": "A big arrow shrinks to lead a line that types out with the last word brightening, while random character strings decode in the corners. The arrow rotates to point up and grows, scattered orange dots appear and multiply into a full LED dot grid carrying a warm, pixelated image, which then cross-fades to the clean footage.",
+    "techniques": ["other:dot-matrix-resolve", "particle-burst", "ease-out-entrance"],
+    "easing": "snappy ease-out on arrow moves; dot density ramps up quickly (strip)",
+    "timing": "arrow shrink 0.2–0.7 s (peak ~0.6 s); line types 0.8–1.6 s; hold 1.0–1.6 s (measured); arrow rotate/grow 2.6–3.7 s (spikes ~2.6 and 3.2 s); sparse dots 4.07–4.4 s, full grid by 4.57 s (cut detected 4.57 s); dot image 4.6–5.6 s; dots dissolve to clean footage 5.6–6.4 s; hold 6.7–8.0 s (strip measured)",
+    "principles": "anticipation: sparse dots before the grid fills",
+    "relationships": "the arrow points to where the next event comes from"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 4.07, "type": "pixel-tile", "duration": 0.5, "basis": "measured", "note": "random dots multiply into a full LED grid"},
+      {"t": 5.6, "type": "dissolve-crossfade", "duration": 0.8, "basis": "measured", "note": "dot grid fades to clean footage"}
+    ],
+    "rhythm": "slow text beats, then a fast dot build and a slow resolve"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["arrows-callouts", "video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.6, "role": "hook", "what": "subscribe line"},
+      {"t": 6.4, "role": "reveal", "what": "clean footage with title card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text scramble animator, CC Ball Action / mosaic + circle mask for the LED grid, opacity ramp on random dot layer",
+    "remotion_approach": "canvas: sample footage frame on a grid, draw circles whose size/alpha follow luminance; reveal order = random threshold vs progress; then cross-fade to the Video element",
+    "assets_needed": "footage",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Footage resolves out of an LED dot grid",
+      "technique_tags": ["pixel-tile", "dissolve-crossfade", "other:dot-matrix-resolve"],
+      "t_start": 4.07, "t_end": 6.4,
+      "what": "Scattered coloured dots appear on black, multiply until they form a dense grid showing a warm, low-res dot version of the footage, then the dots dissolve into the full-resolution image.",
+      "why_it_works": "It treats the footage like a signal being received; the low-res stage builds anticipation and the clean resolve is a payoff.",
+      "sequence": ["random dots spawn", "density ramps to full grid", "grid samples the footage colours", "hold as LED image", "cross-fade to clean footage"],
+      "timing_easing": "spawn to full ~0.5 s; LED hold ~1 s; resolve ~0.8 s (strip measured)",
+      "requirements": "footage, canvas or shader",
+      "suitable_for": "tech intros, 'loading' metaphors, footage reveals",
+      "unsuitable_for": "soft, organic brands",
+      "variations": "dots fill along the arrow's direction; dots in brand colour only",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Corner gibberish decodes as ambient texture",
+      "technique_tags": ["scramble-decode"],
+      "t_start": 1.5, "t_end": 4.0,
+      "what": "Tiny strings of random characters sit in the frame corners and keep re-scrambling, framing a clean central line.",
+      "why_it_works": "Adds a 'system running' layer around plain type without competing with it.",
+      "sequence": ["strings appear in corners", "characters cycle", "fade with the next scene"],
+      "timing_easing": "continuous (est.)",
+      "requirements": "monospace or small sans",
+      "suitable_for": "tech, AI, hacker-style intros",
+      "unsuitable_for": "warm or luxury pieces",
+      "variations": "strings resolve to real metadata (date, coordinates)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "LED-grid reveal is a distinctive, reusable idea; the opening text section is slow and the footage card is placeholder",
+  "notable": true
+}

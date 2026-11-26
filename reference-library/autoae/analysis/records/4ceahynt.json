@@ -1,0 +1,73 @@
+{
+  "code": "4ceahynt",
+  "title": "Frosted Glass Title Box with Liquid Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; plus 1 strip 0.0–0.8 s @30fps (25 frames)",
+  "content": {
+    "subject": "a frosted-glass pill with one line of text pops up over a moody still image, then drops back and blurs its text away",
+    "purpose": "lightweight title or handle callout over footage",
+    "audience": "social creators",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["title-card", "lower-third", "outro-cta"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; pill ~35% W centred horizontally, slightly above or below mid-height depending on state",
+    "palette_note": "background photo of glowing pink fantasy mushrooms on near-black; pill is translucent white glass with a brighter rim; white text",
+    "lighting": "background bokeh glow; pill has a soft inner highlight and rim",
+    "depth": "layered-2.5d",
+    "texture": "glass (background blur + rim highlight)",
+    "hierarchy": "pill text > background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans, medium (est.)",
+    "weights_scale": "single line ~3% W",
+    "placement": "centred in pill",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "high once sharp; holds ~4 s"
+  },
+  "motion": {
+    "summary": "The empty glass pill snaps up from below in about 0.2 s while the text inside resolves from heavy blur to sharp. Around 4.6 s it drops back down and the text dissolves into blur, leaving an empty frosted pill.",
+    "techniques": ["ease-out-entrance", "liquid-blob"],
+    "easing": "very fast ease-out rise (~6 frames) then text de-blur over ~6 more frames (measured on strip)",
+    "timing": "rise 0.0–0.2 s, text sharp by ~0.4 s (measured); hold 0.63–4.43 s (measured); drop + blur-out ~4.5–5.0 s; empty pill holds 5.0–10.0 s (measured)",
+    "principles": "follow-through: text settles a few frames after the pill stops",
+    "relationships": "text is masked inside the pill and inherits its motion; the blur is tied to the movement"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "snap in, long read, snap out, long empty tail"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with glass depth", "parallax": "none", "lighting_materials": "frosted glass: backdrop blur, white tint, bright 1px rim"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; snap-in/snap-out moments likely sync to whoosh SFX"},
+  "story": {"structure": ["reveal", "ending"], "beats": [{"t": 0.2, "role": "reveal", "what": "pill lands, text sharpens"}, {"t": 4.6, "role": "ending", "what": "pill drops, text blurs out"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangle with backdrop blur via adjustment layer + track matte, position keyframes with snappy ease, text with Gaussian blur animator; mild wave-warp for the 'liquid' feel",
+    "remotion_approach": "div with backdropFilter blur(16px), rgba white fill, border 1px rgba white; spring({damping:20}) translateY; text filter blur interpolated 12px→0 offset by 3–4 frames",
+    "assets_needed": "background image or footage",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Glass pill snaps in, text de-blurs a beat later",
+      "technique_tags": ["ease-out-entrance", "blur-in"],
+      "t_start": 0.0, "t_end": 0.4,
+      "what": "A frosted pill jumps a short distance into place, and the text inside comes into focus a few frames after the pill lands; the exit reverses it.",
+      "why_it_works": "Coupling motion with focus feels physical (like an object settling into a lens), and the tiny offset between container and content adds polish at almost no cost.",
+      "sequence": ["empty frosted pill below target", "pill rises ~10% H in ~6 frames", "text blur 12→0 px over next ~6 frames", "hold", "reverse: drop + blur out"],
+      "timing_easing": "0.2 s rise + 0.2 s focus, steep ease-out (measured)",
+      "requirements": "a background with colour/detail for the glass to blur",
+      "suitable_for": "handles, URLs, short titles, lower-thirds over footage",
+      "unsuitable_for": "flat or plain backgrounds (glass reads as grey box)",
+      "variations": "avatar + follow button inside the pill; pill widens to fit text",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean glass treatment and snappy focus pull; the 'liquid' is barely present and over half the clip is an empty pill",
+  "notable": false
+}

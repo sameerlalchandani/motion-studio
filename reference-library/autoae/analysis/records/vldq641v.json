@@ -1,0 +1,93 @@
+{
+  "code": "vldq641v",
+  "title": "5-Text Bow Pop-Up Sequence",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.73 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five short text cards in the same centred slot, each swapped with a fast horizontal blurred punch",
+    "purpose": "rapid list or countdown of short words",
+    "audience": "YouTube and social viewers",
+    "genre": ["kinetic-typography"],
+    "use_case": ["list-reveal", "hook-opener"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred line ~38% W",
+    "palette_note": "dark navy-violet ground with faint wavy grid; plain white type",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "faint wavy grid",
+    "hierarchy": "the current word"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed black grotesk, all caps (Impact-like, est.)",
+    "weights_scale": "~10% W single line",
+    "placement": "centred, nudged slightly per card",
+    "line_breaks": "single line",
+    "kinetic": ["scale-pop", "swap-replace"],
+    "readability": "high; each card holds ~0.6 s"
+  },
+  "motion": {
+    "summary": "The first word slams in from a huge, blurred scale down to its resting size. Each next word then overlaps the previous one in a quick horizontal smear, with a small bounce as it lands.",
+    "techniques": ["scale-burst", "trail-motion-blur", "spring-overshoot"],
+    "easing": "very fast scale-down with slight overshoot; swaps snap with small rebound (est.)",
+    "timing": "slam-in 0–0.4 s; holds 0.43–1.07 and 1.43–2.07 s (measured); swaps at ~1.1, ~2.2, ~3.1, ~4.0 s (strip peaks)",
+    "principles": "overshoot: each word settles with a small bounce",
+    "relationships": "new word overlays the old during the smear, so they briefly ghost together"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.1, "type": "blur-transition", "duration": 0.2, "basis": "estimated", "note": "horizontal smear swap"},
+      {"t": 2.2, "type": "blur-transition", "duration": 0.2, "basis": "estimated"},
+      {"t": 3.1, "type": "blur-transition", "duration": 0.2, "basis": "estimated"},
+      {"t": 4.0, "type": "blur-transition", "duration": 0.2, "basis": "estimated"}
+    ],
+    "rhythm": "one slam, then an even ~1 s beat"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["grid-background"],
+  "audio": {"present": true, "notes": "not listened; even swap beat suggests music sync"},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "first word slams in"},
+      {"t": 4.4, "role": "emphasis", "what": "fifth word lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers with scale and position keys, directional blur during swaps",
+    "remotion_approach": "Sequence per word; first word scale 6→1 spring; swaps as translateX ±40px with blur(12px) over 5 frames and crossfade",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Same-slot word swaps with a sideways blur smear",
+      "technique_tags": ["swap-replace", "blur-transition", "spring-overshoot"],
+      "t_start": 0.0, "t_end": 4.4,
+      "what": "Words replace each other in one centred slot; each swap is a quick horizontal smear where old and new briefly overlap, then the new word bounces into place.",
+      "why_it_works": "A fixed slot means zero eye travel, so a fast list stays readable; the smear adds punch without moving the focus.",
+      "sequence": ["first word scales down from huge", "hold ~0.6 s", "smear swap to next word ~0.2 s", "small bounce", "repeat"],
+      "timing_easing": "~1 s per word: ~0.2 s swap, ~0.6 s hold (mixed: holds measured)",
+      "requirements": "short words of similar length",
+      "suitable_for": "countdowns, keyword lists, beat-synced text",
+      "unsuitable_for": "sentences",
+      "variations": "vertical smear; colour change per word",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional beat text; generic type on a busy grid",
+  "notable": false
+}

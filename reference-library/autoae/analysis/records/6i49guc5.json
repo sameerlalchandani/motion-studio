@@ -1,0 +1,107 @@
+{
+  "code": "6i49guc5",
+  "title": "Energetic Kinetic Typography Editor's Self-Introduction",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.43 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a greeting and name build on a grainy grey ground, a green dot grows into a circle with a word, expands to fill the frame, then a role phrase cycles its last word before a name/brand lands",
+    "purpose": "personal self-introduction for an editor or creator",
+    "audience": "clients and followers of a freelance creator",
+    "genre": ["kinetic-typography", "personal-intro-portfolio"],
+    "use_case": ["intro", "title-card", "team-intro"],
+    "tone": ["energetic", "warm-friendly", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; all type centred on a single line mid-frame; dot appears above the line",
+    "palette_note": "grainy pale grey ground with vignette; one saturated leaf-green used for the dot, circle and the full-frame ground; black then white type",
+    "lighting": "vignette, film grain",
+    "depth": "flat-2d",
+    "texture": "grain",
+    "hierarchy": "single phrase at a time"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), semibold to bold (est.)",
+    "weights_scale": "greeting ~4% W; role phrase ~4.5% W; final word ~7% W bold",
+    "placement": "centred",
+    "line_breaks": "single line throughout",
+    "kinetic": ["blur-in", "swap-replace", "scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A greeting blurs in, then is pushed aside as the name slides in beside a short pronoun. A green dot pops above, drops and grows into a circle holding a word, which expands to flood the frame green; on green, a role phrase keeps its first word while the second swaps several times, ending on a larger brand word.",
+    "techniques": ["scale-burst", "ease-out-entrance", "shape-morph"],
+    "easing": "snappy ease-out on swaps; circle expands with strong ease-in-out (est.)",
+    "timing": "greeting 0.1–0.4 s, hold 0.2–1.0 s (measured); name 1.2–1.8 s; dot pops ~2.0 s; circle grows 2.2–2.5 s; flood to full frame 2.5–3.0 s (flow peak ~2.6 s); word swaps at ~3.8, 4.3, 4.7 s; holds 4.53–5.17 and 5.47–6.47 s (measured); final word ~5.5 s",
+    "principles": "anticipation: the dot appears before the circle; continuity: the green dot becomes the next background",
+    "relationships": "first word of the role phrase stays fixed while the second word swaps"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "iris-circle", "duration": 0.8, "basis": "estimated", "note": "dot grows into a circle that floods the frame"}
+    ],
+    "rhythm": "speech-paced, likely synced to the audio track"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; word swaps at regular ~0.45 s intervals suggest beat or VO sync"},
+  "story": {
+    "structure": ["hook", "setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.3, "role": "hook", "what": "greeting"},
+      {"t": 1.7, "role": "setup", "what": "name"},
+      {"t": 3.0, "role": "reveal", "what": "green flood"},
+      {"t": 5.6, "role": "ending", "what": "final word lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers with position/opacity/blur keyframes, ellipse shape scale-up to cover, grain overlay",
+    "remotion_approach": "Sequence per phrase; circle div scale spring to cover frame; fixed span + swapping span with translateY/opacity; SVG noise grain overlay",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Fixed first word, cycling second word",
+      "technique_tags": ["swap-replace"],
+      "t_start": 3.0, "t_end": 5.2,
+      "what": "A two-word phrase keeps its first word anchored while the second word swaps rapidly through several options, the phrase re-centring each time.",
+      "why_it_works": "Lists several identities or benefits in a second without new layouts; rhythm makes it fun.",
+      "sequence": ["word 1 appears", "word 2 option A", "swap to B", "swap to C", "hold on final"],
+      "timing_easing": "~0.45 s per swap, snappy (est.)",
+      "requirements": "one anchor word, 3–5 alternates",
+      "suitable_for": "self-intros, service lists, taglines",
+      "unsuitable_for": "long phrases",
+      "variations": "slot-machine vertical roll; final word in accent colour",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Accent dot grows into a word circle that floods the frame",
+      "technique_tags": ["scale-burst", "iris-circle"],
+      "t_start": 2.0, "t_end": 3.0,
+      "what": "A small coloured dot pops above the text, drops into place and grows into a circle containing the next word, then keeps expanding until its colour is the new background.",
+      "why_it_works": "One small accent carries the colour change, so the transition feels intentional and on-brand.",
+      "sequence": ["dot pops", "dot moves to centre and grows", "word appears inside", "circle expands past frame edges"],
+      "timing_easing": "~1 s, ease-in-out (est.)",
+      "requirements": "one accent colour",
+      "suitable_for": "intros, brand reveals, chapter shifts",
+      "unsuitable_for": "busy backgrounds",
+      "variations": "dot is the dot of an 'i'; reverse shrink to end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tight, grainy single-accent kinetic type with a clean flood transition; simple and template-like",
+  "notable": false
+}

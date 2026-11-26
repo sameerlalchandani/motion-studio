@@ -1,0 +1,65 @@
+{
+  "code": "rwr5hdnl",
+  "title": "Rotating Footage Showcase Pt.6 · 9 Card Twin Stack",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two tilted vertical stacks of footage cards that step down one card at a time like twin rolodexes",
+    "purpose": "rhythmic gallery loop showing many clips in two columns",
+    "audience": "creators and studios",
+    "genre": ["slideshow-photo-montage", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase"],
+    "tone": ["energetic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; two columns of stacked cards left and right of centre, slightly tilted, cropped top and bottom; empty centre lane",
+    "palette_note": "grainy off-white with pastel blue swirl; footage colour only",
+    "lighting": "flat",
+    "depth": "true-3d",
+    "texture": "grain",
+    "hierarchy": "two columns equal weight; empty centre for a title"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Both stacks advance in discrete steps: on each beat the cards drop one slot with a quick ease, the bottom card leaves and a new one arrives at the top. The ticking stops at ~8 s and holds.",
+    "techniques": ["stagger-cascade", "continuous-loop", "ease-out-entrance"],
+    "easing": "snappy step with ease-out, short pause between steps (strip shows regular spikes)",
+    "timing": "about 14 steps from 0–8.0 s, roughly every 0.55 s; hold 8.03–12.0 s (measured spikes and hold)",
+    "principles": "staging by rhythm: regular ticks read like a beat",
+    "relationships": "left and right stacks step together, slight offset in content"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "metronomic ticks, then hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "perspective, stacks tilted toward camera", "parallax": "within each stack", "lighting_materials": "unlit planes"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "loop"], "beats": [{"t": 0.1, "role": "setup", "what": "twin stacks begin ticking"}, {"t": 8.0, "role": "ending", "what": "stacks stop"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with stepped position keys (hold + ease) or a time-remapped loop expression",
+    "remotion_approach": "two columns of planes; index = floor(frame/16); within-step progress eased; y = (i - index - easedProgress)*gap",
+    "assets_needed": "9+ clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Twin stepping stacks framing an empty centre lane",
+      "technique_tags": ["stagger-cascade", "continuous-loop"],
+      "t_start": 0.0, "t_end": 8.0,
+      "what": "Two columns of cards tick downward one slot per beat on either side of an empty centre lane.",
+      "why_it_works": "The ticking gives a beat to cut music to, and the empty lane is a ready slot for a title or CTA.",
+      "sequence": ["columns set left and right", "both step down one slot with ease-out", "brief pause", "repeat"],
+      "timing_easing": "~0.55 s per step, ease-out (measured spike spacing)",
+      "requirements": "8+ clips, a beat grid",
+      "suitable_for": "beat-synced social intros, catalogue promos",
+      "unsuitable_for": "calm, read-heavy pieces",
+      "variations": "columns move in opposite directions; centre lane holds a headline that changes per step",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "rhythmic and beat-ready, good negative space; generic bg and cropped cards",
+  "notable": false
+}

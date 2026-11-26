@@ -1,0 +1,77 @@
+{
+  "code": "036i3qei",
+  "title": "Dynamic Slice Transition Reveal 2 Photos & 2 Texts",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; plus 1 strip 0.3–2.3 s @10fps (21 frames) taken on landscape variant jqt66l0m",
+  "content": {
+    "subject": "two photos each assemble from loose rectangular slices over a blurred copy of themselves, with a one-word title on each",
+    "purpose": "editorial photo reveal for two locations or chapters",
+    "audience": "travel, history and documentary social posts",
+    "genre": ["slideshow-photo-montage", "history-documentary"],
+    "use_case": ["title-card", "section-transition", "intro"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; blurred, desaturated full-frame copy of the first photo as backdrop; sharp photo mosaic sits in a central box ~85% W; title centred over the mosaic",
+    "palette_note": "black-and-white photography only; title 1 in acid yellow, title 2 in hot pink: one saturated accent per chapter",
+    "lighting": "baked in photos; backdrop blur gives depth-of-field",
+    "depth": "layered-2.5d",
+    "texture": "photographic; slice seams visible as hairline offsets",
+    "hierarchy": "mosaic photo > title > blurred backdrop"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, bold (est.)",
+    "weights_scale": "single bold title ~13% W",
+    "placement": "centred on the mosaic",
+    "line_breaks": "one short line",
+    "kinetic": ["split-reveal", "slide-in"],
+    "readability": "medium; saturated colour on busy B&W photo, holds 10 s on title 2"
+  },
+  "motion": {
+    "summary": "Each photo arrives as several rectangular slices, each an over-scaled, slightly rotated crop, that zoom down and drift into place until they form a near-complete but still fractured image. The second photo repeats the move over the first, replacing it slice by slice.",
+    "techniques": ["grid-tile-cascade", "stagger-cascade", "ease-out-entrance"],
+    "easing": "fast start, long ease-out; slices settle ~1.8 s after first appear (measured on strip)",
+    "timing": "slices of photo 1 enter 0.4 s, title 1 visible ~0.7 s, mosaic settles ~2.2 s; hold 2.33–3.17 s (measured); photo 2 slices 3.2–5.2 s; hold 5.2–15.0 s (measured)",
+    "principles": "overlap: slices land at different times; follow-through: small residual drift after the image reads as whole",
+    "relationships": "every slice shows the same image at different zoom/offset, so the mosaic 'focuses' into alignment"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.2, "type": "split-panels", "duration": 2.0, "basis": "estimated", "note": "photo 2 slices fly over photo 1 and replace it"}],
+    "rhythm": "two fast reveals in the first 5 s, then a very long hold (template padding)"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D, per-slice scale", "parallax": "blurred backdrop static vs moving slices", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 0.7, "role": "setup", "what": "photo 1 + title 1 assemble"}, {"t": 4.0, "role": "reveal", "what": "photo 2 + title 2 replace it"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) one photo precomp duplicated into N rectangular masks, each with offset scale/rotation/position keyframes easing to near-identity; blurred duplicate as background",
+    "remotion_approach": "map over a slice grid; each slice a div with overflow hidden containing the same Img; interpolate per-slice scale 1.6→1.0, rotate ±4°→±1°, translate offset→0 with staggered delays; backdrop Img with CSS blur + grayscale",
+    "assets_needed": "two high-res photos",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Fractured slice assembly (photo focuses together from offset crops)",
+      "technique_tags": ["grid-tile-cascade", "stagger-cascade"],
+      "t_start": 0.4, "t_end": 2.3,
+      "what": "A photo is cut into 5–8 rectangles. Each starts over-scaled and slightly rotated, then eases down toward alignment so the image visibly pulls itself together, leaving small deliberate misalignments.",
+      "why_it_works": "The viewer reads detail (lettering, capitals) first and the whole building last, which turns a still photo into a reveal with a built-in zoom-out.",
+      "sequence": ["blurred copy of the photo fills frame", "first slice appears close-up", "remaining slices pop in at staggered times", "all slices scale down and rotate toward 0", "settle with hairline offsets left visible"],
+      "timing_easing": "~1.8 s, quick in, long ease-out; ~0.1 s stagger (measured on strip at 10 fps)",
+      "requirements": "one high-res photo, a slice layout",
+      "suitable_for": "location reveals, history chapters, photo essays",
+      "unsuitable_for": "faces (slicing distorts people); low-res images",
+      "variations": "slices align perfectly at the end; reverse it as an exit; slices follow a beat",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the slice-focus move is genuinely nice and the B&W + single neon accent is bold; the 10 s dead hold and plain title type pull it down",
+  "notable": false
+}

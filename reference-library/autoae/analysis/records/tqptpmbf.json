@@ -1,0 +1,76 @@
+{
+  "code": "tqptpmbf",
+  "title": "Repeated Outlines Logo Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo drawn as a stack of offset echo outlines that collapse into one filled mark, then a tagline appears",
+    "purpose": "clean logo reveal on white",
+    "audience": "brands",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "outro-cta"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; mark centred, large at first then shrinking to ~15% H; small tagline under it",
+    "palette_note": "white ground; single violet for all strokes and the fill; black tagline",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "mark > tagline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk bold (est.)",
+    "weights_scale": "tagline ~2% H",
+    "placement": "centred under the mark",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "medium; very small"
+  },
+  "motion": {
+    "summary": "Several stacked copies of the logo outline draw on with a slight vertical offset, like contour lines. The echoes converge into one solid filled mark while the whole thing shrinks, and a small tagline fades in beneath.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "shape-morph"],
+    "easing": "stroke draw ease-in-out; converge and shrink ease-out (est.)",
+    "timing": "echo strokes draw 0–0.6 s; converge + fill 0.6–1.0 s; shrink 1.0–1.6 s; tagline ~1.8–2.0 s; hold 1.87–5.0 s (measured)",
+    "principles": "overlap between stroke copies (staggered)",
+    "relationships": "echo copies share a vertical offset step, collapsing to zero offset"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "fast build in under 2 s, long hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 1.0, "role": "reveal", "what": "solid mark formed"}, {"t": 2.0, "role": "ending", "what": "tagline"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) logo stroke duplicated with a Repeater (shape layer) offset in Y; trim paths; repeater offset animated to 0, fill opacity up",
+    "remotion_approach": "N absolutely positioned SVG copies with translateY = i*offset*(1-progress) and staggered strokeDashoffset; fill opacity ramp; parent scale",
+    "assets_needed": "logo as SVG paths",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Echo-outline stack collapses into a solid mark",
+      "technique_tags": ["path-draw-stroke", "shape-morph"],
+      "t_start": 0.0, "t_end": 1.6,
+      "what": "The mark appears as several offset outline copies drawing at once, which slide together into a single filled logo.",
+      "why_it_works": "The stack hints at layers/depth and the convergence gives a satisfying 'lock' moment using only one colour.",
+      "sequence": ["6–8 outline copies draw with a small Y offset", "copies converge to one position", "fill fades in", "mark shrinks to final size"],
+      "timing_easing": "~1.6 s total (est.)",
+      "requirements": "logo paths",
+      "suitable_for": "minimal brand stings, outros",
+      "unsuitable_for": "detailed raster logos",
+      "variations": "offset in Z for a 3D stack; offset along a diagonal; echo colour gradient",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained and elegant echo build; tiny tagline and a long empty hold",
+  "notable": false
+}

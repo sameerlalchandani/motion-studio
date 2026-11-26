@@ -1,0 +1,85 @@
+{
+  "code": "e4xx7r4w",
+  "title": "3-Word Kinetic Typography Reveal Stacked Bold Text over Footage",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 7 frames (0.10–2.23 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a moody portrait shot that drains to grey, then gets a three-word stack with one huge red key word",
+    "purpose": "short text punch over footage for a reel hook or chapter title",
+    "audience": "social creators; story-led reels",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; subject seated low-centre; word stack centred over the subject's upper body",
+    "palette_note": "teal-graded footage that cuts to near-monochrome grey; saturated red key word, small white and red support words",
+    "lighting": "footage lighting only; grade shift does the work",
+    "depth": "flat-2d",
+    "texture": "footage grain",
+    "hierarchy": "big red word > small white word above > tiny red word below"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans (est.)",
+    "weights_scale": "key word bold ~30% W; support words ~7% W and ~3% W",
+    "placement": "centred over subject, stacked tight",
+    "line_breaks": "3 lines, one word each, extreme size contrast",
+    "kinetic": ["scale-pop", "kinetic-stack"],
+    "readability": "medium; full stack on screen ~0.5 s before end"
+  },
+  "motion": {
+    "summary": "A short settling move on the colour footage, then a cut to a desaturated version of the same frame. The key word pops in large and red, and the smaller words snap in above and below it.",
+    "techniques": ["scale-burst", "stagger-cascade"],
+    "easing": "snappy pop, no visible overshoot at sheet resolution (est.)",
+    "timing": "colour shot 0–1.2 s; grade cut 1.2 s; key word by 1.67 s; top word by 1.93 s; clip ends 2.27 s (estimated from sheet ticks, cut from detector)",
+    "principles": "overlap: support words arrive while the key word is still settling",
+    "relationships": "words stack around the key word; footage stays still under the text"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.2, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "same frame, colour to desaturated grade; the grade change is the beat"}
+    ],
+    "rhythm": "half-second build then a text stab"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "footage", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "moody footage establishes"},
+      {"t": 1.67, "role": "emphasis", "what": "red key word lands on the desaturated frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Hue/Saturation or Tint on an adjustment layer switched at the cut; text layers with scale keyframes",
+    "remotion_approach": "OffthreadVideo with CSS filter grayscale toggled at frame 36; three absolutely positioned words with spring scale, staggered 4–8 frames",
+    "assets_needed": "one footage clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Desaturate-then-stab: grade drop makes room for a colour word",
+      "technique_tags": ["scale-pop", "kinetic-stack"],
+      "t_start": 1.2, "t_end": 2.27,
+      "what": "The footage loses its colour on a cut, and a single saturated word becomes the only colour in frame. Tiny support words cluster above and below it.",
+      "why_it_works": "Removing colour from everything else makes the accent word the obvious focal point; the scale contrast tells you what to read first.",
+      "sequence": ["cut to grey grade", "key word pops in at full size", "small word above snaps in", "tiny word below last"],
+      "timing_easing": "grade cut to full stack ~0.75 s; each pop ~0.15 s (est.)",
+      "requirements": "one footage clip; one accent colour",
+      "suitable_for": "hooks, emotional beats, chapter titles over b-roll",
+      "unsuitable_for": "bright product shots that need their colour",
+      "variations": "grade drops on the beat; accent word in brand colour; support words type on",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the grade-drop idea is effective, but typography is plain and the clip is too short to show any refined easing",
+  "notable": false
+}

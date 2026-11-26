@@ -1,0 +1,85 @@
+{
+  "code": "xtx6r8yn",
+  "title": "Animated Mind Map Graphic with Logos & Title Reveal",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cluster of circular logo badges pulls back into view, gets wired together by lines, with a title above",
+    "purpose": "show a network of connected organisations or ideas",
+    "audience": "explainer, business and history channels",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["title-card", "chart-story"],
+    "tone": ["corporate-clean", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; six to seven badges of varied size in a loose cluster, central larger node, title line above",
+    "palette_note": "pure black ground, glossy orange-bronze badge icons with gold rims, thin white connector lines, white title",
+    "lighting": "badges have their own gloss highlight",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "central badge > outer badges > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk regular (est.)",
+    "weights_scale": "regular ~5% W",
+    "placement": "top-centre above the cluster",
+    "line_breaks": "single line",
+    "kinetic": ["word-by-word", "slide-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Starts zoomed in on one badge and pulls back fast to reveal the whole cluster, with badges drifting into place. Connector lines then draw between nodes while the title words rise in at staggered heights.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "hard ease-out on the pull-back (strip spike at ~0.2 s decaying by ~1.0 s) (est.)",
+    "timing": "pull-back 0.0–0.8 s; lines draw 0.8–1.8 s; title words 1.0–1.6 s; hold to 4.0 s (estimated from sheet)",
+    "principles": "overlap: lines start before the badges fully settle; staggered words",
+    "relationships": "badges converge inward as the camera pulls out"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "fast burst then hold; very short piece"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "orthographic 2D",
+    "parallax": "slight; badges at different sizes move at different rates (est.)",
+    "lighting_materials": "glossy icon badges"
+  },
+  "graphics": ["network-graph", "logo", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation"],
+    "beats": [{"t": 0.5, "role": "reveal", "what": "cluster revealed"}, {"t": 1.6, "role": "explanation", "what": "network wired with title"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) scale/position keyframes on a null parenting the badges, beam or stroke lines with Trim Paths",
+    "remotion_approach": "parent div scale 4→1 with ease-out; SVG lines drawn via dashoffset with per-edge delay; title words with staggered translateY",
+    "assets_needed": "circular logo PNGs",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Pull back from one node to a cluster, then wire the edges",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.0, "t_end": 1.8,
+      "what": "The frame starts on one node filling the screen, pulls out fast to show the whole cluster, then thin lines draw between nodes one after another.",
+      "why_it_works": "Going from one to many in under a second sells scale; the lines then explain the relationships.",
+      "sequence": ["single node fills frame", "fast pull-out reveals cluster", "edges draw with stagger", "title rises in"],
+      "timing_easing": "pull-out ~0.8 s hard ease-out; edges ~0.15 s apart (est.)",
+      "requirements": "5–8 node badges, edge list",
+      "suitable_for": "ecosystems, partner networks, influence maps",
+      "unsuitable_for": "hierarchies that need a clear direction",
+      "variations": "lines pulse after drawing; nodes pop in one by one instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional but the glossy bronze icons look dated and the lines are thin and plain",
+  "notable": false
+}

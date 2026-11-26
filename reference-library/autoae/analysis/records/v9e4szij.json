@@ -1,0 +1,72 @@
+{
+  "code": "v9e4szij",
+  "title": "Shiny Circles Logo Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dot expands into a ring that sweeps over the logo, inverting it inside the circle; the logo then settles and blurs away",
+    "purpose": "short logo sting",
+    "audience": "brands",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; everything centred",
+    "palette_note": "charcoal ground; one violet used for dot, ring and logo; inside the ring the logo shows as a darker violet tint (two-tone inversion)",
+    "lighting": "soft radial violet glow while the ring expands",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "logo only"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": [], "readability": "n/a"},
+  "motion": {
+    "summary": "A small violet dot inflates into a thick ring that grows past the frame edges; inside the ring the oversized logo appears in an inverted tint, outside in solid colour. The view drops to near-black for a beat, the logo returns at medium size, slowly shrinks and then defocuses out.",
+    "techniques": ["reveal-by-shape-wipe", "scale-burst"],
+    "easing": "ring expansion fast ease-out; slow linear shrink on the logo; blur-out ease-in (est.)",
+    "timing": "dot → ring 0.1–0.6 s (flow peak ~0.3 s); ring passes over logo 0.6–0.9 s; dip to dark ~1.3 s (detector cut ~1.45 s); logo back ~1.6 s; slow shrink to ~3.3 s; blur-out 3.5–4.1 s; empty to 5.0 s (estimated from sheet)",
+    "principles": "none strong",
+    "relationships": "ring acts as a moving mask boundary between two logo states"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 0.3, "type": "iris-circle", "duration": 0.6, "basis": "estimated"}, {"t": 1.3, "type": "dissolve-crossfade", "duration": 0.3, "basis": "estimated", "note": "dip to near-black then the logo returns"}],
+    "rhythm": "fast burst, dip, slow settle, fade"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 0.7, "role": "reveal", "what": "ring sweeps the logo"}, {"t": 3.8, "role": "ending", "what": "logo blurs out"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse shape layers scaling; logo duplicated with one copy inside an alpha matte of the circle using a different tint; camera lens blur at the end",
+    "remotion_approach": "SVG circle r interpolate; logo twice, one clipped by clip-path: circle() with a darker fill; scale interpolate; filter blur on exit",
+    "assets_needed": "logo SVG",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Expanding ring as a two-state mask over the mark",
+      "technique_tags": ["iris-circle", "reveal-by-shape-wipe"],
+      "t_start": 0.1, "t_end": 0.9,
+      "what": "A ring grows from a dot; everything inside the ring shows the logo in one tint, everything outside in another, so the logo appears to flip as the ring passes.",
+      "why_it_works": "A single shape drives the whole reveal and keeps the palette to one hue.",
+      "sequence": ["dot appears", "dot inflates to a ring", "ring crosses the oversized logo, flipping its tint", "ring leaves frame"],
+      "timing_easing": "~0.8 s ease-out (est.)",
+      "requirements": "logo in two tints, circular mask",
+      "suitable_for": "minimal logo stings",
+      "unsuitable_for": "multi-colour logos",
+      "variations": "multiple concentric rings; ring reveals the wordmark",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean ring mask idea, but the dip-to-black and long empty tail feel disjointed",
+  "notable": false
+}

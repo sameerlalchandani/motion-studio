@@ -1,0 +1,980 @@
+[
+ {
+  "video": "video_001",
+  "id": "TRN-HERO-PROMOTE",
+  "name": "Hero promote: one element lifts to centre and scales while the rest of the scene fades to black",
+  "time_range": "7.43-7.80, 26.43-26.57",
+  "description": "The element the narration names is pulled out of a busy scene and becomes the only thing on screen. It replaces a cut and keeps object continuity.",
+  "sequence": [
+   "f223: badge starts moving",
+   "f227: peak speed, background starts dimming",
+   "f233: badge at centre about x1.95",
+   "f234: background fully black"
+  ],
+  "duration_s": 0.37,
+  "easing": "ease-in-out, cubic-bezier(0.65,0,0.35,1); background linear",
+  "visual_requirements": "The promoted element must be its own layer, high-res enough for 2x scale.",
+  "reproduction": "Remotion: p = interpolate(f,[0,10],[0,1],{easing:Easing.bezier(0.65,0,0.35,1)}). Hero translate to (540, 0.36H), scale 1 to 1.95, blur 8*sin(pi*p) px. Background opacity = interpolate(f,[4,11],[1,0]).",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "TRN-BLUR-DISSOLVE",
+  "name": "Blur dissolve between scenes (2-4 frames)",
+  "time_range": "22.70-22.83, 33.87-33.93",
+  "description": "The outgoing scene blurs, grows slightly and fades while the incoming one fades in from a blur. It is fast enough to read as a cut but stays soft.",
+  "sequence": [
+   "f681: die starts blurring",
+   "f682: heavy blur, dim",
+   "f683: counters ghosting in",
+   "f684: new scene clean"
+  ],
+  "duration_s": 0.13,
+  "easing": "linear",
+  "visual_requirements": "none",
+  "reproduction": "Remotion: over 4 frames, outgoing scale 1 to 1.12, blur 0 to 20 px, opacity 1 to 0. Incoming opacity 0 to 1, blur 12 to 0 px.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "TRN-PUSH-UP-BLUR",
+  "name": "Vertical push with motion blur",
+  "time_range": "60.13, 61.23, 74.33",
+  "description": "(Existing ID, measured here.) The outgoing scene shrinks/slides up and out with vertical blur while the next scene rises from below (or drops from above) in 4-10 frames.",
+  "sequence": [
+   "f1840: outgoing starts moving up",
+   "f1842-f1843: both visible, heavy vertical blur",
+   "f1845: incoming settled"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-in-out",
+  "visual_requirements": "None beyond the two scenes.",
+  "reproduction": "Remotion: TransitionSeries with a custom slide({direction:'from-bottom'}) presentation plus filter blur proportional to velocity.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "TRN-PUSH-UP-BLUR",
+  "name": "Vertical push with motion blur",
+  "time_range": "12.55-12.8, 30.15-30.32, 50.95-51.08, 62.25-62.42",
+  "description": "The outgoing scene slides up and out with strong vertical motion blur while the next scene rises from below. Used to move between the 'world' (phone in hand) and the cross-section set.",
+  "sequence": [
+   "f1809: old scene starts lifting",
+   "f1813-f1817: heavy vertical smear",
+   "f1819: new scene settled"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-in-out, fast",
+  "visual_requirements": "none",
+  "reproduction": "Remotion: two AbsoluteFill layers, translateY interpolated over 8-10 frames at 60 fps, directional blur via SVG feGaussianBlur stdDeviation='0 N' proportional to velocity",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_004",
+  "id": "TRN-FOCUS-SEESAW",
+  "name": "Split focus seesaw",
+  "time_range": "27.60-27.80",
+  "description": "Inside a VS split, the card being talked about scales up and comes forward over its neighbour while the other shrinks back; the VS badge tracks the seam. The swap lands just before the spoken possessive ('Yours').",
+  "sequence": [
+   "f1656: red large in front",
+   "f1660: mid-swap",
+   "f1668: green large in front"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "two cards",
+  "reproduction": "Remotion: spring({damping: 200}) driving scale 0.82<->1.0 and x offset on both cards, z-index flips at midpoint",
+  "measurements": {
+   "size_px": "active ~0.45 W, inactive ~0.37 W (est.)",
+   "colors": [],
+   "position": "-"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_004",
+  "id": "TRN-FLASH-WASH",
+  "name": "Grey-white flash on a beat cut",
+  "time_range": "21.03-21.23",
+  "description": "A cut into the comparison is punctuated by a pale grey-white wash over the new shot that decays to nothing over ~12 frames while the set behind darkens. Unlike FX-ALL-FLASH-DECAY (per-item flash), this is a full-frame wash on a cut.",
+  "sequence": [
+   "f1262: wash ~60%",
+   "f1268: ~35%",
+   "f1274: gone"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "none",
+  "reproduction": "Remotion: AbsoluteFill background #DDD, opacity interpolate(f,[0,12],[0.6,0],{easing: Easing.out(Easing.quad)})",
+  "measurements": {
+   "size_px": "full frame",
+   "colors": [
+    "~#C8C8C8 wash (est.)"
+   ],
+   "position": "full frame"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "TRN-PUSH-UP-BLUR",
+  "name": "Vertical push: current scene slides out, next slides in [reused]",
+  "time_range": "39.6-40.1, 72.6-73.1, 125.5-125.8, 138.4-139.1",
+  "description": "Existing ID (video_003, ~0.15 s). Here slower (0.25-0.5 s) and used in both directions (up 39.6, 72.6, 138.4; down 125.5). The whole stage translates vertically, like scrolling, carrying the old scene out the top (or bottom) while the next scene enters from the other edge. Used to move between the chip macro and the grid.",
+  "sequence": [
+   "f2376 chip starts moving up",
+   "f2400 grid half in",
+   "f2406 grid settled"
+  ],
+  "duration_s": 0.5,
+  "easing": "ease-in-out (up), ease-out with motion blur (down)",
+  "visual_requirements": "two full-bleed scenes",
+  "reproduction": "Two <AbsoluteFill>s with translateY(-100% * p) and translateY(100% * (1-p)), p = interpolate with Easing.inOut(Easing.cubic), plus vertical blur on fast frames.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "TRN-SHARED-OBJECT-MATCH",
+  "name": "Match transition through an object present in both scenes",
+  "time_range": "28.77, 63.97-65, 113.45-113.7, 130.37",
+  "description": "A single object that exists in both scenes (grid tile = suitcase lock; glowing chip in fridge = chip macro) holds its screen position while the environment swaps around it, hidden by a wheel spin or a glow peak.",
+  "sequence": [
+   "camera pushes onto the object",
+   "glow peak or wheel spin masks the swap (2-4 native frames)",
+   "new environment around the same object"
+  ],
+  "duration_s": 0.25,
+  "easing": "n/a",
+  "visual_requirements": "same asset in both scenes, aligned",
+  "reproduction": "Keep the shared object on its own layer above two backgrounds; cross-fade backgrounds under a short mask event (bloom flash or blur).",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "TRN-ORTHO-INSERT",
+  "name": "Hard cut to a flat side-section diagram and back",
+  "time_range": "100.75-102.02",
+  "description": "For one sentence the 3D perspective is replaced by a flat orthographic side elevation on black (plane line, inverted pillar, dimension bracket), then it cuts straight back to perspective. Both are true 1-frame cuts.",
+  "sequence": [
+   "f6045 cut in (luma 31 to 17)",
+   "f6121 cut out (17 to 31)"
+  ],
+  "duration_s": 1.27,
+  "easing": "hard cuts",
+  "visual_requirements": "orthographic camera of the same set",
+  "reproduction": "Switch to OrthographicCamera for the span; no transition.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_007",
+  "id": "TRN-CARD-TO-FULLSCREEN",
+  "name": "Inline card expands to full screen in 4 frames",
+  "time_range": "3.95-4.02",
+  "description": "The generated video card inside the chat UI scales up from its inline position to fill the frame, accelerating, then the clip simply continues full-bleed. Bridges 'UI' and 'output' without a cut.",
+  "sequence": [
+   "f237: card ~0.25 W inline",
+   "f238: ~0.27 W",
+   "f239: ~0.45 W",
+   "f240: ~1.0 W",
+   "f241: full-bleed, caption already re-coloured"
+  ],
+  "duration_s": 0.067,
+  "easing": "ease-in (accelerating) cubic-bezier(0.55,0,1,0.45) est.",
+  "visual_requirements": "the card content must be the same clip that continues full screen",
+  "reproduction": "Remotion: shared element; interpolate rect from card bbox to (0,0,1080,1920) over 4 frames @60 with Easing.in(Easing.cubic)",
+  "measurements": {
+   "position": "inline card centre ~x 0.27 W, y 0.55 H (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_007",
+  "id": "TRN-SHOWREEL-HARDCUT",
+  "name": "Showreel hard-cut montage under persistent overlay layers",
+  "time_range": "4.0-19.97",
+  "description": "Ten different full-bleed outputs hard-cut every 0.6-1.4 s (one 3.5 s hold), while the caption, a chat thread and a command chip live on a separate overlay layer that does not cut. Cuts sit on or just before a word start; output clips keep their own footer title ('<topic> explainer / with Claude Code').",
+  "sequence": [
+   "cuts (measured): 6.717, 8.133, 9.2, 10.25, 11.517, 12.133, 13.067, 13.817, 17.317, 18.067, 19.967"
+  ],
+  "duration_s": 0.0,
+  "easing": "none, single-frame cuts",
+  "visual_requirements": "a library of finished clips; overlay layer separate from B-roll",
+  "reproduction": "Remotion: <Series> of <OffthreadVideo> on the bottom layer; captions/chat in an <AbsoluteFill> above with their own timeline",
+  "measurements": {
+   "size_px": "full-bleed 1080x1920"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_008",
+  "id": "TRN-CARD-TO-FULLSCREEN",
+  "name": "In-app preview card expands to full-bleed",
+  "time_range": "4.40-4.47",
+  "description": "The phone-shaped result card inside the app UI scales up to fill the frame in 2 frames, swallowing the app chrome; the generated video keeps playing full-bleed.",
+  "sequence": [
+   "f132: card ~32% W",
+   "f133: ~88% W",
+   "f134: full-bleed"
+  ],
+  "duration_s": 0.067,
+  "easing": "accelerating into full frame, no overshoot (measured)",
+  "visual_requirements": "card element whose content is the same clip that continues full-bleed",
+  "reproduction": "Remotion: interpolate the card rect to the frame rect (clip-path inset or scale) over 2 frames; keep the video's playback time continuous",
+  "measurements": {
+   "duration_frames": 2
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_008",
+  "id": "TRN-SHOWREEL-HARDCUT",
+  "name": "Hard-cut montage of full-bleed demo outputs under a persistent overlay layer",
+  "time_range": "4.43-18.27",
+  "description": "Ten different generated explainer clips play full-bleed for 0.6-1.5 s each, hard-cut on word onsets. Caption, chat bubbles and credits live on a separate layer that survives the cuts, so the story continues over changing proof.",
+  "sequence": [
+   "1-frame cuts at 7.0, 8.467, 9.467, 10.567, 11.8, 12.433, 13.333, 14.1, 17.567 (measured)"
+  ],
+  "duration_s": 13.8,
+  "easing": "n/a (hard cuts)",
+  "visual_requirements": "library of short high-end clips",
+  "reproduction": "Remotion: <Series> of <OffthreadVideo> for the background; overlay components in a separate absolutely positioned layer outside the Series",
+  "measurements": {
+   "median_shot_s": "1.0 (scene level, measured)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_009",
+  "id": "TRN-CARD-TO-FULLSCREEN",
+  "name": "Inline result card expands to fill the frame",
+  "time_range": "3.917-3.983",
+  "description": "The small portrait result card in the chat scales and translates to full-bleed in 4 frames at 60 fps; the UI vanishes behind it and the caption phrase resets on the same frame.",
+  "sequence": [
+   "f235: card ~47% W in chat",
+   "f236: ~60% W",
+   "f237: ~70% W",
+   "f238: ~88% W, caption resets",
+   "f239: full-bleed"
+  ],
+  "duration_s": 0.067,
+  "easing": "ease-in-out (fast)",
+  "visual_requirements": "The same media playing inside the card and full-screen",
+  "reproduction": "Remotion: interpolate card rect (x,y,w,h,borderRadius) to frame rect over 4 frames @60 (8 @120 not needed); keep the video element mounted so playback is continuous",
+  "measurements": {
+   "position": "start rect ~x20-150, y~690-910 of a 270x480 tile"
+  },
+  "basis": "measured",
+  "status": "reused (first seen video_007); measurements for video_009"
+ },
+ {
+  "video": "video_009",
+  "id": "TRN-SHOWREEL-HARDCUT",
+  "name": "Hard-cut showreel montage; cuts and caption resets land on phrase-start words",
+  "time_range": "6.70-19.85",
+  "description": "In the montage every background cut coincides with the start of a new caption phrase (0-0.1 s before the word); the new phrase often appears 1 frame before the cut so the text leads the picture.",
+  "sequence": [
+   "6.70 'or' 6.70",
+   "8.167 'Claude' 8.14",
+   "10.267 'You' 10.30",
+   "11.55 'When' 11.60",
+   "13.767 'he' 13.84",
+   "17.233 'With' 17.26",
+   "18.017 'make' 18.00"
+  ],
+  "duration_s": 0.0,
+  "easing": "n/a",
+  "visual_requirements": "word-timed transcript",
+  "reproduction": "Remotion: derive <Sequence from> for each clip from phrase-start word timestamps minus 0-3 frames",
+  "measurements": {},
+  "basis": "measured",
+  "status": "reused (first seen video_007); measurements for video_009"
+ },
+ {
+  "video": "video_010",
+  "id": "TRN-CARD-TO-FULLSCREEN",
+  "name": "Inline result card expands to full-bleed",
+  "time_range": "3.55-3.65",
+  "description": "The inline portrait result card nudges up-right, then scales to fill the frame, covering the chat UI.",
+  "sequence": [
+   "f213: card 0.48 W inline",
+   "f214: 0.52 W, lifted",
+   "f215: 0.67 W",
+   "f216: 0.86 W",
+   "f217: 0.94 W",
+   "f218: 0.99 W",
+   "f219: full-bleed"
+  ],
+  "duration_s": 0.1,
+  "easing": "ease-in-out (measured width increments .04/.15/.19/.08/.05/.01)",
+  "visual_requirements": "result clip rendered at full res, rounded card mask",
+  "reproduction": "Remotion: interpolate(frame,[0,6],[0,1],{easing: Easing.inOut(Easing.cubic)}) driving left/top/width/height from card rect to frame rect; border-radius to 0",
+  "measurements": {
+   "size_px": "520 -> 1080 W",
+   "position": "card starts x 0.02-0.50 W, y 0.50-0.90 H"
+  },
+  "basis": "measured",
+  "status": "reused (first seen video_007); video_007 called it ease-in over 4 frames, video_009 ease-in-out 4 frames; here 6 frames ease-in-out"
+ },
+ {
+  "video": "video_014",
+  "id": "TRN-SHEEN-MORPH",
+  "name": "Sheen sweep masks a material swap",
+  "time_range": "41.40-41.77",
+  "description": "A diagonal specular sheen crosses an object; behind the sheen the object turns into something else (gold candidate card becomes a white research paper), so the swap reads as one continuous object.",
+  "sequence": [
+   "f1242 sheen enters top-left",
+   "f1248 sheen mid, gold fading",
+   "f1253 paper fully resolved"
+  ],
+  "duration_s": 0.37,
+  "easing": "linear sweep, cross-fade under it",
+  "visual_requirements": "two images in the same frame/aspect",
+  "reproduction": "stack A and B; B opacity follows sheen progress; sheen = rotated linear-gradient strip translated across with mix-blend screen",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_015",
+  "id": "TRN-FOLDER-OPEN-PUSHTHROUGH",
+  "name": "Folder flap opens and the camera pushes through it",
+  "time_range": "6.67-7.67",
+  "description": "Container metaphor as transition. The folder's front flap hinges forward, then the camera dollies in so the flap swells and falls out of the bottom of frame with a warm light spill, leaving the contents filling the stage.",
+  "sequence": [
+   "f200-f203: flap rotates open on bottom hinge",
+   "f211: flap starts growing",
+   "f216-f222: flap fills lower half, gold light",
+   "f230: flap gone, card stack centred"
+  ],
+  "duration_s": 1.0,
+  "easing": "flap open ease-out; flap exit ease-in (est.)",
+  "visual_requirements": "Folder in layers: back, contents, front flap (separate PNG or 3D).",
+  "reproduction": "Remotion: front flap rotateX 0 -> 60deg (transform-origin bottom) over 4f, then flap scale 1 -> 3 + translateY +900px with Easing.in(cubic) over ~18f while contents scale 1 -> 1.35.",
+  "measurements": {
+   "size_px": "folder 613 px wide pre-open (57% W)",
+   "colors": [
+    "#F1D795",
+    "#E8C868",
+    "#DAB14D"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_015",
+  "id": "TRN-LOOP-BOOKEND",
+  "name": "Reel opens on its own payoff and ends on the prompt that makes it",
+  "time_range": "0-0.33; 19.73-20.97",
+  "description": "First frame is the 9M reel shown again at 17.5 s; the last beat types the topic of that reel into the tool, so the end hands back to the start for a seamless loop.",
+  "sequence": [
+   "0.0: keyboard macro",
+   "17.5: same macro",
+   "20.4: prompt about the keyboard sent"
+  ],
+  "duration_s": 0,
+  "easing": "-",
+  "visual_requirements": "-",
+  "reproduction": "Edit structure; reuse the same asset at start and payoff.",
+  "measurements": {},
+  "basis": "estimated (structure)"
+ },
+ {
+  "video": "video_016",
+  "id": "TRN-OPENER-REPLAY",
+  "name": "Opening animation replays to set up the next episode",
+  "time_range": "59.80-60.30",
+  "description": "Near the end, the opening stack fly-in replays exactly, then the next item (8 GB) is promoted the way the first was. This frames the reel as one episode of a series and teases the next.",
+  "sequence": [
+   "f1794-1797: previous scene blur-dims out",
+   "f1796-1809: stack flies in at speed, labels restart"
+  ],
+  "duration_s": 0.5,
+  "easing": "ease-out",
+  "visual_requirements": "Reuse the opening composition",
+  "reproduction": "Remotion: mount the same <OpeningStack/> component in a Sequence near the end with a different promoted index",
+  "measurements": {
+   "size_px": "",
+   "colors": [],
+   "position": "same as shot 1"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_017",
+  "id": "TRN-IRIS-FROM-BUTTON",
+  "name": "Iris wipe from the send button",
+  "time_range": "6.80-6.87, 9.13-9.20",
+  "description": "Pressing send opens a circle centred on the send button that expands to reveal the next scene in 3 frames. The circle edge carries a thin orange hairline.",
+  "sequence": [
+   "f204: circle r ~60 px at send button",
+   "f205: r ~0.7 W",
+   "f206: full"
+  ],
+  "duration_s": 0.1,
+  "easing": "ease-in (accelerating radius)",
+  "visual_requirements": "Next scene as a layer; orange 1-2 px ring",
+  "reproduction": "Remotion: clipPath circle(r at x,y) with r = interpolate(frame,[0,3],[0,hypot(W,H)],{easing: Easing.in(Easing.quad)}); draw an SVG circle stroke at the same radius.",
+  "measurements": {
+   "colors": [
+    "rim ~#D36856"
+   ],
+   "position": "origin = send button (x ~0.80 W, y ~0.51 H)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_017",
+  "id": "TRN-GLASS-SHATTER",
+  "name": "Crack on the word, then shatter-through",
+  "time_range": "24.03-25.03",
+  "description": "A radial crack web appears on the phone glass in a single frame on the punch word; ~0.6 s later the shards separate and fly toward camera, revealing the next scene behind. Sibling of FX-SHATTER-ISOLATE (video_012), but here the whole frame breaks through to the next scene, no hero survives.",
+  "sequence": [
+   "f721: crack web appears",
+   "f721-737: hold",
+   "f739-745: shards separate",
+   "f747-751: shards fly out, next scene clear"
+  ],
+  "duration_s": 0.4,
+  "easing": "ease-in on shard flight",
+  "visual_requirements": "Voronoi/radial shard mesh of the current frame, crack line overlay",
+  "reproduction": "Remotion: precompute radial shards as clip-path polygons of the current scene; each shard translateZ/scale outward with rotation; next scene underneath.",
+  "measurements": {
+   "colors": [
+    "crack lines ~#E6E6E6"
+   ],
+   "position": "origin phone centre ~0.47 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_017",
+  "id": "TRN-LOOP-BOOKEND",
+  "name": "Reel ends on its own first frame (existing pattern, video_015; here via crossfade back to the opening scene + empty composer)",
+  "time_range": "28.93-29.90",
+  "description": "After the CTA the reel crossfades back to the exact opening state (scene + empty composer), so the autoplay loop restarts cleanly into the first word.",
+  "sequence": [
+   "f867-873: crossfade",
+   "f873-895: opening state held"
+  ],
+  "duration_s": 0.17,
+  "easing": "linear crossfade",
+  "visual_requirements": "First-frame layout reproducible",
+  "reproduction": "Remotion: end the composition with the opening scene component at frame 0 state; keep the caption off or ending on the last word.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_019",
+  "id": "TRN-THEME-FLIP-RECT",
+  "name": "Chapter palette flip via expanding rectangle",
+  "time_range": "12.93-13.00, 30.90-30.97, 94.00-94.07, 121.20-121.27",
+  "description": "Each chapter alternates light (#F8F8F8) and dark (#111111) grounds. The next chapter's ground appears as a rectangle just larger than the focused stage card and grows to full frame in 3 frames, carrying the card with it; caption and rail recolour on the same frames.",
+  "sequence": [
+   "f0: rect of the new ground ~card size + 20 px margin behind the card",
+   "f1: rect ~1.6x, covers the stage zone",
+   "f2: full frame; card re-themed"
+  ],
+  "duration_s": 0.1,
+  "easing": "ease-in (rect accelerates to the frame edge), est.",
+  "visual_requirements": "two complete theme token sets (bg, card, text, caption active/prior, keyword box)",
+  "reproduction": "Remotion: absolutely positioned div with the new bg, animate inset from card bounds to 0 over 3 frames with Easing.in(Easing.cubic); swap theme context at the last frame",
+  "measurements": {
+   "colors": [
+    "light bg #F8F8F8",
+    "dark bg #111111",
+    "grid lines ~60 px pitch on both"
+   ],
+   "position": "rect centred on stage card ~0.45 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "TRN-BUBBLE-MORPH-CARD",
+  "name": "Speech bubble morphs into a sourced quote card",
+  "time_range": "3.07–3.93",
+  "description": "An illustrated character's speech bubble grows and re-shapes into a cream quote card holding the real quote with its source, while the illustration darkens and fades. The joke line is swapped for the evidence in one move.",
+  "sequence": [
+   "f90: bubble 'It's mine!' settled",
+   "f93: bubble starts growing, text fades",
+   "f95-97: card shape with source header and serif body",
+   "f97-118: illustration dims to black"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "Bubble and card as one rounded-rect whose size/radius animate; serif body face",
+  "reproduction": "Remotion: one div; interpolate width/height/borderRadius from bubble to card over 4 f; cross-fade inner content; scene brightness 1 to 0 over 20 f",
+  "measurements": {
+   "position": "card x 0.10-0.90 W, y 0.20-0.28 H",
+   "colors": [
+    "card ~#E9E4D8 (est.)"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_022",
+  "id": "TRN-CROSS-DISSOLVE",
+  "name": "Plain 3-4 frame cross-dissolve",
+  "time_range": "3.53-3.63, 19.17-19.27",
+  "description": "Opacity-only crossfade between two 3D scenes, no blur or scale, used to jump between dark and white studio looks on a downbeat.",
+  "sequence": [
+   "f106: incoming laptop semi-transparent over shards",
+   "f107-f108: incoming dominant",
+   "f109: white scene clean"
+  ],
+  "duration_s": 0.1,
+  "easing": "linear",
+  "visual_requirements": "none",
+  "reproduction": "Remotion: overlapping <Sequence>s, incoming opacity interpolate(frame, [0,3], [0,1])",
+  "measurements": {
+   "frames": "3-4"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "TRN-THEME-FLIP-CHAPTER",
+  "name": "Whole-canvas dark/light theme flip marks a chapter",
+  "time_range": "10.30-10.47, 36.37-36.50, 50.30-50.43, 79.37-79.50, 91.70-91.87, 111.5",
+  "description": "Six times the background fades between #111 and #F9F9F9 over 4 frames through mid-greys. The outgoing caption fades with it; stage objects persist and their shadow/outline restyles. Each flip lands 0.1-0.25 s before the first word of a new chapter (But / What's / NXNative / A second / And it's / Neither). Dark = hook, problem, second project, legal; light = explanation, fix, traction. Differs from TRN-THEME-FLIP-RECT (rect grows from a card) and TRN-CROSS-DISSOLVE (whole scene crossfades): here only the ground and caption fade, the stage objects stay put, and the flip is a structural chapter marker used 6 times.",
+  "sequence": [
+   "f310: #111 bg",
+   "f311: ~#333",
+   "f312: ~#808080, caption fading",
+   "f313: ~#D0D0D0",
+   "f314: #F9F9F9, caption gone",
+   "f315: first word of new phrase blurs in dark-on-light"
+  ],
+  "duration_s": 0.133,
+  "easing": "linear luma ramp (measured 4 frames)",
+  "visual_requirements": "Both themes defined as tokens; all stage assets need shadows that read on both",
+  "reproduction": "Remotion: interpolate(frame,[f0,f0+4],[0,1]) driving bg colour mix and caption opacity; swap caption palette tokens at f0+4",
+  "measurements": {
+   "colors": [
+    "#111111 dark bg",
+    "#F9F9F9 light bg"
+   ],
+   "position": "full frame"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "TRN-PARTICLE-REFORM",
+  "name": "Object shatters to particles that reassemble into another object",
+  "time_range": "3.97-4.63",
+  "description": "The Switch breaks into coloured shards, swirls as a vortex, then the shards converge into a portrait iPhone already playing the same game.",
+  "sequence": [
+   "f119: shatter",
+   "f121-f128: vortex swirl",
+   "f131: column of shards",
+   "f137: phone outline",
+   "f139: solid phone"
+  ],
+  "duration_s": 0.67,
+  "easing": "ease-in burst, ease-out converge",
+  "visual_requirements": "Particle system with source/target sampling",
+  "reproduction": "Sample source and target sprites into equal particle counts; interpolate positions via a swirl path with a mid-point vortex",
+  "measurements": {
+   "position": "centre 0.30-0.52 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_026",
+  "id": "TRN-CROSS-DISSOLVE",
+  "name": "Chapter theme flip light <-> dark",
+  "time_range": "2.53-2.67, 14.17-14.30, 32.97-33.10, 118.00-118.13, 127.83-127.93, 144.40-144.53",
+  "description": "Each chapter owns a theme: dark #111111 or light #F9F9F9 with a faint grid. On a chapter boundary the whole background ramps through grey in ~4 frames while the outgoing scene blurs or dissolves and the carried-over hero (phone, customer card, profile phone) stays sharp. Caption, rail and UI recolour in the same frames.",
+  "sequence": [
+   "f0: dark #111",
+   "f1: ~#3A3A3A",
+   "f2: ~#8A8A8A",
+   "f3: ~#CFCFCF",
+   "f4: #F9F9F9 settled"
+  ],
+  "duration_s": 0.13,
+  "easing": "linear-ish luma ramp",
+  "visual_requirements": "two theme token sets (bg, caption active/prior, box fill/stroke, card fills)",
+  "reproduction": "Remotion: interpolate(frame,[0,4],[0,1]) mixing two theme palettes; outgoing layer filter blur(0->12px)+opacity; hero layer above both",
+  "measurements": {
+   "colors": [
+    "#111111 dark bg",
+    "#F9F9F9 light bg"
+   ],
+   "position": "full frame"
+  },
+  "basis": "measured",
+  "status": "Existing ID (video_022). Here it is the chapter theme flip; sibling of TRN-THEME-FLIP-RECT (video_019), but a grey luma ramp instead of a growing rect."
+ },
+ {
+  "video": "video_026",
+  "id": "TRN-DECK-SLIDE-RECEDE",
+  "name": "Prop deck: next slides in, previous recedes up-left",
+  "time_range": "6.07-11.0",
+  "description": "For a rapid list (five threats) each new prop slides in from the right with horizontal motion blur while the previous one shrinks and shoots off toward the top-left, like dealing a deck.",
+  "sequence": [
+   "f0: new prop enters at right with blur",
+   "f3: previous shrinking up-left",
+   "f7: new prop settled"
+  ],
+  "duration_s": 0.23,
+  "easing": "ease-out",
+  "visual_requirements": "one standalone prop per item",
+  "reproduction": "Remotion: per item spring translateX 600->0; previous scale 1->0.3 + translate(-400,-300) + blur",
+  "measurements": {
+   "position": "prop 0.33-0.55 H"
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_028",
+  "id": "TRN-PARTICLE-REFORM",
+  "name": "Particle morph between objects",
+  "time_range": "1.23-3.50",
+  "description": "A group of objects (three phones) disintegrates into coloured particles that drift and re-converge into a different object (the folder), holds a few frames, then reverses. Says 'these things are made of the same stuff'.",
+  "sequence": [
+   "f37: edges flake",
+   "f55-66: full particle cloud, screen colours kept",
+   "f67-76: folder resolves bottom-up, solid f76",
+   "f80: folder breaks from top",
+   "f94-99: phone screens solid",
+   "f105: chrome/avatars solid"
+  ],
+  "duration_s": 1.3,
+  "easing": "ease-in into the cloud, ease-out into the new shape",
+  "visual_requirements": "source and target renders; per-pixel particle sampling (WebGL / three.js points)",
+  "reproduction": "Remotion + three.js: sample N points from source and target alpha masks, lerp positions with noise offset, interpolate(frame, [0,30,40],[0,1,1]) with Easing.in(cubic) then Easing.out(cubic); particle colour from source texture early, target texture late",
+  "measurements": {
+   "position": "0.33-0.58 H",
+   "colors": [
+    "source screen colours",
+    "#F8F8F5 folder cards"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_028",
+  "id": "TRN-CRT-COLLAPSE-TO-AVATAR",
+  "name": "TV-off collapse to a dot that becomes the next avatar",
+  "time_range": "18.40-18.70",
+  "description": "The full-bleed scene squashes vertically to a glowing horizontal line, the line shrinks to a white dot, and the dot grows into the next subject's avatar.",
+  "sequence": [
+   "f552: scene squashes",
+   "f554: thin band",
+   "f555: line with glow",
+   "f557: short line + dot",
+   "f558: white dot",
+   "f560: avatar + handle"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-in collapse, ease-out growth",
+  "visual_requirements": "none beyond the scene; white glow line",
+  "reproduction": "scaleY 1 -> 0.005 over 3 f, then scaleX 1 -> 0.02 over 2 f, brightness boost; avatar scale 0 -> 1 spring",
+  "measurements": {
+   "position": "line at ~0.37 H; dot at centre"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_028",
+  "id": "TRN-REFLECTION-ZOOM-THROUGH",
+  "name": "Push into a reflection, cut into it",
+  "time_range": "26.87-27.27",
+  "description": "Camera pushes into a reflective surface (sunglasses lens) that already shows the next scene's hero (Apple logo), then cuts into that scene.",
+  "sequence": [
+   "f806-812: push in on face",
+   "f816: lens fills frame, logo reflected",
+   "f818: cut to road scene with logo in place"
+  ],
+  "duration_s": 0.4,
+  "easing": "ease-in",
+  "visual_requirements": "glossy surface with the next hero composited as a reflection",
+  "reproduction": "scale up around lens centre with Easing.in(quad); reflection layer is the next scene's logo, at matching screen position after the cut",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "TRN-SWARM-WIPE",
+  "name": "Thumbnail rain wipe",
+  "time_range": "46.90-47.37",
+  "description": "A cascade of photo tiles falls from the top through the current chart, which fades beneath it within 3 frames; the falling tiles then gather into the next scene's cloud.",
+  "sequence": [
+   "f1407: tiles enter top",
+   "f1408-1410: chart fades under them",
+   "f1411-1421: tiles fill the stage and converge",
+   "f1428: settled"
+  ],
+  "duration_s": 0.47,
+  "easing": "ease-out",
+  "visual_requirements": "Same tile atlas as the clouds",
+  "reproduction": "Per-tile translateY from -H with stagger by x, target = new cloud positions; outgoing scene opacity 1->0 over 3 frames",
+  "measurements": {
+   "size_px": "tiles ~12-20 px while falling",
+   "colors": [
+    "photo content"
+   ],
+   "position": "full stage"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_030",
+  "id": "TRN-CUBE-TURN",
+  "name": "Step card turns as a cube face",
+  "time_range": "6.27-6.57, 12.83-13.13, 30.2-30.5 (and 4 more)",
+  "description": "The step window is one face of a box. On each new step it gains depth, rotates ~90 deg about its vertical axis (content moves left) and the next step's card, already rendered on the right face, settles to the front. The caption clears just before and the first word of the next sentence blurs in mid-turn. Used for all 8 step changes except the phone dive.",
+  "sequence": [
+   "f0: flat card, previous caption gone",
+   "f1: side face shows (depth appears)",
+   "f2-f7: rotation, both faces visible, front face darkens",
+   "f8-f9: new face settles, footnote swapped"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-in-out (cubic), flow peak mid-turn",
+  "visual_requirements": "every step card at identical size; dark side faces; perspective camera",
+  "reproduction": "Remotion: 3D container with perspective 1600px; two faces at rotateY(0) and rotateY(90deg) translateZ(w/2); animate container rotateY 0 > -90 over 9-10 frames with Easing.inOut(Easing.cubic); swap footnote with 2-frame crossfade at midpoint.",
+  "measurements": {
+   "duration_frames": "9-10 at 30 fps (6 instances measured)",
+   "lead_vs_speech": "turn starts 0.1-0.2 s before the sentence's first word"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_033",
+  "id": "TRN-SECTION-CUT-REVEAL",
+  "name": "Vertical cut opens a 3D object into a cutaway",
+  "time_range": "17.23-17.60",
+  "description": "During a downward tilt, a vertical cut slides across the closed machine and replaces the exterior with a quarter-section cutaway of the inside, which then holds as the explanatory set.",
+  "sequence": [
+   "f513: exterior",
+   "f517-527: cut edge slides across, inside revealed behind it",
+   "f529: full cutaway"
+  ],
+  "duration_s": 0.37,
+  "easing": "ease-in-out",
+  "visual_requirements": "Exterior and cutaway renders from a matched camera",
+  "reproduction": "Remotion: clipPath inset() on the exterior layer driven by interpolate over 11 frames, with a 2 px light edge on the cut line",
+  "measurements": {
+   "size_px": "full frame",
+   "colors": [
+    "steel #8A8F98-ish",
+    "tire section #8A5A3A-ish (est.)"
+   ],
+   "position": "cut travels left to right"
+  },
+  "basis": "measured (15 fps)"
+ },
+ {
+  "video": "video_033",
+  "id": "TRN-WHIP-INSERT-RETURN",
+  "name": "Whip out to a metaphor insert and whip back",
+  "time_range": "37.63-37.90, 39.90-40.00",
+  "description": "Leave the main set with a 2-frame horizontal smear, show 2 frames of the insert's empty floor, fly the metaphor object in with blur (4 f, ease-out). Return the same way: the insert smears out and a 1-frame cut lands on a new angle of the main set.",
+  "sequence": [
+   "f1129-1130: smear",
+   "f1131-1132: empty floor",
+   "f1133-1136: tube flies in and settles",
+   "f1197-1198: smear out",
+   "f1200: back on the mold"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-in out of the scene, ease-out landing",
+  "visual_requirements": "Insert set with its own floor, object render",
+  "reproduction": "Remotion: translateX on the outgoing scene with directional blur (CSS filter blur + scaleX streak), Sequence swap, object translateX from -W with spring({damping:200})",
+  "measurements": {
+   "size_px": "full frame",
+   "colors": [],
+   "position": "horizontal"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_039",
+  "id": "TRN-TIMELINE-FOLD-TO-FOLDER",
+  "name": "UI folds into a folder icon",
+  "time_range": "18.10-18.67",
+  "description": "The whole timeline gains a gold folder outline and tab, tilts back, collapses into a gold 3D folder icon labelled 'keyframes', which then drops into the terminal composer (UI-FOLDER-DROP-ATTACH).",
+  "sequence": [
+   "f0-2: outline + tab draw",
+   "f3-8: tilt back + shrink",
+   "f9-12: morph into folder icon",
+   "f13-17: drop into composer, chip"
+  ],
+  "duration_s": 0.57,
+  "easing": "ease-in then ease-out",
+  "visual_requirements": "3D folder icon render",
+  "reproduction": "rotateX 0->40deg + scale 1->0.35, crossfade to folder icon over 3 f, then translateY into composer",
+  "measurements": {
+   "colors": [
+    "#C8A868"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_040",
+  "id": "TRN-OBJECT-TO-MAP-PIN",
+  "name": "Object collapses into its own map pin (and back)",
+  "time_range": "2.17-2.30, 5.93-6.07 (reverse), 63.80-64.15",
+  "description": "Semantic zoom between the object world and the map world. On a pull-up, the 3D phone shrinks and a white circular pin disc carrying a tiny phone glyph replaces it while the map fades in beneath. The reverse is a dive: the pin grows toward camera and becomes the full 3D phone while the city motion-blurs out to the #111 ground.",
+  "sequence": [
+   "f0: 3D object on set",
+   "f1-3: object scales down ~4x, map fades/rises in",
+   "f4: white pin disc (~60 px) with ring pulse replaces it",
+   "reverse: pin grows ~6x with blur over 4 frames, ground goes #111"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-out on pull-up, ease-in on dive (est.)",
+  "visual_requirements": "3D phone render, map (3D city or flat 2D map), pin disc component with the same glyph",
+  "reproduction": "Remotion: crossfade object -> PinDisc at the same screen point while interpolating scale; drive the camera scale with spring({damping: 200}); add blur(…) proportional to scale velocity on the dive",
+  "measurements": {
+   "size_px": "pin disc ~60-70 px wide at 1080 (est.)",
+   "colors": [
+    "#FFFFFF disc",
+    "#2A5BD7 phone glyph (est.)"
+   ],
+   "position": "pin stays at the object's screen point (~0.5 W, 0.45-0.55 H)"
+  },
+  "basis": "measured (frames 65-69, 178-182, 1914-1924)"
+ },
+ {
+  "video": "video_042",
+  "id": "TRN-MYTH-UNDO-RESTORE",
+  "name": "Myth undo: wreckage replaced by the intact object",
+  "time_range": "3.53-3.67",
+  "description": "On the rebuttal word the destroyed myth scene is undone: a translucent ghost of the intact object fades in over the wreckage, the wreckage streaks upward with vertical motion blur, and a white ground rises from below, leaving the intact object on light.",
+  "sequence": [
+   "f106: ghost laptop at ~40% over burning shards",
+   "f107: laptop solid, wreckage still behind",
+   "f108: wreckage smears upward, lower half already pale grey",
+   "f109: grey wash",
+   "f110: clean white ground, intact laptop"
+  ],
+  "duration_s": 0.13,
+  "easing": "4 frames, near-linear",
+  "visual_requirements": "same object rendered destroyed and intact in the same pose",
+  "reproduction": "Remotion: intact layer opacity 0.4->1 over 2 f; old scene translateY(-15%) + vertical blur 0->40px over 2 f; background colour interpolate #101010->#FAFAFA over frames 2-4",
+  "measurements": {
+   "colors": [
+    "#101010",
+    "#FAFAFA"
+   ],
+   "position": "object stays at ~0.40-0.55 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_042",
+  "id": "TRN-SLIT-PANEL-EXPAND",
+  "name": "Stage panel opens from a thin slit",
+  "time_range": "34.53-35.07",
+  "description": "After a push-in blur and a white flash, the next scene appears as a thin full-width strip at the top of the stage and extends downward to full panel height.",
+  "sequence": [
+   "f1035: grey blurred push",
+   "f1036: white, ~20 px strip at ~0.30 H",
+   "f1044: strip ~40% height",
+   "f1052: full panel ~0.30-0.55 H"
+  ],
+  "duration_s": 0.53,
+  "easing": "ease-out",
+  "visual_requirements": "full-width scene panel with feathered edges",
+  "reproduction": "clip-path inset(0 0 calc(100% - h) 0) with h = interpolate(frame,[0,16],[2%,100%], easeOutCubic)",
+  "measurements": {
+   "position": "top edge ~0.30 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_042",
+  "id": "TRN-GLYPH-ZOOM-THROUGH",
+  "name": "Dive into a UI glyph to reach the real part",
+  "time_range": "70.33-70.8",
+  "description": "Camera accelerates into a UI icon (menubar battery glyph and its popover) until the glyph's interior fills the frame, then emerges inside the physical component it stands for (the board and cell).",
+  "sequence": [
+   "f2110: Settings + popover",
+   "f2113: popover large",
+   "f2119: battery glyph huge",
+   "f2121: glyph interior fills frame",
+   "f2124: logic board appears"
+  ],
+  "duration_s": 0.47,
+  "easing": "ease-in (accelerating)",
+  "visual_requirements": "vector glyph that scales cleanly; target scene",
+  "reproduction": "scale = interpolate(frame,[0,12],[1,40],{easing: Easing.in(Easing.exp)}) with transformOrigin at the glyph; cut to target when the glyph fill covers the frame",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_043",
+  "id": "TRN-THEME-FLIP-CHAPTER",
+  "name": "Chapter theme flip (reused, variant)",
+  "time_range": "16.43, 28.50, 59.73, 73.93, 92.37, 103.57",
+  "description": "Odd steps (1 Sand, 3 Carving, 5 Cutting) are light #FAFAFA chapters, the rest dark #101010. Unlike video_024 the stage usually swaps at the same time: the flip rides a zoom-dive/blur dissolve of 4-6 frames and the whole frame including the narrator zone passes through grey. Only the 103.57 flip keeps the stage persistent (pure ground fade, 4 f). Flips lead the chapter word by 0.2-0.45 s.",
+  "sequence": [
+   "f493-499: luma 57 -> 104 -> 147 -> 220"
+  ],
+  "duration_s": 0.17,
+  "easing": "linear crossfade with zoom blur",
+  "visual_requirements": "Light and dark versions of caption palette",
+  "reproduction": "Remotion: ground colour interpolate over 4-6 f inside the same <Sequence> as the zoom transition.",
+  "measurements": {
+   "colors": [
+    "dark #101010",
+    "light #FAFAFA"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "TRN-RAIL-UNFOLD-TO-STACK",
+  "name": "Horizontal chapter rail unfolds into a vertical recap table",
+  "time_range": "133.43-134.6",
+  "description": "The last chapter content squashes up into the rail and clears, leaving the rail alone on an empty stage. The payload hash chip docks at the rail's right end. Then the chapter labels peel off one at a time and fall diagonally down-left to land as the headers of stacked rows, turning the navigation into the recap table that the rows then fill.",
+  "sequence": [
+   "f3999-4003: content squashes up and clears",
+   "f4012: hash chip on rail",
+   "f4022-4034+: labels cascade into row slots, row outlines draw"
+  ],
+  "duration_s": 0.6,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "chapter rail component, row frame component sharing the same label typography",
+  "reproduction": "Remotion: each label interpolates from rail position to row header position with a 3 f stagger; row borders draw after the label lands",
+  "measurements": {
+   "position": "rail 0.28-0.31 H -> table 0.30-0.56 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "TRN-THEME-FLIP-CHAPTER",
+  "name": "Chapter theme flip (here with vertical blur push)",
+  "time_range": "1.87-2.0, 14.43-14.53, 35.3-35.43, 52.67-52.8, 146.3-146.43",
+  "description": "Confirms the existing pattern with a variant: the outgoing scene smears vertically (push) while the ground passes through grey; the incoming hero rises from below. 4-5 frames. Not every chapter flips: DATA->ATTACK stays dark.",
+  "sequence": [
+   "f0: scene starts moving with vertical blur",
+   "f1-2: ground light grey -> mid grey",
+   "f3-4: new ground, incoming object rises into place"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-in out, ease-out in",
+  "visual_requirements": "two theme token sets",
+  "reproduction": "Remotion: crossfade bg colour over 4 f while outgoing translateY + blur(8px) and incoming spring from +200 px",
+  "measurements": {
+   "colors": [
+    "dark #111111 (measured)",
+    "light #F9F9F9 (measured)"
+   ]
+  },
+  "basis": "measured"
+ }
+]

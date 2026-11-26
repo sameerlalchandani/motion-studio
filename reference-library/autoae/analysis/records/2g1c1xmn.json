@@ -1,0 +1,104 @@
+{
+  "code": "2g1c1xmn",
+  "title": "3D Post Showcase Animation 5 Social Highlights with Dynamic Motion",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip + motion CSV rows 1.93–2.60 s; no close-up",
+  "content": {
+    "subject": "a cloud of photo cards drifting in depth around a numeral + word title, cards gathering into a cluster, then a bold caption under the cluster",
+    "purpose": "showcase a handful of social posts or images as a highlight reel",
+    "audience": "creators and social media managers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "social-post", "title-card"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; photo cards scattered at different depths (background ones blurred); title centred upper-middle; cluster of 4–5 overlapping cards centre, caption bottom third",
+    "palette_note": "near-black with a violet floor glow, a saturated violet numeral, white display type with a soft dark shadow; photos bring teal/orange",
+    "lighting": "violet glow rising from the bottom; depth-of-field blur on distant cards",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "title/numeral > foreground cards > caption > blurred background cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (est.); heavy caps for the caption",
+    "weights_scale": "numeral bold ~10% W behind a regular word ~7% W; caption bold caps ~7% W",
+    "placement": "title centred upper-middle; caption centred lower third",
+    "line_breaks": "1 line each",
+    "kinetic": ["scale-pop", "blur-in"],
+    "readability": "high for the caption; title partly covered by cards mid-clip"
+  },
+  "motion": {
+    "summary": "Photo cards float through a dark depth field with focus blur while a numeral and word pop and shrink upward. Cards then fly forward in bursts to stack into an overlapping cluster, and a bold caption slides up under it to hold.",
+    "techniques": ["parallax-layers", "collage-pop", "stagger-cascade", "ease-out-entrance"],
+    "easing": "ease-out bursts; all movement is stepped on twos (measured: diff alternates ~5–6 / ~0.1 every other frame in the CSV around 2.0–2.6 s)",
+    "timing": "drift + title 0.1–1.1 s; title shrinks up 1.8–2.4 s; card bursts ~1.8–2.9 s, ~3.9–4.4 s, ~6.4–7.5 s on the strip; holds 1.1–1.77, 3.5–4.33, 5.17–6.33, 7.53–12.0 s (measured)",
+    "principles": "overlap: new cards arrive while earlier ones still settle; stepped (on-twos) timing gives a stop-motion feel",
+    "relationships": "foreground cards move faster than blurred background cards (depth parallax)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "burst / hold / burst / hold, ending on a 4.5 s hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D perspective with depth of field",
+    "parallax": "strong between card depths",
+    "lighting_materials": "unlit image planes, DOF blur, floor glow"
+  },
+  "graphics": ["photo-frames", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof", "payoff"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "numeral + word title"},
+      {"t": 4.8, "role": "proof", "what": "cards gather into a cluster"},
+      {"t": 7.9, "role": "payoff", "what": "caption lands under the cluster"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D image layers with camera DOF, position keyframes, Posterize Time at 15 fps on the precomp",
+    "remotion_approach": "R3F image planes with drei DepthOfField or CSS blur by Z; quantise frame to even numbers (Math.floor(frame/2)*2) for on-twos motion",
+    "assets_needed": "4–8 images/post screenshots",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "On-twos stepped motion for a tactile, stop-motion feel",
+      "technique_tags": ["other:stepped-timing"],
+      "t_start": 1.8, "t_end": 7.5,
+      "what": "All movement updates every second frame (15 fps inside a 30 fps file), so smooth 3D moves read slightly choppy and handmade.",
+      "why_it_works": "Stepped timing adds texture and energy and hides the 'too smooth' look of default 3D tweens.",
+      "sequence": ["animate normally at 30 fps", "hold each pose for 2 frames", "keep text holds unaffected"],
+      "timing_easing": "15 fps effective (measured from CSV diff alternating every frame)",
+      "requirements": "nothing extra; a frame-quantise step",
+      "suitable_for": "collage, social, retro or playful pieces",
+      "unsuitable_for": "premium product spins, UI demos",
+      "variations": "on-threes for stronger stutter; stepped only during bursts",
+      "basis": "measured"
+    },
+    {
+      "family": "COMP",
+      "name": "Depth-of-field card cloud that gathers into a cluster",
+      "technique_tags": ["parallax-layers", "collage-pop", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 7.5,
+      "what": "Image cards hang at varied depths with distant ones blurred; in bursts, chosen cards fly forward into focus and overlap into a tight cluster above a caption.",
+      "why_it_works": "Blur sorts importance automatically: in-focus means featured; gathering reads as 'curated highlights'.",
+      "sequence": ["scattered blurred cards drift", "title pops in the gap", "burst: 2 cards fly forward and sharpen", "more bursts add to the cluster", "caption slides under"],
+      "timing_easing": "bursts ~0.6–1 s, ease-out (est.)",
+      "requirements": "several images; 3D layer depth or blur by depth",
+      "suitable_for": "portfolio reels, social highlights, best-of",
+      "unsuitable_for": "single-image stories",
+      "variations": "cards orbit slowly while gathering; cluster becomes a grid",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "depth-of-field cloud and stepped timing give texture; title is partly covered by cards and the final hold is long",
+  "notable": false
+}

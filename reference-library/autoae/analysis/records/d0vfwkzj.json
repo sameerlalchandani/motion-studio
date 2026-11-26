@@ -1,0 +1,87 @@
+{
+  "code": "d0vfwkzj",
+  "title": "3-Page Numbered Text with Camera Slide",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three numbered points shown one at a time: an outlined number tile beside a three-line statement",
+    "purpose": "numbered list of tips or reasons",
+    "audience": "YouTubers, educators",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["bold-loud", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "number tile left-of-centre, 3-line text block right; same layout every page",
+    "palette_note": "charcoal ground with soft centre glow; white outlined tile and white type with a soft glow",
+    "lighting": "white outer glow on tile and text",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "number > statement"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold grotesk caps (est.)",
+    "weights_scale": "number ~25% H; text ~7% H",
+    "placement": "number left, text block right, vertically centred",
+    "line_breaks": "3 short lines",
+    "kinetic": ["slide-in", "blur-in"],
+    "readability": "high; each page holds ~1.5–2 s"
+  },
+  "motion": {
+    "summary": "Each page's text slides in fast from the right with heavy horizontal motion blur, line by line, and settles. Between pages the number tile swaps digits and the text exits before the next page slides in.",
+    "techniques": ["trail-motion-blur", "stagger-cascade"],
+    "easing": "very fast ease-out into a hard stop (est.)",
+    "timing": "page 1 0.0–0.8 s; page 2 2.7–3.5 s; page 3 5.3–6.0 s; ~2.6 s per page (from strip bursts)",
+    "principles": "overlap: lines stagger so the block lands in one gesture",
+    "relationships": "tile stays fixed as the anchor while text changes"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.7, "type": "push-slide", "duration": 0.6, "basis": "estimated"},
+      {"t": 5.3, "type": "push-slide", "duration": 0.6, "basis": "estimated"}
+    ],
+    "rhythm": "regular 2.6 s pages"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["counter-number", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "explanation", "explanation"],
+    "beats": [
+      {"t": 0.53, "role": "explanation", "what": "point 1"},
+      {"t": 3.2, "role": "explanation", "what": "point 2"},
+      {"t": 5.87, "role": "explanation", "what": "point 3"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers with position keys and directional blur, number layer with hold keyframes",
+    "remotion_approach": "Series of three Sequences; lines translateX from +40% W with stagger and a CSS blur that falls to 0; tile text swaps per Sequence",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Anchored number with blur-slid text pages",
+      "technique_tags": ["slide-in", "trail-motion-blur", "stagger-cascade"],
+      "t_start": 0.0, "t_end": 6.0,
+      "what": "A fixed number tile anchors the layout while each page's text whips in from the side with motion blur and stops hard.",
+      "why_it_works": "Fixed anchor plus fast text change makes a list feel snappy without the viewer re-orienting each time.",
+      "sequence": ["tile shows n", "lines slide in from right, ~2 frames apart, blurred", "hold ~2 s", "text exits, tile becomes n+1, repeat"],
+      "timing_easing": "~0.6 s entry, hard ease-out; 2.6 s per page (est.)",
+      "requirements": "short numbered statements",
+      "suitable_for": "top-3 lists, tips, steps",
+      "unsuitable_for": "long paragraphs",
+      "variations": "vertical slide; number rolls like a counter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and readable; glow on everything looks cheap",
+  "notable": false
+}

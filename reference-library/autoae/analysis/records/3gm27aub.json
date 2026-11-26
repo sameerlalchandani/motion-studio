@@ -1,0 +1,90 @@
+{
+  "code": "3gm27aub",
+  "title": "Character Success Story Financial Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a character avatar rising inside an app-icon tile, then a green card with a torn strip showing a banknote portrait's eyes above a big dollar figure that counts up",
+    "purpose": "creator/character money-milestone reveal",
+    "audience": "finance-hustle and creator short-form viewers",
+    "genre": ["social-creator", "business-finance"],
+    "use_case": ["stat-highlight", "hook-opener"],
+    "tone": ["bold-loud", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; shot 1 small rounded app tile centred on light grey; shot 2 full green field, torn-paper strip across the upper half revealing banknote eyes, large figure lower-left, banknote corners peeking at frame corners",
+    "palette_note": "light grey then money green with darker vignette, grey engraved banknote texture, light grey bold numerals",
+    "lighting": "green vignette, soft shadow under the torn edges",
+    "depth": "layered-2.5d",
+    "texture": "torn paper edges, banknote engraving",
+    "hierarchy": "number > eyes strip > banknote corners"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed grotesk bold (est.)",
+    "weights_scale": "figure ~14% W",
+    "placement": "lower-left",
+    "line_breaks": "1 line",
+    "kinetic": ["counter-roll", "blur-in"],
+    "readability": "high; figure holds ~3 s"
+  },
+  "motion": {
+    "summary": "The app tile scales up as the character rises into it. After a cut, the money card shows a torn strip with the banknote's eyes staring out while the figure rolls up to its final value with a blur, then the whole frame slowly creeps in.",
+    "techniques": ["mask-reveal", "ease-out-entrance", "scale-burst"],
+    "easing": "ease-out counter; slow linear push during the hold (est.)",
+    "timing": "tile + character 0.1–0.9 s; sharp spikes at ~0.9, 1.2, 1.5, 1.8 s on the strip (likely counter digit steps); cut ~1.0 s (detector); counter 1.1–2.0 s; slow push/hold 2.7–4.67 s (measured hold)",
+    "principles": "contrast: tiny app tile vs full-frame money shot",
+    "relationships": "eyes strip sits directly above the number so the figure feels 'watched'"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.0, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "detector cut from the app tile to the money card"}
+    ],
+    "rhythm": "very short setup, quick cut, held reveal"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["counter-number", "illustration-character", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "character in an app tile"},
+      {"t": 1.5, "role": "reveal", "what": "money figure rolls up under the banknote eyes"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) masked character PNG in a rounded tile, torn-paper alpha matte over a banknote scan, slider-driven number text",
+    "remotion_approach": "tile with overflow-hidden; torn strip as an SVG path clipPath over a banknote Img; counter via Math.round(interpolate) with toLocaleString",
+    "assets_needed": "character art, banknote scan, torn-edge mask",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Torn-strip peek of a symbolic face above the key number",
+      "technique_tags": ["mask-reveal", "counter-roll"],
+      "t_start": 1.0, "t_end": 2.0,
+      "what": "A ragged horizontal tear in a coloured card reveals just the eyes of an engraved portrait, with a big number rolling up below.",
+      "why_it_works": "The eyes add tension and a human gaze to a plain number; the torn edge feels physical and editorial.",
+      "sequence": ["cut to the coloured card with the tear", "eyes visible through the tear", "number counts up beneath", "slow push during hold"],
+      "timing_easing": "counter ~0.9 s ease-out (est.)",
+      "requirements": "an engraved/portrait texture, torn-edge mask",
+      "suitable_for": "money milestones, shocking stats, documentary hooks",
+      "unsuitable_for": "light, friendly brands",
+      "variations": "tear opens on cue; eyes move; second tear for a label",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the torn-eyes strip is a memorable image, but the app-tile opener is disconnected and the clip is mostly a static hold",
+  "notable": false
+}

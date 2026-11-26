@@ -1,0 +1,105 @@
+{
+  "code": "s1p9gwf0",
+  "title": "Polaroid Photo Drop Animation Captioned Snapshot on Sunlit Wall",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.47 s) + motion strip + 1 strip 1.7–4.0 s @10fps (24 frames)",
+  "content": {
+    "subject": "a single captioned instant-photo card tossed onto a teal wall lit by moving window shadows",
+    "purpose": "showcase one photo or clip with a short caption in a tactile, nostalgic way",
+    "audience": "social creators, photographers, lifestyle brands",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["social-post", "intro"],
+    "tone": ["warm-friendly", "retro-nostalgic", "calm"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; one card centred, ~45% W; empty wall for the first 1.8 s",
+    "palette_note": "saturated teal wall with darker teal window-shadow bands, white instant-photo border, dark caption text",
+    "lighting": "hard window-light shadow pattern that shifts from diagonal blind stripes to a window-grid during the clip",
+    "depth": "layered-2.5d",
+    "texture": "faint fine grid / paper texture on the wall",
+    "hierarchy": "photo > caption strip > wall light"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans (Poppins-like) for caption (est.)",
+    "weights_scale": "caption medium ~6% W on the card's bottom strip",
+    "placement": "inside the card's bottom border",
+    "line_breaks": "one short line",
+    "kinetic": ["static"],
+    "readability": "medium; card spins for ~0.8 s, then readable ~0.6 s before exit"
+  },
+  "motion": {
+    "summary": "After an ambient beat of shifting window light, a photo card is tossed up from below, drifts back to centre, spins a full turn with motion blur and settles flat. It then whips out the top of frame with heavy vertical blur.",
+    "techniques": ["physics-drop", "trail-motion-blur", "follow-through-overlap", "ease-out-entrance"],
+    "easing": "toss decelerates at the apex (ballistic ease-out then ease-in), spin ease-in-out, exit hard ease-in (est.)",
+    "timing": "empty wall 0–1.8 s; card enters from bottom 1.8 s, apex ~2.2 s, centred 2.3 s; spin ~2.6–3.5 s; settled ~3.8 s; exit up 4.3–4.5 s (measured from strip)",
+    "principles": "anticipation: the empty lit wall primes the drop; follow-through: rotation keeps easing after position settles; secondary action: shadow pattern changes while the card spins",
+    "relationships": "card and wall light move independently; light shift masks the moment the card lands"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 4.3, "type": "whip-pan", "duration": 0.2, "basis": "measured", "note": "card exits upward with streak blur, loop-friendly"}],
+    "rhythm": "slow ambient open, one burst of tossed motion, quick exit"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "top-down flat with drop shadow",
+    "parallax": "none",
+    "lighting_materials": "projected window-shadow gobo on wall; soft drop shadow under card"
+  },
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "empty sunlit wall, light drifts"},
+      {"t": 2.3, "role": "reveal", "what": "card lands centred"},
+      {"t": 3.8, "role": "payoff", "what": "card settles, caption readable"},
+      {"t": 4.3, "role": "ending", "what": "card whips out of frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D layer with position/rotation keys + CC Force Motion Blur, animated shadow-gobo plate composited multiply over the wall",
+    "remotion_approach": "AbsoluteFill teal wall; animated SVG/clip-path shadow bars with multiply blend; card div with spring() toss path and rotate interpolation; CSS blur filter proportional to velocity",
+    "assets_needed": "one photo or clip; optional window-shadow gobo PNG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Tossed card: up from below, drift back, spin-settle",
+      "technique_tags": ["physics-drop", "trail-motion-blur", "follow-through-overlap"],
+      "t_start": 1.8, "t_end": 3.8,
+      "what": "A card flies up from the bottom edge, overshoots past centre, falls back, then spins a full turn with blur before landing flat.",
+      "why_it_works": "The ballistic arc and spin read as a physical object being tossed onto a surface, which feels handmade rather than slid in.",
+      "sequence": ["card enters from bottom with blur", "rises past centre and decelerates", "drops back to centre", "spins ~360° with blur", "rotation eases to near 0°"],
+      "timing_easing": "~2 s total; rise ~0.4 s ease-out; spin ~0.9 s ease-in-out (measured from strip)",
+      "requirements": "one card-like object, velocity-based blur",
+      "suitable_for": "single photo reveals, testimonials on cards, tickets, receipts",
+      "unsuitable_for": "text-heavy cards that must be read during the motion",
+      "variations": "several cards tossed in a stack; card lands with a tiny bounce; landing triggers caption type-on",
+      "basis": "measured"
+    },
+    {
+      "family": "FX",
+      "name": "Shifting window-light gobo as ambient motion",
+      "technique_tags": ["light-sweep", "continuous-loop"],
+      "t_start": 0.0, "t_end": 4.5,
+      "what": "Window-shadow bands drift across a coloured wall and change shape from blinds to a window grid, giving a static scene a sense of time and place.",
+      "why_it_works": "Cheap to make, instantly reads as 'real room, real sunlight', and keeps an empty frame alive before the hero arrives.",
+      "sequence": ["diagonal blind shadows drift", "shadows soften", "window-grid shadow fades in behind the landing card"],
+      "timing_easing": "slow linear drift over the whole clip; gobo swap ~3.3–3.6 s (est.)",
+      "requirements": "a flat wall colour and a shadow mask",
+      "suitable_for": "lifestyle, product-on-wall, quote cards, calm intros",
+      "unsuitable_for": "techy or data-led pieces",
+      "variations": "leaf-shadow gobo; light warms in colour over time",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice tactile toss and ambient light idea; the wall texture and abrupt blur exit are a little stock",
+  "notable": false
+}

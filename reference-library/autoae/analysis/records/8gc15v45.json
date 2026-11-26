@@ -1,0 +1,81 @@
+{
+  "code": "8gc15v45",
+  "title": "Animated Engagement Twitter(X) Post Mockup",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.23 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a text-only social post card that builds itself, gets liked, then un-builds and vanishes",
+    "purpose": "quote a social post as an on-screen overlay",
+    "audience": "creators referencing social posts",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["social-post", "testimonial-quote"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "small white post card centred on black (~30% of frame width); designed as an overlay",
+    "palette_note": "black ground; white card; black UI text; purple avatar; pink-red like heart",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "post text > handle row > engagement row"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (est.)",
+    "weights_scale": "UI scale, small (~1.5% H)",
+    "placement": "inside the card",
+    "line_breaks": "post body one or two lines",
+    "kinetic": ["typewriter", "counter-roll"],
+    "readability": "low at this card size; meant to be scaled in the edit"
+  },
+  "motion": {
+    "summary": "A grey block grows into a white card, the avatar and name appear, the post text types on and the engagement numbers roll up. The like heart fills red, then the whole thing reverses: text deletes, details vanish and the card shrinks away.",
+    "techniques": ["other:symmetric-build-unbuild", "ease-out-entrance"],
+    "easing": "card scale ease-out; typing linear; exit mirrors entry with ease-in (est.)",
+    "timing": "card builds 0–0.9 s; text types ~1.0–2.2 s; heart fills ~2.8 s; hold 1.7–6.47 s measured (minor changes); unbuild ~5.3–7.2 s",
+    "principles": "none notable; symmetry is the device",
+    "relationships": "UI parts appear in reading order and leave in reverse"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, long read hold, reverse"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "counter-number", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "ending"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "card and author appear"},
+      {"t": 2.2, "role": "proof", "what": "post text complete, numbers up"},
+      {"t": 2.8, "role": "emphasis", "what": "like heart fills"},
+      {"t": 7.0, "role": "ending", "what": "card collapses away"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer card with scale keyframes, typewriter text animator, number expressions; time-remapped reverse for the exit",
+    "remotion_approach": "one build timeline function f(p); render f(p) on entry and f(1-p) on exit; typewriter by substring; counters via interpolate",
+    "assets_needed": "avatar image, post copy (generic, not a real platform's branding)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Social card builds in reading order, then exits by reversing its build",
+      "technique_tags": ["typewriter", "other:symmetric-build-unbuild"],
+      "t_start": 0.0, "t_end": 7.2,
+      "what": "A post card assembles part by part (shell, author, text, counters, like) and later leaves by playing that build backwards.",
+      "why_it_works": "Reading-order assembly guides the eye; the reversed exit is tidy and costs no extra design.",
+      "sequence": ["placeholder block scales into card", "avatar + name", "body types on", "counters roll, heart fills", "hold", "reverse sequence to nothing"],
+      "timing_easing": "build ~2.8 s, exit ~1.9 s (est.)",
+      "requirements": "card rebuilt as separate UI parts",
+      "suitable_for": "quoting posts, reviews, comments in an explainer",
+      "unsuitable_for": "fast montage edits",
+      "variations": "exit faster than entry; card flies to a corner instead of reversing",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean UI rebuild but tiny on canvas and very slow; mostly a long hold",
+  "notable": false
+}

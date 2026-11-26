@@ -1,0 +1,106 @@
+{
+  "code": "mg7tdjxf",
+  "title": "Viral View Boost Animation – 10 Clips with Rising Count",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one vertical clip card multiplies into a 5x2 wall of clips whose view counters climb in sync",
+    "purpose": "visualise one piece of content going viral / scaling out across many posts",
+    "audience": "short-form creators, social-growth agencies",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["stat-highlight", "social-post", "hook-opener"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single portrait card centred, then a 5x2 grid filling the frame with even gutters",
+    "palette_note": "near-black ground with a magenta corner glow bottom-left; cards are white-to-orchid vertical gradients with a small play icon and view label",
+    "lighting": "soft corner radial glow only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "grid mass > rising counters > card labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, bold placeholder label + small regular counter (est.)",
+    "weights_scale": "card label ~2% W bold; counter ~1% W",
+    "placement": "inside each card; counter bottom-left beside a play glyph",
+    "line_breaks": "2-line card label",
+    "kinetic": ["counter-roll", "swap-replace"],
+    "readability": "low for counters at 720p; the meaning comes from the grid, not the digits"
+  },
+  "motion": {
+    "summary": "A single clip card slides up from below, settles, then splits into ten copies that spread into a grid. The view label on every card then steps up through orders of magnitude in unison.",
+    "techniques": ["ease-out-entrance", "grid-tile-cascade", "scale-burst"],
+    "easing": "ease-out rise; the grid spread is fast with a small settle (est.)",
+    "timing": "card rises 0.47–0.9 s; shrinks 1.9–2.4 s; split into 10 at ~3.0 s, grid settled ~3.5 s (flow peak 2.9–3.4 s on strip); counters step 3.8 / 4.3 / 4.7 / 5.2 / 5.7 s then hold to 7.17 s (estimated from sheet ticks)",
+    "principles": "anticipation: the card shrinks before the split; little overshoot",
+    "relationships": "all ten tiles share the same counter state, so the wall reads as one growth signal"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.9, "type": "split-panels", "duration": 0.6, "basis": "estimated", "note": "one card divides into a 5x2 grid of copies"}
+    ],
+    "rhythm": "slow single-card setup, one burst into the grid, then steady half-second counter ticks"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "counter-number", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "single clip card arrives"},
+      {"t": 3.0, "role": "reveal", "what": "card multiplies into a wall of ten"},
+      {"t": 5.2, "role": "payoff", "what": "counters reach millions together"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one precomp duplicated with position offsets keyed from centre; source-text keyframes for the counter",
+    "remotion_approach": "map over 10 grid slots, interpolate each from centre to slot with a stagger of 0; shared counter value stepped through a list",
+    "assets_needed": "10 vertical clips or thumbnails",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "One card splits into a wall of copies to show scale",
+      "technique_tags": ["grid-tile-cascade", "scale-burst"],
+      "t_start": 1.9, "t_end": 3.5,
+      "what": "A lone portrait card shrinks slightly, then breaks into ten copies that fan out into an even grid covering the frame.",
+      "why_it_works": "Going from one to many in a single motion makes 'reach' visible without a chart.",
+      "sequence": ["single card shrinks ~20% (anticipation)", "copies emerge from its position", "copies travel to a 5x2 grid", "grid settles and holds"],
+      "timing_easing": "shrink ~0.5 s, spread ~0.5 s, ease-out (est.)",
+      "requirements": "one repeatable card element",
+      "suitable_for": "scaling, distribution, 'posted everywhere', batch output",
+      "unsuitable_for": "items that must each be read",
+      "variations": "staggered spread from centre outward; copies differ in content; grid becomes a feed scroll",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Synchronised counters stepping through magnitudes",
+      "technique_tags": ["counter-roll", "swap-replace"],
+      "t_start": 3.8, "t_end": 5.7,
+      "what": "Every tile's view label jumps together through roughly 100, 1K, 500K, 1M, 2M at even half-second steps, then holds.",
+      "why_it_works": "Discrete magnitude jumps read faster than a smooth roll at small sizes, and unison makes the wall feel like one metric.",
+      "sequence": ["counter at zero", "step to hundreds", "step to thousands", "step to hundreds of thousands", "settle at millions"],
+      "timing_easing": "~0.5 s per step, instant swaps (est.)",
+      "requirements": "repeated counter labels",
+      "suitable_for": "growth claims, results reveals",
+      "unsuitable_for": "precise data stories",
+      "variations": "staggered per tile; one hero counter enlarges at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear idea and clean grid, but flat placeholder cards, tiny unreadable counters and a long static tail",
+  "notable": false
+}

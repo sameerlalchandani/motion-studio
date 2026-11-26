@@ -1,0 +1,326 @@
+[
+ {
+  "video": "video_001",
+  "id": "CAP-WORD-BLUR-IN",
+  "name": "Caption word-by-word blur-in, active word bold white, prior words dim",
+  "time_range": "0.20-1.07 (and throughout)",
+  "description": "One phrase of 1-5 words, max 2 lines, centred at y 358 px (18.6% H). The new word blurs in for 1 frame. The active word is bold white. Earlier words drop to a lighter weight in mid grey. The line re-centres instantly when a word is added (no tween).",
+  "sequence": [
+   "f31: 'This is an i7' with i7 active",
+   "f32: 'laptop,' appears blurred, line jumps left to re-centre",
+   "f33: 'laptop,' sharp, bold white; earlier words grey"
+  ],
+  "duration_s": 0.033,
+  "easing": "step (1 blur frame)",
+  "visual_requirements": "Figtree (closest match). Active word Bold/SemiBold #FFFFFF. Prior words Regular in grey, measured p95 luma 108 (#6C6C6C; brightest pixel 130). Font size about 64-68 px at 1080 width: 'because' ascender-to-baseline is 52 px and the word is 272 px wide (measured f226).",
+  "reproduction": "Remotion: lay the words out in a centred flex row (gap 0.25em). For a word with local frame t: t==0 gives filter: blur(6px) and opacity 0.7, t>=1 gives no blur and opacity 1. Active word fontWeight 700 color #fff; others fontWeight 400 color #6E6E6E. Snap the layout with no transition. Show each word 0-2 frames from its whisper start time.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "CAP-KEYWORD-SELECT-BOX",
+  "name": "Figma-style selection box with corner handles drawn around keyword",
+  "time_range": "6.83-6.97, 7.80-7.93",
+  "description": "The keyword sits in a navy-filled rectangle with a thin blue stroke and two circular handles, top-left and bottom-right only (not four). The handles appear first, the stroke draws, then the fill lands. The keyword stays white even after later words become active. Usually one keyword per phrase.",
+  "sequence": [
+   "f206: two small handle dots appear",
+   "f207: handles at full size on the box corners",
+   "f208: stroke partly drawn from the top-left",
+   "f209-210: box complete with fill"
+  ],
+  "duration_s": 0.13,
+  "easing": "linear draw over 4 frames",
+  "visual_requirements": "Measured fill #081528, stroke #4375CD at about 2 px, handles about 10-12 px circles with a light blue fill. About 6 px horizontal padding, near-square corners.",
+  "reproduction": "Remotion: an absolutely positioned SVG rect at the word's bbox inflated by 6x3 px. Frames 0-1: handles scale 0.4 to 1. Frames 1-3: stroke-dashoffset from perimeter to 0. Frame 3: fill opacity 0 to 1. Keep the box until the phrase clears.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "CAP-PHRASE-CLEAR",
+  "name": "Caption phrase clears with 1-2 frame blank before next phrase",
+  "time_range": "1.70-1.80, 7.37-7.43",
+  "description": "The whole line, including the active word and the keyword box, drops to grey for 1 frame. Then 1-2 blank frames, then the first word of the next phrase blurs in.",
+  "sequence": [
+   "f51: whole line grey",
+   "f52-53: blank",
+   "f54: 'and' blurred",
+   "f55: sharp"
+  ],
+  "duration_s": 0.1,
+  "easing": "step",
+  "visual_requirements": "none",
+  "reproduction": "Remotion: phraseEnd-1 sets all words to #6E6E6E. phraseEnd to phraseEnd+1 renders nothing. The next phrase starts at phraseEnd+2 (or +1).",
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "CAP-INLINE-EMOJI-ICON",
+  "name": "Emoji glyph inline before a keyword in the caption",
+  "time_range": "2.87, 59.73",
+  "description": "(Existing ID; video_002 variant, measured here.) A small emoji (thumbs-up before 'thumb', open book before 'book') appears with the word, inside the caption line and before the keyword box.",
+  "sequence": [
+   "f86: 'your' grey",
+   "f87: emoji + 'thumb' in",
+   "f89-f90: box builds on 'thumb'"
+  ],
+  "duration_s": 0.03,
+  "easing": "step (same as word blur-in)",
+  "visual_requirements": "Apple-style colour emoji at cap height.",
+  "reproduction": "Remotion: treat emoji as part of the word token.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "CAP-INLINE-EMOJI-ICON",
+  "name": "Inline emoji/icon glyph before a keyword",
+  "time_range": "0.25 (📱), 11.0 (⚡), 32.0 (💧), 16.0/51.5 (🧤), 62.0 (🌧), 84.0 (💦)",
+  "description": "A small colour emoji-style icon sits in the caption line directly before a concrete noun. It arrives in the same frame as its word's blur-in and stays white/full colour even after the word dims.",
+  "sequence": [
+   "f14: previous word dims",
+   "f15: icon + word blurred",
+   "f16: both sharp"
+  ],
+  "duration_s": 0.033,
+  "easing": "step (same as word blur-in)",
+  "visual_requirements": "flat/3D emoji set (~0.8 cap height), one per phrase max",
+  "reproduction": "Remotion: caption token type {icon, word}; render <img> inline with the word, share the word's blur/opacity keyframes",
+  "measurements": {
+   "size_px": "~45-55 px tall (est.)",
+   "colors": [
+    "emoji native"
+   ],
+   "position": "inline, gap ~12 px before word (est.)"
+  },
+  "basis": "measured (timing), estimated (size)"
+ },
+ {
+  "video": "video_004",
+  "id": "CAP-PHRASE-SCALE-POP",
+  "name": "Phrase scale-pop caption with white keyword pill (existing IDs CAP-PHRASE-SCALE-POP + CAP-KEYWORD-PILL, video_005)",
+  "time_range": "throughout (e.g. 9.83-9.90, 14.60-14.67)",
+  "description": "Confirms the video_005 caption system. Captions show 1-4 word chunks on one line, all white bold. The emphasised word sits in a white rounded pill with black text. A new chunk replaces the old one with no dimming and no blur and scales up from ~0.9 to 1.0. Chunks clear 2-6 frames before a camera cut and the next chunk lands 2-4 frames after.",
+  "sequence": [
+   "f590: chunk appears at ~0.88 scale, pill already filled",
+   "f594: 1.0, settled",
+   "f896: chunk clears ahead of the cut at f903"
+  ],
+  "duration_s": 0.067,
+  "easing": "ease-out, about 4 frames at 60 fps",
+  "visual_requirements": "Inter/SF Pro Display Bold-like face, white #FDFCFB; pill #FDFCFD fill, text ~#181818",
+  "reproduction": "Remotion: per chunk <Sequence>; scale = interpolate(frame,[0,4],[0.9,1],{easing: Easing.out(Easing.cubic)}); keyword wrapped in span with bg white, radius ~16px, padding 0 12px; chunk timing from word timestamps, first word -0.05 s",
+  "measurements": {
+   "size_px": "ascender-descender 70 px (≈72-76 px font, est.); pill height 88 px",
+   "colors": [
+    "#FDFCFB text",
+    "#FDFCFD pill",
+    "#181818 pill text"
+   ],
+   "position": "centre y 0.68 H (measured f60, f860, f890), centred x"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_005",
+  "id": "CAP-PHRASE-SCALE-POP",
+  "name": "Phrase-chunk caption scale pop",
+  "time_range": "0.18-0.30, 1.97-2.07, 46.15-46.27",
+  "description": "Captions are 1-3 word phrase chunks, one line, all words bold white (no dimming of earlier words). Each phrase replaces the previous one instantly and pops from ~0.88 scale to a small overshoot and back. Exit is an instant 1-frame cut; in speech pauses the band stays blank.",
+  "sequence": [
+   "frame 0: 0.887 scale, full opacity",
+   "frame 1: 0.938",
+   "frame 2: 0.989",
+   "frame 3: 1.005",
+   "frame 4: 1.016 (peak)",
+   "frame 5: 1.011",
+   "frame 6: 1.005",
+   "frame 7: 1.000"
+  ],
+  "duration_s": 0.117,
+  "easing": "underdamped spring, ~1.6% overshoot, settle 7 frames at 60 fps",
+  "visual_requirements": "Bold geometric sans (Figtree/Inter Display Bold-like), white, soft dark shadow (~20-30 px) for legibility over busy 3D backgrounds",
+  "reproduction": "Remotion at 60 fps: scale = interpolate(spring({frame, fps, config:{damping:14, stiffness:300, mass:0.5}}), [0,1], [0.88,1]); no opacity ramp; unmount instantly at phrase end; text-shadow 0 2px 18px rgba(0,0,0,.45)",
+  "measurements": {
+   "size_px": "ascender height 56 px, x-height 40 px (est. ~76-80 px font size at 1080 w); phrase width 235-615 px",
+   "colors": [
+    "#FFFFFF"
+   ],
+   "position": "centred x, centre y 0.675-0.685 H (1315 px)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_005",
+  "id": "CAP-KEYWORD-PILL",
+  "name": "Keyword in white rounded pill",
+  "time_range": "throughout",
+  "description": "At most one keyword per phrase is set as near-black text inside a solid white rounded rectangle; it pops with the phrase (no separate build). Keywords are the nouns/numbers that carry the argument (hundred, mistakes, fifty, two, website, facts, script, voice, check, cost, dollar, FOLDER). Numbers are spelled out as words.",
+  "sequence": [
+   "arrives fully formed with the phrase pop",
+   "holds",
+   "exits instantly with the phrase"
+  ],
+  "duration_s": 0.0,
+  "easing": "inherits CAP-PHRASE-SCALE-POP",
+  "visual_requirements": "White fill, text #0A0909, radius ~22 px",
+  "reproduction": "<span style={{background:'#fff', color:'#0a0909', borderRadius:22, padding:'0 14px'}}> inside the caption line; same font size",
+  "measurements": {
+   "size_px": "pill 320 x 86 px for 'hundred' (x 284-603, y 1264-1349); ~14 px horizontal padding",
+   "colors": [
+    "#FFFFFF",
+    "#0A0909"
+   ],
+   "position": "inline in caption at 0.68 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "CAP-LOWER-RELOCATE",
+  "name": "Caption moves between low and top bands depending on narrator presence [reused]",
+  "time_range": "0.00-5.53",
+  "description": "Existing ID (video_009). New trigger here: caption sits at 0.74 H while the narrator zone is empty (0-5.5 s) and returns to the top band the moment he enters. While the narrator zone is empty the caption sits low at centre y 0.740 H (directly where the narrator will later stand). When the narrator rises in at 5.5 s the next phrase starts in the house top band at 0.188 H. The relocation happens at a phrase boundary, in one frame, no animation.",
+  "sequence": [
+   "f60: caption centre y 1421 px (0.740 H)",
+   "f326-f328: 'useless.' clears",
+   "f332: 'So' blurs in at top band",
+   "f344-f356: narrator rises from below"
+  ],
+  "duration_s": 0.0,
+  "easing": "instant",
+  "visual_requirements": "none",
+  "reproduction": "Caption component takes a `band` prop ('low' 0.74 H | 'top' 0.188 H) chosen per phrase from whether the narrator layer is visible at the phrase start.",
+  "measurements": {
+   "position": "low: centre y 0.734-0.740 H (f18, f60); top: 0.188 H (f504, f1100, f7960)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "CAP-SCRIM-BAND",
+  "name": "Soft dark band behind caption over bright full-bleed imagery [reused]",
+  "time_range": "1.8-3.7, 28.6-31, 38-40, 63.9-65, 125.6-130",
+  "description": "Existing ID (video_007), confirmed with luma measurements. Over bright renders (copper chip, magenta floor, metal lock) a soft-edged dark horizontal band or ellipse sits behind the caption, so white/grey caption words stay readable. Not used on the airport set, where grey prior words lose contrast.",
+  "sequence": [
+   "appears with the bright scene, no separate animation"
+  ],
+  "duration_s": 0.0,
+  "easing": "n/a",
+  "visual_requirements": "gradient element only",
+  "reproduction": "Absolute div behind caption: radial-gradient(ellipse 60% 100% at 50% 50%, rgba(0,0,0,0.75), transparent) spanning y 0.14-0.25 H; opacity tied to scene brightness.",
+  "measurements": {
+   "size_px": "band ~ y 260-480 px",
+   "colors": [
+    "luma 16-60 inside vs 120-187 around (f1740, f7560)"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "CAP-INLINE-EMOJI-ICON",
+  "name": "Emoji glyph inline before a keyword [reused]",
+  "time_range": "15.0, 45.7, 65.3, 113.1",
+  "description": "Existing ID (video_003): suitcase and eyes emoji here. A colour emoji (suitcase, eyes) is placed immediately before the keyword inside the caption line and appears together with it.",
+  "sequence": [
+   "word + emoji blur in together"
+  ],
+  "duration_s": 0.03,
+  "easing": "same as word blur",
+  "visual_requirements": "emoji font (Apple/Noto colour)",
+  "reproduction": "Caption token map: {word: 'suitcase.', prefix: '🧳'} rendered as an inline span ~0.9em.",
+  "measurements": {
+   "size_px": "~cap height"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_007",
+  "id": "CAP-LIGHT-BG-INVERT",
+  "name": "Caption swaps to a dark-on-light palette over light footage",
+  "time_range": "4.02-6.70",
+  "description": "Same caption system, inverted: active word near-black, prior words mid grey, keyword box with pale blue fill and blue stroke. Switches on the first frame the light clip shows.",
+  "sequence": [
+   "f241: 'this.' in grey-dark on white",
+   "f245-f249: box builds in light palette"
+  ],
+  "duration_s": 0.0,
+  "easing": "instant swap",
+  "visual_requirements": "per-shot background luminance flag",
+  "reproduction": "Caption component takes theme='light'|'dark' from the shot; tokens: active #181818, prior #686868, box fill #D8E8F8, stroke #3878C8",
+  "measurements": {
+   "colors": [
+    "#181818 active",
+    "#686868 prior",
+    "#D8E8F8 box fill",
+    "#3878C8 box stroke"
+   ],
+   "position": "centre y 0.187 H"
+  },
+  "basis": "measured (f390)"
+ },
+ {
+  "video": "video_007",
+  "id": "CAP-SCRIM-BAND",
+  "name": "Soft dark band behind caption over bright footage",
+  "time_range": "11.5-17.3",
+  "description": "A feathered horizontal darkening sits behind the caption band on busy/bright clips so the white caption holds.",
+  "sequence": [
+   "visible on campfire and LED clips"
+  ],
+  "duration_s": 0.0,
+  "easing": "static",
+  "visual_requirements": "none",
+  "reproduction": "linear-gradient(to bottom, transparent 10%, rgba(0,0,0,.35) 13%, rgba(0,0,0,.35) 24%, transparent 28%) at caption band",
+  "measurements": {
+   "position": "y ~0.12-0.26 H; row-median luma 31-37 vs 43-71 below (f795)"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_009",
+  "id": "CAP-LOWER-RELOCATE",
+  "name": "Caption relocates below the content when the top holds a headline",
+  "time_range": "19.85-21.97",
+  "description": "The same karaoke caption (size, colours, keyword box) moves from 18.6% H to ~86% H on the end card so it doesn't collide with the CTA headline; possible because this reel has no narrator zone.",
+  "sequence": [
+   "19.85: caption reappears at ~0.83-0.89 H"
+  ],
+  "duration_s": 0.0,
+  "easing": "instant",
+  "visual_requirements": "none",
+  "reproduction": "Caption component takes a y-anchor prop per scene",
+  "measurements": {
+   "position": "lines at y 1565-1639 and 1646-1730 (centre ~0.86 H)"
+  },
+  "basis": "measured",
+  "status": "new (first seen video_009)"
+ },
+ {
+  "video": "video_012",
+  "id": "CAP-KEYWORD-LEGEND-COLOUR",
+  "name": "Keyword selection box tinted in the stage legend colour",
+  "time_range": "9.17-61.0",
+  "description": "Same 2-handle selection box as CAP-KEYWORD-SELECT-BOX, but stroke, fill and handles take the colour of the entity on stage: purple = CPU, green = GPU, gold = RAM/memory, red = the bad thing (couriers, copies). Neutral keywords keep the default blue. The caption becomes a live legend for the diagram.",
+  "sequence": [
+   "word blurs in (1 f)",
+   "box builds 2-3 f later in the entity colour",
+   "stage element of the same colour lights within ~0.1-0.3 s"
+  ],
+  "duration_s": 0.1,
+  "easing": "as CAP-KEYWORD-SELECT-BOX",
+  "visual_requirements": "a fixed colour legend per concept, defined once and reused by caption and stage",
+  "reproduction": "Pass a legend key to the caption word; box component reads stroke/fill from a theme map {cpu:'#B888E8', gpu:'#88B828', ram:'#E8C858', bad:'#E84868', neutral:'#4878D8'}",
+  "measurements": {
+   "colors": [
+    "purple stroke ~#B888E8, fill ~#281838",
+    "green stroke ~#88B828, fill ~#182808",
+    "gold stroke ~#E8C858, fill ~#282808",
+    "red stroke ~#E84868, fill ~#280808",
+    "blue stroke ~#4878D8, fill ~#081828"
+   ],
+   "position": "caption centre 0.188 H"
+  },
+  "basis": "measured (f265, f300, f370, f500, f1170, f1405; colours quantised to 16-level bins)"
+ }
+]

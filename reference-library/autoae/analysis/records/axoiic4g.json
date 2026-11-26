@@ -1,0 +1,92 @@
+{
+  "code": "axoiic4g",
+  "title": "Sequential Text Reveal Explainer Abstract Shape Transitions",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a one-line statement builds word by word, then a blue leaf shape pushes it off and opens into an eye under a 'look closer' line",
+    "purpose": "explainer opener that sets up a claim and pivots to 'look closer'",
+    "audience": "explainer and educational creators",
+    "genre": ["kinetic-typography", "educational-explainer", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "section-transition"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; single text line centred; eye shape centred below a small caption",
+    "palette_note": "pure white ground, black text, saturated sky-blue lid with pale blue eye white and dark pupil",
+    "lighting": "flat with a soft gradient in the eye",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "statement > eye > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) medium (est.)",
+    "weights_scale": "~4% W statement, ~3% W caption",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["word-by-word", "slide-in"],
+    "readability": "high; statement holds ~1.3 s"
+  },
+  "motion": {
+    "summary": "Words arrive from the right at slightly different heights and fade from grey to black as they settle into one line. A blue lens shape slides in from the left, shoving the line out, and opens into an eye as the iris drops in and a caption appears above.",
+    "techniques": ["stagger-cascade", "shape-morph", "reveal-by-shape-wipe", "ease-out-entrance"],
+    "easing": "smooth ease-out on words; the shape push accelerates then settles with a soft overshoot on the eye opening (est.)",
+    "timing": "words 0.1–1.2 s; hold 0.7–2.0 s (measured hold 0.7–2.03); push + eye 2.0–2.9 s (flow peak ~2.4 s)",
+    "principles": "overlap: words settle while later words still enter; follow-through on the lid as the eye opens",
+    "relationships": "the incoming shape physically pushes the text out, a shared vector"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.1, "type": "push-slide", "duration": 0.4, "basis": "estimated", "note": "abstract shape pushes the text line off and becomes the next illustration"}],
+    "rhythm": "read-friendly build, quick pivot"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "problem", "reveal"], "beats": [{"t": 1.17, "role": "problem", "what": "statement complete"}, {"t": 2.4, "role": "reveal", "what": "eye opens with 'look closer'"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) per-word text animator with position/opacity offset, shape layers with path keyframes for lens to eye",
+    "remotion_approach": "words mapped with staggered spring x/y and colour interpolate; SVG path morph (flubber or same-point paths) for lens to eye; pupil circle scale in",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Abstract shape pushes text off, then morphs into an icon",
+      "technique_tags": ["reveal-by-shape-wipe", "shape-morph", "push-slide"],
+      "t_start": 2.0, "t_end": 2.9,
+      "what": "A plain coloured shape slides in and shoves the previous line out of frame, then its outline morphs into a meaningful glyph (an eye).",
+      "why_it_works": "The shape does two jobs, transition and illustration, so the pivot to the next idea is one continuous move.",
+      "sequence": ["shape enters from edge", "text pushed out on same vector", "shape stops centre", "outline morphs into icon, detail pops in"],
+      "timing_easing": "~0.9 s, ease-out push with small settle (est.)",
+      "requirements": "a shape whose silhouette is close to the target icon",
+      "suitable_for": "explainers, 'but wait' pivots, section changes",
+      "unsuitable_for": "dense UI pieces",
+      "variations": "circle becomes a clock or globe; rectangle becomes a phone",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Words settle from scattered heights and grey to black",
+      "technique_tags": ["word-by-word", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 1.2,
+      "what": "Each word enters offset in height and light grey, then slides into the baseline and darkens, so the line organises itself.",
+      "why_it_works": "Subtle disorder to order gives a calm sentence some life without big moves.",
+      "sequence": ["first word from right, below baseline", "each next word at a different offset", "all ease to baseline and darken"],
+      "timing_easing": "~0.2 s stagger, ease-out (est.)",
+      "requirements": "one short sentence",
+      "suitable_for": "hooks, statements, quotes",
+      "unsuitable_for": "multi-line paragraphs",
+      "variations": "offsets in rotation instead of height",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tidy, purposeful transition idea; very plain look and tiny type",
+  "notable": false
+}

@@ -1,0 +1,89 @@
+{
+  "code": "gh6cmkyh",
+  "title": "Center Reel with Side Logo Pop-Up & Curve Connection",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–29.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a central portrait video card with two small labelled tiles popping out on either side, each tied to it by a curved cable",
+    "purpose": "show a reel or short and the two sources/apps/people connected to it, as a long background hold",
+    "audience": "YouTube and social viewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["social-post", "feature-showcase"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait card ~12% W x 35% H centred; tile 1 lower-left, tile 2 upper-right, curved cables from card sides to tiles",
+    "palette_note": "near-black ground with soft radial light; saturated green (#12B230) card and labels; yellow-to-green gradient cables",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "centre card > side tiles > cables"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small condensed caps under each tile (est.)",
+    "weights_scale": "~1.2% W",
+    "placement": "under each tile",
+    "line_breaks": "single label",
+    "kinetic": ["static"],
+    "readability": "low; labels tiny"
+  },
+  "motion": {
+    "summary": "The centre card pops up, then the first tile shoots out to the lower left trailing a cable, and later the second tile shoots to the upper right. After ~5.5 s everything holds with a faint idle wobble for the rest of the 30 s.",
+    "techniques": ["scale-burst", "path-draw-stroke", "continuous-loop"],
+    "easing": "pops with slight overshoot; tile launch ease-out (est.)",
+    "timing": "card pops 0–0.6 s; tile 1 launches ~1.8–2.0 s; tile 2 launches ~5.0–5.5 s; idle hold 5.5–30.0 s with low continuous motion (holds measured)",
+    "principles": "follow-through: cables settle into their curves after tiles land",
+    "relationships": "tiles are tethered to the centre card; cables stretch as tiles travel"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three beats in 5.5 s, then a 24 s idle hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["phone-mockup", "logo", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "loop"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "centre reel card"},
+      {"t": 2.0, "role": "explanation", "what": "first connected source"},
+      {"t": 5.5, "role": "loop", "what": "idle hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer cables with path points linked to tile nulls; tiles keyed out from card; wiggle for idle",
+    "remotion_approach": "SVG cubic paths whose end points follow tile positions; spring tile launches; small sine wobble for idle",
+    "assets_needed": "one portrait video, two logos",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Tethered tiles launched from a hub",
+      "technique_tags": ["path-draw-stroke", "scale-burst", "follow-through-overlap"],
+      "t_start": 1.8, "t_end": 5.5,
+      "what": "Small tiles shoot out of a central card, each trailing a curved cable that stays attached, so the final layout shows what feeds into the centre.",
+      "why_it_works": "The cable stretching as the tile flies makes the connection visible and physical, not just implied by layout.",
+      "sequence": ["hub pops", "tile launches from hub edge, cable stretches", "tile lands, cable settles into a curve", "next tile launches in another direction"],
+      "timing_easing": "~0.3 s launch, cable settles ~0.3 s (est.)",
+      "requirements": "a hub and 2–4 satellites",
+      "suitable_for": "integrations, collabs, 'sources for this reel'",
+      "unsuitable_for": "dense networks",
+      "variations": "data pulses travel along the cables; tiles orbit the hub",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the tether idea is nice; 24 s idle tail, tiny labels and toxic-green styling pull it down",
+  "notable": false
+}

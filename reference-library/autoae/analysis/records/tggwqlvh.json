@@ -1,0 +1,91 @@
+{
+  "code": "tggwqlvh",
+  "title": "3-Line Kinetic Typography Animation Text Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–3.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three short centred lines (brand word, tagline, call-to-action phrase) assembled word by word",
+    "purpose": "quick three-line tagline sting",
+    "audience": "general social viewers",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "outro-cta"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; three tiny centred lines stacked just above mid-frame; nothing else",
+    "palette_note": "black edges into a deep rust-red radial glow, white italic type",
+    "lighting": "single warm radial glow in the centre",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "all three lines equal weight and size"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans italic (Poppins-like, est.)",
+    "weights_scale": "very small: ~3% W per line",
+    "placement": "centred, upper-middle",
+    "line_breaks": "3 lines, 1–3 words each",
+    "kinetic": ["word-by-word", "slide-in"],
+    "readability": "low at phone size: type is tiny for 720x1280"
+  },
+  "motion": {
+    "summary": "Each line builds from words that slide in sideways from alternating directions and overlap briefly before snapping into place. After the third line settles, everything vanishes at once.",
+    "techniques": ["stagger-cascade", "ease-out-entrance"],
+    "easing": "quick ease-out slides, words cross over each other mid-move (est.)",
+    "timing": "line 1 fades 0.1–0.5 s; line 2 words 1.0–1.6 s; line 3 words 2.2–2.9 s; flow bursts on the strip match each line; text gone by 3.4 s; mean flow almost zero (p95 0.026)",
+    "principles": "overlap: words from opposite sides cross before landing",
+    "relationships": "alternating left/right entries within a line"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.3, "type": "hard-cut", "duration": 0.0, "basis": "estimated", "note": "text disappears in one step to the empty glow"}
+    ],
+    "rhythm": "three evenly spaced small beats ~1 s apart"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "cta"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "name line"},
+      {"t": 1.3, "role": "setup", "what": "tagline line"},
+      {"t": 2.6, "role": "cta", "what": "action line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) per-word text layers with opposing X position keyframes and ease",
+    "remotion_approach": "map words to spans; each translateX from ±40px with alternating sign, staggered 4–5 frames, spring() with no overshoot",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Alternating-side word slide that crosses before locking",
+      "technique_tags": ["word-by-word", "slide-in", "stagger-cascade"],
+      "t_start": 1.0, "t_end": 2.9,
+      "what": "Words of a line slide in from alternating sides, briefly overlapping their neighbours, then lock into a centred line.",
+      "why_it_works": "The brief overlap gives a zipper-like snap that is busier than a fade but still reads in one beat.",
+      "sequence": ["word A slides from the left", "word B slides from the right, crossing A", "both ease into final spacing", "next line repeats"],
+      "timing_easing": "~0.5 s per line, ease-out (est.)",
+      "requirements": "short lines of 2–3 words",
+      "suitable_for": "taglines, closers, three-beat slogans",
+      "unsuitable_for": "long sentences; tiny type like here",
+      "variations": "add motion blur; vertical alternation; scale the last word",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "type is far too small for the frame, single-size hierarchy and an abrupt exit; little to learn beyond the alternating slide",
+  "notable": false
+}

@@ -1,0 +1,90 @@
+{
+  "code": "864xyjql",
+  "title": "3D Slide Left to Right Animation",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single image card swings through a steep 3D yaw while sliding across the frame, then settles in a slight tilt",
+    "purpose": "lively single-image transition or reveal",
+    "audience": "social and YouTube creators",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["section-transition", "feature-showcase"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "card ~75% W centred, tilted a few degrees at rest",
+    "palette_note": "charcoal grid ground with dust; image provides colour",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "faint grid, dust specks",
+    "hierarchy": "image only"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The card yaws away to near edge-on as it slides right, swinging past the camera with a close perspective, then yaws back and settles with a slight residual tilt and a few small wobbles. Motion is stepped on alternate frames.",
+    "techniques": ["card-flip", "other:frame-stepping", "follow-through-overlap"],
+    "easing": "ease-in-out swing; wobble decays to rest (est.)",
+    "timing": "swing out 0.2–0.8 s; edge-on ~0.8–1.1 s; swing back and settle 1.1–2.2 s; rest from ~2.2 s (estimated; saw-tooth flow to ~2.2 s on strip)",
+    "principles": "follow-through: small decaying wobble after the main swing",
+    "relationships": "translation and yaw are coupled, like a door swinging on a moving hinge"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.8, "type": "rotate-3d-cube", "duration": 0.5, "basis": "estimated", "note": "edge-on swing could hide a content swap; detector cuts at 0.73 and 1.47 s are the swing"}
+    ],
+    "rhythm": "one swing, settle"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "strong 3D perspective on the card",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal"],
+    "beats": [
+      {"t": 0.9, "role": "reveal", "what": "card edge-on mid-swing"},
+      {"t": 2.2, "role": "ending", "what": "card at rest"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer with Y rotation and X position keys, wiggle/decay settle, posterize time",
+    "remotion_approach": "CSS 3D: rotateY interpolate 0→80→-6 with translateX; settle via spring with low damping; floor frame to 2-frame steps",
+    "assets_needed": "one image",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Edge-on door swing with a moving hinge",
+      "technique_tags": ["card-flip", "follow-through-overlap"],
+      "t_start": 0.2, "t_end": 2.2,
+      "what": "A card swings almost edge-on toward the camera while sliding sideways, then swings back to face the viewer and wobbles to rest at a slight angle.",
+      "why_it_works": "The near-edge-on moment is a natural place to swap content, and the decaying wobble gives the card weight.",
+      "sequence": ["card faces camera", "yaws to ~80° while moving right", "passes edge-on", "yaws back", "decaying wobble to rest"],
+      "timing_easing": "~2 s total, ease-in-out with a damped settle (est.)",
+      "requirements": "one card or two to swap",
+      "suitable_for": "image-to-image transitions, playful reveals",
+      "unsuitable_for": "precise UI demos",
+      "variations": "swap image at edge-on; vertical hinge on top edge",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "decent weight in the settle; stepped frames and plain card feel stock",
+  "notable": false
+}

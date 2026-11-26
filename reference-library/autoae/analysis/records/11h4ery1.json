@@ -1,0 +1,90 @@
+{
+  "code": "11h4ery1",
+  "title": "0X100x Style Radial National Data Comparison Chart",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a round country-flag badge with a gradient donut ring that sweeps on, then splits into two coloured shares, with a leader line to a quantity label",
+    "purpose": "show one country's share of a resource as a radial split",
+    "audience": "economics and geopolitics explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "chart-story", "comparison"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; flag disc centred mid-frame inside a large donut; leader line drops from the ring's bottom to a centred label below",
+    "palette_note": "navy-black ground; donut in soft radial gradients (blush pink to white, periwinkle to white); flag colours on the centre badge (sample content); white label",
+    "lighting": "radial glow gradients inside the ring segments",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "donut split > centre badge > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (est.)",
+    "weights_scale": "label ~3.5% W, mixed sizes per word during build",
+    "placement": "centred under the donut at the leader line's end",
+    "line_breaks": "single line",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "medium; words bounce at different sizes before settling"
+  },
+  "motion": {
+    "summary": "A large blurred badge snaps down to size at the centre. A pink gradient ring then sweeps clockwise around it like a clock hand, a blue segment sweeps in to claim part of it, and a thin leader line drops to a label that builds word by word.",
+    "techniques": ["reveal-by-shape-wipe", "scale-burst", "path-draw-stroke", "stagger-cascade"],
+    "easing": "badge snaps in with ease-out; ring sweeps with ease-in-out (est.)",
+    "timing": "badge scale-down 0.2–0.7 s (diff peak ~0.4 s); ring sweep 1.0–1.9 s; second segment 2.0–2.7 s (flow peaks); leader line ~2.7–3.2 s; label words 3.5–4.7 s; holds 2.83–3.43 and 4.67–5.43 s (measured)",
+    "principles": "follow-through: segment sweep continues the ring's rotation direction",
+    "relationships": "second segment grows from the ring's start angle, eating into the first"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three clean build beats, each ~0.7 s"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "coin-badge", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "subject badge"},
+      {"t": 1.8, "role": "reveal", "what": "full ring"},
+      {"t": 2.7, "role": "reveal", "what": "share split"},
+      {"t": 4.3, "role": "emphasis", "what": "quantity label"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) radial-wipe effect on gradient circles, scale keyframes with blur on badge, trim-path leader, per-word text animator",
+    "remotion_approach": "SVG arcs (stroke-dasharray on a thick circle or conic-gradient mask) driven by interpolate; badge spring scale from 2→1 with blur; SVG line + word Sequence",
+    "assets_needed": "round badge image",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Clock-sweep donut that splits into a share",
+      "technique_tags": ["reveal-by-shape-wipe", "path-draw-stroke"],
+      "t_start": 1.0, "t_end": 3.2,
+      "what": "A gradient ring sweeps 360° around a central badge, then a second colour sweeps from the same start angle to claim a portion, and a thin leader line drops to the value label.",
+      "why_it_works": "The full sweep sets '100%' before the share is shown, so the proportion is felt rather than read.",
+      "sequence": ["badge centred", "ring A sweeps full circle", "ring B sweeps to its share", "leader line drops", "label builds"],
+      "timing_easing": "~0.9 s full sweep, ~0.7 s share, ease-in-out (est.)",
+      "requirements": "one centre icon, two gradient colours, one number",
+      "suitable_for": "market share, resource share, survey splits",
+      "unsuitable_for": "more than 3 segments",
+      "variations": "segment pops outward on arrival; percentage counts inside the ring",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "soft gradient donut is pleasant and clear; label typography is jittery and the badge is content-specific",
+  "notable": false
+}

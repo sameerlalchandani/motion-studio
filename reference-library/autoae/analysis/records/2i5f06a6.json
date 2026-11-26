@@ -1,0 +1,109 @@
+{
+  "code": "2i5f06a6",
+  "title": "Immersive Text Animation with Dynamic Line Ali Style",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.17 s) + 1 strip 1.8–3.2 s @10fps (15 frames)",
+  "content": {
+    "subject": "three numbered advice steps in mixed-scale type, linked by a drawn light line, ending on a payoff line",
+    "purpose": "vertical talking-point reel: step 1, step 2, step 3, then the outcome",
+    "audience": "creator / self-improvement social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["process-steps", "list-reveal", "hook-opener"],
+    "tone": ["dramatic-cinematic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait panel with a near-black starfield; each step centred, older step scrolls off the top while the next rises from below",
+    "palette_note": "near-black blue-grey ground with faint specks; white type, orange outlined numeral, orange-to-ice-blue gradient on the hero word; thin pale-blue/orange light lines",
+    "lighting": "soft glow on lines; one bright white flash/vignette ~6.0 s",
+    "depth": "layered-2.5d",
+    "texture": "fine dust/star specks",
+    "hierarchy": "key word (large, bold) > step number > small connective words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold for key words, italic for connectives, condensed bold italic for the hero word (est.)",
+    "weights_scale": "key word ~10% W, connectives ~4% W; hero word condensed ~14% W",
+    "placement": "centred, mid-frame, rising",
+    "line_breaks": "connective words small on their own line above the key word ('2. THEN / IMPROVE it')",
+    "kinetic": ["word-by-word", "letter-stagger", "slide-in", "outline-to-fill"],
+    "readability": "high; each step holds ~1.5–2 s"
+  },
+  "motion": {
+    "summary": "Each step rises from below and brightens from grey to white word by word while the previous step scrolls off the top. A thin light line with a glowing dot head draws a curve that leads from one step into the next, so the whole piece feels like one continuous upward camera move.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "ease-out-entrance", "light-sweep"],
+    "easing": "smooth ease-in-out vertical scroll; word brighten ~0.2 s each (est.)",
+    "timing": "step 1 0–1.9 s; line slides in 1.8–2.1 s; step 2 rises 2.1–2.6 s, words brighten 2.4–2.9 s, curve draws 2.2–3.1 s; step 3 hero word letter-staggers 3.6–4.9 s; flash ~6.0 s; payoff line fades in 6.5–7.3 s, holds to 9.2 s (strip-measured for 1.8–3.2 s, rest from sheet)",
+    "principles": "overlap: the next step rises before the previous one has left; follow-through: line keeps drawing after the text lands",
+    "relationships": "the drawn line connects the end of one step to the start of the next; all text shares one upward vector"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.1, "type": "element-carry-over", "duration": 0.9, "basis": "measured", "note": "light line draws from step 1 into step 2 during the upward scroll"},
+      {"t": 6.0, "type": "flash-white", "duration": 0.4, "basis": "estimated"},
+      {"t": 6.5, "type": "dissolve-crossfade", "duration": 0.8, "basis": "estimated", "note": "payoff fades up on black"}
+    ],
+    "rhythm": "even ~1.8 s beats per step, a bright accent at the climax, slow outro"
+  },
+  "camera_3d": {
+    "moves": ["tilt"],
+    "perspective": "flat 2D with simulated vertical camera travel",
+    "parallax": "slight: specks drift slower than text (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["arrows-callouts"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["hook", "explanation", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.6, "role": "hook", "what": "big outlined numeral 1 + 'first'"},
+      {"t": 2.6, "role": "explanation", "what": "step 2 rises"},
+      {"t": 4.6, "role": "emphasis", "what": "hero word with colour gradient"},
+      {"t": 7.3, "role": "payoff", "what": "outcome line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) null-parented text groups on a rising camera, Trim Paths light lines with a dot at the end, per-word opacity animators, gradient ramp on the hero word",
+    "remotion_approach": "single tall column translated Y with interpolate; SVG paths with strokeDashoffset + circle at path end via getPointAtLength; per-word opacity stagger; background-clip text gradient",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Drawn light line leads the eye between stacked steps",
+      "technique_tags": ["path-draw-stroke", "element-carry-over"],
+      "t_start": 1.8, "t_end": 3.1,
+      "what": "As one step scrolls up and the next rises in, a thin glowing line with a dot head draws a curve linking them. The line is the transition.",
+      "why_it_works": "It gives the eye a path to follow, so a list reads as a journey rather than a series of cards.",
+      "sequence": ["short straight line slides in at frame edge", "camera scrolls up, step 1 exits top", "line curves down past step 2 as it rises", "dot head lands beside the new step"],
+      "timing_easing": "~1.2 s, ease-in-out draw (measured 1.8–3.1 s)",
+      "requirements": "vertical layout, steps spaced along a path",
+      "suitable_for": "process steps, roadmaps, numbered advice",
+      "unsuitable_for": "single statements, landscape grids",
+      "variations": "dashed line; line changes colour per step; line ends in an icon",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Connective words small, key word huge, brightened word by word",
+      "technique_tags": ["word-by-word", "kinetic-stack"],
+      "t_start": 2.4, "t_end": 2.9,
+      "what": "Each step is set with small italic connectives above one big bold key word; words start dim grey and brighten to white in reading order.",
+      "why_it_works": "Scale carries meaning; the viewer reads the key word first and the connectives fill in context.",
+      "sequence": ["text appears at ~30% grey", "number brightens", "connective brightens", "key word brightens last"],
+      "timing_easing": "~0.15 s per word (strip)",
+      "requirements": "two weights/sizes of one family",
+      "suitable_for": "advice reels, quotes, step lists",
+      "unsuitable_for": "long sentences",
+      "variations": "colour instead of brightness; key word letter-staggers in",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "cinematic pacing and a smart linking line; gradient hero word and white flash are a bit stock",
+  "notable": true
+}

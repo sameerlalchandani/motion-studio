@@ -1,0 +1,72 @@
+{
+  "code": "d5z0ypri",
+  "title": "Dynamic Logo&Footage Callout with Smooth Curved Lines",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–5.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a circular logo slot over a background photo, with two rounded footage cards popping out and tied back by dotted curved lines",
+    "purpose": "overlay callout that attaches extra clips or logos to a subject in background footage",
+    "audience": "YouTube creators, explainers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "social-post"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-frame tinted photo; circle at upper centre; two rounded rectangles low-left and low-right; dotted curves loop from the circle out to the frame edge",
+    "palette_note": "background image duotoned to violet/black; white dotted lines; placeholders are blue-white stripes",
+    "lighting": "flat; drop shadow under the cards",
+    "depth": "layered-2.5d",
+    "texture": "photo background",
+    "hierarchy": "circle (main logo) > two footage cards > connecting lines"
+  },
+  "typography": {"present": false, "faces": "n/a (placeholder labels only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The circle is already on screen; dotted curved lines draw outward from it and two footage cards scale-pop in at the lower corners, one after the other. Everything then sits still for nearly 3 s.",
+    "techniques": ["path-draw-stroke", "scale-burst", "stagger-cascade"],
+    "easing": "cards pop with a quick overshoot; lines draw linearly (est.)",
+    "timing": "hold 0–0.73 s (measured); lines start ~0.7 s; left card ~1.3 s; right card ~2.0 s, settling by ~2.7 s; hold 2.77–5.53 s (measured)",
+    "principles": "overlap: line draw and card pop overlap; overshoot on each card",
+    "relationships": "lines lead, cards follow; the curves visually tether each card back to the circle"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "two quick pops, then a long readable hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D overlay on photo", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "logo", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "circle logo over background subject"},
+      {"t": 1.3, "role": "emphasis", "what": "first footage card pops"},
+      {"t": 2.0, "role": "emphasis", "what": "second card pops"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer paths with dashed stroke and Trim Paths, footage precomps with scale keys and overshoot, colour overlay/tint on the background",
+    "remotion_approach": "SVG path with stroke-dasharray + animated dashoffset mask for the draw; card divs with spring() scale; CSS filter or mix-blend for the duotone",
+    "assets_needed": "background footage, one logo, two clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Dotted loop tethers pop-out cards to a hub",
+      "technique_tags": ["path-draw-stroke", "scale-burst"],
+      "t_start": 0.7, "t_end": 2.7,
+      "what": "Dotted curved lines with a loop in them draw out of a central circle, and rounded media cards pop in at the line ends.",
+      "why_it_works": "The loose hand-feel curve says 'related' without the stiffness of an arrow, and the loop adds a playful flourish.",
+      "sequence": ["dotted curve draws from the hub with a small loop", "card 1 scale-pops at the curve end", "card 2 pops ~0.7 s later on the other side", "hold"],
+      "timing_easing": "draw ~0.6 s linear; pops ~0.3 s with overshoot (est.)",
+      "requirements": "one hub, 2–3 satellite cards",
+      "suitable_for": "callouts, 'related clips', mind-map style overlays",
+      "unsuitable_for": "precise diagrams",
+      "variations": "lines end in arrowheads; satellites are text chips",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional overlay; the duotone background is nice but the layout is loose and the motion is a stock pop",
+  "notable": false
+}

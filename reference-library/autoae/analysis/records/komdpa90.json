@@ -1,0 +1,87 @@
+{
+  "code": "komdpa90",
+  "title": "SaaS Launch Video Opener Minimalist Showcase",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-word title builds, then splits apart as a video-timeline card grows between the words; a tagline with an accent-coloured brand word closes",
+    "purpose": "SaaS/video tool opener showing type, media and a tagline",
+    "audience": "creators, SaaS prospects",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["intro", "feature-showcase", "outro-cta"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred one-line title; timeline card opens at the centre; tagline centred",
+    "palette_note": "charcoal ground with a drifting violet radial glow; white type; violet accent on part of the tagline; timeline card dark violet with a white waveform",
+    "lighting": "one moving violet glow",
+    "depth": "layered-2.5d",
+    "texture": "faint contour lines in the ground",
+    "hierarchy": "title > timeline card > tagline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (Inter-like) (est.)",
+    "weights_scale": "regular ~4% W, opening word at ~25% H",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop", "letter-stagger", "slide-in", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The first word zooms down from huge to size and the second word's letters fade in spread out and close up. A small timeline card with a thumbnail strip and waveform grows between the two words and pushes them apart off the edges, then slides out left as the tagline slides in from the right with blur.",
+    "techniques": ["scale-burst", "other:element-carry-over", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "expo ease-out zoom; smooth ease-in-out push-apart; ease-out slide (est.)",
+    "timing": "zoom 0.2–0.6 s (strip peak ~0.4 s); letters 0.9–2.3 s; card grows and pushes words 2.4–3.5 s; card exits left 4.0–4.6 s (peak ~4.4 s); tagline slides 4.5–5.1 s; hold 5.5–7.0 s (measured)",
+    "principles": "overlap: card exit and tagline entry overlap; the words make room physically",
+    "relationships": "card growth drives the words outward on opposite vectors"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.6, "type": "split-panels", "duration": 0.8, "basis": "estimated", "note": "title splits to reveal the media card between its words"},
+      {"t": 4.2, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "card exits left, tagline enters from right"}
+    ],
+    "rhythm": "punchy start, measured middle, calm tagline hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "glow drifts behind", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "ui-cards", "gradient-blob"],
+  "audio": {"present": true, "notes": "not listened; the punch zoom at 0.4 s and slide at 4.4 s look beat-placed"},
+  "story": {
+    "structure": ["hook", "explanation", "cta"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "title punches in"},
+      {"t": 3.3, "role": "explanation", "what": "media timeline shown"},
+      {"t": 5.1, "role": "cta", "what": "tagline with brand accent"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text scale and tracking animators, timeline precomp with scale/width keys, words' position linked to card width",
+    "remotion_approach": "row: [word][card][word]; card width interpolates 0→60% W so words are pushed apart by flex layout; tagline translateX with blur filter decay",
+    "assets_needed": "a video thumbnail strip, waveform SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Media card grows between words and pushes them apart",
+      "technique_tags": ["element-carry-over", "split-panels"],
+      "t_start": 2.4, "t_end": 3.5,
+      "what": "A small card appears in the space between two title words and widens, physically shoving each word out to its edge of the frame.",
+      "why_it_works": "The headline literally makes room for the product, turning a text card into a demo without a cut.",
+      "sequence": ["title settled", "small card fades in at the gap", "card widens; words slide outward", "words exit frame edges; card fills centre"],
+      "timing_easing": "~1 s, ease-in-out (est.)",
+      "requirements": "two-word title, one media card",
+      "suitable_for": "product intros, 'make X' headlines",
+      "unsuitable_for": "long titles",
+      "variations": "card grows vertically between two lines; words stay pinned at edges as a frame",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clever layout-driven transition and clean type; generic accent glow and template-filler card",
+  "notable": false
+}

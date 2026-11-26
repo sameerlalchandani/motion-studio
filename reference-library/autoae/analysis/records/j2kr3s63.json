@@ -1,0 +1,88 @@
+{
+  "code": "j2kr3s63",
+  "title": "Stacking Block Pyramid Headline Animation 2-Line Bold Statement",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.33 s) + motion strip + 1 strip 1.1–3.0 s @12fps (29 frames)",
+  "content": {
+    "subject": "a bold two-line contrarian headline, a small two-word subline, and glossy gradient blocks that slide in and stack into a 3-2-1 pyramid",
+    "purpose": "agency/studio positioning statement with a 'building' metaphor",
+    "audience": "agencies, studios, B2B brands on vertical social",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["bold-loud", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; small subline top, headline in upper-middle, pyramid of blocks centred below with soft floor reflection",
+    "palette_note": "light grey ground, royal-blue condensed headline, blocks with white-to-sky-blue gradient faces and a saturated blue side face, small black subline",
+    "lighting": "faked top light in block gradients, mirrored floor reflection",
+    "depth": "layered-2.5d",
+    "texture": "glossy gradient blocks",
+    "hierarchy": "headline > block pyramid > subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold grotesk (Bebas-like) caps + small neutral sans subline (est.)",
+    "weights_scale": "headline ~14% W bold caps; subline ~3% W regular",
+    "placement": "centred upper-middle",
+    "line_breaks": "2 lines of 2 words",
+    "kinetic": ["word-by-word", "blur-in", "swap-replace"],
+    "readability": "high; headline holds ~3 s"
+  },
+  "motion": {
+    "summary": "Headline words blur in one at a time, then blocks slide in from alternating sides and lock into a bottom row, a middle row and a cap block, building a pyramid. As each row lands, the whole layout eases upward to make room, and the subline swaps its two words mid-build.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "trail-motion-blur", "other:stacking-build"],
+    "easing": "each block slides in with quick ease-out and a tiny settle; layout reframes ease-in-out (measured from strip)",
+    "timing": "headline 0.1–1.1 s; block 1 at 1.23 s, block 2 ~1.5 s, block 3 ~1.83 s; row 2 at ~2.17 and ~2.43 s; cap ~2.7 s; subline word 1 at 1.57 s, word 2 at 2.1 s; holds 2.93–4.37 s (measured)",
+    "principles": "anticipation: empty floor reflection before blocks; overlap: layout shifts while the next block arrives; staging: one block at a time, ~0.27 s apart",
+    "relationships": "blocks alternate entry sides; text block moves up as the stack grows"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "even, metronomic build (~0.27 s per block), clean hold"},
+  "camera_3d": {"moves": ["tilt"], "perspective": "flat 2D with faux-3D block faces", "parallax": "none", "lighting_materials": "glossy gradient, floor reflection"},
+  "graphics": ["geometric-shapes", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "reveal", "payoff"], "beats": [{"t": 1.1, "role": "hook", "what": "contrarian headline complete"}, {"t": 1.57, "role": "setup", "what": "subline starts, first blocks"}, {"t": 2.7, "role": "payoff", "what": "pyramid capped, subline resolved"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer blocks with gradient fills and a side face, position keys with overshoot, mirrored reflection layer with gradient mask, text animator blur",
+    "remotion_approach": "array of block specs (row, col, side); each block translateX from ±W with spring (low bounce) at i*8 frames; container translateY as rows complete; reflection via scaleY(-1) + mask-image gradient",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Blocks slide in from alternating sides to build a pyramid",
+      "technique_tags": ["stagger-cascade", "other:stacking-build"],
+      "t_start": 1.2, "t_end": 2.9,
+      "what": "Gradient blocks arrive one by one from left and right and lock into rows (3, 2, 1) on a reflective floor, building a pyramid under the headline.",
+      "why_it_works": "A visible build literally shows 'building momentum'; even ticks give a satisfying rhythm and the finished shape is a clear resolve.",
+      "sequence": ["floor reflection only", "bottom row: three blocks alternate sides", "layout eases up", "middle row: two blocks", "cap block lands"],
+      "timing_easing": "~0.27 s per block, ease-out with tiny settle (measured)",
+      "requirements": "6 simple blocks, a floor",
+      "suitable_for": "growth, building, foundations, step-by-step claims",
+      "unsuitable_for": "calm or luxury tones",
+      "variations": "blocks carry words or icons; blocks drop from above with squash; stack topples for a 'problem' beat",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Subline completes the headline in two swaps",
+      "technique_tags": ["swap-replace"],
+      "t_start": 1.5, "t_end": 2.2,
+      "what": "Above a negative headline, a small subline shows the first half of the real claim, then swaps to the second half, turning the statement around.",
+      "why_it_works": "The small type delivers the twist after the big provocative line has hooked the viewer.",
+      "sequence": ["headline holds", "subline part 1 fades in", "~0.5 s later swaps to part 2"],
+      "timing_easing": "~0.1 s swaps, ~0.5 s apart (measured)",
+      "requirements": "a provocative headline and a 2-part answer",
+      "suitable_for": "positioning lines, manifestos",
+      "unsuitable_for": "straight informational copy",
+      "variations": "headline strikes through when the subline completes",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear metaphor and crisp rhythm; generic glossy blocks and a plain grey ground",
+  "notable": false
+}

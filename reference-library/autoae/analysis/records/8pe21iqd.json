@@ -1,0 +1,90 @@
+{
+  "code": "8pe21iqd",
+  "title": "Young Man Quote Animation in Iman Gadzhi Style",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a big money figure sliding over a stylised portrait, then a camera drift that brings in a footage slot",
+    "purpose": "creator-style talking-point overlay: a figure callout plus a B-roll card on a moody still",
+    "audience": "business and self-improvement creators on YouTube",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["stat-highlight", "hook-opener"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-bleed illustrated portrait right of centre; big figure left-middle; footage card rounded-square right-middle",
+    "palette_note": "teal/cyan room with hard red rim light; white figure type; orange placeholder card",
+    "lighting": "baked into the illustration: red key from left, cyan ambient",
+    "depth": "layered-2.5d",
+    "texture": "painterly illustration",
+    "hierarchy": "figure > portrait > footage card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, bold (est.)",
+    "weights_scale": "single bold line ~12% H",
+    "placement": "left-middle, partly cropped by frame edge after the pan",
+    "line_breaks": "single token",
+    "kinetic": ["slide-in", "counter-roll"],
+    "readability": "medium; figure is cropped off the left edge after 3 s"
+  },
+  "motion": {
+    "summary": "The figure slides in from the left over the still portrait, then the whole view drifts left so the figure is cut by the frame edge and a rounded footage card slides in from the right. Motion appears to step on alternate frames, giving a choppy, hand-made feel.",
+    "techniques": ["ease-out-entrance", "parallax-layers"],
+    "easing": "ease-out on figure and card entries; drift decelerates into a long hold (est.)",
+    "timing": "figure 1.0–2.3 s; drift + card entry 2.6–4.8 s (flow peak ~3.1 s on strip); hold 4.8–10.0 s (estimated from strip)",
+    "principles": "overlap: card enters while the drift is still settling",
+    "relationships": "figure and card share the leftward drift; portrait moves less (mild parallax)"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 3.0, "type": "push-slide", "duration": 1.5, "basis": "estimated", "note": "detected cut is the lateral drift, not a real cut"}
+    ],
+    "rhythm": "two motion bursts then a long static hold"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "flat 2D",
+    "parallax": "slight between portrait and overlays (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 1.5, "role": "hook", "what": "big figure arrives"},
+      {"t": 3.3, "role": "proof", "what": "footage card slides in"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D camera pan over a still, posterize-time stepped motion, rounded-mask footage precomp",
+    "remotion_approach": "AbsoluteFill portrait; container translateX on a frame quantised to every 2nd frame; Sequence for card with spring",
+    "assets_needed": "one stylised portrait, one short clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Stepped lateral drift that crops the headline and makes room for a card",
+      "technique_tags": ["parallax-layers", "ease-out-entrance"],
+      "t_start": 2.6, "t_end": 4.8,
+      "what": "After the headline lands, the whole composition drifts sideways so the headline is half-cut by the frame edge and a new card slides in on the opposite side.",
+      "why_it_works": "The crop says 'that point is made, move on' without removing it; stepped frames feel hand-made rather than slick.",
+      "sequence": ["headline settles", "group translates ~25% W toward the headline side", "card enters from the far edge", "everything eases to a hold"],
+      "timing_easing": "~2 s drift, ease-out; motion appears on twos (est. from alternating strip spikes)",
+      "requirements": "a wide still or footage background, one headline, one card",
+      "suitable_for": "talking-head B-roll overlays, stat callouts",
+      "unsuitable_for": "copy that must stay fully readable",
+      "variations": "vertical drift; card is a chart or a quote",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "stepped motion gives some character, but the layout is basic and the cropped figure hurts legibility",
+  "notable": false
+}

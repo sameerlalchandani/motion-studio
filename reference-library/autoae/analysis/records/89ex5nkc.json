@@ -1,0 +1,104 @@
+{
+  "code": "89ex5nkc",
+  "title": "4-Step Growth Progress Animation",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a start value grows in, a wavy line draws out of it through four numbered milestones to an end value, then a highlight travels along the line from start to end",
+    "purpose": "show a journey from a starting number to a goal via four steps",
+    "audience": "business, creator-economy and finance viewers",
+    "genre": ["business-finance", "data-viz-infographic"],
+    "use_case": ["process-steps", "stat-highlight", "timeline"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-width horizontal line at mid-height; start value left, end value right; numbered dots on alternating peaks and troughs with labels outside the curve",
+    "palette_note": "charcoal grid ground; white line and labels; one acid-yellow accent that moves from the start value, along the line, to the end value",
+    "lighting": "glow on the active element",
+    "depth": "flat-2d",
+    "texture": "faint grid, dust specks",
+    "hierarchy": "start/end values > active milestone > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans values; bold small caps labels (est.)",
+    "weights_scale": "values ~8% H; labels ~1.5% H",
+    "placement": "values at line ends; labels above peaks and below troughs",
+    "line_breaks": "one line each",
+    "kinetic": ["scale-pop", "highlight-box"],
+    "readability": "high on values; labels small"
+  },
+  "motion": {
+    "summary": "The start value pops up large, then the camera pulls back as a white line draws out of it like a wave, placing numbered dots at each crest and trough, and the end value appears. Then the yellow accent leaves the start value and runs along the line segment by segment, lighting each milestone, until it lands on the end value.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "glow-pulse"],
+    "easing": "steady draw; the travelling highlight moves at an even pace per segment (est.)",
+    "timing": "value pop 0.1–0.4 s; line draw 0.7–2.4 s with pull-back (flow rises ~1.0–2.4 s on strip); highlight run 2.8–4.5 s (~0.35 s per segment); end value goes yellow ~4.6 s; hold to 5.0 s (estimated)",
+    "principles": "lead/follow: the line leads, dots and labels follow; the accent's journey restates the path",
+    "relationships": "colour is the narrator: yellow means 'you are here', and it moves from start to goal"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "build, then a second pass that tells the story again faster"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "timeline", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "starting value"},
+      {"t": 2.5, "role": "explanation", "what": "path with four milestones and goal"},
+      {"t": 4.6, "role": "payoff", "what": "accent reaches the goal value"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with trim paths for the draw and a second yellow stroke with offset trim for the travelling highlight; scale on a parent null for the pull-back",
+    "remotion_approach": "SVG path; strokeDashoffset for draw; second path with short dash segment animated along length via dashoffset; dots coloured when progress passes their length fraction",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Accent colour travels the drawn path from start value to goal value",
+      "technique_tags": ["path-draw-stroke", "other:travelling-highlight"],
+      "t_start": 2.8, "t_end": 4.6,
+      "what": "After a path with milestones is fully drawn in a neutral colour, an accent colour leaves the start label, runs along the path through each milestone, and ends by colouring the goal label.",
+      "why_it_works": "Drawing then re-tracing gives two reads: first the map, then the journey. Moving the accent from start number to end number makes the growth feel earned.",
+      "sequence": ["start value in accent colour", "neutral path draws with milestones", "start value turns neutral", "accent segment runs along the path, lighting each milestone", "goal value turns accent"],
+      "timing_easing": "~0.35 s per segment, near-linear (est.)",
+      "requirements": "start and end labels, a path, 3–6 milestones",
+      "suitable_for": "growth stories, roadmaps, revenue milestones, course progress",
+      "unsuitable_for": "precise quantitative charts",
+      "variations": "accent is a moving dot with a trail; path is a staircase",
+      "basis": "estimated"
+    },
+    {
+      "family": "DIA",
+      "name": "Wave path with milestones on alternating crests and troughs",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.7, "t_end": 2.4,
+      "what": "A smooth sine-like line draws left to right, dropping a numbered dot at each crest and trough, with labels placed outside the curve.",
+      "why_it_works": "Alternating heights give every label room and suggest the ups and downs of a real journey.",
+      "sequence": ["line emerges from the start value", "dot 1 at first crest with label above", "dot 2 at trough with label below", "repeat", "line ends at the goal value"],
+      "timing_easing": "~1.7 s draw, dots pop as the line passes (est.)",
+      "requirements": "even-numbered milestones work best",
+      "suitable_for": "journeys, step lists, timelines",
+      "unsuitable_for": "dense or long labels",
+      "variations": "rising wave to imply growth",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the travelling accent is a smart narrative device; styling (glow, dust, grid) is stock",
+  "notable": true
+}

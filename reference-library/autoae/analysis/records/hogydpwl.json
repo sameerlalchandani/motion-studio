@@ -1,0 +1,79 @@
+{
+  "code": "hogydpwl",
+  "title": "Dynamic Stacked Footage Animation with Motion",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one big tilted footage card, then a pile of smaller rounded cards stacked over it in a loose grid, then the pile clears",
+    "purpose": "montage beat that floods the screen with many clips to say 'lots of content'",
+    "audience": "social creators, channel recaps",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["social-post", "section-transition"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "full-bleed tilted card first; then 2x2 plus one centre card overlapping, all slightly rotated; a big dark letterform peeks between them",
+    "palette_note": "black opening ground; content is the blue/white placeholder stripes; dark display glyph behind the stack",
+    "lighting": "flat; soft drop shadows between stacked cards",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "centre card > corner cards > background glyph"
+  },
+  "typography": {"present": true, "faces": "heavy grotesk display glyph behind the cards (est.)", "weights_scale": "one partial letterform ~15% H", "placement": "behind the stack, centre-right", "line_breaks": "n/a", "kinetic": ["static"], "readability": "low; decorative, mostly hidden"},
+  "motion": {
+    "summary": "A large card drops in from the top at a tilt and settles, then smaller cards slam on top in quick succession to make a loose pile. The pile breathes with small drifts and rotations, then cards fly off near the end to reveal the base card again.",
+    "techniques": ["collage-pop", "physics-drop", "stagger-cascade", "continuous-loop"],
+    "easing": "hard drops with a short settle, no float (est.)",
+    "timing": "base card enters 0.6–1.0 s (flow peak ~0.8 s on strip); stack arrives ~1.9–2.2 s; small drift 2.2–5.0 s; cards clear ~5.2–5.5 s (scene cuts at ~0.8, ~1.95, ~5.2 s on strip are layout jumps, not real cuts)",
+    "principles": "overlap: stacked cards land a few frames apart; secondary motion: idle drift after landing",
+    "relationships": "each new card covers part of the previous; all share a slight clockwise tilt so the pile reads as one gesture"
+  },
+  "editing": {
+    "shot_count": 6,
+    "transitions": [
+      {"t": 1.95, "type": "element-carry-over", "duration": 0.3, "basis": "estimated", "note": "base card stays as the bottom of the pile"},
+      {"t": 5.2, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "top cards slide off to reveal the base card"}
+    ],
+    "rhythm": "one big hit, one flurry, a busy idle, a quick clear"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "loop"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "hero clip drops in"},
+      {"t": 2.0, "role": "emphasis", "what": "pile of clips lands on top"},
+      {"t": 5.4, "role": "loop", "what": "pile clears back to the hero clip"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage precomps with position/rotation keys and hold keys, a wiggle on position for idle, rounded-corner masks",
+    "remotion_approach": "array of Card components with per-index delay; spring() with high stiffness for drops; small noise-driven translate/rotate idle; reverse the stagger for the clear",
+    "assets_needed": "5–6 clips or images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Card pile that lands on a hero frame and clears back to it",
+      "technique_tags": ["collage-pop", "physics-drop", "stagger-cascade"],
+      "t_start": 0.6, "t_end": 5.5,
+      "what": "A hero card lands first, then several smaller cards drop over it at slight angles to build a messy pile. At the end the pile flies off and the hero card is back.",
+      "why_it_works": "The pile communicates volume fast, and returning to the hero card gives the montage a clean in and out.",
+      "sequence": ["hero card drops tilted from the top", "beat", "4–5 smaller cards land a few frames apart in a loose grid", "pile drifts slightly", "cards slide off and the hero card remains"],
+      "timing_easing": "drops ~0.3 s each, 2–3 frames apart; idle drift ±2° (est.)",
+      "requirements": "5+ media items",
+      "suitable_for": "recaps, 'so many videos' moments, portfolios",
+      "unsuitable_for": "anything where each clip must be watched",
+      "variations": "pile builds to the beat; pile forms a word; cards are screenshots",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic and usable, but the stacking is messy and the idle jitter looks unpolished",
+  "notable": false
+}

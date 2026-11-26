@@ -1,0 +1,72 @@
+{
+  "code": "qdul6jtc",
+  "title": "Multi-Image Slideshow with Camera Movement",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a loose 3x3 wall of slightly tilted image cards that the camera whips across, zooms into and drifts over",
+    "purpose": "energetic montage of nine images or clips",
+    "audience": "creators, event recaps",
+    "genre": ["slideshow-photo-montage"],
+    "use_case": ["intro", "feature-showcase"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "3x3 grid of cards, each rotated a few degrees, filling the frame edge to edge",
+    "palette_note": "black cards on charcoal; orange glowing placeholder labels",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "equal cards"
+  },
+  "typography": {"present": false, "faces": "placeholder labels only", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The card wall cuts in already moving, the camera whip-pans sideways with heavy blur, then punches in so the cards are larger and slowly pulls back out to the full wall while cards settle.",
+    "techniques": ["trail-motion-blur", "collage-pop"],
+    "easing": "whip with strong blur; slow ease-out pull-back (est.)",
+    "timing": "empty 0.0–0.4 s; wall appears ~0.4–0.6 s (detected cut); whip ~1.2–1.8 s; punch-in ~2.0–2.3 s; slow pull-back ~2.7–4.0 s; near still after ~4.0 s (estimated)",
+    "principles": "follow-through: wall keeps drifting after the punch",
+    "relationships": "all cards move together as one wall; only the camera moves"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 1.5, "type": "whip-pan", "duration": 0.5, "basis": "estimated"}, {"t": 2.2, "type": "zoom-through", "duration": 0.2, "basis": "estimated", "note": "punch-in on the wall"}],
+    "rhythm": "fast hits early, calming drift late"
+  },
+  "camera_3d": {"moves": ["pan", "zoom-snap", "pull-out"], "perspective": "2D wall with camera moves", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup"],
+    "beats": [{"t": 0.6, "role": "hook", "what": "wall appears"}, {"t": 2.3, "role": "setup", "what": "punch-in then reveal of full wall"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-comp grid with a 2D camera/null doing position and scale moves with motion blur",
+    "remotion_approach": "grid container with interpolated translateX and scale keyframes; CSS blur proportional to velocity; small random rotations per card",
+    "assets_needed": "nine images or clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Whip, punch, settle across a tilted photo wall",
+      "technique_tags": ["whip-pan", "zoom-snap"],
+      "t_start": 1.2, "t_end": 4.0,
+      "what": "A wall of slightly rotated cards is crossed by a blurred whip-pan, then a quick punch-in, and the move resolves in a slow pull-back to the whole wall.",
+      "why_it_works": "Fast moves give energy, and the slow settle lets the viewer finally take in the whole set.",
+      "sequence": ["wall on screen", "horizontal whip with blur", "punch-in", "slow pull-back to full wall"],
+      "timing_easing": "whip ~0.5 s, punch ~0.2 s, settle ~1.3 s (est.)",
+      "requirements": "6–12 images",
+      "suitable_for": "event recaps, portfolios, intros",
+      "unsuitable_for": "content where each image must be read",
+      "variations": "camera lands on one card that becomes full frame",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "generic camera moves over a grid; the tilted cards add a bit of life",
+  "notable": false
+}

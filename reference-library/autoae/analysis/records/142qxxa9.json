@@ -1,0 +1,80 @@
+{
+  "code": "142qxxa9",
+  "title": "Exploding Text Animation with Scatter Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 11 frames (0.10–3.33 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one-line headline that types on, holds, then bursts into scattered letters",
+    "purpose": "punchy text hit or exit for a social clip or title",
+    "audience": "social creators, short-form video editors",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; single centred line at mid-height; scattered glyphs fill the upper two-thirds after the burst",
+    "palette_note": "deep violet-grey ground with a faint grid; letters filled with a hot orange-to-yellow gradient; scattered glyphs split warm yellow (upper) and red (lower)",
+    "lighting": "soft outer glow on the letters, no scene light",
+    "depth": "flat-2d",
+    "texture": "faint distorted grid lines in the ground",
+    "hierarchy": "headline only"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded geometric sans, all caps (est.)",
+    "weights_scale": "single black weight, cap height ~5% H, line ~65% W",
+    "placement": "centred, mid-height",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "letter-stagger"],
+    "readability": "high during the ~0.5 s hold; illegible once scattered"
+  },
+  "motion": {
+    "summary": "The line types on letter by letter, holds briefly, then smears and blows apart into individual glyphs. Each glyph flies outward on its own vector with spin and fades as it slows.",
+    "techniques": ["particle-burst", "stagger-cascade", "trail-motion-blur"],
+    "easing": "typing is linear; burst is a sharp ease-out (fast start, long decay) (est.)",
+    "timing": "type-on 0.1–1.1 s; hold 1.03–1.67 s; burst peak ~1.75 s; drift and fade 1.8–3.3 s (holds measured, rest from sheet ticks)",
+    "principles": "anticipation: a short blur/jitter frame before the burst; follow-through: glyphs keep drifting and rotating long after the impulse",
+    "relationships": "glyphs radiate from the line's centre; top-half letters rise, bottom-half letters fall, so the burst reads as an explosion not a slide"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.7, "type": "other:text-explode", "duration": 1.6, "basis": "estimated", "note": "the text itself becomes the exit"}],
+    "rhythm": "steady type-on, one hard impulse, long decay to empty frame"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "ending"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "line types on"}, {"t": 1.75, "role": "emphasis", "what": "letters explode outward"}, {"t": 3.33, "role": "ending", "what": "frame empties"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator with per-character position/rotation randomised by a wiggly selector driven after 1.7 s, motion blur on",
+    "remotion_approach": "split text to spans; per-letter seeded random vector + rotation; interpolate with Easing.out(Easing.exp) after burst frame; opacity decay; CSS filter blur on the burst frame",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Headline explodes into per-letter scatter with long decay",
+      "technique_tags": ["particle-burst", "stagger-cascade"],
+      "t_start": 1.67, "t_end": 3.33,
+      "what": "After a hold, every letter receives its own outward vector and spin at the same instant, with a blur frame at the start. Letters slow, keep rotating and fade to nothing.",
+      "why_it_works": "One frame of impulse followed by a long, decelerating drift gives the hit weight; the slow tail keeps the frame alive after the read.",
+      "sequence": ["line holds ~0.6 s", "one smeared/jitter frame", "all glyphs launch radially with random spin", "glyphs decelerate and fade over ~1.5 s"],
+      "timing_easing": "impulse in ~2 frames, exponential ease-out decay ~1.5 s (est.)",
+      "requirements": "per-character text control, seeded randomness",
+      "suitable_for": "text exits, beat drops, 'boom' emphasis words",
+      "unsuitable_for": "long sentences, calm or corporate tones",
+      "variations": "bias vectors by letter colour; letters regroup into a new word (reverse); add debris particles",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the decay curve is nicely judged, but the fire gradient + glow styling is dated stock",
+  "notable": false
+}

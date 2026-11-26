@@ -1,0 +1,89 @@
+{
+  "code": "0mdh1um0",
+  "title": "Interactive Metrics Comparison with 3 Topics and Progress Bars",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three checkboxes over three coloured progress bars; ticking one box drains its bar while the other two refill, cycling through all three",
+    "purpose": "show a trade-off triangle: you can max two of three, never all",
+    "audience": "business, productivity and educational explainer viewers",
+    "genre": ["ui-ux-walkthrough", "educational-explainer"],
+    "use_case": ["comparison", "chart-story"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; checkbox row across the top, three labelled pill bars stacked at mid-height, mark low-centre",
+    "palette_note": "charcoal ground with faint radial rings; three category colours (magenta, orange, green) carried by both tick and bar; white labels",
+    "lighting": "soft glow on filled bars",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "active checkbox > bars > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small regular sans (est.)",
+    "weights_scale": "labels ~2% W, small",
+    "placement": "checkbox labels in a top row; bar labels left of bars",
+    "line_breaks": "one short label each",
+    "kinetic": ["static"],
+    "readability": "medium; small labels but static"
+  },
+  "motion": {
+    "summary": "A coloured tick draws into one checkbox and that topic's bar drains to empty while the other two bars fill. The tick then jumps to the next box and the bars rebalance, cycling through all three and returning to the start state.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "continuous-loop"],
+    "easing": "bars ease-in-out with slight lag between the draining and the refilling bar (est.)",
+    "timing": "switches at ~0.1, ~2.0, ~3.7 s; each rebalance ~0.6–0.8 s; holds 0.6–1.73, 2.43–3.43, 3.97–5.0 s (holds measured, switch times est.)",
+    "principles": "overlap: the newly ticked bar drains while the previous one refills; loop closes on the opening state",
+    "relationships": "zero-sum: one bar falls as the others rise; tick colour matches its bar"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three even beats, ~1.7 s apart, seamless loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "ui-cards", "icons", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "comparison", "loop"],
+    "beats": [
+      {"t": 0.2, "role": "explanation", "what": "first option ticked, its bar empties"},
+      {"t": 2.0, "role": "comparison", "what": "second option ticked, bars rebalance"},
+      {"t": 3.8, "role": "loop", "what": "third option ticked, back to start state"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangle shape layers with scale X keyframes; tick as Trim Paths stroke; one control null per state",
+    "remotion_approach": "state index from frame; each bar width = interpolate between per-state targets with Easing.inOut; SVG tick path drawn by strokeDashoffset",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Pick-one checkbox drives a zero-sum bar rebalance",
+      "technique_tags": ["path-draw-stroke", "other:zero-sum-rebalance"],
+      "t_start": 0.1, "t_end": 4.5,
+      "what": "Ticking one option visibly drains its own bar while the remaining bars fill up, then the tick moves on and the bars rebalance again.",
+      "why_it_works": "A familiar UI gesture plus linked bars makes the cost of each choice tangible; the loop proves no state has all bars full.",
+      "sequence": ["tick draws in box A", "bar A drains, B and C fill", "hold", "tick moves to B, bars rebalance", "tick moves to C, back to start"],
+      "timing_easing": "~0.7 s rebalance, ease-in-out, ~1 s hold per state (mixed)",
+      "requirements": "three metrics in tension",
+      "suitable_for": "trade-offs (fast/cheap/good), budgeting, priorities",
+      "unsuitable_for": "independent metrics",
+      "variations": "sliders instead of checkboxes; a cursor clicks each box",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smart, loopable idea with clean colour coding; tiny type and a lot of empty frame in portrait",
+  "notable": false
+}

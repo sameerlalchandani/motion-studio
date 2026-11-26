@@ -1,0 +1,79 @@
+{
+  "code": "f25azqoz",
+  "title": "Dynamic Venn Diagram with Expanding Circle",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two labelled rings where one grows and swallows the other, showing a subset relationship",
+    "purpose": "explain that B is part of A",
+    "audience": "explainer viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["comparison", "stat-highlight"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "starts with two equal rings left/right; ends with one large centred ring containing a small ring at its right inner edge",
+    "palette_note": "near-black ground; rings start golden-yellow and the large ring turns lime-green as it expands; yellow labels",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "motion blur on the expand",
+    "hierarchy": "container ring + label > contained ring"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (est.)",
+    "weights_scale": "outer label ~5% H; inner label shrinks to ~2% H",
+    "placement": "centred in each ring",
+    "line_breaks": "single labels",
+    "kinetic": ["blur-in"],
+    "readability": "outer high; inner small"
+  },
+  "motion": {
+    "summary": "Two rings draw on side by side. The left ring then swells and slides right while the right ring shrinks, until the small ring sits inside the big one, and the big ring's colour shifts from gold to green.",
+    "techniques": ["path-draw-stroke", "scale-burst", "shape-morph"],
+    "easing": "single fast ease-in-out expand with blur, then a gentle wobble hold (est.)",
+    "timing": "rings draw 0.1–0.8 s; hold to ~1.4 s; expand/contain 1.4–2.4 s (flow peak ~1.75 s on strip); hold with slow wobble to 6.0 s (est.)",
+    "principles": "counter-motion: one ring grows as the other shrinks",
+    "relationships": "the rings move toward each other on a shared axis; colour change marks the new role"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, one decisive move, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "two separate ideas"},
+      {"t": 2.0, "role": "reveal", "what": "one contains the other"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse shapes with Trim Paths, scale/position keyframes, fill colour keyframe, motion blur",
+    "remotion_approach": "SVG circles; interpolate r and cx for both with Easing.inOut; interpolateColors for stroke",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Peer rings resolve into a container and a subset",
+      "technique_tags": ["scale-burst", "shape-morph"],
+      "t_start": 1.4, "t_end": 2.4,
+      "what": "Two equal rings sit apart; one grows and moves over the other while the other shrinks, ending nested inside it. A colour change marks the container.",
+      "why_it_works": "Starting equal then nesting dramatises the relationship change: 'you thought they were peers, but B belongs to A'.",
+      "sequence": ["two equal rings with labels", "ring A scales up ~2x and slides toward B", "ring B scales down to ~1/3", "B nests at A's inner edge, A recolours"],
+      "timing_easing": "~1 s, ease-in-out with motion blur (est.)",
+      "requirements": "two labels",
+      "suitable_for": "subset/category explanations, 'part of' claims",
+      "unsuitable_for": "overlapping relationships (use a Venn)",
+      "variations": "three nested rings; ring B dives in from outside",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear concept; generic styling and the inner label ends too small to read",
+  "notable": false
+}

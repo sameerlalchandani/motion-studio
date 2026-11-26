@@ -1,0 +1,104 @@
+{
+  "code": "p7msyzjt",
+  "title": "2-Line Trend Comparison Chart Dual Data Animation with Soft Bars",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two five-point lines that rise vertex by vertex from a flat baseline over translucent category columns",
+    "purpose": "compare two small series across five categories",
+    "audience": "business and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "comparison"],
+    "tone": ["corporate-clean", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; chart centred with y axis 0–100 at left; five tall rounded translucent columns mark the categories behind the lines",
+    "palette_note": "black to deep red diagonal gradient; columns in frosted grey-pink at low opacity; series A white, series B red",
+    "lighting": "red corner glow from the gradient",
+    "depth": "layered-2.5d",
+    "texture": "frosted translucency on the columns",
+    "hierarchy": "two lines > category columns > axis labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small neutral sans (est.)",
+    "weights_scale": "axis and category labels ~1.2% W",
+    "placement": "y labels left, categories under columns",
+    "line_breaks": "n/a",
+    "kinetic": ["slide-in"],
+    "readability": "medium; labels small but static"
+  },
+  "motion": {
+    "summary": "The axes and five frosted columns fade and slide into place, and both lines start as flat strokes on the baseline. Vertices then lift up to their values one after another, first for the white line, then for the red line, so the curves grow up out of the floor.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "each vertex rises with ease-out, no overshoot (est.)",
+    "timing": "columns + axes 0.2–1.3 s; white line vertices lift 2.2–4.6 s; red line vertices lift 4.3–6.5 s; hold from ~6.6 s with slow drift (estimated from sheet; measured holds 6.4–6.9, 8.37–9.17)",
+    "principles": "overlap: red line starts lifting before the white one has fully settled",
+    "relationships": "vertices are pinned to column centres; neighbouring vertices pull the line segments up with them"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "set up, line A, line B, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "ending"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "axes and columns ready, lines flat"},
+      {"t": 4.6, "role": "explanation", "what": "first series complete"},
+      {"t": 6.5, "role": "comparison", "what": "second series complete, lines cross"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path whose vertices are driven by sliders or nulls, each null keyframed from 0 to value with stagger",
+    "remotion_approach": "SVG polyline with points y = baseline - value * spring(frame - i*delay); same for series B with a start offset",
+    "assets_needed": "two 5-value arrays",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Line vertices lift from a flat baseline in sequence",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 2.2, "t_end": 6.5,
+      "what": "Instead of drawing left to right, the full line already exists flat on the zero axis, and each point rises to its value in turn. A second series then does the same.",
+      "why_it_works": "Growth from zero reads as data being measured, and the vertical motion matches what the numbers mean.",
+      "sequence": ["line lies flat on the baseline", "point 1 rises, its two segments stretch", "points 2–5 follow with ~0.4 s stagger", "series B repeats"],
+      "timing_easing": "~0.5 s per vertex, ease-out, stagger ~0.4 s (est.)",
+      "requirements": "line chart with a clear zero baseline",
+      "suitable_for": "small category series, A vs B lines",
+      "unsuitable_for": "long time series where left-to-right draw reads better",
+      "variations": "all vertices rise together with spring; lift then the area under the line fills",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Frosted category columns behind a line chart",
+      "technique_tags": ["ease-out-entrance"],
+      "t_start": 0.2, "t_end": 1.3,
+      "what": "Tall rounded translucent columns stand behind each category so a line chart also reads like a bar grid.",
+      "why_it_works": "The columns give each vertex a lane, which helps the eye match values to categories.",
+      "sequence": ["columns fade in at full height", "axes draw", "labels fade in"],
+      "timing_easing": "~1 s, ease-out (est.)",
+      "requirements": "few categories (3–7)",
+      "suitable_for": "category line charts, survey data",
+      "unsuitable_for": "continuous time series",
+      "variations": "highlight the column under the hovered/active value",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the baseline-lift is a nice change from stroke draw and the frosted columns are tasteful; red gradient background is generic",
+  "notable": false
+}

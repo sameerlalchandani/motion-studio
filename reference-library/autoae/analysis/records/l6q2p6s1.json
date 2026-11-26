@@ -1,0 +1,65 @@
+{
+  "code": "l6q2p6s1",
+  "title": "Particle Transition with Logo and Footage Reveal",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a square logo card revealed by a sweeping glowing particle streak, then a footage card slides out beside it",
+    "purpose": "brand mark plus a clip, e.g. channel intro or sponsor insert",
+    "audience": "creator and social viewers",
+    "genre": ["logo-brand-ident", "social-creator"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "square card centred, then shifts left of centre with a smaller rounded card to its right",
+    "palette_note": "dark grey ground with soft vignette; magenta particle streak with glow; card colours from media",
+    "lighting": "magenta glow from the streak",
+    "depth": "flat-2d",
+    "texture": "particle sparks",
+    "hierarchy": "logo card > footage card"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A glowing particle streak arcs across the centre and the card appears in its wake, tilted, before straightening. After a hold the card slides left and a second card slides out from behind it to the right.",
+    "techniques": ["particle-burst", "reveal-by-shape-wipe", "ease-out-entrance"],
+    "easing": "streak fast; card settles with ease-out rotation; slide-out ease-in-out (est.)",
+    "timing": "streak + reveal 0.3–0.9 s; straighten to 1.2 s; hold 1.0–1.53 s (measured); slide-out 1.6–2.2 s (flow peak ~1.95 s); hold 2.23–3.0 s (measured)",
+    "principles": "follow-through: card keeps rotating to level after the streak passes",
+    "relationships": "second card emerges from behind the first, so they read as a pair"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.3, "type": "mask-wipe", "duration": 0.6, "basis": "estimated", "note": "particle streak acts as the wipe edge"}], "rhythm": "reveal, hold, slide, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["reveal", "setup"], "beats": [{"t": 0.6, "role": "reveal", "what": "logo revealed by streak"}, {"t": 2.0, "role": "setup", "what": "clip slides out alongside"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) particle emitter (Particular/CC Particle World) on a moving null, card revealed by an animated mask following the emitter",
+    "remotion_approach": "canvas or many small divs emitted along a bezier path with fading life; card clip-path polygon whose edge tracks the emitter",
+    "assets_needed": "logo, one clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Particle streak wipes a card into existence",
+      "technique_tags": ["particle-burst", "reveal-by-shape-wipe"],
+      "t_start": 0.3, "t_end": 1.2,
+      "what": "A glowing trail of sparks sweeps diagonally across the centre; behind its edge the card appears, then rotates level.",
+      "why_it_works": "The streak gives the reveal an energy source and a direction to follow.",
+      "sequence": ["spark trail enters bottom-left", "card unmasks behind the trail edge", "trail exits and fades", "card rotates from ~10° to level"],
+      "timing_easing": "~0.9 s (est.)",
+      "requirements": "particle system, one image",
+      "suitable_for": "logo stings, sponsor reveals",
+      "unsuitable_for": "minimal premium idents",
+      "variations": "streak traces the logo outline; streak in brand colour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "streak reveal is fine; second half is a plain slide",
+  "notable": false
+}

@@ -1,0 +1,109 @@
+{
+  "code": "wb1hlux5",
+  "title": "Dynamic 3D Coin Reveal Animation for 2 Text Titles",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–7.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a title over a shower of tumbling token coins, then one coin hovering above a glowing isometric stepped platform as an isometric block network assembles around it with a subtitle",
+    "purpose": "crypto/token or fintech promo with two title beats",
+    "audience": "crypto and fintech audiences",
+    "genre": ["business-finance", "3d-motion-product-viz", "tech-ai-explainer"],
+    "use_case": ["hook-opener", "product-hero", "title-card"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; title upper third over the coin shower; scene 2 coin centred above a stepped isometric pyramid, cubes and connector lines spreading toward the edges, thin crossing guide lines forming a large X",
+    "palette_note": "black ground, saturated orange/gold coins, deep purple to lilac isometric blocks with glow, white connector lines, white type",
+    "lighting": "purple glow under the platform; coins self-lit",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "coin > title > platform > network blocks"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic grotesk (title); light sans (subtitle) (est.)",
+    "weights_scale": "title ~8% W; subtitle ~4% W",
+    "placement": "upper third, centred",
+    "line_breaks": "1 line each",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "medium: coins cover the title during the shower"
+  },
+  "motion": {
+    "summary": "The title types on, then dozens of coins tumble up through the frame with motion blur, sweeping the title away. After a cut to a black frame with thin crossing lines, one coin descends onto a glowing isometric platform while blocks and connector lines pop in around it; the subtitle appears and the blocks then drop away, leaving only the lines.",
+    "techniques": ["particle-burst", "trail-motion-blur", "physics-drop", "grid-tile-cascade", "orbit-rotation"],
+    "easing": "fast linear rush for the shower; coin settles with ease-out; blocks pop with stagger (est.)",
+    "timing": "24 fps; title 0.1–0.5 s; coin shower 0.9–2.4 s (flow peak ~2.3 s); cut ~2.5 s (detector); coin descends 2.6–3.3 s; network builds 3.3–5.0 s; hold 4.62–5.75 s (measured); subtitle ~5.1 s; blocks fall away 5.8–6.2 s; cut ~6.5 s; lines only to 7.04 s",
+    "principles": "follow-through: shower thins out gradually; overlap between platform rise and block cascade",
+    "relationships": "the coin is the hub; blocks and connectors radiate from the platform beneath it"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 2.0, "type": "element-carry-over", "duration": 0.5, "basis": "estimated", "note": "coin shower wipes the title away"},
+      {"t": 2.5, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 6.5, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "fast burst, calmer build, quick collapse"
+  },
+  "camera_3d": {
+    "moves": ["static", "push-in"],
+    "perspective": "isometric for scene 2; perspective tumble for coins",
+    "parallax": "coins at varied depth with blur",
+    "lighting_materials": "flat-shaded isometric blocks with glow"
+  },
+  "graphics": ["coin-badge", "3d-object", "network-graph", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "title"},
+      {"t": 1.5, "role": "hook", "what": "coin shower"},
+      {"t": 3.3, "role": "explanation", "what": "coin on its network platform"},
+      {"t": 5.1, "role": "ending", "what": "subtitle"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) particle system (Particular) with coin sprites + motion blur, isometric shape layers with staggered position/scale, CC lines for guides",
+    "remotion_approach": "seeded array of coin sprites with velocity/rotation, CSS blur by speed; isometric SVG blocks with staggered spring translateY; R3F alternative for real 3D",
+    "assets_needed": "coin render/sprite, isometric block set",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Object shower sweeps the title off-screen",
+      "technique_tags": ["particle-burst", "trail-motion-blur"],
+      "t_start": 0.9, "t_end": 2.4,
+      "what": "Many copies of the hero object tumble through the frame with motion blur, building to a dense swarm that carries the title away and clears into the next scene.",
+      "why_it_works": "Abundance reads as value or hype instantly, and the swarm doubles as the transition.",
+      "sequence": ["title holds", "first objects enter from below", "swarm densifies with blur", "title smears out under it", "swarm clears, cut"],
+      "timing_easing": "~1.5 s, accelerating (est.)",
+      "requirements": "one object sprite or model, motion blur",
+      "suitable_for": "money/crypto hype, giveaways, 'raining X' moments",
+      "unsuitable_for": "calm or premium tone",
+      "variations": "objects fall from top; swarm forms the next title's shape",
+      "basis": "estimated"
+    },
+    {
+      "family": "DIA",
+      "name": "Hero token lands on an isometric platform as a block network assembles",
+      "technique_tags": ["physics-drop", "grid-tile-cascade"],
+      "t_start": 2.6, "t_end": 5.0,
+      "what": "A single coin descends onto a glowing stepped platform while isometric cubes and connector lines pop in around it, forming a small network.",
+      "why_it_works": "Isometric blocks are shorthand for infrastructure; the coin at the centre reads as the core of a system.",
+      "sequence": ["black frame with guide lines", "coin drops from the top", "platform rises beneath", "cubes cascade outward", "connector lines link them"],
+      "timing_easing": "~2.4 s, staggered ease-out pops (est.)",
+      "requirements": "isometric block kit, hero object",
+      "suitable_for": "blockchain/network/platform explainers",
+      "unsuitable_for": "consumer lifestyle products",
+      "variations": "data pulses travel along lines; network builds outward in rings",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic coin shower, but cartoon coins clash with the isometric scene, guide lines look unfinished and the ending collapses to nothing",
+  "notable": false
+}

@@ -1,0 +1,76 @@
+{
+  "code": "x1pidy2a",
+  "title": "Water Reflection Logo with Smooth Push-in Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo lockup forms from horizontal glitch streaks over a rippling reflection, then shrinks to its resting size as the reflection fades",
+    "purpose": "logo sting",
+    "audience": "brands, creators",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; horizontal lockup centred upper-middle with a mirrored, wavy reflection below",
+    "palette_note": "charcoal ground; violet mark; white wordmark with soft glow; reflection darker and distorted",
+    "lighting": "glow on the lockup during the build",
+    "depth": "flat-2d",
+    "texture": "horizontal line streaks; ripple distortion in the reflection",
+    "hierarchy": "mark + wordmark > reflection"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans semibold wordmark (est.)",
+    "weights_scale": "~10% H at peak, ~4% H at rest",
+    "placement": "right of the mark",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "high from ~1.4 s"
+  },
+  "motion": {
+    "summary": "Thin horizontal light streaks flicker across the frame and assemble a faint lockup, which brightens with a glow over a rippling reflection. The lockup then shrinks smoothly to final size and the reflection fades until only the clean lockup remains.",
+    "techniques": ["glow-pulse", "other:streak-glitch-build", "ease-out-entrance"],
+    "easing": "build flickers; scale-down ease-in-out; reflection fade linear (est.)",
+    "timing": "streaks 0.3–0.9 s; lockup bright ~1.0–1.4 s; scale-down ~1.4–1.8 s (strip peak ~1.7 s); static 1.87–5.0 s (measured) with reflection fading 2.5–4.6 s",
+    "principles": "none strong",
+    "relationships": "the reflection mirrors the lockup and ripples independently"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick crackle build, one settle move, long fade hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D with a fake water plane", "parallax": "none", "lighting_materials": "rippled reflective floor"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 1.0, "role": "reveal", "what": "lockup formed"}, {"t": 4.6, "role": "ending", "what": "clean lockup alone"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) venetian/scanline glitch keyed off; duplicated flipped layer with wave warp and gradient mask; scale keyframes",
+    "remotion_approach": "random horizontal bars masking the logo for ~15 frames; scaleY(-1) copy with SVG feTurbulence displacement and fading mask; scale interpolate",
+    "assets_needed": "logo lockup SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Rippling floor reflection that fades after the reveal",
+      "technique_tags": ["other:streak-glitch-build", "glow-pulse"],
+      "t_start": 0.3, "t_end": 4.6,
+      "what": "The lockup forms over a mirrored, wave-distorted copy of itself; once settled, the reflection slowly fades so the final frame is clean.",
+      "why_it_works": "The reflection adds drama during the reveal without cluttering the end frame people screenshot.",
+      "sequence": ["streaks assemble the lockup", "glow peaks with a rippling reflection", "lockup scales down", "reflection fades out over ~2 s"],
+      "timing_easing": "build ~1 s; settle ~0.4 s; reflection fade ~2 s (est.)",
+      "requirements": "logo, displacement filter",
+      "suitable_for": "idents, outros",
+      "unsuitable_for": "light themes where reflections look muddy",
+      "variations": "reflection stays and ripples continuously; streaks colour-coded",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the fading reflection is a nice touch; streak glitch build is generic",
+  "notable": false
+}

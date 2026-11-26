@@ -1,0 +1,96 @@
+{
+  "code": "hyx447n0",
+  "title": "Social Media Photo Grid Promo Search & Save Click",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a question typed on white, black blocks flip into scattered image cards, everything collapses to a dot that becomes a search bar with category chips, a masonry grid scrolls, a detail view gets saved, logo end",
+    "purpose": "promo for an inspiration / visual-discovery platform",
+    "audience": "designers and creatives; platform marketers",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["hook-opener", "app-demo", "logo-reveal"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; question centred; cards scattered in a loose ring around it; search pill centred full-width-ish; masonry grid full frame; detail view as a white device frame",
+    "palette_note": "white and black only, with colour supplied by the images; tiny grey UI chrome",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "question > images > search UI > logo"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like) medium; bold wordmark (est.)",
+    "weights_scale": "question ~3% W; UI ~1.5% W",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "static"],
+    "readability": "medium; type is small for 720p"
+  },
+  "motion": {
+    "summary": "Black glitch blocks flicker, then a block cursor types a question. Black rectangles pop around it and flip into photo cards; the cards blink off, a dot grows into a stretched pill that becomes a search bar, chips slide in, a masonry grid scrolls with blur, and a cursor clicks Save on a detail page before the logo.",
+    "techniques": ["card-flip", "shape-morph", "cursor-click-sim", "device-mockup-scroll", "stagger-cascade"],
+    "easing": "hard snaps on blocks; smooth ease-in-out on scroll moves with big flow swells (~8.7, 10.5, 12.0 s) (measured strip)",
+    "timing": "glitch blocks 0–0.7 s; typing 0.7–1.2 s; cards pop/flip 1.9–4.2 s; dot to pill 4.3–6.0 s; chips 6.4–7.0 s; grid scroll 8.0–11.0 s; save click ~11.8 s; logo 14.2–15.0 s (cuts measured, inner est.)",
+    "principles": "staging: black placeholder blocks announce where images will land; overlap in chip stagger",
+    "relationships": "one dot carries the transition from the collage to the search UI"
+  },
+  "editing": {
+    "shot_count": 6,
+    "transitions": [
+      {"t": 1.9, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 4.3, "type": "morph", "duration": 1.6, "basis": "estimated", "note": "collage collapses to a dot that stretches into the search pill"},
+      {"t": 8.667, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "into scrolling grid"}
+    ],
+    "rhythm": "glitchy fast start, mid-tempo UI walkthrough, held logo"
+  },
+  "camera_3d": {"moves": ["static", "pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["search-bar", "photo-frames", "app-screen", "browser-window", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup", "explanation", "cta", "ending"], "beats": [{"t": 1.2, "role": "hook", "what": "question typed"}, {"t": 3.0, "role": "setup", "what": "image cards scattered"}, {"t": 6.97, "role": "explanation", "what": "search with categories"}, {"t": 11.83, "role": "cta", "what": "save click"}, {"t": 14.97, "role": "ending", "what": "logo"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) solid placeholders with scale/flip keys swapping to footage precomps, shape-layer dot with size keys into rounded rect, UI precomps with scroll position keys",
+    "remotion_approach": "Sequences per shot; card flip with rotateY + backface switch; one div animating width/height/radius from dot to pill; masonry grid translateY with eased interpolate",
+    "assets_needed": "8–12 images, logo",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Black placeholder blocks flip into images around a question",
+      "technique_tags": ["card-flip", "stagger-cascade"],
+      "t_start": 1.9, "t_end": 4.2,
+      "what": "Solid black rectangles pop in at scattered positions around a centred question, then each flips to show an image.",
+      "why_it_works": "Placeholders build tension and a tidy rhythm before colour arrives; the question stays the anchor.",
+      "sequence": ["question centred", "black blocks pop at random spots", "blocks flip one by one into images", "cluster holds"],
+      "timing_easing": "~0.1 s pops, ~0.3 s flips, staggered (est.)",
+      "requirements": "6–10 images, one headline",
+      "suitable_for": "inspiration, discovery, galleries, moodboards",
+      "unsuitable_for": "single-product ads",
+      "variations": "blocks are brand colour; flips cascade outward from centre",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Collage collapses to a dot that stretches into a search pill",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 4.3, "t_end": 6.4,
+      "what": "Everything clears to a single dot; the dot grows and stretches horizontally with motion blur into a rounded search bar.",
+      "why_it_works": "A dot is the simplest possible bridge between two layouts; stretching it into UI reads as 'focus, then search'.",
+      "sequence": ["cards vanish", "small dot at centre", "dot scales up", "dot stretches sideways into pill", "placeholder text fades in"],
+      "timing_easing": "~1.5 s, ease-in-out with stretch blur (est.)",
+      "requirements": "a pill-shaped UI target",
+      "suitable_for": "search, input or CTA reveals",
+      "unsuitable_for": "complex rectangular UIs",
+      "variations": "dot bounces once before stretching; pill splits into chips",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "disciplined monochrome and smart dot bridge; small type and long dead air near the end",
+  "notable": false
+}

@@ -1,0 +1,76 @@
+{
+  "code": "3a5kvwca",
+  "title": "Striking Neon Collision Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a neon bar split into two colour segments that push against each other until one takes over the whole bar",
+    "purpose": "A vs B tug of war or progress battle with a winner",
+    "audience": "social polls, comparisons, versus content",
+    "genre": ["data-viz-infographic", "2d-motion-graphics"],
+    "use_case": ["comparison", "chart-story"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one long horizontal bar across ~80% W at mid-height; small labels under each end",
+    "palette_note": "charcoal radial ground; hot magenta segment vs pale lavender segment, both glowing; white micro-labels",
+    "lighting": "neon glow on both segments",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "bar split position > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small condensed caps labels (est.)",
+    "weights_scale": "~1.5% W",
+    "placement": "below each end of the bar",
+    "line_breaks": "one word each",
+    "kinetic": ["static"],
+    "readability": "low; labels tiny"
+  },
+  "motion": {
+    "summary": "The lavender segment shoots in from the right and a small magenta stub appears on the left. The magenta side pushes forward, gets shoved back, pushes again, and finally floods the whole bar, the lavender fading out at the far end.",
+    "techniques": ["elastic-bounce", "glow-pulse", "ease-out-entrance"],
+    "easing": "push-and-recoil with springy overshoot at each collision (est.)",
+    "timing": "entry 0.0–0.4 s; push ~1.0–1.4 s; hold 1.47–2.23 s (measured); recoil ~2.4–2.8 s; push ~3.0–3.3 s; hold 3.37–4.33 s (measured); takeover ~4.5–5.2 s (strip flow spike); hold 5.3–7.0 s (measured)",
+    "principles": "anticipation: the recoil before the final push; overshoot at each meeting point",
+    "relationships": "the two segments share one boundary; one grows exactly as the other shrinks"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three push beats, then a final takeover"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["bar-chart", "progress-ring"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [{"t": 0.43, "role": "setup", "what": "two sides on the bar"}, {"t": 2.77, "role": "comparison", "what": "lead swings back"}, {"t": 5.3, "role": "payoff", "what": "one side owns the bar"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two rounded shape layers with width keyframes and overshoot, glow effect",
+    "remotion_approach": "one flex bar with two segments; split ratio driven by keyframed spring values; box-shadow glows; final segment opacity fade",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Shared-boundary tug of war bar",
+      "technique_tags": ["elastic-bounce", "glow-pulse"],
+      "t_start": 1.0, "t_end": 5.3,
+      "what": "A single bar is split between two colours; their shared boundary moves back and forth in springy pushes before one colour floods the whole bar.",
+      "why_it_works": "One boundary makes the zero-sum battle obvious, and the back-and-forth builds suspense before the result.",
+      "sequence": ["both segments appear", "side A pushes", "side B shoves back", "side A pushes again", "side A floods the bar"],
+      "timing_easing": "~0.4 s per push with overshoot, ~0.8 s holds (est. + measured holds)",
+      "requirements": "two options, two colours",
+      "suitable_for": "polls, versus, market share, debates",
+      "unsuitable_for": "more than two options",
+      "variations": "percent counters at each end; spark at the boundary on each collision",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple, readable and well-timed; labels too small",
+  "notable": false
+}

@@ -1,0 +1,80 @@
+{
+  "code": "oobdnlwa",
+  "title": "Dynamic Gold Text Transition with Reversal Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 8 frames (0.10–2.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one short bold word slot whip-slides in, then swaps to a second word slot",
+    "purpose": "punchy two-beat title swap for a hook or a stinger",
+    "audience": "social viewers, gaming/sports-style edits",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred line, upper-middle; nothing else on screen",
+    "palette_note": "pure black ground; saturated yellow type with an orange-gold outer glow",
+    "lighting": "glow halo on the type only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "one word slot at a time"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed grotesk, all caps (Impact/Anton-like, est.)",
+    "weights_scale": "single black weight, ~10% W cap height",
+    "placement": "centred horizontally, upper third",
+    "line_breaks": "one line, 1–2 words",
+    "kinetic": ["slide-in", "swap-replace"],
+    "readability": "high; second word holds ~1 s"
+  },
+  "motion": {
+    "summary": "The first word whips in from the right with heavy horizontal motion blur and snaps to centre. Around 0.8 s the move runs in reverse direction and the second word lands in the same spot, then holds.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance"],
+    "easing": "fast ease-out, hard deceleration into place, no overshoot (est.)",
+    "timing": "word 1 in 0.0–0.35 s; swap 0.75–1.0 s (strip peak ~0.88 s); hold 1.03–2.03 s (measured holds)",
+    "principles": "none of overshoot or follow-through; pure speed contrast between blur and rest",
+    "relationships": "both words share one anchor point; the swap reverses the entry vector"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 0.8, "type": "whip-pan", "duration": 0.2, "basis": "estimated", "note": "text-only whip with blur, reversed direction, swaps the word"}],
+    "rhythm": "two fast hits, then a long hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [{"t": 0.3, "role": "hook", "what": "first word lands"}, {"t": 1.0, "role": "emphasis", "what": "second word replaces it and holds"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) position keyframes with directional/motion blur, glow effect, time-reversed copy of the entry for the swap",
+    "remotion_approach": "interpolate translateX with a steep ease-out; CSS filter blur scaled by velocity; text-shadow glow; second word reuses the same animation reversed",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Reversed whip swap on a shared anchor",
+      "technique_tags": ["trail-motion-blur", "swap-replace"],
+      "t_start": 0.0, "t_end": 1.03,
+      "what": "A word whips in sideways with motion blur and stops dead; the same move played in the opposite direction carries it out and brings the next word into the same position.",
+      "why_it_works": "Blur sells speed in two frames, and reusing one anchor makes the swap feel like a single object changing its mind rather than two separate titles.",
+      "sequence": ["word streaks in from one edge with blur", "hard stop at centre", "short rest", "reverse-direction whip swaps in word 2"],
+      "timing_easing": "each whip ~0.25 s, steep ease-out, rest ~0.4 s between (est.)",
+      "requirements": "short, heavy words; glow optional",
+      "suitable_for": "stingers, two-word hooks, before/after words",
+      "unsuitable_for": "long lines or calm brands",
+      "variations": "vertical whip; three-word chain alternating directions; blur colour-split",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean and fast but the yellow glow on Impact-style type reads dated; one trick only",
+  "notable": false
+}

@@ -1,0 +1,102 @@
+{
+  "code": "dwo5v9by",
+  "title": "1-to-3 Flowchart Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a ringed hub opens, then the camera travels along curved connectors to three labelled nodes and pulls back to the full map",
+    "purpose": "one main idea branching into three sub-points",
+    "audience": "explainer and education creators",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "circular hub right; three rounded nodes stacked on the left, joined by a single trunk that splits into curves",
+    "palette_note": "black ground with dark woven texture; violet concentric rings with lilac centre; orange title, white labels; white hairline connectors",
+    "lighting": "inner glow on nodes and rings",
+    "depth": "flat-2d",
+    "texture": "woven fabric ground",
+    "hierarchy": "hub title > node labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded sans for title; caps sans for labels (est.)",
+    "weights_scale": "title bold ~8% H in close-up; labels caps ~4% H",
+    "placement": "centred in hub and nodes",
+    "line_breaks": "title + subline; labels one line",
+    "kinetic": ["blur-in", "scale-pop"],
+    "readability": "high in close shots"
+  },
+  "motion": {
+    "summary": "Concentric rings ripple out from a point and the title fades up inside. The camera then follows the trunk line left to the middle node, rides the curves up and down to the other nodes (each blurring into focus), and finally pulls back to frame the hub and all branches.",
+    "techniques": ["scale-burst", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "ease-in-out camera legs; stepped on alternate frames (est.)",
+    "timing": "rings 0.4–2.4 s; to MID 3.4–4.7 s; to UP 4.7–6.3 s; to DOWN 6.6–8.0 s; pull-back 8.3–9.6 s; hold to 12.0 s (from strip)",
+    "principles": "overlap: each line draws as the camera travels",
+    "relationships": "camera rides the connector path; nodes are revealed by the camera's arrival"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 6.6, "type": "whip-pan", "duration": 0.4, "basis": "estimated", "note": "fast move up-to-down reads as a cut"},
+      {"t": 8.8, "type": "other:pull-back-reveal", "duration": 1.0, "basis": "estimated"}
+    ],
+    "rhythm": "slow hub open, 1.5 s per node, wide hold"
+  },
+  "camera_3d": {"moves": ["follow", "pan", "pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 2.37, "role": "setup", "what": "title in hub"},
+      {"t": 4.73, "role": "explanation", "what": "first node"},
+      {"t": 9.57, "role": "payoff", "what": "whole map"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer rings with scale keys, trim-path connectors, 2D camera null, posterize time",
+    "remotion_approach": "rings as stacked circles with staggered spring scale; scene container transform keyframed between node focus points",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Concentric ripple hub that opens to hold a title",
+      "technique_tags": ["scale-burst", "stagger-cascade"],
+      "t_start": 0.4, "t_end": 2.4,
+      "what": "A dot expands into several concentric rings that grow outward with slight offsets, and the title fades up in the centre once the rings settle.",
+      "why_it_works": "Rings read as a signal or source, a natural root for a diagram; the stagger gives depth without 3D.",
+      "sequence": ["dot appears", "rings scale out one after another", "inner disc lightens", "title + subline fade in"],
+      "timing_easing": "~2 s total, ease-out with small stagger (est.)",
+      "requirements": "short title",
+      "suitable_for": "diagram roots, topic hubs, badges",
+      "unsuitable_for": "long titles",
+      "variations": "rings pulse once on each branch arrival",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Camera rides connectors to each node, then reveals the whole map",
+      "technique_tags": ["other:camera-follow-path", "path-draw-stroke"],
+      "t_start": 3.4, "t_end": 9.6,
+      "what": "Close framing follows each drawn line to the next node; a final pull-back shows the hub and all branches together.",
+      "why_it_works": "Readable close-ups for each item, then an overview that ties them together.",
+      "sequence": ["follow trunk to middle node", "curve up to top node", "swing down to bottom node", "pull back to the full map"],
+      "timing_easing": "~1.3–1.6 s per leg, ease-in-out (est.)",
+      "requirements": "small tree, 3–5 nodes",
+      "suitable_for": "topic breakdowns, agendas",
+      "unsuitable_for": "dense charts",
+      "variations": "same with 3D tilt; reverse order",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "good structure, but glowy violet styling and fabric texture are stock; the 12 s pace drags",
+  "notable": false
+}

@@ -1,0 +1,110 @@
+{
+  "code": "qmunr0u8",
+  "title": "0X100x Style Minimalist Orbit Logo Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.57 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dot travels an orbit ring, labelling four compass points in tight close-ups, then the view pulls out to show all four around a central ring logo",
+    "purpose": "logo reveal that names four brand pillars or features on the way",
+    "audience": "brand and product audiences",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "list-reveal", "feature-showcase"],
+    "tone": ["minimal-editorial", "techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; early shots are extreme close-ups on the orbiting dot with the logo ring huge and defocused behind; final wide shows a centred orbit with four labels at N/E/S/W",
+    "palette_note": "pure black; thin white orbit and dots; logo ring in grey-to-moss-green gradient with a dark green core; white light type",
+    "lighting": "soft green glow on the logo ring",
+    "depth": "layered-2.5d",
+    "texture": "heavy depth-of-field blur on background ring in close-ups",
+    "hierarchy": "current label > orbit dot > blurred logo; wide: logo > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans regular (est.)",
+    "weights_scale": "labels ~5% W in close-ups, ~2% W in the wide; index digit set as a subscript",
+    "placement": "beside each compass point on the orbit",
+    "line_breaks": "one word + index digit",
+    "kinetic": ["blur-in", "other:baseline-settle"],
+    "readability": "high in close-ups; tiny in the final wide"
+  },
+  "motion": {
+    "summary": "A tight frame follows a white dot as it draws the orbit arc; each time it hits a quarter point a label settles beside it, and the frame jumps to the next quarter. After the fourth, the view pulls out to reveal the whole ring, then the centre logo flips edge-on and back.",
+    "techniques": ["path-draw-stroke", "orbit-rotation", "card-flip"],
+    "easing": "arc draws ease-in-out per quarter; pull-out ease-out; flip ease-in-out (est.)",
+    "timing": "Q1 0.1–1.7 s; jump ~2.2 s; Q2 2.2–3.0; jump ~3.4; Q3 3.4–4.0; jump ~4.3; Q4 4.3–4.6; pull-out ~5.0–5.3 s; hold 5.3–6.43 (measured); logo flip ~6.8–7.4 s; hold 7.67–8.27 (measured); diff spikes at jumps measured on strip, rest estimated",
+    "principles": "anticipation: blurred logo is visible from frame one before being revealed; follow-through: labels settle after the dot passes",
+    "relationships": "frame is locked to the dot (follow cam); logo ring sits at a different depth, so it blurs in close-ups"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "other:snap-reframe", "duration": 0.1, "basis": "estimated", "note": "snap reframe to next quarter (strip spike)"},
+      {"t": 3.4, "type": "other:snap-reframe", "duration": 0.1, "basis": "estimated"},
+      {"t": 4.3, "type": "other:snap-reframe", "duration": 0.1, "basis": "estimated"},
+      {"t": 5.0, "type": "zoom-through", "duration": 0.3, "basis": "estimated", "note": "pull out to the wide"}
+    ],
+    "rhythm": "four snapped close-up beats with shrinking gaps (~1.2 s down to ~0.5 s), then a wide reveal and a flip"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out", "rack-focus"],
+    "perspective": "2.5D with depth-of-field",
+    "parallax": "foreground orbit vs blurred background logo",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "geometric-shapes", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "reveal", "payoff"],
+    "beats": [
+      {"t": 1.13, "role": "setup", "what": "label 1"},
+      {"t": 3.4, "role": "explanation", "what": "label 3"},
+      {"t": 5.27, "role": "reveal", "what": "wide: logo framed by all four labels"},
+      {"t": 7.4, "role": "payoff", "what": "logo flip settles"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D camera with DOF, circle stroke with trim paths, dot on path, labels on null positions, 3D Y-rotation on logo",
+    "remotion_approach": "SVG ring with stroke-dashoffset; parent transform scale/translate to frame the dot; background logo with CSS blur keyed to zoom; rotateY flip",
+    "assets_needed": "logo mark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Close-up follow round an orbit, then pull out to the whole system",
+      "technique_tags": ["path-draw-stroke", "rack-focus"],
+      "t_start": 0.1, "t_end": 5.3,
+      "what": "Each item is introduced in an extreme close-up where a dot traces part of a ring and a label lands beside it; the frame snaps to each quarter in turn, with the central mark blurred behind. A final pull-out shows all items around the now-sharp centre.",
+      "why_it_works": "Withholding the wide shot makes the logo a reveal, and each label gets full-screen attention before becoming part of one diagram.",
+      "sequence": ["tight on dot, arc draws", "label 1 settles", "snap to next quarter", "repeat for 4 items, gaps shorter each time", "pull out: ring + labels + sharp logo"],
+      "timing_easing": "~1.2 s first quarter shrinking to ~0.5 s; pull-out ~0.3 s ease-out (est.)",
+      "requirements": "central mark, 3–6 short labels",
+      "suitable_for": "logo + pillars, product features, ecosystem maps",
+      "unsuitable_for": "long labels; more than ~6 items",
+      "variations": "continuous follow without snaps; spokes draw on the pull-out",
+      "basis": "estimated"
+    },
+    {
+      "family": "LOGO",
+      "name": "Edge-on flip as a closing accent",
+      "technique_tags": ["card-flip"],
+      "t_start": 6.8, "t_end": 7.4,
+      "what": "Once everything is in place, the centre mark rotates on Y to a thin sliver and back to face-on.",
+      "why_it_works": "A small final move keeps the end frame from feeling frozen.",
+      "sequence": ["logo face-on", "rotates to edge", "returns face-on"],
+      "timing_easing": "~0.6 s, ease-in-out (est.)",
+      "requirements": "flat logo",
+      "suitable_for": "end cards",
+      "unsuitable_for": "logos that read badly mirrored",
+      "variations": "flip reveals a second face (tagline)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the withheld-wide structure with depth blur is a smart, reusable idea; execution is plain and the final labels are too small",
+  "notable": true
+}

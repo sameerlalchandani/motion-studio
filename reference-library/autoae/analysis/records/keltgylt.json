@@ -1,0 +1,73 @@
+{
+  "code": "keltgylt",
+  "title": "Modern Cartoon-Style Text Bars",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame footage that shrinks into a card with a stack of chunky colour text bars beneath",
+    "purpose": "title/caption block under a clip: headline, three tags, subline",
+    "audience": "creator and social viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["title-card", "lower-third"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "card centred upper half ~50% W; three rows of bars stacked below: wide magenta bar, three cyan chips, wide yellow bar",
+    "palette_note": "dark grey ground; magenta, cyan and yellow bars with thick dark outlines; yellow/magenta type in alternate bars",
+    "lighting": "flat, offset dark outlines give a cartoon print look",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "footage > headline bar > tag chips > subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded heavy sans with outline (est.)",
+    "weights_scale": "headline ~4% H; chips ~3% H",
+    "placement": "centred in bars",
+    "line_breaks": "one line per bar",
+    "kinetic": ["highlight-box", "scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The full-frame clip scales down into a bordered card with a blur on the move. The headline bar pops up under it, then the chip row and the subline bar follow in quick succession.",
+    "techniques": ["stagger-cascade", "scale-burst", "trail-motion-blur"],
+    "easing": "ease-in-out shrink; bars pop with small overshoot (est.)",
+    "timing": "full-frame hold 0–0.7 s; shrink 0.7–1.4 s (flow peak ~1.0 s); bars 0.9–1.5 s; hold 1.53–4.0 s (measured)",
+    "principles": "overlap: first bar appears while the card is still shrinking",
+    "relationships": "bars stack beneath and share the card's centre line"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.8, "type": "element-carry-over", "duration": 0.6, "basis": "estimated", "note": "full-frame clip becomes the card; detector logs false cuts"}], "rhythm": "one move, long read hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation"], "beats": [{"t": 0.1, "role": "setup", "what": "clip full frame"}, {"t": 1.4, "role": "explanation", "what": "caption bars stack in"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) footage scale keyframe with motion blur, shape-layer bars with stroke, scale-pop stagger",
+    "remotion_approach": "Video in a div whose scale/borderRadius interpolate; bars as flex rows with spring scale and index delay; thick border + offset box-shadow",
+    "assets_needed": "one clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Clip shrinks to a card and a stack of colour caption bars pops in beneath",
+      "technique_tags": ["element-carry-over", "stagger-cascade", "highlight-box"],
+      "t_start": 0.7, "t_end": 1.5,
+      "what": "Full-frame footage scales down into a framed card, making room for a vertical stack of chunky outlined bars: a headline, a row of tag chips, and a subline.",
+      "why_it_works": "The clip stays visible while the info block reads like a cartoon label; each bar row is one idea.",
+      "sequence": ["footage full frame", "scale to ~50% with blur", "headline bar pops", "tag chips pop left to right", "subline bar pops"],
+      "timing_easing": "~0.8 s total; pops ~0.1 s apart (est.)",
+      "requirements": "one clip; 3 colours",
+      "suitable_for": "episode titles, recipe/product spec cards, tagged highlights",
+      "unsuitable_for": "minimal or premium pieces",
+      "variations": "bars on the side for landscape; tags count up",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "bold readable info block; loud palette and generic cartoon outline styling",
+  "notable": false
+}

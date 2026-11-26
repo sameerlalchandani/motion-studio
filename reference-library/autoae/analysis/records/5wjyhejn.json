@@ -1,0 +1,91 @@
+{
+  "code": "5wjyhejn",
+  "title": "Agent Launch Video Minimalist AI Agent Input",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an agent prompt box types a request and is sent; a field of dots bursts from the button and dissolves into a generated product-page image, with the prompt docked at the corner",
+    "purpose": "AI agent launch showing prompt to generated visual",
+    "audience": "e-commerce sellers, marketers, AI tool users",
+    "genre": ["saas-software-demo", "tech-ai-explainer"],
+    "use_case": ["app-demo", "product-hero"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; small centred input card; later a large image card right-of-centre with the input card docked bottom-left and the prompt text top-left",
+    "palette_note": "light grey ground, white input card with black send button; dot field in white with scattered coral and green dots; result image in warm sepia with an orange accent",
+    "lighting": "flat with soft card shadows",
+    "depth": "flat-2d",
+    "texture": "dot-grid field during the transition",
+    "hierarchy": "input card > dot burst > result card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "prompt ~1.3% W regular, very small",
+    "placement": "inside the card, later top-left",
+    "line_breaks": "2-line prompt",
+    "kinetic": ["typewriter"],
+    "readability": "low (tiny text in landscape)"
+  },
+  "motion": {
+    "summary": "A prompt types into a minimal input card and a cursor clicks Send. Dots spray outward from the button, multiplying until a dot grid covers the frame, then the grid dissolves into a generated image card while the input slides to a corner, ready for the next request.",
+    "techniques": ["cursor-click-sim", "particle-burst", "grid-tile-cascade"],
+    "easing": "dots spread with ease-out; result card settles with ease-out slide (est.)",
+    "timing": "typing 0.3–1.8 s, hold 1.37–2.17 s (measured); click ~1.9 s; dot spread 2.2–3.5 s (flow peak ~3.1 s); dissolve to image 3.5–4.2 s; card shift + docked input 4.6–5.8 s (flow peak ~5.3 s); hold 5.77–7.03 s (measured)",
+    "principles": "anticipation: cursor hovers over Send before the click; cause-effect: the burst originates at the clicked button",
+    "relationships": "dot field radiates from the send button"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "pixel-tile", "duration": 2.0, "basis": "estimated", "note": "dot grid spreads from the button and resolves into the result"}
+    ],
+    "rhythm": "slow typing, one transformation burst, calm result hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["search-bar", "ui-cards", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "prompt typed"},
+      {"t": 1.9, "role": "reveal", "what": "send clicked, dots burst"},
+      {"t": 4.2, "role": "payoff", "what": "generated image appears"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer input card, typewriter text, cursor layer, Card Dance or grid of dot shape layers with random colour and opacity, crossfade to image",
+    "remotion_approach": "canvas or SVG grid of dots revealed by distance from the button origin (delay = distance), random colour seed; crossfade into Img; input card spring to corner",
+    "assets_needed": "generated result image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Dot-grid bloom from the clicked button resolves into the result",
+      "technique_tags": ["particle-burst", "grid-tile-cascade", "cursor-click-sim"],
+      "t_start": 1.9, "t_end": 4.2,
+      "what": "Clicking send releases dots that spread in a radial wave from the button, filling the frame as a grid with a few coloured dots, which then fades into the generated output.",
+      "why_it_works": "Visualises 'processing' as something emanating from the user's action; the grid feels like pixels being computed.",
+      "sequence": ["cursor clicks send", "dots appear around the button", "wave spreads to fill frame", "coloured dots flicker", "grid dissolves to the output image"],
+      "timing_easing": "~1.3 s spread, ~0.7 s dissolve, ease-out (est.)",
+      "requirements": "dot grid generator, an output asset",
+      "suitable_for": "AI generation, rendering, build/compile moments",
+      "unsuitable_for": "analog or organic brands",
+      "variations": "dots arrange into the output's colours before resolving; grid in brand colours",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the radiating dot-grid transition is a good idea; UI text is tiny and the stock result photo is weak",
+  "notable": false
+}

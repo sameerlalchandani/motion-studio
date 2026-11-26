@@ -1,0 +1,102 @@
+{
+  "code": "ofwwug96",
+  "title": "Glass Disc Typography Reveal Floating Light Animation",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.47 s) + motion strip + 1 strip 2.2–3.4 s @12fps (19 frames)",
+  "content": {
+    "subject": "a glowing point rising on a wavy thread past edge-on lit glass discs, then splitting into four points that open a gradient-rimmed ring with a lens-warped name settling inside",
+    "purpose": "elegant name or system reveal: 'start here' leading to the product name in a ring",
+    "audience": "tech and creative-tool audiences",
+    "genre": ["logo-brand-ident", "abstract-experimental", "kinetic-typography"],
+    "use_case": ["logo-reveal", "title-card", "intro"],
+    "tone": ["premium-luxury", "techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; small caption top-centre, point and thread on the vertical centre line; ring centred with four white nodes at roughly 45° positions; name centred in the ring",
+    "palette_note": "pure black, thin white thread and white nodes; discs and ring rim graded orange-peach to violet-blue; white type",
+    "lighting": "discs and rim glow as if lit from within; soft bloom",
+    "depth": "true-3d",
+    "texture": "glass refraction on the text, soft bloom",
+    "hierarchy": "ring + name > nodes > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesque sans, light/regular (est.)",
+    "weights_scale": "caption ~2.5% W; name ~5% W",
+    "placement": "centred in the ring",
+    "line_breaks": "single line",
+    "kinetic": ["blur-in", "other:lens-refraction-settle"],
+    "readability": "high once settled (~3.2 s onward)"
+  },
+  "motion": {
+    "summary": "A glowing point travels up a wavy thread while thin glowing discs pass edge-on, as if the camera descends through a stack of glass plates; one disc fills the frame and clears. The point splits into four that spread to the corners of a square, a ring snaps in through them, and the name inside starts heavily barrel-warped and pink-tinted like it's seen through a thick lens, relaxing into clean white type as the ring widens and its gradient rim slowly rotates.",
+    "techniques": ["light-sweep", "scale-burst", "glow-pulse", "orbit-rotation", "continuous-loop"],
+    "easing": "split ease-out; ring growth and lens relaxation ease-out over ~0.6 s; rim rotation constant (strip measured)",
+    "timing": "point and thread 0.3–0.7 s; disc pass 0.7–1.9 s (flow peaks ~1.0, ~1.7 s); point alone ~2.2 s; split 2.27–2.47 s; ring appears 2.53 s; text warp relaxes 2.53–3.2 s (strip measured); slow rim rotation and node drift 3.3–5.5 s; hold 4.1–5.5 s (measured)",
+    "principles": "follow-through: the ring keeps rotating and the nodes keep orbiting after the text resolves",
+    "relationships": "the four split points become the ring's nodes, so the reveal grows out of the opening point"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.7, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "camera passes through a disc"},
+      {"t": 2.27, "type": "morph", "duration": 0.3, "basis": "measured", "note": "point splits into ring nodes"}
+    ],
+    "rhythm": "slow pull, quick split, gentle settle"
+  },
+  "camera_3d": {"moves": ["dolly-3d", "static"], "perspective": "3D: discs seen edge-on passing camera", "parallax": "discs at different depths", "lighting_materials": "emissive glass discs with orange-to-violet gradient"},
+  "graphics": ["gradient-blob", "geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 0.7, "role": "hook", "what": "'start here' caption with the rising point"},
+      {"t": 2.53, "role": "reveal", "what": "ring opens around the warped name"},
+      {"t": 4.1, "role": "ending", "what": "settled ring and name hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers for discs with camera move; CC Lens / Bulge on the text animated to zero; ring as stroked ellipse with gradient and Glow; nodes parented to a rotating null",
+    "remotion_approach": "R3F or CSS 3D for the disc pass; ring as SVG circle with conic-gradient mask rotating; text refraction via SVG feDisplacementMap with a radial map whose scale interpolates to 0; nodes on rotate() around centre",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Lens-warped word relaxes into focus inside a ring",
+      "technique_tags": ["other:lens-refraction-settle", "blur-in"],
+      "t_start": 2.53, "t_end": 3.2,
+      "what": "A word appears inside a ring as if seen through a thick convex lens: stretched at the edges, doubled and tinted. As the ring widens, the distortion drains away and the word becomes clean and white.",
+      "why_it_works": "It reads as the word 'coming into focus', a more physical reveal than a fade, and fits glass or optics aesthetics.",
+      "sequence": ["ring appears small", "text inside is barrel-warped and tinted", "ring widens", "distortion and tint fall to zero"],
+      "timing_easing": "~0.65 s ease-out (measured)",
+      "requirements": "a circular container; short word or name",
+      "suitable_for": "product names, logos, AI or optics brands",
+      "unsuitable_for": "long phrases",
+      "variations": "distortion follows a passing glass disc; chromatic split instead of tint",
+      "basis": "measured"
+    },
+    {
+      "family": "LOGO",
+      "name": "One point splits into the nodes of a ring",
+      "technique_tags": ["scale-burst", "orbit-rotation"],
+      "t_start": 2.2, "t_end": 2.6,
+      "what": "A single glowing point divides into four points that spread outward to the corners of a square, and a gradient ring appears through them.",
+      "why_it_works": "Continuity from the opening point to the final mark; the split feels like an idea expanding into a system.",
+      "sequence": ["single point", "splits into four, spreading out", "ring appears through the four nodes", "nodes keep slowly orbiting"],
+      "timing_easing": "~0.3 s ease-out (measured)",
+      "requirements": "a circular final mark",
+      "suitable_for": "system or platform names, network themes",
+      "unsuitable_for": "angular, non-circular brands",
+      "variations": "six nodes; nodes connect with lines into a polygon",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "restrained palette, physical lens and glass effects, clean continuity from point to ring; a bit sparse and the disc pass is hard to read",
+  "notable": true
+}

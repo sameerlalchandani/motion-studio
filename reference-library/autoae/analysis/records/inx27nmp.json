@@ -1,0 +1,73 @@
+{
+  "code": "inx27nmp",
+  "title": "Layered Reveal of a Social Media Profile Intro",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a centred profile card builds line by line: tagline, avatar, name, then two stat/handle rows with icons",
+    "purpose": "creator channel intro or follow card",
+    "audience": "YouTube / social creators",
+    "genre": ["social-creator", "personal-intro-portfolio"],
+    "use_case": ["intro", "outro-cta", "social-post"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; single centred column: small tagline top, avatar circle, name, then two icon+text rows",
+    "palette_note": "deep violet-to-black diagonal gradient with faint streaks; navy avatar; white type; pink/red accent on social icons",
+    "lighting": "soft diagonal light streak in the gradient",
+    "depth": "flat-2d",
+    "texture": "faint curved streaks",
+    "hierarchy": "avatar > name > stat rows > tagline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans, semibold (est.)",
+    "weights_scale": "small: tagline ~1% W, name ~1.2% W, rows ~1.5% W (lots of empty space)",
+    "placement": "centred column, rows left-aligned to their icons",
+    "line_breaks": "one line per element",
+    "kinetic": ["word-by-word", "blur-in", "slide-in"],
+    "readability": "low in landscape; type is tiny for the frame"
+  },
+  "motion": {
+    "summary": "The avatar pops from a tiny dot to full size, the tagline writes in word by word above it, and the name blurs in below. Two icon rows then slide in from the right with their icons popping, and the card holds.",
+    "techniques": ["stagger-cascade", "scale-burst", "ease-out-entrance"],
+    "easing": "quick scale-pop on avatar; ease-out slides on rows (est.)",
+    "timing": "avatar dot ~0.5 s, full ~0.9 s; tagline 0.9–1.5 s; name blur-in 1.5–2.0 s; rows slide in 2.2–2.9 s (flow peak ~2.5 s); hold 2.9–7.7 s (measured)",
+    "principles": "overlap: tagline and avatar animate together; rows enter one after the other",
+    "relationships": "all elements share one centre axis; rows arrive horizontally against the vertical build"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "small staggered build over 3 s, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "icons", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "cta"], "beats": [{"t": 0.9, "role": "setup", "what": "avatar + tagline"}, {"t": 2.9, "role": "cta", "what": "follower count and handle rows"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) text animators (word opacity, blur), scale keyframes on avatar, position slides on row precomps",
+    "remotion_approach": "flex column; each child wrapped in a Sequence with offset; spring scale for avatar; words mapped with per-index opacity; rows translateX 40px→0",
+    "assets_needed": "avatar, social icons",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Profile card assembled top-down then rows slide in sideways",
+      "technique_tags": ["stagger-cascade", "scale-burst"],
+      "t_start": 0.5, "t_end": 2.9,
+      "what": "A creator card builds as a vertical stack (avatar pops, tagline writes, name blurs in) and then the stat rows arrive horizontally from the right.",
+      "why_it_works": "Changing direction for the last group marks it as a separate chunk (the stats/CTA) without dividers.",
+      "sequence": ["avatar pops from a dot", "tagline word by word above", "name blurs in below", "row 1 slides in from right", "row 2 follows ~0.2 s later"],
+      "timing_easing": "~2.4 s total build, ease-out (est.)",
+      "requirements": "avatar, name, 2 stat/handle rows",
+      "suitable_for": "channel intros, end-screen follow cards",
+      "unsuitable_for": "long bios",
+      "variations": "rows count up their numbers; card sits on a glass panel",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy stagger, but tiny type in a huge empty frame and an unremarkable gradient",
+  "notable": false
+}

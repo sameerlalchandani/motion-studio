@@ -1,0 +1,1179 @@
+[
+ {
+  "video": "video_001",
+  "id": "FX-SHEEN-SWEEP",
+  "name": "Specular sheen sweeps across a surface or text",
+  "time_range": "2.50-2.57, 10.13-10.33, 11.67-11.83, 109.7-110.3, 112.2-112.3",
+  "description": "A soft diagonal white band crosses screens, badges and text from left to right to mark 'this is the thing'. Used several times per scene.",
+  "sequence": [
+   "band enters left edge",
+   "crosses in 4-6 frames",
+   "exits right"
+  ],
+  "duration_s": 0.17,
+  "easing": "linear",
+  "visual_requirements": "Mask equal to the object's alpha.",
+  "reproduction": "Remotion: overlay div with linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.55) 50%, transparent 60%), backgroundSize 300%, backgroundPositionX interpolate 100% to -100% over 5 frames, mix-blend-mode: screen, CSS mask = the object image.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "FX-MAGNIFIER-LOUPE",
+  "name": "Magnifier loupe grows from a point to show magnified detail",
+  "time_range": "19.73-19.87",
+  "description": "A circular lens with a light rim opens on the die and shows the transistor structure at higher magnification. It stays as the camera keeps pushing.",
+  "sequence": [
+   "f592: small circle",
+   "f594: half size",
+   "f596: full size"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-out",
+  "visual_requirements": "High-res detail texture. Rim about 3 px #D9D9D9 (est.). Diameter about 260 px (est.).",
+  "reproduction": "Remotion: div with border-radius 50%, overflow hidden, holding the detail image at 3x. Diameter = interpolate(f,[0,4],[0,260],{easing:Easing.out(Easing.cubic)}). Inner image counter-positioned so the detail is centred.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "FX-FOCUS-DIM",
+  "name": "Focus dim: non-active parts drop to low opacity",
+  "time_range": "34.1-34.5, 37.6-66, 95.13-95.20",
+  "description": "Everything except the part being talked about dims to about 30-40%: tokens of the header, score blocks, UI rows, inactive cards. It is the stage-side version of the caption's grey-out.",
+  "sequence": [
+   "f2854: multi-core block full",
+   "f2856: dimmed"
+  ],
+  "duration_s": 0.07,
+  "easing": "linear, 2-3 frames",
+  "visual_requirements": "none",
+  "reproduction": "Remotion: opacity interpolate over 3 frames, 1 to 0.35, on non-focus siblings.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "FX-GLITCH-SLICE",
+  "name": "Horizontal slice-displacement glitch transition",
+  "time_range": "12.87-13.03",
+  "description": "The whole frame, caption included, breaks into horizontal bands that shift and smear sideways for ~5 frames; elements being removed (labels) drop out during the glitch and the next state resolves clean.",
+  "sequence": [
+   "f383: first bands",
+   "f385-f386: heaviest smear incl. caption",
+   "f387: mostly resolved",
+   "f388: clean, caption cleared"
+  ],
+  "duration_s": 0.17,
+  "easing": "random per band, peak at the middle",
+  "visual_requirements": "Full-frame snapshot to slice.",
+  "reproduction": "Remotion: render the scene N times in clipped horizontal strips (clip-path inset) with random translateX per strip seeded by frame; add a stretched duplicate for smear.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "FX-PARTICLE-STREAM",
+  "name": "Dotted glowing particle trail transfers a property between objects",
+  "time_range": "48.2-48.45",
+  "description": "A dotted gold trail flows from the modern keyboard into the old keyboard, which then takes on the gold zone colouring.",
+  "sequence": [
+   "f1446: trail starts at the source",
+   "f1452: reaches the target",
+   "f1454: target tinted gold"
+  ],
+  "duration_s": 0.25,
+  "easing": "linear flow (est.)",
+  "visual_requirements": "Small glowing dots in zone gold.",
+  "reproduction": "Remotion: N dots along an SVG path, offset = (frame*speed + i*gap) % length, with opacity tail.",
+  "measurements": {
+   "colors": [
+    "#F6B43D"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "FX-XRAY-CUTAWAY",
+  "name": "Occluding object turns into a translucent outline to reveal what it hides",
+  "time_range": "63.63-64.3",
+  "description": "(Existing ID; video_002 variant, measured here.) The thumb covering the key switches in one frame to a glass-like translucent outline so the key under it is visible, holds ~0.67 s, then switches back in one frame.",
+  "sequence": [
+   "f1908: opaque",
+   "f1909: outline",
+   "f1928: outline",
+   "f1929: opaque"
+  ],
+  "duration_s": 0.67,
+  "easing": "step",
+  "visual_requirements": "Second version of the finger asset: outline stroke + 15% fill.",
+  "reproduction": "Remotion: swap <Img> sources (or opacity 1 -> 0.15 with a stroke overlay) on exact frames.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "FX-REVEAL-BAND",
+  "name": "Hidden structure visible only inside a sweeping band",
+  "time_range": "17.73-18.5",
+  "description": "A soft bright vertical band wipes across a surface; the hidden structure (wire lattice) is drawn only inside the band, so it reads as 'there but invisible'.",
+  "sequence": [
+   "f1064: band enters left edge",
+   "f1080: centred-left on 'grid'",
+   "f1110: exits right, surface plain again"
+  ],
+  "duration_s": 0.77,
+  "easing": "ease-in-out",
+  "visual_requirements": "lattice texture layer + gradient mask",
+  "reproduction": "Remotion: lattice layer with CSS mask-image linear-gradient whose position is interpolated across width",
+  "measurements": {
+   "size_px": "band ~0.35 W wide (est.)"
+  },
+  "basis": "measured (timing)"
+ },
+ {
+  "video": "video_003",
+  "id": "FX-SCAN-LINE",
+  "name": "Raster scan line sweeping a matrix",
+  "time_range": "28.0-30.1, 45-47.5",
+  "description": "A thin bright horizontal line moves down a dense matrix of values at constant speed, visualising repeated polling.",
+  "sequence": [
+   "line enters at top of matrix",
+   "linear descent",
+   "repeats"
+  ],
+  "duration_s": 1.0,
+  "easing": "linear",
+  "visual_requirements": "1-2 px white line with soft glow",
+  "reproduction": "absolutely positioned line, translateY = (frame % N)/N * h",
+  "measurements": {},
+  "basis": "measured (motion), estimated (period)"
+ },
+ {
+  "video": "video_003",
+  "id": "FX-XRAY-CUTAWAY",
+  "name": "Object turns translucent to show what's inside",
+  "time_range": "31.7-34.0",
+  "description": "A rendered object fades to a translucent shell, revealing labelled particles inside (Na+, Cl- ions), then returns to solid.",
+  "sequence": [
+   "solid",
+   "skin opacity drops, ions fade in",
+   "ions drift",
+   "reverse"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "solid + shell versions of the object, particle sprites",
+  "reproduction": "cross-fade two layers; particles with slow noise drift",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_004",
+  "id": "FX-CONFETTI-BURST",
+  "name": "Confetti burst closer (existing ID, video_005)",
+  "time_range": "46.00-46.60",
+  "description": "Multicolour paper confetti bursts upward and outward in the sky area on the final word and is still expanding at the last frame. It celebrates the gag rather than the data.",
+  "sequence": [
+   "f2760: small cluster",
+   "f2772: wide cloud",
+   "f2796: drifting, last frame"
+  ],
+  "duration_s": 0.6,
+  "easing": "ease-out spread (est.)",
+  "visual_requirements": "particle sprites in 6-8 saturated colours",
+  "reproduction": "Remotion: seeded random particles, velocity decays exponentially, gravity small, rotation per particle",
+  "measurements": {
+   "size_px": "cloud ~400 px wide at f2772 (est.)",
+   "colors": [
+    "multicolour"
+   ],
+   "position": "upper half, x 0.3-0.9 W"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_005",
+  "id": "FX-CONFETTI-BURST",
+  "name": "Confetti burst on the CTA keyword",
+  "time_range": "72.87-75.23",
+  "description": "Multicolour paper confetti explodes upward from a point at mid-stage as the CTA keyword is typed, then tumbles down over the rest of the frame.",
+  "sequence": [
+   "f4372: small cluster at ~0.38 H",
+   "~0.15 s: cluster expands upward",
+   "falls and tumbles over 2+ s"
+  ],
+  "duration_s": 2.4,
+  "easing": "ballistic (fast out, gravity)",
+  "visual_requirements": "Particle system, flat quads in red/orange/green/yellow/blue with 3D tumble",
+  "reproduction": "Remotion: N particles with seeded velocity, y += vy*t + 0.5*g*t^2, rotateX/Y over time",
+  "measurements": {
+   "size_px": "pieces ~20-40 px",
+   "colors": [
+    "mixed brights"
+   ],
+   "position": "origin ~0.38 H centre-left"
+  },
+  "basis": "measured (start), estimated (physics)"
+ },
+ {
+  "video": "video_006",
+  "id": "FX-OBSERVE-RETICLE",
+  "name": "Observation reticle: scan line + viewfinder brackets lock-on",
+  "time_range": "3.7, 34, 47.7, 55.4, 112.25, 125, 128",
+  "description": "'Looking' is always drawn as a camera viewfinder: four corner brackets appear wide and shrink onto a target, sometimes preceded by a white horizontal scan line sweeping the grid, and followed by a verdict (green check, red X, or the state collapsing). The scan line itself is the existing FX-SCAN-LINE; the new part is the bracket lock-on plus verdict.",
+  "sequence": [
+   "scan line sweeps (112.25-112.65)",
+   "brackets appear wide",
+   "shrink onto target in ~6 native frames",
+   "verdict icon"
+  ],
+  "duration_s": 0.4,
+  "easing": "ease-out",
+  "visual_requirements": "4 L-shaped white strokes ~3 px; thin white line with glow",
+  "reproduction": "SVG corner brackets whose rect interpolates from wide to target bbox with spring({damping: 20, stiffness: 200}); line = div translateY.",
+  "measurements": {
+   "colors": [
+    "#FFFFFF strokes"
+   ],
+   "size_px": "stroke ~3 px (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "FX-RIPPLE-SPREAD",
+  "name": "Beam + radial ripple / colour wash spreads across a grid",
+  "time_range": "1.67-2.0, 41.0-42.0, 54.3-55.0, 73.5",
+  "description": "A state spreads over the field as light: a beam hits the floor and a ring expands, lighting tiles; or a colour band (magenta, gold) travels across the grid.",
+  "sequence": [
+   "f100 beam",
+   "f102 contact disc",
+   "f118 ring passes frame edge, floor lit",
+   "rings keep pulsing"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out",
+  "visual_requirements": "emissive grid, additive glow",
+  "reproduction": "Per-instance colour = lerp(grey, magenta, smoothstep(r - radius(t))) with radius eased out; extra ring = scaled ellipse stroke fading.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "FX-ALL-FLASH-DECAY",
+  "name": "Every item flashes white then decays",
+  "time_range": "8.633-8.9",
+  "description": "On 'every answer' all 1000 tiles go white in one frame and fade back to grey over ~16 native frames.",
+  "sequence": [
+   "f518 white",
+   "f534 grey"
+  ],
+  "duration_s": 0.27,
+  "easing": "instant on, ease-out decay",
+  "visual_requirements": "none",
+  "reproduction": "Brightness = 1 - Easing.out(Easing.quad)(t/0.27).",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_007",
+  "id": "FX-PIXEL-RESOLVE",
+  "name": "Pixel/mosaic block resolve from dark to image",
+  "time_range": "3.80-3.97, 20.00-20.23",
+  "description": "A dark card fills with a coarse block grid; blocks lighten and refine until the real frame appears. Used to say 'this is being generated'. Reused on the end-card thumbnails.",
+  "sequence": [
+   "f228: dark card, faint block grid",
+   "f231-f233: blocks pick up colour",
+   "f234-f236: large blocks snap to image regions",
+   "f238: clean image"
+  ],
+  "duration_s": 0.17,
+  "easing": "stepped (block size halves every ~2-3 frames, est.)",
+  "visual_requirements": "the target frame; black card",
+  "reproduction": "Remotion: render target into canvas, downsample to blockSize = [64,32,16,8,1][step], nearest-neighbour upscale; reveal random blocks per step; ~10 frames at 60 fps",
+  "measurements": {
+   "size_px": "inline card ~240x420 at 3.9 s (est.)"
+  },
+  "basis": "measured (timing), estimated (block sizes)"
+ },
+ {
+  "video": "video_008",
+  "id": "FX-PIXEL-RESOLVE",
+  "name": "Media resolves out of a dot-matrix / pixel mosaic",
+  "time_range": "4.17-4.37, 20.10-20.40",
+  "description": "A video card first shows a dim grid of dots (LED-matrix look), coloured blocks fill in coarse-to-fine, then the real frame appears. Reads as 'rendering'.",
+  "sequence": [
+   "f125: dark dot grid",
+   "f127-f129: coloured mosaic blocks",
+   "f131: full-res frame"
+  ],
+  "duration_s": 0.23,
+  "easing": "stepwise coarse-to-fine (est.)",
+  "visual_requirements": "the target clip; a dot-mask shader or stepped pixelate",
+  "reproduction": "Remotion: render the clip through a pixelate shader with cell size stepping 48->24->12->6->1 px over 7 frames, multiplied by a circular dot mask that fades out; stagger multiple cards by 3 frames",
+  "measurements": {
+   "duration_frames": "7-8 per card (measured)",
+   "stagger": "~3 frames between cards (measured)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_009",
+  "id": "FX-PIXEL-RESOLVE",
+  "name": "Generated media resolves from an orange dot matrix",
+  "time_range": "3.717-3.90; 19.90-20.15",
+  "description": "A placeholder card shows a fine orange dot grid; halftone dot silhouettes of the final image appear, then random rectangular pixel blocks swap to the real full-colour frame until nothing of the grid remains. The underlying media is already playing while it resolves.",
+  "sequence": [
+   "f223: empty card, orange dot grid",
+   "f225-f227: halftone silhouettes in dots",
+   "f228-f233: random blocks reveal real image",
+   "f234: fully resolved"
+  ],
+  "duration_s": 0.18,
+  "easing": "stepped / random order",
+  "visual_requirements": "Final media + a dot-grid pattern in brand orange",
+  "reproduction": "Remotion: canvas or CSS mask of an N x M block grid with per-block random reveal frame; under it a halftone version (radial-gradient dots sized by luma) over a flat dot grid",
+  "measurements": {
+   "colors": [
+    "orange dot grid on dark brown ~#2A1A12 (est.)"
+   ]
+  },
+  "basis": "measured",
+  "status": "reused (first seen video_007); measurements for video_009"
+ },
+ {
+  "video": "video_011",
+  "id": "FX-RIPPLE-SPREAD",
+  "name": "Radial colour spread across a grid (reused from video_006), here as fail/pass status: ragged red flood then clean green wave",
+  "time_range": "18.45-21.90",
+  "description": "Existing FX-RIPPLE-SPREAD used as a status diagram. Variant 1 (fail): a ragged red blob grows tile by tile from the hero tile with x marks, distance threshold plus per-tile noise. Variant 2 (pass): a clean elliptical green wavefront with check marks. Each tint then decays back to neutral grey over ~1 s.",
+  "sequence": [
+   "18.45: first red tiles around hero",
+   "19.3: red peak (52% of wall pixels red)",
+   "19.3-20.1: red desaturates",
+   "20.07 (f602): first green at hero",
+   "20.85: green covers wall",
+   "20.9-21.9: green fades to grey"
+  ],
+  "duration_s": 0.85,
+  "easing": "near-linear radius growth (est.)",
+  "visual_requirements": "Multiply-style colour overlay per tile; glyph overlay (x / check) on a subset of tiles",
+  "reproduction": "Remotion: per tile compute d = distance to origin (elliptical: dx/W + dy/H); red: tile on when d + noise(tileId)*0.3 < progress; green: tile on when d < progress (no noise). Tint via mix-blend-mode: multiply with #C44A5A / #4F9A63 at ~60% then fade opacity.",
+  "measurements": {
+   "size_px": "full wall 28-100% H",
+   "colors": [
+    "red wall median #331517, text #AC8689",
+    "green wall median #162314, text #96AA95"
+   ],
+   "position": "origin = hero tile at centre"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_012",
+  "id": "FX-SHATTER-ISOLATE",
+  "name": "Surroundings shatter away to isolate the hero",
+  "time_range": "27.23-27.8",
+  "description": "On 'broke', hairline fracture rectangles flash over the chassis, then everything except the hero chip breaks into angular shards that rotate and fall outward with blur and fade, leaving the chip alone on black.",
+  "sequence": [
+   "f817-820 fracture guides",
+   "f821 shards separate",
+   "f834 black around chip"
+  ],
+  "duration_s": 0.47,
+  "easing": "ease-in (gravity)",
+  "visual_requirements": "background layer split into Voronoi/rect shards; hero on its own layer",
+  "reproduction": "pre-cut shard polygons; per-shard random rotation and outward + down velocity, opacity to 0, motion blur",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_012",
+  "id": "FX-READ-BEAM-HIGHLIGHT",
+  "name": "Reader beam then line-by-line highlight",
+  "time_range": "44.8-46.2",
+  "description": "A thin comet beam in the reader's legend colour (green GPU) travels from the reader to the shared document; on arrival the document's lines highlight in that colour one by one. Shows access without copying.",
+  "sequence": [
+   "f1344 beam leaves GPU",
+   "f1362 hits document",
+   "f1365+ line highlights ~2-3 f each"
+  ],
+  "duration_s": 1.0,
+  "easing": "linear",
+  "visual_requirements": "document card with distinct text lines",
+  "reproduction": "SVG path with animated stroke-dashoffset + glow; highlight rects scaleX 0->1 staggered",
+  "measurements": {
+   "colors": [
+    "green ~#88B828"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_014",
+  "id": "FX-SWIPE-TRAIL-GLOW",
+  "name": "Swipe trail with latching gold keys",
+  "time_range": "1.53-2.70",
+  "description": "A fingertip (or invisible cursor) slides over a keyboard. Each key it passes switches from dark grey to warm gold and stays lit. A glowing line (white-hot core, gold bloom, sparkle streaks) then appears along the path.",
+  "sequence": [
+   "f47: C key under finger turns gold",
+   "f47-f69: further keys latch gold as finger moves left",
+   "f70: trail glow appears",
+   "f74: trail at full brightness"
+  ],
+  "duration_s": 1.2,
+  "easing": "per-key switch ~2 frames; trail ramp 4 frames ease-out",
+  "visual_requirements": "3D or 2.5D keyboard with per-key material, path as polyline through key centres",
+  "reproduction": "Remotion: key fill interpolate(grey->gold) when path progress passes key centre; SVG polyline with stroke-dashoffset tied to finger position, 3 stacked strokes (core 3 px #FFF6E8, mid 8 px gold, outer 24 px gold blur(12px))",
+  "measurements": {
+   "colors": [
+    "latched key ~#C3A47A mid / #E7D6BE highlight (measured frame 80)",
+    "trail core ~#F8E8D8 (measured)"
+   ],
+   "position": "keyboard 0.24-0.75 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_015",
+  "id": "FX-KEYWORD-RECOLOR",
+  "name": "Every instance of a keyword recolours on cue",
+  "time_range": "4.13-4.27",
+  "description": "On the spoken cue word every occurrence of the keyword in a busy field (and the linked counter) switches from white to gold within a few frames, turning noise into one signal.",
+  "sequence": [
+   "f124: all white",
+   "f125: counter gold",
+   "f126-f129: wall FOLDER words gold"
+  ],
+  "duration_s": 0.13,
+  "easing": "near-instant (2-4 frames)",
+  "visual_requirements": "Keyword rendered as its own span in every row.",
+  "reproduction": "Remotion: color = interpolate(frame, [cue, cue+3], [white, gold]) on keyword spans; optional small per-column delay.",
+  "measurements": {
+   "colors": [
+    "#BBB683 (counter median incl. AA)",
+    "folder gold #DAB14D-#F1D795"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "FX-ALARM-TINT",
+  "name": "Overload red tint / glow over the whole object",
+  "time_range": "9.8-11.8, 39.6-40.5",
+  "description": "When the system is overloaded, the object (laptop, or the whole desk and drawer) is tinted red or gets a red bloom behind it, signalling failure before the UI shows it.",
+  "sequence": [
+   "red bloom behind laptop at 10-11 s",
+   "full red multiply on desk at 40.0-40.4"
+  ],
+  "duration_s": 0.4,
+  "easing": "est.",
+  "visual_requirements": "None beyond the scene",
+  "reproduction": "Remotion: overlay div with mix-blend-mode multiply, #B01818, opacity 0 -> 0.7; or a radial red glow behind",
+  "measurements": {
+   "size_px": "",
+   "colors": [
+    "sampled BGR [11,12,35] on tinted desk f1205"
+   ],
+   "position": "full stage"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_018",
+  "id": "FX-HEAT-CRACK-BURST",
+  "name": "Emissive crack network spreads, then the shell bursts to reveal a molten core",
+  "time_range": "16.30-16.87",
+  "description": "Damage drawn as heat. On the verb the scene grades orange, a cluster of glowing Voronoi cells appears at the source (charging port), the crack network spreads across the whole surface in ~6 frames, then the shell breaks into thick shards that blow outward and upward while a red-orange glowing core and sparks show through.",
+  "sequence": [
+   "f489: orange grade + small glowing cell cluster at port",
+   "f492: network over half the lid",
+   "f494: whole lid cracked, first shards lift",
+   "f497: core visible",
+   "f506: shards drifting outward"
+  ],
+  "duration_s": 0.57,
+  "easing": "spread ease-out (est.), burst ease-out (est.)",
+  "visual_requirements": "3D object with a separable shell (pre-fractured mesh or shard sprites), emissive crack texture revealed by a growing radial mask, glowing core layer underneath",
+  "reproduction": "Remotion: crack layer = Voronoi SVG/texture masked by a circle whose radius interpolates from the source point (0->1 over 6 f, Easing.out(cubic)); add a glow (drop-shadow/blur copy). Then shards: per-piece translate along outward normal + rotateZ, spring({damping: 20}); core layer opacity 0->1 under it.",
+  "measurements": {
+   "colors": [
+    "crack glow ~#FFB060 (est.)",
+    "core red-orange ~#E0401A (est.)"
+   ],
+   "position": "source at bottom-left port ~x 0.15 W, y 0.62 H"
+  },
+  "basis": "measured (frame times), estimated (colours, easing)"
+ },
+ {
+  "video": "video_022",
+  "id": "FX-CONTACT-BLOOM",
+  "name": "Gold bloom on physical contact",
+  "time_range": "1.33-1.50",
+  "description": "When the plug seats in the port, a warm gold light bloom with floating dust sparks blows out from the contact point for one frame, then decays over ~5 frames while the camera keeps moving.",
+  "sequence": [
+   "f39: plug just short of port",
+   "f40: full gold bloom, frame luma spikes",
+   "f41-f45: bloom decays, sparks drift",
+   "f46: clean"
+  ],
+  "duration_s": 0.17,
+  "easing": "instant attack, exponential decay",
+  "visual_requirements": "Additive radial glow sprite + particle dust, warm #F8C060-ish",
+  "reproduction": "Remotion: absolutely positioned radial-gradient div with mix-blend-mode: screen; opacity = exp(-(frame - hit) / 2)",
+  "measurements": {
+   "position": "left third of render panel at port height",
+   "colors": [
+    "gold ~#F8C868 (est.)"
+   ]
+  },
+  "basis": "measured (timing), estimated (colour)"
+ },
+ {
+  "video": "video_022",
+  "id": "FX-MOLTEN-CRACK-SHATTER",
+  "name": "Molten crack propagation then shell shatter",
+  "time_range": "2.30-3.53",
+  "description": "Object is washed orange, then glowing molten crack lines race from a source point across its surface in 4 frames; the cells between cracks break into thick shards that lift and drift outward/toward camera in slow motion, revealing a pulsing orange core. Destruction as metaphor, held as a slow debris tableau rather than a transition.",
+  "sequence": [
+   "f69: orange wash",
+   "f70-f73: cracks spread from corner to full surface",
+   "f74-f80: shards separate",
+   "f81-f105: slow outward drift, core glow pulses"
+  ],
+  "duration_s": 1.23,
+  "easing": "fast linear crack spread, break then long ease-out drift",
+  "visual_requirements": "3D shell mesh pre-fractured (Voronoi), emissive crack material, core glow light",
+  "reproduction": "Three.js/@remotion/three: Voronoi-fractured lid; crack emissive mask revealed by distance-from-source < spread(frame); shards get outward velocity * easeOut and slight rotation",
+  "measurements": {
+   "colors": [
+    "crack glow ~#FFD9A0",
+    "core ~#E85A20 (est.)"
+   ],
+   "position": "lid fills panel diagonally"
+  },
+  "basis": "measured (frames), estimated (colours)"
+ },
+ {
+  "video": "video_023",
+  "id": "FX-CHARGE-TINT",
+  "name": "Conductor tints gold to show it carries charge",
+  "time_range": "11.40–11.90",
+  "description": "The fingertip, which triggers the gold field arcs, takes on the same warm gold as the arcs while pressing, linking cause and effect through colour before the pull-back.",
+  "sequence": [
+   "11.0: normal skin (sheet)",
+   "f348: finger fully gold",
+   "f357: pull-back starts"
+  ],
+  "duration_s": 0.5,
+  "easing": "est.",
+  "visual_requirements": "Object render with a tintable layer; legend colour shared with the effect it causes.",
+  "reproduction": "Remotion: overlay the object with mix-blend-mode: color / multiply in the arc gold, opacity interpolated 0->0.8 over ~6 f.",
+  "measurements": {
+   "size_px": "",
+   "colors": [
+    "arc gold ~#E8B040 (est.)"
+   ],
+   "position": "fingertip"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_023",
+  "id": "FX-AMBIENT-SNOW",
+  "name": "Ambient snow particles set the context",
+  "time_range": "12.50–16.20",
+  "description": "Soft out-of-focus snow drifts across the dark background of the glove scene so 'winter' (why gloves are on) is told without text.",
+  "sequence": [
+   "from the phone's entry until the push into the screen"
+  ],
+  "duration_s": 3.7,
+  "easing": "linear drift",
+  "visual_requirements": "Particle layer behind and in front of the hero, low opacity.",
+  "reproduction": "Remotion: N seeded particles, y = (y0 + frame * v) % H, slight sine x sway, blur 2-6 px by depth.",
+  "measurements": {
+   "size_px": "",
+   "colors": [
+    "white at low opacity"
+   ],
+   "position": "whole render panel"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_024",
+  "id": "FX-GRID-PAPER-BG",
+  "name": "Faint graph-paper grid background in both themes",
+  "time_range": "whole reel",
+  "description": "A 60 px square grid of 1-2 px lines sits under everything: ~#181818 lines on #111111 (dark) and slightly darker lines on #F9F9F9 (light).",
+  "sequence": [
+   "static"
+  ],
+  "duration_s": 0,
+  "easing": "n/a",
+  "visual_requirements": "Tiled CSS background",
+  "reproduction": "background-image: linear-gradient(token-line 1px, transparent 1px) x2 at 60px 60px",
+  "measurements": {
+   "size_px": "60 px pitch (lines at y 1040/1100/1160, x 30/90/150)",
+   "colors": [
+    "#181818 on #111111"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "FX-BLINDS-WIPE",
+  "name": "Venetian-blind wipe of a screen layer",
+  "time_range": "22.97-23.23",
+  "description": "The emulator boot screen thins out as ~14 horizontal slats at once, revealing the real content underneath.",
+  "sequence": [
+   "f689: thin lines",
+   "f693: slats half",
+   "f697: gone"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-in",
+  "visual_requirements": "Mask of horizontal bars",
+  "reproduction": "Mask with N bars, each scaleY 1 -> 0",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "FX-DISINTEGRATE-REFORM",
+  "name": "Hero logo cracks, crumbles to dust, dust re-forms as the next object",
+  "time_range": "0.87–1.93",
+  "description": "The intact hero (gold 3D brand logo) gets craquelure hairlines and side dust jets on the verb, then crumbles top-down into gold particles that fall and settle into a new object (coin pile), which then colours in.",
+  "sequence": [
+   "f27: hairline cracks",
+   "f28-35: dust jets from the sides",
+   "f39-50: top-down crumble to particles",
+   "f50-52: all-gold pile shape",
+   "f52-58: coins take brand colours"
+  ],
+  "duration_s": 1.0,
+  "easing": "crumble ease-in, settle ease-out",
+  "visual_requirements": "3D logo render, particle sim, coin pile render on black with floor reflection",
+  "reproduction": "Remotion: crack mask overlay frames, then particle system sampled from logo alpha with gravity; crossfade particles into pile alpha; final hue fade-in",
+  "measurements": {
+   "position": "centre 0.40 H",
+   "colors": [
+    "gold",
+    "#111 bg"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "FX-ICE-FREEZE-ENCASE",
+  "name": "Frost then ice block grows up around an object",
+  "time_range": "118.0–118.7",
+  "description": "Frost texture crawls over the coins, then a clear blue ice block grows from the floor up and encases the pile and giant coin; it then holds and slides with the pile as a unit.",
+  "sequence": [
+   "f3546 frosted coin",
+   "f3553 ice starts at base",
+   "f3557 half height",
+   "f3561 fully encased"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-out",
+  "visual_requirements": "ice block render with alpha, frost overlay",
+  "reproduction": "Ice PNG revealed by a bottom-up clip-path with a ragged edge mask; frost overlay opacity ramp before",
+  "measurements": {
+   "position": "0.47-0.58 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_030",
+  "id": "FX-KEYBOARD-LIGHT-WAVE",
+  "name": "Light wave across an on-screen keyboard",
+  "time_range": "0.17-0.7, 36.8-37.3",
+  "description": "On the word 'write' a soft blue glow band sweeps diagonally across the keyboard keys from the left edge to the right, as if the keyboard wakes up. Later, individual keys light blue as they are typed.",
+  "sequence": [
+   "f5: glow at left keys",
+   "f12: band mid-keyboard",
+   "f21: band leaves right edge, prompt focus ring on"
+  ],
+  "duration_s": 0.55,
+  "easing": "linear travel",
+  "visual_requirements": "keyboard drawn as key grid so each key can take a glow",
+  "reproduction": "Per key: glow = max(0, 1 - |x+y*k - head|/width); head = interpolate(frame,[5,21],[-w,W+w]).",
+  "measurements": {
+   "color": "blue ~#3A5FB0 (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_031",
+  "id": "FX-EMBER-EDGE-DISSOLVE",
+  "name": "Ember-edge dissolve to particles",
+  "time_range": "0.53-1.47",
+  "description": "A glowing hot copper vertical edge sweeps across a 3D object. Behind the edge the object turns into fine blue-white particles that drift opposite to the sweep and hang as a cloud; ahead of it the object is untouched.",
+  "sequence": [
+   "f16: thin orange glow on left edge",
+   "f20-f30: edge advances, particle spray grows left",
+   "f36-f40: edge past centre, half the object is dust",
+   "f44: last sliver burns out, cloud only"
+  ],
+  "duration_s": 0.93,
+  "easing": "near-linear edge travel (est.)",
+  "visual_requirements": "object render with alpha; particle system seeded from object pixels",
+  "reproduction": "Remotion: mask the object with a moving linear gradient; spawn particles from pixels crossed by the mask x (sample image), velocity -x +noise, lifetime fade; add an additive orange glow strip on the mask edge with blur 6-10 px",
+  "measurements": {
+   "size_px": "object ~400 px wide",
+   "colors": [
+    "edge ~#E89A70 (est.)",
+    "particles ~#C8D8F0 (est.)"
+   ],
+   "position": "object centre ~0.45 H"
+  },
+  "basis": "measured (frames), colours estimated"
+ },
+ {
+  "video": "video_031",
+  "id": "FX-ICON-SWARM-COUNT",
+  "name": "Icon swarm feeds a counter",
+  "time_range": "23.80-24.53",
+  "description": "Gold star icons fly up from below the card in a loose swarm and are absorbed into the GitHub Star pill while its counter rolls 0 -> 1,300+ with quadratic ease-out; on landing the button flips to a filled gold 'Starred'.",
+  "sequence": [
+   "f714: 0",
+   "f720: 569, first stars rising",
+   "f726: 1,074, swarm at peak",
+   "f734: 1,300+",
+   "f736: Starred, filled star"
+  ],
+  "duration_s": 0.73,
+  "easing": "counter easeOutQuad (measured: increments 265,233,200,169,136,105,72,40)",
+  "visual_requirements": "star glyph sprite, GitHub star pill redraw",
+  "reproduction": "Remotion: N star sprites with staggered spawn, bezier path to the pill centre, scale down + fade on arrival; counter = round(1300 * easeOutQuad(t))",
+  "measurements": {
+   "size_px": "pill ~380x70 px (est.)",
+   "colors": [
+    "star gold #E8C818"
+   ],
+   "position": "pill y ~0.36 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_032",
+  "id": "FX-NERVE-SIGNAL-PULSE",
+  "name": "Nerve command as streaming light pulses",
+  "time_range": "0.0-4.2, 12.3-21.0, 41.5-61.65",
+  "description": "The brain's motor command is drawn as blue-white glowing comet pulses travelling along an anatomical path (motor cortex, spinal cord, nerve, deltoid) inside an x-rayed body. Pulses repeat in a stream; the target muscle glows blue while it receives them. Always paired with a tiny 'Signal shown as light' disclosure.",
+  "sequence": [
+   "f369: first pulse leaves the cortex on 'ordering'",
+   "f372-376: shoulder skin turns translucent",
+   "~f383: first pulse reaches the shoulder (~0.47 s)",
+   "then continuous stream"
+  ],
+  "duration_s": 0.47,
+  "easing": "roughly constant speed per pulse (est.)",
+  "visual_requirements": "3D body with translucent skin + brain/nerve geometry, additive bloom",
+  "reproduction": "Remotion/three: path along nerve spline; spawn pulse every ~8 f, position = spline.getPoint((frame-spawn)/14), additive sprite with 2-3 trailing ghost sprites; target muscle emissive ramps when pulses arrive",
+  "measurements": {
+   "colors": [
+    "blue-white core, cyan glow (est.)"
+   ],
+   "position": "head ~0.30 H to shoulder ~0.45 H in medium shots"
+  },
+  "basis": "measured (onset, travel time), estimated (speed profile, colours)"
+ },
+ {
+  "video": "video_032",
+  "id": "FX-GHOST-ECHO",
+  "name": "Translucent ghost of the earlier action",
+  "time_range": "56.5-61.65",
+  "description": "A ~20% opacity duplicate of the subject in the earlier pose (pushing against the frame) fades in beside the present state, showing the action the brain is still running after the person quit. Held through the CTA.",
+  "sequence": [
+   "f1694: ghost starts to appear on 'hasn't'",
+   "f1700: ghost settled",
+   "held to last frame"
+  ],
+  "duration_s": 0.2,
+  "easing": "linear fade (est.)",
+  "visual_requirements": "Second render pass of the figure in the old pose, desaturated, low opacity",
+  "reproduction": "Remotion: <AbsoluteFill style={{opacity: interpolate(frame,[s,s+6],[0,0.2])}}> ghost layer, mix-blend screen",
+  "measurements": {
+   "position": "over the door, left of the figure, ~0.30-0.70 H"
+  },
+  "basis": "measured (window), estimated (opacity, ramp)"
+ },
+ {
+  "video": "video_033",
+  "id": "FX-STRAND-LIGHT-TRACE",
+  "name": "One-of-many strand lights root to tip",
+  "time_range": "5.47-5.60",
+  "description": "In a field of identical thin strands, one strand is singled out: a warm bloom pops at its root and a gold light runs up it to the tip, then holds lit while a tracked uppercase label names it.",
+  "sequence": [
+   "f164: bloom at root + label blurs in",
+   "f165-167: gold light climbs the strand",
+   "f168: whole strand lit, holds"
+  ],
+  "duration_s": 0.13,
+  "easing": "linear travel, instant attack",
+  "visual_requirements": "Strand geometry (path), emissive gold #F0C060-ish (est.), dark macro bg",
+  "reproduction": "Remotion: SVG path with stroke-dasharray revealing a gold gradient stroke over 4 frames + radial blur bloom at root; label via TXT-LEADER-CALLOUT",
+  "measurements": {
+   "size_px": "strand ~4 px wide, ~250 px long",
+   "colors": [
+    "gold strand ~#F2C46A (est.)",
+    "label #FFFFFF"
+   ],
+   "position": "strand x 0.45-0.55 W, y 0.25-0.45 H"
+  },
+  "basis": "measured (frames), colours estimated"
+ },
+ {
+  "video": "video_033",
+  "id": "FX-HEAT-SEAM-GLOW",
+  "name": "Heat as glowing seam lines",
+  "time_range": "14.20-14.67",
+  "description": "Heat is drawn as thin orange emissive lines along a machine's seams and rims, ramping up over ~0.5 s, with a 'Heat shown in colour' disclosure. No full-frame wash.",
+  "sequence": [
+   "f426: plain steel",
+   "f430-440: orange rim lines brighten",
+   "holds while the temperature label lands"
+  ],
+  "duration_s": 0.47,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "Seam paths on the object, warm emissive colour",
+  "reproduction": "Remotion: overlay SVG paths along the seams with stroke #E8925A and a 6 px blur glow; opacity 0->1 over 14 frames",
+  "measurements": {
+   "size_px": "lines ~3-4 px",
+   "colors": [
+    "#C88858 (measured mid-tone)"
+   ],
+   "position": "0.45-0.65 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_033",
+  "id": "FX-BUBBLE-RELEASE-RISE",
+  "name": "Bubbles bud from many tips and float up",
+  "time_range": "49.00-51.40",
+  "description": "Each small strand grows a tiny bubble (the established air colour) at its tip; bubbles detach in a loose stagger and rise with slight sideways drift, filling the upper frame. Turns a static object into the history of what escaped from it.",
+  "sequence": [
+   "f1468: first buds",
+   "f1480-1500: most tips budded, early ones rising",
+   "f1500-1540: field of rising bubbles"
+  ],
+  "duration_s": 2.4,
+  "easing": "linear rise",
+  "visual_requirements": "Tip positions, bubble sprite with rim highlight",
+  "reproduction": "Remotion: per-tip bubble with random delay 0-20 f, scale 0->1 in 3 f, then translateY -= 6-10 px/f with sin drift",
+  "measurements": {
+   "size_px": "bubbles ~12-20 px",
+   "colors": [
+    "#4060B0-ish blue (est.)"
+   ],
+   "position": "rise from 0.55 H to 0.25 H"
+  },
+  "basis": "measured (15 fps)"
+ },
+ {
+  "video": "video_034",
+  "id": "FX-PHANTOM-HOLOGRAM",
+  "name": "Phantom stimulus as lime wireframe hologram",
+  "time_range": "9.63-10.4, 42.93-43.93, 55.1, 69.6-70.3, 90.0",
+  "description": "Whatever the insect is tricked into sensing (a wall, an obstacle, a shoe behind it) is drawn as a translucent lime wireframe object in the 3D set, sometimes with expanding floor ripple rings. The subject reacts to it, then it fades.",
+  "sequence": [
+   "f289-294: lime light fan spreads from the source",
+   "f295-297: wall outline traces up from floor",
+   "f298-299: translucent fill + small HUD rectangles",
+   "on the reaction word: 3-frame fade"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-out build, linear fade",
+  "visual_requirements": "3D set; hologram mesh with additive lime stroke and low-opacity fill",
+  "reproduction": "Remotion: SVG/three outline with strokeDashoffset 1->0 over 3 f, fill opacity 0->0.25 over 2 f, mixBlendMode screen; ripple rings scale 0.6->1.4 with opacity 1->0",
+  "measurements": {
+   "colors": [
+    "#D8F898 stroke",
+    "#D4F2A1 median bright",
+    "#80985A translucent fill median"
+   ],
+   "position": "beside subject, left half of stage"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_034",
+  "id": "FX-NERVE-PULSE-GLOW",
+  "name": "Signal spark travels along nerve/wire/cable",
+  "time_range": "1.07-1.3, 20-21, 27-28, 39.63-40.3, 52.63-53.2",
+  "description": "An invisible electrical signal shown as a small bright lime/white spark with bloom that runs along a nerve, silver wire or tether cable inside a photoreal macro. Paired with a disclosure note ('Pulse shown in green, invisible to the eye').",
+  "sequence": [
+   "spark appears at one end with bloom",
+   "travels at roughly constant speed ~0.5-0.7 s across the frame",
+   "fades on arrival"
+  ],
+  "duration_s": 0.6,
+  "easing": "linear",
+  "visual_requirements": "macro render with a clear conductor path",
+  "reproduction": "Remotion: animate a radial-gradient dot along an SVG path via getPointAtLength(interpolate(frame,[a,b],[0,len])), plus a short tail and screen blend",
+  "measurements": {
+   "colors": [
+    "lime ~#D8F898 core, white hot centre (est.)"
+   ],
+   "size_px": "~20-30 px core (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "FX-SCAN-RING-CUTAWAY",
+  "name": "Scan ring turns a solid into a cutaway",
+  "time_range": "0.27-0.73",
+  "description": "A thin bright ellipse ring wraps the object and slides along its length; behind the ring the casing is replaced by an open section showing what's inside.",
+  "sequence": [
+   "f8: ring appears at nose",
+   "f15: ring mid-body, interior particles visible behind it, label blurs in",
+   "f22: ring at tail shrinks out, full cutaway"
+  ],
+  "duration_s": 0.47,
+  "easing": "linear sweep (est.)",
+  "visual_requirements": "object render + matching cutaway render, particle fill",
+  "reproduction": "Remotion: two stacked renders; clipPath rect whose edge = ring position interpolated linearly; ring is an SVG ellipse at that edge with 1-2 px white stroke",
+  "measurements": {
+   "size_px": "ring ~ object width",
+   "colors": [
+    "#FFFFFF ring"
+   ],
+   "position": "object centre ~0.5 W, 0.45 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "FX-SHOCKWAVE-DOME",
+  "name": "Shockwave dome over horizon",
+  "time_range": "1.90-2.60",
+  "description": "A translucent hemispherical shell with a bright rim expands from the fireball over the sea horizon after a whiteout.",
+  "sequence": [
+   "f57: rim at fireball edge",
+   "f78: dome ~2x fireball width"
+  ],
+  "duration_s": 0.7,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "fireball plate",
+  "reproduction": "SVG half-ellipse, radial gradient fill 10% alpha, rim 2 px, scale with Easing.out(Easing.cubic)",
+  "measurements": {
+   "position": "centred on fireball, horizon ~0.70 H"
+  },
+  "basis": "measured (end est.)"
+ },
+ {
+  "video": "video_035",
+  "id": "FX-PORTHOLE-DIVE",
+  "name": "Porthole window then dive through",
+  "time_range": "15.60-16.27",
+  "description": "A round window is cut into a real object's skin showing the interior material; a leader labels it, then the camera dives through the window in 4 frames.",
+  "sequence": [
+   "porthole visible during the pull-back",
+   "f482: leader draws",
+   "f484-486: porthole grows past frame",
+   "f488: interior material full-bleed"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-in",
+  "visual_requirements": "object render, interior texture",
+  "reproduction": "circle mask on object layer; dive = scale around porthole centre with Easing.in(Easing.exp)",
+  "measurements": {
+   "position": "porthole ~0.55 W, 0.45 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "FX-FLASH-ERASE",
+  "name": "Flare erases a landmark from a photo",
+  "time_range": "77.43-78.0",
+  "description": "On the spoken 'gone', a gold flare ignites on the labelled landmark in an aerial photo; as it decays the landmark is missing.",
+  "sequence": [
+   "f2323: spark",
+   "f2326: full flare",
+   "f2331+: decays, island gone"
+  ],
+  "duration_s": 0.5,
+  "easing": "3 f ramp, slow decay",
+  "visual_requirements": "photo + edited photo without landmark",
+  "reproduction": "swap plates under the flare's peak; flare = radial gradient + rays",
+  "measurements": {
+   "position": "~0.37 W, 0.36 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_036",
+  "id": "FX-DEVICE-RING-STATE",
+  "name": "Device status ring light",
+  "time_range": "39.03-39.33, 56.5, 68.03, 85.0, 96",
+  "description": "Device state shown by its own light ring: x-ray briefly shows the LED dots ('12 RGB LEDs' callout), a coloured glow pool spreads on the surface, then the solid ring holds. Blue = listening/sent, red = mic off.",
+  "sequence": [
+   "f1171: LED dots lit through x-ray",
+   "f1172-1178: glow pool spreads",
+   "f1179-1180: x-ray off, solid cyan ring"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "device render with separable ring mask, x-ray layer",
+  "reproduction": "Remotion: ring mask with colour + box-shadow / radial gradient ellipse under the device, opacity interpolate",
+  "measurements": {
+   "colors": [
+    "cyan-blue ~#3AA0FF (est.)",
+    "red ~#E03030 (est.)"
+   ]
+  },
+  "basis": "measured (timing), colours est."
+ },
+ {
+  "video": "video_037",
+  "id": "FX-SCAN-RING-CUTAWAY",
+  "name": "Scan-band cutaway reveal (existing ID; flat-surface variant)",
+  "time_range": "16.20-16.87",
+  "description": "Variant of FX-SCAN-RING-CUTAWAY on a flat surface: A soft white horizontal light band sweeps across a closed surface (trackpad glass seen top-down). Everything the band has passed becomes translucent and shows the hidden parts underneath; the reveal stays after the band leaves. Then irrelevant internals (an X brace) fade so only the subject parts remain.",
+  "sequence": [
+   "f486: band appears at bottom edge",
+   "f488: band at mid-height, lower half translucent with sensors visible",
+   "f490-f491: band exits top, whole pad x-rayed",
+   "f503-f506: brace fades, four sensors remain"
+  ],
+  "duration_s": 0.17,
+  "easing": "near-linear band travel (est.); brace fade linear",
+  "visual_requirements": "two renders of the same object: opaque and translucent/internal layer, perfectly registered",
+  "reproduction": "Remotion: stack internal layer under opaque layer; clipPath on opaque layer = inset(0 0 (progress*100)% 0) from bottom; additive white band 40-60 px tall with 20 px blur riding the clip edge; interpolate(frame,[0,5],[0,1]). Then fade brace layer opacity over 3-4 f.",
+  "measurements": {
+   "size_px": "pad ~760x330 px (est.)",
+   "colors": [
+    "band near-white",
+    "sensor copper ~#986838 (measured f660)"
+   ],
+   "position": "pad centre ~0.48 H"
+  },
+  "basis": "measured (frames), sizes estimated; existing pattern, re-measured because the variant is flat and translucent rather than an open cut"
+ },
+ {
+  "video": "video_038",
+  "id": "FX-FROST-CRACK-THAW",
+  "name": "Frost freeze and crack-thaw resume",
+  "time_range": "10.13-10.2, 30.6-31.8",
+  "description": "Frozen app = screen washes pale and desaturated with frost crystals at the edges in 1 frame. Resume = a white crack web spreads across the frost, frost falls away and saturation returns over ~6 frames, a mono 'RESUMED' tag appears and the frozen video timer continues from the same second.",
+  "sequence": [
+   "f303: normal",
+   "f304: frost + pale wash (1 frame)",
+   "f305-306: settle",
+   "f918-934: crack web grows",
+   "f935-941: frost drops, colour returns",
+   "f936: RESUMED tag",
+   "f954: 0:07 -> 0:08"
+  ],
+  "duration_s": 0.25,
+  "easing": "freeze = step; thaw colour = ease-out",
+  "visual_requirements": "frost texture PNG with transparent centre, crack-line SVG, greyscale filter on the screen layer",
+  "reproduction": "Remotion: screen layer with CSS filter saturate()/brightness() interpolated, frost overlay opacity, crack SVG with strokeDashoffset growth, then frost translateY + opacity out.",
+  "measurements": {
+   "colors": [
+    "frost ~#E8ECEF (est.)"
+   ],
+   "position": "full app screen"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_039",
+  "id": "FX-LOGO-STARBURST-BLOOM",
+  "name": "Brand asterisk blooms with spark rays, then caps the playhead",
+  "time_range": "4.90-5.17, 6.53-6.70, 18.77-19.00",
+  "description": "On the spoken 'Claude' the coral Claude asterisk scales up to ~300 px with a soft glow and ~30 thin radial rays that shoot out and fade; it holds, then shrinks to ~80 px and rises to sit on top of the playhead as its cap for the rest of the reel.",
+  "sequence": [
+   "f0: asterisk small/absent",
+   "f2-4: scale up + rays fly out",
+   "f8: rays gone, asterisk holds",
+   "later: 6-frame shrink to playhead cap"
+  ],
+  "duration_s": 0.25,
+  "easing": "ease-out bloom; ease-in-out shrink",
+  "visual_requirements": "brand mark SVG",
+  "reproduction": "Remotion: scale spring + drop-shadow glow; rays = 30 lines with random angle/length, strokeDashoffset outward and opacity fade over 8 f",
+  "measurements": {
+   "size_px": "~300 px bloom, ~80 px cap (f400 bbox 83x90)",
+   "colors": [
+    "#D86858 core",
+    "#F8C8B8 hot centre"
+   ],
+   "position": "centred on playhead"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_040",
+  "id": "FX-SOLE-SURVIVOR-GLOW",
+  "name": "Everything powers down except one gold part",
+  "time_range": "1.20-1.30, 6.20-6.27, 14.5-15.6, 30.1-31.4",
+  "description": "The reel's core motif for 'off but not off'. Screens and parts desaturate, then fade to near black region by region; one component (the Bluetooth radio) stays lit in gold and pulses, sometimes as a gold dot glowing through black glass. Neighbouring props (AirPods) desaturate to grey before fading out.",
+  "sequence": [
+   "f0: lit scene",
+   "f1-4: secondary props desaturate",
+   "f4-30: regions fade to dark (stagger, est.)",
+   "throughout: survivor stays #E8B84A gold with soft bloom, slow pulse"
+  ],
+  "duration_s": 1.0,
+  "easing": "linear fades (est.)",
+  "visual_requirements": "layered render with each part on its own layer; gold emissive version of the survivor",
+  "reproduction": "Remotion: per-layer filter: saturate(s) brightness(b) driven by interpolate with a per-layer delay; survivor layer gets a box-shadow/drop-shadow gold bloom with a sin() pulse",
+  "measurements": {
+   "colors": [
+    "gold #E8B84A (est.)",
+    "ground #111111 (measured)"
+   ],
+   "position": "survivor stays at its real location in the device"
+  },
+  "basis": "measured (frames 36-39, 186-188, 903-946); stagger est."
+ },
+ {
+  "video": "video_040",
+  "id": "FX-SCENE-RELIGHT-SNAP",
+  "name": "Set relights night to day in 1-2 frames on a beat word",
+  "time_range": "2.70-2.73, 83.67-83.70",
+  "description": "The same 3D map set swaps from its night grade (purple) to its day grade (white/beige) in 1-2 frames, with no camera change, exactly on a payoff word ('find', 'rest.'). It reads as 'found': the pin pops at the same moment.",
+  "sequence": [
+   "f0: night grade",
+   "f1: day grade, pin disc appears"
+  ],
+  "duration_s": 0.03,
+  "easing": "cut",
+  "visual_requirements": "two lighting passes of the same set",
+  "reproduction": "Remotion: two stacked renders; opacity step on the cue frame (optionally 1 frame at 50%)",
+  "measurements": {
+   "colors": [
+    "night ~#3E3A66 (est.)",
+    "day ~#E9E6DF (est.)"
+   ],
+   "position": "full stage"
+  },
+  "basis": "measured (frames 81-82, 2509-2510)"
+ },
+ {
+  "video": "video_042",
+  "id": "FX-THERMAL-VIEW-WIPE",
+  "name": "Vertical wipe into thermal view",
+  "time_range": "44.6-48.0",
+  "description": "Each heat scenario is switched between normal and thermal rendering (and to the next scenario) by a hard vertical wipe edge sweeping left to right.",
+  "sequence": [
+   "44.6: car (normal) left of edge, thermal deck right",
+   "46.2: duvet wipes over thermal car",
+   "47.6: thermal duvet wipes over normal duvet"
+  ],
+  "duration_s": 0.2,
+  "easing": "est. linear",
+  "visual_requirements": "each scene rendered twice (normal + thermal)",
+  "reproduction": "clipPath inset(0 calc(100% - x) 0 0) on the incoming layer, x = interpolate(frame,[0,6],[0,100%])",
+  "measurements": {},
+  "basis": "estimated (5 fps strip)"
+ }
+]

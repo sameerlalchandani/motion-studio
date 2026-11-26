@@ -1,0 +1,73 @@
+{
+  "code": "70hpdvme",
+  "title": "Retro Golden Card Pair with 3D Motion (Two Cards)",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.00 s) + motion strip + 1 strip 4.2–5.6 s @10fps (15 frames)",
+  "content": {
+    "subject": "two glowing gold gradient portrait cards, each with a big glyph, title and two sublines, built one after another",
+    "purpose": "present two items/tips/stats as collectible-style cards",
+    "audience": "creator and explainer viewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["list-reveal", "comparison", "stat-highlight"],
+    "tone": ["playful", "energetic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "card 1 centred, then two cards side by side; camera pushes in so one card nearly fills height while the other crops at left",
+    "palette_note": "charcoal grid ground; yellow-to-orange gradient cards with warm outer glow; white condensed type",
+    "lighting": "outer glow, moving specular sheen across the card face",
+    "depth": "layered-2.5d",
+    "texture": "faint grid, dust; slight motion blur",
+    "hierarchy": "big glyph > title > sublines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (est.)",
+    "weights_scale": "glyph ~12% H; title ~4% H; sublines ~2% H",
+    "placement": "centred stack on each card",
+    "line_breaks": "glyph / title / two sublines",
+    "kinetic": ["letter-stagger", "scale-pop"],
+    "readability": "high for glyph and title; sublines small"
+  },
+  "motion": {
+    "summary": "A blank card rises from the bottom with a tilt and wobbles upright as its content builds line by line, on twos. A second card rises beside it, then the camera pushes in toward the new card while a light sheen sweeps across it, before pulling back to frame both.",
+    "techniques": ["ease-out-entrance", "light-sweep", "stagger-cascade", "other:stop-motion-stepping"],
+    "easing": "stepped on twos throughout; wobble settle on entries; push-in ease-in-out (est.)",
+    "timing": "card 1 rises 0.4–1.2 s; content builds 1.1–2.0 s; sheen ~2.6 s; card 2 rises 3.4–4.2 s; push-in 4.3–5.0 s with content building (measured on strip); sheen 5.3–5.6 s (measured); pull back 6.6–7.8 s; hold to 9.0 s (est.)",
+    "principles": "follow-through: cards wobble after rising; overlap: content builds while the camera moves",
+    "relationships": "camera favours the newest card; the earlier card stays partly in frame as context"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "card, sheen, card, push, sheen, pull back: slow and steady"},
+  "camera_3d": {"moves": ["push-in", "pull-out", "pan"], "perspective": "2.5D cards with slight Y tilt", "parallax": "slight between cards", "lighting_materials": "glossy sheen pass"},
+  "graphics": ["ui-cards", "kpi-card"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "emphasis", "comparison"], "beats": [{"t": 1.2, "role": "setup", "what": "card 1"}, {"t": 4.2, "role": "setup", "what": "card 2"}, {"t": 5.0, "role": "emphasis", "what": "push-in on card 2"}, {"t": 7.8, "role": "comparison", "what": "both framed"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card precomps with gradient + Glow, CC Light Sweep, 3D camera push/pull, Posterize Time",
+    "remotion_approach": "cards as divs with linear-gradient and box-shadow glow; sheen = moving skewed white gradient with mix-blend-mode overlay; camera = wrapper scale/translate; quantise frame to twos",
+    "assets_needed": "none (glyph/icons optional)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera favours the newest card, then pulls back to the set",
+      "technique_tags": ["push-in", "pull-out", "light-sweep"],
+      "t_start": 4.2, "t_end": 7.8,
+      "what": "Each time a new card appears, the view pushes toward it so it fills most of the frame while its content builds and a sheen passes; then the view pulls back to show all cards.",
+      "why_it_works": "Gives each card a moment of focus without hiding its relation to the others.",
+      "sequence": ["new card rises beside the old", "view pushes in and pans toward it", "content builds line by line", "sheen sweeps the face", "view pulls back to frame all"],
+      "timing_easing": "push ~0.7 s, pull ~1.2 s; ease-in-out, stepped on twos (measured push on strip)",
+      "requirements": "2–4 cards; camera wrapper",
+      "suitable_for": "tips, stats, collectibles, ranking cards",
+      "unsuitable_for": "dense card content",
+      "variations": "three cards (see sibling); flip card to reveal back",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "warm, cohesive card look with a nice sheen; stepped motion and glow are on the heavy side",
+  "notable": false
+}

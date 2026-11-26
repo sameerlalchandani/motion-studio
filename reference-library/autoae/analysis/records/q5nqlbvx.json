@@ -1,0 +1,110 @@
+{
+  "code": "q5nqlbvx",
+  "title": "Portfolio Card Showcase Four Projects in Motion",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–22.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four project clips shown on curved panels, a 2x2 grid, then floating glowing cards that the camera dives into",
+    "purpose": "portfolio reel for a studio or freelancer with a question line as a mid-roll prompt",
+    "audience": "agencies, freelancers, studios pitching work",
+    "genre": ["personal-intro-portfolio", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "intro", "outro-cta"],
+    "tone": ["calm", "premium-luxury", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; first act one large barrel-curved panel filling ~70% W sliding sideways to the next; 2x2 grid; second act cards scattered at different depths around centre",
+    "palette_note": "off-white ground with a soft sky-blue horizon band low in frame; thin blue outline glow around cards; small blue accent word",
+    "lighting": "soft diffuse, blue rim glow on floating cards",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "project footage > title on footage > small prompt line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans (Inter-like), medium (est.)",
+    "weights_scale": "small labels ~2% W; footage titles ~4% W",
+    "placement": "centred",
+    "line_breaks": "single short lines",
+    "kinetic": ["blur-in", "static"],
+    "readability": "medium; small type, holds ~1 s"
+  },
+  "motion": {
+    "summary": "A small word fades on white, then curved panels of footage slide past as if on the inside of a cylinder, ending on a 2x2 grid. After a prompt line, glowing cards drift and rearrange in depth until the camera accelerates into one card and the screen washes white.",
+    "techniques": ["carousel-wheel", "parallax-layers", "ease-out-entrance", "stagger-cascade"],
+    "easing": "smooth ease-in-out panel slides; slow drift on floating cards; accelerating ease-in on the final dive (est.)",
+    "timing": "intro text 1.4–3.0 s; curved panel slides 4.0–7.4 s; grid 7.4–8.1 s; cut 8.13 s (measured); prompt 8.8–9.8 s; floating cards 10.0–16 s; dive accelerates 16–17.5 s; white 19.2–22.2 s (est. from strip)",
+    "principles": "slow-in/slow-out on slides; follow-through: cards keep drifting after each rearrangement",
+    "relationships": "cards at different depths drift at different speeds, giving parallax"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 5.0, "type": "push-slide", "duration": 0.9, "basis": "estimated", "note": "curved panel slides off as the next slides on"},
+      {"t": 8.13, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 16.5, "type": "zoom-through", "duration": 1.2, "basis": "estimated", "note": "camera accelerates into a card, then white"}
+    ],
+    "rhythm": "very calm, long holds between moves, one accelerating dive near the end"
+  },
+  "camera_3d": {
+    "moves": ["pan", "dolly-3d", "push-in"],
+    "perspective": "perspective camera; panels on a curved surface; cards in z-space",
+    "parallax": "strong between floating cards",
+    "lighting_materials": "flat footage planes with blue outer glow"
+  },
+  "graphics": ["video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "cta", "ending"],
+    "beats": [
+      {"t": 2.9, "role": "setup", "what": "small category word"},
+      {"t": 4.4, "role": "proof", "what": "projects slide by on curved panels"},
+      {"t": 8.9, "role": "cta", "what": "question prompt line"},
+      {"t": 13.3, "role": "proof", "what": "floating card cloud"},
+      {"t": 17.4, "role": "ending", "what": "dive into one card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) CC Cylinder or bend effect on footage precomps, 3D layers with a camera, outer-glow layer style",
+    "remotion_approach": "R3F: footage as VideoTexture on cylinder-segment geometry, rotate group to slide; second act planes in z-space with drei Float and camera lerp toward a target plane",
+    "assets_needed": "4 project clips",
+    "complexity": 4
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Panels on the inside of a cylinder slide past",
+      "technique_tags": ["carousel-wheel", "other:curved-panel-warp"],
+      "t_start": 4.0, "t_end": 7.4,
+      "what": "Each project sits on a panel curved like the inside of a cylinder; the cylinder turns so the next panel slides in from the side with matching curvature.",
+      "why_it_works": "The curve gives an immersive, wrap-around feel and makes a basic slideshow feel spatial.",
+      "sequence": ["panel 1 holds centred", "cylinder rotates, panel 1 exits left", "panel 2 enters right with matching curve", "grid of all four as recap"],
+      "timing_easing": "~0.9 s per slide, ease-in-out, ~1 s holds (est.)",
+      "requirements": "3–6 landscape clips",
+      "suitable_for": "portfolio reels, product galleries",
+      "unsuitable_for": "text-heavy slides (curve distorts type)",
+      "variations": "vertical cylinder; convex outside curve; curve flattens as each panel lands",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Floating card cloud, then dive into one",
+      "technique_tags": ["parallax-layers", "zoom-through"],
+      "t_start": 10.0, "t_end": 17.5,
+      "what": "Glowing cards float at varied depths and rearrange; the camera then accelerates into a single card until it fills and washes out.",
+      "why_it_works": "Parallax gives depth for free, and the final dive works as an end transition that leads straight into the chosen piece.",
+      "sequence": ["cards drift in loose cluster", "cluster re-forms in new arrangement", "camera picks one card", "accelerating push-in until it fills frame", "fade to white"],
+      "timing_easing": "drift ~6 s slow; dive ~1.5 s ease-in (est.)",
+      "requirements": "several clips or images, perspective camera",
+      "suitable_for": "portfolio outros, 'pick a project' transitions",
+      "unsuitable_for": "fast social cuts",
+      "variations": "dive lands into full-screen footage instead of white; cards orbit the camera",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "calm and spacious with nice 3D curvature; very long empty white holds and tiny type make it drag",
+  "notable": false
+}

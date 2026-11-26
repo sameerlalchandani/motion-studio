@@ -1,0 +1,93 @@
+{
+  "code": "6f80323d",
+  "title": "AI Business Explainer 3 Connected Concepts",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a token coin bounces in, then the camera tracks sideways along a chain: coin → arrow → robot head → arrow → suited person → stacks of cash dropping in",
+    "purpose": "explain a three-part story (asset, AI angle, backer, funding) as a left-to-right chain synced to narration",
+    "audience": "crypto and business news viewers",
+    "genre": ["business-finance", "educational-explainer", "tech-ai-explainer"],
+    "use_case": ["process-steps", "stat-highlight"],
+    "tone": ["corporate-clean", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; caption line top; chain of objects along a horizontal at mid-height, two visible at a time; cash stacks pile below the person",
+    "palette_note": "flat mid-grey ground; charcoal coin with white mark; white robot head with icy-blue side lights; dark suit photo; pale blue cash stacks",
+    "lighting": "soft drop shadows only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "caption > current chain object > arrow"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) regular (est.)",
+    "weights_scale": "~3% W",
+    "placement": "top-left to top-centre",
+    "line_breaks": "one clause per line, narration style",
+    "kinetic": ["word-by-word"],
+    "readability": "high; words greyed then darkened in sync with VO"
+  },
+  "motion": {
+    "summary": "A coin drops in and bounces twice. As each clause of the caption lands, an arrow draws to the next object and the camera trucks left to bring it to centre; cash stacks then drop in one after another with small bounces.",
+    "techniques": ["elastic-bounce", "physics-drop", "path-draw-stroke", "stagger-cascade"],
+    "easing": "bounce easing on coin and stacks; ease-in-out on camera trucks (est.)",
+    "timing": "coin bounces 0.1–1.3 s (diff peaks ~0.5 and ~0.9 s); arrow+truck to robot 1.9–2.6 s; truck to person 3.3–3.9 s; cash drops 4.8–6.5 s as a rapid series of diff spikes (estimated from strip)",
+    "principles": "squash-free bounce; overlap of caption words with camera moves",
+    "relationships": "arrows link consecutive objects; camera keeps the newest object centred"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.9, "type": "push-slide", "duration": 0.7, "basis": "estimated", "note": "truck along chain"},
+      {"t": 3.3, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "truck along chain"}
+    ],
+    "rhythm": "VO-paced; each clause gets one object"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["coin-badge", "flow-diagram", "arrows-callouts", "illustration-character", "photo-frames", "icons"],
+  "audio": {"present": false, "notes": "caption timing implies voiceover"},
+  "story": {
+    "structure": ["setup", "explanation", "proof"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "token appears"},
+      {"t": 2.3, "role": "explanation", "what": "AI angle"},
+      {"t": 3.9, "role": "explanation", "what": "backer"},
+      {"t": 5.6, "role": "proof", "what": "funding stacks"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) bounce expressions on position, trim-path arrows, camera null x keyframes, word-by-word opacity text animator",
+    "remotion_approach": "horizontal track translateX between stops with spring; objects with spring({damping low}) drops; SVG arrows dashoffset; per-word opacity spans",
+    "assets_needed": "coin icon, robot icon, person cut-out, cash stack icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Narrated chain with a tracking camera",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade", "physics-drop"],
+      "t_start": 1.9, "t_end": 6.5,
+      "what": "Objects representing each clause sit in a horizontal line joined by arrows. With each clause, an arrow draws and the camera slides to centre the next object; the last object triggers a pile of stacked items dropping in.",
+      "why_it_works": "Mirrors sentence structure (A, then B, then C) so the viewer follows the narration spatially; the final pile gives the payoff weight.",
+      "sequence": ["object 1 bounces in", "arrow draws right", "camera trucks to object 2", "repeat", "payoff items drop and stack"],
+      "timing_easing": "~0.6 s per truck, bounce drops ~0.25 s apart (est.)",
+      "requirements": "3–4 icons or cut-outs, arrows, a stackable item",
+      "suitable_for": "news explainers, cause chains, funding stories",
+      "unsuitable_for": "non-linear relationships",
+      "variations": "vertical chain for portrait scroll; final pull-back shows the whole chain",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and well synced to narration but flat grey, mixed icon styles and a stock suit photo",
+  "notable": false
+}

@@ -1,0 +1,88 @@
+{
+  "code": "9zbarl1r",
+  "title": "12-Point Monthly Data Animation",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a twelve-month line chart drawn point by point on a green grid, like a monitor trace",
+    "purpose": "show a monthly series with every value labelled as it is reached",
+    "audience": "business, finance and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight", "timeline"],
+    "tone": ["techy-futuristic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; chart fills the centre with axes on left and bottom; month labels set vertically under the x axis",
+    "palette_note": "very dark green ground with a green vignette; bright lime line; faint dashed green grid; small white value labels",
+    "lighting": "soft centre glow; line has slight bloom",
+    "depth": "layered-2.5d",
+    "texture": "faint scanline-like grid",
+    "hierarchy": "line > peak value labels > month axis"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small sans for values, condensed sans for months (est.)",
+    "weights_scale": "values ~1% W; months rotated 90°, tiny",
+    "placement": "value labels sit just above each vertex",
+    "line_breaks": "n/a",
+    "kinetic": ["scale-pop"],
+    "readability": "low; labels are too small for anything but a big screen"
+  },
+  "motion": {
+    "summary": "The line grows from the origin one segment at a time, and each vertex gets its value label as the tip reaches it. The whole chart floats with a slight perspective sway the entire time.",
+    "techniques": ["path-draw-stroke", "continuous-loop"],
+    "easing": "roughly linear drawing per segment with small pauses at vertices (est.)",
+    "timing": "segment every ~0.6 s from 0.3 s to ~7.0 s; final hold ~7–10 s; continuous sway visible as a constant flow ripple across the strip",
+    "principles": "none beyond steady draw; no overshoot on labels",
+    "relationships": "labels are slaved to the line tip; chart and grid sway together"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even, metronomic draw; no accent on the peak"
+  },
+  "camera_3d": {
+    "moves": ["orbit"],
+    "perspective": "slight perspective sway of a flat chart plane",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "ending"],
+    "beats": [
+      {"t": 2.6, "role": "emphasis", "what": "line reaches the peak value"},
+      {"t": 7.3, "role": "ending", "what": "last month drawn, chart complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with trim paths end keyframed per point; text layers parented to vertices; 3D layer with a wiggle on rotation",
+    "remotion_approach": "SVG polyline with strokeDashoffset over cumulative segment lengths; labels fade in when progress passes each vertex; slow sin() rotateX/rotateY on the wrapper",
+    "assets_needed": "data array of 12 values",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Segment-by-segment line draw with labels riding the tip",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 0.3, "t_end": 7.0,
+      "what": "A line chart builds one interval at a time, and the value label appears at each vertex just as the line reaches it.",
+      "why_it_works": "The eye reads each value at the moment it is created, so the trend is told as a sequence instead of all at once.",
+      "sequence": ["empty grid with axes", "tip draws to point 1, label appears", "repeat for each month", "hold on the completed line"],
+      "timing_easing": "~0.6 s per segment, near-linear (est.)",
+      "requirements": "ordered series with 6–12 values",
+      "suitable_for": "monthly trends, growth stories, monitor-style tech looks",
+      "unsuitable_for": "dense series over ~20 points",
+      "variations": "speed up through flat stretches and slow at the peak; camera follows the tip",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear but flat pacing with no emphasis on the peak; labels unreadably small; monochrome green feels dated",
+  "notable": false
+}

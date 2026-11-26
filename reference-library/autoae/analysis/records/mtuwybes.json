@@ -1,0 +1,89 @@
+{
+  "code": "mtuwybes",
+  "title": "Dynamic Red YouTube Subscribe Bar Full CTA with Avatar & Icons",
+  "folder": "autoae-templates-05",
+  "variant_of": "13p64xjs",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "avatar disc with a red bar that unrolls to its right, holding channel name, subscriber count, like icon, subscribe pill and bell",
+    "purpose": "horizontal subscribe bar CTA (lower-third style)",
+    "audience": "video-platform creators",
+    "genre": ["social-creator"],
+    "use_case": ["outro-cta", "lower-third"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; avatar + bar centred as a single horizontal unit, upper-middle",
+    "palette_note": "black-to-deep-red diagonal gradient, platform-red bar, white pill and icons, navy avatar placeholder",
+    "lighting": "diagonal red glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "avatar > channel name > subscribe pill > icons"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans (est.)",
+    "weights_scale": "tiny: name ~1.2% W, count ~0.8% W",
+    "placement": "inside the bar, left-aligned",
+    "line_breaks": "2 lines (name + count)",
+    "kinetic": ["typewriter", "counter-roll"],
+    "readability": "low; UI-scale type in a landscape frame"
+  },
+  "motion": {
+    "summary": "The avatar pops in alone, then a red pill appears beside it and stretches into a long bar as the pair recentres. The bar shrinks to fit as name and count type in, and the like icon, subscribe pill and bell pop in from left to right.",
+    "techniques": ["scale-burst", "shape-morph", "stagger-cascade", "elastic-bounce"],
+    "easing": "elastic pops; stepped on twos (alternating spikes on strip); continuous low diff afterwards suggests a looping shimmer or wiggle",
+    "timing": "avatar 0.4–0.8 s; hold 0.63–1.5 s (measured); bar stretch + recentre 1.6–2.7 s; name/count 2.6–3.9 s; icons 4.4–5.9 s; hold 2.83–10.0 s by flow (measured; small UI changes continue to ~6 s)",
+    "principles": "overshoot on pops; bar 'breathes' wider then narrower before settling",
+    "relationships": "avatar and bar move as one unit so the composition stays centred as the bar grows"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow staged build to ~6 s, then hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "icons", "notification"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["cta"],
+    "beats": [
+      {"t": 0.6, "role": "cta", "what": "avatar"},
+      {"t": 2.2, "role": "cta", "what": "bar unrolls"},
+      {"t": 5.9, "role": "cta", "what": "like + subscribe + bell complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rect bar with size keys, icon pops with elastic expressions, Posterize Time",
+    "remotion_approach": "flex row; bar width spring overshoot (to 120% then back); children staggered scale springs; quantise frames to twos",
+    "assets_needed": "avatar",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Avatar-anchored bar overshoots wide, then tightens around its contents",
+      "technique_tags": ["shape-morph", "elastic-bounce", "stagger-cascade"],
+      "t_start": 1.6, "t_end": 5.9,
+      "what": "A bar grows out from beside an avatar, overshoots past its final width, then contracts to wrap the text and icons that pop in left to right.",
+      "why_it_works": "The overshoot-then-fit move makes the bar feel elastic and alive, and the left-to-right icon order matches the action sequence (like, subscribe, notify).",
+      "sequence": ["avatar alone", "small pill appears at its right", "pill stretches wide (overshoot)", "text types; bar contracts", "icons pop in sequence"],
+      "timing_easing": "stretch ~0.8 s, contract ~0.6 s, icons ~0.3 s each (est.)",
+      "requirements": "avatar, 2–3 action icons",
+      "suitable_for": "lower-thirds, subscribe/follow prompts, presenter tags",
+      "unsuitable_for": "small-screen vertical crops without scaling up",
+      "variations": "cursor clicks the pill; count ticks up",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "tiny UI in a big frame, stepped motion and a long hold; generic CTA",
+  "notable": false
+}

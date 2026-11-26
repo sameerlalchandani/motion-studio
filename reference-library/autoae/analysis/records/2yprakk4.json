@@ -1,0 +1,76 @@
+{
+  "code": "2yprakk4",
+  "title": "Sleek Glass Card Reveal Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.27 s) + motion strip + 1 strip 2.2–3.4 s @10fps (13 frames)",
+  "content": {
+    "subject": "a glowing italic label is overtaken by a growing deck of frosted-glass cards, each carrying a neon 'prohibited' icon",
+    "purpose": "'don't do this' / warning list opener with a premium glass look",
+    "audience": "explainer and tech creators",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["list-reveal", "hook-opener"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; label left of centre; glass cards stack to the right in perspective, each offset ~20% of a card width, angled slightly toward camera",
+    "palette_note": "near-black fabric-textured ground with vignette; amber glowing italic label; clear glass cards with thin light edges; red neon icons whose glow bleeds through the glass",
+    "lighting": "neon glow seen through frosted glass; card edges catch a thin highlight",
+    "depth": "layered-2.5d",
+    "texture": "fine woven texture in the ground; frosted blur in the glass",
+    "hierarchy": "frontmost card icon > label > rear cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic condensed sans caps (est.)",
+    "weights_scale": "~4% H",
+    "placement": "centre then left, partly behind the cards",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "medium; the label is partly hidden by the deck from ~2.5 s"
+  },
+  "motion": {
+    "summary": "An ember appears and the label glows on, then drifts left. Glass cards then appear one at a time, each fading in a step further right on a slight 3D angle, so the stack of red neon icons smears behind the glass layers like a chain of echoes.",
+    "techniques": ["stagger-cascade", "glow-pulse", "parallax-layers", "ease-out-entrance"],
+    "easing": "label slide ease-in-out; cards fade+slide ease-out, no overshoot (measured cadence, easing est.)",
+    "timing": "label appears 0.4–0.8 s; slides left 1.3–2.0 s (strip peak ~1.7 s); card 1 fades in 2.2–2.5 s, card 2 ~2.7–2.9 s, card 3 ~3.3–3.4 s (counted on strip), cards 4–5 by ~4.5 s; gentle drift to 6.3 s",
+    "principles": "overlap: each card starts before the previous finishes settling",
+    "relationships": "each card is a translated copy of the last, so the stack reads as one object multiplying"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow, even ~0.6 s cadence per card"},
+  "camera_3d": {"moves": ["static"], "perspective": "slight 3D Y-rotation on cards", "parallax": "small drift between card layers (est.)", "lighting_materials": "frosted glass with neon behind"},
+  "graphics": ["ui-cards", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [{"t": 0.8, "role": "setup", "what": "label glows on"}, {"t": 4.5, "role": "emphasis", "what": "five-card warning deck complete"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one glass card precomp (fast blur of the background via adjustment layer + stroke) duplicated with time offset and position offset; glow on the icon",
+    "remotion_approach": "cards as divs with backdrop-filter: blur, 1px light border, rotateY(-12deg); icon with red drop-shadow behind; map i → delay i*18 frames, translateX i*offset",
+    "assets_needed": "icon SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Frosted-glass card deck multiplying sideways",
+      "technique_tags": ["stagger-cascade", "parallax-layers"],
+      "t_start": 2.2, "t_end": 4.5,
+      "what": "Identical frosted-glass cards fade in one by one, each offset to the side of the last, so the glowing icons behind them form a blurred chain.",
+      "why_it_works": "Glass layers give depth cheaply, and the repeated icon becomes a count ('many of these') without any numbers.",
+      "sequence": ["card 1 fades in over the label", "card 2 appears one step right", "repeat to N cards", "deck drifts slightly"],
+      "timing_easing": "~0.3 s fade per card, ~0.55 s cadence (measured on strip)",
+      "requirements": "backdrop blur, a glowing icon",
+      "suitable_for": "warnings, multiple mistakes, 'N reasons', feature counts",
+      "unsuitable_for": "distinct items that each need reading",
+      "variations": "different icon per card; deck fans in an arc; cards stack in depth instead of sideways",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the glass-over-neon look is genuinely attractive and restrained; label gets buried and the motion is slow",
+  "notable": false
+}

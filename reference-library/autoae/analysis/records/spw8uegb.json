@@ -1,0 +1,89 @@
+{
+  "code": "spw8uegb",
+  "title": "3-Step Animation with 3D Effect",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three numbered step pills arrive in a row, then the whole row tilts back into 3D perspective",
+    "purpose": "present a three-step process",
+    "audience": "explainer and course creators",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "three pills in a horizontal row across the middle, each with a big numeral overlapping its left end",
+    "palette_note": "navy-black ground with an indigo haze; violet glowing pill outlines; white numerals and italic labels; white bloom behind the active step",
+    "lighting": "a white glow travels with the newest pill",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "numerals > labels > pills"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic sans numerals + bold italic labels (est.)",
+    "weights_scale": "numerals ~6% W; labels ~2% W",
+    "placement": "numeral overlapping the pill's left edge, label inside",
+    "line_breaks": "one short label per step",
+    "kinetic": ["slide-in", "blur-in"],
+    "readability": "high on the flat row; lower after the tilt"
+  },
+  "motion": {
+    "summary": "Each pill rises from below with its numeral spinning/blurring in and a white glow behind it, staggered left to right on a staircase. Once all three are in line, the row tilts back into a floor-plane perspective and holds.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "glow-pulse"],
+    "easing": "ease-out rises; tilt is an ease-in-out swing (strip: largest flow 3.0–4.0 s) (est.)",
+    "timing": "step 1 0.4–1.2 s; step 2 1.4–2.0 s; step 3 1.9–2.4 s; labels fill 2.0–3.0 s; 3D tilt 3.2–4.0 s; hold 4.4–6.0 s (measured hold, rest estimated)",
+    "principles": "overlap: each step enters before the previous settles; follow-through in the tilt",
+    "relationships": "steps enter on a rising diagonal then level, suggesting progression"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "steady three-beat build, one big 3D move, short hold"
+  },
+  "camera_3d": {
+    "moves": ["tilt"],
+    "perspective": "row rotates in 3D about its horizontal axis",
+    "parallax": "slight depth falloff along the row after the tilt",
+    "lighting_materials": "glowing outline pills"
+  },
+  "graphics": ["ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "step 1 lands"},
+      {"t": 2.4, "role": "explanation", "what": "all three steps visible"},
+      {"t": 4.0, "role": "emphasis", "what": "row tilts into 3D"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer pills in a 3D precomp with X-rotation keys; glow effect; staggered position keys",
+    "remotion_approach": "flex row inside a perspective container; rotateX/rotateY interpolate after the stagger; radial-gradient glow follows the active step",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Flat step row tilts onto a floor plane",
+      "technique_tags": ["stagger-cascade", "other:perspective-tilt"],
+      "t_start": 0.4, "t_end": 4.0,
+      "what": "Numbered steps build flat and readable, then the whole row rotates back into perspective as if laid on a floor receding to the right.",
+      "why_it_works": "Readable first, dramatic second: the 3D tilt turns a static list into a path you could walk along.",
+      "sequence": ["step pills rise one by one with a glow", "labels fill", "whole row rotates back in 3D", "hold in perspective"],
+      "timing_easing": "~0.5 s per step, ~0.8 s tilt ease-in-out (est.)",
+      "requirements": "3–5 short steps",
+      "suitable_for": "process, roadmap, how-it-works",
+      "unsuitable_for": "long labels (perspective shrinks the far ones)",
+      "variations": "camera then travels along the tilted row; tilt to vertical for a ladder",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the tilt adds lift; glowing-outline pills and italic labels feel stock",
+  "notable": false
+}

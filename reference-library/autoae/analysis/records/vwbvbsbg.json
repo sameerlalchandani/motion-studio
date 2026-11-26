@@ -1,0 +1,72 @@
+{
+  "code": "vwbvbsbg",
+  "title": "Triangle Video Flowchart Modern Animated Process Visualization",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dashed triangle traced by a glowing node with labelled badges at two base corners, closing with a centre logo",
+    "purpose": "simple 2–3 part process or relationship diagram",
+    "audience": "business and explainer creators",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "triangle centred; badges at the two base vertices; logo orb in the middle at the end",
+    "palette_note": "near-black with soft grey glow; dashed grey guide; orange-to-yellow traced edges; violet badges; orange labels",
+    "lighting": "glow on badges",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "centre logo > badges > labels"
+  },
+  "typography": {"present": true, "faces": "bold sans (est.)", "weights_scale": "~2% W close, ~1% W wide", "placement": "outside each base vertex", "line_breaks": "one short label each", "kinetic": ["typewriter"], "readability": "high close, low wide"},
+  "motion": {
+    "summary": "A node descends the right edge of a dashed triangle and stamps a badge, runs along the base to stamp the second, then the camera pulls back while the left edge closes up to the apex and a logo pops in the centre.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "scale-burst"],
+    "easing": "edges ease in and out; pull-back smooth (est.)",
+    "timing": "first edge 0.1–1.4 s; base run 2.6–3.6 s (strip bell ~3.2 s); closing edge and pull-back 4.9–6.0 s (bell ~5.6 s); logo ~6.8–7.1 s; hold 7.53–10.7 s (measured)",
+    "principles": "staging: one vertex at a time; closure on the final edge",
+    "relationships": "camera follows the node, then releases it for the wide"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three beats then a long hold"},
+  "camera_3d": {"moves": ["follow", "pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["flow-diagram", "logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "first labelled vertex"},
+      {"t": 3.6, "role": "explanation", "what": "second labelled vertex"},
+      {"t": 7.0, "role": "payoff", "what": "closed triangle with centre logo"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) same rig as the pentagon/square flowcharts",
+    "remotion_approach": "SVG triangle; dashoffset per edge; badge via getPointAtLength; camera transform",
+    "assets_needed": "icon per node",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Closing the shape during the pull-back",
+      "technique_tags": ["path-draw-stroke", "pull-out"],
+      "t_start": 4.9, "t_end": 7.1,
+      "what": "The last edge of the diagram draws while the camera is already pulling back, so the shape visibly closes as it comes into full view, then the centre mark appears.",
+      "why_it_works": "Overlapping the closure with the reveal makes the 'complete system' moment one gesture instead of two.",
+      "sequence": ["last labelled vertex holds", "camera starts pulling back", "final edge draws to the start point", "shape fully visible and closed", "centre mark pops"],
+      "timing_easing": "~1.1 s overlap, ease-in-out (est.)",
+      "requirements": "closed path diagram",
+      "suitable_for": "cycles, triads (e.g. three pillars)",
+      "unsuitable_for": "open-ended flows",
+      "variations": "apex gets a third label; centre counter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "competent and clear; only two labelled vertices on a triangle feels unfinished",
+  "notable": false
+}

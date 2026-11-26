@@ -1,0 +1,65 @@
+{
+  "code": "ygdhcobi",
+  "title": "SaaS Glass Button Click Animation Blue Texture Ripple",
+  "folder": "autoae-templates-01",
+  "variant_of": "poxsv5dc",
+  "variant_note": "structurally different",
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip + 1 strip 2.0–3.0 s @15fps (16 frames)",
+  "content": {
+    "subject": "same glass prompt bar and cursor click, but the click sends a cluster of pixel blocks sweeping along the inside of the bar instead of a dot ring",
+    "purpose": "micro-interaction beat for a submit/generate click",
+    "audience": "SaaS / AI product marketers",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; glass prompt bar centred-right ~50% W over a scenic plate",
+    "palette_note": "navy/ice-blue canyon plate, frosted glass bar, bright blue button and blue pixel blocks",
+    "lighting": "plate-driven",
+    "depth": "layered-2.5d",
+    "texture": "pixel/mosaic blocks inside the glass",
+    "hierarchy": "button > sweeping blocks > prompt text"
+  },
+  "typography": {"present": true, "faces": "neutral sans UI text (est.)", "weights_scale": "~1.5% W", "placement": "inside bar", "line_breaks": "one line", "kinetic": ["static"], "readability": "low; UI-size"},
+  "motion": {
+    "summary": "The cursor clicks send and a small cluster of square pixel blocks bursts from the button, then travels right-to-left through the bar, flickering in size as it goes. It reaches the left edge and dissolves, and the scene holds still.",
+    "techniques": ["cursor-click-sim", "other:pixel-block-sweep"],
+    "easing": "near-linear travel with flickering block sizes (measured from strip)",
+    "timing": "click ~2.0 s; block cluster at button 2.07–2.2 s; sweeps left 2.2–2.95 s; still from ~2.97 s (measured strip and hold)",
+    "principles": "follow-through: energy travels away from the press point through the component",
+    "relationships": "blocks stay clipped inside the bar shape"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow approach, one short sweep, long still tail"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "frosted glass"},
+  "graphics": ["search-bar", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "emphasis"], "beats": [{"t": 0.8, "role": "setup", "what": "cursor approaches"}, {"t": 2.0, "role": "emphasis", "what": "click sends pixel sweep"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) animated mosaic/pixel layer masked to the bar shape with a moving mask, or particle grid with random scale",
+    "remotion_approach": "absolutely positioned small squares inside an overflow-hidden bar; x = eased(t); per-square scale noise(frame)",
+    "assets_needed": "background plate, cursor icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Pixel-block energy sweep through a component after a click",
+      "technique_tags": ["other:pixel-block-sweep", "cursor-click-sim"],
+      "t_start": 2.0, "t_end": 2.95,
+      "what": "A clump of flickering square pixels spawns at the clicked button and runs across the inside of the input field to the far edge.",
+      "why_it_works": "It shows data being 'sent' through the component, a digital alternative to a soft ripple.",
+      "sequence": ["click", "pixel cluster spawns at button", "cluster travels across the bar", "dissolves at far edge"],
+      "timing_easing": "~0.9 s travel, roughly linear (measured)",
+      "requirements": "a contained UI shape to clip the blocks",
+      "suitable_for": "send/submit, upload, processing beats",
+      "unsuitable_for": "organic or soft brands",
+      "variations": "cluster leaves a trail that fills the bar as a progress bar; blocks resolve into the answer text",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tiny effect at UI scale, hard to see; static plate does most of the work",
+  "notable": false
+}

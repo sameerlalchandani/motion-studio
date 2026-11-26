@@ -1,0 +1,88 @@
+{
+  "code": "npwnnydm",
+  "title": "Dynamic DM Flood Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.93 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a comment field where a keyword is typed and posted, after which comment-and-reply pairs ('sent, check DM') stack in beneath",
+    "purpose": "show the 'comment a keyword, get it in DMs' engagement mechanic",
+    "audience": "creators and social media marketers",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["outro-cta", "social-post", "app-demo"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; input line + gradient post button upper-middle; thread of comment pairs stacked below, left-aligned",
+    "palette_note": "warm light grey ground, black type, violet-to-blue gradient pill button, grey placeholder avatars",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "typed keyword + button > thread"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Montserrat-like, est.)",
+    "weights_scale": "keyword ~5% W; thread text ~2% W",
+    "placement": "centred input, left-aligned thread",
+    "line_breaks": "1 line per item",
+    "kinetic": ["typewriter", "kinetic-stack"],
+    "readability": "medium: thread text small"
+  },
+  "motion": {
+    "summary": "An underline draws, a keyword types onto it and a post button grows beside it; a cursor clicks post, the input reverts to placeholder and comment/reply pairs slide in and stack, pushing the layout up as they pile on.",
+    "techniques": ["cursor-click-sim", "stagger-cascade", "ease-out-entrance"],
+    "easing": "smooth ease-out on stacking; pill grows with a small overshoot (est.)",
+    "timing": "underline + keyword 0.1–0.4 s; button 0.4–0.8 s; click ~0.8 s; stack + layout shift 1.0–1.9 s (flow peak ~1.3 s); hold 1.93–2.97 s (measured)",
+    "principles": "cause and effect: one click triggers the flood",
+    "relationships": "each new pair pushes earlier ones and the input up"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one quick action, one burst, short hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "chat-bubbles", "search-bar"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "keyword posted"},
+      {"t": 1.5, "role": "proof", "what": "auto-replies flood in"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text + shape UI layers, typewriter, cursor PNG, comment precomps with staggered Y position",
+    "remotion_approach": "input with sliced text; pill width spring; cursor path; comment list items with staggered translateY + opacity and container shift",
+    "assets_needed": "avatar placeholders, cursor",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "One post triggers a stacking flood of replies",
+      "technique_tags": ["cursor-click-sim", "stagger-cascade"],
+      "t_start": 0.8, "t_end": 1.9,
+      "what": "After a cursor posts a comment, matching reply pairs slide in rapidly and stack, pushing the input upward.",
+      "why_it_works": "Shows an automation or popularity mechanic as cause and effect in a second; the flood implies scale.",
+      "sequence": ["keyword typed", "post clicked", "first reply pair slides in", "more pairs stack fast, list shifts up"],
+      "timing_easing": "~1 s, ~0.2 s stagger, ease-out (est.)",
+      "requirements": "a comment/reply item template",
+      "suitable_for": "CTAs ('comment X'), auto-DM tools, engagement proof",
+      "unsuitable_for": "calm narrative pieces",
+      "variations": "notification badges counting up; replies in chat bubbles",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear mechanic in under 3 s, but tiny UI type and a plain layout",
+  "notable": false
+}

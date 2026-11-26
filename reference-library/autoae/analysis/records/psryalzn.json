@@ -1,0 +1,76 @@
+{
+  "code": "psryalzn",
+  "title": "Four Glowing Texts on Roman Columns",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four labels carried up on classical columns of rising height, forming a staircase",
+    "purpose": "rank or progression of four items (good, better, best, top)",
+    "audience": "social explainers, tier lists",
+    "genre": ["2d-motion-graphics", "data-viz-infographic"],
+    "use_case": ["list-reveal", "comparison", "process-steps"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "four columns evenly spaced left to right, heights stepping up ~25% each; labels sit on the capitals",
+    "palette_note": "charcoal radial ground; white-grey marble columns; yellow labels with orange glow",
+    "lighting": "soft cylindrical shading on columns; glow on labels",
+    "depth": "flat-2d",
+    "texture": "none (flow metric is noisy during the hold although frame diff is near zero; likely codec noise in the dark ground, not motion)",
+    "hierarchy": "tallest column right = top rank"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed caps (est.)",
+    "weights_scale": "one weight, ~3% W cap height, small",
+    "placement": "on top of each column",
+    "line_breaks": "one short label each",
+    "kinetic": ["slide-in"],
+    "readability": "medium; labels are small"
+  },
+  "motion": {
+    "summary": "Columns rise out of the bottom edge one after another, each taller than the last, carrying their labels up with them. Then everything holds.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "fast ease-out rise with motion blur on the label (est.)",
+    "timing": "rises at ~0.3, 0.6, 0.9, 1.1 s (strip diff peaks); all settled ~1.3 s; hold to 5.0 s (estimated)",
+    "principles": "overlap: each column starts before the previous settles",
+    "relationships": "label is parented to its column top"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick four-step build then long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["bar-chart", "other:pedestal-columns"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["comparison", "payoff"],
+    "beats": [{"t": 0.3, "role": "comparison", "what": "lowest column rises"}, {"t": 1.1, "role": "payoff", "what": "tallest column completes the staircase"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) column illustrations with position keyframes from below frame, staggered offsets, motion blur",
+    "remotion_approach": "four absolutely positioned column SVGs; translateY spring from below frame with stagger; label as child",
+    "assets_needed": "column illustration (or any pedestal shape)",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Pedestal staircase rise for ranked items",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.3, "t_end": 1.3,
+      "what": "Pedestals of increasing height push up from the bottom edge in order, each carrying a label on top, so the final frame reads as a ranking staircase.",
+      "why_it_works": "Height and order both encode rank, so the viewer gets the hierarchy without numbers; a themed pedestal turns a bar chart into an object.",
+      "sequence": ["shortest pedestal rises", "next taller rises ~0.3 s later", "repeat", "tallest lands last"],
+      "timing_easing": "~0.3 s per rise, ease-out, blur on fast frames (est.)",
+      "requirements": "3–5 labels or logos, a pedestal graphic",
+      "suitable_for": "tier lists, growth steps, best-of countdowns",
+      "unsuitable_for": "unranked lists, exact data",
+      "variations": "podium order 2-1-3; pedestals as bars with counters; final pedestal glows",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear ranking metaphor, but the clip-art columns and tiny glowing labels are cheap",
+  "notable": false
+}

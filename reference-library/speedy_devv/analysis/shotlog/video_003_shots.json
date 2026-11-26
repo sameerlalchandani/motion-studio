@@ -1,0 +1,1426 @@
+{
+ "video": "video_003",
+ "topic": "How a capacitive touchscreen works: it senses missing charge, not pressure (why gloves fail, rain misfires, touchscreen gloves work)",
+ "sampling": "5 contact sheets at 1 fps (85 frames) + 17 frame_strip close-ups (6 at 60 fps, 11 at 30 fps; 680 frames, about 17 s inspected frame by frame) + measure_frame/OpenCV pixel reads on 8 frames. Source is 60 fps, so frame numbers below are 60 fps frames. Shots 10, 13, 15, 18, 19 and 21 internals come from the sheets only (est.).",
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 6.3,
+   "narration": "Your phone screen reacts to the lightest brush of your finger, and ignores a pen pressed as hard as you can.",
+   "visual_concept": "Hook as a side-elevation cut-away of the screen: a fingertip and a ballpoint pen hover over the same glass stack. Under the finger the gold charge arcs bend and stream up; under the pen only white static sparks appear. The contrast is the whole argument in one frame.",
+   "layout": "Full-bleed stage, no narrator. Caption band 0-0.26 H on a #101010 top gradient. Cross-section stack (glass, arcs, electrodes, RGB subpixel row) spans the full width at ~0.55-0.75 H; finger enters top-left, pen top-right. Footnote 'Magnified illustration' bottom-left.",
+   "elements": [
+    "finger-macro-render",
+    "pen-render",
+    "cross-section-stack",
+    "gold-field-arcs",
+    "rgb-subpixel-row",
+    "leader-labels CHARGE/WIRES/GLASS",
+    "footnote"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (📱 before 'phone')",
+   "animations": [
+    {
+     "what": "first word 'Your'",
+     "type": "blur-in",
+     "from": "in place",
+     "start": 0.083,
+     "end": 0.1,
+     "easing": "step",
+     "basis": "measured: f5 blurred, f6 sharp",
+     "notes": "caption on screen 0.08 s into the reel; stage is already fully composed on f0"
+    },
+    {
+     "what": "'phone' + emoji icon",
+     "type": "blur-in, icon arrives same frame",
+     "from": "in place",
+     "start": 0.25,
+     "end": 0.267,
+     "easing": "step",
+     "basis": "measured: f15 blurred, f16 sharp",
+     "notes": "'Your' dims to grey on f14, one frame BEFORE the next word lands"
+    },
+    {
+     "what": "keyword box on 'phone'",
+     "type": "handles then stroke then fill",
+     "from": "in place",
+     "start": 0.317,
+     "end": 0.383,
+     "easing": "step build",
+     "basis": "measured: f19-f23 (4 frames at 60 fps = 2 at 30)",
+     "notes": "faster than video_001's 4 frames at 30 fps"
+    },
+    {
+     "what": "GLASS leader label",
+     "type": "blur-in with hairline leader",
+     "from": "in place",
+     "start": 0.25,
+     "end": 0.283,
+     "easing": "step",
+     "basis": "measured: f15-f17",
+     "notes": "lands with the word 'phone'"
+    },
+    {
+     "what": "charge arcs bend toward finger",
+     "type": "field lines stream up into fingertip",
+     "from": "electrodes",
+     "start": 1.9,
+     "end": 2.15,
+     "easing": "ease-in-out",
+     "basis": "measured: motion burst 1.90-2.15",
+     "notes": "glow intensifies under contact"
+    },
+    {
+     "what": "camera trucks right from finger to pen",
+     "type": "lateral pan",
+     "from": "left subject",
+     "start": 3.55,
+     "end": 3.9,
+     "easing": "ease-out",
+     "basis": "measured: f213-f234",
+     "notes": "events.json 'hard change' 3.767 is this pan, not a cut; pen descends during the pan and white sparks spawn on the glass"
+    }
+   ],
+   "transition_out": {
+    "type": "continuous (same set, camera push onto pen)",
+    "duration": 0.0,
+    "basis": "estimated from sheets"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAP-WORD-BLUR-IN",
+    "CAP-INLINE-EMOJI-ICON",
+    "CAP-KEYWORD-SELECT-BOX",
+    "DIA-CROSS-SECTION-STACK",
+    "DIA-FIELD-ARCS",
+    "TXT-LEADER-CALLOUT",
+    "CAM-TRUCK-PAN",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 2,
+   "start": 6.3,
+   "end": 12.55,
+   "narration": "So what is it actually feeling? It isn't really feeling pressure, it's measuring the electricity in your body.",
+   "visual_concept": "Pen presses into the glass and nothing happens to the arcs. On 'pressure' the finger returns; on 'electricity' (⚡ icon) the arcs flare under it. Camera pulls back to show the finger on a whole slab of screen.",
+   "layout": "Same cross-section set; pen fills the upper-right stage; final pull-out frames the slab at ~0.55 H.",
+   "elements": [
+    "pen-render",
+    "finger-macro-render",
+    "cross-section-stack",
+    "gold-field-arcs"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (⚡ 'electricity')",
+   "animations": [
+    {
+     "what": "finger re-enters",
+     "type": "slide-in with blur",
+     "from": "top-left",
+     "start": 9.43,
+     "end": 9.7,
+     "easing": "ease-in",
+     "basis": "measured: motion burst 9.43-9.70",
+     "notes": "lands on 'pressure'"
+    },
+    {
+     "what": "pull-out to whole slab",
+     "type": "camera dolly out",
+     "from": "macro",
+     "start": 11.65,
+     "end": 12.5,
+     "easing": "ease-out",
+     "basis": "measured: burst 11.65-12.83, f720-f750",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "push up (new scene rises from below, old scene darkens and drifts up)",
+    "duration": 0.25,
+    "basis": "measured: f750-f765"
+   },
+   "sfx_guess": "candidate transients 6.78, 9.72, 11.17 (≥0.1 s from word starts), unverified",
+   "pattern_ids": [
+    "DIA-CROSS-SECTION-STACK",
+    "DIA-FIELD-ARCS",
+    "CAP-INLINE-EMOJI-ICON",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 3,
+   "start": 12.55,
+   "end": 16.2,
+   "narration": "Imagine it's winter, and you're trying to answer a call with your gloves on.",
+   "visual_concept": "Stylised 3D phone in a knit-gloved hand: lock screen 7:42, snowflakes, frosty breath haze; the screen swaps to an incoming call from 'Sofia'.",
+   "layout": "Phone centred at ~0.35-0.75 H, glove fills the bottom third.",
+   "elements": [
+    "phone-3d-render",
+    "knit-glove-render",
+    "ios-lock-screen",
+    "ios-incoming-call",
+    "snow-particles",
+    "breath-haze"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (🧤 'gloves')",
+   "animations": [
+    {
+     "what": "bare finger exits",
+     "type": "slide out",
+     "from": "phone",
+     "start": 12.6,
+     "end": 13.1,
+     "easing": "ease-in",
+     "basis": "measured: f756-f786",
+     "notes": "replaced by the glove context"
+    },
+    {
+     "what": "snowflakes spawn on 'winter'",
+     "type": "particles fade in",
+     "from": "screen",
+     "start": 13.17,
+     "end": 13.3,
+     "easing": "linear",
+     "basis": "measured: f790-f798",
+     "notes": ""
+    },
+    {
+     "what": "lock screen to incoming call",
+     "type": "UI state swap",
+     "from": "lock",
+     "start": 14.6,
+     "end": 14.75,
+     "easing": "dissolve",
+     "basis": "estimated: hard change 14.683 + sheet",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "zoom-through into the glass",
+    "duration": 0.35,
+    "basis": "measured: f972-f992"
+   },
+   "sfx_guess": "candidate whoosh/chime at 13.40 (strength 1.73, ≥0.1 s from a word), unverified",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "CAP-INLINE-EMOJI-ICON"
+   ]
+  },
+  {
+   "id": 4,
+   "start": 16.2,
+   "end": 19.25,
+   "narration": "Under the glass of your phone, there's a grid of wires you can't see,",
+   "visual_concept": "Camera dives into the call screen until it is just blurred wallpaper. A bright vertical band sweeps left to right; only inside the band a diamond lattice of wires is visible, so the wires are shown and stay 'invisible'.",
+   "layout": "Screen fills frame; caption over the darkened top edge of the phone.",
+   "elements": [
+    "phone-screen-closeup",
+    "glass-reflection-sheen",
+    "diamond-wire-lattice",
+    "reveal-band"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "dive into screen",
+     "type": "scale-up push",
+     "from": "full phone",
+     "start": 16.2,
+     "end": 16.55,
+     "easing": "ease-out",
+     "basis": "measured: f972-f993",
+     "notes": "then a slow continued creep to 17.4 with growing defocus"
+    },
+    {
+     "what": "glass reflection",
+     "type": "diagonal sheen drift",
+     "from": "upper-left",
+     "start": 16.6,
+     "end": 17.3,
+     "easing": "linear",
+     "basis": "measured: f996-f1038",
+     "notes": ""
+    },
+    {
+     "what": "lattice reveal band",
+     "type": "band wipe L to R, lattice visible only inside",
+     "from": "left edge",
+     "start": 17.73,
+     "end": 18.5,
+     "easing": "ease-in-out",
+     "basis": "measured: f1064-f1110",
+     "notes": "starts on 'a', centred on 'grid'"
+    },
+    {
+     "what": "phrase clear",
+     "type": "all words off",
+     "from": "",
+     "start": 18.62,
+     "end": 18.68,
+     "easing": "step",
+     "basis": "measured: f1117 last, f1118-f1121 blank (4 frames at 60 fps)",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "blur dissolve to dark lattice",
+    "duration": 0.2,
+    "basis": "measured: f1152-f1164"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE",
+    "FX-SHEEN-SWEEP",
+    "FX-REVEAL-BAND",
+    "CAP-PHRASE-CLEAR",
+    "TRN-BLUR-DISSOLVE",
+    "CAP-SCRIM-BAND"
+   ]
+  },
+  {
+   "id": 5,
+   "start": 19.25,
+   "end": 23.3,
+   "narration": "rows going one way, and columns going the other. Everywhere a row",
+   "visual_concept": "Flat dark lattice; rows light up one after another with bright comet heads, top row brighter with ROW label; then a vertical column lights with COLUMN label; finally every node glows.",
+   "layout": "Lattice fills 0.27-0.95 H; footnote 'The wires are transparent in a real phone' at ~0.72 H left.",
+   "elements": [
+    "diamond-wire-lattice",
+    "comet-trace",
+    "ROW/COLUMN labels",
+    "footnote"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "rows trace in",
+     "type": "staggered line trace with comet head",
+     "from": "left",
+     "start": 19.93,
+     "end": 20.4,
+     "easing": "ease-out per row",
+     "basis": "measured: f1196-f1224",
+     "notes": "~2-frame stagger between rows (60 fps), top row lands first and stays brightest"
+    },
+    {
+     "what": "column highlight",
+     "type": "vertical band brightens",
+     "from": "top",
+     "start": 21.98,
+     "end": 22.15,
+     "easing": "ease-in-out",
+     "basis": "measured: motion burst 21.98-22.15",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "zoom-dive with camera tilt into one crossing",
+    "duration": 0.3,
+    "basis": "measured: f1398-f1416"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "DIA-LATTICE-TRACE",
+    "TXT-LEADER-CALLOUT",
+    "TXT-SOURCE-FOOTNOTE",
+    "CAP-SCRIM-BAND"
+   ]
+  },
+  {
+   "id": 6,
+   "start": 23.3,
+   "end": 27.65,
+   "narration": "crosses a column, the phone holds a tiny electric charge, and it checks",
+   "visual_concept": "Perspective close-up of the wire grid with white clips at each crossing. One crossing is labelled, one cell glows gold, then charge arcs spring up over it and a mono '100' value appears on 'checks'.",
+   "layout": "Tilted grid fills the frame diagonally; labels top-left at ~0.37 H.",
+   "elements": [
+    "perspective-wire-grid",
+    "crossing-clip",
+    "CROSSING/CHARGE labels",
+    "gold-field-arcs",
+    "mono-value"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "tilt-dive",
+     "type": "zoom + rotate from flat to perspective",
+     "from": "flat lattice",
+     "start": 23.3,
+     "end": 23.6,
+     "easing": "ease-out",
+     "basis": "measured: f1398-f1416, burst 23.25-23.58",
+     "notes": "node highlights blow out mid-move, then settle"
+    },
+    {
+     "what": "CROSSING callout",
+     "type": "hairline leader draws, then label blurs in",
+     "from": "crossing",
+     "start": 23.87,
+     "end": 23.97,
+     "easing": "step",
+     "basis": "measured: f1432 line, f1436-f1438 label",
+     "notes": ""
+    },
+    {
+     "what": "charge arcs",
+     "type": "arcs grow up from the crossing",
+     "from": "cell",
+     "start": 25.75,
+     "end": 26.23,
+     "easing": "ease-in-out",
+     "basis": "measured: motion burst",
+     "notes": "lands on 'charge' (26.20)"
+    }
+   ],
+   "transition_out": {
+    "type": "pull-out to whole matrix",
+    "duration": 0.35,
+    "basis": "measured: f1656-f1680"
+   },
+   "sfx_guess": "candidates at 25.92, 26.32, 27.61 (≥0.1 s from word starts), unverified",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE",
+    "TXT-LEADER-CALLOUT",
+    "DIA-FIELD-ARCS",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 7,
+   "start": 27.65,
+   "end": 30.15,
+   "narration": "every one of those crossings over and over.",
+   "visual_concept": "Camera pulls back until hundreds of crossings, each tagged 100, form a texture. A bright horizontal scan line sweeps down the matrix repeatedly. A stat lands: '120 scans a second', with 'Apple, iPhone X and later' as source.",
+   "layout": "Matrix band 0.30-0.65 H; stat bottom-left at ~0.70 H.",
+   "elements": [
+    "value-matrix",
+    "scan-line",
+    "stat-number",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "pull-out",
+     "type": "zoom out with blur",
+     "from": "single crossing",
+     "start": 27.65,
+     "end": 28.0,
+     "easing": "ease-in-out",
+     "basis": "measured: f1658-f1680",
+     "notes": ""
+    },
+    {
+     "what": "scan line",
+     "type": "horizontal line sweeps down",
+     "from": "top",
+     "start": 28.0,
+     "end": 30.1,
+     "easing": "linear, repeating",
+     "basis": "measured: f1680-f1728 (~0.02 H per 2 frames)",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "push up with vertical motion blur",
+    "duration": 0.17,
+    "basis": "measured: f1809-f1819"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-SCAN-LINE",
+    "TXT-SOURCE-FOOTNOTE",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 8,
+   "start": 30.15,
+   "end": 34.5,
+   "narration": "Your body is mostly salty water, so it conducts electricity.",
+   "visual_concept": "Back to the cross-section set, now with a mono readout row (100 under every electrode). The fingertip drops in, then turns translucent to show Na+ and Cl- ions inside.",
+   "layout": "Finger in 0.30-0.55 H; stack at 0.60-0.72 H; readout row at 0.735 H (measured).",
+   "elements": [
+    "finger-macro-render",
+    "ion-particles",
+    "cross-section-stack",
+    "readout-row",
+    "footnote"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (💧 'salty')",
+   "animations": [
+    {
+     "what": "glass slab edge descends",
+     "type": "slide down",
+     "from": "top",
+     "start": 30.35,
+     "end": 30.5,
+     "easing": "ease-out",
+     "basis": "measured: f1821-f1830",
+     "notes": ""
+    },
+    {
+     "what": "finger drops in",
+     "type": "slide in",
+     "from": "top-left",
+     "start": 30.5,
+     "end": 31.2,
+     "easing": "ease-out",
+     "basis": "measured: burst 30.15-31.2 + f1830-f1833",
+     "notes": ""
+    },
+    {
+     "what": "x-ray to ions",
+     "type": "skin fades to translucent shell, ions appear",
+     "from": "",
+     "start": 31.7,
+     "end": 32.0,
+     "easing": "est. ease-out",
+     "basis": "estimated from sheet",
+     "notes": "ions drift slowly while visible"
+    }
+   ],
+   "transition_out": {
+    "type": "continuous (x-ray reverses)",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidate at 32.71 (1.41), unverified",
+   "pattern_ids": [
+    "TRN-PUSH-UP-BLUR",
+    "DIA-CROSS-SECTION-STACK",
+    "DIA-NODE-READOUT-ROW",
+    "FX-XRAY-CUTAWAY",
+    "CAP-INLINE-EMOJI-ICON"
+   ]
+  },
+  {
+   "id": 9,
+   "start": 34.5,
+   "end": 40.1,
+   "narration": "When your bare fingertip gets close to the glass, it pulls a little of that charge away from the crossings right under it.",
+   "visual_concept": "Finger descends and glows warm; arcs under it stream up into the skin. A white pulse runs along the electrode row and the three readouts beneath the finger count down from 100 to 81, 62, 84. A bracket groups them.",
+   "layout": "As shot 8; finger occupies 0.28-0.58 H.",
+   "elements": [
+    "finger-macro-render",
+    "gold-field-arcs",
+    "readout-row",
+    "group-bracket",
+    "footnote 'Values illustrative'"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "electrode pulse",
+     "type": "white flash travels along the row",
+     "from": "left",
+     "start": 37.5,
+     "end": 37.77,
+     "easing": "linear",
+     "basis": "measured: f2250-f2266",
+     "notes": "the 'scan' made visible"
+    },
+    {
+     "what": "readouts count down",
+     "type": "irregular decrement counter",
+     "from": "100",
+     "start": 37.55,
+     "end": 38.05,
+     "easing": "ease-out",
+     "basis": "measured: f2252-f2282",
+     "notes": "sequence e.g. 100-97-94-90-86-85-83-82-81 and 100-91-86-78-74-71-68-66-64-63-62; values turn white, unchanged ones stay grey"
+    },
+    {
+     "what": "bracket",
+     "type": "draw-in under changed values",
+     "from": "",
+     "start": 39.8,
+     "end": 39.95,
+     "easing": "est.",
+     "basis": "estimated: present at f2397",
+     "notes": "lands on 'under'"
+    }
+   ],
+   "transition_out": {
+    "type": "camera orbit from side elevation to 3/4 overhead",
+    "duration": 0.25,
+    "basis": "measured: f2405-f2420"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "DIA-FIELD-ARCS",
+    "DIA-NODE-READOUT-ROW",
+    "TXT-LIVE-COUNTER",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 10,
+   "start": 40.1,
+   "end": 44.9,
+   "narration": "The phone sees a small dip at those exact crossings, and says, that's a touch.",
+   "visual_concept": "Overhead 3/4 view of the whole curved-corner screen grid, every crossing tagged; a cluster of low values (81, 62, 95, 83...) is highlighted as raised translucent tiles, then marked with a green touch ring on 'touch'.",
+   "layout": "Grid tilted across 0.28-0.80 H with the phone's rounded corner bottom-left.",
+   "elements": [
+    "iso-screen-grid",
+    "mono-values",
+    "highlight-tiles",
+    "touch-ring"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "orbit reveal",
+     "type": "3D camera rotation with blur",
+     "from": "side elevation",
+     "start": 40.1,
+     "end": 40.3,
+     "easing": "ease-out",
+     "basis": "measured: f2405-f2418",
+     "notes": "events.json 40.117/40.2/40.35 are this single move"
+    },
+    {
+     "what": "dipped cells lift",
+     "type": "tiles brighten/lift",
+     "from": "",
+     "start": 42.1,
+     "end": 42.35,
+     "easing": "ease-in",
+     "basis": "measured: burst 42.12-42.32",
+     "notes": "fade back by 43.6"
+    },
+    {
+     "what": "touch ring",
+     "type": "green ring pops at cluster",
+     "from": "",
+     "start": 44.25,
+     "end": 44.45,
+     "easing": "ease-out",
+     "basis": "measured: burst 44.25-44.43; ring seen on sheet 45.0",
+     "notes": "lands on 'touch' (44.36)"
+    }
+   ],
+   "transition_out": {
+    "type": "continuous",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidate at 41.64 (1.40), unverified",
+   "pattern_ids": [
+    "CAM-ORBIT-REVEAL",
+    "UI-TOUCH-RING",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 11,
+   "start": 44.9,
+   "end": 49.4,
+   "narration": "And because it measures every crossing separately, it can follow two fingers at once,",
+   "visual_concept": "Same overhead grid; a scan sweep crosses it and a second low-value cluster appears; both clusters get rings.",
+   "layout": "As shot 10, camera pushed in slightly.",
+   "elements": [
+    "iso-screen-grid",
+    "mono-values",
+    "scan-line",
+    "touch-ring x2"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "sweep across grid",
+     "type": "diagonal scan streak",
+     "from": "left",
+     "start": 45.2,
+     "end": 47.5,
+     "easing": "linear",
+     "basis": "estimated from sheets",
+     "notes": ""
+    },
+    {
+     "what": "second cluster + ring",
+     "type": "values drop, ring pops",
+     "from": "",
+     "start": 47.8,
+     "end": 48.4,
+     "easing": "est. ease-out",
+     "basis": "estimated from sheets",
+     "notes": "on 'two'"
+    }
+   ],
+   "transition_out": {
+    "type": "hard cut",
+    "duration": 0.0,
+    "basis": "estimated: hard change 49.4, not close-up checked"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-SCAN-LINE",
+    "UI-TOUCH-RING"
+   ]
+  },
+  {
+   "id": 12,
+   "start": 49.4,
+   "end": 51.05,
+   "narration": "which is how you pinch to zoom.",
+   "visual_concept": "Phone showing a snowy street photo; two bare fingers pinch outward with touch rings under each fingertip and the photo zooms.",
+   "layout": "Phone centred, fills ~0.30-0.75 H.",
+   "elements": [
+    "phone-3d-render",
+    "photo-content",
+    "hand-render",
+    "touch-ring x2"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "pinch + photo zoom",
+     "type": "content scale-up tied to finger spread",
+     "from": "",
+     "start": 49.4,
+     "end": 50.9,
+     "easing": "ease-in-out (est.)",
+     "basis": "estimated from sheet",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "push up with vertical motion blur",
+    "duration": 0.13,
+    "basis": "measured: f3058-f3066"
+   },
+   "sfx_guess": "candidate at 50.38 (1.33), unverified",
+   "pattern_ids": [
+    "UI-TOUCH-RING",
+    "UI-REDRAWN-INTERFACE",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 13,
+   "start": 51.05,
+   "end": 57.6,
+   "narration": "But your glove doesn't conduct anything, so your finger is right there, pressing on the glass, and the charge never moves.",
+   "visual_concept": "Cross-section again, now with a knitted glove fingertip (WOOL label). It presses onto the glass; the arcs stay put; the readouts stay at 100.",
+   "layout": "Glove tip 0.30-0.55 H; stack 0.55-0.75 H.",
+   "elements": [
+    "glove-fingertip-render",
+    "WOOL label",
+    "cross-section-stack",
+    "gold-field-arcs",
+    "readout-row"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (🧤 'glove')",
+   "animations": [
+    {
+     "what": "glove tip drops in",
+     "type": "drop-in with blur",
+     "from": "top-left",
+     "start": 51.08,
+     "end": 51.35,
+     "easing": "ease-out",
+     "basis": "measured: f3065-f3081",
+     "notes": ""
+    },
+    {
+     "what": "slow push-in on contact",
+     "type": "camera creep then pull back to readout",
+     "from": "",
+     "start": 54.9,
+     "end": 58.1,
+     "easing": "ease-in",
+     "basis": "measured: bursts 54.92-57.08, 57.72-58.08",
+     "notes": "readout shows 100 100 100 100 86 100 at 57 (one value slightly off, est.)"
+    }
+   ],
+   "transition_out": {
+    "type": "hard cut (est.)",
+    "duration": 0.0,
+    "basis": "estimated from sheets"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "OBJ-DROP-IN-BLUR",
+    "DIA-CROSS-SECTION-STACK",
+    "DIA-FIELD-ARCS",
+    "DIA-NODE-READOUT-ROW",
+    "TXT-LEADER-CALLOUT"
+   ]
+  },
+  {
+   "id": 14,
+   "start": 57.6,
+   "end": 62.25,
+   "narration": "For the phone, nobody touched it. That's also why your screen goes crazy in the rain.",
+   "visual_concept": "Back to the gloved phone: call missed, lock screen with notification, then rain streaks and a home screen dotted with drops.",
+   "layout": "Phone centred 0.30-0.80 H.",
+   "elements": [
+    "phone-3d-render",
+    "knit-glove-render",
+    "ios-lock-screen",
+    "ios-home-screen",
+    "rain-streaks",
+    "water-drops"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (🌧 'rain')",
+   "animations": [
+    {
+     "what": "screen state swaps",
+     "type": "UI dissolve",
+     "from": "",
+     "start": 58.8,
+     "end": 61.2,
+     "easing": "est.",
+     "basis": "estimated from sheets",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "push up with vertical motion blur",
+    "duration": 0.17,
+    "basis": "measured: f3733-f3741"
+   },
+   "sfx_guess": "candidate at 58.83 (1.58), unverified",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "CAP-INLINE-EMOJI-ICON",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 15,
+   "start": 62.25,
+   "end": 63.87,
+   "narration": "Water conducts too,",
+   "visual_concept": "A water drop falls onto the cross-section glass, splats into a dome; arcs stream into it and the readouts under it dip exactly like a finger. Camera eases back and a real fingertip enters for comparison, producing a second identical dip.",
+   "layout": "Drop at centre-left 0.45-0.60 H; finger top-right.",
+   "elements": [
+    "water-drop",
+    "splash-droplets",
+    "cross-section-stack",
+    "gold-field-arcs",
+    "readout-row"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "drop falls and splats",
+     "type": "fall, squash to dome, splash",
+     "from": "top",
+     "start": 62.35,
+     "end": 62.5,
+     "easing": "ease-in fall, ease-out spread",
+     "basis": "measured: f3741-f3751",
+     "notes": "splash droplets fly sideways for ~6 frames"
+    },
+    {
+     "what": "readouts dip under drop",
+     "type": "decrement counter",
+     "from": "100",
+     "start": 62.68,
+     "end": 63.0,
+     "easing": "ease-out",
+     "basis": "measured: f3761-f3780",
+     "notes": "95/91/87 then 81/62/84 - same values as the finger"
+    },
+    {
+     "what": "camera pull-back + finger enters",
+     "type": "zoom out",
+     "from": "",
+     "start": 62.8,
+     "end": 62.95,
+     "easing": "ease-out",
+     "basis": "measured: f3768-f3777",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "hard cut (est.)",
+    "duration": 0.0,
+    "basis": "estimated: hard change 63.867"
+   },
+   "sfx_guess": "candidates at 62.84, 63.16, unverified",
+   "pattern_ids": [
+    "OBJ-DROP-SPLAT",
+    "DIA-NODE-READOUT-ROW",
+    "TXT-LIVE-COUNTER",
+    "DIA-FIELD-ARCS"
+   ]
+  },
+  {
+   "id": 16,
+   "start": 63.87,
+   "end": 67.45,
+   "narration": "so every drop looks like a finger. And it's why touch screen gloves work.",
+   "visual_concept": "Rainy home screen: ghost touch rings appear under drops. Then a gloved hand with a touchscreen-glove fingertip answers the call.",
+   "layout": "Phone centred.",
+   "elements": [
+    "phone-3d-render",
+    "ios-home-screen",
+    "touch-ring ghosts",
+    "touchscreen-glove-render",
+    "ios-incoming-call"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "ghost touches",
+     "type": "rings pop at drops",
+     "from": "",
+     "start": 64.8,
+     "end": 65.3,
+     "easing": "est. pop",
+     "basis": "estimated from sheet 65.0",
+     "notes": ""
+    },
+    {
+     "what": "lock to call",
+     "type": "UI dissolve",
+     "from": "",
+     "start": 66.45,
+     "end": 66.87,
+     "easing": "dissolve",
+     "basis": "measured: f3986-f4012",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "zoom-dive into the glove fingertip",
+    "duration": 0.2,
+    "basis": "measured: f4046-f4058"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-TOUCH-RING",
+    "UI-REDRAWN-INTERFACE",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 17,
+   "start": 67.45,
+   "end": 68.57,
+   "narration": "They have a thread in the fingertips",
+   "visual_concept": "Macro knit texture of the glove tip; one row of conductive thread is picked out in bright white.",
+   "layout": "Texture fills the frame; footnote 'Magnified illustration' mid-right.",
+   "elements": [
+    "knit-macro-texture",
+    "conductive-thread-highlight",
+    "footnote"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "thread highlight",
+     "type": "row brightens",
+     "from": "",
+     "start": 67.55,
+     "end": 67.7,
+     "easing": "est.",
+     "basis": "measured: f4054-f4062",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "hard cut (est.)",
+    "duration": 0.0,
+    "basis": "estimated: hard change 68.567"
+   },
+   "sfx_guess": "candidate at 68.80 (1.58), unverified",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 18,
+   "start": 68.57,
+   "end": 72.6,
+   "narration": "that conducts, and it carries your body's electricity to the glass.",
+   "visual_concept": "Cross-section close-up: glove tip with conductive thread loops (labelled CONDUCTIVE THREAD); the thread lights gold and arcs stream through it into the glass, readouts dip.",
+   "layout": "Glove tip 0.27-0.50 H; arcs fill 0.50-0.75 H.",
+   "elements": [
+    "glove-fingertip-render",
+    "conductive-thread",
+    "gold-field-arcs",
+    "readout-row",
+    "leader-label"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "thread lights",
+     "type": "glow travels along loops",
+     "from": "",
+     "start": 69.6,
+     "end": 71.0,
+     "easing": "est.",
+     "basis": "estimated from sheets",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "hard cut (est.)",
+    "duration": 0.0,
+    "basis": "estimated: hard change 72.583"
+   },
+   "sfx_guess": "candidate at 71.83, unverified",
+   "pattern_ids": [
+    "DIA-FIELD-ARCS",
+    "DIA-NODE-READOUT-ROW",
+    "TXT-LEADER-CALLOUT"
+   ]
+  },
+  {
+   "id": 19,
+   "start": 72.6,
+   "end": 73.67,
+   "narration": "So your screen",
+   "visual_concept": "Gloved thumb answers the call on the phone.",
+   "layout": "Phone centred.",
+   "elements": [
+    "phone-3d-render",
+    "touchscreen-glove-render",
+    "ios-incoming-call"
+   ],
+   "caption_style": "standard",
+   "animations": [],
+   "transition_out": {
+    "type": "hard cut (est.)",
+    "duration": 0.0,
+    "basis": "estimated: hard change 73.667"
+   },
+   "sfx_guess": "candidate at 73.85, unverified",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE"
+   ]
+  },
+  {
+   "id": 20,
+   "start": 73.67,
+   "end": 79.63,
+   "narration": "never felt your finger. It felt a tiny bit of charge go missing, and your finger was just the thing that took it.",
+   "visual_concept": "Final cross-section recap. All arcs dim except one, which empties to a dark strand outlined in gold: the missing charge. Spec 'less than 1 pF' with 'Texas Instruments' source; its readout ticks 100 to 71. Finger hovers with a tap ring on 'took it'.",
+   "layout": "Stack across 0.50-0.75 H; spec label right of the isolated arc at ~0.66 H; readout large mono below.",
+   "elements": [
+    "finger-macro-render",
+    "gold-field-arcs",
+    "isolated-arc",
+    "spec-label",
+    "source-footnote",
+    "readout-large"
+   ],
+   "caption_style": "keyword-box",
+   "animations": [
+    {
+     "what": "focus isolate one arc",
+     "type": "others dim, chosen arc drains to dark",
+     "from": "",
+     "start": 76.8,
+     "end": 76.88,
+     "easing": "fast ease-out",
+     "basis": "measured: f4608-f4613 (5 frames)",
+     "notes": "lands on 'missing' (76.88)"
+    },
+    {
+     "what": "readout 100 to 71",
+     "type": "decrement counter",
+     "from": "100",
+     "start": 77.0,
+     "end": 77.4,
+     "easing": "est. ease-out",
+     "basis": "estimated from sheets 76/77",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "pull-out reveals the scene is a reel playing in Instagram",
+    "duration": 0.15,
+    "basis": "measured: f4776-f4786"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-FOCUS-DIM",
+    "TXT-LIVE-COUNTER",
+    "TXT-SOURCE-FOOTNOTE",
+    "UI-TOUCH-RING"
+   ]
+  },
+  {
+   "id": 21,
+   "start": 79.63,
+   "end": 84.52,
+   "narration": "Follow me, and send this to someone whose phone never works with wet hands.",
+   "visual_concept": "The cross-section shrinks into an Instagram reel UI on a phone. A bare fingertip taps Follow (button flips to Following), taps share, the share sheet slides up, picks 'Sofia', taps Send; a 'Sofia Sent' bubble and water droplets close the loop.",
+   "layout": "Phone UI centred 0.05-0.80 H (pull-out overruns into caption band, caption sits on top); finger enters from bottom-right.",
+   "elements": [
+    "instagram-reel-ui",
+    "share-sheet",
+    "contact-avatars",
+    "send-button",
+    "finger-render",
+    "tap-glow-ring",
+    "water-droplets"
+   ],
+   "caption_style": "keyword-box + inline emoji icon (💦 'wet')",
+   "animations": [
+    {
+     "what": "pull-out into UI",
+     "type": "fast scale-down of full-frame scene into the reel viewport",
+     "from": "full frame",
+     "start": 79.63,
+     "end": 79.73,
+     "easing": "ease-out, motion blur",
+     "basis": "measured: f4778-f4784, burst peak 79.63",
+     "notes": "flow peak 20,661 px/s is a blur artefact"
+    },
+    {
+     "what": "tap Follow",
+     "type": "glow ring at fingertip, button state flips",
+     "from": "",
+     "start": 79.85,
+     "end": 80.0,
+     "easing": "step",
+     "basis": "measured: f4790-f4800",
+     "notes": "tap lands 0.1 s before 'Follow' (79.96)"
+    },
+    {
+     "what": "share sheet",
+     "type": "slide up",
+     "from": "bottom",
+     "start": 80.9,
+     "end": 81.2,
+     "easing": "ease-out",
+     "basis": "estimated: burst 80.58-82.02 + sheet",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "end",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "candidate tap at 82.32 (1.16), unverified",
+   "pattern_ids": [
+    "CAM-PULLOUT-INTO-UI",
+    "UI-TAP-DEMO",
+    "UI-REDRAWN-INTERFACE",
+    "CAP-INLINE-EMOJI-ICON",
+    "CAP-SCRIM-BAND"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "id": "CAP-INLINE-EMOJI-ICON",
+   "name": "Inline emoji/icon glyph before a keyword",
+   "time_range": "0.25 (📱), 11.0 (⚡), 32.0 (💧), 16.0/51.5 (🧤), 62.0 (🌧), 84.0 (💦)",
+   "description": "A small colour emoji-style icon sits in the caption line directly before a concrete noun. It arrives in the same frame as its word's blur-in and stays white/full colour even after the word dims.",
+   "sequence": [
+    "f14: previous word dims",
+    "f15: icon + word blurred",
+    "f16: both sharp"
+   ],
+   "duration_s": 0.033,
+   "easing": "step (same as word blur-in)",
+   "visual_requirements": "flat/3D emoji set (~0.8 cap height), one per phrase max",
+   "reproduction": "Remotion: caption token type {icon, word}; render <img> inline with the word, share the word's blur/opacity keyframes",
+   "measurements": {
+    "size_px": "~45-55 px tall (est.)",
+    "colors": [
+     "emoji native"
+    ],
+    "position": "inline, gap ~12 px before word (est.)"
+   },
+   "basis": "measured (timing), estimated (size)"
+  },
+  {
+   "id": "DIA-CROSS-SECTION-STACK",
+   "name": "Persistent side-elevation cut-away set",
+   "time_range": "0.0-12.5, 30.15-40.1, 51.05-57.6, 62.25-63.87, 68.57-72.6, 73.67-79.63",
+   "description": "A recurring 'home' set: a magnified side cut-away of the screen (glass sheet, electrode pads, gold field arcs, RGB subpixel strip, dark base layers) spanning the full width. Each new subject (finger, pen, ions, glove, water drop, conductive thread) is dropped onto the same stack, so every comparison is apples to apples.",
+   "sequence": [
+    "scene enters via push-up",
+    "subject drops in from top-left",
+    "arcs react",
+    "readout row reports"
+   ],
+   "duration_s": null,
+   "easing": "n/a",
+   "visual_requirements": "layered 3D render or SVG stack; footnote 'Magnified illustration'",
+   "reproduction": "One <CrossSection subject={...} readouts={[...]}/> component; subjects swap in, the stack never re-renders",
+   "measurements": {
+    "size_px": "stack band ~0.55-0.75 H",
+    "colors": [
+     "gold arcs ~#F8E8B8/#887848",
+     "RGB strip red/green/blue",
+     "base #0F1015"
+    ],
+    "position": "full width"
+   },
+   "basis": "measured (position, colours), estimated (layer details)"
+  },
+  {
+   "id": "DIA-FIELD-ARCS",
+   "name": "Glowing field-line arcs that bend toward a conductor",
+   "time_range": "1.9-2.15, 25.75-26.23, 36.9-38.0, 62.6-63.0, 69.6-71",
+   "description": "Thin gold glowing arcs loop between neighbouring electrodes as a calm 'idle' state. When a conductor approaches, arcs under it stretch upward and stream into it, brighter and denser; non-conductors leave them untouched.",
+   "sequence": [
+    "idle arcs shimmer",
+    "conductor nears: arcs lean and lengthen",
+    "arcs connect into conductor with bloom"
+   ],
+   "duration_s": 0.3,
+   "easing": "ease-in-out",
+   "visual_requirements": "SVG paths with additive glow, gold #F8E8B8 core",
+   "reproduction": "SVG arcs with control point interpolated toward conductor position; stroke-dashoffset shimmer; drop-shadow glow",
+   "measurements": {
+    "colors": [
+     "#F8E8B8",
+     "#887848"
+    ]
+   },
+   "basis": "measured (timing), estimated (geometry)"
+  },
+  {
+   "id": "DIA-NODE-READOUT-ROW",
+   "name": "Mono value row under nodes, dipping values turn white",
+   "time_range": "30.2-40.1, 57, 62.7-63.4, 72",
+   "description": "A row of monospace numbers under each electrode. Rest value 100 in grey; affected nodes count down irregularly to new values and turn white; a bracket then groups the changed values. 'Values illustrative' footnote.",
+   "sequence": [
+    "f2250: white pulse runs along row",
+    "f2252-f2282: values tick 100→81/62/84, decelerating",
+    "~f2390: bracket under group"
+   ],
+   "duration_s": 0.5,
+   "easing": "ease-out (decelerating steps)",
+   "visual_requirements": "mono font (JetBrains Mono-like)",
+   "reproduction": "interpolate(frame,[0,30],[100,target],{easing: Easing.out(Easing.cubic)}) + small random jitter per node; colour switch when value != 100",
+   "measurements": {
+    "size_px": "digit cap height 25 px (measured)",
+    "colors": [
+     "#F8F8F8 changed",
+     "#9E9FA2 rest"
+    ],
+    "position": "y 0.735 H (measured)"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "FX-REVEAL-BAND",
+   "name": "Hidden structure visible only inside a sweeping band",
+   "time_range": "17.73-18.5",
+   "description": "A soft bright vertical band wipes across a surface; the hidden structure (wire lattice) is drawn only inside the band, so it reads as 'there but invisible'.",
+   "sequence": [
+    "f1064: band enters left edge",
+    "f1080: centred-left on 'grid'",
+    "f1110: exits right, surface plain again"
+   ],
+   "duration_s": 0.77,
+   "easing": "ease-in-out",
+   "visual_requirements": "lattice texture layer + gradient mask",
+   "reproduction": "Remotion: lattice layer with CSS mask-image linear-gradient whose position is interpolated across width",
+   "measurements": {
+    "size_px": "band ~0.35 W wide (est.)"
+   },
+   "basis": "measured (timing)"
+  },
+  {
+   "id": "DIA-LATTICE-TRACE",
+   "name": "Grid rows trace in with comet heads, staggered",
+   "time_range": "19.93-20.4",
+   "description": "Lattice rows draw from left to right one after another, each led by a bright comet head; the first (labelled) row stays brightest.",
+   "sequence": [
+    "f1196: first segments at left",
+    "f1204: top 3 rows partially drawn",
+    "f1224: all rows complete"
+   ],
+   "duration_s": 0.47,
+   "easing": "ease-out per row, ~2-frame (60 fps) stagger",
+   "visual_requirements": "SVG lattice paths",
+   "reproduction": "stroke-dashoffset per row with delay i*2 frames; small radial glow at path head",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "FX-SCAN-LINE",
+   "name": "Raster scan line sweeping a matrix",
+   "time_range": "28.0-30.1, 45-47.5",
+   "description": "A thin bright horizontal line moves down a dense matrix of values at constant speed, visualising repeated polling.",
+   "sequence": [
+    "line enters at top of matrix",
+    "linear descent",
+    "repeats"
+   ],
+   "duration_s": 1.0,
+   "easing": "linear",
+   "visual_requirements": "1-2 px white line with soft glow",
+   "reproduction": "absolutely positioned line, translateY = (frame % N)/N * h",
+   "measurements": {},
+   "basis": "measured (motion), estimated (period)"
+  },
+  {
+   "id": "TRN-PUSH-UP-BLUR",
+   "name": "Vertical push with motion blur",
+   "time_range": "12.55-12.8, 30.15-30.32, 50.95-51.08, 62.25-62.42",
+   "description": "The outgoing scene slides up and out with strong vertical motion blur while the next scene rises from below. Used to move between the 'world' (phone in hand) and the cross-section set.",
+   "sequence": [
+    "f1809: old scene starts lifting",
+    "f1813-f1817: heavy vertical smear",
+    "f1819: new scene settled"
+   ],
+   "duration_s": 0.17,
+   "easing": "ease-in-out, fast",
+   "visual_requirements": "none",
+   "reproduction": "Remotion: two AbsoluteFill layers, translateY interpolated over 8-10 frames at 60 fps, directional blur via SVG feGaussianBlur stdDeviation='0 N' proportional to velocity",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "CAM-ORBIT-REVEAL",
+   "name": "Camera orbits from side elevation to overhead",
+   "time_range": "40.1-40.3",
+   "description": "From the side cut-away the camera rotates up to a 3/4 overhead view, revealing the 2D slice was one row of a full 3D grid. Fast, blurred, no overshoot.",
+   "sequence": [
+    "f2405: stack starts tilting",
+    "f2410: arcs seen from above as rows",
+    "f2418: settled overhead"
+   ],
+   "duration_s": 0.22,
+   "easing": "ease-out",
+   "visual_requirements": "3D scene (Three.js) or pre-rendered",
+   "reproduction": "@remotion/three: camera.position on an arc, rotation.x 0→-55° (est.)",
+   "measurements": {},
+   "basis": "measured (timing)"
+  },
+  {
+   "id": "FX-XRAY-CUTAWAY",
+   "name": "Object turns translucent to show what's inside",
+   "time_range": "31.7-34.0",
+   "description": "A rendered object fades to a translucent shell, revealing labelled particles inside (Na+, Cl- ions), then returns to solid.",
+   "sequence": [
+    "solid",
+    "skin opacity drops, ions fade in",
+    "ions drift",
+    "reverse"
+   ],
+   "duration_s": 0.3,
+   "easing": "ease-out (est.)",
+   "visual_requirements": "solid + shell versions of the object, particle sprites",
+   "reproduction": "cross-fade two layers; particles with slow noise drift",
+   "measurements": {},
+   "basis": "estimated"
+  },
+  {
+   "id": "OBJ-DROP-SPLAT",
+   "name": "Liquid drop falls and spreads into a dome",
+   "time_range": "62.35-62.5",
+   "description": "A transparent drop falls from the top, squashes on impact into a flat dome and throws a few splash droplets sideways.",
+   "sequence": [
+    "f3741: drop above surface",
+    "f3745: impact, flattened dome",
+    "f3749-f3753: splash droplets fly"
+   ],
+   "duration_s": 0.15,
+   "easing": "ease-in fall, ease-out spread",
+   "visual_requirements": "glassy drop sprite or SVG with refraction",
+   "reproduction": "translateY ease-in, then scaleX up / scaleY down spring; 4-6 particle sprites",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "UI-TOUCH-RING",
+   "name": "Touch-point rings on contact",
+   "time_range": "44.3, 48, 49.4-51, 64.8-65.3, 79.5",
+   "description": "Thin circular rings mark where the device registers a touch: green on a detected cluster, white under pinch fingertips, faint ghosts under raindrops.",
+   "sequence": [
+    "ring pops at contact",
+    "holds while contact persists"
+   ],
+   "duration_s": 0.2,
+   "easing": "ease-out pop",
+   "visual_requirements": "none",
+   "reproduction": "circle stroke 2 px, scale 0.6→1 spring, opacity 0→1",
+   "measurements": {},
+   "basis": "estimated"
+  },
+  {
+   "id": "CAM-PULLOUT-INTO-UI",
+   "name": "Pull-out reveals the explainer inside an app UI",
+   "time_range": "79.63-79.73",
+   "description": "The full-frame scene scales down fast into the video viewport of a redrawn Instagram reel screen, framing the CTA as 'this reel'.",
+   "sequence": [
+    "f4776: full frame",
+    "f4778: blurred mid-scale",
+    "f4784: settled inside phone UI"
+   ],
+   "duration_s": 0.1,
+   "easing": "ease-out with motion blur",
+   "visual_requirements": "redrawn app UI shell",
+   "reproduction": "wrap the final scene in a <PhoneUI> whose scale animates 1/viewportScale → 1",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "UI-TAP-DEMO",
+   "name": "Fingertip demonstrates CTA taps",
+   "time_range": "79.85-84.5",
+   "description": "A rendered fingertip taps Follow (glow ring, state flips to Following), share, a contact and Send, in step with the spoken CTA.",
+   "sequence": [
+    "f4790: finger on Follow, glow ring",
+    "f4800: button now 'Following'",
+    "share sheet slides up",
+    "Send → 'Sent' bubble"
+   ],
+   "duration_s": 4.9,
+   "easing": "step state changes, ease-out sheet",
+   "visual_requirements": "finger render, redrawn UI states",
+   "reproduction": "Sequence of UI states; finger translate between targets with ease-in-out; tap = ring + state swap on the same frame",
+   "measurements": {},
+   "basis": "measured (first tap), estimated (rest)"
+  },
+  {
+   "id": "TXT-LEADER-CALLOUT",
+   "name": "Uppercase label on a hairline leader",
+   "time_range": "0.25, 2.0, 20.0, 22.0, 23.87, 27.0, 52.0, 69.0",
+   "description": "Small tracked uppercase white label (GLASS, WIRES, CHARGE, ROW, COLUMN, CROSSING, WOOL, CONDUCTIVE THREAD) connected to its target by a thin hairline. The leader draws first, the text blurs in ~4 frames (60 fps) later.",
+   "sequence": [
+    "f1432: leader line",
+    "f1436: label blurred",
+    "f1438: sharp"
+   ],
+   "duration_s": 0.1,
+   "easing": "step",
+   "visual_requirements": "none",
+   "reproduction": "SVG line strokeDashoffset over 2 frames, then text blur(4px→0) over 2 frames",
+   "measurements": {
+    "size_px": "~20-24 px caps (est.)",
+    "colors": [
+     "#FFFFFF label",
+     "grey leader"
+    ]
+   },
+   "basis": "measured (timing)"
+  },
+  {
+   "id": "CAM-TRUCK-PAN",
+   "name": "Lateral camera pan between two subjects",
+   "time_range": "3.55-3.9",
+   "description": "The camera slides sideways across the same macro set from one subject to another (finger to pen), keeping the stack continuous instead of cutting.",
+   "sequence": [
+    "f213: framed on finger",
+    "f226: mid-pan, slight blur",
+    "f234: framed on pen"
+   ],
+   "duration_s": 0.35,
+   "easing": "ease-out",
+   "visual_requirements": "set wider than frame",
+   "reproduction": "translateX on a wide container, interpolate with Easing.out(Easing.cubic)",
+   "measurements": {},
+   "basis": "measured"
+  }
+ ]
+}

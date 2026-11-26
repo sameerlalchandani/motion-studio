@@ -1,0 +1,108 @@
+{
+  "code": "4wuv3jes",
+  "title": "10-Step Flowchart Animation Smooth Process Reveal",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–13.97 s) + motion strip + 2 strips: 1.8–3.2 s @10fps (15 frames), 11.4–13.2 s @10fps (19 frames)",
+  "content": {
+    "subject": "a ten-node serpentine flowchart revealed one node at a time by a close camera that follows the connecting line, then pulls out to show the whole map",
+    "purpose": "walk through a long ordered process without crowding, then show its full shape",
+    "audience": "explainer, course and business presentation viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "timeline", "list-reveal"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; close-ups keep the active node at centre; final wide shows a 2-column zig-zag of 10 nodes joined by a looping line; title pinned top-centre throughout",
+    "palette_note": "charcoal #181818 ground with a soft radial vignette; neon magenta line and title; white outlined number circles and labels",
+    "lighting": "radial glow behind the active node; magenta line glows",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title > active node number > node label > rest of the map"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean sans for title and labels; serif numerals inside circles (est.)",
+    "weights_scale": "title ~2% W magenta; close-up labels ~2.5% W, tiny in the wide",
+    "placement": "title fixed top-centre in screen space; labels under each node",
+    "line_breaks": "single short labels",
+    "kinetic": ["typewriter", "scale-pop"],
+    "readability": "high in close-ups (~1 s each); the final wide is a shape read, not a text read"
+  },
+  "motion": {
+    "summary": "The title types on, then a close framing follows a glowing magenta line as it draws from node to node. Each node pops in, its label types out, and the camera whips to the next with motion blur; after node 10 the camera pulls out to reveal the whole looping chart.",
+    "techniques": ["path-draw-stroke", "scale-burst", "trail-motion-blur", "glow-pulse"],
+    "easing": "node-to-node pan accelerates out and lands soft (ease-in-out); node pops scale up from ~30% with ease-out; pull-out ease-in-out (measured from strips)",
+    "timing": "title 0.1–1.0 s; node 1 at ~1.6 s; pan between nodes ~0.4 s (measured 2.25–2.6 s); one node per ~1 s; pull-out 11.8–12.6 s (measured); wide hold 12.97–14.0 s",
+    "principles": "overlap: the next node pops while the camera is still landing; follow-through: line keeps drawing slightly past each node",
+    "relationships": "camera rides the line's leading tip; title stays locked to screen while the world moves"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.25, "type": "whip-pan", "duration": 0.35, "basis": "measured", "note": "camera blurs from node to node along the line; repeats each step"},
+      {"t": 11.8, "type": "zoom-through", "duration": 0.8, "basis": "measured", "note": "pull-out from the last node to the full map"}
+    ],
+    "rhythm": "steady 1 s pulse per step, one long pull-out as the payoff"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out", "pan"],
+    "perspective": "orthographic 2D with a virtual camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "timeline"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "title types on"},
+      {"t": 1.6, "role": "explanation", "what": "first node pops in"},
+      {"t": 11.2, "role": "explanation", "what": "tenth node lands"},
+      {"t": 12.6, "role": "reveal", "what": "full serpentine map shown"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) whole chart built at small scale in one comp; 2D camera or parent null keyframed to follow a trim-paths stroke; motion blur on; title in a separate non-moving layer",
+    "remotion_approach": "SVG path with strokeDashoffset tied to frame; world group transform = translate(-tip) scale(zoom); getPointAtLength drives the camera; zoom interpolates down at the end; title outside the group",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Close follow-cam on a drawing line, payoff pull-out to the full map",
+      "technique_tags": ["path-draw-stroke", "trail-motion-blur"],
+      "t_start": 1.6, "t_end": 12.6,
+      "what": "The camera stays tight on the tip of a line as it draws between nodes, so each step fills the frame. At the end the camera pulls back and the viewer sees the whole route they just travelled.",
+      "why_it_works": "Each step gets full attention, and the final wide gives a satisfying 'so that's the shape' moment that rewards watching.",
+      "sequence": ["camera at node N, label types", "line extends, camera whips along it with blur", "node N+1 pops in as camera lands", "after the last node, camera zooms out ~4x"],
+      "timing_easing": "~0.35 s pans, ~1 s per step, ~0.8 s pull-out; ease-in-out (measured from strips)",
+      "requirements": "a diagram that is legible only as a whole, built at one scale",
+      "suitable_for": "long processes, roadmaps, journeys, maps",
+      "unsuitable_for": "short 2–3 step lists where the wide adds nothing",
+      "variations": "pull-out mid-way then dive back in; curved path; 3D tilt during the pull-out",
+      "basis": "measured"
+    },
+    {
+      "family": "DIA",
+      "name": "Serpentine two-column step layout",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 12.6, "t_end": 14.0,
+      "what": "Ten numbered nodes in two columns, read left-right then right-left, joined by one line with rounded U-turns at the ends of each row.",
+      "why_it_works": "A single continuous line makes order unambiguous while packing many steps into a compact block.",
+      "sequence": ["row 1 left to right", "U-turn down", "row 2 right to left", "repeat"],
+      "timing_easing": "static layout; revealed by the pull-out",
+      "requirements": "numbered circles, one stroke path",
+      "suitable_for": "6–12 step processes",
+      "unsuitable_for": "branching logic",
+      "variations": "three columns; vertical snake for portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong structural idea (follow then reveal) and good motion blur; generic neon magenta, serif numerals clash, final wide is too small to read",
+  "notable": true
+}

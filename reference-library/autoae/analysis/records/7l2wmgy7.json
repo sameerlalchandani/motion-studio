@@ -1,0 +1,99 @@
+{
+  "code": "7l2wmgy7",
+  "title": "3D Colorful Light Orb Logo Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.87 s) + motion strip + 1 strip 2.6–5.6 s @6fps (19 frames)",
+  "content": {
+    "subject": "coloured light orbs trace a logo's edges in darkness, the mark fills in, then the ground fades from black to white for the lockup",
+    "purpose": "logo reveal ident",
+    "audience": "brands, creators",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["techy-futuristic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred mark; name below in the final light state",
+    "palette_note": "pure black ground with cyan, magenta and violet light orbs; violet mark; ends on white ground with dark-grey name",
+    "lighting": "point-light orbs with bloom; light streaks along edges",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "mark > name"
+  },
+  "typography": {
+    "present": true,
+    "faces": "plain sans, medium (est.)",
+    "weights_scale": "~5% H",
+    "placement": "below mark, centred",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "high once ground turns white"
+  },
+  "motion": {
+    "summary": "In darkness, small coloured light orbs streak along the hidden edges of the logo, showing fragments of its outline. The mark's fill sweeps in diagonally, then the whole ground fades from black through grey to white and the name fades in beneath.",
+    "techniques": ["light-sweep", "trail-motion-blur", "glow-pulse"],
+    "easing": "smooth continuous orb travel; ground fade linear (est.)",
+    "timing": "orbs 0.4–3.3 s; fill sweep 3.4–4.4 s (measured); ground black→white 5.0–5.45 s (measured, ~0.45 s); hold 5.5–6.9 s",
+    "principles": "anticipation: the outline is hinted before it fills",
+    "relationships": "orbs move along the mark's edges in different directions; fill follows the last orb path"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 5.0, "type": "other:ground-fade-dark-to-light", "duration": 0.45, "basis": "measured", "note": "background lightens behind a constant mark"}],
+    "rhythm": "slow mysterious build, single fill beat, quick tonal flip"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "3D light paths around a flat mark", "parallax": "none", "lighting_materials": "emissive orbs with bloom, matte flat mark"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 1.8, "role": "setup", "what": "light fragments hint at the shape"},
+      {"t": 4.1, "role": "reveal", "what": "mark complete"},
+      {"t": 5.47, "role": "ending", "what": "light lockup with name"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) particle/light plugin following mask paths of the logo, glow, gradient-wipe fill, solid colour fade",
+    "remotion_approach": "SVG logo path; small radial-gradient dots animated with getPointAtLength along segments; stroke-dash streaks; clip-path diagonal for fill; bg colour interpolate",
+    "assets_needed": "logo as SVG paths",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Light orbs trace the hidden outline before the fill",
+      "technique_tags": ["light-sweep", "path-draw-stroke", "trail-motion-blur"],
+      "t_start": 0.4, "t_end": 4.4,
+      "what": "Glowing dots travel along the edges of an unseen mark, leaving short fading streaks, so the shape is hinted piece by piece; then the solid fill sweeps across.",
+      "why_it_works": "The viewer assembles the shape from fragments, which holds attention; the fill is the payoff.",
+      "sequence": ["black frame", "2–3 coloured orbs start on different edges", "streaks reveal fragments of the outline", "fill sweeps in diagonally as orbs fade"],
+      "timing_easing": "~3 s tracing, ~1 s fill (fill measured from strip)",
+      "requirements": "a mark with clear edges as vector paths",
+      "suitable_for": "tech, gaming, nightlife idents",
+      "unsuitable_for": "complex wordmarks with many small edges",
+      "variations": "single orb; orbs collide into a flash",
+      "basis": "mixed"
+    },
+    {
+      "family": "TRN",
+      "name": "Ground flips from dark to light behind a fixed mark",
+      "technique_tags": ["other:ground-fade-dark-to-light"],
+      "t_start": 5.0, "t_end": 5.45,
+      "what": "After the reveal, only the background changes, black to grey to white, while the mark stays put and the name fades up.",
+      "why_it_works": "Shifts from dramatic to usable brand state without moving the logo.",
+      "sequence": ["mark held on black", "ground fades through grey", "white ground, name fades in"],
+      "timing_easing": "~0.45 s, roughly linear (measured)",
+      "requirements": "a mark that reads on both grounds",
+      "suitable_for": "ident endings, light-theme brand cards",
+      "unsuitable_for": "marks that rely on glow",
+      "variations": "radial wipe from the mark centre",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tracing orbs are tasteful and restrained; the dark-to-light flip is abrupt and the end lockup plain",
+  "notable": false
+}

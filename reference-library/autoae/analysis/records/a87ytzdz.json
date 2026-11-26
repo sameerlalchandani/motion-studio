@@ -1,0 +1,95 @@
+{
+  "code": "a87ytzdz",
+  "title": "Neon Purple Footage Reveal",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an illustrated person at a neon-lit desk, a line-drawn folder icon and a three-item numbered list, then a whip to a torn-edge footage card",
+    "purpose": "story setup ('what I keep in my folder') that cuts to the actual clip",
+    "audience": "creators, productivity and tech channels",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "list-reveal", "section-transition"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; desk illustration anchored at the bottom; icon top-centre; list left-aligned under the icon; then a full-width portrait card",
+    "palette_note": "near-black ground; violet neon accents on the illustration; white line icon; list numbers in violet, words in white; card in deep teal with violet mark",
+    "lighting": "neon rim light on the illustrated scene; glow on the line icon",
+    "depth": "layered-2.5d",
+    "texture": "torn-paper edge on the final card",
+    "hierarchy": "icon > list > scene; then card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, medium (est.)",
+    "weights_scale": "~6% W; numbers in accent colour",
+    "placement": "left-aligned under the icon",
+    "line_breaks": "3 bullet lines, number + label",
+    "kinetic": ["letter-stagger", "stretch-squash"],
+    "readability": "high once each line settles"
+  },
+  "motion": {
+    "summary": "The desk scene rises from the bottom, then a white line draws itself into a folder icon. Three list lines bounce in letter by letter with a springy jump on each glyph. Everything whip-blurs sideways and a torn-edge card slides in to fill the frame.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "elastic-bounce", "trail-motion-blur"],
+    "easing": "letters hop with overshoot; whip is fast ease-in-out with heavy blur (est.)",
+    "timing": "scene rises 0–0.5 s; icon stroke draws 0.9–1.5 s; list lines ~1.9, 2.3, 2.8 s; whip 3.6–4.2 s (detector cut ~3.9 s, flow peak); card settles ~4.7 s; holds 5.0–7.03 s (measured)",
+    "principles": "squash/stretch and overshoot on each glyph; overlap between list lines",
+    "relationships": "whip carries all layers in the same direction, so the card reads as the next panel"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.7, "type": "whip-pan", "duration": 0.5, "basis": "estimated", "note": "horizontal blur whip into the footage card"}],
+    "rhythm": "calm build for 3.5 s, one fast whip, long hold on the clip"
+  },
+  "camera_3d": {"moves": ["pan"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "illustrated neon"},
+  "graphics": ["illustration-character", "icons", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "reveal"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "person at desk"}, {"t": 2.8, "role": "explanation", "what": "three-item list"}, {"t": 4.2, "role": "reveal", "what": "footage card"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path stroke for the icon; per-character position/scale animator with overshoot; directional blur whip; torn-edge matte on the card",
+    "remotion_approach": "SVG path strokeDashoffset; letter spans with springs delayed by index; group translateX + blur filter for the whip; card with an SVG torn-edge mask",
+    "assets_needed": "desk illustration, line icon, one clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Bouncing per-letter list lines with accent numbers",
+      "technique_tags": ["stagger-cascade", "elastic-bounce"],
+      "t_start": 1.9, "t_end": 3.3,
+      "what": "Each list line arrives as its letters hop up into place one after another, with the leading number in the accent colour.",
+      "why_it_works": "The hop gives a light, playful rhythm, and the coloured numbers make the list scannable.",
+      "sequence": ["bullet + number appears", "letters hop in left to right with overshoot", "next line starts as previous finishes"],
+      "timing_easing": "~0.4 s per line, ~0.03 s per letter (est.)",
+      "requirements": "per-letter control",
+      "suitable_for": "listicles, stats lists",
+      "unsuitable_for": "serious or long copy",
+      "variations": "letters drop from above; numbers count up",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Whip-blur from illustrated setup to real footage",
+      "technique_tags": ["whip-pan", "trail-motion-blur"],
+      "t_start": 3.6, "t_end": 4.7,
+      "what": "The whole graphic scene smears sideways and a torn-edge footage card slides in from the same direction, settling into place.",
+      "why_it_works": "The blur hides the change of medium (illustration to video) and keeps momentum.",
+      "sequence": ["scene starts sliding", "heavy horizontal blur", "card enters in-motion", "card decelerates and settles"],
+      "timing_easing": "~0.5 s whip, ease-in-out (est.)",
+      "requirements": "directional blur",
+      "suitable_for": "setup → proof clip",
+      "unsuitable_for": "calm editorial pieces",
+      "variations": "vertical whip for portrait feeds",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice neon illustration and lively letter hops; the generic whip and placeholder card hold it at stock level",
+  "notable": false
+}

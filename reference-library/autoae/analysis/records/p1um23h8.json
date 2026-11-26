@@ -1,0 +1,106 @@
+{
+  "code": "p1um23h8",
+  "title": "Minimal Purple Video Opener",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a footage placeholder with a small logo badge that spins, grows and lands as the 'head' of a suited figure",
+    "purpose": "minimal brand opener that hands off from footage to a logo-faced presenter",
+    "audience": "small brands, channels, agencies",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["intro", "logo-reveal"],
+    "tone": ["playful", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; first a full-frame footage slot with a tiny round badge bottom-centre; later a centred cut-out figure whose head is the logo badge, a headline split behind it",
+    "palette_note": "deep violet gradient turning to lavender-white at the bottom; violet orb badge with white mark; dark suit",
+    "lighting": "soft radial glow on the orb, top-dark vignette",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "logo badge > figure > headline behind"
+  },
+  "typography": {
+    "present": true,
+    "faces": "wide bold geometric sans caps (est.)",
+    "weights_scale": "~5% H bold caps",
+    "placement": "centred, behind the badge so the middle letters are hidden",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "medium; middle of the line is occluded on purpose"
+  },
+  "motion": {
+    "summary": "A small badge bobs at the bottom of a footage slot, then flips on its axis, rises and scales up as the footage blurs and fades to a light gradient. A suited figure fades up under it so the badge becomes its head, and the frame slowly drifts and settles.",
+    "techniques": ["card-flip", "ease-out-entrance", "other:blur-handoff"],
+    "easing": "smooth ease-in-out; slow drift with no overshoot (est.)",
+    "timing": "badge bounce-in ~0.2–0.5 s; idle 0.8–4.2 s; flip and rise 4.6–5.6 s; blur handoff 5.6–7.2 s (diff plateau); figure settle and drift 7.2–9.0 s; hold 9.07–12.03 s (measured from strip/CSV holds)",
+    "principles": "follow-through: the frame keeps drifting after the figure lands; staging: text sits behind the head so the badge reads first",
+    "relationships": "badge is the constant across the handoff; background and figure change around it"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.8, "type": "blur-transition", "duration": 2.4, "basis": "estimated", "note": "footage blurs out while the logo badge stays sharp and grows"}
+    ],
+    "rhythm": "long static intro, one slow transformation, long hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "2D with a faux 3D coin flip",
+    "parallax": "none",
+    "lighting_materials": "orb with soft specular rim"
+  },
+  "graphics": ["logo", "video-footage-frames", "coin-badge", "other:person-cutout"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "footage slot with small badge"},
+      {"t": 5.0, "role": "reveal", "what": "badge flips and grows"},
+      {"t": 7.2, "role": "ending", "what": "badge sits as the figure's head over the title"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) badge precomp with Y rotation, scale/position keyframes; camera lens blur on the footage layer; person cut-out with opacity",
+    "remotion_approach": "badge div with rotateY + scale interpolate; footage Video with CSS blur interpolate; person PNG z-indexed between title and badge",
+    "assets_needed": "logo mark, person cut-out, footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Logo badge becomes a figure's head",
+      "technique_tags": ["card-flip", "element-carry-over"],
+      "t_start": 4.6, "t_end": 9.0,
+      "what": "A round logo badge flips and grows into the frame centre while a headless suited figure fades up under it, so the logo reads as the presenter's face.",
+      "why_it_works": "It personifies the brand with one cheap substitution and gives a static logo a body.",
+      "sequence": ["badge flips on Y", "rises and scales ~4x", "background blurs to a light gradient", "figure fades in beneath", "title sits behind the head"],
+      "timing_easing": "~2.5 s flip-to-settle, ease-in-out (est.)",
+      "requirements": "round logo badge, person cut-out",
+      "suitable_for": "personal brands, agencies, faceless channels",
+      "unsuitable_for": "serious corporate content",
+      "variations": "mascot body; several figures with different badges for a team",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Background blur handoff around a sharp constant",
+      "technique_tags": ["blur-transition", "element-carry-over"],
+      "t_start": 4.8, "t_end": 7.2,
+      "what": "The whole background goes soft and fades to a new scene while one element stays crisp and moves through it.",
+      "why_it_works": "The sharp element anchors the eye, so the scene swap feels like a focus change rather than a cut.",
+      "sequence": ["constant element starts moving", "background blur ramps up", "new background fades in under the blur", "blur clears"],
+      "timing_easing": "~2 s, ease-in-out (est.)",
+      "requirements": "one foreground element shared by both scenes",
+      "suitable_for": "footage-to-brand handoffs, chapter changes",
+      "unsuitable_for": "fast edits",
+      "variations": "rack focus instead of blur; zoom through the constant",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun logo-as-head idea, but long idle hold, generic gradient and the occluded title read as clumsy",
+  "notable": false
+}

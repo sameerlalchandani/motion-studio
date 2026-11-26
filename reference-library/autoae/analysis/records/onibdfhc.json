@@ -1,0 +1,81 @@
+{
+  "code": "onibdfhc",
+  "title": "SaaS Orbit Animation Central Hub & 4 Feature Highlights Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glossy hub sphere with four diamond nodes on an orbit ring; the camera dives in close to each node in turn as its label builds beside it",
+    "purpose": "present a core product with four features around it",
+    "audience": "SaaS prospects",
+    "genre": ["saas-software-demo", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; hub centred with a thin orbit ring; close-ups crop the hub at the frame edge with one node and its label in the lower-middle",
+    "palette_note": "black ground with rainbow light-leak gradients at the top and bottom corners; crimson-to-pink glossy sphere and diamond nodes; thin white ring; white labels",
+    "lighting": "glossy highlights on the sphere; spectral glow at frame edges",
+    "depth": "layered-2.5d",
+    "texture": "glossy sphere",
+    "hierarchy": "hub > active node > label"
+  },
+  "typography": {"present": true, "faces": "geometric sans (Poppins-like) (est.)", "weights_scale": "light ~4% W labels; hub label ~6% W", "placement": "beside the active node, ragged left", "line_breaks": "one word per line, stacked", "kinetic": ["word-by-word", "blur-in"], "readability": "high"},
+  "motion": {
+    "summary": "The hub and its ring slide in with nodes orbiting. Then a sudden push-in frames one node large with the hub cropped at the edge, and its label builds word by word on separate lines beside a short tick line; this repeats for other nodes via quick cuts, and the last move pulls back to place a node at the top over a large hub.",
+    "techniques": ["orbit-rotation", "ease-out-entrance", "stagger-cascade"],
+    "easing": "fast ease-out push-ins after each cut, then slow drift (est.)",
+    "timing": "hub enters 0–0.7 s; orbit 0.7–1.5 s; cut + push ~1.5 s (measured cut); label 1 2.4–4.1 s; cut ~4.6 s; label 2 ~5.4–6.8 s; cut ~8.1 s; final framing 8.2–9.1 s; holds 2.37–2.9, 3.83–4.6, 6.9–8.1 s (measured)",
+    "principles": "overlap: camera drift continues while words build",
+    "relationships": "ring and hub stay as context in every close-up so features stay attached to the core"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.5, "type": "zoom-through", "duration": 0.3, "basis": "estimated", "note": "cut with a fast push into a node"},
+      {"t": 4.6, "type": "zoom-through", "duration": 0.3, "basis": "estimated"},
+      {"t": 8.1, "type": "zoom-through", "duration": 0.3, "basis": "estimated"}
+    ],
+    "rhythm": "overview, then ~3 s per feature, each opened by a snap"
+  },
+  "camera_3d": {"moves": ["zoom-snap", "push-in", "pan"], "perspective": "flat 2D under a moving camera", "parallax": "none", "lighting_materials": "glossy sphere"},
+  "graphics": ["3d-object", "geometric-shapes", "network-graph"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "emphasis"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "hub with orbiting features"},
+      {"t": 3.4, "role": "explanation", "what": "feature 2 label"},
+      {"t": 6.8, "role": "explanation", "what": "feature 3 label"},
+      {"t": 9.5, "role": "emphasis", "what": "feature 4 above the hub"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one orbit scene precomp reframed with scale/position keys per shot, rotation on the ring group, text animators per line",
+    "remotion_approach": "one scene component; per-Sequence camera transform (scale 3–4×, translate to node); ring group rotate; label lines staggered opacity+blur",
+    "assets_needed": "sphere render or CSS radial gradient sphere",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Snap-zoom from the system view to each orbit node",
+      "technique_tags": ["zoom-snap", "orbit-rotation"],
+      "t_start": 1.5, "t_end": 9.1,
+      "what": "After showing a hub with orbiting nodes, each feature gets its own shot: a fast zoom into one node with the hub cropped at the edge, and its label builds beside it.",
+      "why_it_works": "The cropped hub and ring keep the overview in mind, so each feature reads as part of the system while getting full-screen focus.",
+      "sequence": ["overview of hub + nodes", "cut/snap zoom to node A, hub cropped left", "label lines build", "snap to node B", "repeat", "final framing with node above hub"],
+      "timing_easing": "snap ~0.3 s ease-out; ~3 s per node (est.)",
+      "requirements": "a hub, 3–5 nodes, short labels",
+      "suitable_for": "product ecosystems, core-plus-features, team roles",
+      "unsuitable_for": "linear processes",
+      "variations": "continuous camera path around the ring instead of cuts",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "bold crimson-on-black with spectral leaks feels premium-ish and the reframing logic is smart; labels are filler and the leaks are stock",
+  "notable": false
+}

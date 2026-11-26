@@ -1,0 +1,89 @@
+{
+  "code": "y04nlj5w",
+  "title": "Business Map Location Animation 4 Regional Brand Marks",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a gradient-filled country silhouette; four small badge markers appear on a ring around it as the ring stroke draws, then the map slowly grows inside the ring",
+    "purpose": "show a brand's regional presence or four locations within one country",
+    "audience": "business and corporate audiences",
+    "genre": ["maps-timelines-geo", "business-finance", "data-viz-infographic"],
+    "use_case": ["map-route", "feature-showcase"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; map centred in the middle third; thin ring around it with four badges at 12, 3, 6, 9 o'clock",
+    "palette_note": "pure black ground; map in a royal-blue to pale lavender diagonal gradient; thin grey ring; cyan badge circles",
+    "lighting": "gradient fill only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "map > badges > ring"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none (tiny labels inside badges only)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The map wipes in with a soft blur. Badges then pop in one at a time around it while a thin ring draws clockwise from badge to badge, and finally the map scales up slowly so it breaks out of the ring.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "ease-out-entrance"],
+    "easing": "ease-out on map entry; linear-ish ring draw; slow ease-in-out map scale (est.)",
+    "timing": "map entry 0.1–0.8 s (flow peak ~0.4 s); hold 0.77–1.87 s (measured); badges + ring 1.1–2.4 s; hold 2.6–4.1 s (measured); map grows 4.1–6.0 s (est.)",
+    "principles": "staging: ring connects the badges so they read as one network; final scale adds a gentle ending beat",
+    "relationships": "ring stroke travels from badge to badge in pop order"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow, deliberate, with long holds"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "flat 2D",
+    "parallax": "map scales while ring stays fixed",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["map", "logo", "network-graph"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "country map"},
+      {"t": 2.4, "role": "reveal", "what": "four markers on the ring"},
+      {"t": 5.0, "role": "emphasis", "what": "map grows past the ring"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) map shape with gradient ramp and linear wipe, trim-path ellipse, badge layers with scale pops, scale keyframe",
+    "remotion_approach": "SVG map path with linearGradient; circle with dashoffset; badges spring scale at angle stops; map group scale interpolate",
+    "assets_needed": "country outline SVG, badge icons",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Location badges linked by an orbit ring around a region",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.1, "t_end": 2.4,
+      "what": "Instead of pins on exact coordinates, badges sit evenly on a ring around the region, and the ring stroke draws from one to the next as they appear.",
+      "why_it_works": "Abstracts locations into a clean, symmetrical 'network' that reads instantly and avoids cluttered pin placement.",
+      "sequence": ["region shape visible", "badge 1 pops at top", "ring draws clockwise to badge 2, which pops", "continues to badge 4", "ring closes"],
+      "timing_easing": "~0.3 s per quarter, ease-out pops (est.)",
+      "requirements": "region outline, 3–6 badges",
+      "suitable_for": "branch networks, partners in a market, regional brands",
+      "unsuitable_for": "exact geographic data",
+      "variations": "lines from badges to true locations; ring rotates slowly",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean gradient map and tidy ring, but very slow and sparse with tiny badges",
+  "notable": false
+}

@@ -1,0 +1,600 @@
+{
+ "video": "video_011",
+ "topic": "Time-lapse of one Claude Code prompt fanning out to 100 Opus 5.5 agents that script, animate, check and render 100 reels at once; music-driven, no voiceover",
+ "sampling": "2 contact sheets at 1 fps (35 frames) + 15 frame_strip close-ups at 30 fps (575 frames, about 19 s frame by frame; windows 0-1.5, 1.8-3.1, 4.7-5.5, 8.1-10.4, 18.6-21.3, 21.6-22.9, 25.5-35.0) + measure_frame/OpenCV pixel measurements on frames 150, 640, 1040 + HSV red/green tint ratio every 3rd frame 16.7-22.6 s. Clock values read from every sheet frame and strip tile.",
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 8.3,
+   "narration": "(song lyrics, no voiceover) Never stop, it's how we ride, coming up until we die / I don't wanna go to school, I just wanna break the rules",
+   "visual_concept": "Full-frame redrawn Windows Terminal running Claude Code. A TIME-LAPSE HUD card sits above the welcome box. The prompt 'spin up 100 opus 5.5 agents and make 100 videos at once' is typed, the plan (Script, Animate, Check, Render) prints, then an agent log fans out to 100 agents while the clock accelerates.",
+   "layout": "Terminal window is the whole frame (tab bar 0-3% H). HUD card y 242-341 px (12.6-17.8% H), x 60-953. Welcome box 18.7-29.7% H, prompt band ~31% H, plan and log 34-60% H. No caption band, no narrator.",
+   "elements": [
+    "terminal-window-chrome",
+    "timelapse-hud-card",
+    "rec-dot",
+    "speed-multiplier",
+    "mono-clock",
+    "welcome-box",
+    "prompt-composer",
+    "plan-checklist",
+    "agent-fanout-log",
+    "spinner-glyphs",
+    "status-footer"
+   ],
+   "caption_style": "other: none; all text is terminal UI",
+   "animations": [
+    {
+     "what": "prompt typed",
+     "type": "typewriter with white block cursor",
+     "from": "placeholder 'Try \"refactor <filepath>\"'",
+     "start": 0.267,
+     "end": 1.5,
+     "easing": "linear, ~1.6 chars/frame (~48 chars/s)",
+     "basis": "measured: f8-f45, 59 chars in 37 frames",
+     "notes": "Placeholder visible f0-f7. Line wraps at f43, no scroll."
+    },
+    {
+     "what": "REC dot blinks",
+     "type": "opacity toggle",
+     "from": "",
+     "start": 0.0,
+     "end": 25.6,
+     "easing": "step",
+     "basis": "measured: on f0-14, dim f15-30, on f31-53, dim f54-60",
+     "notes": "~1 s period, roughly 50% duty; #E45B76 on, dark maroon off"
+    },
+    {
+     "what": "time-lapse clock and multiplier",
+     "type": "accelerating counter",
+     "from": "00:00:00 x1",
+     "start": 1.0,
+     "end": 25.6,
+     "easing": "ease-in ramp: x1 until 1.87 s, ~93x per second of acceleration to ~585x at 9 s, then ~24x/s to x850 at 21.5 s",
+     "basis": "measured: clock read at every second and per frame in strips",
+     "notes": "The xN field matches the true rate of the clock (27-28 clock s per frame at x850). Clock ticks at 1x for the first second (00:00:01 at f30)."
+    },
+    {
+     "what": "agent log rows append",
+     "type": "instant append + rolling window",
+     "from": "",
+     "start": 4.7,
+     "end": 8.3,
+     "easing": "step, a new agent about every 3 frames",
+     "basis": "measured: f141-f165",
+     "notes": "List caps at ~8 visible agents; overflow collapses into a '+N more agents' row at the top. Each row is 2 lines (agent id + task, then 'Opus 5.5 · xhigh' chip + tool call) with a live token count."
+    }
+   ],
+   "transition_out": {
+    "type": "continuous pull-back (zoom-out) into a wall of 100 terminals",
+    "duration": 1.5,
+    "basis": "measured: f249-f294"
+   },
+   "sfx_guess": "unverifiable (music only; pull-back starts on the 8.32 transient)",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "UI-PROMPT-TYPING",
+    "TXT-TIMELAPSE-CLOCK",
+    "UI-AGENT-FANOUT-LOG",
+    "UI-AGENT-TODO-ADVANCE"
+   ]
+  },
+  {
+   "id": 2,
+   "start": 8.3,
+   "end": 18.45,
+   "narration": "(lyrics) Boys and girls across the world, put it on a dozen shoes / Going to the disco dance, getting harder, getting harder / I don't wanna go to school, I just wanna",
+   "visual_concept": "The camera pulls back until the original terminal is one tile in a wall of ~100 terminals all running. The HUD becomes a dashboard: agents running, tokens, scenes drawn, frames rendered, plus a pipeline stepper. Scale is shown by multiplication, not by a number alone.",
+   "layout": "Black header band 0-28% H holds the HUD card (y 242-324) and a 2x2 stat grid (y 334-469) plus stepper (y 482-525). Wall fills 28-100% H. The hero terminal stays near centre (x ~45%, y ~55% H) with a slightly brighter outline.",
+   "elements": [
+    "terminal-wall",
+    "hero-tile",
+    "timelapse-hud-card",
+    "stat-grid",
+    "pipeline-stepper",
+    "status-line"
+   ],
+   "caption_style": "other: none",
+   "animations": [
+    {
+     "what": "pull-back to wall",
+     "type": "continuous scale-down of the world, HUD stays screen-locked",
+     "from": "1 terminal full-frame",
+     "start": 8.3,
+     "end": 9.8,
+     "easing": "ease-in-out",
+     "basis": "measured: f249 first shrink, settled by f294; events burst 8.23-10.17 peak at 0.47",
+     "notes": "Neighbour terminals appear at the edges by f252. The HUD card holds its size and position throughout while a black header band grows behind it (f282-f288)."
+    },
+    {
+     "what": "stat grid appears",
+     "type": "opacity fade",
+     "from": "",
+     "start": 10.23,
+     "end": 10.33,
+     "easing": "linear (est.)",
+     "basis": "measured: dim f307, full f309-310",
+     "notes": "Labels 12 px tracked uppercase grey, numbers ~36-42 px cap height mono Bold; 'AGENTS RUNNING 100' in salmon #E8A0A0-ish, others white"
+    },
+    {
+     "what": "stat counters",
+     "type": "live counters",
+     "from": "",
+     "start": 10.23,
+     "end": 21.73,
+     "easing": "linear-ish ticking each frame",
+     "basis": "measured: tokens 76.0M at 10.23 to 461.6M at 21.73; frames rendered 42,711 to 347,012",
+     "notes": "Scenes drawn freezes at 6,400 once Animate completes"
+    }
+   ],
+   "transition_out": {
+    "type": "in-place state change (wall tints red)",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAM-PULLBACK-MULTIPLY",
+    "TXT-TIMELAPSE-CLOCK",
+    "TXT-LIVE-COUNTER",
+    "UI-PIPELINE-STEPPER",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 3,
+   "start": 18.45,
+   "end": 21.73,
+   "narration": "(lyrics) ...break the rules; instrumental drop at 19.94",
+   "visual_concept": "Check phase. Rejected frames spread across the wall as a red contagion with x marks, then the fixes sweep out from the hero terminal as a clean green radial wave with check marks. Fail then pass, told only with tile colour.",
+   "layout": "Same as shot 2. The wave origin is the hero tile at centre.",
+   "elements": [
+    "terminal-wall",
+    "red-reject-tint",
+    "x-marks",
+    "green-pass-tint",
+    "check-marks",
+    "status-line '100/100 approved · 418 frames fixed'"
+   ],
+   "caption_style": "other: none",
+   "animations": [
+    {
+     "what": "red flood",
+     "type": "tile-by-tile tint spreading outward in an irregular blob from the hero tile",
+     "from": "hero tile",
+     "start": 18.45,
+     "end": 19.3,
+     "easing": "roughly linear growth (red coverage 0.05 to 0.52 in 0.8 s)",
+     "basis": "measured: HSV red coverage per 3 frames",
+     "notes": "Tint #AC8689 on text / wall median #331517. Shape is ragged, tiles flip individually. Red saturation then decays 19.3-20.1 s."
+    },
+    {
+     "what": "green wave",
+     "type": "elliptical wavefront expanding from the hero tile, tiles flip red to green",
+     "from": "hero tile",
+     "start": 20.07,
+     "end": 20.85,
+     "easing": "near linear radius growth (est.)",
+     "basis": "measured: f602 first green, full coverage by ~f625; HSV green coverage",
+     "notes": "Clean ellipse edge, unlike the ragged red. Check glyphs on green tiles. Tint fades back to grey 20.9-21.9 s."
+    }
+   ],
+   "transition_out": {
+    "type": "stat grid fades out, then zoom-dive back into the hero terminal",
+    "duration": 0.83,
+    "basis": "measured: fade f652-654, zoom f654-f677"
+   },
+   "sfx_guess": "unverifiable; green wave starts 0.13 s after the music drop transient at 19.94",
+   "pattern_ids": [
+    "FX-RIPPLE-SPREAD",
+    "UI-PIPELINE-STEPPER",
+    "AUD-BEAT-GRID-SYNC"
+   ]
+  },
+  {
+   "id": 4,
+   "start": 21.73,
+   "end": 25.8,
+   "narration": "(instrumental)",
+   "visual_concept": "Back inside the single terminal: '100 agents finished', 'checks rejected 418 frames · all fixed', 'Rendering 100 videos into ~/Downloads/100-videos' with a coral progress bar to 100/100, then 'Done · 100 videos · 1080x1920 · 60 fps'. The clock freezes at 04:12:33.",
+   "layout": "Same terminal layout as shot 1; HUD card returns to its small form.",
+   "elements": [
+    "terminal-window-chrome",
+    "timelapse-hud-card",
+    "progress-bar",
+    "done-line",
+    "strikethrough-plan-items"
+   ],
+   "caption_style": "other: none",
+   "animations": [
+    {
+     "what": "zoom back in",
+     "type": "zoom-dive into hero tile",
+     "from": "wall",
+     "start": 21.8,
+     "end": 22.57,
+     "easing": "ease-in-out (fastest f666-670)",
+     "basis": "measured: f654-f677",
+     "notes": "Green tint desaturates to grey during the dive."
+    },
+    {
+     "what": "render progress bar",
+     "type": "bar fill + counter",
+     "from": "0/100",
+     "start": 22.9,
+     "end": 25.0,
+     "easing": "linear (est.)",
+     "basis": "estimated from sheets 23-25 s",
+     "notes": "Coral fill #CE6C52-ish"
+    },
+    {
+     "what": "clock freeze",
+     "type": "counter stop",
+     "from": "",
+     "start": 25.6,
+     "end": 25.8,
+     "easing": "step",
+     "basis": "measured: 04:12:33 from f768",
+     "notes": "Stopping the clock is the 'done' signal"
+    },
+    {
+     "what": "pre-cut punch",
+     "type": "1-frame scale-up (~1.1x) of the terminal",
+     "from": "",
+     "start": 25.767,
+     "end": 25.8,
+     "easing": "step",
+     "basis": "measured: f773 only",
+     "notes": "Adds a jolt right before the cut"
+    }
+   ],
+   "transition_out": {
+    "type": "hard cut on the beat",
+    "duration": 0.0,
+    "basis": "measured: f773 to f774, beat transient 25.74"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE",
+    "TXT-TIMELAPSE-CLOCK",
+    "UI-REDRAWN-INTERFACE",
+    "UI-AGENT-TODO-ADVANCE"
+   ]
+  },
+  {
+   "id": 5,
+   "start": 25.8,
+   "end": 26.77,
+   "narration": "(instrumental; the clip's own caption reads 'It's actually a factory line, with')",
+   "visual_concept": "First finished reel: an isometric factory line render with the house caption and keyword box on 'factory'. Proof of output.",
+   "layout": "Full-bleed embedded reel with its own caption band and narrator.",
+   "elements": [
+    "embedded-reel-clip"
+   ],
+   "caption_style": "other: embedded clip's own house captions (keyword box on 'factory')",
+   "animations": [],
+   "transition_out": {
+    "type": "hard cut on the beat",
+    "duration": 0.0,
+    "basis": "measured: f802 to f803, beat 26.71"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TRN-SHOWREEL-HARDCUT",
+    "AUD-BEAT-GRID-SYNC"
+   ]
+  },
+  {
+   "id": 6,
+   "start": 26.77,
+   "end": 27.73,
+   "narration": "(instrumental; clip caption 'through your entire body.')",
+   "visual_concept": "Second finished reel: blood cells in a vessel, keyword box on 'body'.",
+   "layout": "Full-bleed embedded reel.",
+   "elements": [
+    "embedded-reel-clip"
+   ],
+   "caption_style": "other: embedded clip's own captions",
+   "animations": [],
+   "transition_out": {
+    "type": "hard cut on the beat",
+    "duration": 0.0,
+    "basis": "measured: f831 to f832, beat 27.68"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TRN-SHOWREEL-HARDCUT",
+    "AUD-BEAT-GRID-SYNC"
+   ]
+  },
+  {
+   "id": 7,
+   "start": 27.73,
+   "end": 29.1,
+   "narration": "(instrumental; clip caption 'The second ... that hurts it is the extremes,')",
+   "visual_concept": "Third finished reel on a white background: a redrawn Mac battery and a battery lattice render, light-background caption palette.",
+   "layout": "Full-bleed embedded reel.",
+   "elements": [
+    "embedded-reel-clip"
+   ],
+   "caption_style": "other: embedded clip's light-bg inverted captions",
+   "animations": [],
+   "transition_out": {
+    "type": "continuous pull-back into a wall of 100 finished reels",
+    "duration": 1.4,
+    "basis": "measured start f873; settle estimated ~30.5"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TRN-SHOWREEL-HARDCUT"
+   ]
+  },
+  {
+   "id": 8,
+   "start": 29.1,
+   "end": 32.6,
+   "narration": "(instrumental)",
+   "visual_concept": "The playing clip shrinks into one tile of a dense 9:16 wall of ~100 finished reels, all playing. Bookends the terminal pull-back in shot 2: one became a hundred.",
+   "layout": "Wall fills the full frame, ~10 columns of 9:16 tiles, no header band.",
+   "elements": [
+    "video-wall-100",
+    "playing-thumbnails"
+   ],
+   "caption_style": "other: none",
+   "animations": [
+    {
+     "what": "pull-back to reel wall",
+     "type": "continuous scale-down, accelerating then long settle",
+     "from": "one full-bleed clip",
+     "start": 29.1,
+     "end": 30.5,
+     "easing": "ease-in start then ease-out tail (est.)",
+     "basis": "measured start f873; ~3x3 visible by f882, ~8 columns by f894; burst 28.6-31.53 peak 29.23",
+     "notes": "Optical flow peak 5,499 px/s is a scale artefact, not a real speed. Drift continues to ~31.5."
+    }
+   ],
+   "transition_out": {
+    "type": "in-place dim for CTA overlay",
+    "duration": 0.23,
+    "basis": "measured: f978-f985"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAM-PULLBACK-MULTIPLY",
+    "DIA-VIDEO-WALL-SUBDIVIDE"
+   ]
+  },
+  {
+   "id": 9,
+   "start": 32.6,
+   "end": 35.01,
+   "narration": "(lyric fragment at 33.58, otherwise instrumental)",
+   "visual_concept": "CTA end card over the dimmed reel wall: coral asterisk, 'Comment', '“FOLDER”' in large coral, 'to get the link'.",
+   "layout": "Centred block: asterisk y 666-765 px (34.7-39.8% H), 'Comment' 816-874 (42.5-45.5% H), FOLDER with quotes y 908-1029 x 119-957 (47.3-53.6% H, 78% W), 'to get the link' 1065-1142 (55.5-59.5% H).",
+   "elements": [
+    "asterisk-burst-icon",
+    "cta-headline",
+    "keyword-in-quotes",
+    "dimmed-video-wall"
+   ],
+   "caption_style": "other: CTA text, no caption band",
+   "animations": [
+    {
+     "what": "wall dims",
+     "type": "brightness drop, darker in the centre band",
+     "from": "",
+     "start": 32.6,
+     "end": 32.83,
+     "easing": "ease-out (est.)",
+     "basis": "measured: f978-f985",
+     "notes": "Wall drops to roughly 35-40% brightness"
+    },
+    {
+     "what": "'Comment' + asterisk",
+     "type": "blur-in",
+     "from": "",
+     "start": 32.63,
+     "end": 32.7,
+     "easing": "fast",
+     "basis": "measured: f979-f981",
+     "notes": "Beat at 32.52"
+    },
+    {
+     "what": "FOLDER with quotes",
+     "type": "blur-in",
+     "from": "",
+     "start": 33.03,
+     "end": 33.17,
+     "easing": "ease-out (est.)",
+     "basis": "measured: f991-f995",
+     "notes": "Beat at 33.00. Coral #CE6C52."
+    },
+    {
+     "what": "'to get the link'",
+     "type": "blur-in",
+     "from": "",
+     "start": 33.5,
+     "end": 33.6,
+     "easing": "fast",
+     "basis": "measured: f1005-f1008",
+     "notes": "Beat at 33.48. Static hold to the end."
+    }
+   ],
+   "transition_out": {
+    "type": "end (static hold)",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TXT-CTA-KEYWORD-ENDCARD",
+    "FX-FOCUS-DIM",
+    "AUD-BEAT-GRID-SYNC"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "id": "TXT-TIMELAPSE-CLOCK",
+   "name": "Time-lapse HUD with accelerating clock and live speed multiplier",
+   "time_range": "0.00-25.80",
+   "description": "Rounded dark card with a blinking red REC dot, tracked 'TIME-LAPSE' label, '>> xN · since 7:40pm' sub-line and a large mono HH:MM:SS clock on the right. The clock runs at 1x for a second, then ramps; the xN multiplier counts up with it and always matches the real rate. Stopping the clock marks completion.",
+   "sequence": [
+    "f0-29: 00:00:00, x1, dot blinking",
+    "f30: 00:00:01 (real time)",
+    "f57: multiplier starts climbing x2, x4, x7...",
+    "3.1 s: x99",
+    "5.0 s: x290",
+    "9 s: ~x585",
+    "21.5 s: x850",
+    "f768 (25.6 s): freezes at 04:12:33"
+   ],
+   "duration_s": 25.6,
+   "easing": "ease-in ramp (~93x per s for 2-9 s, then ~24x per s)",
+   "visual_requirements": "Mono font for clock (JetBrains Mono Bold-like), card fill #0F0F0F, stroke ~#383838 1-2 px, radius ~10 px",
+   "reproduction": "Remotion: rate(t) piecewise-linear interpolate([0,1.9,9,21.5],[1,1,585,850]); clockSeconds = cumulative sum of rate per frame / fps; format HH:MM:SS; multiplier = Math.round(rate). REC dot opacity = Math.floor(frame/15)%2.",
+   "measurements": {
+    "size_px": "clock digits cap height 50 px (4.6% W), x 613-920, y 266-315; label 17 px tall, x 86-269; card 894x100 at x 60, y 242",
+    "colors": [
+     "#E45B76 dot",
+     "#C2717F label",
+     "#FCFCFC clock",
+     "#0F0F0F card",
+     "#090909 bg"
+    ],
+    "position": "card top at 12.6% H, full terminal width minus 60 px margins"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "UI-AGENT-FANOUT-LOG",
+   "name": "Parallel agent fan-out log with rolling window",
+   "time_range": "4.70-8.30",
+   "description": "Terminal log under 'Running N Opus 5.5 agents… (ctrl+o to expand)'. Each agent is a 2-line row: spinner glyph + 'agent 0NN · script: <topic> · X.Xk tokens', then a blue-highlighted 'Opus 5.5 · xhigh' chip and the current tool call (WebSearch, Read, Write, Bash). Rows append instantly; past ~8 rows the oldest collapse into a '+N more agents' line so the block keeps a fixed height. Token counts tick every frame.",
+   "sequence": [
+    "f141: Running 1 agent",
+    "f143: 2",
+    "f149: 4",
+    "f155: 7 and first '+1 more agents' row",
+    "f165: 11, '+5 more'",
+    "8 s: ~94 more"
+   ],
+   "duration_s": 3.6,
+   "easing": "step, one new agent every ~3 frames",
+   "visual_requirements": "Mono font ~26 px line height, coral spinner glyphs, blue chip highlight, grey tool-call text",
+   "reproduction": "Remotion: agents = Math.min(100, Math.floor((frame-141)/3)); render the last 8 as rows, prepend '+{agents-8} more agents'; token count per row = base + (frame-start)*rate.",
+   "measurements": {
+    "size_px": "body text row height 26 px (cap ~19 px)",
+    "colors": [
+     "#FBF8EF body text",
+     "#E45B76 spinner/bullet",
+     "blue chip ~#5A6FD0 (est.)",
+     "#2A1D16 model highlight"
+    ],
+    "position": "34-60% H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "CAM-PULLBACK-MULTIPLY",
+   "name": "Pull-back from one instance to a wall of identical instances",
+   "time_range": "8.30-9.80 and 29.10-30.50",
+   "description": "The camera pulls back continuously from a single full-frame object (a terminal, then a finished reel) until it is one tile among ~100 similar tiles. Shows scale by multiplication. Screen-locked overlays (HUD) do not scale. Used twice as bookends: 1 terminal to 100 terminals, 1 video to 100 videos. Differs from CAM-ZOOM-DIVE pull-out in that the reveal itself is the point: the surround is many copies of the subject, not its context.",
+   "sequence": [
+    "f249: first shrink, neighbours enter at edges by f252",
+    "f270: ~5 columns visible",
+    "f294: settled, hero tile ~70 px wide at centre",
+    "second use f873-~f915: clip to 10-column 9:16 wall"
+   ],
+   "duration_s": 1.5,
+   "easing": "ease-in-out (first), ease-in start then long ease-out tail (second, est.)",
+   "visual_requirements": "Tiled grid of near-identical content, each tile live (scrolling text or playing video); hero tile slightly outlined",
+   "reproduction": "Remotion: render the grid once at world scale, wrap in a container with transform scale(interpolate(frame,[s,e],[S0,1],{easing:Easing.inOut(Easing.cubic)})) and transform-origin at the hero tile centre. Use exponential interpolation of scale (interpolate log(scale)) so perceived speed is even.",
+   "measurements": {
+    "size_px": "scale ~1 to ~0.07 (hero tile from 1080 px to ~70 px wide, est.)",
+    "colors": [
+     "wall median #141414"
+    ],
+    "position": "hero tile at ~45% W, ~55% H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "FX-RIPPLE-SPREAD",
+   "name": "Radial colour spread across a grid (reused from video_006), here as fail/pass status: ragged red flood then clean green wave",
+   "time_range": "18.45-21.90",
+   "description": "Existing FX-RIPPLE-SPREAD used as a status diagram. Variant 1 (fail): a ragged red blob grows tile by tile from the hero tile with x marks, distance threshold plus per-tile noise. Variant 2 (pass): a clean elliptical green wavefront with check marks. Each tint then decays back to neutral grey over ~1 s.",
+   "sequence": [
+    "18.45: first red tiles around hero",
+    "19.3: red peak (52% of wall pixels red)",
+    "19.3-20.1: red desaturates",
+    "20.07 (f602): first green at hero",
+    "20.85: green covers wall",
+    "20.9-21.9: green fades to grey"
+   ],
+   "duration_s": 0.85,
+   "easing": "near-linear radius growth (est.)",
+   "visual_requirements": "Multiply-style colour overlay per tile; glyph overlay (x / check) on a subset of tiles",
+   "reproduction": "Remotion: per tile compute d = distance to origin (elliptical: dx/W + dy/H); red: tile on when d + noise(tileId)*0.3 < progress; green: tile on when d < progress (no noise). Tint via mix-blend-mode: multiply with #C44A5A / #4F9A63 at ~60% then fade opacity.",
+   "measurements": {
+    "size_px": "full wall 28-100% H",
+    "colors": [
+     "red wall median #331517, text #AC8689",
+     "green wall median #162314, text #96AA95"
+    ],
+    "position": "origin = hero tile at centre"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "UI-PIPELINE-STEPPER",
+   "name": "Phase stepper with done / active / pending states",
+   "time_range": "10.23-21.73",
+   "description": "Single-line mono stepper 'SCRIPT ✓ → ANIMATE ✓ → CHECK ● → RENDER'. Done phases are sage green with a check, the active phase is salmon with a dot, pending is grey. A status line under it summarises the phase ('✓ 100/100 approved · 418 frames fixed'). Horizontal HUD cousin of UI-AGENT-TODO-ADVANCE (video_005), which is the vertical todo list; the plan checklist in shots 1 and 4 uses that existing pattern (strikethrough on done items).",
+   "sequence": [
+    "10.23: fades in with the stat grid",
+    "phase states advance as the clock runs",
+    "21.73: fades out over 2-3 frames"
+   ],
+   "duration_s": 11.5,
+   "easing": "step changes",
+   "visual_requirements": "Mono uppercase ~14 px cap, tracked; arrows in grey",
+   "reproduction": "Remotion: phases array with state derived from frame thresholds; colour map {done:'#8CA091', active:'#DFCEC6' + dot, pending:'#6C6C6C'}.",
+   "measurements": {
+    "size_px": "stepper cap 14 px at y 482-495; status line 18 px at y 508-525",
+    "colors": [
+     "#8CA091 done",
+     "#DFCEC6 active",
+     "grey pending"
+    ],
+    "position": "25-27% H, left-aligned at x 61"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "AUD-BEAT-GRID-SYNC",
+   "name": "Visual events locked to the music beat grid",
+   "time_range": "0.00-35.01",
+   "description": "Music-driven reel at ~124 BPM (beat 0.484 s, from transients 21.39-29.13). Cuts, the pull-backs, the status wave and each CTA line start on or within ~0.1 s after a beat transient. The green wave lands on the drop (19.94). Montage clips are exactly 2 beats each.",
+   "sequence": [
+    "8.32 transient: pull-back starts 8.30",
+    "19.94 drop: green wave 20.07",
+    "21.87: zoom-in 21.80",
+    "25.74 / 26.71 / 27.68: cuts 25.80 / 26.77 / 27.73",
+    "29.13: pull-back 29.10",
+    "32.52 / 33.00 / 33.48: CTA lines 32.63 / 33.03 / 33.50"
+   ],
+   "duration_s": 0.0,
+   "easing": "n/a",
+   "visual_requirements": "Beat map of the track",
+   "reproduction": "Remotion: precompute beatFrames from the track (or BPM + offset); snap every scene start to the nearest beat frame; clip durations = n * beatFrames.",
+   "measurements": {
+    "size_px": "n/a",
+    "colors": [],
+    "position": "n/a"
+   },
+   "basis": "measured (audio transients vs frame times); musical intent est."
+  }
+ ]
+}

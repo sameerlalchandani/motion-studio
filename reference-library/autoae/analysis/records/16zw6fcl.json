@@ -1,0 +1,89 @@
+{
+  "code": "16zw6fcl",
+  "title": "Testimonial Wall Animation – Chat Bubbles",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a wall of violet testimonial cards with avatar icons and quotes; the camera travels across it in three moves, centring a different quote each time, then the wall clears",
+    "purpose": "social-proof sequence that showcases several short reviews",
+    "audience": "product, SaaS and creator audiences",
+    "genre": ["product-ad", "saas-software-demo"],
+    "use_case": ["testimonial-quote", "feature-showcase"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; staggered masonry columns of rounded cards fill the frame; the featured card sits centre at ~35% W",
+    "palette_note": "black-to-violet radial ground; saturated violet-blue gradient cards with thin light borders; white user icons and small white text",
+    "lighting": "violet corner glow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "centred card > neighbouring cards > ground"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small regular sans (est.)",
+    "weights_scale": "quote text ~1.3% W",
+    "placement": "left-aligned inside cards under an avatar icon",
+    "line_breaks": "1–3 short lines per card",
+    "kinetic": ["static"],
+    "readability": "low; text small and moving"
+  },
+  "motion": {
+    "summary": "Cards rise into place in staggered columns as the camera glides diagonally across the wall. It then makes two more swift moves, each settling on a different featured quote in the centre, and finally pulls away, leaving only the violet glow.",
+    "techniques": ["stagger-cascade", "grid-tile-cascade", "trail-motion-blur"],
+    "easing": "each camera move a strong ease-in-out with blur at peak speed (three dense bursts on strip) (est.)",
+    "timing": "build + move 1 0.3–1.9 s; hold 2.03–3.1 s; move 2 3.4–5.9 s; hold 5.97–7.0 s; move 3 and clear 7.2–8.6 s; empty glow 8.7–10.0 s (holds measured; the detected cut at 4.43 s falls mid-move and is likely a false positive)",
+    "principles": "overlap: cards keep settling while the camera moves",
+    "relationships": "columns offset so the wall reads as masonry; camera moves diagonally across it"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 4.43, "type": "whip-pan", "duration": 0.6, "basis": "estimated", "note": "detected cut sits inside a fast camera move"}],
+    "rhythm": "three move-and-hold beats, then clear"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in", "pull-out"],
+    "perspective": "2D wall under a moving camera",
+    "parallax": "none visible",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["chat-bubbles", "ui-cards", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof", "ending"],
+    "beats": [
+      {"t": 2.0, "role": "proof", "what": "first featured quote"},
+      {"t": 6.0, "role": "proof", "what": "second featured quote"},
+      {"t": 8.7, "role": "ending", "what": "wall clears"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) grid of card precomps with staggered position keys; 2D camera or parent null animated with motion blur",
+    "remotion_approach": "absolute grid of card components; container translate/scale keyed per beat with Easing.inOut; per-card entry delay from column index",
+    "assets_needed": "testimonial copy, avatars",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera hops across a testimonial wall, centring one quote per stop",
+      "technique_tags": ["grid-tile-cascade", "trail-motion-blur"],
+      "t_start": 0.3, "t_end": 8.6,
+      "what": "A large masonry wall of review cards sits behind a moving frame; the camera whips between stops, each landing with a different card centred and readable.",
+      "why_it_works": "The wall implies volume ('lots of people say this'), and the stops let a few quotes be read without a list layout.",
+      "sequence": ["cards cascade in", "camera glides to stop 1", "hold", "whip to stop 2", "hold", "pull away / clear"],
+      "timing_easing": "~1.5 s per move, ~1 s per hold, ease-in-out with blur (mixed)",
+      "requirements": "8+ short quotes, avatar or icon",
+      "suitable_for": "social proof, reviews, community messages",
+      "unsuitable_for": "long quotes; small screens if holds are short",
+      "variations": "featured card scales up at each stop; wall tilts in 3D",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "good structural idea for social proof; holds are too short to read the tiny text, and the violet gradient cards are generic",
+  "notable": false
+}

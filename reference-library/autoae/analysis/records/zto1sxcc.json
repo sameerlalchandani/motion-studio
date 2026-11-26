@@ -1,0 +1,83 @@
+{
+  "code": "zto1sxcc",
+  "title": "Vintage Newspaper-Style Sliding Characters",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 6 frames (0.10–1.27 s) + motion strip; no close-up",
+  "content": {
+    "subject": "black-and-white cut-out presenter with a face slot pointing at a shouty caption",
+    "purpose": "comedic meme-style callout in a creator video",
+    "audience": "social / YouTube viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "announcement"],
+    "tone": ["playful", "retro-nostalgic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "shot 1: figure left, caption right; shot 2 mirrors it: caption left, figure right",
+    "palette_note": "charcoal ground; greyscale photo cut-out; caption in acid yellow in shot 1, white in shot 2; face slot as a striped circle",
+    "lighting": "flat; photo's own lighting",
+    "depth": "layered-2.5d",
+    "texture": "halftone-free greyscale photo; small dust specks on ground",
+    "hierarchy": "caption > pointing figure"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed grotesk, all caps (est.)",
+    "weights_scale": "black weight, ~10% H, two lines",
+    "placement": "beside the figure, opposite the pointing hand",
+    "line_breaks": "2 lines, short exclamation",
+    "kinetic": ["letter-stagger", "slide-in"],
+    "readability": "medium; clip is only 1.3 s"
+  },
+  "motion": {
+    "summary": "A cut-out figure points at a caption whose letters shuffle into place; the shot then cuts to a mirrored layout. Motion is held on twos/threes so it jitters like cheap stop-motion.",
+    "techniques": ["other:stepped-frame-rate", "stagger-cascade"],
+    "easing": "none visible; stepped holds every 3–4 frames (measured from diff spikes on strip)",
+    "timing": "shot 1 0–0.7 s, shot 2 0.7–1.3 s (measured); diff spikes ~0.63, 0.73, 0.83, 0.97, 1.1 s indicate stepped updates",
+    "principles": "none of the classic ones; deliberately choppy",
+    "relationships": "pointing hand always aims at the caption; mirrored layout across the cut"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 0.7, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "cut to mirrored composition"}],
+    "rhythm": "very fast, two beats"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["illustration-character", "photo-frames"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB)"},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "figure points at caption"},
+      {"t": 0.7, "role": "emphasis", "what": "mirrored repeat, caption recoloured"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Posterize Time on a cut-out photo layer; per-character position animator; face replaced via mask slot",
+    "remotion_approach": "quantise frame (Math.floor(frame/3)*3) for the stepped feel; per-letter random offsets that settle; flip layout with scaleX(-1) on the figure",
+    "assets_needed": "greyscale cut-out person, face image",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Mirrored pointer-and-caption flip across a hard cut",
+      "technique_tags": ["hard-cut", "other:stepped-frame-rate"],
+      "t_start": 0.0, "t_end": 1.3,
+      "what": "A pointing cut-out figure and a caption swap sides on a hard cut, with all motion held on 3s for a choppy collage feel.",
+      "why_it_works": "The mirror flip doubles the emphasis without new assets; stepped timing reads as handmade and comedic.",
+      "sequence": ["figure left, caption right, letters jostle", "hard cut", "figure right (flipped), caption left in a new colour"],
+      "timing_easing": "~0.6 s per side; updates every 3–4 frames (measured from strip spikes)",
+      "requirements": "one cut-out figure, short caption",
+      "suitable_for": "meme callouts, reaction beats, comedy emphasis",
+      "unsuitable_for": "premium or corporate tone",
+      "variations": "flip three times on a beat; swap caption colour each flip",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional meme asset; deliberate choppiness fits the genre but the look is cheap and generic",
+  "notable": false
+}

@@ -1,0 +1,89 @@
+{
+  "code": "jj0oe72q",
+  "title": "Straight vs Zigzag Path Animation 2 Journey Comparison Visual",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a straight line connects two nodes; the row splits into two stacked rows and the lower pair is joined by a slow, glowing zigzag; headings type above each row",
+    "purpose": "contrast a smooth journey with a turbulent one",
+    "audience": "coaching, business and explainer viewers on vertical platforms",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["comparison", "process-steps"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; two rows across ~70% W at ~45% and ~75% H; headings above each; mark lower-centre",
+    "palette_note": "charcoal ground with faint radial rings; magenta hollow nodes that fill on arrival; white lines; magenta glow behind the zigzag while it draws",
+    "lighting": "magenta bloom trails the zigzag head, then fades",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headings > zigzag > straight line > node labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans caps headings; tiny regular node labels (est.)",
+    "weights_scale": "headings ~5% W; node labels ~1% W",
+    "placement": "headings centred above each row",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter"],
+    "readability": "headings high; node labels very low"
+  },
+  "motion": {
+    "summary": "A line with a blurred head shoots from the left node to the right, filling the end node. The row lifts and a duplicate row appears below; while headings type on, the lower line jags up and down across the frame with a glow following its head, and only fills its end node near 7 s.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "ease-out-entrance"],
+    "easing": "straight draw ease-in-out; zigzag steady with slight slowdown near the end (est.)",
+    "timing": "straight draw 0.4–2.2 s; split 2.5–3.0 s (flow peak ~2.8 s); headings type 3.0–4.2 s; zigzag 3.2–7.0 s; glow fades ~7.5 s; hold 3.7–9.0 s is low-motion (holds measured, rest est.)",
+    "principles": "duration contrast carries the message",
+    "relationships": "rows share endpoints; second row born from the first"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.6, "type": "element-carry-over", "duration": 0.5, "basis": "estimated", "note": "single row splits into two"}],
+    "rhythm": "quick first draw, split, long second draw, calm hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "line-chart", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "ideal straight path"},
+      {"t": 2.7, "role": "comparison", "what": "row splits, second path begins"},
+      {"t": 7.0, "role": "payoff", "what": "zigzag reaches the same end"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape paths with Trim Paths; duplicated row precomp offset; Glow following the path end; typewriter headings",
+    "remotion_approach": "SVG polylines with strokeDashoffset; glow as a blurred circle positioned with getPointAtLength at the draw head; second row translateY for the split",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Glow-led zigzag draw against a straight reference",
+      "technique_tags": ["path-draw-stroke", "glow-pulse"],
+      "t_start": 2.5, "t_end": 7.5,
+      "what": "Under an already-drawn straight connection, a second path zigzags between the same endpoints with a soft glow riding its leading point; the glow fades once it arrives.",
+      "why_it_works": "The glow keeps the eye on the slow path's progress so the long draw stays watchable, and the finished straight line above acts as the constant reference.",
+      "sequence": ["straight line already complete", "row splits", "headings type", "zigzag draws with glowing head", "end node fills, glow fades"],
+      "timing_easing": "~4 s for the zigzag vs ~1.8 s straight (est.)",
+      "requirements": "two endpoints, two headings",
+      "suitable_for": "expectation vs reality, smooth vs bumpy paths",
+      "unsuitable_for": "more than two routes",
+      "variations": "glow colour turns red at each dip; dip count shown as a counter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and slightly richer than its landscape sibling thanks to the head glow; node labels are unreadable and much of the frame is empty",
+  "notable": false
+}

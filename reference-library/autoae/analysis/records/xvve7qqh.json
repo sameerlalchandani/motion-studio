@@ -1,0 +1,73 @@
+{
+  "code": "xvve7qqh",
+  "title": "1 Text Artistic Rainy Title Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a painted figure with an umbrella walks in the rain on a sepia wall, with a one-line title beneath",
+    "purpose": "moody vintage title card for a story or chapter",
+    "audience": "storytelling, documentary and essay channels",
+    "genre": ["history-documentary", "cinematic-narrative", "kinetic-typography"],
+    "use_case": ["title-card", "intro"],
+    "tone": ["retro-nostalgic", "calm", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; figure centred, walking toward camera's horizon; title centred in lower third, figure's reflection touching it",
+    "palette_note": "sepia / olive monochrome, cream highlights; title in muted brown-grey with soft shadow",
+    "lighting": "raking window-blind beams; opening flash",
+    "depth": "layered-2.5d",
+    "texture": "paint grain, dust, rain streaks, wet reflection",
+    "hierarchy": "figure > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "grotesk medium (Roboto-like) (est.)",
+    "weights_scale": "one line ~4% W at rest",
+    "placement": "centred lower third",
+    "line_breaks": "single auto-fit line",
+    "kinetic": ["scale-pop"],
+    "readability": "medium; low contrast against the textured ground"
+  },
+  "motion": {
+    "summary": "After a flash, the figure and title scale up together from small to their resting size while the figure walks in place and rain falls. The plate boils on twos, harder during the scale-up, softer during the hold.",
+    "techniques": ["other:paint-boil-jitter", "ease-out-entrance", "continuous-loop"],
+    "easing": "scale-up ease-out over ~2 s (est.)",
+    "timing": "flash 0–0.3 s; scale-up 0.3–2.4 s; walk cycle loops throughout; boil strong 0–0.6 s, medium to ~3.0 s, low after (measured sawtooth on strip)",
+    "principles": "follow-through: scale keeps creeping as the walk continues",
+    "relationships": "title is locked to the figure; both scale as one"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.1, "type": "flash-white", "duration": 0.3, "basis": "estimated"}], "rhythm": "single settling beat, long hold"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "flat painted plate", "parallax": "none", "lighting_materials": "painted light"},
+  "graphics": ["illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup"], "beats": [{"t": 2.4, "role": "setup", "what": "title at rest under the walking figure"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) painted figure walk-cycle sequence, rain particles, scale keys, posterize-time boil",
+    "remotion_approach": "image sequence or sprite for the walk; scale interpolate; rain as falling line particles; feTurbulence boil re-seeded on twos",
+    "assets_needed": "painted walk-cycle frames",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Title locked under a walking figure, scaling up as one",
+      "technique_tags": ["ease-out-entrance", "continuous-loop"],
+      "t_start": 0.3, "t_end": 2.4,
+      "what": "A small looping figure and its caption grow together from distance to rest, so the title feels like part of the scene rather than an overlay.",
+      "why_it_works": "Binding text to a living subject gives a static title a quiet narrative.",
+      "sequence": ["flash", "figure + title appear small", "scale up together", "figure keeps walking under the rain"],
+      "timing_easing": "~2 s ease-out (est.)",
+      "requirements": "looping figure animation",
+      "suitable_for": "chapter titles, moody intros",
+      "unsuitable_for": "high-energy edits",
+      "variations": "title reflects in the puddle; walk away instead of toward",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric painted look carries it; the title type is generic and low-contrast",
+  "notable": false
+}

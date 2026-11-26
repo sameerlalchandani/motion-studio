@@ -1,0 +1,72 @@
+{
+  "code": "cuwfdux1",
+  "title": "Dynamic CapCut Editor Mockup",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame footage that pulls back to reveal a video editor UI, then a tilted push along the timeline tracks",
+    "purpose": "show that footage was made in an editing app, with a behind-the-scenes timeline glide",
+    "audience": "editing tutorial creators",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough", "social-creator"],
+    "use_case": ["app-demo", "section-transition"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "starts with footage full frame; pulls back to a dark editor UI with preview top-centre and timeline below; ends tilted close on timeline clips",
+    "palette_note": "dark grey editor UI; white selection outlines on clips; small white keyframe diamonds",
+    "lighting": "flat UI",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "preview > timeline > panels"
+  },
+  "typography": {"present": true, "faces": "UI sans (est.)", "weights_scale": "UI scale", "placement": "inside UI", "line_breaks": "UI", "kinetic": ["static"], "readability": "low; UI text is texture"},
+  "motion": {
+    "summary": "Footage fills the frame, then the camera pulls back to reveal it sitting in an editor's preview window. The camera then tilts down and pushes along the timeline at an angle, gliding past clip rows and keyframes.",
+    "techniques": ["device-mockup-scroll", "parallax-layers"],
+    "easing": "pull-back ease-in-out; timeline glide slow continuous (est.)",
+    "timing": "pull-back 0.2–1.6 s (cut detected 0.33 s); tilt/push to timeline 1.6–3.2 s; drift along timeline 3.2–5.0 s",
+    "principles": "follow-through: camera keeps drifting after the push",
+    "relationships": "footage is nested inside the UI, then the UI becomes the subject"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.2, "type": "zoom-through", "duration": 1.4, "basis": "estimated", "note": "pull back out of footage into the app UI"}], "rhythm": "continuous camera move, no holds"},
+  "camera_3d": {"moves": ["pull-out", "tilt", "dolly-3d"], "perspective": "3D tilted UI plane", "parallax": "none (single plane)", "lighting_materials": "flat UI"},
+  "graphics": ["app-screen", "video-footage-frames", "timeline"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation"],
+    "beats": [
+      {"t": 0.1, "role": "reveal", "what": "footage full frame"},
+      {"t": 1.6, "role": "reveal", "what": "editor UI revealed"},
+      {"t": 3.2, "role": "explanation", "what": "timeline close-up"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) UI screenshot as a 3D layer with footage comped into the preview; camera with keyframed position/orientation",
+    "remotion_approach": "nested AbsoluteFill: footage in preview rect; container scale 1/previewScale→1; then rotateX + translate to timeline",
+    "assets_needed": "rebuilt editor UI (generic, not a real product's), footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Pull back from footage into the app that made it, then glide the timeline",
+      "technique_tags": ["pull-out", "dolly-3d", "device-mockup-scroll"],
+      "t_start": 0.2, "t_end": 5.0,
+      "what": "Start on the finished clip full screen, pull back to show it inside an editor preview, then tilt down and glide along the editing timeline.",
+      "why_it_works": "Shows result first, then process, in one continuous move: a 'behind the scenes' reveal without cuts.",
+      "sequence": ["footage full frame", "pull back until editor UI is visible", "tilt camera toward timeline", "glide along tracks at an angle"],
+      "timing_easing": "~1.4 s pull, ~1.6 s tilt, then slow drift (est.)",
+      "requirements": "editor UI rebuild with a preview slot",
+      "suitable_for": "editing tutorials, 'how I made this' segments",
+      "unsuitable_for": "non-software topics",
+      "variations": "reverse: push from timeline into preview into footage",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smart result-to-process move; the UI is a flat screenshot and the glide ends without a beat",
+  "notable": false
+}

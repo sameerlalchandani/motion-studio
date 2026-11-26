@@ -1,0 +1,71 @@
+{
+  "code": "ri5bk39v",
+  "title": "Hand-Drawn Floating Paper Effect with Text Highlight",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dog-eared paper card holding footage that floats down onto a vignetted page, beside a title and a highlighted subline",
+    "purpose": "footage-plus-caption card with a tactile paper feel",
+    "audience": "explainers, creators, educators",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["feature-showcase", "title-card"],
+    "tone": ["calm", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait-ratio card on the left third; title and subline right of centre",
+    "palette_note": "vignetted off-white paper; dark grey card; graphite italic title; lemon-yellow marker highlight under the subline",
+    "lighting": "soft drop shadow under the card; curled corner shading",
+    "depth": "layered-2.5d",
+    "texture": "paper grain",
+    "hierarchy": "card > title > highlighted subline"
+  },
+  "typography": {"present": true, "faces": "bold italic sans title; monospace-ish subline (est.)", "weights_scale": "title ~3% W; subline ~2% W", "placement": "right-centre, stacked", "line_breaks": "title over subline", "kinetic": ["typewriter", "highlight-box"], "readability": "high"},
+  "motion": {
+    "summary": "A paper card tumbles in from the top-left corner, rotating and slowing as if drifting through air, and lands with a curled corner. A title types on, a highlighter wipe runs under the subline, and the card keeps a gentle hover while the layout recentres.",
+    "techniques": ["ease-out-entrance", "continuous-loop", "mask-reveal"],
+    "easing": "card entry decelerates with a rotational settle like falling paper (est.)",
+    "timing": "card tumble 0.0–1.2 s (strip peak ~0.3 s); title types 1.6–2.4 s; layout shift and highlight 2.6–3.3 s; gentle hover 3.3–7.0 s with no full hold (measured: no holds in data)",
+    "principles": "follow-through: the card overshoots its rotation then rocks back; secondary hover",
+    "relationships": "text and card shift together when the layout recentres"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "drift-in, read, a gentle floating hold"},
+  "camera_3d": {"moves": ["pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "paper curl shading"},
+  "graphics": ["video-footage-frames", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "paper card lands"},
+      {"t": 3.2, "role": "emphasis", "what": "subline highlighted"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomp with position/rotation keys and a wiggle hover, CC Page Turn for the corner curl, typewriter text, solid with a wipe for the highlight",
+    "remotion_approach": "card div with spring() translate and rotate from the corner plus sine hover; corner curl via a gradient-filled triangle; highlight div scaleX from left",
+    "assets_needed": "one clip, paper texture",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Media card drifts in like falling paper",
+      "technique_tags": ["ease-out-entrance", "follow-through-overlap", "continuous-loop"],
+      "t_start": 0.0, "t_end": 1.2,
+      "what": "A card with a curled corner falls in from a frame corner, rotating as it slows, rocks back slightly and keeps a gentle hover.",
+      "why_it_works": "Paper physics (slow fall, rotational settle) makes a flat card feel light and tangible.",
+      "sequence": ["card enters from top-left at ~-35°", "rotation unwinds as it decelerates", "small overshoot and rock back", "slow hover loop"],
+      "timing_easing": "~1.2 s, strong ease-out with a rock (est.)",
+      "requirements": "one card, a curl effect",
+      "suitable_for": "notes, footage inserts, explainer cards",
+      "unsuitable_for": "heavy or tech-premium looks",
+      "variations": "several cards fall and stack; card flips over to a back side",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the paper drift is convincing and calm; layout and typography are basic",
+  "notable": false
+}

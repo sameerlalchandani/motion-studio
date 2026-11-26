@@ -1,0 +1,80 @@
+{
+  "code": "o11y1v2v",
+  "title": "Desk Character Checklist Animation 3 Short Statements",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.30 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a minimal round-headed character at a desk with a monitor, a three-item checklist card above that ticks off as three two-word statements swap below",
+    "purpose": "three-step 'you do X, Y, Z' statement for a tool or workflow",
+    "audience": "creators and software users",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; character and desk in the lower-middle, monitor right of the head, checklist card upper-right partly cropped by the frame, caption centred on the desk front",
+    "palette_note": "monochrome navy: deep navy ground with a violet-blue glow top-right, slightly lighter navy furniture, pale blue-white outlines and type, cyan dot accent",
+    "lighting": "rim light on the monitor and character head; starfield specks",
+    "depth": "layered-2.5d",
+    "texture": "faint star particles",
+    "hierarchy": "caption > checklist > character"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), regular (est.)",
+    "weights_scale": "~3% W",
+    "placement": "centred on the desk front",
+    "line_breaks": "two-word sentences",
+    "kinetic": ["swap-replace"],
+    "readability": "high; each statement ~0.7–1 s"
+  },
+  "motion": {
+    "summary": "The camera pushes in and tilts down to the desk scene, a checklist card slides in, and each tick lands in sync with a new two-word statement. After the third, the card slides off and the camera eases back toward the character.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "parallax-layers"],
+    "easing": "smooth ease-in-out camera; ticks snap (est.)",
+    "timing": "push-in 0.1–1.0 s; card in ~1.0 s; ticks/statements at ~1.4, ~2.1, ~2.6 s; caption clears ~3.6 s; camera move 3.6–4.1 s (flow peak); end 4.33 s (est.)",
+    "principles": "anticipation: empty boxes visible before each tick",
+    "relationships": "each tick and statement change happen on the same frame"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three even beats ~0.6 s apart"},
+  "camera_3d": {"moves": ["push-in", "tilt"], "perspective": "2.5D illustration layers", "parallax": "mild between desk, character and card", "lighting_materials": "n/a"},
+  "graphics": ["illustration-character", "ui-cards", "laptop-mockup"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation"],
+    "beats": [
+      {"t": 1.13, "role": "explanation", "what": "step 1 statement"},
+      {"t": 2.13, "role": "explanation", "what": "step 2 ticked"},
+      {"t": 2.87, "role": "explanation", "what": "step 3 ticked"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) vector illustration layers with a 3D camera; checkbox tick shapes with Trim Paths; source-text swaps",
+    "remotion_approach": "SVG illustration layers with scale/translate interpolation; checklist component where tick i appears at beat i; caption swaps from an array",
+    "assets_needed": "simple desk-character illustration",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Checklist ticks synced to caption swaps",
+      "technique_tags": ["stagger-cascade", "swap-replace"],
+      "t_start": 1.0, "t_end": 3.0,
+      "what": "A checklist card shows empty boxes, and each time the caption changes to the next short step, the matching box ticks.",
+      "why_it_works": "Two channels say the same thing at once: the caption names the step and the tick confirms it's easy.",
+      "sequence": ["card with empty boxes", "caption 1 + tick 1", "caption 2 + tick 2", "caption 3 + tick 3"],
+      "timing_easing": "~0.6–0.7 s per step; ticks snap (est.)",
+      "requirements": "3–5 two-word steps",
+      "suitable_for": "process steps, onboarding, feature checklists",
+      "unsuitable_for": "long step descriptions",
+      "variations": "struck-through old way vs ticked new way; ticks trigger a confetti pop",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "cohesive monochrome navy illustration and clean sync; checklist is cropped awkwardly and the clip is very short",
+  "notable": false
+}

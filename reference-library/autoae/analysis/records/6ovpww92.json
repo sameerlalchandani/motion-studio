@@ -1,0 +1,81 @@
+{
+  "code": "6ovpww92",
+  "title": "4-Point Shuriken Reveal Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.07 s) + motion strip + 1 strip 3.3–4.5 s @15fps (19 frames)",
+  "content": {
+    "subject": "an engraved four-point throwing star flies in, pins itself half off the left edge, then turns a quarter at a time like a dial so each point presents its label",
+    "purpose": "reveal four points one by one with a rotating index",
+    "audience": "explainer, history and listicle viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["retro-nostalgic", "playful", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; star's hub sits on the left frame edge at mid-height; the active point aims right (3 o'clock) with its label reading outward; neighbouring labels visible at top and bottom edges",
+    "palette_note": "warm kraft/parchment ochre ground, engraved sepia-and-cream star, dark brown labels",
+    "lighting": "subtle centre vignette",
+    "depth": "flat-2d",
+    "texture": "parchment grain; engraved hatching on the star",
+    "hierarchy": "active label > star > neighbour labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans semibold (est.)",
+    "weights_scale": "labels ~6% W",
+    "placement": "radial, each label continuing outward from a blade tip",
+    "line_breaks": "one short label per point",
+    "kinetic": ["text-on-path", "other:radial-dial-labels"],
+    "readability": "high for the active label; holds ~1.2 s per point"
+  },
+  "motion": {
+    "summary": "The star spins in from top-right, then slides left and locks with its hub on the frame edge. Every ~1.4 s it rotates 90° so the next blade and its label swing round to the 3 o'clock slot, settling with a tiny drift; a light hand-drawn boil runs during each turn.",
+    "techniques": ["orbit-rotation", "other:radial-dial-labels", "other:paint-boil-jitter"],
+    "easing": "each quarter turn eases in gently and eases out to rest with a small settle (measured on strip: rest 3.6–4.1 s, turn starts ~4.1 s, ~45° by 4.5 s)",
+    "timing": "throw-in 0.1–1.6 s; turns at ~2.6–3.5, ~4.1–4.9, ~5.6–6.4 s; final rest 6.4–9.1 s; boil bursts align with turns (strip sawtooth)",
+    "principles": "follow-through: labels drift slightly after each turn; anticipation: slow start to each rotation",
+    "relationships": "labels are rigidly attached to blades, so text and object rotate as one dial"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "throw, then a steady tick of quarter turns, long end hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["3d-object", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.8, "role": "setup", "what": "point 1 presented"},
+      {"t": 3.6, "role": "explanation", "what": "point 2"},
+      {"t": 5.43, "role": "explanation", "what": "point 3"},
+      {"t": 6.63, "role": "explanation", "what": "point 4, held"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) star PNG with text layers parented to it, rotation keyframes in 90° steps with easy-ease, posterize-time wiggle for boil",
+    "remotion_approach": "group with transform-origin at hub; rotation = 90 * stepIndex via spring per step; labels positioned at blade tips inside the group",
+    "assets_needed": "engraved radial object (star, compass, wheel)",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Edge-anchored dial: labels ride blade tips into a reading slot",
+      "technique_tags": ["other:radial-dial-labels", "orbit-rotation"],
+      "t_start": 1.6, "t_end": 6.4,
+      "what": "A radial object is parked with its centre on the frame edge so only half is visible; it rotates in quarter steps, and the label attached to each spoke swings into a fixed horizontal reading position.",
+      "why_it_works": "The off-frame hub makes one spoke dominant, so only one item reads at a time; neighbours peeking at the edges preview what's next.",
+      "sequence": ["object settles with hub on edge", "label 1 at 3 o'clock", "rotate 90° with ease-in-out", "next label arrives, slight settle", "repeat"],
+      "timing_easing": "~0.8 s per turn, ease-in-out; ~0.6–1.2 s rest (measured on strip for turn 2→3)",
+      "requirements": "radially symmetric object, 3–6 labels",
+      "suitable_for": "lists, steps, options on a wheel",
+      "unsuitable_for": "long labels; non-sequential content",
+      "variations": "compass rose, ship's wheel, gear; hub on bottom edge for landscape",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clever, reusable dial layout with a characterful engraved asset; type is plain",
+  "notable": true
+}

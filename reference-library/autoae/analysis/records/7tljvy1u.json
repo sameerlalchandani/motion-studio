@@ -1,0 +1,88 @@
+{
+  "code": "7tljvy1u",
+  "title": "Line Chart Logo Tracking Animation Dark Mode Trend Reveal",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dark glass chart card in 3D perspective where a logo badge draws a blue curve that rises then falls, with punch-in reframes, before the card drops away to a caption",
+    "purpose": "short trend reveal (something drops) branded with a logo",
+    "audience": "SaaS and creator audiences",
+    "genre": ["data-viz-infographic", "saas-software-demo"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; card centred, slightly rotated in 3D; badge on the curve; caption alone in the lower-middle at the end",
+    "palette_note": "black ground, charcoal glass card with faint grid, two diffuse royal-blue glows inside the card, bright blue curve, dark navy badge with white mark, white caption",
+    "lighting": "internal blue glow blobs, soft card edge highlight",
+    "depth": "layered-2.5d",
+    "texture": "subtle grid, glass sheen",
+    "hierarchy": "badge > curve > card > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), medium (est.)",
+    "weights_scale": "~4% W",
+    "placement": "lower-middle, centred",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The card swings in with a slight 3D tilt from the left, the badge pops on the y-axis and draws a curve that rises, peaks and falls. Two hard punch-in reframes enlarge the falling section, then the card scales back, drops downward out of frame, and a caption fades up where it was.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "glow-pulse"],
+    "easing": "card swing ease-out with a gentle 3D rotation; curve draw ease-in-out; card exit ease-in (est.)",
+    "timing": "card in 0.1–0.8 s; badge 0.7 s; curve 1.2–2.2 s; punch-in at 2.4 s; second reframe at 3.4 s (detector cuts); card exits 4.3–4.8 s; caption 4.8–5.3 s; hold 4.73–5.67 s (measured)",
+    "principles": "follow-through: the badge keeps a slight drift at the curve end",
+    "relationships": "blue glows sit behind the curve and drift with it"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 2.4, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "punch-in reframe of the same chart"},
+      {"t": 3.43, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "punch-out to the full card"},
+      {"t": 4.3, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "card drops out, caption replaces it"}
+    ],
+    "rhythm": "build, two jump reframes, quick caption close"
+  },
+  "camera_3d": {"moves": ["zoom-snap", "static"], "perspective": "card tilted in 3D perspective", "parallax": "none", "lighting_materials": "dark glass with internal blue glow"},
+  "graphics": ["line-chart", "logo", "kpi-card"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "cta"],
+    "beats": [
+      {"t": 0.73, "role": "setup", "what": "badge on an empty chart"},
+      {"t": 2.9, "role": "proof", "what": "punch-in on the falling curve"},
+      {"t": 5.23, "role": "cta", "what": "caption with brand"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layer with Y rotation; path with Trim Paths and badge following the end; scale jumps on hold keyframes for punch-ins",
+    "remotion_approach": "card div with perspective rotateY interpolate; SVG path + getPointAtLength badge; Sequence-switched scale for punch-ins; blurred radial-gradient blobs",
+    "assets_needed": "logo mark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Jump-cut punch-in on the key segment of a chart",
+      "technique_tags": ["zoom-snap", "path-draw-stroke"],
+      "t_start": 2.4, "t_end": 3.43,
+      "what": "Once the line is drawn, a hard cut enlarges the important segment to fill the frame, holds, then cuts back to the full card.",
+      "why_it_works": "A jump zoom borrowed from talking-head edits adds emphasis without a slow camera move.",
+      "sequence": ["full chart drawn", "hard cut to ~1.6x on the falling segment", "hold ~1 s", "hard cut back"],
+      "timing_easing": "instant cuts; ~1 s hold (cuts measured)",
+      "requirements": "a chart with one key moment",
+      "suitable_for": "drops, spikes, turning points",
+      "unsuitable_for": "charts needing full context the whole time",
+      "variations": "punch-in on beat; punch-in adds a callout label",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "polished dark-glass card and nice glows; data story is thin and the exit to a lone caption is abrupt",
+  "notable": false
+}

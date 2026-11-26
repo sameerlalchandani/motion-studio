@@ -1,0 +1,79 @@
+{
+  "code": "h0gvqiz1",
+  "title": "Falling Image Flip with 3D Sweep",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.01 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single tilted media card that drops in, flips edge-on to swap content, then sweeps across the frame in 3D",
+    "purpose": "energetic presentation of one or two clips/images",
+    "audience": "social and creator-video viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["section-transition", "feature-showcase"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one rounded card ~60% W, tilted in perspective; often pushed off-centre and cropped during sweeps",
+    "palette_note": "charcoal ground with soft vignette; colour comes from the media; faint blue rim glow on the card edge",
+    "lighting": "soft glow/shadow around the card",
+    "depth": "true-3d",
+    "texture": "heavy motion blur on sweeps",
+    "hierarchy": "the card only"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A card falls in from above on a tilted plane and settles. It flips through edge-on around its horizontal axis to swap content, then sweeps diagonally across and out of frame in perspective, and swings back to settle tilted the other way.",
+    "techniques": ["card-flip", "physics-drop", "trail-motion-blur"],
+    "easing": "drops and sweeps ease-in-out with blur; flip is fast through edge-on (est.)",
+    "timing": "drop 0.1–0.7 s; hold 0.7–1.6 s; flip ~1.6–2.0 s; sweep right 2.4–3.0 s; big diagonal sweep 3.3–4.2 s (strongest flow on strip); settle 4.5–5.0 s (est.)",
+    "principles": "follow-through: card keeps tilting after each sweep",
+    "relationships": "single object; camera static while the card moves in 3D"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.7, "type": "page-flip", "duration": 0.35, "basis": "estimated", "note": "edge-on flip swaps the card face; detector logs false cuts during moves"},
+      {"t": 3.3, "type": "whip-pan", "duration": 0.9, "basis": "estimated", "note": "diagonal 3D sweep across frame"}
+    ],
+    "rhythm": "drop, hold, flip, two sweeps, settle"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "3D card with X/Y rotation, wide perspective", "parallax": "none", "lighting_materials": "soft rim glow"},
+  "graphics": ["video-footage-frames", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "card drops in"},
+      {"t": 1.8, "role": "reveal", "what": "flip to second clip"},
+      {"t": 4.8, "role": "ending", "what": "card settles"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one 3D footage layer with X/Y rotation and position keyframes, layer swap at the edge-on frame, motion blur",
+    "remotion_approach": "perspective wrapper; div with rotateX keyed through 90° and a content swap at the midpoint; translate/rotateY for sweeps",
+    "assets_needed": "one or two clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Edge-on flip swaps the media inside a tilted card",
+      "technique_tags": ["card-flip", "page-flip"],
+      "t_start": 1.6, "t_end": 2.1,
+      "what": "A tilted card rotates around its horizontal axis until edge-on, swaps its content at the invisible frame, and rotates back showing new media.",
+      "why_it_works": "Cheap way to change clips inside one object; the viewer never sees the swap.",
+      "sequence": ["card resting tilted", "rotateX to ~90° (thin sliver)", "content swaps", "rotate back with slight overshoot"],
+      "timing_easing": "~0.4 s, ease-in to edge-on, ease-out after (est.)",
+      "requirements": "two media items; perspective",
+      "suitable_for": "clip sequences, before/after, reveal of the 'real' image",
+      "unsuitable_for": "text-heavy cards (unreadable during flip)",
+      "variations": "flip around Y; flip mid-sweep",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "competent 3D card moves, but the sweeps are blurry and directionless",
+  "notable": false
+}

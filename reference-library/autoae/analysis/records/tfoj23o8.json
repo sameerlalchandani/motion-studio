@@ -1,0 +1,101 @@
+{
+  "code": "tfoj23o8",
+  "title": "AutoAE SaaS Launch S2 Pt.7 · One Click Publish",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a media card gets a reaction bar; a dot cursor clicks the heart and a one-line caption confirms the action",
+    "purpose": "SaaS launch beat showing a single-click action on content",
+    "audience": "SaaS prospects, creators",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "app-demo"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one small rounded media card centred, reaction pill docked under it, caption below; lots of empty field",
+    "palette_note": "deep indigo-violet radial ground, muted violet card fill, white line icons, one red heart as the only warm accent",
+    "lighting": "flat with a soft radial lift top-right",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "media card > reaction pill > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small geometric sans caption (est.)",
+    "weights_scale": "single small weight, ~1.5% W caption; last word tinted violet",
+    "placement": "centred under the pill",
+    "line_breaks": "1 line",
+    "kinetic": ["typewriter"],
+    "readability": "low-medium; caption is very small for 720p"
+  },
+  "motion": {
+    "summary": "A media card fades up and shrinks to a compact size while a pill of three reaction icons rises out from under it. A circular cursor drifts in, presses the heart (ring pulse, then red fill), the card leaves and a caption types on before everything lifts off the top.",
+    "techniques": ["ease-out-entrance", "cursor-click-sim", "glow-pulse"],
+    "easing": "smooth ease-in-out on the card scale; quick ease-in exits upward (est.)",
+    "timing": "card fade-in 0.9–1.4 s; scale-down 1.4–2.8 s; pill rises 2.3–2.8 s; cursor click ~4.2 s, heart turns red by ~5.1 s; caption types 5.5–6.1 s; exit up ~6.4–6.9 s (estimated from sheet ticks and strip peaks)",
+    "principles": "overlap: pill rises while the card is still shrinking; staging: one icon is acted on, others stay neutral",
+    "relationships": "pill is docked to the card and moves with it; cursor leads the state change"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 6.4, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "group slides off the top, leaving the empty ground"}
+    ],
+    "rhythm": "slow build, long wait for the click, fast caption and exit"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["ui-cards", "icons", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "media card appears"},
+      {"t": 4.2, "role": "explanation", "what": "cursor clicks the heart"},
+      {"t": 6.0, "role": "payoff", "what": "one-line caption confirms the action"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp card with scale keyframes, shape-layer pill parented below, solid-circle cursor with position keys, text typewriter animator",
+    "remotion_approach": "card and pill in one flex column scaled with spring(); cursor as an absolutely positioned circle on a bezier path; icon swap with a ring pulse; caption sliced per character",
+    "assets_needed": "one media clip, three line icons",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Docked action pill rises from under a shrinking card",
+      "technique_tags": ["ease-out-entrance", "follow-through-overlap"],
+      "t_start": 1.4, "t_end": 2.8,
+      "what": "A content card scales down to make room, and a row of action icons slides up from behind it and docks to its bottom edge.",
+      "why_it_works": "The shrink creates the space the pill needs, so the new UI looks like it was hidden under the card all along.",
+      "sequence": ["card settles at large size", "card scales to ~55%", "pill emerges from behind the card's lower edge with low opacity", "pill reaches full opacity, docked"],
+      "timing_easing": "~1.3 s scale with the pill starting at ~65% of it; ease-in-out (est.)",
+      "requirements": "one card, one row of 3 icons",
+      "suitable_for": "feature reveals on a single object, toolbar intros",
+      "unsuitable_for": "dense dashboards",
+      "variations": "pill docks to the side; menu fans out instead of a pill",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Dot cursor press: ring pulse then colour fill",
+      "technique_tags": ["cursor-click-sim", "glow-pulse"],
+      "t_start": 4.0, "t_end": 5.2,
+      "what": "A plain filled circle stands in for a cursor; on the press a lighter ring flashes around the icon, then the outline icon becomes a solid accent-coloured version.",
+      "why_it_works": "An abstract dot avoids OS cursor clichés and the two-step press (ring, fill) reads as tactile feedback.",
+      "sequence": ["dot glides to the icon", "ring scales out around the icon", "icon swaps outline to solid red", "dot drifts away"],
+      "timing_easing": "press ~0.3 s, fill settles over ~0.6 s (est.)",
+      "requirements": "outline and solid icon pair",
+      "suitable_for": "likes, approvals, toggles, single-click CTAs",
+      "unsuitable_for": "multi-step forms",
+      "variations": "dot squashes on press; fill spreads radially",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean and restrained but very small, low-contrast UI and caption; feels like a sparse fragment of a larger edit",
+  "notable": false
+}

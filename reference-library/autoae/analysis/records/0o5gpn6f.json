@@ -1,0 +1,103 @@
+{
+  "code": "0o5gpn6f",
+  "title": "Message Box Reveal Animation 1 Bold Statement",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.24 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a bold red message box appears on a desktop monitor's wallpaper",
+    "purpose": "one-statement reveal on a retro computer screen for vertical social",
+    "audience": "social creators, nostalgic or tech-themed accounts",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "announcement", "title-card"],
+    "tone": ["retro-nostalgic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; monitor centred, wall clock and window top-left, keyboard and mouse fade in on the desk; message box fills the screen",
+    "palette_note": "blue sky and green hill wallpaper, grey wall, warm wood desk; red box with white type and a white border",
+    "lighting": "flat daylight photo",
+    "depth": "layered-2.5d",
+    "texture": "fine grid inside the red box; photographic scene",
+    "hierarchy": "message box > monitor > room props"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean neo-grotesk caps (est.)",
+    "weights_scale": "regular weight, ~4% H, two lines, thin underline rule",
+    "placement": "centred in the box",
+    "line_breaks": "two short lines",
+    "kinetic": ["scale-pop"],
+    "readability": "high; holds ~3.5 s"
+  },
+  "motion": {
+    "summary": "The camera pushes into the monitor while the frame jitters, the keyboard and mouse fade onto the desk, and a translucent glassy box flickers in on the screen before snapping solid red. The box then holds with a slight jittery drift.",
+    "techniques": ["scale-burst", "other:frame-jitter"],
+    "easing": "push is quick ease-out; box snaps from ghosted to solid in ~0.25 s (est.)",
+    "timing": "push and jitter 0.0–1.0 s; box ghost 1.2–1.4 s, solid by 1.6 s; second jitter burst ~1.5–2.6 s; settled after ~2.7 s (estimated from strip: oscillating diff/flow bursts 0–1.0 s and 1.4–2.6 s)",
+    "principles": "anticipation: the ghosted glass state before the solid box",
+    "relationships": "box rides the monitor; the whole frame shakes together"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "two short shaky bursts, then a long hold to read"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "shake"],
+    "perspective": "photo plate with scale",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["other:monitor-mockup", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "monitor with wallpaper"},
+      {"t": 1.6, "role": "reveal", "what": "red message box lands on screen"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) photo plate with wiggle on position/scale for jitter, box precomp with opacity flicker and a glass/blur state, grid fill pattern",
+    "remotion_approach": "Img plate; random(seed+frame)-driven translate for jitter that decays; box div with backdrop-filter blur then solid fill via interpolate; CSS grid background",
+    "assets_needed": "monitor-on-desk photo with screen area",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Ghosted glass box snaps to a solid message card",
+      "technique_tags": ["scale-burst", "glitch"],
+      "t_start": 1.2, "t_end": 1.6,
+      "what": "A semi-transparent, colour-shifted box flickers onto a screen, then switches to a solid bold card with the message.",
+      "why_it_works": "The ghost frame works as an anticipation beat, so the solid card feels like it powered on.",
+      "sequence": ["translucent tinted box appears, slightly rotated", "flickers 2-3 frames", "snaps square and solid red"],
+      "timing_easing": "~0.4 s, hard steps (est.)",
+      "requirements": "a screen area to land on",
+      "suitable_for": "alerts, bold statements, retro computer themes",
+      "unsuitable_for": "calm, premium reveals",
+      "variations": "system dialog with an OK button; error pop-up stack",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Decaying hand-jitter on a photo push",
+      "technique_tags": ["shake", "push-in"],
+      "t_start": 0.0, "t_end": 2.6,
+      "what": "The frame wobbles frame-to-frame like a handheld camera while pushing in, and the wobble shrinks to stillness.",
+      "why_it_works": "Fake handheld energy makes a still photo feel shot live and gives the reveal a jolt.",
+      "sequence": ["strong jitter with push", "jitter decays", "second burst on the box reveal", "settles"],
+      "timing_easing": "per-frame noise, amplitude decaying over ~1 s (strip shows oscillation decaying)",
+      "requirements": "photo plate with margin to shake",
+      "suitable_for": "punchy social hooks",
+      "unsuitable_for": "long reads during the shake",
+      "variations": "sync bursts to beats",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and fast, but stock photo plate, default-looking red box and jitter that feels more glitchy than intentional",
+  "notable": false
+}

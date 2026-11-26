@@ -1,0 +1,107 @@
+{
+  "code": "tsmlkrok",
+  "title": "Apple Style Launch Video Kinetic Typography Intro with Landingpage Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a launch line delivered one word/phrase at a time with gradient type over a drifting colour blob, a logo disc, then a website/screen footage card that swings up in perspective to fill the frame",
+    "purpose": "product/site launch teaser that ends on the landing page",
+    "audience": "startup / SaaS / creator-product audiences",
+    "genre": ["kinetic-typography", "product-ad", "saas-software-demo"],
+    "use_case": ["intro", "announcement", "product-hero"],
+    "tone": ["premium-luxury", "techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one word or short phrase at a time, mid-height; logo disc centred; footage card centred then filling the width with a slight Y-tilt",
+    "palette_note": "graphite ground, a blurred magenta-to-violet blob, gradient type (light pink to violet), deep violet logo disc and card",
+    "lighting": "blob acts as a soft coloured light source behind the type",
+    "depth": "layered-2.5d",
+    "texture": "heavy blur on the blob",
+    "hierarchy": "current word > blob > logo > footage"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (SF/Inter-like, est.)",
+    "weights_scale": "hero word ~20% W; phrase words ~7% W",
+    "placement": "mid-height, sliding horizontally",
+    "line_breaks": "one word or two-word phrase per beat",
+    "kinetic": ["word-by-word", "slide-in", "swap-replace"],
+    "readability": "high; each beat ~0.7–1.3 s"
+  },
+  "motion": {
+    "summary": "A big gradient word slides in letter-first and keeps travelling sideways while a soft colour blob drifts behind it; following words replace it on the same horizontal track. A logo disc pops, then a footage card appears and swings up in perspective until it fills the frame.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur", "liquid-blob", "card-flip"],
+    "easing": "strong ease-out on word slides with motion blur; card swing ease-out (est.)",
+    "timing": "hold 0.0–1.17 s on empty ground (measured); word 1 0.5–1.7 s (flow peak ~1.3 s); phrase 2 1.8–2.9 s; word 3 2.9–3.4 s; brand word 3.4–4.7 s; hold 3.97–4.73 s (measured); logo ~5.2 s; cut ~5.9 s (detector); card swing 5.9–6.9 s (flow peak ~6.5 s); hold 7.07–10.0 s (measured)",
+    "principles": "follow-through: words keep drifting after landing; overlap between word exits and entries",
+    "relationships": "all words share one horizontal track and direction, so the line reads like a camera panning across a sentence"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 5.9, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "logo to footage card (detector)"}
+    ],
+    "rhythm": "even word beats ~0.7–1 s, then a slower product reveal and long hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "2D for type, 3D tilt on the footage card",
+    "parallax": "blob drifts slower than type",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["gradient-blob", "logo", "browser-window", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "verb word lands"},
+      {"t": 4.0, "role": "reveal", "what": "brand name"},
+      {"t": 5.3, "role": "reveal", "what": "logo"},
+      {"t": 6.8, "role": "payoff", "what": "landing page fills the frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers with gradient ramp + motion blur and X position keys, blurred solid blob with wiggle, 3D footage layer with X/Y rotation",
+    "remotion_approach": "words as spans with background-clip:text gradient, translateX with Easing.out + CSS filter blur on velocity; blob as a blurred radial div drifting; card with perspective rotateX/rotateY interpolated to 0",
+    "assets_needed": "logo, a website screen recording",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Single-track sliding words over a drifting colour blob",
+      "technique_tags": ["word-by-word", "slide-in", "liquid-blob"],
+      "t_start": 0.5, "t_end": 4.7,
+      "what": "Words of a launch line appear one at a time on the same horizontal track, sliding in with motion blur and drifting on, while a soft colour blob moves behind as a light source.",
+      "why_it_works": "One track and one direction makes separate words read as a single sentence; the blob gives a premium glow without any illustration.",
+      "sequence": ["empty ground holds", "word slides in from one side, gradient fill", "it drifts and exits as the next enters", "brand word lands last and holds"],
+      "timing_easing": "~0.7–1.2 s per word, strong ease-out (est.)",
+      "requirements": "short launch line, one gradient",
+      "suitable_for": "launch teasers, keynote-style intros, brand lines",
+      "unsuitable_for": "long sentences or dense info",
+      "variations": "vertical track; blob colour changes per word; final word scales up",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Screen card swings up from a tilt to fill the frame",
+      "technique_tags": ["card-flip", "ease-out-entrance"],
+      "t_start": 5.9, "t_end": 6.9,
+      "what": "A screen or footage card appears small and tilted back, then rotates toward the viewer and scales until it spans the frame.",
+      "why_it_works": "The 3D swing gives a flat screenshot a sense of arrival, like a product being turned to face the audience.",
+      "sequence": ["card appears small, flat", "tilts back in X/Y", "rotates forward while scaling up", "settles nearly flat, filling width"],
+      "timing_easing": "~1 s, ease-out (est.)",
+      "requirements": "a screenshot or screen recording",
+      "suitable_for": "landing-page reveals, app launches, demo openers",
+      "unsuitable_for": "portrait screens in landscape frames",
+      "variations": "card scrolls its content after landing; device bezel around it",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice blob lighting and confident type pacing; the logo beat is an abrupt cut and the long final hold sags",
+  "notable": false
+}

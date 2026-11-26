@@ -1,0 +1,72 @@
+{
+  "code": "gpcobsrt",
+  "title": "Rotating Logo Reveal with Mosaic Effect",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "the view drops from a pinwheel logo to a row of three pixelated items, which de-pixelate one by one with labels",
+    "purpose": "reveal three items (logos, products, picks) that were teased as hidden",
+    "audience": "list and ranking creators",
+    "genre": ["logo-brand-ident", "social-creator"],
+    "use_case": ["list-reveal", "logo-reveal"],
+    "tone": ["playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "row of three equal circles centred; small caps label under each; pinwheel peeks at top edge",
+    "palette_note": "charcoal grain ground; violet-magenta orbs with white logo; white labels",
+    "lighting": "inner glow on orbs",
+    "depth": "flat-2d",
+    "texture": "grain; mosaic pixels",
+    "hierarchy": "currently revealed item > others"
+  },
+  "typography": {"present": true, "faces": "bold sans caps (est.)", "weights_scale": "~1% W", "placement": "under each orb", "line_breaks": "one label each", "kinetic": ["typewriter"], "readability": "low-medium; tiny labels"},
+  "motion": {
+    "summary": "The view slides down, pushing the pinwheel logo out of the top and enlarging the three mosaic circles into a centred row. Then the middle, left and right items each snap from pixelated to sharp in turn, and a label types under each.",
+    "techniques": ["mask-reveal", "stagger-cascade", "ease-out-entrance"],
+    "easing": "camera move is a smooth ease-in-out; de-pixelation is a quick step-down of block size (est.)",
+    "timing": "camera move 0.1–1.5 s (strip peak ~0.7 s); centre reveal ~1.8–2.1 s (peak ~1.9 s); left ~3.0–3.2 s; right ~4.1–4.3 s; holds 1.57–2.07, 2.3–2.97, 3.0–4.17 and 4.2–7.0 s (measured)",
+    "principles": "staging: one reveal at a time, ~1.1 s apart",
+    "relationships": "order is centre, left, right, so the most important item goes first"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.1, "type": "push-slide", "duration": 1.4, "basis": "estimated", "note": "vertical camera move carries over from the previous ident"}], "rhythm": "one move, then three evenly spaced reveal beats"},
+  "camera_3d": {"moves": ["tilt", "push-in"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.9, "role": "reveal", "what": "item 1 de-pixelates"},
+      {"t": 3.1, "role": "reveal", "what": "item 2"},
+      {"t": 4.2, "role": "reveal", "what": "item 3"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Mosaic effect with block-count keys per item, camera/null move, typewriter labels",
+    "remotion_approach": "canvas pixelation with block size interpolated (e.g. 24→1 px) over ~6 frames per item; container translateY for the camera",
+    "assets_needed": "three item images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Staggered de-pixelate reveal of a row",
+      "technique_tags": ["mask-reveal", "stagger-cascade"],
+      "t_start": 1.8, "t_end": 4.3,
+      "what": "A row of pixelated items clears one at a time, each snapping into focus with its label, starting with the centre item.",
+      "why_it_works": "Pay-off for a 'hidden' tease, with a clear rhythm that lets each item land on its own.",
+      "sequence": ["row fully pixelated", "centre item resolves, label types", "~1.1 s later left item", "~1.1 s later right item", "hold"],
+      "timing_easing": "each resolve ~0.2–0.3 s; beats ~1.1 s apart (est.)",
+      "requirements": "pixelate effect, N items",
+      "suitable_for": "top-3 reveals, guess-the-logo, nominees",
+      "unsuitable_for": "items that need context",
+      "variations": "resolve on beat hits; blur instead of mosaic; ranked order left to right",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear tease-to-reveal mechanic; small labels and identical sample logos undercut it",
+  "notable": false
+}

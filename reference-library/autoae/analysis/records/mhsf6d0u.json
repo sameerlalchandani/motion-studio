@@ -1,0 +1,87 @@
+{
+  "code": "mhsf6d0u",
+  "title": "AutoAE SaaS Launch S2 Pt.9 · Minimal Text Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.77 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three short lines in sequence, each word brightening from dim to white, ending on a two-word imperative under a top glow",
+    "purpose": "minimal text interstitial in a SaaS launch edit",
+    "audience": "SaaS prospects",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; single line centred; empty field",
+    "palette_note": "near-black violet ground; faint off-centre violet radial in lines 1–2, a stronger violet top-centre glow on the last line; white type",
+    "lighting": "one radial glow per card, the last one from top centre like a stage light",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "single line per card; last card larger"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (Inter-like) (est.)",
+    "weights_scale": "regular; lines 1–2 ~2% W, final line ~4% W",
+    "placement": "dead centre",
+    "line_breaks": "one short line per card",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high but small for the first two lines"
+  },
+  "motion": {
+    "summary": "Each line builds word by word with new words arriving grey and warming to white. Between cards a single-frame blur flash swaps the line, and the last card adds a top glow that slowly brightens.",
+    "techniques": ["ease-out-entrance", "glow-pulse"],
+    "easing": "linear-ish opacity ramps per word (est.)",
+    "timing": "line 1 holds 0–1.17 s; swap ~1.2 s; line 2 words 1.5–2.4 s; swap ~3.0 s; final line words ~3.3–3.8 s then holds to 4.8 s (holds measured; word timing estimated)",
+    "principles": "staging only; no overshoot",
+    "relationships": "glow brightens with the final line"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.2, "type": "blur-transition", "duration": 0.1, "basis": "estimated", "note": "flow spike at the swap"},
+      {"t": 3.0, "type": "blur-transition", "duration": 0.15, "basis": "estimated"}
+    ],
+    "rhythm": "three even cards, ~1.5 s each, last one held"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "platform line"},
+      {"t": 1.9, "role": "emphasis", "what": "'start with an idea' line"},
+      {"t": 3.5, "role": "payoff", "what": "two-word imperative, larger, lit"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator with per-word opacity/fill offset, directional blur on swaps, radial gradient solid",
+    "remotion_approach": "split words; interpolate colour from grey to white per word with a stagger; swap cards with a 3-frame blur filter; radial-gradient div whose opacity ramps",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Grey-to-white word warming",
+      "technique_tags": ["word-by-word", "blur-in"],
+      "t_start": 1.5, "t_end": 2.4,
+      "what": "Words appear already in place but dim grey, then brighten to white one after another, so the line reads like it is being spoken.",
+      "why_it_works": "Position never changes, so the eye stays put and only attention shifts; it feels calm and premium.",
+      "sequence": ["first words at full white", "next word appears at ~40% grey", "it brightens as the following word appears"],
+      "timing_easing": "~0.3 s per word, linear (est.)",
+      "requirements": "short line, neutral sans",
+      "suitable_for": "minimal openers, voiceover sync, manifestos",
+      "unsuitable_for": "long paragraphs",
+      "variations": "colour accent on the last word; letter-level warming",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tasteful but thin: tiny type, almost no design, works only as a connector card",
+  "notable": false
+}

@@ -1,0 +1,87 @@
+{
+  "code": "rv4wqqwe",
+  "title": "Newspaper Article Headline Animation 4-Photo Story + Logo Outro",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 11 frames (0.10–4.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an italic serif name writes on, then a news-article web page about the brand appears with its hero image swapping through photos, and a pixelated logo resolves at the end",
+    "purpose": "'as featured in the news' style announcement or press-hit promo",
+    "audience": "B2B, startups, PR and launch audiences",
+    "genre": ["product-ad", "ui-ux-walkthrough"],
+    "use_case": ["announcement", "social-post", "logo-reveal"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; name centred on black; article page fills the frame (masthead, headline, byline, hero image, audio player, body); logo tile centred on black",
+    "palette_note": "black ground; light-grey article page with dark serif headlines; muted green hero photos; deep indigo logo tile with violet mark",
+    "lighting": "vignette that darkens the page edges; faint scanlines",
+    "depth": "flat-2d",
+    "texture": "subtle scanline/monitor texture on the page",
+    "hierarchy": "headline > hero image > page chrome"
+  },
+  "typography": {
+    "present": true,
+    "faces": "italic serif display + editorial serif headline + UI sans (est.)",
+    "weights_scale": "opening name ~12% W; article headline ~6% W; body ~2% W",
+    "placement": "centred name; article layout as a real page",
+    "line_breaks": "article-style 2-line headline",
+    "kinetic": ["letter-stagger", "blur-in", "static"],
+    "readability": "medium; page shown briefly"
+  },
+  "motion": {
+    "summary": "The name writes in letter by letter with a soft glow, then cuts to a full news-article page. The article's hero image swaps between photos in quick steps while the page shrinks slightly into a vignette, and the scene cuts to a logo tile that resolves from coarse pixels to sharp.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "other:pixelate-resolve"],
+    "easing": "image swaps are hard cuts; page shrink ease-in-out; pixel resolve stepped (est.)",
+    "timing": "name 0.1–0.6 s; cut to page ~0.9 s; hero swaps ~1.3, ~1.7, ~2.6 s; page shrinks 2.6–3.0 s; cut ~3.3 s; logo pixels resolve 3.3–3.7 s; logo slight shrink to 4.2 s (cuts measured, rest estimated)",
+    "principles": "none prominent",
+    "relationships": "the page stays fixed while only its hero image changes"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 0.9, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 3.3, "type": "pixel-tile", "duration": 0.4, "basis": "estimated", "note": "logo resolves from a coarse mosaic"}
+    ],
+    "rhythm": "quick, ~1 s per beat"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["browser-window", "photo-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof", "ending"],
+    "beats": [
+      {"t": 0.43, "role": "hook", "what": "brand name writes on"},
+      {"t": 1.0, "role": "proof", "what": "news article about the brand"},
+      {"t": 3.73, "role": "ending", "what": "logo tile"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator with blur and glow; article as a precomp with image swaps on hold keys; Mosaic effect animated from coarse to off on the logo",
+    "remotion_approach": "article page as a React component with an image index switched by frame; vignette overlay; pixelate via rendering the logo to a small canvas and scaling up with imageRendering: pixelated, increasing resolution over frames",
+    "assets_needed": "article template content, 4 photos, logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Press-page mockup with cycling hero image",
+      "technique_tags": ["swap-replace", "other:press-page-mockup"],
+      "t_start": 0.9, "t_end": 3.0,
+      "what": "A realistic news-article page about the subject fills the frame while its hero image swaps through several photos.",
+      "why_it_works": "Borrowed news layout lends credibility; cycling the hero shows multiple visuals without leaving the page.",
+      "sequence": ["cut to article page", "hero image swaps every ~0.5–0.9 s", "page recedes into vignette"],
+      "timing_easing": "~2 s; hard swaps (est.)",
+      "requirements": "an original, clearly fictional publication layout",
+      "suitable_for": "announcements, launches, milestone posts",
+      "unsuitable_for": "anything that could pass as a real outlet's coverage",
+      "variations": "scroll down the article; headline highlights key words",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "convincing page design but little motion, abrupt cuts and a generic pixelate outro",
+  "notable": false
+}

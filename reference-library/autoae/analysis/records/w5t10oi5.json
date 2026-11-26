@@ -1,0 +1,85 @@
+{
+  "code": "w5t10oi5",
+  "title": "2 Data Set Comparison Monthly Trend Line Animation",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two monthly series drawn as racing lines on one grid, each vertex labelled",
+    "purpose": "compare two trends over a year",
+    "audience": "business and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "comparison"],
+    "tone": ["techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; chart fills the frame; two-item legend top-centre; vertical month labels under the x axis",
+    "palette_note": "deep navy #0C1138 ground with faint grid; series A sky blue, series B coral pink; white small labels",
+    "lighting": "soft centre glow",
+    "depth": "layered-2.5d",
+    "texture": "dashed grid",
+    "hierarchy": "two lines > legend > vertex labels > axis"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small clean sans (est.)",
+    "weights_scale": "legend ~1.5% W; vertex labels ~1% W",
+    "placement": "legend top-centre; labels above vertices",
+    "line_breaks": "n/a",
+    "kinetic": ["scale-pop"],
+    "readability": "low; labels collide where the lines cross"
+  },
+  "motion": {
+    "summary": "Both lines draw left to right together, the pink one running about a segment ahead, with labels appearing at each vertex. The chart sways gently in perspective throughout and the draw finishes right at the end.",
+    "techniques": ["path-draw-stroke", "continuous-loop"],
+    "easing": "near-linear draw (est.)",
+    "timing": "draw runs 0.3–~10 s with no closing hold; constant sway ripple across the strip (measured: no holds)",
+    "principles": "offset/overlap between the two series creates a race feel",
+    "relationships": "two lines share a direction but are offset in time"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even and continuous; no ending beat"
+  },
+  "camera_3d": {
+    "moves": ["orbit"],
+    "perspective": "slight perspective sway",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["comparison"],
+    "beats": [{"t": 2.6, "role": "comparison", "what": "lines diverge at the first big peak"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two trim-path strokes with offset keyframes; labels parented to vertices; wiggle on a 3D null",
+    "remotion_approach": "two SVG polylines with dashoffset; series B progress = A progress + offset; sin() sway on the wrapper",
+    "assets_needed": "two 12-value data arrays",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Offset race between two line series",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 0.3, "t_end": 9.9,
+      "what": "Two series draw across the same axes at the same speed, one starting a beat later, so they read as racing each other.",
+      "why_it_works": "The time offset makes the comparison feel competitive and keeps the eye moving between both tips.",
+      "sequence": ["both tips start at month 1", "B leads A by ~1 interval", "labels pop at each vertex", "end when both reach month 12"],
+      "timing_easing": "~0.8 s per month, near-linear (est.)",
+      "requirements": "two comparable series",
+      "suitable_for": "us vs them, this year vs last",
+      "unsuitable_for": "more than 3 series; dense labels",
+      "variations": "leader gets a glow; camera follows the leading tip; hold and call out the final gap",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional but label collisions and no ending hold make it messy; generic navy grid look",
+  "notable": false
+}

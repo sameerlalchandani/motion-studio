@@ -1,0 +1,88 @@
+{
+  "code": "o82tk5av",
+  "title": "Social Media Post Showcase 5 Posts into Card Grid",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "social post cards cycle over a blurred wall of posts, camera dives into the bookmark icon as it saves, then a huge tilted grid of portrait cards that a hand cursor rearranges",
+    "purpose": "showcase a creator's or brand's posts and the 'save-worthy' feel of a content library",
+    "audience": "social creators, agencies, content libraries",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["social-post", "feature-showcase"],
+    "tone": ["energetic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; a single social post card centred-right over a soft-focus wall of cards; later a full-frame 5-column grid seen in perspective; ends on one full-frame card",
+    "palette_note": "near-black and desaturated greys with muted landscape footage; one saturated red bookmark accent; white post chrome",
+    "lighting": "dim, heavy depth-of-field blur on the background wall",
+    "depth": "true-3d",
+    "texture": "scanline/CRT lines faintly visible on the large cards",
+    "hierarchy": "post card > bookmark action > grid"
+  },
+  "typography": {"present": true, "faces": "UI sans in post chrome (est.)", "weights_scale": "UI-size ~2% W", "placement": "inside post cards", "line_breaks": "n/a", "kinetic": ["static"], "readability": "low; decorative UI"},
+  "motion": {
+    "summary": "A post card swaps its image several times while sliding and scaling over a blurred wall, then the camera rushes into the card's bookmark icon, which fills red. A cut reveals a vast grid of cards tilting and pulling back in 3D, a hand cursor grabs and drags a card across it, and the camera dives into one card to end.",
+    "techniques": ["device-mockup-scroll", "cursor-click-sim", "hand-gesture-prop", "parallax-layers", "grid-tile-cascade"],
+    "easing": "fast whip-in ease-out on the push-in to the icon; long ease-out on the grid pull-back (flow decays 5.3–7 s); rhythmic spikes ~11–12.5 s from rapid card swaps (measured strip)",
+    "timing": "post swaps 0–2.2 s; dive into bookmark 2.2–3.0 s; save fill ~3.5 s; cut 5.27 s (measured); grid tilt/pull 5.3–8.5 s; drag 9.3–10.3 s; cut 9.83 s (measured); rapid swaps 11–12.5 s; final card 13.8–14.1 s",
+    "principles": "anticipation: icon zoom holds before the red fill; follow-through as the grid keeps drifting",
+    "relationships": "foreground card sharp vs background wall blurred, a rack-focus feel"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 2.2, "type": "zoom-through", "duration": 0.8, "basis": "estimated", "note": "camera dives into the bookmark icon"},
+      {"t": 5.267, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 9.833, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "dense and fast, with a rapid-fire swap burst before the end"
+  },
+  "camera_3d": {"moves": ["push-in", "pull-out", "dolly-3d", "rack-focus"], "perspective": "perspective camera over a tilted grid plane", "parallax": "between card and blurred wall", "lighting_materials": "unlit cards, depth-of-field blur"},
+  "graphics": ["social-ui", "photo-frames", "video-footage-frames", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "emphasis", "proof", "ending"], "beats": [{"t": 0.93, "role": "hook", "what": "post card cycling"}, {"t": 3.73, "role": "emphasis", "what": "bookmark fills red"}, {"t": 6.53, "role": "proof", "what": "wall of posts"}, {"t": 14.07, "role": "ending", "what": "one card full frame"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer grid with camera, depth-of-field on, post UI precomp with time-remapped image swaps, hand cursor layer",
+    "remotion_approach": "R3F grid of planes with drei DepthOfField; HTML post card overlay for shot 1; camera lerps for dive; icon fill via scaleY mask",
+    "assets_needed": "15+ portrait images, post UI chrome, hand cursor",
+    "complexity": 4
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Dive into the save icon as it fills",
+      "technique_tags": ["zoom-through", "cursor-click-sim"],
+      "t_start": 2.2, "t_end": 4.7,
+      "what": "The camera rushes from a whole post into its small bookmark icon until the icon is huge, then the icon fills with a bright accent.",
+      "why_it_works": "It makes a tiny social action the hero, and the single accent colour lands as a reward.",
+      "sequence": ["post centred", "fast push toward the icon", "icon dominates frame", "icon fills red", "brief hold"],
+      "timing_easing": "push ~0.8 s ease-out; fill ~0.2 s (est.)",
+      "requirements": "UI with a meaningful icon",
+      "suitable_for": "save, like, subscribe moments",
+      "unsuitable_for": "brands without a key action",
+      "variations": "heart burst instead of fill; icon then becomes the next scene's frame",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Hand cursor drags a card across a 3D content wall",
+      "technique_tags": ["hand-gesture-prop", "parallax-layers"],
+      "t_start": 8.4, "t_end": 10.3,
+      "what": "Over a perspective wall of cards, a grabbing hand lifts one card and drags it, with the card slightly scaled and tilted as if picked up.",
+      "why_it_works": "Grabbing gives a sense of curation and control over a big library.",
+      "sequence": ["grid drifts", "hand lands on a card", "card lifts (scale up, shadow)", "dragged along", "dropped"],
+      "timing_easing": "~1.5 s, ease-in-out drag (est.)",
+      "requirements": "grid of cards, hand icon",
+      "suitable_for": "moodboards, playlists, library curation",
+      "unsuitable_for": "linear stories",
+      "variations": "dropped card slots into a folder; several cards dragged into a stack",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "dramatic depth and a good icon dive; murky palette and too many ideas crammed in",
+  "notable": false
+}

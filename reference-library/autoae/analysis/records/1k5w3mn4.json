@@ -1,0 +1,91 @@
+{
+  "code": "1k5w3mn4",
+  "title": "Bold Text Pop-Up with Blurry Background",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame footage blurs out, a bold headline pops over it, then a second footage card rises from the bottom; both later drop away back to the blurred plate",
+    "purpose": "overlay a callout and an inset clip on top of main footage",
+    "audience": "creators, promo editors",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["title-card", "feature-showcase"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "headline top-centre over blurred footage; inset card lower-centre ~50% W, cropped by the bottom edge",
+    "palette_note": "footage provides colour (violet sample); acid-yellow headline with thick dark outline and glow",
+    "lighting": "flat; glow on headline",
+    "depth": "layered-2.5d",
+    "texture": "background blur",
+    "hierarchy": "headline > inset card > blurred plate"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded heavy display with outline (est.)",
+    "weights_scale": "~6% H, two lines",
+    "placement": "top-centre",
+    "line_breaks": "two short lines",
+    "kinetic": ["scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The background footage gently defocuses, the headline pops in over it, and an inset card slides up from below. After a hold, headline and card drop down out of frame together and the background stays blurred.",
+    "techniques": ["scale-burst", "ease-out-entrance"],
+    "easing": "pop with overshoot; card rise ease-out; exit ease-in (est.)",
+    "timing": "blur 0.4–0.9 s; headline ~1.1 s; inset card 2.3–3.0 s; holds 3.43–4.2 s and 4.77–6.03 s (measured); drop exit 4.4–4.8 s (flow peak on strip)",
+    "principles": "rack focus separates overlay from plate",
+    "relationships": "headline and card exit as one group"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.5, "type": "blur-transition", "duration": 0.4, "basis": "estimated", "note": "background defocuses to make room for text"},
+      {"t": 4.4, "type": "push-slide", "duration": 0.4, "basis": "estimated", "note": "overlay drops away"}
+    ],
+    "rhythm": "slow build, short exit, held tail"
+  },
+  "camera_3d": {
+    "moves": ["rack-focus"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof"],
+    "beats": [
+      {"t": 1.2, "role": "hook", "what": "headline over blurred footage"},
+      {"t": 3.0, "role": "proof", "what": "inset clip"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) gaussian blur keyframe on footage, text with stroke and glow, inset precomp with position keys",
+    "remotion_approach": "OffthreadVideo with CSS filter blur interpolate; headline spring scale; inset card translateY spring; group exit",
+    "assets_needed": "two clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Defocus the plate, then stack callout and inset clip on top",
+      "technique_tags": ["rack-focus", "scale-burst"],
+      "t_start": 0.4, "t_end": 4.8,
+      "what": "Main footage softens into a backdrop, a headline pops on top, and a second clip slides up as an inset; both leave together, handing back to the plate.",
+      "why_it_works": "Blurring is the cheapest way to make text readable over busy footage while keeping context.",
+      "sequence": ["footage sharp", "footage blurs", "headline pops", "inset clip rises", "hold", "overlay drops out"],
+      "timing_easing": "blur ~0.4 s; pops ~0.2 s; exit ~0.4 s (est.)",
+      "requirements": "background footage, one inset clip",
+      "suitable_for": "callouts in vlogs, promo highlights",
+      "unsuitable_for": "clean brand pieces",
+      "variations": "blur returns to sharp when overlay exits",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "practical overlay pattern; outlined glow headline is dated",
+  "notable": false
+}

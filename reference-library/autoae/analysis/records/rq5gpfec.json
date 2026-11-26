@@ -1,0 +1,71 @@
+{
+  "code": "rq5gpfec",
+  "title": "Minimal Two-Step Connection",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four labelled circles appear in turn, each linked to the next by an arc that draws clockwise until the cycle closes",
+    "purpose": "explain a repeating cycle or loop of steps",
+    "audience": "explainer/education viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; four nodes on a circle at 12, 3, 6 and 9 o'clock, centred in the upper half",
+    "palette_note": "warm greige ground, saturated orange nodes with thin dark outline, black connector arcs and type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "nodes > arcs"
+  },
+  "typography": {"present": true, "faces": "humanist sans (est.)", "weights_scale": "regular ~3% W inside nodes", "placement": "centred in each node", "line_breaks": "one short label per node", "kinetic": ["static"], "readability": "high"},
+  "motion": {
+    "summary": "Each node fades in from transparent, then an arc draws clockwise from it toward the next position, where the next node fades in as the arc arrives. After the fourth node, the last arc closes back to the first and the whole diagram scales up slightly at the end.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "ease-out-entrance"],
+    "easing": "linear-ish arc draws; node fades ease-out (est.)",
+    "timing": "node 1 0.0–0.4 s; arc 0.6–1.2 s; node 2 ~1.1–1.5 s; node 3 ~2.4–2.6 s; node 4 ~3.6–4.0 s; closing arc ~4.4–4.9 s; scale-up 5.4–5.67 s (strip rise at the end); near-whole clip is low motion (hold 0–5.37 s measured)",
+    "principles": "cause and effect: each arc 'delivers' the next node",
+    "relationships": "arcs always leave from the newest node, so the draw direction teaches the cycle direction"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 5.4, "type": "zoom-through", "duration": 0.27, "basis": "estimated", "note": "diagram scales up as an exit"}], "rhythm": "even ~1.2 s per step"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "payoff"],
+    "beats": [
+      {"t": 0.4, "role": "explanation", "what": "first step"},
+      {"t": 4.9, "role": "payoff", "what": "cycle closes"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse path with Trim Paths per quarter, circle precomps with opacity keys",
+    "remotion_approach": "SVG circle path split into 4 arcs with strokeDashoffset; nodes positioned with cos/sin; Sequence per step",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Arc-delivered cycle nodes",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.0, "t_end": 4.9,
+      "what": "Each step's node appears only when the arc from the previous node reaches it, and the last arc closes the ring.",
+      "why_it_works": "The diagram teaches order and direction without numbers or arrows; closing the ring makes 'it repeats' obvious.",
+      "sequence": ["node 1 fades in", "quarter-arc draws clockwise", "node 2 fades in at the arc tip", "repeat", "final arc joins back to node 1"],
+      "timing_easing": "~1.2 s per step; arcs ~0.5 s linear (est.)",
+      "requirements": "3–6 short labels",
+      "suitable_for": "cycles, feedback loops, routines",
+      "unsuitable_for": "linear processes with an end",
+      "variations": "arcs carry a moving dot; nodes pulse when reached",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and honest, but bare default circles; pacing is slow",
+  "notable": false
+}

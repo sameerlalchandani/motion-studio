@@ -1,0 +1,90 @@
+{
+  "code": "uh4stk4u",
+  "title": "Character Animation with Dynamic Footage Overlay",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a footage card pops up, rushes toward camera to fill the frame, then the scene resolves into a suited figure whose head is a circular footage slot",
+    "purpose": "comic 'faceless presenter' intro where any clip or face becomes the head",
+    "audience": "creators, meme-style editors",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "team-intro"],
+    "tone": ["playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card centred, then full-frame, then a figure centred bottom half with circular head slot",
+    "palette_note": "violet-to-black horizontal gradient; dark suit cut-out; blue/white striped placeholder footage",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "photo cut-out",
+    "hierarchy": "head slot > figure"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A rounded footage card pops up and grows, then rushes at the camera until it fills the frame. A quick cut reveals the figure with the same footage as a round head, and he sways gently side to side for the rest of the clip.",
+    "techniques": ["scale-burst", "ease-out-entrance", "continuous-loop"],
+    "easing": "growth accelerates into the full-frame (ease-in), sharp spike at the cut ~1.3–1.6 s (est.)",
+    "timing": "card pops 0.5–0.8 s; grows 0.8–1.2 s; full-frame 1.3 s (cut 1.3 s); figure 1.4–1.8 s; sway to 5.53 s (measured cut, rest estimated)",
+    "principles": "anticipation: the card grows slowly before rushing in",
+    "relationships": "the same footage carries from card to head, linking the two shots"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.3, "type": "zoom-through", "duration": 0.3, "basis": "measured", "note": "card fills frame, then cut to figure with footage head"}
+    ],
+    "rhythm": "1.5 s build-and-hit, then a long idle sway"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "flat 2D scale",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.3, "role": "hook", "what": "footage fills the frame"},
+      {"t": 1.8, "role": "reveal", "what": "footage is the figure's head"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage precomp scaled up past frame, cut to the same precomp in a circular mask on a cut-out figure, rotation wiggle for sway",
+    "remotion_approach": "Video in a rounded div scaling to cover; Sequence swap to a figure Img with the same Video in a circle clip-path; sin() rotate sway",
+    "assets_needed": "figure cut-out, one clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Footage rushes the lens and returns as a face",
+      "technique_tags": ["zoom-through", "element-carry-over"],
+      "t_start": 0.5, "t_end": 1.8,
+      "what": "A clip card grows until it fills the screen, then the cut reveals that same clip as the circular head of a character.",
+      "why_it_works": "A visual gag: the viewer was looking at the clip, now they see who it 'belongs' to.",
+      "sequence": ["clip card pops small", "scales up and accelerates toward camera", "fills frame", "cut to figure with the clip as head"],
+      "timing_easing": "~0.8 s ease-in growth then hard cut (est.)",
+      "requirements": "one clip, one body cut-out",
+      "suitable_for": "faceless intros, reaction memes",
+      "unsuitable_for": "formal content",
+      "variations": "zoom out from the head back to the full clip at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun carry-over gag; otherwise static and placeholder-heavy",
+  "notable": false
+}

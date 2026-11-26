@@ -1,0 +1,88 @@
+{
+  "code": "j8y5niy1",
+  "title": "Connected Lines Text Animation",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a short word set between two small node clusters that link to it with thin lines",
+    "purpose": "punchy keyword/title card with a 'network' feel",
+    "audience": "explainer and creator-video viewers",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred single-line word; dot clusters left and right at mid-height, partly cropped by frame edges",
+    "palette_note": "charcoal ground with faint vignette; white dots; one hot-magenta accent for type and connector lines",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "word > connector lines > dots"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded display sans, all caps (est.)",
+    "weights_scale": "black weight, ~14% W cap line",
+    "placement": "centred, slightly below mid",
+    "line_breaks": "single line",
+    "kinetic": ["letter-stagger", "scale-pop"],
+    "readability": "high; holds ~2 s"
+  },
+  "motion": {
+    "summary": "A loose constellation of dots drifts slowly while the frame creeps in. Letters pop on one by one and the nearest dots snap lines to the word ends, so the word becomes a node in the network.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "continuous-loop"],
+    "easing": "letters snap with near-instant scale-in; drift is slow linear (est.)",
+    "timing": "dots drift 0–1.4 s; letters pop ~1.4–2.0 s (4 flow spikes on strip); lines attach ~1.5–2.4 s; slow drift continues to 4.0 s (estimated from sheet)",
+    "principles": "overlap: connector lines draw while letters are still popping",
+    "relationships": "dots and word share a slow common drift; connectors keep length elastic as the dots move"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow ambient drift, one quick staccato letter burst, ambient hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "slight: small dots drift at a different rate than large ones (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["network-graph", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "floating dots establish a network space"},
+      {"t": 1.5, "role": "reveal", "what": "word pops on and links into the network"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer dots with wiggle/drift, beam or stroke lines parented between null points, per-letter scale animator",
+    "remotion_approach": "SVG circles with noise-driven positions; <line> endpoints computed each frame from dot and word-bbox positions; per-letter spring scale with ~3 frame stagger",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Word docks into a drifting node network",
+      "technique_tags": ["letter-stagger", "path-draw-stroke", "network-graph"],
+      "t_start": 1.4, "t_end": 2.4,
+      "what": "Floating dots sit either side of empty space; a word pops in and lines draw from the nearest dots to its first and last letters.",
+      "why_it_works": "The word reads as 'connected' without any icon; the drift keeps the hold alive.",
+      "sequence": ["dots drift slowly", "letters scale-pop left to right", "connectors draw from nearest dots to word ends", "everything keeps drifting"],
+      "timing_easing": "letters ~0.6 s total; connectors ~0.4 s each (est.)",
+      "requirements": "a short word; 3–6 dots per side",
+      "suitable_for": "keywords like network, connect, community; chapter titles in tech explainers",
+      "unsuitable_for": "long phrases",
+      "variations": "connectors run to icons instead of dots; multiple words linked in a chain",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear idea and clean palette, but the dot layout is sparse and the drift feels unmotivated",
+  "notable": false
+}

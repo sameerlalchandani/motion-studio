@@ -1,0 +1,73 @@
+{
+  "code": "etrm2tgt",
+  "title": "Handwritten Signature Animation Dynamic 1 Text Reveal",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two illustrated hands slide in over a document; one holds a pen that writes a script signature on the signature line",
+    "purpose": "sign-off / name reveal with a 'signed and agreed' metaphor",
+    "audience": "creators, small businesses, legal/contract or announcement content",
+    "genre": ["2d-motion-graphics", "kinetic-typography"],
+    "use_case": ["title-card", "announcement", "outro-cta"],
+    "tone": ["warm-friendly", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape, top-down desk view; cream document fills the upper two-thirds with a shadow diagonal across the top-left; hands enter from the bottom edge; signature lands centre-right",
+    "palette_note": "olive-khaki desk, warm cream paper, deep brown hands with mauve shadow offsets, dark maroon script ink",
+    "lighting": "hard window-shadow stripe across the paper; flat illustrated shading",
+    "depth": "layered-2.5d",
+    "texture": "paper grain and slight print noise",
+    "hierarchy": "signature > writing hand > document lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "casual brush-script signature face; illegible line-texture for document copy (est.)",
+    "weights_scale": "signature ~10% W",
+    "placement": "centre-right on the signature line",
+    "line_breaks": "one line (name)",
+    "kinetic": ["typewriter", "other:pen-write-on"],
+    "readability": "medium; script is small and holds ~2 s"
+  },
+  "motion": {
+    "summary": "The bracing hand slides in from the bottom-left, then the pen hand swings in and settles over the signature line. The pen travels left to right in small jerks while the script name appears behind its tip, and both hands ease out of the way to reveal it.",
+    "techniques": ["hand-gesture-prop", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "ease-out on hand entries; stepped, slightly jittery writing motion (est.)",
+    "timing": "left hand 0.3–0.9 s; pen hand 0.8–1.6 s; writing ~2.6–3.7 s; hands slide right/down 3.6–4.0 s; hold 4.07–6.1 s (measured)",
+    "principles": "anticipation: the pen hand settles before writing; overlap: the bracing hand is still moving when the pen hand enters",
+    "relationships": "text reveal is driven by the pen tip position, so the writing hand 'causes' the type"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "setup with hands, short writing burst, calm hold on the name"},
+  "camera_3d": {"moves": ["static"], "perspective": "top-down flat illustration", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["illustration-character", "hand-drawn-doodle", "other:document-paper"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 0.8, "role": "setup", "what": "hands arrive at the document"}, {"t": 3.0, "role": "reveal", "what": "name is written"}, {"t": 4.1, "role": "payoff", "what": "hands step back, signature holds"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) illustrated hand layers with position/rotation keyframes; signature revealed with a stroke-based write-on or a linear wipe mask following the pen null",
+    "remotion_approach": "SVG hands as components; pen x driven by interpolate over the reveal window; signature as text clipped by a rect whose width tracks pen x (or SVG stroke-dashoffset on a path font)",
+    "assets_needed": "two illustrated hands, a pen, a paper texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Prop-driven write-on (text revealed behind a tool tip)",
+      "technique_tags": ["hand-gesture-prop", "path-draw-stroke"],
+      "t_start": 0.8, "t_end": 4.0,
+      "what": "An illustrated hand with a pen moves along a line, and the script text is unmasked exactly behind the pen tip; the hand then withdraws to let the result read.",
+      "why_it_works": "Linking the reveal to a visible cause makes plain text feel authored and personal, and the hand exit gives a clean 'done' beat.",
+      "sequence": ["support hand slides in", "pen hand arrives and settles", "pen moves left→right in small jerks", "mask edge tracks pen tip", "hands slide off, hold"],
+      "timing_easing": "write ~1.1 s for a short name; hand exits ~0.4 s ease-in (est.)",
+      "requirements": "hand/pen illustration, script font",
+      "suitable_for": "name reveals, 'signed' deals, personal sign-offs",
+      "unsuitable_for": "long text; fast-paced edits",
+      "variations": "a marker writes a price; a chalk hand on a board; a brush paints a word",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "charming illustration with good light-stripe and shadow offsets; writing motion is a bit mechanical and the signature is small",
+  "notable": false
+}

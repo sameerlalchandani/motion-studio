@@ -1,0 +1,106 @@
+{
+  "code": "0x6xaarp",
+  "title": "Viral Hook Opener Dynamic Animation for 4 Points",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "numbered list title ('4 + noun') with a subline, then a cut-out prop that illustrates the noun",
+    "purpose": "opener card announcing a numbered list of points in a short-form video",
+    "audience": "creator / social-video viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card", "list-reveal"],
+    "tone": ["techy-futuristic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; big numeral left of a one-line caps title, small subline under; after the punch-in the title sits upper-left and a large cut-out prop fills the right half",
+    "palette_note": "near-black charcoal ground, one saturated blue disc as the accent, white type, yellow dot accents on a blue dotted trail around the prop",
+    "lighting": "soft blue radial glow behind the type; prop has its own metallic highlights",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "numeral > title > prop > subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Inter/SF-like) for title, regular for subline (est.)",
+    "weights_scale": "numeral ~2x title cap height; title bold caps ~5% W; subline ~1.5% W",
+    "placement": "centred, then pushed to upper-left by the reframe",
+    "line_breaks": "1-line title + 1-line subline",
+    "kinetic": ["slide-in", "blur-in"],
+    "readability": "high; title holds ~1.3 s before the reframe and stays legible after"
+  },
+  "motion": {
+    "summary": "A blue disc drops in from the top, the numeral pops beside it and the title wipes out to the right, then the whole layout punches in and slides left as a cut-out prop swings in from the bottom right. A dotted trail with dots runs continuously around the prop's silhouette as a loop.",
+    "techniques": ["ease-out-entrance", "mask-reveal", "path-draw-stroke", "continuous-loop"],
+    "easing": "fast ease-out on the disc and title; reframe is a sharp ease-in-out punch (est.)",
+    "timing": "disc enters 0.3–0.9 s; numeral + title 0.9–1.4 s; subline ~1.8 s; hold 1.27–2.53 s (measured); reframe/prop entry 3.0–3.7 s with flow peak ~3.2 s; dotted loop 3.7–6.1 s; hold 6.1–7.1 s (measured)",
+    "principles": "overlap: the prop starts entering while the layout is still moving; no overshoot visible",
+    "relationships": "the layout and prop move on opposite vectors (text goes up-left, prop comes in from lower-right), meeting in a two-column composition"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 3.3, "type": "element-carry-over", "duration": 0.5, "basis": "estimated", "note": "detector flags a cut at 3.63 s, but the sheet shows a fast punch-in of the same layout, not a new shot"}
+    ],
+    "rhythm": "build, hold, one fast reframe, then a looping idle hold"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap", "pan"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "3d-object", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "emphasis"],
+    "beats": [
+      {"t": 0.9, "role": "hook", "what": "numeral + title appear"},
+      {"t": 3.2, "role": "emphasis", "what": "layout punches in as the illustrating prop arrives"},
+      {"t": 4.2, "role": "loop", "what": "dotted trail circles the prop until the end"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer disc, text with mask wipe, parent null scaled/moved for the punch-in, trim-path dashed stroke traced around the PNG with offset animated",
+    "remotion_approach": "one container div scaled/translated with interpolate for the punch-in; SVG path with stroke-dasharray and animated dashoffset following the prop outline",
+    "assets_needed": "one transparent cut-out prop + its outline path",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Title card punches in and slides aside to make room for the illustrating prop",
+      "technique_tags": ["zoom-snap", "element-carry-over"],
+      "t_start": 3.0, "t_end": 3.7,
+      "what": "A centred title card scales up and shifts toward one corner in one fast move while a large prop enters the freed space. The title stays readable throughout.",
+      "why_it_works": "Turns a static title into a two-part reveal without a cut; the prop reads as the payoff of the words.",
+      "sequence": ["title settled and held", "whole group scales ~1.3x and moves up-left", "prop enters from the opposite corner", "both settle in a two-column layout"],
+      "timing_easing": "~0.6 s, ease-in-out (est.)",
+      "requirements": "one title group, one cut-out illustration",
+      "suitable_for": "list openers, chapter cards, hook titles",
+      "unsuitable_for": "multi-line titles that would crop when scaled",
+      "variations": "push to the right; prop enters from the top; slight rotation on the reframe",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Dotted trail orbits an object's silhouette as an idle loop",
+      "technique_tags": ["path-draw-stroke", "continuous-loop"],
+      "t_start": 3.7, "t_end": 6.1,
+      "what": "A dashed line traces just outside the prop's outline, with a few bright dots riding along it, looping continuously.",
+      "why_it_works": "Keeps a held frame alive and draws the eye around the object's shape without moving the object itself.",
+      "sequence": ["dashed stroke draws on around the outline", "dots travel along the path", "loop continues through the hold"],
+      "timing_easing": "linear dash offset, ~2.4 s visible (est.)",
+      "requirements": "an outline path matching the object",
+      "suitable_for": "product highlights, idle holds, icon callouts",
+      "unsuitable_for": "busy backgrounds where a thin dash disappears",
+      "variations": "solid glow line; dots as sparks; path around text",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean type and a confident reframe; the stock metallic prop and dotted trail feel generic",
+  "notable": false
+}

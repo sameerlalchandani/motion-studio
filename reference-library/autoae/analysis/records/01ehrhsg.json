@@ -1,0 +1,89 @@
+{
+  "code": "01ehrhsg",
+  "title": "3-Point Highlight Animation Rotating Focus with Glowing Circle",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–8.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing orb that travels between three grey nodes arranged in a triangle around a central logo, lighting each in turn",
+    "purpose": "spotlight three points one at a time; loops back to the start",
+    "audience": "explainer and brand viewers",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["list-reveal", "feature-showcase", "process-steps"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; three equal circles on a triangle (top, bottom-left, bottom-right) around a small central mark",
+    "palette_note": "charcoal #141316 with radial vignette; grey frosted circles with tiny white caps labels; one hot magenta orb with bloom",
+    "lighting": "orb is the only light source; it tints the node it sits on and leaves a fading glow",
+    "depth": "layered-2.5d",
+    "texture": "soft bloom",
+    "hierarchy": "orb > active node > other nodes > central mark"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small caps sans (est.)",
+    "weights_scale": "labels ~1% W inside nodes",
+    "placement": "centred in each node",
+    "line_breaks": "one word",
+    "kinetic": ["static"],
+    "readability": "low; labels are hidden by the orb when active"
+  },
+  "motion": {
+    "summary": "The orb rests on a node, then travels to the next node, sometimes curving around the centre and sometimes leaving a long glowing comet tail. On arrival a thin ring ripples out and the node it left keeps a fading magenta tint; after three hops it is back where it started, ready to loop.",
+    "techniques": ["orbit-rotation", "trail-motion-blur", "glow-pulse", "continuous-loop"],
+    "easing": "slow ease-in-out travel, soft landings, no overshoot (est.)",
+    "timing": "hops peak at ~1.2, ~4.2 and ~7.0 s (flow peaks); each travel ~1.2 s; holds 1.4–3.7, 4.4–6.7, 7.3–8.67 s (measured holds); arrival ripple ~2.3 s",
+    "principles": "follow-through: the tail lingers after the orb arrives",
+    "relationships": "orb moves on a circular path around the central mark; nodes are fixed"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three even beats of ~2.9 s; seamless loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "emissive orb with bloom"
+  },
+  "graphics": ["geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["emphasis", "loop"],
+    "beats": [
+      {"t": 2.3, "role": "emphasis", "what": "orb lands on point 2 with a ripple"},
+      {"t": 5.2, "role": "emphasis", "what": "orb on point 3"},
+      {"t": 8.0, "role": "loop", "what": "back on point 1"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) orb on a circular motion path with easy ease; echo effect or a stretched blurred copy for the comet tail; glow; ring stroke scale-up on arrival",
+    "remotion_approach": "orb position = centre + r*(cos, sin) of an interpolated angle with bezier ease per hop; tail = several trailing copies at earlier frames with falling opacity; CSS box-shadow bloom",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Roaming light orb spotlights fixed nodes in a loop",
+      "technique_tags": ["orbit-rotation", "trail-motion-blur", "glow-pulse"],
+      "t_start": 0.6, "t_end": 8.6,
+      "what": "Grey nodes sit around a centre, and a single glowing orb hops from one to the next, covering and tinting it. A comet trail and an arrival ripple mark each move.",
+      "why_it_works": "One light source in a dark frame forces focus, and the loop lets it run under voiceover for any length.",
+      "sequence": ["orb rests on node A", "orb travels on an arc to B with a glow tail", "thin ring ripples out on arrival", "A keeps a fading tint", "repeat until back at A"],
+      "timing_easing": "~1.2 s travel, ~1.7 s rest, ease-in-out (est.)",
+      "requirements": "3–6 nodes on a circle",
+      "suitable_for": "feature lists, pillars, cycles, idle loops",
+      "unsuitable_for": "reading-heavy nodes (the orb covers the label)",
+      "variations": "orb pauses beside the node instead of on it; node expands into a card on arrival",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric single-light focus and a clean loop; the orb hides the very label it highlights, and the magenta bloom is stock",
+  "notable": false
+}

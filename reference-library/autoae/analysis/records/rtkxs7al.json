@@ -1,0 +1,94 @@
+{
+  "code": "rtkxs7al",
+  "title": "Storyline Hill Animated Text Hook",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.60 s) + 1 strip 0.0–2.2 s @10fps (23 frames)",
+  "content": {
+    "subject": "a glowing story-arc curve explored in close-ups (start, peak, end) with labels on the path, then revealed whole with a payoff line under the peak",
+    "purpose": "explain a three-part structure (story arc, funnel stages) as a quick hook",
+    "audience": "creators, storytelling/educational social viewers",
+    "genre": ["educational-explainer", "kinetic-typography"],
+    "use_case": ["hook-opener", "process-steps", "timeline"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "close-ups crop tightly on one section of a thick bell-shaped curve; final wide frames the full hill with three labels on the line and a payoff line under the peak",
+    "palette_note": "black ground, thick saturated yellow line with glow, white path labels, yellow payoff text",
+    "lighting": "glow on line and labels",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "current section label > line; in the wide, payoff line > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans extra-bold caps (est.)",
+    "weights_scale": "labels ~6% H in close-ups, ~2.5% H in the wide; payoff ~2.5% H yellow",
+    "placement": "on the curve, rotated to follow its tangent",
+    "line_breaks": "one word per label",
+    "kinetic": ["text-on-path", "blur-in"],
+    "readability": "high; each label holds ~0.4 s"
+  },
+  "motion": {
+    "summary": "The curve draws on, and a tight camera follows it: start, then a motion-blurred whip up to the peak, then another whip down to the end, each landing with its label. A final whip pulls back to show the whole hill with all three labels and a payoff line.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "camera whips ease-in-out over ~0.1–0.15 s with heavy blur; labels settle ease-out (measured on strip)",
+    "timing": "line draws 0–0.3 s; label 1 lands 0.3 s; whip 0.6–0.75 s; label 2 lands 0.8 s; whip 1.2–1.35 s; label 3 lands 1.4 s; pull-out whip 1.9–2.05 s; wide holds 2.1–2.63 s (measured from strip; cuts at 0.67, 1.27, 2.0 s)",
+    "principles": "overlap: labels are still blurred as the camera settles; anticipation: each section is held just long enough to read",
+    "relationships": "camera travels along the curve direction, so cuts feel like one continuous journey"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 0.67, "type": "whip-pan", "duration": 0.15, "basis": "measured", "note": "follows the curve up to the peak"},
+      {"t": 1.27, "type": "whip-pan", "duration": 0.15, "basis": "measured", "note": "follows the curve down to the end"},
+      {"t": 2.0, "type": "zoom-through", "duration": 0.15, "basis": "measured", "note": "blurred pull-out to the full hill"}
+    ],
+    "rhythm": "even ~0.6 s beats, then a held wide payoff"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out", "pan"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "hand-drawn-doodle"],
+  "audio": {"present": true, "notes": "not listened; beat-like even cuts"},
+  "story": {
+    "structure": ["hook", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "start label on the rising line"},
+      {"t": 0.8, "role": "explanation", "what": "peak label"},
+      {"t": 1.4, "role": "explanation", "what": "end label"},
+      {"t": 2.1, "role": "payoff", "what": "full arc with summary line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one shape-layer curve with Trim Paths and text on path, AE camera or precomp position/scale keyframes with motion blur between sections",
+    "remotion_approach": "single SVG of the curve; animate a viewBox/transform camera between section keyframes with Easing.inOut over 4–5 frames and CSS blur by velocity; textPath labels",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Close-up tour of a diagram, then whip out to the whole",
+      "technique_tags": ["whip-pan", "pull-out", "text-on-path"],
+      "t_start": 0.0, "t_end": 2.63,
+      "what": "The camera starts tight on one part of a simple diagram and whips along its line to each labelled section in turn, then whips out to reveal the entire diagram with a summary line.",
+      "why_it_works": "Each section gets full-screen attention, and the final wide gives the 'aha, that's the shape' payoff. Following the line keeps every cut directional.",
+      "sequence": ["line draws in close-up, label 1 lands", "blurred whip along the line to section 2", "label 2 lands, hold", "whip to section 3", "blurred pull-out to full diagram + summary"],
+      "timing_easing": "~0.6 s per section, whips ~0.15 s ease-in-out (measured)",
+      "requirements": "a diagram with a clear path (curve, timeline, funnel)",
+      "suitable_for": "story arcs, funnels, growth curves, three-act explainers",
+      "unsuitable_for": "diagrams without a single readable path",
+      "variations": "dot travels the line ahead of the camera; sections change colour; reverse order for a recap",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smart, economical camera storytelling on one shape; glow and type are generic",
+  "notable": true
+}

@@ -1,0 +1,73 @@
+{
+  "code": "0hzhwxqv",
+  "title": "SaaS Launch Video Scrolling Menu UI Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a vertical list of glossy pill items scrolls up in snapped steps; the item at the focus line enlarges and steps out to the left",
+    "purpose": "show a menu of features/integrations, highlighting a few in turn",
+    "audience": "SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["list-reveal", "feature-showcase"],
+    "tone": ["playful", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; a single centred column of pills; focus line at mid-height",
+    "palette_note": "soft sky-blue blurred ground with a warm pale bloom lower-right; periwinkle glossy pills with a cyan logo disc and white labels",
+    "lighting": "soft inner glow and gloss on pills",
+    "depth": "layered-2.5d",
+    "texture": "glossy, slightly inflated pills",
+    "hierarchy": "focused pill > neighbours"
+  },
+  "typography": {"present": true, "faces": "geometric sans (est.)", "weights_scale": "medium ~2.5% W, focused ~3.5% W", "placement": "left-aligned inside pills", "line_breaks": "one label per pill", "kinetic": ["scale-pop", "slide-in"], "readability": "high for the focused item"},
+  "motion": {
+    "summary": "Pills rise from below in a stagger to fill the column. The list then scrolls in two-item steps; at each stop the pill on the focus line scales up and shifts left while the previous focus shrinks back, and finally the whole list scrolls off the top.",
+    "techniques": ["stagger-cascade", "carousel-wheel", "ease-out-entrance", "scale-burst"],
+    "easing": "ease-in-out snap per step with a brief hold; focus scale eased (est.)",
+    "timing": "entry stagger 0.3–1.4 s; focus 1 at ~1.8 s; scroll steps peak ~3.0, ~4.6 and ~6.1 s, each ~0.6 s; holds 3.4–3.93 and 4.97–5.53 s (measured); list exits ~6.2 s; empty to 7.0 s",
+    "principles": "anticipation-free snaps; follow-through: focused pill scale settles after the scroll stops",
+    "relationships": "scroll and focus change are coupled: the focus swap happens as the list decelerates"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 6.2, "type": "push-slide", "duration": 0.4, "basis": "estimated", "note": "list scrolls off the top"}], "rhythm": "regular step-hold metronome, ~1.5 s per focus"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glossy pills"},
+  "graphics": ["ui-cards", "logo", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "ending"],
+    "beats": [
+      {"t": 1.8, "role": "emphasis", "what": "first focused item"},
+      {"t": 3.4, "role": "emphasis", "what": "second focused item"},
+      {"t": 5.0, "role": "emphasis", "what": "third focused item"},
+      {"t": 6.3, "role": "ending", "what": "list exits"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) list precomp with Y position keyframed in steps, expression-driven scale based on distance to the focus line",
+    "remotion_approach": "column translateY via stepped interpolate with easing; each pill computes distance to the centre line → scale 1→1.35 and translateX -6%",
+    "assets_needed": "logo marks",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Snap-scrolling list with a magnifying focus line",
+      "technique_tags": ["carousel-wheel", "scale-burst"],
+      "t_start": 1.4, "t_end": 6.2,
+      "what": "A column of pill items scrolls in fixed steps, and whichever item sits on the centre line grows and steps out of the column.",
+      "why_it_works": "Shows a long list while still featuring individual items, like a picker wheel; the step rhythm makes each highlight readable.",
+      "sequence": ["list settles", "item at centre enlarges", "hold", "scroll two items", "new centre enlarges, old shrinks", "repeat; exit"],
+      "timing_easing": "~0.6 s scroll, ~0.9 s hold per step (measured holds; easing est.)",
+      "requirements": "6–12 short list items",
+      "suitable_for": "feature menus, integrations, settings, playlists",
+      "unsuitable_for": "lists needing simultaneous comparison",
+      "variations": "3D cylinder wheel; focused item gets a description line",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear, rhythmic and reusable; glossy pills are a bit toy-like and labels are placeholders",
+  "notable": false
+}

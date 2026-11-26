@@ -1,0 +1,93 @@
+{
+  "code": "7lmv4rft",
+  "title": "Newspaper Text Highlight Animation With 3D Movement",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "rapid 3D camera moves over several magazine spreads, each with the same name highlighted in yellow",
+    "purpose": "show a name or keyword is 'all over the news'",
+    "audience": "commentary, business and documentary channels",
+    "genre": ["history-documentary", "kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card", "stat-highlight"],
+    "tone": ["energetic", "dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; spreads fill frame at a tilt; highlighted name always near centre",
+    "palette_note": "white/grey magazine paper with colour photos, acid-yellow brush highlight on the keyword",
+    "lighting": "soft vignette, slight shadow falloff across the curved page",
+    "depth": "layered-2.5d",
+    "texture": "paper, motion blur, depth of field",
+    "hierarchy": "highlighted name > photo > body columns"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold grotesk headline in each layout (est.)",
+    "weights_scale": "keyword ~10–14% W as camera pushes in",
+    "placement": "near centre in every shot",
+    "line_breaks": "1 line",
+    "kinetic": ["highlight-box"],
+    "readability": "high; same word repeats so it's legible even with short shots"
+  },
+  "motion": {
+    "summary": "Four short shots, each a camera sliding and rotating over a different magazine spread where the same name is marked with a yellow brush highlight. Cuts land roughly every 0.7–1.4 s with a whip blur on each.",
+    "techniques": ["mask-reveal", "parallax-layers"],
+    "easing": "continuous drifting camera, quick blur at cuts (est.)",
+    "timing": "cuts at 1.4, 2.1, 3.5 s (measured) plus a blur hit ~1.0 and ~3.0 s; highlight appears in the first shot ~0.4–0.9 s and is already present in later shots",
+    "principles": "repetition: same keyword in the same screen position across shots",
+    "relationships": "each shot keeps the keyword near centre, so the eye never has to search"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.4, "type": "whip-pan", "duration": 0.15, "basis": "estimated"},
+      {"t": 2.1, "type": "whip-pan", "duration": 0.15, "basis": "estimated"},
+      {"t": 3.5, "type": "whip-pan", "duration": 0.15, "basis": "estimated"}
+    ],
+    "rhythm": "even, quick cuts; one idea repeated"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "dutch-roll", "push-in"],
+    "perspective": "3D camera over tilted pages",
+    "parallax": "page curvature and depth of field",
+    "lighting_materials": "paper"
+  },
+  "graphics": ["photo-frames", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.7, "role": "hook", "what": "name highlighted in first spread"},
+      {"t": 2.2, "role": "emphasis", "what": "same name in another publication"},
+      {"t": 3.6, "role": "emphasis", "what": "third spread, held"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) magazine mockup plates as 3D layers, camera moves per shot with DOF, highlight brush stroke reveal, directional blur on cut frames",
+    "remotion_approach": "Sequence per spread; div with perspective rotateX/Y and translate interpolate; highlight SVG brush mask; CSS blur spike at cut frames",
+    "assets_needed": "3–4 generic magazine layouts with a keyword slot",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Same keyword highlighted across a montage of pages",
+      "technique_tags": ["highlight-box", "dolly-3d"],
+      "t_start": 0.0, "t_end": 4.2,
+      "what": "Short drifting shots of different publications, each with the same name or term marked in the same highlight colour and kept near frame centre.",
+      "why_it_works": "Repetition across sources says 'everyone is talking about this' faster than any narration.",
+      "sequence": ["shot 1: highlight swipes on the word", "blur cut", "shot 2: word already highlighted, new layout", "repeat 2–3 more"],
+      "timing_easing": "~0.7–1.4 s per shot (measured cuts)",
+      "requirements": "3+ page layouts with a shared keyword",
+      "suitable_for": "trending topics, controversies, famous names",
+      "unsuitable_for": "nuanced arguments",
+      "variations": "pages stack on top of each other; shots accelerate; final shot zooms into the word",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "lively camera work and a clear repetition idea; layouts are generic mockups and uses a real person as sample",
+  "notable": false
+}

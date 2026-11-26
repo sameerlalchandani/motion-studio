@@ -1,0 +1,86 @@
+{
+  "code": "u8l1d2hi",
+  "title": "Professional Metric Growth Chart",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dot travels an S-curve across a two-axis plot on a frosted glass card, changing colour from green to orange as it goes",
+    "purpose": "show a relationship between two variables (e.g. risk vs outcome) as a single moving point",
+    "audience": "finance/business/education viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["premium-luxury", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one landscape glass card centred with a cross of axes; tiny axis labels at the arrow tips",
+    "palette_note": "pure black ground, smoky grey frosted card with a bright top rim and a diagonal specular streak; white hairline axes; dot shifts green to amber to orange",
+    "lighting": "rim-lit glass with a diagonal reflection streak",
+    "depth": "layered-2.5d",
+    "texture": "frosted glass, light grain",
+    "hierarchy": "moving dot > curve > axes"
+  },
+  "typography": {"present": true, "faces": "tiny UI sans (est.)", "weights_scale": "~1% W axis labels", "placement": "at the axis arrow tips", "line_breaks": "single words", "kinetic": ["static"], "readability": "low; labels are tiny"},
+  "motion": {
+    "summary": "The dot leaves the lower-left corner and draws a curve behind it: steep rise, flat middle through the origin, then a steep climb to the upper right. Its colour shifts as it travels, and it rests in orange at the top.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance"],
+    "easing": "roughly constant speed along the path with a soft ease at the end (est.)",
+    "timing": "dot idle 0–0.7 s; draws 0.8–2.5 s (flow highest ~1.5–2.3 s); colour turns orange ~2.2–2.5 s; hold to 5.0 s (estimated; whole clip is low motion)",
+    "principles": "follow-through: trail line remains as the record of the path",
+    "relationships": "colour change is tied to the dot's position on the curve"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "short pause, one smooth draw, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "frosted glass card with specular streak"},
+  "graphics": ["line-chart", "kpi-card"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "payoff"],
+    "beats": [
+      {"t": 1.6, "role": "explanation", "what": "dot crosses the origin plateau"},
+      {"t": 2.5, "role": "payoff", "what": "dot reaches the top, now orange"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with Trim Paths, dot attached via expression to the path end, fill colour keyed along time, glass card from blurred layers and gradients",
+    "remotion_approach": "SVG cubic path; strokeDashoffset tied to progress; dot at getPointAtLength; colour via interpolateColors(progress); card with backdrop-filter blur and a linear-gradient streak",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Colour-shifting dot draws its own curve",
+      "technique_tags": ["path-draw-stroke", "other:value-color-shift"],
+      "t_start": 0.8, "t_end": 2.5,
+      "what": "A single dot travels across a two-axis plot leaving a line behind, and its colour shifts from 'safe' green to 'hot' orange as it moves up the curve.",
+      "why_it_works": "One point is easy to follow and the colour change explains the meaning of the axes without labels.",
+      "sequence": ["dot rests at origin corner", "travels, drawing the line", "passes the flat middle", "climbs and turns orange", "rests"],
+      "timing_easing": "~1.7 s, near-linear with an ease-out at the end (est.)",
+      "requirements": "two axes, one curve",
+      "suitable_for": "risk/reward, growth curves, before/after states",
+      "unsuitable_for": "multi-series data",
+      "variations": "dot leaves a fading trail; a value label rides with the dot",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Frosted glass card with rim light on black",
+      "technique_tags": ["light-sweep", "other:glass-card"],
+      "t_start": 0.0, "t_end": 5.0,
+      "what": "The chart sits on a smoky translucent card with a bright top edge and a diagonal reflection streak, floating on pure black.",
+      "why_it_works": "A single physical-feeling surface makes a simple chart feel premium.",
+      "sequence": ["static card throughout"],
+      "timing_easing": "static",
+      "requirements": "gradient and blur layers",
+      "suitable_for": "premium finance, KPI cards",
+      "unsuitable_for": "playful or light themes",
+      "variations": "streak sweeps once across the card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained, premium glass styling and a clear single idea; labels unreadable and very little happens",
+  "notable": false
+}

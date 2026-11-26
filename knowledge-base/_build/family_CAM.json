@@ -1,0 +1,350 @@
+[
+ {
+  "video": "video_001",
+  "id": "CAM-ZOOM-DIVE",
+  "name": "Camera dive: continuous push-in to a sub-region (and the reverse pull-out)",
+  "time_range": "19.40-20.17, 26.57-27.20, 29.27-29.60, 34.10-34.50",
+  "description": "Instead of cutting to a detail, the camera scales into it (board to chip to die, kitchen to two cooks, Settings window to Processor row). The surroundings darken to black at the edges. The pull-out reverses it.",
+  "sequence": [
+   "f582: whole board",
+   "f592: chip fills the stage, loupe starts",
+   "f605: die fills the stage, surround dark"
+  ],
+  "duration_s": 0.77,
+  "easing": "ease-in dominant on the dive (peak at 0.73), ease-out on the isolate push",
+  "visual_requirements": "Source art at 2.5-3x resolution for the zoom target.",
+  "reproduction": "Remotion: a wrapper with transformOrigin at the target centre, scale = interpolate(f,[0,23],[1,2.5],{easing:Easing.bezier(0.5,0,0.2,1)}). Plus a radial vignette whose opacity goes 0 to 0.85.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "CAM-ORBIT-REVEAL",
+  "name": "Virtual camera moves between a 3D macro angle and flat UI",
+  "time_range": "3.53, 4.8-5.3, 14.8-15.27, 17.37-17.53, 67.4-69.4",
+  "description": "(Existing ID; video_002 variant, measured here.) The same keyboard is shown both as a low-angle 3D macro and as a flat screen UI; the move between them is one continuous dolly + tilt, so the 3D model and the UI read as the same object.",
+  "sequence": [
+   "f521: 3D macro",
+   "f523-f525: tilt flattening while pulling back",
+   "f526: flat UI"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out",
+  "visual_requirements": "Keyboard built as DOM/SVG so it can be CSS-3D transformed; or a matching 3D model.",
+  "reproduction": "Remotion: parent with perspective: 1200px; interpolate rotateX 55deg -> 0, scale 3 -> 1, translateY; Easing.out(Easing.cubic).",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "CAM-ORBIT-REVEAL",
+  "name": "Camera orbits from side elevation to overhead",
+  "time_range": "40.1-40.3",
+  "description": "From the side cut-away the camera rotates up to a 3/4 overhead view, revealing the 2D slice was one row of a full 3D grid. Fast, blurred, no overshoot.",
+  "sequence": [
+   "f2405: stack starts tilting",
+   "f2410: arcs seen from above as rows",
+   "f2418: settled overhead"
+  ],
+  "duration_s": 0.22,
+  "easing": "ease-out",
+  "visual_requirements": "3D scene (Three.js) or pre-rendered",
+  "reproduction": "@remotion/three: camera.position on an arc, rotation.x 0→-55° (est.)",
+  "measurements": {},
+  "basis": "measured (timing)"
+ },
+ {
+  "video": "video_003",
+  "id": "CAM-PULLOUT-INTO-UI",
+  "name": "Pull-out reveals the explainer inside an app UI",
+  "time_range": "79.63-79.73",
+  "description": "The full-frame scene scales down fast into the video viewport of a redrawn Instagram reel screen, framing the CTA as 'this reel'.",
+  "sequence": [
+   "f4776: full frame",
+   "f4778: blurred mid-scale",
+   "f4784: settled inside phone UI"
+  ],
+  "duration_s": 0.1,
+  "easing": "ease-out with motion blur",
+  "visual_requirements": "redrawn app UI shell",
+  "reproduction": "wrap the final scene in a <PhoneUI> whose scale animates 1/viewportScale → 1",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "CAM-TRUCK-PAN",
+  "name": "Lateral camera pan between two subjects",
+  "time_range": "3.55-3.9",
+  "description": "The camera slides sideways across the same macro set from one subject to another (finger to pen), keeping the stack continuous instead of cutting.",
+  "sequence": [
+   "f213: framed on finger",
+   "f226: mid-pan, slight blur",
+   "f234: framed on pen"
+  ],
+  "duration_s": 0.35,
+  "easing": "ease-out",
+  "visual_requirements": "set wider than frame",
+  "reproduction": "translateX on a wide container, interpolate with Easing.out(Easing.cubic)",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_005",
+  "id": "CAM-DIALOGUE-COVERAGE",
+  "name": "3D dialogue coverage with hard cuts",
+  "time_range": "0-75.23",
+  "description": "The whole explainer is a two-character conversation in one rendered 3D set. Film grammar: establishing wide, alternating singles that reuse 3-4 fixed angles, cuts on the listener and L-cut style lines, one special wide for the thesis line, cutaways to unusual angles (underwater, top-down) for the jokes, and a closing wide that bookends the opening. All 23 changes are clean 1-frame cuts; there are no animated transitions.",
+  "sequence": [
+   "wide 5.2 s",
+   "singles 1.5-3.5 s alternating",
+   "insert run 27-42 s",
+   "thesis wide 5.65 s",
+   "cutaways 3 s each",
+   "CTA wide"
+  ],
+  "duration_s": 3.13,
+  "easing": "n/a; cameras static or near-static drift",
+  "visual_requirements": "A 3D environment or pre-rendered plates per angle; warm sunset grade",
+  "reproduction": "Remotion <Series> of plates/clips with durations from the dialogue timing; cut on speech pauses or a beat late; reuse angle components",
+  "measurements": {
+   "size_px": "n/a",
+   "colors": [
+    "sunset sky #E8A070-#C86088 range (est.)",
+    "sea purple #3A2A6A (est.)"
+   ],
+   "position": "subjects 0.30-0.70 H, caption band kept clear at 0.68 H"
+  },
+  "basis": "measured (cut count and cleanliness), estimated (grammar)"
+ },
+ {
+  "video": "video_005",
+  "id": "CAM-MACRO-FLYTHROUGH",
+  "name": "Macro fly-through of the subject",
+  "time_range": "43.9-47.85",
+  "description": "Hard cut into an extreme macro of the topic object (croissant lamination). The camera is already moving on frame 1, sweeps past a foreground horn with motion blur and decelerates into a slow pull-back revealing a backlit cross-section, with falling crumbs and steam. It visualises 'every frame, one by one' as layers.",
+  "sequence": [
+   "f2634: inside layers, fast",
+   "f2640-2664: foreground horn sweeps, diff 5.6 -> 3.2",
+   "~45.6: near-static drift on the arc",
+   "crumbs fall and steam rises throughout"
+  ],
+  "duration_s": 3.95,
+  "easing": "ease-out (expo-like), measured from decaying frame-diff",
+  "visual_requirements": "3D or photographic macro plate with shallow DOF, particles, volumetric steam, dark warm vignette",
+  "reproduction": "Remotion: <Video> or 3D scene with camera z = interpolate(frame, [0, 100], [near, far], {easing: Easing.out(Easing.exp)}); particle layer; caption on dark ground",
+  "measurements": {
+   "size_px": "arc spans full width at 0.28-0.62 H",
+   "colors": [
+    "dark brown ground ~#2A1508 (est.)",
+    "golden crumb #E8C070 (est.)"
+   ],
+   "position": "subject upper-middle, caption 0.68 H"
+  },
+  "basis": "measured (cut, decay), estimated (colours)"
+ },
+ {
+  "video": "video_006",
+  "id": "CAM-CRANE-TILT",
+  "name": "Vertical camera moves (crane/tilt) through one persistent 3D set",
+  "time_range": "whole reel",
+  "description": "Most of the reel is one set (the tile slab) filmed from new angles: high overhead, low under the slab, cranes up and down, dives onto a tile. Moves are continuous, 0.5-1.2 s, ease-in-out, so cuts are almost unnecessary (only 2 true cuts confirmed). Distinct from CAM-TRUCK-PAN (lateral) and CAM-ORBIT-REVEAL (fast orbit).",
+  "sequence": [
+   "e.g. 42.4-42.9 crane down",
+   "93.3-94.2 crane up",
+   "117.6-119.1 rise to top-down"
+  ],
+  "duration_s": 0.9,
+  "easing": "ease-in-out",
+  "visual_requirements": "3D scene",
+  "reproduction": "Keyframed camera position/lookAt per beat, interpolated with Easing.inOut(Easing.cubic).",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_011",
+  "id": "CAM-PULLBACK-MULTIPLY",
+  "name": "Pull-back from one instance to a wall of identical instances",
+  "time_range": "8.30-9.80 and 29.10-30.50",
+  "description": "The camera pulls back continuously from a single full-frame object (a terminal, then a finished reel) until it is one tile among ~100 similar tiles. Shows scale by multiplication. Screen-locked overlays (HUD) do not scale. Used twice as bookends: 1 terminal to 100 terminals, 1 video to 100 videos. Differs from CAM-ZOOM-DIVE pull-out in that the reveal itself is the point: the surround is many copies of the subject, not its context.",
+  "sequence": [
+   "f249: first shrink, neighbours enter at edges by f252",
+   "f270: ~5 columns visible",
+   "f294: settled, hero tile ~70 px wide at centre",
+   "second use f873-~f915: clip to 10-column 9:16 wall"
+  ],
+  "duration_s": 1.5,
+  "easing": "ease-in-out (first), ease-in start then long ease-out tail (second, est.)",
+  "visual_requirements": "Tiled grid of near-identical content, each tile live (scrolling text or playing video); hero tile slightly outlined",
+  "reproduction": "Remotion: render the grid once at world scale, wrap in a container with transform scale(interpolate(frame,[s,e],[S0,1],{easing:Easing.inOut(Easing.cubic)})) and transform-origin at the hero tile centre. Use exponential interpolation of scale (interpolate log(scale)) so perceived speed is even.",
+  "measurements": {
+   "size_px": "scale ~1 to ~0.07 (hero tile from 1080 px to ~70 px wide, est.)",
+   "colors": [
+    "wall median #141414"
+   ],
+   "position": "hero tile at ~45% W, ~55% H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_012",
+  "id": "CAM-SNAP-ZOOM-STEPS",
+  "name": "Stepped snap zoom",
+  "time_range": "21.83-22.13, 50.9",
+  "description": "Instead of a smooth push, framing jumps in 1-frame scale steps (~1.4-1.6x each) every ~4 frames with slow drift between, landing at street level. The same 1-frame snap is used outward at 50.9 (full chip to ~40%).",
+  "sequence": [
+   "f655->656 jump",
+   "f659->660 jump",
+   "f663->664 jump to street level"
+  ],
+  "duration_s": 0.3,
+  "easing": "stepped",
+  "visual_requirements": "high-res scene that survives 3-4x scale",
+  "reproduction": "scale = base * 1.5^floor((frame-start)/4) plus a small linear drift",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_015",
+  "id": "CAM-PULLBACK-MULTIPLY",
+  "name": "Comment list pulls back into an endless perspective wall (existing ID, video_011)",
+  "time_range": "3.03-4.80",
+  "description": "Social proof as scale. One redrawn comment column pulls back to reveal many columns of the same comment scrolling upward, side columns smaller and darker for depth. The headline counter stays fixed as a screen-space overlay.",
+  "sequence": [
+   "f91: single comment sheet fills stage",
+   "f95: neighbour columns appear at edges",
+   "f101: 5+ columns, perspective tilt, scroll accelerating",
+   "f101-f144: steady scroll"
+  ],
+  "duration_s": 0.33,
+  "easing": "ease-out pull-back (est.), linear scroll",
+  "visual_requirements": "Comment row component (avatar, handle, age, keyword, reply, heart); 40+ fake rows; dark UI.",
+  "reproduction": "Remotion: render N columns of the same list component with per-column translateY = speed*frame (offset seeds), wrap in a 3D container (perspective 1200px, columns rotateY by x position), animate container scale 1 -> 0.35 with spring({damping:200}); dim columns by distance from centre.",
+  "measurements": {
+   "position": "wall 0.26-1.0 H; counter overlay ~0.31 H"
+  },
+  "basis": "measured (frame range) / estimated (easing)"
+ },
+ {
+  "video": "video_017",
+  "id": "CAM-DROSTE-RECURSION",
+  "name": "Phone fills the frame and shows the reel inside itself",
+  "time_range": "16.43-19.03",
+  "description": "The phone scales up to full frame and its screen shows the current reel, which contains the phone, which contains the reel. The caption moves inside the phone screen. A slow push continues into the nested phones. 'This video was made by Claude too.'",
+  "sequence": [
+   "f494: phone starts scaling",
+   "f499: bezel fills frame, nested view",
+   "f499-570: slow push"
+  ],
+  "duration_s": 2.6,
+  "easing": "ease-in-out zoom, then linear push (est.)",
+  "visual_requirements": "Phone bezel with warm orange outer glow; render the composition into itself 3-4 levels deep",
+  "reproduction": "Remotion: render <Scene depth={n}> recursively with a depth cap of 4, each level scaled ~0.55 into the screen rect; animate outer scale.",
+  "measurements": {
+   "size_px": "bezel ~1015x1765 (est.)",
+   "colors": [
+    "rim glow ~#C8643C (est.)"
+   ],
+   "position": "centred"
+  },
+  "basis": "measured (timing), estimated (sizes)"
+ },
+ {
+  "video": "video_018",
+  "id": "CAM-PULLOUT-INTO-UI",
+  "name": "Pull-out into the creator's profile grid, then dive back (round trip)",
+  "time_range": "7.03-8.07",
+  "description": "Reused. Here the pull-out is followed ~0.8 s later by a CAM-ZOOM-DIVE into a tile, so the grid is a 1-second proof flash rather than an ending (video_017 used the pull-out as its pre-CTA beat).",
+  "sequence": [
+   "f211 shrink starts",
+   "f216 grid settled, counters run",
+   "f239 dive starts",
+   "f242 settled in tile"
+  ],
+  "duration_s": 1.03,
+  "easing": "out: ease-out; back: ease-in into settle",
+  "visual_requirements": "Profile grid of real reel thumbnails with counters",
+  "reproduction": "Scale the current scene to the tile rect (5 f), hold, scale a different tile to full frame (4 f)",
+  "measurements": {
+   "position": "grid 0.32-1.0 H full width"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "CAM-POWERS-OF-TEN-DIVE",
+  "name": "Multi-level scale dive with level cross-fades",
+  "time_range": "29.27–30.5",
+  "description": "Continuous push through 4+ magnification levels (wafer, die field, bank, cell array). Each level cross-fades to the next more detailed render after 4-6 frames, so it feels like one camera move.",
+  "sequence": [
+   "f878-887: wafer fills frame",
+   "f888-896: die field",
+   "f897-910: BANK blocks",
+   "f911-915: cell array"
+  ],
+  "duration_s": 1.23,
+  "easing": "accelerating (est.)",
+  "visual_requirements": "Self-similar renders per level, each aligned to the zoom centre",
+  "reproduction": "Exponential scale per level layer; cross-fade 2-3 f when scale hits the hand-off",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_022",
+  "id": "CAM-DIVE-ROLL-TO-SECTION",
+  "name": "Dive into an edge and roll into a flat section",
+  "time_range": "7.20-8.00",
+  "description": "Camera pushes into the edge of a layered object until the layers fill frame as diagonal stripes, then rolls ~45 deg to vertical while zooming so the stripes become a labelled flat cross-section diagram.",
+  "sequence": [
+   "f216-f231: push into pack edge",
+   "f232-f235: diagonal layers fill frame",
+   "f236-f240: roll to vertical + zoom",
+   "f240: section settled"
+  ],
+  "duration_s": 0.8,
+  "easing": "ease-in-out; roll 8 frames",
+  "visual_requirements": "Section artwork that matches the 3D layer order",
+  "reproduction": "Remotion: crossfade 3D edge render into a 2D section layer; animate rotate(-45deg -> 0) and scale(3 -> 1) with Easing.inOut(Easing.cubic)",
+  "measurements": {
+   "roll_deg": "~45 (est.)",
+   "frames": 8
+  },
+  "basis": "measured (timing), estimated (angle)"
+ },
+ {
+  "video": "video_028",
+  "id": "CAM-WHIP-TILT-BLUR",
+  "name": "Whip tilt within one set to the stat",
+  "time_range": "17.03-17.23",
+  "description": "Camera whips vertically from the action (goal) to a billboard in the same 3D world, about 6 frames of heavy vertical motion blur, landing on the number.",
+  "sequence": [
+   "f511: blur starts",
+   "f513-514: mid-whip",
+   "f517: lands on billboard"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-in-out",
+  "visual_requirements": "one continuous 3D set",
+  "reproduction": "camera rotation.x keyframes with Easing.inOut(cubic); directional blur proportional to angular speed",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_036",
+  "id": "CAM-FOLLOW-WIRE",
+  "name": "Camera follows a cable to the next component",
+  "time_range": "17.47-17.9",
+  "description": "Instead of cutting between two parts, the camera travels along the physical ribbon cable that connects them (mic board -> mainboard) with motion blur, then dives into the target chip.",
+  "sequence": [
+   "f524: cable appears under the board",
+   "f526-529: travel down with blur",
+   "f530: mainboard arrives",
+   "f531-537: zoom-dive into RAM"
+  ],
+  "duration_s": 0.43,
+  "easing": "ease-in-out travel, ease-in dive (est.)",
+  "visual_requirements": "one tall continuous set (board, cable, board)",
+  "reproduction": "Remotion: single tall composition, translateY interpolated with easeInOut + blur proportional to velocity, then scale for the dive",
+  "measurements": {},
+  "basis": "measured"
+ }
+]

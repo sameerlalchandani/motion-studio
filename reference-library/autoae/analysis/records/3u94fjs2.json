@@ -1,0 +1,79 @@
+{
+  "code": "3u94fjs2",
+  "title": "Classic Dynamic Flowchart Glowing & Interactive Effect",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 11 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a one-to-four tree diagram that draws down from a title to four labelled nodes, with drifting gold particles",
+    "purpose": "show a topic broken into four parts",
+    "audience": "educational / creator explainers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "title top-centre; a vertical stem into a horizontal bar; four drops to four outlined pills along the bottom",
+    "palette_note": "black ground; violet title with blue halo; thin gold connector lines; violet-outlined pills; gold particle specks",
+    "lighting": "blue halo behind title; tiny glowing particles",
+    "depth": "flat-2d",
+    "texture": "floating particles",
+    "hierarchy": "title > four nodes > connectors"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans, semibold title, small labels (est.)",
+    "weights_scale": "title ~3% H; labels ~1.5% H",
+    "placement": "title top, labels in pills",
+    "line_breaks": "one line each",
+    "kinetic": ["blur-in"],
+    "readability": "medium; labels are small"
+  },
+  "motion": {
+    "summary": "The title glows up while the connector lines extend from the stem across the bar and down to four points. Labels fade in, then outlined pills draw around them; particles drift throughout.",
+    "techniques": ["path-draw-stroke", "particle-burst", "stagger-cascade"],
+    "easing": "line draws linear-ish; pill outlines ease-out (est.)",
+    "timing": "title brightens 0.1–0.4 s; lines 0–0.5 s; labels 0.5–0.8 s; pill outlines draw 1.5–2.3 s; particles continuous to 3.0 s (estimated from sheet)",
+    "principles": "overlap between line draws and label fades",
+    "relationships": "parent-to-children draw order (top-down)"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "single build with a calm tail"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "particles drift independently", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "topic title lit"},
+      {"t": 2.3, "role": "explanation", "what": "four parts boxed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer lines with trim paths, rounded-rect strokes with trim paths, CC Particle World or similar for specks",
+    "remotion_approach": "SVG tree; strokeDashoffset draws in top-down order; rect outlines drawn the same way; seeded random particles drifting",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Top-down tree draw: stem, bar, drops, then node outlines",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.0, "t_end": 2.3,
+      "what": "A topic title sprouts a stem that splits along a bar and drops to child nodes; labels appear, then outlines draw around each child.",
+      "why_it_works": "Drawing in hierarchy order explains the structure as it appears.",
+      "sequence": ["title lights", "stem + bar extend", "four drops", "labels fade in", "outlines trace around labels"],
+      "timing_easing": "~2.3 s total; outlines ~0.2 s stagger (est.)",
+      "requirements": "short node labels",
+      "suitable_for": "topic breakdowns, video structure, org charts",
+      "unsuitable_for": "deep multi-level trees",
+      "variations": "highlight one node next; branches draw left-to-right instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear structure, but labels are tiny and the particles/glow add noise more than meaning",
+  "notable": false
+}

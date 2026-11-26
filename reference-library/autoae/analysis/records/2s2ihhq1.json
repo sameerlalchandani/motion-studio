@@ -1,0 +1,87 @@
+{
+  "code": "2s2ihhq1",
+  "title": "Highlight 1 Main Case with 3 Supporting Examples",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one main media card that branches into three supporting cards, then collapses back and is re-tinted as a warning",
+    "purpose": "show a main case backed by examples, then flag it",
+    "audience": "explainer and commentary viewers",
+    "genre": ["educational-explainer", "social-creator"],
+    "use_case": ["process-steps", "stat-highlight", "list-reveal"],
+    "tone": ["dramatic-cinematic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "main card centred; branching state: main card lower-centre, three smaller cards in a row above, dashed connectors forming a tree",
+    "palette_note": "near-black ground with vignette; yellow dashed connectors; final state tints the card from neutral through peach to saturated red",
+    "lighting": "soft card shadow",
+    "depth": "flat-2d",
+    "texture": "motion blur on the collapse",
+    "hierarchy": "main card > three examples > connectors"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A main card shrinks and three smaller cards slide out from behind it, rising into a row above and linked by dashed lines like a tree. They then whip back behind the main card, which grows back to hero size and is flooded with a red tint.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "other:colour-tint-flag"],
+    "easing": "soft ease-out on the branch; fast ease-in on the collapse with blur (est.)",
+    "timing": "main card shrink 0.4–1.4 s; branch out 1.4–2.2 s; hold 2.2–3.2 s; collapse 3.3–3.7 s (flow peak ~3.4 s); regrow 3.7–4.4 s; red tint 4.6–5.3 s; hold to 6.0 s (est.)",
+    "principles": "follow-through: connectors stretch as cards rise; anticipation: main card shrinks before branching",
+    "relationships": "supporting cards are born from and return to the main card"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 3.3, "type": "element-carry-over", "duration": 0.4, "basis": "estimated", "note": "example cards collapse into the main card"}], "rhythm": "slow build, hold, one fast collapse, colour beat"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "main case"},
+      {"t": 2.0, "role": "proof", "what": "three supporting examples branch out"},
+      {"t": 5.2, "role": "emphasis", "what": "main case flagged in red"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage precomps with position/scale keyframes, dashed strokes linked by expressions, Tint/Fill effect keyed to red",
+    "remotion_approach": "cards as divs positioned from a tree layout; SVG dashed lines between card anchor points each frame; CSS mix-blend overlay div interpolating to red",
+    "assets_needed": "four clips or images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Main card spawns linked examples, then reabsorbs them",
+      "technique_tags": ["stagger-cascade", "path-draw-stroke", "element-carry-over"],
+      "t_start": 0.4, "t_end": 4.4,
+      "what": "A hero card shrinks, three smaller cards slide out from behind it into a row above with dashed links, then snap back behind it as it returns to full size.",
+      "why_it_works": "The tree says 'these examples come from this case' without words; reabsorbing them returns focus to the main item.",
+      "sequence": ["hero card scales down ~60%", "three cards emerge from behind and rise to a row", "dashed connectors join each to the hero", "hold", "cards whip back behind hero", "hero scales up"],
+      "timing_easing": "branch ~0.8 s ease-out; collapse ~0.4 s ease-in (est.)",
+      "requirements": "one hero item, 2–4 supporting items",
+      "suitable_for": "case studies with evidence, parent/child categories",
+      "unsuitable_for": "items needing labels (none here)",
+      "variations": "add captions to children; tree grows downward",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Flag a card by flooding it with a warning tint",
+      "technique_tags": ["other:colour-tint-flag"],
+      "t_start": 4.6, "t_end": 5.3,
+      "what": "The card's image is tinted through orange to saturated red over ~0.7 s.",
+      "why_it_works": "Colour alone recasts the same content as danger or failure.",
+      "sequence": ["neutral card", "warm tint rises", "full red duotone"],
+      "timing_easing": "~0.7 s ease-in-out (est.)",
+      "requirements": "a colour overlay",
+      "suitable_for": "scam/failure/warning beats",
+      "unsuitable_for": "positive messages (use green)",
+      "variations": "green for success; desaturate for 'old'",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful storytelling structure; plain execution and a slightly mushy collapse",
+  "notable": false
+}

@@ -1,0 +1,84 @@
+{
+  "code": "9r2fsmkp",
+  "title": "YouTube Comment Dislike Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.93 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a video-page mockup where the camera dives to a comment, a cursor clicks dislike, then pulls back",
+    "purpose": "highlight a viewer comment and a reaction to it",
+    "audience": "commentary and reaction creators",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["social-post", "testimonial-quote"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "video slot on top, info bar and comment beneath; camera reframes on the comment",
+    "palette_note": "pure black ground; dark-grey UI; blue/white striped placeholder for footage",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "slight blur on UI text (placeholder)",
+    "hierarchy": "footage > comment > reaction button"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans",
+    "weights_scale": "small UI text",
+    "placement": "inside mockup",
+    "line_breaks": "comment one line",
+    "kinetic": ["static"],
+    "readability": "medium after the push-in"
+  },
+  "motion": {
+    "summary": "The page drifts and scales up from a small view, the camera pushes and pans down to frame the comment, a cursor clicks the dislike button, then the camera pulls back to the full page. All movement steps on alternate frames.",
+    "techniques": ["cursor-click-sim", "device-mockup-scroll"],
+    "easing": "ease-in-out camera moves (est.)",
+    "timing": "settle 0–2.0 s; push to comment 2.4–3.3 s; click ~4.0–5.3 s; pull-out 7.0–9.3 s (estimated from strip)",
+    "principles": "anticipation: the cursor hovers before clicking",
+    "relationships": "whole mockup moves as one; cursor is in screen space"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.0, "type": "zoom-through", "duration": 0.6, "basis": "estimated", "note": "detected cut is a fast camera push, not a cut"}],
+    "rhythm": "push, hold for the click, pull out"
+  },
+  "camera_3d": {"moves": ["push-in", "pull-out", "pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "video-footage-frames", "browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "ending"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "video page shown"},
+      {"t": 4.6, "role": "emphasis", "what": "cursor clicks dislike on the comment"},
+      {"t": 9.3, "role": "ending", "what": "back to full page"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) null-driven 2D camera with scale/position keys, posterize time, cursor layer with click scale",
+    "remotion_approach": "wrap mockup in a div with transform from a keyframe track; quantise frame to 2s; cursor SVG with scale dip on click",
+    "assets_needed": "footage clip, comment text, avatar",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Dive to a UI detail, act on it, pull back",
+      "technique_tags": ["cursor-click-sim", "other:camera-dive-and-return"],
+      "t_start": 2.4, "t_end": 9.3,
+      "what": "A 2D camera pushes from the full UI into one small element, a cursor performs the action, then the camera returns to the full view.",
+      "why_it_works": "The out-in-out shape gives context, then focus, then context again, so the small action is noticed but still placed.",
+      "sequence": ["full view", "push + pan to the element (~2x)", "cursor hovers then clicks", "pull back to full view"],
+      "timing_easing": "~0.9 s push, ~2 s hold, ~2 s pull; ease-in-out; stepped on twos (est.)",
+      "requirements": "a UI mockup with one actionable element",
+      "suitable_for": "UI walkthroughs, reaction posts, tutorial callouts",
+      "unsuitable_for": "multi-step flows (use cuts instead)",
+      "variations": "add a ripple on the click; stay zoomed and cut",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful camera grammar; stepped motion reads choppy on UI and the mockup is plain",
+  "notable": false
+}

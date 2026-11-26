@@ -1,0 +1,80 @@
+{
+  "code": "2ouhzqg2",
+  "title": "Animated Character Text Point Showcase 5 Key Points",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cartoon robot with a screen face surrounded by floating pill-shaped labels, explored by a roving camera with shallow focus",
+    "purpose": "show several use cases or features as labels orbiting a mascot",
+    "audience": "creators and social marketers",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["playful", "techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; robot centred; 5 labels floating at different depths around head and torso; camera swings close to individual labels",
+    "palette_note": "black void, pale grey robot, sky-blue screen face, navy pill labels with light outline and white text, blue-white orb on a white arc",
+    "lighting": "soft flat shading, subtle gradient on the body",
+    "depth": "layered-2.5d",
+    "texture": "heavy depth-of-field blur on near and far layers",
+    "hierarchy": "label in focus > robot > other labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans (est.)",
+    "weights_scale": "labels ~5–9% W depending on camera distance",
+    "placement": "inside pill tags floating around the character",
+    "line_breaks": "two-word labels",
+    "kinetic": ["slide-in", "static"],
+    "readability": "medium; labels pass through focus quickly"
+  },
+  "motion": {
+    "summary": "The camera starts close on the robot, pulls back as labels slide into place around it, then dives in to hover past individual labels with strong focus blur before pulling back out. A glowing orb traces a white arc across the scene, as if linking the labels.",
+    "techniques": ["parallax-layers", "path-draw-stroke", "trail-motion-blur", "continuous-loop"],
+    "easing": "smooth ease-in-out on each camera leg; no hard stops (est.)",
+    "timing": "pull-back 0.1–1.5 s; dive toward labels 2.0–3.4 s (flow peak ~3.1 s, detector cuts at ~3.1 s are motion, not edits); second pass 3.8–4.8 s; back to wide ~5.2 s, which matches the opening layout (est.)",
+    "principles": "overlap: labels and the arc move at different speeds through each camera leg",
+    "relationships": "labels sit at varied Z so they shear past each other as the camera moves"
+  },
+  "editing": {"shot_count": 3, "transitions": [{"t": 3.1, "type": "none", "duration": 0.0, "basis": "estimated", "note": "scene-detector cuts are a fast camera move, not edits"}], "rhythm": "continuous fly-through in ~1.5 s legs"},
+  "camera_3d": {"moves": ["dolly-3d", "rack-focus", "pull-out"], "perspective": "2.5D layer stack in perspective", "parallax": "strong between labels at different depths", "lighting_materials": "flat-shaded cartoon"},
+  "graphics": ["illustration-character", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "loop"],
+    "beats": [
+      {"t": 1.5, "role": "setup", "what": "robot surrounded by labels"},
+      {"t": 2.4, "role": "explanation", "what": "camera visits individual labels"},
+      {"t": 5.2, "role": "loop", "what": "returns to the wide layout"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers at various Z, a camera with depth of field and keyed position/point of interest; stroke path with an orb on a motion path",
+    "remotion_approach": "CSS perspective container; each label translateZ; camera = container transform interpolated along keyframes; blur per layer = |z - focusZ| * k",
+    "assets_needed": "one character illustration",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Focus-pulling fly-through of floating labels",
+      "technique_tags": ["parallax-layers", "other:depth-of-field-blur"],
+      "t_start": 1.5, "t_end": 5.2,
+      "what": "Labels float at different depths around a central figure, and the camera glides between them so one label at a time is sharp while others blur.",
+      "why_it_works": "Depth of field acts like a spotlight, giving each point its moment without a list layout.",
+      "sequence": ["wide view of all labels", "camera dollies toward one label, others blur", "drifts to the next label", "pulls back to the wide view"],
+      "timing_easing": "~1.5 s legs, ease-in-out (est.)",
+      "requirements": "3–6 short labels; a central subject",
+      "suitable_for": "feature or benefit clouds, use-case roundups",
+      "unsuitable_for": "ordered steps; long text",
+      "variations": "labels orbit while the camera holds; focus pulls on the beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun depth idea but the blur is heavy, labels are hard to read in motion and the mascot art is basic",
+  "notable": false
+}

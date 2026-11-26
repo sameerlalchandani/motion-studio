@@ -1,0 +1,104 @@
+{
+  "code": "i3xoej6f",
+  "title": "Explosive Growth Animation Dynamic Line Chart Mockup",
+  "folder": "autoae-templates-06",
+  "variant_of": "n9nm8lg0",
+  "variant_note": "structurally different",
+  "sampling": "sheet 15 frames (0.10–7.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a jagged exponential growth line drawn from the origin while the camera pulls back to keep the curve in frame, then a grid and labels focus in",
+    "purpose": "dramatise rapid growth ('hockey stick')",
+    "audience": "business, startup and finance viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight", "hook-opener"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; starts tight on the bottom-left origin with dashed axes filling the frame; ends with a small square chart centred, title above",
+    "palette_note": "charcoal #141316 with vignette; white dashed axes; thin magenta noisy line; faint grey grid; magenta title",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "jittery noise on the line",
+    "hierarchy": "curve > axes > title > axis labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small sans (est.)",
+    "weights_scale": "title ~1.5% W; axis labels ~1% W",
+    "placement": "title above chart; axis labels along axes",
+    "line_breaks": "one line each",
+    "kinetic": ["blur-in"],
+    "readability": "low; everything ends up small"
+  },
+  "motion": {
+    "summary": "It opens tight on the origin with only dashed axes. A noisy line creeps along the bottom, then bends upward faster and faster while the camera pulls back to keep the tip in view, so the curve seems to explode out of the frame. Once it has peaked, a grid, title and axis labels rack into focus.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur"],
+    "easing": "line drawn at steady rate along x while the y rise accelerates; pull-out eases in then out (est.)",
+    "timing": "slow crawl 0.3–1.5 s; acceleration and pull-out 1.5–3.5 s (single flow hump peaking ~2.8 s); grid and labels blur in 3.6–4.5 s; hold 4.13–7.5 s (measured hold)",
+    "principles": "anticipation: the flat early stretch makes the late climb dramatic",
+    "relationships": "camera zoom is driven by the curve's tip height"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.6, "type": "blur-transition", "duration": 0.9, "basis": "estimated", "note": "grid and labels rack-focus in around the finished curve"}],
+    "rhythm": "slow, then sudden, then calm"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "rack-focus"],
+    "perspective": "orthographic 2D with a virtual camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "proof"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "flat, slow start"},
+      {"t": 2.8, "role": "reveal", "what": "curve shoots up as camera pulls back"},
+      {"t": 4.5, "role": "proof", "what": "grid and labels frame the result"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path stroke on a noisy exponential path; parent null scaled down over time; grid and text with blur keyframes",
+    "remotion_approach": "SVG path of an exponential with noise; dashoffset progress; world scale = clamp(viewportH / tipHeight); grid filter blur interpolates from 8px to 0",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera pulls back to keep up with an exploding curve",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 0.3, "t_end": 3.5,
+      "what": "The view starts close on a chart origin and the line crawls; as it turns upward the camera zooms out, as if it can barely keep the tip in frame.",
+      "why_it_works": "The zoom makes growth feel physically too big for the frame, which sells 'explosive' far better than a static chart.",
+      "sequence": ["tight on origin, flat line crawls", "line bends up", "camera eases back as the tip rises", "settle with the full curve small and centred"],
+      "timing_easing": "~3 s total; zoom tied to tip height (est.)",
+      "requirements": "a curve with a flat start and steep end",
+      "suitable_for": "growth stories, viral numbers, compounding",
+      "unsuitable_for": "flat or declining data",
+      "variations": "camera fails to keep up and the line exits frame; counter rides the tip",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Context grid racks into focus after the line",
+      "technique_tags": ["blur-in"],
+      "t_start": 3.6, "t_end": 4.5,
+      "what": "Only after the curve has made its point do the grid, title and axis labels blur into focus around it.",
+      "why_it_works": "Shape first, detail second: the emotional read lands before the analytical one.",
+      "sequence": ["curve complete", "grid fades in heavily blurred", "blur resolves", "title and axis labels sharpen"],
+      "timing_easing": "~0.9 s ease-out (est.)",
+      "requirements": "a chart whose shape tells the story",
+      "suitable_for": "any chart reveal",
+      "unsuitable_for": "precise reading during the animation",
+      "variations": "annotations focus in one by one",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good idea (zoom sells scale) and tasteful noisy line; final chart is too small and the magenta line thin",
+  "notable": false
+}

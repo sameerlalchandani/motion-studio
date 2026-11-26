@@ -1,0 +1,65 @@
+{
+  "code": "hpehl8h0",
+  "title": "Sliding Transition with 3-Image Showcase",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 11 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame footage wiped away to reveal three colourful portrait poster cards in a row",
+    "purpose": "show three items/clips side by side",
+    "audience": "creator and social viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["list-reveal", "comparison", "section-transition"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "three portrait cards evenly spaced across ~70% W, centred",
+    "palette_note": "grey grid ground with dust; cards in mustard, magenta and teal (placeholder posters); striped wipe edge",
+    "lighting": "soft card shadows",
+    "depth": "flat-2d",
+    "texture": "grid, dust",
+    "hierarchy": "three equal cards"
+  },
+  "typography": {"present": false, "faces": "n/a (text belongs to the placeholder cards)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The full-frame clip blurs, then a striped band sweeps down and wipes it away to a grid backdrop. Three cards pop up from below in staggered order, wobbling upright, on twos.",
+    "techniques": ["reveal-by-shape-wipe", "stagger-cascade", "elastic-bounce", "other:stop-motion-stepping"],
+    "easing": "wipe ease-in; card pops with overshoot, stepped (est.)",
+    "timing": "blur 0.1–0.5 s; wipe 0.8–1.0 s; cards 0.9–1.7 s (centre first, then sides); holds 1.7–2.27 and 2.3–3.03 s (measured)",
+    "principles": "overshoot on card landings; overlap between wipe and first card",
+    "relationships": "centre card leads, side cards follow symmetrically"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.8, "type": "mask-wipe", "duration": 0.25, "basis": "estimated", "note": "striped band wipes footage away; detector logs false cuts"}], "rhythm": "blur, wipe, pop-pop-pop, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 0.3, "role": "setup", "what": "footage blurs"}, {"t": 1.4, "role": "reveal", "what": "three cards in a row"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) blur on base footage, shape-layer band wipe with track matte, cards with bounce expressions, Posterize Time",
+    "remotion_approach": "Video with blur filter; clip-path inset animating from top; three cards with spring translateY + rotate, delays [0, 4, 4] frames; quantise frame",
+    "assets_needed": "one background clip, three card images",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Centre-first triptych pop after a band wipe",
+      "technique_tags": ["reveal-by-shape-wipe", "stagger-cascade", "elastic-bounce"],
+      "t_start": 0.8, "t_end": 1.7,
+      "what": "A patterned band wipes the old scene away, and three portrait cards pop up in a row, the middle one first and the outer two together just after.",
+      "why_it_works": "Centre-first then symmetric sides makes the trio feel balanced and quick to parse.",
+      "sequence": ["old scene blurs", "band wipes top to bottom", "centre card pops", "left and right cards pop together", "all wobble to rest"],
+      "timing_easing": "~0.9 s; bouncy on twos (est.)",
+      "requirements": "three portrait media",
+      "suitable_for": "three options, top-3, product variants",
+      "unsuitable_for": "landscape media",
+      "variations": "cards flip to reveal backs; outer cards tilt outward",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "punchy and readable; clip-art styling and dusty grid",
+  "notable": false
+}

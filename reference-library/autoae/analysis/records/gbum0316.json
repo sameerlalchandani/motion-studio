@@ -1,0 +1,135 @@
+{
+  "code": "gbum0316",
+  "title": "Purple Google Search Mockup Animation",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a multicoloured search-engine wordmark builds letter by letter with bouncy drops, then a search field appears below and a question types into it",
+    "purpose": "hook that frames a topic as a search query",
+    "audience": "creators and explainer viewers",
+    "genre": [
+      "social-creator",
+      "ui-ux-walkthrough"
+    ],
+    "use_case": [
+      "hook-opener",
+      "title-card"
+    ],
+    "tone": [
+      "playful",
+      "techy-futuristic"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; wordmark centred upper-middle (~35% W), search field below (~40% W)",
+    "palette_note": "near-black ground with a faint dark-red grid and heavy vignette; wordmark in four brand primaries (sample content); thin grey search field with small grey text",
+    "lighting": "vignette only",
+    "depth": "flat-2d",
+    "texture": "grid lines",
+    "hierarchy": "wordmark > query"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans wordmark (sample brand); small regular sans query (est.)",
+    "weights_scale": "wordmark ~9% W; query ~1% W (too small)",
+    "placement": "centred stack",
+    "line_breaks": "one-line query",
+    "kinetic": [
+      "letter-stagger",
+      "typewriter"
+    ],
+    "readability": "wordmark high; query low"
+  },
+  "motion": {
+    "summary": "Letters fly in individually from different edges, bouncing and squashing as they land into the wordmark, with the layout drifting as it completes. A search field fades up below, the question types in, and the whole group gently floats for the remainder.",
+    "techniques": [
+      "stagger-cascade",
+      "elastic-bounce",
+      "squash-stretch",
+      "continuous-loop"
+    ],
+    "easing": "elastic overshoot on each letter landing; slow float afterwards (est.)",
+    "timing": "letters 0.6–2.5 s (dense flow spikes); search field ~3.0 s; query types 3.2–4.2 s; float/drift 4.2–10.0 s (est. from sheet; no measured holds, low continuous motion)",
+    "principles": "squash/stretch and overshoot on letters; overlap between letter arrivals",
+    "relationships": "letters arrive from scattered directions to one baseline"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "bouncy 2 s build, typing beat, long floating hold"
+  },
+  "camera_3d": {
+    "moves": [
+      "static"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "search-bar",
+    "logo",
+    "grid-background"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "hook",
+      "setup"
+    ],
+    "beats": [
+      {
+        "t": 0.8,
+        "role": "hook",
+        "what": "letters bounce in"
+      },
+      {
+        "t": 3.2,
+        "role": "setup",
+        "what": "question types into search"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) per-letter layers with position/scale keys and bounce expressions; typewriter text in a rounded rectangle",
+    "remotion_approach": "map letters to spans with spring() from random offsets, staggered; scaleY squash on landing; query substring by frame",
+    "assets_needed": "wordmark letters (use an original brand)",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Bouncing letter build into a search-prompt hook",
+      "technique_tags": [
+        "letter-stagger",
+        "elastic-bounce",
+        "typewriter"
+      ],
+      "t_start": 0.6,
+      "t_end": 4.2,
+      "what": "A short wordmark assembles from letters that drop and bounce in from different edges, then a search field appears and the viewer's question types into it.",
+      "why_it_works": "The search prompt mirrors what the audience is wondering, so the hook reads as their own question.",
+      "sequence": [
+        "letters arrive one by one with bounce",
+        "word settles",
+        "search field fades in",
+        "question types"
+      ],
+      "timing_easing": "~0.25 s between letters, elastic settle; typing ~1 s (est.)",
+      "requirements": "short wordmark (own brand), one question",
+      "suitable_for": "hooks, 'people are asking' intros, FAQ videos",
+      "unsuitable_for": "using real third-party branding in published work",
+      "variations": "autocomplete suggestions drop below; cursor clicks search",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "lively letter physics but relies on borrowed branding, the query text is unreadably small and the dark-red grid is murky",
+  "notable": false
+}

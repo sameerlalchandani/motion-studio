@@ -1,0 +1,108 @@
+{
+  "code": "99fwv53b",
+  "title": "0X100x Style 3-Step Strategic Risk Management",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dotted globe, a crowd of faceless avatars, then a wavy line led by a glowing dot that writes three strategy steps",
+    "purpose": "explain a three-step defensive investing plan after a world/people setup",
+    "audience": "finance creators and their followers",
+    "genre": ["business-finance", "educational-explainer"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["calm", "minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; globe centred upper third with floor reflection; avatars cluster below; later a single line crosses mid-frame with step text under each segment",
+    "palette_note": "black ground, grey-white dotted globe and chrome-like avatars, one mint-green accent on the avatars' eyes, the leading dot and step text",
+    "lighting": "soft rim light on avatar spheres, reflection under the globe",
+    "depth": "layered-2.5d",
+    "texture": "dot-matrix globe",
+    "hierarchy": "leading dot + step text > line path > globe/avatars"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans (Poppins-like), light weight (est.)",
+    "weights_scale": "two-line step labels, first line ~5% W, second line larger ~7% W",
+    "placement": "under the line, beside the leading dot",
+    "line_breaks": "2 lines per step, verb then object",
+    "kinetic": ["letter-stagger", "blur-in"],
+    "readability": "medium-high; each step holds ~1.5 s before the camera moves on"
+  },
+  "motion": {
+    "summary": "A static dotted globe is joined by avatars that rise up from below. The scene then slides left and a white line drawn by a glowing green dot snakes across the frame, revealing one step label at each crest or trough while the camera follows the dot.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "stagger-cascade", "trail-motion-blur"],
+    "easing": "ease-in-out on the camera tracks between steps; avatars rise with soft ease-out (est.)",
+    "timing": "globe hold 0.4–2.0 s (measured hold); avatars rise ~2.1–3.5 s (flow peak ~2.3 s); scene slide ~4.0–4.4 s; step 1 ~4.9–5.6 s, step 2 ~6.3–7.0 s, step 3 ~7.7–8.4 s; final hold 8.43–9.2 s then fade (measured holds, rest estimated)",
+    "principles": "overlap: the next label starts as the camera is still leaving the previous one; motion-blur on letters during pans",
+    "relationships": "camera locked to the leading dot horizontally; text trails behind the dot"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.0, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "globe slides off left as the line begins"},
+      {"t": 10.3, "type": "dissolve-crossfade", "duration": 0.3, "basis": "estimated", "note": "fade to black"}
+    ],
+    "rhythm": "slow setup, then three evenly spaced ~1.4 s beats along the line"
+  },
+  "camera_3d": {
+    "moves": ["pan", "follow"],
+    "perspective": "flat 2D with faux-3D globe",
+    "parallax": "none",
+    "lighting_materials": "glossy grey spheres for avatars"
+  },
+  "graphics": ["map", "illustration-character", "timeline"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "problem", "explanation"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "world in view"},
+      {"t": 2.3, "role": "problem", "what": "crowd of anxious investors rises"},
+      {"t": 4.9, "role": "explanation", "what": "step 1 on the line"},
+      {"t": 7.7, "role": "explanation", "what": "step 3 lands, hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path stroke with a null-driven dot on the path end, camera parented to the dot x, text animators with blur and per-character opacity",
+    "remotion_approach": "SVG path with strokeDashoffset driven by frame; getPointAtLength for the dot; translateX of the scene group to follow; per-letter opacity+blur stagger",
+    "assets_needed": "dotted globe render, avatar sprite",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Leading dot draws a wave path with a step at each bend",
+      "technique_tags": ["path-draw-stroke", "follow-through-overlap"],
+      "t_start": 4.2, "t_end": 9.2,
+      "what": "A glowing dot draws a smooth wave across the frame; the camera follows it, and each crest or trough gets a short two-line step label. Earlier labels slide off as the path continues.",
+      "why_it_works": "One continuous line ties the steps into a journey and the dot gives the eye a single target, so the list never feels like separate slides.",
+      "sequence": ["dot enters drawing a stroke", "step label letter-staggers in below the bend", "camera tracks with the dot to the next bend", "repeat; final step holds"],
+      "timing_easing": "~1.4 s per step, ease-in-out tracking (est.)",
+      "requirements": "one SVG path, a dot, 3–5 short labels",
+      "suitable_for": "process steps, roadmaps, plans, timelines",
+      "unsuitable_for": "dense copy; non-sequential lists",
+      "variations": "line becomes a price chart; nodes drop pins; vertical path for portrait scroll",
+      "basis": "estimated"
+    },
+    {
+      "family": "OBJ",
+      "name": "Faceless avatar crowd rises behind a hero object",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 2.0, "t_end": 3.5,
+      "what": "Simple sphere-head avatars with tiny accent eyes rise from below in a loose cluster in front of the globe.",
+      "why_it_works": "Introduces 'people' with no faces or stock photos, keeping the abstract dark style consistent.",
+      "sequence": ["first avatars rise from bottom edge", "others follow staggered", "cluster settles overlapping the hero"],
+      "timing_easing": "~1.2 s total, ~0.15 s stagger, ease-out (est.)",
+      "requirements": "one reusable avatar shape",
+      "suitable_for": "audience, users, investors, community",
+      "unsuitable_for": "personal stories",
+      "variations": "avatars change eye colour to show sentiment",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained single-accent palette and a good journey line; avatars and globe feel stock, long static opening",
+  "notable": false
+}

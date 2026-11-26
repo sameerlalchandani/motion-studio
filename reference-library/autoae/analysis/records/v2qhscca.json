@@ -1,0 +1,71 @@
+{
+  "code": "v2qhscca",
+  "title": "Dynamic Mobile Video Overlay",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a phone playing a vertical clip, its progress bar filling through colours, then pulling back as action icons slide in beside it",
+    "purpose": "frame a vertical clip as a short-form post",
+    "audience": "short-form creators, editors",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["social-post", "feature-showcase"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "phone centred, cropped top while close; full phone + icon column at the end",
+    "palette_note": "charcoal ground with faint radial rings; magenta placeholder; progress bar red → yellow → green → magenta; light-grey icons",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "clip > progress bar > icons"
+  },
+  "typography": {"present": false, "faces": "n/a (UI icon labels only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The camera pushes in on the phone as the clip plays; a progress bar at the bottom fills and shifts colour as it goes. Near the end the camera pulls back and a column of like/comment/share icons slides in beside the phone.",
+    "techniques": ["ease-out-entrance", "device-mockup-scroll"],
+    "easing": "ease-out push; smooth pull back (est.)",
+    "timing": "push 0.0–0.6 s (flow peak ~0.3 s); bar fill 0.8–3.6 s; pull back + icons 3.7–4.4 s (peak ~4.2 s) (from strip)",
+    "principles": "none strong",
+    "relationships": "progress bar colour tracks playback progress"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "push, long fill, pull"},
+  "camera_3d": {"moves": ["push-in", "pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["phone-mockup", "video-footage-frames", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "ending"],
+    "beats": [
+      {"t": 0.57, "role": "setup", "what": "close on clip"},
+      {"t": 4.13, "role": "ending", "what": "phone + actions"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) phone mockup precomp, progress bar scaleX with colour gradient keys, 2D camera null",
+    "remotion_approach": "phone frame with Video inside; bar width = frame/duration; colour via interpolateColors; container scale",
+    "assets_needed": "phone frame PNG, vertical clip, icons",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Progress bar that changes colour as it fills",
+      "technique_tags": ["other:progress-colour-shift"],
+      "t_start": 0.8, "t_end": 3.6,
+      "what": "A thin playback bar under a clip fills left to right while its colour moves through a warm-to-cool ramp.",
+      "why_it_works": "Gives a static device frame a sense of time and progress; the colour change adds energy.",
+      "sequence": ["bar empty", "fills red", "passes yellow", "green", "ends in accent colour"],
+      "timing_easing": "linear fill over clip length (est.)",
+      "requirements": "a clip inside a device frame",
+      "suitable_for": "short-form post mockups, countdowns",
+      "unsuitable_for": "calm brand pieces",
+      "variations": "bar pulses on beats; segmented story bars",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "very thin idea; mockup and icons are small and generic",
+  "notable": false
+}

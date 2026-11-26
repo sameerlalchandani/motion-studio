@@ -1,0 +1,80 @@
+{
+  "code": "d54k5cth",
+  "title": "Dynamic Video Preview with Multi-Screen Footage Integration",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–16.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a footage card with an equation-style caption, then the text scrambles away and a pull-back reveals the card as one screen in a grid of six",
+    "purpose": "present one clip, then show it among many (multi-project or multi-screen context)",
+    "audience": "editors, agencies, creators",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "comparison"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card left + two caption lines right; later a 3x2 grid with the hero card top-centre",
+    "palette_note": "very dark olive-green ground with a green top glow and dust specks; lime striped placeholder; muted olive, rust and teal grid tiles, mostly blurred",
+    "lighting": "soft green top glow; depth blur on grid tiles",
+    "depth": "layered-2.5d",
+    "texture": "dust specks, blur",
+    "hierarchy": "hero card > caption > grid"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed caps sans for line 1; light sans + bold '=word' payoff (est.)",
+    "weights_scale": "~2.5% H; payoff word ~4% H",
+    "placement": "right of card",
+    "line_breaks": "2 lines, second ends in '= payoff'",
+    "kinetic": ["typewriter", "scramble-decode"],
+    "readability": "medium; small and low contrast"
+  },
+  "motion": {
+    "summary": "A card drops in, slides left, and two caption lines type in, ending on a bold '= payoff' word. The text then scrambles away, and the camera pulls back so the card becomes one tile among six, the others soft-focused, and the grid drifts slowly for the remaining 8 s.",
+    "techniques": ["ease-out-entrance", "stagger-cascade"],
+    "easing": "ease-out entries; fast pull-back (est.)",
+    "timing": "card 0.4–2.2 s; lines 3.0–6.8 s; scramble-out 7.9–8.2 s; pull-back 8.2–9.0 s (flow peak ~8.5 s); drift 9.0–17.0 s (from sheet + strip)",
+    "principles": "none strong",
+    "relationships": "hero card stays sharp while new tiles appear around it out of focus"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 8.2, "type": "other:pull-back-reveal", "duration": 0.8, "basis": "estimated"}], "rhythm": "slow, very long tail"},
+  "camera_3d": {"moves": ["pull-out", "rack-focus"], "perspective": "flat 2D with depth blur", "parallax": "slight drift between tiles (est.)", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff", "reveal"],
+    "beats": [
+      {"t": 3.37, "role": "setup", "what": "caption line 1"},
+      {"t": 6.77, "role": "payoff", "what": "'= payoff' word"},
+      {"t": 9.03, "role": "reveal", "what": "grid of six"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D camera pull-back, depth blur on non-hero tiles, text type-on + random character exit",
+    "remotion_approach": "scene scale from 1.8 to 1 with spring; tiles with CSS blur except the hero; caption via char slice",
+    "assets_needed": "six clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Pull back to show the hero is one of many, others kept soft",
+      "technique_tags": ["other:pull-back-reveal", "rack-focus"],
+      "t_start": 7.9, "t_end": 9.0,
+      "what": "After focusing on one item with captions, the camera pulls back to a grid of similar items; only the hero stays sharp.",
+      "why_it_works": "Shows scale or context without losing the hero; selective blur keeps the eye on it.",
+      "sequence": ["captions clear", "camera pulls back ~2x", "grid tiles appear around hero, blurred", "slow drift hold"],
+      "timing_easing": "~0.8 s pull, ease-out (est.)",
+      "requirements": "one hero item and several siblings",
+      "suitable_for": "portfolio context, multi-screen setups, 'one of many' stories",
+      "unsuitable_for": "items of equal importance",
+      "variations": "siblings sharpen one by one; reverse (grid to hero)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "moody palette and selective blur are decent; tiny type and an 8 s drift tail",
+  "notable": false
+}

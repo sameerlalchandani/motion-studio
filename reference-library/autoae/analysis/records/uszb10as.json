@@ -1,0 +1,80 @@
+{
+  "code": "uszb10as",
+  "title": "Elegant Glow Text with Light Streak Animation",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one-line title lit letter by letter by a travelling spark, then held with a gentle flicker",
+    "purpose": "warm glowing title card or name reveal",
+    "audience": "event, celebration and social intros",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "intro"],
+    "tone": ["dramatic-cinematic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred line; a small glowing orb parks just right of and below the text",
+    "palette_note": "warm brown-black ground with a soft centre lift; amber-to-orange type with orange glow; orb is a hot yellow point",
+    "lighting": "type and orb are the light sources; soft vignette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title line > orb accent"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold grotesk, title case (est.)",
+    "weights_scale": "one bold weight, ~8% W cap height",
+    "placement": "centred",
+    "line_breaks": "one line, three words",
+    "kinetic": ["letter-stagger", "blur-in"],
+    "readability": "high after ~1.3 s; holds 6+ s"
+  },
+  "motion": {
+    "summary": "A spark sweeps left to right and each letter it passes ignites from dim to full glow. The spark comes to rest beside the text and the letters flicker individually during the hold like a neon sign.",
+    "techniques": ["light-sweep", "glow-pulse", "stagger-cascade"],
+    "easing": "linear sweep; quick glow ramps per letter (est.)",
+    "timing": "word reveal 0.0–1.3 s; glow bloom peaks ~1.4–1.6 s; long hold 1.4–8.0 s (measured hold) with random letter flickers ~6.0–7.5 s (strip blips)",
+    "principles": "overlap: letters keep brightening as the next ones light",
+    "relationships": "the spark leads, letters follow its x position"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "short build, very long hold with micro-flicker"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 0.1, "role": "reveal", "what": "first word lights"}, {"t": 1.3, "role": "reveal", "what": "full title glowing"}, {"t": 6.4, "role": "ending", "what": "flicker during hold"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator with range selector driving opacity/glow, a light particle on a position path, wiggly opacity for the flicker",
+    "remotion_approach": "per-letter spans whose glow interpolates against a moving spark x; seeded random() flicker after a delay; radial-gradient orb",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Spark-led letter ignition with neon flicker hold",
+      "technique_tags": ["light-sweep", "letter-stagger", "glow-pulse"],
+      "t_start": 0.0, "t_end": 7.5,
+      "what": "A point of light travels along the baseline and each letter switches on as it passes. Once the line is lit, single letters drop out for a frame or two at random.",
+      "why_it_works": "The light gives the reveal a physical cause, and the later flicker keeps a long hold alive without moving anything.",
+      "sequence": ["spark enters left", "letters ignite dim then full glow in its wake", "spark settles beside the line", "occasional single-letter flicker"],
+      "timing_easing": "~1.3 s reveal, linear spark; flicker events 1–3 frames (est.)",
+      "requirements": "one short line, glow effect",
+      "suitable_for": "event titles, names, warm intros",
+      "unsuitable_for": "corporate clean looks, multi-line copy",
+      "variations": "spark traces an underline; flicker on a beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the spark-driven reveal is a nice causal idea; type and orange glow are stock",
+  "notable": false
+}

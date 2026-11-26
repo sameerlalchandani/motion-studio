@@ -1,0 +1,73 @@
+{
+  "code": "d8sh3e2m",
+  "title": "V-Shape Line Chart into Logo Reveal 2 Data Callouts",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single line draws down to a 10K marker and up past a 12K marker between two dashed guides, with captions swapping, then a logo badge spins in on grey and a condensed claim builds beside it",
+    "purpose": "milestone announcement (user growth) ending on the brand",
+    "audience": "startup and SaaS audiences",
+    "genre": ["data-viz-infographic", "logo-brand-ident"],
+    "use_case": ["stat-highlight", "chart-story", "logo-reveal"],
+    "tone": ["minimal-editorial", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; caption top-centre, chart in the upper-middle with two horizontal dashed guides; end card: badge left, two-line claim right, centred",
+    "palette_note": "black ground, white line, blue dashed guide and label for the low value, orange guide and label for the high value; end card light grey with black condensed caps and violet logo",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "caption > value pills > line; end: logo + claim"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans for captions; condensed bold caps (Bebas-like) for the claim (est.)",
+    "weights_scale": "caption ~3% W; claim ~7% W caps with mixed sizes",
+    "placement": "caption top; claim right of badge",
+    "line_breaks": "caption split into two beats; claim 2 lines",
+    "kinetic": ["swap-replace", "kinetic-stack", "slide-in"],
+    "readability": "medium; captions small but held"
+  },
+  "motion": {
+    "summary": "A line slides in from the left and dips to touch the lower dashed guide, where a '10K' pill pops; the caption swaps from the number to 'joined'. The line then climbs to the upper guide and a '12K' pill appears as the caption changes, before a cut to a logo badge that flips in on its axis, slides left and makes room for a claim that stacks word by word.",
+    "techniques": ["path-draw-stroke", "card-flip", "ease-out-entrance"],
+    "easing": "line draws with ease-out into each value; badge flip and slide ease-in-out (est.)",
+    "timing": "first segment 0.6–1.2 s, hold 1.33–2.17 s (measured); second segment 2.2–3.0 s; 12K caption 3.2 s; cut 3.967 s (measured); badge flip 4.1–4.6 s; slide + claim 4.9–6.1 s",
+    "principles": "staging: guides appear first so the line has targets; anticipation of the V's upswing",
+    "relationships": "caption beats sync to line milestones"
+  },
+  "editing": {"shot_count": 2, "transitions": [{"t": 3.967, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "black chart to grey logo card"}], "rhythm": "two even data beats, quick cut to brand"},
+  "camera_3d": {"moves": ["pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["line-chart", "counter-number", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "proof", "payoff", "ending"], "beats": [{"t": 1.2, "role": "setup", "what": "10K milestone"}, {"t": 3.23, "role": "proof", "what": "12K and counting"}, {"t": 6.07, "role": "ending", "what": "logo + claim"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with Trim Paths and keyed vertex, dashed strokes, text layers swapped on markers, 3D-rotated logo layer",
+    "remotion_approach": "SVG polyline with dashoffset; value pills positioned at vertices with spring scale; caption keyed by frame ranges; logo rotateY flip then translateX",
+    "assets_needed": "logo, two values",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Line touches target guides with caption beats",
+      "technique_tags": ["path-draw-stroke", "swap-replace"],
+      "t_start": 0.6, "t_end": 3.6,
+      "what": "Two dashed horizontal guides mark values; a single line draws to touch each one in turn, a value pill pops at each touch and the caption above changes with it.",
+      "why_it_works": "Guides set up expectation, so each touch reads as a milestone hit; the caption narrates without a chart legend.",
+      "sequence": ["dashed guides appear", "line draws to first guide", "value pill + caption", "line climbs to second guide", "second pill + caption"],
+      "timing_easing": "~0.6–0.8 s per segment, ease-out (est.)",
+      "requirements": "2–3 milestone values",
+      "suitable_for": "user growth, revenue milestones, records",
+      "unsuitable_for": "noisy real time-series",
+      "variations": "guides in brand colours; line continues off-frame to imply 'and counting'",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear and minimal data storytelling; abrupt cut to a plainer end card",
+  "notable": false
+}

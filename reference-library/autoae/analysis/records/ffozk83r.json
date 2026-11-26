@@ -1,0 +1,90 @@
+{
+  "code": "ffozk83r",
+  "title": "Dynamic Explosion Footage Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.90 s) + motion strip + 1 strip 2.8–3.8 s @15fps (16 frames)",
+  "content": {
+    "subject": "a footage card drops in, the camera swings close across it, then the card falls back, blurs and dissolves into dark noise",
+    "purpose": "dramatic single-clip reveal with a destructive exit",
+    "audience": "editors, creators",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["section-transition", "feature-showcase"],
+    "tone": ["dramatic-cinematic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one card filling most of the frame, cropped by the camera in close-ups",
+    "palette_note": "black void; violet placeholder card with white serif text; ends in dark purple noise",
+    "lighting": "flat",
+    "depth": "true-3d",
+    "texture": "noise grain in the dissolve",
+    "hierarchy": "card only"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a (placeholder text inside footage)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The card drops from the top, then a rolling 3D camera pushes in and sweeps across its surface. The card then tips back, blurs heavily, and breaks into a field of noisy purple that sinks into black.",
+    "techniques": ["trail-motion-blur", "particle-burst", "ease-out-entrance"],
+    "easing": "camera sweeps ease-in-out; dissolve accelerates then fades (measured from strip)",
+    "timing": "card drops 0.3–0.8 s (cut 0.67 s); push and sweep 1.2–2.7 s (cut 1.67 s); tip back 2.9–3.0 s; blur-to-noise 3.0–3.4 s; fade to near black 3.4–3.8 s (measured); dark hold 3.7–4.93 s",
+    "principles": "anticipation: the card tips back before disintegrating",
+    "relationships": "camera and card move in opposite rotations during the sweep"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 3.0, "type": "other:noise-disintegrate", "duration": 0.8, "basis": "measured", "note": "card blurs, turns to grain and fades to black"}
+    ],
+    "rhythm": "drop, two camera beats, a disintegration and a dark tail"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "dutch-roll", "pull-out"],
+    "perspective": "3D camera on a single plane",
+    "parallax": "none (single layer)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [
+      {"t": 0.8, "role": "reveal", "what": "card lands"},
+      {"t": 3.2, "role": "ending", "what": "card disintegrates"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D footage layer with camera; exit via CC Particle World / Shatter or fractal-noise displacement plus fast blur",
+    "remotion_approach": "card with CSS 3D rotate; exit = increasing blur + SVG turbulence displacement + opacity to 0",
+    "assets_needed": "one clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Tip back, blur and crumble to grain",
+      "technique_tags": ["trail-motion-blur", "particle-burst", "other:noise-disintegrate"],
+      "t_start": 2.9, "t_end": 3.8,
+      "what": "A card tilts away from camera, smears into heavy blur, and its surface becomes coarse noise that thins into darkness.",
+      "why_it_works": "Losing focus and form in under a second reads as destruction without needing particle sims.",
+      "sequence": ["card tilts back ~15°", "heavy blur ramps on", "surface turns to grain", "grain fades to black"],
+      "timing_easing": "~0.9 s total, accelerating blur then linear fade (measured)",
+      "requirements": "one card or panel",
+      "suitable_for": "scene exits, 'gone', deleted content",
+      "unsuitable_for": "calm brand pieces",
+      "variations": "grain blows sideways; reverse to assemble a card from noise",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the exit has some texture but the 'explosion' is underwhelming and the clip ends on a dead dark tail",
+  "notable": false
+}

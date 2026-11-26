@@ -1,0 +1,91 @@
+{
+  "code": "ctzdekek",
+  "title": "AutoAE SaaS Launch S3 Pt.4 · Ranking List",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 11 frames (0.10–3.90 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a tagline, then a dark card with a labelled list of categories whose progress bars fill while the card swings in 3D beside a footage thumbnail",
+    "purpose": "show a personalised mix/ranking in a SaaS launch",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough", "data-viz-infographic"],
+    "use_case": ["feature-showcase", "app-demo"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred tagline; then a wide card centred, list left and thumbnail right",
+    "palette_note": "violet-to-indigo ground with an orange glow lower right; deep maroon translucent card; orange bars and thumbnail; white labels",
+    "lighting": "soft orange bloom behind the card",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "bars > labels > thumbnail"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (est.)",
+    "weights_scale": "tagline ~1.5% W; list labels ~1.5–2% W",
+    "placement": "centred tagline; list left-aligned",
+    "line_breaks": "one label per row",
+    "kinetic": ["blur-in", "word-by-word"],
+    "readability": "medium"
+  },
+  "motion": {
+    "summary": "A tagline blurs in, then the card arrives out of a heavy defocus. Rows appear down the list and each bar fills to a different length while the card tilts and swings toward camera, before the whole thing blurs away to the next part.",
+    "techniques": ["stagger-cascade", "card-flip", "ease-out-entrance"],
+    "easing": "ease-in-out swings; bars ease-out (est.)",
+    "timing": "tagline 0.3–0.9 s, hold 0.53–1.1 s (measured); cut 1.37 s (measured); focus-in 1.4–1.8 s; rows + bars 1.8–2.7 s; card swings 2.0–3.4 s (flow rises from ~2.0 s, peak ~3.2 s); blur-out 3.6–3.9 s",
+    "principles": "overlap: bars fill while the card is still rotating",
+    "relationships": "bars fill top to bottom in sequence"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.37, "type": "blur-transition", "duration": 0.4, "basis": "estimated", "note": "cut into a defocused card that sharpens"},
+      {"t": 3.6, "type": "blur-transition", "duration": 0.3, "basis": "estimated", "note": "card blurs out"}
+    ],
+    "rhythm": "short and punchy; one UI beat"
+  },
+  "camera_3d": {
+    "moves": ["rack-focus", "orbit"],
+    "perspective": "card in perspective 3D",
+    "parallax": "none",
+    "lighting_materials": "translucent maroon glass card"
+  },
+  "graphics": ["ui-cards", "bar-chart", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "tagline"},
+      {"t": 2.6, "role": "explanation", "what": "list with bars filled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card pre-comp with rotation keyframes, staggered bar width keyframes, camera blur",
+    "remotion_approach": "card div with rotateY/rotateX interpolation; rows map with delay; bar width interpolate to target; CSS blur in/out",
+    "assets_needed": "thumbnail",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Swinging glass card with staggered bar fills",
+      "technique_tags": ["card-flip", "stagger-cascade"],
+      "t_start": 1.4, "t_end": 3.6,
+      "what": "A translucent card focuses in, then sways in 3D while its list rows appear and each progress bar fills to its own length in sequence.",
+      "why_it_works": "The sway adds life to a static list, and staggered fills let the viewer register the ranking order.",
+      "sequence": ["card defocused", "focus pull to sharp", "rows appear top-down", "bars fill one by one", "card swings to a new angle", "blur out"],
+      "timing_easing": "~0.08 s row stagger; ~0.5 s per bar fill; swing ~1.2 s ease-in-out (est.)",
+      "requirements": "card UI, 5–10 labelled bars",
+      "suitable_for": "preferences, analytics summaries, skill profiles",
+      "unsuitable_for": "exact numeric reporting",
+      "variations": "bars re-sort after filling; values count beside bars",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "nice glassy card and lively sway; very brief and the placeholder thumbnail is dominant",
+  "notable": false
+}

@@ -1,0 +1,92 @@
+{
+  "code": "1d99q2xx",
+  "title": "0X100x Style Geopolitical Tension & Market Reaction Hook",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.70 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two flag-textured country shapes on either side of a stylised blue sea channel; jets pass, a projectile arcs from one to the other and strikes, then a market headline appears",
+    "purpose": "news-explainer hook linking a geopolitical event to a market reaction",
+    "audience": "finance and current-affairs short-form viewers",
+    "genre": ["business-finance", "maps-timelines-geo", "educational-explainer"],
+    "use_case": ["hook-opener", "map-route"],
+    "tone": ["dramatic-cinematic", "urgent"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; a winding blue sea ribbon runs diagonally through the middle third; two country shapes sit on its banks; small caption top-centre, later a larger two-line headline",
+    "palette_note": "navy-black ground, bright azure sea with white swirl highlights, flag colours on the countries (sample content), green caption type",
+    "lighting": "flat with a soft bottom fade to black",
+    "depth": "layered-2.5d",
+    "texture": "swirling water pattern",
+    "hierarchy": "projectile arc + impact > headline > map"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "early captions tiny ~2% W; closing headline ~7% W with a ~3% W subline",
+    "placement": "top-centre above the map",
+    "line_breaks": "one short phrase per caption; closing headline 2 lines",
+    "kinetic": ["swap-replace", "scale-pop"],
+    "readability": "early captions low (too small), closing headline high"
+  },
+  "motion": {
+    "summary": "The camera pulls back from a close, tilted view of the sea channel to frame both countries. Jets cross, a dotted projectile arc draws from one country to the other and an explosion blooms, then a large headline lands and the whole map slides out.",
+    "techniques": ["path-draw-stroke", "particle-burst", "ease-out-entrance"],
+    "easing": "ease-out on the pull-back; arc draws smoothly; exit ease-in (est.)",
+    "timing": "pull-back 0.0–1.0 s (flow peak ~0.6 s); jets 0.5–1.4 s; arc draws 1.3–2.3 s; impact ~2.7–3.6 s; holds 2.67–3.4 and 5.93–6.73 s (measured); headline 4.0–4.9 s; map exits ~5.5–6.1 s (flow peak ~6.0 s)",
+    "principles": "anticipation: arc rises before the hit; cause-and-effect staging left to right",
+    "relationships": "projectile path physically links the two map shapes"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 5.5, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "map slides off, leaving black"}
+    ],
+    "rhythm": "fast open, event mid-clip, headline hold, quick out"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "tilted 2.5D map plane",
+    "parallax": "slight: jets over the map",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["map", "arrows-callouts", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "problem", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "tension caption"},
+      {"t": 1.3, "role": "setup", "what": "two sides framed, projectile launches"},
+      {"t": 2.7, "role": "problem", "what": "impact"},
+      {"t": 4.5, "role": "payoff", "what": "market headline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer map plane with camera, trim-path dotted arc, stock explosion sprite, flag-textured masks",
+    "remotion_approach": "SVG map shapes on a CSS-perspective plane; quadratic arc with dashoffset and a head dot; Lottie or sprite for the burst; headline Sequence",
+    "assets_needed": "country outlines, explosion sprite, jet icons",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Arc strike between two map regions",
+      "technique_tags": ["path-draw-stroke", "particle-burst"],
+      "t_start": 1.3, "t_end": 3.6,
+      "what": "A dotted arc rises from one region and lands on another across a water gap, followed by an impact burst at the landing point.",
+      "why_it_works": "Shows cause and direction in one gesture; the arc's height adds tension before the hit.",
+      "sequence": ["both regions framed", "dot leaves region A drawing a dotted trail", "arc peaks mid-gap", "lands on region B", "impact burst and smoke"],
+      "timing_easing": "arc ~1.0 s, ease-in-out; burst ~0.8 s (est.)",
+      "requirements": "two region shapes, arc path, impact effect",
+      "suitable_for": "conflict news, trade flows, shipping routes, 'A affects B' stories",
+      "unsuitable_for": "light or celebratory tone (swap burst for a pulse)",
+      "variations": "money or goods flow instead of a strike; multiple arcs from one hub",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "stylised sea is attractive but captions are tiny, explosion looks stock and real flags make it content-specific",
+  "notable": false
+}

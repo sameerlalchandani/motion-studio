@@ -1,0 +1,72 @@
+{
+  "code": "iingnjod",
+  "title": "Logo Flip Transition Portrait Background",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.14–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cut-out presenter stands at right while a media tile flips and travels between corners and centre beside them",
+    "purpose": "presenter-with-media layout: a person introduces images or logos",
+    "audience": "creators, talking-head explainers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "team-intro", "section-transition"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-body cut-out of a person at right third (face covered by a logo disc in the sample); tile moves top-left → centre-left beside the person → bottom-left",
+    "palette_note": "charcoal ground; placeholder tiles blue then green with a blue glow rim; purple logo disc",
+    "lighting": "rim glow on the tile",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "person > enlarged tile > small corner tiles"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A small tile sits in a corner while the presenter pops in. The tile then flips like a 3D cube as it flies to the centre and grows beside the presenter, holds, and later flips again while shrinking to the opposite corner as a new image.",
+    "techniques": ["card-flip", "trail-motion-blur", "scale-burst"],
+    "easing": "fast ease-in-out flips with motion blur (est.)",
+    "timing": "tile in 0.0–0.14 s; presenter pops ~0.3–0.5 s; hold 0.57–2.14 s (measured); flip-to-centre ~2.2–2.7 s; hold ~2.8–4.1 s; flip-out ~4.3–4.95 s; hold 4.95–6.05 s (measured). Source is 21 fps",
+    "principles": "anticipation-free; motion blur carries speed",
+    "relationships": "the tile orbits around the presenter, who stays fixed"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 4.3, "type": "rotate-3d-cube", "duration": 0.6, "basis": "estimated", "note": "tile flips to new content while moving to a corner"}],
+    "rhythm": "hold, flip, hold, flip, hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "3D rotation on the tile only", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "illustration-character", "logo"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [{"t": 0.38, "role": "setup", "what": "presenter appears"}, {"t": 2.76, "role": "explanation", "what": "media enlarged beside presenter"}, {"t": 5.19, "role": "ending", "what": "next item parked in corner"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer tile with Y-rotation and position keyframes, motion blur; keyed person still",
+    "remotion_approach": "tile with CSS 3D rotateY swapping content at 90°; position/scale interpolation between three slots; person PNG static",
+    "assets_needed": "person cut-out, 2+ images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Media tile orbits a fixed presenter between parking slots",
+      "technique_tags": ["card-flip", "scale-burst"],
+      "t_start": 2.14, "t_end": 4.95,
+      "what": "A media tile waits small in a corner, flips and flies to a large slot beside a standing presenter, then flips to the next item and flies back to a corner.",
+      "why_it_works": "The presenter anchors the frame while the tile does all the moving, which reads like the person is showing the viewer things.",
+      "sequence": ["tile parked small in a corner", "flip while flying to the big slot", "hold beside the presenter", "flip to new content while shrinking to the opposite corner"],
+      "timing_easing": "flights ~0.5–0.6 s with blur, holds ~1.3 s (est.)",
+      "requirements": "presenter cut-out, a few images",
+      "suitable_for": "talking-head b-roll inserts, product show-and-tell",
+      "unsuitable_for": "no-presenter edits",
+      "variations": "presenter points at the slot; tile flies from behind the presenter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful layout idea; the stiff cut-out and glowing tile look cheap",
+  "notable": false
+}

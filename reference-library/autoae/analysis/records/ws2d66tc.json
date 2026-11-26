@@ -1,0 +1,76 @@
+{
+  "code": "ws2d66tc",
+  "title": "Folder Creation Animation with Click and Rename Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a desktop folder icon pops in, gets renamed by typing, then a cursor clicks it",
+    "purpose": "UI-simulation gag or intro for content about files, projects or organising",
+    "audience": "creators and tech explainers",
+    "genre": ["ui-ux-walkthrough", "social-creator"],
+    "use_case": ["hook-opener", "app-demo"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; single folder icon centred in the upper third with its label under it; acres of white space",
+    "palette_note": "pure white ground; sky-blue folder icon; dark grey label; pale lavender selection highlight",
+    "lighting": "none beyond the icon's own gradient",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "icon > label > cursor"
+  },
+  "typography": {
+    "present": true,
+    "faces": "system UI sans (est.)",
+    "weights_scale": "single regular weight, small (~5% W) like a real file label",
+    "placement": "centred under the icon",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "highlight-box", "swap-replace"],
+    "readability": "high; real-size UI text"
+  },
+  "motion": {
+    "summary": "The folder spins and scales up from a tiny shape with overshoot, and its label types out underneath. The label gets selected and retyped as a new name, then a cursor glides in, hovers and clicks the folder.",
+    "techniques": ["spring-overshoot", "cursor-click-sim"],
+    "easing": "icon pop with overshoot and slight rotation settle; cursor glide ease-in-out (est.)",
+    "timing": "icon pop 0–0.6 s; label typed 0.4–1.0 s; select highlight ~1.2 s; retype ~2.6–3.3 s; cursor in ~3.3–3.9 s; click ~4.4 s; cursor exits ~4.8 s (estimated from sheet ticks and strip peaks)",
+    "principles": "overshoot on the icon pop; overlap: label starts typing before the icon settles",
+    "relationships": "the cursor moves to the icon's lower-right, imitating a real user's approach"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick pop, long idle while selected, then a second mini-sequence of rename and click"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["icons", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "folder pops in"}, {"t": 2.9, "role": "reveal", "what": "label retyped to the real name"}, {"t": 4.4, "role": "payoff", "what": "cursor clicks the folder"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) vector icon with scale/rotation keyframes, source-text typewriter, shape-layer selection box, cursor PNG with position path",
+    "remotion_approach": "spring scale + rotate on an SVG icon; slice() typewriter for the label; a highlighted span; cursor component following interpolated keyframes with a scale dip on click",
+    "assets_needed": "folder icon SVG, cursor SVG",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "OS-native rename gesture as a text reveal",
+      "technique_tags": ["cursor-click-sim", "spring-overshoot"],
+      "t_start": 0.0, "t_end": 4.8,
+      "what": "A familiar desktop object appears with a default name, the name is selected and retyped into the real message, and a cursor confirms it with a click.",
+      "why_it_works": "Everyone knows the 'new folder, rename' ritual, so the reveal reads instantly and feels like a real action, not a title card.",
+      "sequence": ["icon pops in with overshoot", "default label types out", "label highlights as selected", "new name typed over it", "cursor glides in and clicks"],
+      "timing_easing": "pop ~0.5 s with overshoot; ~0.08 s per character; cursor ease-in-out ~0.6 s (est.)",
+      "requirements": "icon, cursor, monospaced-feel UI label",
+      "suitable_for": "project names, 'I organised my life' hooks, product names in tech explainers",
+      "unsuitable_for": "non-tech audiences, cinematic pieces",
+      "variations": "file dragged into the folder; folder opens to reveal footage; rename a file extension",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, believable UI mimicry with a nice pop; sparse and the template ships with a typo in its default label",
+  "notable": false
+}

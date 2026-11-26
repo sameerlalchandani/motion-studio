@@ -1,0 +1,89 @@
+{
+  "code": "tuvphfce",
+  "title": "Torn Paper Text Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–2.77 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a torn paper label with a short line, swapped every few frames onto a new tabletop surface and paper colour, stop-motion style",
+    "purpose": "punchy handmade text card for vertical social",
+    "audience": "creators, crafty and lifestyle brands",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["playful", "energetic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; one torn strip centred, slightly rotated; desk props (toys, fries, gadgets) peek in from edges on some frames",
+    "palette_note": "red, cream and kraft paper strips; rotating backgrounds of grid paper, warm wood, crumpled white paper and a green cutting mat; white type",
+    "lighting": "hard window light with strong cast shadows, varying per frame",
+    "depth": "layered-2.5d",
+    "texture": "paper, wood, torn edges",
+    "hierarchy": "label text > strip > surface"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "~5% W regular, white",
+    "placement": "centred on the strip",
+    "line_breaks": "one short line",
+    "kinetic": ["word-by-word", "other:stop-motion-swap"],
+    "readability": "high; same words on every frame"
+  },
+  "motion": {
+    "summary": "Every 0.2 s the whole frame swaps to a new photographed surface, a new paper colour and slightly different strip angle, like stop-motion. The words build on the first frames and then stay put while the world around them changes.",
+    "techniques": ["other:stop-motion-swap", "collage-pop"],
+    "easing": "none; hard cuts on a fixed interval",
+    "timing": "13 shots, cuts at 0.2, 0.4, 0.6, 0.8, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6 s (measured, PySceneDetect) = 5 swaps/s with one doubled frame at 0.8–1.2 s; words build 0.1–0.5 s",
+    "principles": "none of the classic principles; rhythm drives it",
+    "relationships": "the label stays roughly centred while everything else changes"
+  },
+  "editing": {
+    "shot_count": 13,
+    "transitions": [
+      {"t": 0.2, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "first of 12 cuts on a 0.2 s grid"}
+    ],
+    "rhythm": "metronomic 5 cuts per second"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "top-down photos",
+    "parallax": "none",
+    "lighting_materials": "real paper and wood shadows"
+  },
+  "graphics": ["photo-frames", "other:torn-paper"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "line complete; swaps continue"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) sequence of photographed plates with the label comped per plate, hold-keyed, text replaced per plate",
+    "remotion_approach": "array of background images + strip variants; index = Math.floor(frame / 6) at 30fps; label text overlaid with small random rotation per index",
+    "assets_needed": "6-10 top-down surface photos, torn paper strips in several colours",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Stop-motion surface swap under a constant label",
+      "technique_tags": ["other:stop-motion-swap", "hard-cut"],
+      "t_start": 0.0, "t_end": 2.8,
+      "what": "A text label stays in the same place while the background surface, paper colour and props change on every few frames, like a handmade stop-motion.",
+      "why_it_works": "Constant text over a flickering world is easy to read but feels frantic and handmade; it grabs attention in a feed.",
+      "sequence": ["label on surface A", "hard swap to surface B every 6 frames", "paper colour and angle vary slightly", "repeat"],
+      "timing_easing": "0.2 s per frame-set (measured)",
+      "requirements": "a set of photographed surfaces and label variants",
+      "suitable_for": "hooks, short slogans, crafty or nostalgic brands",
+      "unsuitable_for": "long copy, calm content",
+      "variations": "swap on the beat; each swap reveals one more word",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tactile, real-looking photography and a confident rhythm; it is one idea repeated, and placeholder copy",
+  "notable": false
+}

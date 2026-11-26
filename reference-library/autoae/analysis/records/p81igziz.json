@@ -1,0 +1,89 @@
+{
+  "code": "p81igziz",
+  "title": "2-Sided Balance Animation Compare Opposing Ideas Visually",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a hanging two-pan balance scale; a label block drops on each pan and the beam tips toward the heavier side",
+    "purpose": "weigh two opposing ideas and show which wins",
+    "audience": "explainer, education and business viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["comparison", "hook-opener"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; scale hangs from a long vertical string at the top centre; pans at mid-height left and right",
+    "palette_note": "charcoal #141316 ground with a soft radial vignette; vivid magenta pans and label blocks; thin white beam and strings",
+    "lighting": "gradient shading on the pans suggests a top light",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "label blocks > beam tilt > pans"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small rounded sans in white on magenta tags (est.)",
+    "weights_scale": "labels ~2.5% W, inside small rectangles",
+    "placement": "on each pan",
+    "line_breaks": "one short word or phrase per side",
+    "kinetic": ["static"],
+    "readability": "medium; labels are small, held ~3 s"
+  },
+  "motion": {
+    "summary": "The whole scale drops in from above on its string and swings to rest. A first label block falls onto the left pan and the beam dips that way; a second block falls onto the right pan, the beam swings through level and settles tipped the other way with a damped wobble.",
+    "techniques": ["physics-drop", "follow-through-overlap", "elastic-bounce"],
+    "easing": "gravity-style ease-in drops, damped pendulum settle on the beam (est.)",
+    "timing": "scale drop 0.5–1.6 s (flow peak ~1.6 s); label 1 lands ~3.2 s; label 2 lands ~4.5 s (flow peaks ~3.3 and ~4.6 s on strip); settles by ~5.5 s; hold to 8 s",
+    "principles": "follow-through: pans keep swinging after the beam tilts; overlap: beam starts tilting as the block lands",
+    "relationships": "pans hang from beam ends and stay vertical while the beam rotates; blocks ride the pans"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three impacts spaced ~1.5 s apart, then hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D with elliptical pan tops for a hint of 3D",
+    "parallax": "none",
+    "lighting_materials": "glossy magenta gradient on pans"
+  },
+  "graphics": ["illustration-character", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 1.6, "role": "setup", "what": "scale arrives and settles level"},
+      {"t": 3.2, "role": "comparison", "what": "first idea weighs down the left"},
+      {"t": 4.6, "role": "payoff", "what": "second idea outweighs it"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) beam rotation keyframes with an overshoot/inertia expression; pans parented to beam ends with counter-rotation; blocks dropped with position keyframes",
+    "remotion_approach": "beam rotate = spring toward target angle with low damping; pans positioned at beam end points, rotate(-beamAngle); blocks translateY with ease-in then attach",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Balance scale tips as weights drop on each side",
+      "technique_tags": ["physics-drop", "follow-through-overlap"],
+      "t_start": 0.5, "t_end": 5.5,
+      "what": "A two-pan scale hangs level. A labelled block drops on one pan and the beam dips; a second block lands on the other and the beam swings over and settles the other way.",
+      "why_it_works": "Everyone understands a balance instantly, so the metaphor carries the comparison with almost no copy; the damped swing makes the outcome feel physical.",
+      "sequence": ["scale drops in on a string and settles level", "block A falls onto the left pan, beam tilts left ~10°", "block B falls onto the right pan", "beam swings past level and settles right ~15°, pans wobble"],
+      "timing_easing": "drops ~0.3 s ease-in; beam settle ~0.8 s damped (est.)",
+      "requirements": "two short labels; the outcome you want to show",
+      "suitable_for": "pros vs cons, cost vs value, myth vs fact",
+      "unsuitable_for": "more than two options; outcomes that are a tie (no payoff)",
+      "variations": "several small weights stack on one side; beam snaps level for 'balanced'",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear metaphor and believable damped physics; magenta-on-charcoal look and tiny labels are stock",
+  "notable": false
+}

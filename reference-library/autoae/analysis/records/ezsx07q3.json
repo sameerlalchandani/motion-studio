@@ -1,0 +1,88 @@
+{
+  "code": "ezsx07q3",
+  "title": "Bouncy 3D Glow Text Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three words in turn spring up from the bottom edge, wobble in 3D at centre, and drop back out",
+    "purpose": "playful word-by-word phrase",
+    "audience": "social and YouTube viewers",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one word centred ~12% W",
+    "palette_note": "near-black ground with soft vignette; yellow-to-orange gradient type with warm glow",
+    "lighting": "orange outer glow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "the current word"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded sans with gradient fill (est.)",
+    "weights_scale": "~10% W single word",
+    "placement": "centred",
+    "line_breaks": "one word at a time",
+    "kinetic": ["3d-extrude-flip", "swap-replace"],
+    "readability": "medium; words tilt while held"
+  },
+  "motion": {
+    "summary": "A word pops up from below the frame, overshoots, and wobbles with small 3D tilts as it hangs at centre. It then drops back down out of frame and the next word springs up in its place; the last word grows as it falls away.",
+    "techniques": ["spring-overshoot", "elastic-bounce", "physics-drop"],
+    "easing": "springy rise with overshoot; damped wobble; gravity-like fall (est.)",
+    "timing": "word 1 rises 0.3–0.8 s, wobble to ~1.6 s, falls ~1.9 s; word 2 rises ~2.0–2.4 s, falls ~3.6 s; word 3 rises ~3.7–4.0 s, falls ~5.3–5.5 s; empty end (estimated from strip peaks ~0.4, ~1.9, ~3.7, ~5.4 s)",
+    "principles": "overshoot and follow-through: each landing wobbles before settling",
+    "relationships": "each word exits on the same vertical the next arrives on"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even ~1.7 s per word"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D text layers, static camera",
+    "parallax": "none",
+    "lighting_materials": "emissive glow"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.77, "role": "hook", "what": "word 1"},
+      {"t": 4.37, "role": "emphasis", "what": "word 3"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D text layers with position Y keys and bounce expression; X/Y rotation wiggle; glow",
+    "remotion_approach": "per-word Sequence; spring translateY from below; small rotateX/rotateY sine with decay; fall via gravity interpolate",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Words spring up, wobble in 3D, and fall away",
+      "technique_tags": ["spring-overshoot", "3d-extrude-flip", "physics-drop"],
+      "t_start": 0.3, "t_end": 5.5,
+      "what": "Each word springs up from below, hangs at centre while tilting slightly in 3D, then drops out the bottom as the next word comes up.",
+      "why_it_works": "The bounce and tilt give single words a toy-like personality; up-in/down-out keeps one clear entry axis.",
+      "sequence": ["word rises from bottom with overshoot", "damped 3D wobble", "word falls out", "next word rises"],
+      "timing_easing": "~1.7 s per word; rise ~0.4 s spring, fall ~0.3 s (est.)",
+      "requirements": "short words",
+      "suitable_for": "playful phrases, kids content, beat-synced words",
+      "unsuitable_for": "serious or premium tones",
+      "variations": "words stack instead of falling; squash on landing",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "lively bounce, but slow for three words and the orange glow type is stock",
+  "notable": false
+}

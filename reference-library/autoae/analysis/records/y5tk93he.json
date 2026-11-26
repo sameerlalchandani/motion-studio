@@ -1,0 +1,88 @@
+{
+  "code": "y5tk93he",
+  "title": "Revealing Text Flowchart Animation",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three stacked text lines that start as pixelated blocks and resolve to sharp red-orange type one by one",
+    "purpose": "three-point list or step reveal with a decode feel",
+    "audience": "creator, tech-curious social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred stack of three equal lines with generous leading",
+    "palette_note": "black ground with deep-red vignette glow; red-orange type with warm bloom",
+    "lighting": "soft red glow around lines",
+    "depth": "flat-2d",
+    "texture": "pixel mosaic during reveal",
+    "hierarchy": "three equal items, revealed top to bottom"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Poppins-like) (est.)",
+    "weights_scale": "bold ~4% H",
+    "placement": "centred stack",
+    "line_breaks": "one item per line",
+    "kinetic": ["scramble-decode"],
+    "readability": "high once resolved; holds ~2.4 s"
+  },
+  "motion": {
+    "summary": "All three lines start as blurred pixel mosaics. Line 1 resolves to crisp type, then line 2, then line 3; afterwards the block makes one small reposition and holds before a cut to black.",
+    "techniques": ["stagger-cascade", "mask-reveal"],
+    "easing": "stepped mosaic decrease, then a soft settle (est.)",
+    "timing": "line 1 resolves ~0.3–0.5 s, line 2 ~0.8–1.1 s, line 3 ~1.2–1.5 s; block shifts ~1.5–2.0 s; hold to 4.0 s; cut to black at 4.0 s (estimated from sheet; shot cut measured)",
+    "principles": "sequential reveal in reading order",
+    "relationships": "lines resolve top to bottom; unresolved lines act as placeholders that preview the layout"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 4.0, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut to black end"}],
+    "rhythm": "quick decode cascade, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "three pixelated placeholders"},
+      {"t": 1.6, "role": "explanation", "what": "all three readable"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Mosaic + Fast Box Blur keyframed per line, Glow",
+    "remotion_approach": "render each line to canvas and downsample by a block size stepping from ~24px to 1px, or SVG feMorphology/blur fallback; stagger per line",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Pixel mosaic resolves line by line",
+      "technique_tags": ["scramble-decode", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 1.6,
+      "what": "Every line is visible from the start as a coarse pixel mosaic; each resolves to sharp text in order, top to bottom.",
+      "why_it_works": "Showing the layout as pixel blocks first sets up how many items are coming and makes each resolve feel like a decrypt.",
+      "sequence": ["all lines pixelated and blurred", "line 1 block size steps down to crisp", "line 2 follows ~0.4 s later", "line 3 last"],
+      "timing_easing": "~0.3 s per line in 3–4 steps, ~0.4 s stagger (est.)",
+      "requirements": "short lines, a glow colour",
+      "suitable_for": "secret/hidden reveals, lists, 'unlocked' moments",
+      "unsuitable_for": "soft, warm brand pieces",
+      "variations": "resolve key word only; random order; mosaic back out on exit",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and readable; mosaic is a stock effect and the layout is plain",
+  "notable": false
+}

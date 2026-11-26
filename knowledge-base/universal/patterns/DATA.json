@@ -1,0 +1,4348 @@
+[
+ {
+  "id": "U-DATA-TIP-RIDER-LABEL",
+  "name": "Label rides the head of a drawing line",
+  "family": "DATA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "is9jxwzn",
+    "t": [
+     0.1,
+     2.1
+    ],
+    "craft": 3,
+    "note": "rounded value pill glued to the tip, counting live"
+   },
+   {
+    "code": "o0e8sl8d",
+    "t": [
+     0.1,
+     3.9
+    ],
+    "craft": 3,
+    "note": "icon badge on each series head, value appears when the line stops"
+   },
+   {
+    "code": "57kaj74e",
+    "t": [
+     1.3,
+     2.7
+    ],
+    "craft": 3,
+    "note": "falling zigzag carries a counting-down percentage"
+   },
+   {
+    "code": "woy84ocz",
+    "t": [
+     0.6,
+     2.5
+    ],
+    "craft": 3,
+    "note": "glowing dot head that dims once the peak is reached"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "tech-ai-explainer",
+   "saas-software-demo",
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight",
+   "hook-opener",
+   "comparison",
+   "testimonial-quote",
+   "timeline"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "premium-luxury",
+   "calm",
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "counter-roll",
+   "glow-pulse"
+  ],
+  "communicates": "The value is being produced right now, at this point in time; the number and the line are the same thing.",
+  "why_it_works": "The eye follows the moving head anyway; putting the number, icon or dot there removes the saccade between chart and label, so the viewer reads value and shape in one gaze. A counting label on the tip turns an abstract curve into a live readout.",
+  "visual_elements": "A single line (or two series one after another) on a minimal axis or no axis; a head object at the drawing tip: value pill, round icon badge, or glowing dot; optional vertex labels that pop as the tip passes each point.",
+  "layout": "Chart fills most of the frame width with margin on the right for the head and its pill. Portrait: square chart card in the upper-middle, caption below; Landscape: wide chart, head pill kept clear of the frame edge.",
+  "sequence": [
+   "axes or card present (optionally drawn first)",
+   "line starts drawing from the origin with the head object attached",
+   "head label counts the current value as the tip moves (or vertex labels pop as the tip reaches each point)",
+   "line reaches the end; head settles with a short follow-through drift; final value holds or a value tag appears beside the badge",
+   "optional second series repeats the move"
+  ],
+  "timing": {
+   "duration_s": "1.4–2.0 per series",
+   "pacing": "the line draw is the beat; hold the final value 0.5–1 s before cutting away"
+  },
+  "easing": "Draw progress on LIB['inOut.sine'] or C.drift for a calm reveal; near-linear with an ease-out tail (LIB['out.cubic']) when the data itself should set the pace. The head follows the path exactly; give it 2–4 frames of drag() follow-through at the end.",
+  "motion_character": "Light and steady; the head is weightless and locked to the curve, with a tiny drift after the line stops. No overshoot on the line itself.",
+  "typography": "Tabular numerals in the pill so digits do not jitter while counting; unit or % in a lighter weight.",
+  "camera_3d": "Optional slight 3D card tilt; the head stays screen-facing (billboard).",
+  "audio": "Recommendation only (clips were not listened to): soft rising tone or ticks tied to the counter; a small click when the value lands.",
+  "suitable_for": "growth stories, single-metric reveals, social stat posts, SaaS results, before/after headlines",
+  "unsuitable_for": "dense multi-series charts (heads collide); data where exact intermediate values must not be implied",
+  "complexity": 2,
+  "requirements": "a polyline or smooth path of the series, final value, optional icon/logo",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TipRiderLine",
+   "props": {
+    "points": "[x,y][] in chart space",
+    "value": "final number",
+    "head": "'pill' | 'badge' | 'dot'",
+    "drawFrames": "frames for the full draw"
+   },
+   "build": [
+    "Build the SVG path from points; measure total length once with getTotalLength in a useMemo (or precompute lengths per segment).",
+    "p = progress(frame, start, drawFrames, LIB['inOut.sine']); set strokeDasharray=len, strokeDashoffset=len*(1-p).",
+    "Head position = getPointAtLength(len*p); render the head component translated there (billboard, no rotation).",
+    "Pill text = format(interpolated value at p) with tabular-nums; for vertex labels, show label i when p passes cumulative length of vertex i, with a 6-frame MaskRise.",
+    "After the end, add drag() follow-through of 2–4 px and fade the dot glow down if head='dot'."
+   ]
+  },
+  "variations": [
+   "pill changes colour past a threshold",
+   "dot leaves a fading trail",
+   "camera follows the head (see U-DATA-FOLLOW-CAM-HEAD)",
+   "two series drawn one after another, each with its own badge"
+  ],
+  "combines_with": [
+   "U-DATA-FOLLOW-CAM-HEAD",
+   "U-DATA-TREND-PHASE-COLOUR",
+   "U-DATA-LINE-THEN-LAYERS",
+   "U-DATA-COUNTER-LOCKED-FILL"
+  ],
+  "aliases": [
+   "is9jxwzn#0",
+   "o0e8sl8d#0",
+   "57kaj74e#1",
+   "9zbarl1r#0",
+   "woy84ocz#0"
+  ],
+  "basis": "estimated",
+  "notes": "The most repeated line-chart idea in the set. Keep the head small relative to the chart or it hides the newest data.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-LINE-RACE",
+  "name": "Two series race on shared timing",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "g87nmf6j",
+    "t": [
+     0.0,
+     2.4
+    ],
+    "craft": 2,
+    "note": "two lines with icon heads cross once, accelerating draw (measured)"
+   },
+   {
+    "code": "w5t10oi5",
+    "t": [
+     0.3,
+     9.9
+    ],
+    "craft": 2,
+    "note": "same axes, second series starts a beat later"
+   },
+   {
+    "code": "0nkqwdiu",
+    "t": [
+     0.6,
+     2.4
+    ],
+    "craft": 2,
+    "note": "twin empty charts draw at the same instant: one stays flat, one goes exponential"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "comparison",
+   "chart-story"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "path-draw-stroke"
+  ],
+  "communicates": "A head-to-head comparison: which option grows faster, overtakes, or pulls away.",
+  "why_it_works": "Drawing both series on one clock turns a comparison into a race, which the brain reads as competition with a winner. Equal timing makes differences in slope the only variable, so the contrast is obvious without reading axes.",
+  "visual_elements": "Two lines (or two identical small charts side by side) in contrasting colours, optional icon heads, labels naming each series after the draw.",
+  "layout": "Shared axes in landscape; in portrait stack two identical charts or use one tall card. Leave the right edge free for the heads and final labels.",
+  "sequence": [
+   "empty axes (or twin charts) appear",
+   "both lines start together (or one a beat later for an offset race)",
+   "lines diverge; optional crossover where the order flips",
+   "both reach the end on the same frame; labels name each line",
+   "hold on the final gap"
+  ],
+  "timing": {
+   "duration_s": "1.1–2.4 for the race; long-form month-by-month races ~0.8 s per interval",
+   "pacing": "the crossover or the divergence point should land on a beat"
+  },
+  "easing": "A shared progress driver on LIB['in.cubic']→linear (accelerating) when the story is momentum, LIB['inOut.sine'] for a neutral comparison. Never ease the two lines differently: the curve shape must carry the difference.",
+  "motion_character": "Synchronous, mechanical fairness; the drama comes from slope, not from easing.",
+  "typography": "Series labels appear after the draw with a short MaskRise; keep them colour-matched to their line.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a rising whoosh across the race and a hit on the crossover or the final gap.",
+  "suitable_for": "competitor comparisons, with/without product, linear vs exponential arguments",
+  "unsuitable_for": "more than three series; data where the lines overlap closely for most of the time",
+  "complexity": 2,
+  "requirements": "two aligned series on the same x domain, two colours, optional icons",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LineRace",
+   "props": {
+    "series": "{points, color, label, icon?}[]",
+    "offsetFrames": "start delay of the second series (0 = simultaneous)",
+    "layout": "'shared' | 'twin'"
+   },
+   "build": [
+    "One progress p from progress(frame, start, dur, ease); series i uses clamp01(p - offset_i/dur).",
+    "Draw each path with dashoffset as in TipRiderLine; heads ride the tips.",
+    "Detect the crossover x from the data and schedule a small flash/scale pulse on both heads at that frame.",
+    "When p=1, reveal labels with react(i) offsets."
+   ]
+  },
+  "variations": [
+   "counter beside each head",
+   "flash at the crossing",
+   "camera follows the leader",
+   "hold and call out the final gap with a bracket"
+  ],
+  "combines_with": [
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-FOLLOW-CAM-HEAD",
+   "U-DATA-VERDICT-TINT"
+  ],
+  "aliases": [
+   "g87nmf6j#0",
+   "w5t10oi5#0",
+   "0nkqwdiu#0"
+  ],
+  "basis": "measured",
+  "notes": "The twin-chart variant (0nkqwdiu) is a clear 'flat vs exponential' explainer device.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-BASELINE-LIFT",
+  "name": "Line rises from a flat baseline to its values",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "p7msyzjt",
+    "t": [
+     2.2,
+     6.5
+    ],
+    "craft": 3,
+    "note": "full line lies flat on zero, vertices lift one by one, second series repeats"
+   },
+   {
+    "code": "1alqpt38",
+    "t": [
+     0.1,
+     4.3
+    ],
+    "craft": 2,
+    "note": "flat line waits while text loads, then all vertices pull to value at once"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "chart-story",
+   "comparison",
+   "stat-highlight"
+  ],
+  "tones": [
+   "corporate-clean",
+   "dramatic-cinematic",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "path-draw-stroke",
+   "shape-morph"
+  ],
+  "communicates": "The data was 'nothing' and becomes something: shape emerges from zero rather than being written left to right.",
+  "why_it_works": "A flat line is a clear neutral state; lifting vertices shows magnitude as motion along the value axis, which reads more physically than a left-to-right draw. Holding flat also lets copy land before the data does.",
+  "visual_elements": "A complete line with vertex dots lying on the zero axis; optional category columns behind it; optional second series in an accent colour.",
+  "layout": "Wide chart card centred; vertex labels at the bottom. Portrait: reduce category count to 4–6.",
+  "sequence": [
+   "line exists flat on the baseline (optionally drawn as a flat stroke first)",
+   "hold while the caption reads",
+   "vertices rise to their values: staggered left to right, or all together",
+   "optional second series lifts the same way",
+   "settle; optional area fill afterwards"
+  ],
+  "timing": {
+   "duration_s": "0.5 per vertex with ~0.4 stagger, or ~1.2 all at once",
+   "pacing": "hold flat until the caption has landed, then lift on a beat"
+  },
+  "easing": "Per-vertex spring({response: 0.4, damping: 0.8}) for a felt landing, or C.land for each vertex. All-at-once morph: LIB['out.expo'] so most travel happens early.",
+  "motion_character": "Springy but tidy: a small overshoot per vertex, the line segments stretch between moving points.",
+  "typography": "Category labels static on the axis; value labels optional above each vertex once settled.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft pluck per rising vertex, or one swell for the all-at-once version.",
+  "suitable_for": "trend reveals that need a beat of setup, comparing two series on the same categories",
+  "unsuitable_for": "time series with many points (stagger gets long); stories about direction over time where a left-to-right draw reads better",
+  "complexity": 2,
+  "requirements": "categorical or time series values, baseline value",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "BaselineLiftLine",
+   "props": {
+    "values": "number[]",
+    "stagger": "frames between vertices (0 = together)",
+    "spring": "{response, damping}"
+   },
+   "build": [
+    "y_i(frame) = mix(baselineY, valueY_i, springTo(frame, start + i*stagger, 0, 1, {response:0.4, damping:0.8}))",
+    "Rebuild the path d from current vertex positions each frame (frame-pure).",
+    "Dots sit on vertices; optional area polygon shares the same y_i."
+   ]
+  },
+  "variations": [
+   "points drop from above instead of rising",
+   "lift then fill the area under the line",
+   "translucent category columns behind the line so it also reads as a bar grid"
+  ],
+  "combines_with": [
+   "U-DATA-LINE-THEN-LAYERS",
+   "U-DATA-FOLLOW-CAM-HEAD",
+   "U-DATA-BAR-CASCADE-GROW"
+  ],
+  "aliases": [
+   "p7msyzjt#0",
+   "1alqpt38#0"
+  ],
+  "basis": "estimated",
+  "notes": "p7msyzjt#1 (frosted category columns behind the line) was rejected as static styling; it is listed here as a variation.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-FOLLOW-CAM-HEAD",
+  "name": "Camera rides the newest data point",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "3e60qbhw",
+    "t": [
+     0.2,
+     4.9
+    ],
+    "craft": 3,
+    "note": "points spring up in turn while a zoomed frame travels with the newest one (measured rise)"
+   },
+   {
+    "code": "5nggcxsx",
+    "t": [
+     0.2,
+     3.8
+    ],
+    "craft": 3,
+    "note": "badge at the head stays centred, the line streams past, crosshair guides travel along"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "social-creator"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "bold-loud",
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "other:camera-follow-data",
+   "path-draw-stroke",
+   "other:follow-cam"
+  ],
+  "communicates": "Live, unfolding data: you are inside the chart, experiencing the trend as it happens, like watching a ticker.",
+  "why_it_works": "Keeping the newest point at a fixed screen position converts data change into camera motion, which feels immersive and urgent. Zoom hides the full shape until a final pull-back, creating a reveal.",
+  "visual_elements": "Line with dots or a head badge, dashed guides or crosshair lines, coloured gradient background; optional final wide shot of the whole chart.",
+  "layout": "Head locked around the centre or slightly right of centre (room to see where the line came from). Portrait works well: vertical moves read naturally.",
+  "sequence": [
+   "start zoomed on the first point",
+   "each new point appears/rises; the camera eases to re-centre on it",
+   "crosshair guides and value badge travel with the head",
+   "at the end pull back to show the whole line, or hold on the last value with the caption"
+  ],
+  "timing": {
+   "duration_s": "3.5–5",
+   "pacing": "~0.2 s per point rise, 0.5–0.8 s per camera move; let the camera lag the point by 2–4 frames"
+  },
+  "easing": "Point rise: C.land (measured ~0.2 s). Camera: C.heavy or spring({response:0.5, damping:1}) toward the target so it lags and settles without overshoot.",
+  "motion_character": "Point snaps, camera follows with weight; gives a handheld tracking feel without shake.",
+  "typography": "Value badge at the head; caption fixed in screen space, not in chart space.",
+  "camera_3d": "2D camera (scale + translate of a chart group) through Camera.tsx keyframes or a computed follow; optional slight perspective tilt.",
+  "audio": "Recommendation only (clips were not listened to): per-point ticks with a rising pitch; a whoosh on the final pull-back.",
+  "suitable_for": "price/stock style stories, growth journeys, anything framed as 'live'",
+  "unsuitable_for": "precise reading of values against the axis (axis leaves frame); static comparisons",
+  "complexity": 3,
+  "requirements": "series values, chart larger than the frame",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "FollowCamChart",
+   "props": {
+    "points": "[x,y][]",
+    "zoom": "camera scale while following",
+    "lagFrames": "camera delay"
+   },
+   "build": [
+    "Compute the head position h(frame) from the draw/lift progress.",
+    "camera target = h(frame - lagFrames); camera pos = springTo toward target per segment, or smooth with a C.heavy tween between consecutive points.",
+    "Render chart in a group with transform translate(-cam)*scale(zoom) around the frame centre.",
+    "Crosshair lines are drawn in chart space through h; badge in screen space at the projected head.",
+    "Final pull-back: tween zoom → 1 and cam → chart centre with C.heavy."
+   ]
+  },
+  "variations": [
+   "multiple badges racing",
+   "zoom out at the end to reveal the whole curve",
+   "points drop instead of rise"
+  ],
+  "combines_with": [
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-BASELINE-LIFT",
+   "U-DATA-LINE-RACE",
+   "U-DATA-CAMERA-TOUR-STOPS"
+  ],
+  "aliases": [
+   "3e60qbhw#0",
+   "5nggcxsx#0"
+  ],
+  "basis": "measured",
+  "notes": "Overlaps the camera family (tracking moves); here the camera target is a data point.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-TREND-PHASE-COLOUR",
+  "name": "Colour marks the phases of the trend",
+  "family": "DATA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "6gv1bf8c",
+    "t": [
+     2.3,
+     7.2
+    ],
+    "craft": 3,
+    "note": "the drop segment is drawn in an accent with a trough label, then the line returns to neutral and climbs past the old peak"
+   },
+   {
+    "code": "tgrg3u7c",
+    "t": [
+     1.63,
+     2.63
+    ],
+    "craft": 3,
+    "note": "stroke white at the start, red through the dip, green on the climb"
+   },
+   {
+    "code": "u8l1d2hi",
+    "t": [
+     0.8,
+     2.5
+    ],
+    "craft": 3,
+    "note": "the drawing dot shifts from safe green to hot orange as it rises"
+   },
+   {
+    "code": "6ix84ugr",
+    "t": [
+     0.38,
+     1.75
+    ],
+    "craft": 2,
+    "note": "blurred under-glow travels with the line and switches to a 'good' colour when the line breaks upward"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "social-creator"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight",
+   "comparison",
+   "hook-opener"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "dramatic-cinematic",
+   "techy-futuristic",
+   "premium-luxury"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "glow-pulse",
+   "other:value-color-shift",
+   "other:colour-split-at-peak"
+  ],
+  "communicates": "Good vs bad stretches of the story: the dip, the danger, the recovery, without needing a legend.",
+  "why_it_works": "Colour is pre-attentive: viewers register red/green or neutral/accent before reading anything. Changing colour exactly at the turning point turns a chart into a narrative with acts.",
+  "visual_elements": "One line (or a dot drawing it), neutral base colour, one or two meaning colours, optional soft glow patch under the head, optional vertical marker at the turning point.",
+  "layout": "Dark or neutral ground so colour carries the meaning. Trough/peak labels sit at the turning points.",
+  "sequence": [
+   "line draws in neutral",
+   "at the turning point the stroke (or glow, or dot) switches to the meaning colour",
+   "label pops at the trough or peak",
+   "line returns to neutral or switches to the recovery colour as it climbs",
+   "optional: view recentres on the peak and a vertical marker splits the chart into two coloured halves"
+  ],
+  "timing": {
+   "duration_s": "1.5–2.6",
+   "pacing": "colour switch in ≤0.2 s exactly at the turning vertex; drop ~0.9 s, recovery ~1.7 s"
+  },
+  "easing": "Draw on near-linear progress so the turn lands where the data says; colour switch is a short cross-fade (4–6 frames, linear). Reframe to the peak on C.heavy.",
+  "motion_character": "Steady draw, crisp colour event; the colour change is the accent, not a move.",
+  "typography": "Trough/peak labels in the meaning colour; short words (drop, low, high).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a low tone on the drop and a brighter rising tone on the recovery; switch at the colour change.",
+  "suitable_for": "dip-and-recovery stories, risk curves, before/after a product, markets",
+  "unsuitable_for": "colour-blind-critical contexts without a second cue (add labels or line style); brand palettes without red/green",
+  "complexity": 2,
+  "requirements": "series values and the index of each turning point; meaning colours from the theme",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PhaseColourLine",
+   "props": {
+    "points": "[x,y][]",
+    "phases": "{fromIndex, toIndex, color}[]",
+    "glow": "boolean under-glow patch"
+   },
+   "build": [
+    "Split the path into phase sub-paths at the turning indices; draw them sequentially with one global length-based progress.",
+    "Each sub-path uses its own stroke colour; or one gradient stroke with stops at the turning x positions.",
+    "Under-glow: a blurred circle at the head whose colour cross-fades when the head passes a phase boundary (Environment tint pools work as the glow).",
+    "Pop the trough/peak label with a spring on scale only (never spring opacity)."
+   ]
+  },
+  "variations": [
+   "glow intensity mapped to slope",
+   "split the whole chart at the peak with a vertical marker and fill the falling side red",
+   "recovery drawn in a second accent"
+  ],
+  "combines_with": [
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-AMBIENT-TREND-ECHO",
+   "U-DATA-VERDICT-TINT"
+  ],
+  "aliases": [
+   "6gv1bf8c#0",
+   "tgrg3u7c#1",
+   "6ix84ugr#0",
+   "u8l1d2hi#0",
+   "0hov2s9m#0"
+  ],
+  "basis": "estimated",
+  "notes": "0hov2s9m adds a reframe to the peak before the split; treated as a variation of the same colour-phase idea.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-AMBIENT-TREND-ECHO",
+  "name": "Surroundings echo the chart's direction",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "h0j0gcus",
+    "t": [
+     1.2,
+     3.3
+    ],
+    "craft": 2,
+    "note": "accent arrows drift downward around a spike-then-fall line"
+   },
+   {
+    "code": "w4gm9caz",
+    "t": [
+     1.9,
+     3.0
+    ],
+    "craft": 2,
+    "note": "up-arrow badges pop around a content card as a growth zigzag draws behind it"
+   },
+   {
+    "code": "mdo9og3e",
+    "t": [
+     0.1,
+     2.2
+    ],
+    "craft": 1,
+    "note": "a character glows a mood colour as the line behind it falls"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "saas-software-demo",
+   "social-creator",
+   "business-finance",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story",
+   "social-post",
+   "hook-opener"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "dramatic-cinematic",
+   "energetic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "continuous-loop",
+   "scale-burst",
+   "glow-pulse"
+  ],
+  "communicates": "The feeling of the trend (falling, surging) extended beyond the chart into the whole frame.",
+  "why_it_works": "Peripheral motion in the same direction as the data reinforces the message for viewers who do not read the chart; it is the emotional subtitle.",
+  "visual_elements": "A line chart or zigzag plus ambient elements: drifting arrows, popping badges, or a character whose glow changes.",
+  "layout": "Ambient items around the chart margins, never crossing the line itself.",
+  "sequence": [
+   "line starts drawing",
+   "ambient elements start moving in the trend direction (or pop around the subject)",
+   "intensity follows the line (denser/brighter at the steepest part)",
+   "settle with the line"
+  ],
+  "timing": {
+   "duration_s": "1.1–2",
+   "pacing": "ambient motion runs continuously during the draw"
+  },
+  "easing": "Ambient drift linear or C.drift; badge pops with spring({response:0.3, damping:0.65}).",
+  "motion_character": "Continuous, light background motion; pops are small and playful.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a filtered riser or faller that follows the line direction.",
+  "suitable_for": "social growth posts, emotional finance stories, creator results",
+  "unsuitable_for": "sober reports; charts that are already busy",
+  "complexity": 2,
+  "requirements": "the chart plus a small icon set (arrows, badges) or a character",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TrendEcho",
+   "props": {
+    "direction": "'up' | 'down'",
+    "count": "number of ambient items",
+    "seed": "rand seed"
+   },
+   "build": [
+    "Place items at rand(seed+i) positions outside the chart path's bounding area.",
+    "Each item y = y0 + dir * speed * (frame - start) (frame-pure), opacity fades in/out at its edges.",
+    "Optionally scale density with the line slope at the current head position."
+   ]
+  },
+  "variations": [
+   "arrows converge on the end point",
+   "glow pulses with each drop",
+   "arrows up on a rising line"
+  ],
+  "combines_with": [
+   "U-DATA-TREND-PHASE-COLOUR",
+   "U-DATA-TIP-RIDER-LABEL"
+  ],
+  "aliases": [
+   "h0j0gcus#0",
+   "w4gm9caz#0",
+   "mdo9og3e#0"
+  ],
+  "basis": "estimated",
+  "notes": "Low craft in most sources; worth it only when kept sparse.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-CUT-REFRAME-DETAIL",
+  "name": "Hard-cut reframes between chart detail and whole",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "7tljvy1u",
+    "t": [
+     2.4,
+     3.43
+    ],
+    "craft": 3,
+    "note": "after the line draws, a hard cut enlarges the key falling segment, holds, cuts back (cuts measured)"
+   },
+   {
+    "code": "i5b3db5k",
+    "t": [
+     0.1,
+     3.1
+    ],
+    "craft": 3,
+    "note": "opens tight and tilted on the number and sparkline, then cuts to the full card easing from tilt to flat"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "saas-software-demo",
+   "business-finance"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "premium-luxury"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "zoom-snap",
+   "other:close-to-wide-reveal"
+  ],
+  "communicates": "This part matters: the cut is an editorial pointer at the key segment or figure.",
+  "why_it_works": "A hard cut is faster and more confident than a zoom; it borrows film grammar (insert shot) so the viewer instantly knows the detail is the point. Starting tight and cutting wide is a reveal in reverse.",
+  "visual_elements": "A chart card (often in slight 3D perspective) with the line and a head badge; the same card reframed tighter.",
+  "layout": "Wide: card centred with margin. Tight: the key segment fills ~70% of the frame. Works in both aspects; portrait especially for punch-ins.",
+  "sequence": [
+   "full card, line draws",
+   "hard cut to a tight reframe of the key segment (or start tight)",
+   "hold ~1 s, optional callout",
+   "hard cut back to the full card (or the full card eases from tilt to flat)",
+   "card exits; caption takes its place"
+  ],
+  "timing": {
+   "duration_s": "2.5–3.5 for the whole beat",
+   "pacing": "instant cuts; ~1 s hold on the detail; cut on a beat"
+  },
+  "easing": "Cuts have no easing. Inside each shot keep a slow push (C.drift) so the frame never feels frozen; the tilt-to-flat settle uses C.heavy.",
+  "motion_character": "Editorial and punchy; motion inside shots is minimal so the cut does the work.",
+  "typography": "Caption arrives after the card leaves, in the same spot.",
+  "camera_3d": "Card at a mild 3D tilt in the wide shot; tight shot can be straight-on.",
+  "audio": "Recommendation only (clips were not listened to): a hit or click on each cut; music accent on the punch-in.",
+  "suitable_for": "trend reveals with one key moment, metric cards, social stat hooks",
+  "unsuitable_for": "slow explainers where continuity matters more than punch",
+  "complexity": 2,
+  "requirements": "the chart composition rendered at two scales (same component, two camera states)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CutReframe",
+   "props": {
+    "focus": "{x,y,scale} of the detail framing",
+    "cuts": "frames where the framing switches"
+   },
+   "build": [
+    "Render the chart once inside a group; camera state = framing for the current cut interval (step function of frame).",
+    "Inside each interval add a tiny tween of scale +2% with C.drift.",
+    "Optional: wrap the wide state in a 3D rotateY/rotateX that tweens to 0 with C.heavy."
+   ]
+  },
+  "variations": [
+   "punch-in on the beat",
+   "punch-in adds a callout label",
+   "two successive punch-ins at increasing scale"
+  ],
+  "combines_with": [
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-PERSPECTIVE-CARD",
+   "U-DATA-TREND-PHASE-COLOUR"
+  ],
+  "aliases": [
+   "7tljvy1u#0",
+   "i5b3db5k#0"
+  ],
+  "basis": "measured",
+  "notes": "Overlaps the camera/transition families (punch-in cut); kept here because the target is a data segment.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-PERSPECTIVE-CARD",
+  "name": "Chart card in 3D perspective while the data moves",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "jd9r3ch0",
+    "t": [
+     0.0,
+     2.0
+    ],
+    "craft": 3,
+    "note": "a dashboard at a fixed 3D angle while all its metrics roll up together"
+   },
+   {
+    "code": "g8tobl77",
+    "t": [
+     0.1,
+     5.3
+    ],
+    "craft": 2,
+    "note": "empty chart at a steep tilt draws its axes, then snaps face-on before the line runs"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "data-viz-infographic",
+   "social-creator"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story",
+   "app-demo"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "card-flip",
+   "path-draw-stroke",
+   "counter-roll",
+   "other:kpi-countup"
+  ],
+  "communicates": "A real product screen or report, shown with production value; the angle says 'this is a thing', the snap to flat says 'now read it'.",
+  "why_it_works": "Perspective adds depth and premium feel to flat UI; resolving the tilt right before the data moves hands the viewer a readable chart at the right moment.",
+  "visual_elements": "A chart or dashboard card with a soft shadow on a plain ground; metrics, line, counters on the card.",
+  "layout": "Card large in frame, angled 15–35°; landscape suits wide dashboards, portrait suits single chart cards.",
+  "sequence": [
+   "card appears at an angle (axes draw while tilted)",
+   "either: stay tilted while all counters roll up together; or: rotate to face-on quickly",
+   "data line climbs with its counter",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "2–5",
+   "pacing": "tilt hold ~2 s, flatten <0.3 s, counters ~2 s"
+  },
+  "easing": "Flatten on C.whip (hang, snap, hang). Counter roll-up on LIB['out.expo'] so the last digits settle slowly.",
+  "motion_character": "Weighty card, quick decisive snap; counters smooth.",
+  "typography": "Counters in tabular numerals; keep text sizes large enough to survive the perspective foreshortening.",
+  "camera_3d": "CSS 3D transform on a card (rotateX/rotateY with perspective ~1600px), or a plane in Studio for true 3D.",
+  "audio": "Recommendation only (clips were not listened to): a whoosh on the snap; soft ticking under the counters.",
+  "suitable_for": "SaaS dashboards, analytics results, creator stats",
+  "unsuitable_for": "dense charts that must be read closely while tilted",
+  "complexity": 2,
+  "requirements": "the dashboard/chart as a component; metric values",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PerspectiveChartCard",
+   "props": {
+    "tilt": "{x,y} degrees",
+    "flattenAt": "frame or null to stay tilted",
+    "children": "chart/dashboard"
+   },
+   "build": [
+    "Wrap the card in a div with perspective; rotation = flattenAt ? tween(frame, flattenAt, 8, tilt, 0, C.whip) : tilt.",
+    "Counters: value = mix(0, target, progress(frame, s, 60, LIB['out.expo'])) with tabular-nums.",
+    "Add shadow() from Environment under the card."
+   ]
+  },
+  "variations": [
+   "card tilts back as the line peaks",
+   "counters land in sequence with highlight pulses",
+   "flatten on a beat"
+  ],
+  "combines_with": [
+   "U-DATA-CUT-REFRAME-DETAIL",
+   "U-DATA-COUNTER-LOCKED-FILL",
+   "U-DATA-MAGNITUDE-STEPS"
+  ],
+  "aliases": [
+   "g8tobl77#0",
+   "jd9r3ch0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the UI family (device/screen presentation).",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-TARGET-FIRST",
+  "name": "Mark the target, then let the data reach it",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "d8sh3e2m",
+    "t": [
+     0.6,
+     3.6
+    ],
+    "craft": 3,
+    "note": "dashed guides mark two values; the line touches each in turn, a value pill pops and the caption changes"
+   },
+   {
+    "code": "co5qr3q9",
+    "t": [
+     0.8,
+     4.9
+    ],
+    "craft": 2,
+    "note": "a callout tick is drawn on an empty progress track before the fill travels to meet it"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story",
+   "logo-reveal",
+   "timeline",
+   "process-steps"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "bold-loud",
+   "calm"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "swap-replace",
+   "other:target-then-fill"
+  ],
+  "communicates": "A goal or threshold exists, and here is the moment it is reached.",
+  "why_it_works": "Showing the target first creates anticipation; the viewer watches the data approach and feels the arrival. Captions synced to each touch give the chart a script.",
+  "visual_elements": "Dashed horizontal guides or a tick on a track, a line or fill, value pills at each touch, caption above that swaps per beat.",
+  "layout": "Guides span the chart width; caption at top. Portrait-friendly.",
+  "sequence": [
+   "target guides or tick drawn on the empty chart",
+   "line or fill travels toward the first target",
+   "on touch: value pill pops, caption swaps",
+   "continue to the next target",
+   "final touch holds, or the line continues off-frame ('and counting')"
+  ],
+  "timing": {
+   "duration_s": "0.6–0.8 per segment; 1.3 s fill",
+   "pacing": "each touch is a caption beat"
+  },
+  "easing": "Segment draw on C.land so it decelerates into the guide; pill pop spring({response:0.3, damping:0.7}) on scale.",
+  "motion_character": "Purposeful approach, satisfying contact; small overshoot on the pill only.",
+  "typography": "Caption swaps with a fast Cut or MaskRise at each touch.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a tick per touch; a brighter chime on the final target.",
+  "suitable_for": "user milestones, goals reached, thresholds crossed, onboarding progress",
+  "unsuitable_for": "data with no meaningful target",
+  "complexity": 2,
+  "requirements": "series, target values, caption per target",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TargetFirstChart",
+   "props": {
+    "targets": "{value, caption}[]",
+    "points": "series reaching each target"
+   },
+   "build": [
+    "Draw guides with dashoffset over 10 frames first.",
+    "Schedule segment i draw from touch i-1 to touch i with C.land.",
+    "At touch frames, pop the pill (springTo scale 0→1) and swap the caption via TextFx Cut.",
+    "Optional: extend the last segment past the frame edge."
+   ]
+  },
+  "variations": [
+   "several ticks with the fill stepping tick to tick",
+   "guides in brand colours",
+   "line continues off-frame to imply 'and counting'"
+  ],
+  "combines_with": [
+   "U-DATA-MILESTONE-TRACK",
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-VERDICT-TINT"
+  ],
+  "aliases": [
+   "d8sh3e2m#0",
+   "co5qr3q9#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-MILESTONE-TRACK",
+  "name": "A moving head activates milestones along a track",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "89ex5nkc",
+    "t": [
+     2.8,
+     4.6
+    ],
+    "craft": 3,
+    "note": "after a neutral path is drawn, an accent travels it from the start value to the goal, lighting each milestone"
+   },
+   {
+    "code": "0h20e64i",
+    "t": [
+     0.1,
+     7.9
+    ],
+    "craft": 3,
+    "note": "a glowing bar fills across while the frame tracks it; each stage name builds letter by letter as the fill reaches it"
+   },
+   {
+    "code": "5p0v2exw",
+    "t": [
+     0.7,
+     2.4
+    ],
+    "craft": 2,
+    "note": "a ball hops tab to tab; each landing lights the tab and extends the fill (landing spacing measured)"
+   },
+   {
+    "code": "wehr0orh",
+    "t": [
+     0.5,
+     7.3
+    ],
+    "craft": 2,
+    "note": "a thick line runs along a baseline, turning up/down into ticks where items are revealed"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer",
+   "business-finance",
+   "maps-timelines-geo",
+   "history-documentary",
+   "social-creator"
+  ],
+  "use_cases": [
+   "process-steps",
+   "timeline",
+   "stat-highlight",
+   "comparison",
+   "section-transition"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "bold-loud",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "other:travelling-highlight",
+   "mask-reveal",
+   "other:progress-fill",
+   "letter-stagger",
+   "physics-drop",
+   "elastic-bounce"
+  ],
+  "communicates": "A journey through stages: from start to goal, step by step, with each step acknowledged.",
+  "why_it_works": "A single travelling head gives the eye one thing to follow, and each milestone reveal is a reward. It is a progress bar turned into a story.",
+  "visual_elements": "A path or track (straight, wavy or stepped), milestone dots/tabs with labels, a travelling accent (colour front, glowing fill head, bouncing ball), start and goal labels.",
+  "layout": "Landscape: horizontal track across the frame; portrait: vertical track or a zigzag path. Labels alternate above/below to avoid collisions.",
+  "sequence": [
+   "track (and milestones) present in neutral, or drawn first",
+   "head leaves the start label",
+   "on each milestone: light it, reveal its label (letters build or MaskRise), optional press/squash",
+   "head reaches the goal and colours the goal label",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.35–0.65 per segment (short tracks) up to ~2 s per item (timelines)",
+   "pacing": "even rhythm per milestone; matches a musical pulse well"
+  },
+  "easing": "Head travel: near-linear inside a segment with a soft ease at each stop (LIB['inOut.quad']); bouncing ball uses arc() for parabolic hops; tab press uses spring({response:0.25, damping:0.6}).",
+  "motion_character": "Rhythmic and cumulative; each stop is a small accent, the whole is a steady march.",
+  "typography": "Stage names build letter by letter (TextFx TrackIn/TypeOn) or rise from a mask at each stop.",
+  "camera_3d": "Optional camera track along long timelines.",
+  "audio": "Recommendation only (clips were not listened to): a note per milestone ascending a scale; a resolve on the goal.",
+  "suitable_for": "roadmaps, onboarding steps, income goals, timelines, process stages",
+  "unsuitable_for": "continuous quantities without discrete stages",
+  "complexity": 2,
+  "requirements": "ordered milestones with labels and positions; start/goal values",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "MilestoneTrack",
+   "props": {
+    "path": "SVG path or polyline",
+    "stops": "{at: 0–1 along path, label}[]",
+    "head": "'colour' | 'fill' | 'ball'",
+    "segFrames": "frames per segment"
+   },
+   "build": [
+    "Head progress along the path as a piecewise function: segment i from stops[i-1].at to stops[i].at over segFrames with LIB['inOut.quad'].",
+    "'colour' head: draw a second accent stroke with dashoffset following the head.",
+    "'ball' head: position from arc() between consecutive stops; squash on landing frames.",
+    "At each arrival frame, light the stop (colour cross-fade) and reveal its label with TrackIn."
+   ]
+  },
+  "variations": [
+   "labels flip to a check when passed",
+   "tick marks at stages",
+   "staircase path",
+   "a moving dot with a trail instead of a colour front",
+   "vertical track for portrait"
+  ],
+  "combines_with": [
+   "U-DATA-TARGET-FIRST",
+   "U-DATA-CAMERA-TOUR-STOPS",
+   "U-DATA-TIP-RIDER-LABEL"
+  ],
+  "aliases": [
+   "89ex5nkc#0",
+   "wehr0orh#0",
+   "0h20e64i#0",
+   "5p0v2exw#0"
+  ],
+  "basis": "measured",
+  "notes": "Overlaps the diagram/timeline family.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-LINE-THEN-LAYERS",
+  "name": "Line makes its point first, supporting layers arrive after",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "vutbovas",
+    "t": [
+     3.3,
+     4.0
+    ],
+    "craft": 3,
+    "note": "after the line settles, the area under it floods from transparent to a saturated accent"
+   },
+   {
+    "code": "i3xoej6f",
+    "t": [
+     3.6,
+     4.5
+    ],
+    "craft": 3,
+    "note": "grid, title and axis labels blur into focus only after the curve has made its point"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight",
+   "hook-opener"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "other:area-fill-flood",
+   "mask-reveal",
+   "blur-in"
+  ],
+  "communicates": "Shape first, detail second: the trend is the message, the context and emphasis follow.",
+  "why_it_works": "Withholding the grid and the fill gives the line a clean stage; adding layers afterwards reads as emphasis (the area flood says 'this much') or as confirmation (the grid says 'this is real data').",
+  "visual_elements": "A clean line, then: area fill under it, and/or grid, title, axis labels.",
+  "layout": "Any; the line should be readable without the grid.",
+  "sequence": [
+   "line draws on an empty ground",
+   "hold briefly",
+   "supporting layer arrives: area fill floods up/in, or grid and labels rack into focus",
+   "hold the finished chart"
+  ],
+  "timing": {
+   "duration_s": "0.7–0.9 for the layer",
+   "pacing": "layer arrives right after the line settles, before attention drifts"
+  },
+  "easing": "Area flood: opacity on LIB['inOut.sine'] (or a clip wipe on C.reveal). Grid focus: blur 12→0 px and opacity 0→1 on C.land.",
+  "motion_character": "Calm; a second, softer wave after the main draw.",
+  "typography": "Title and axis labels come into focus with the grid, not before.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft swell under the flood or focus pull.",
+  "suitable_for": "clean editorial charts, finance and growth stories",
+  "unsuitable_for": "charts where precise reading is needed from the first frame",
+  "complexity": 1,
+  "requirements": "series; optional grid and labels",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LineThenLayers",
+   "props": {
+    "layers": "('area' | 'grid' | 'labels')[]",
+    "layerStart": "frame after the line ends"
+   },
+   "build": [
+    "Draw the line as usual.",
+    "Area: polygon from the same points closed to the baseline; fillOpacity = progress(frame, layerStart, 21, LIB['inOut.sine']) or a clipPath rect wiping left to right.",
+    "Grid/labels: CSS filter blur(mix(12,0,p)px), opacity p with C.land."
+   ]
+  },
+  "variations": [
+   "fill wipes left to right",
+   "gradient fill",
+   "annotations focus in one by one"
+  ],
+  "combines_with": [
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-BASELINE-LIFT",
+   "U-DATA-TREND-PHASE-COLOUR"
+  ],
+  "aliases": [
+   "vutbovas#1",
+   "i3xoej6f#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-COUNTER-LOCKED-FILL",
+  "name": "One progress value drives both the mark and the number",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "y1j7g4ae",
+    "t": [
+     0.0,
+     3.3
+    ],
+    "craft": 3,
+    "note": "wedge sweeps around an icon while the number curved along the rim counts at the same eased rate; the ring shrinks to rest size during the sweep (measured)"
+   },
+   {
+    "code": "s6gzadxv",
+    "t": [
+     1.6,
+     3.0
+    ],
+    "craft": 2,
+    "note": "wedge around a round badge, number above counts at the same rate"
+   },
+   {
+    "code": "b4h8j7vm",
+    "t": [
+     1.2,
+     2.1
+    ],
+    "craft": 3,
+    "note": "balance counts while an area chart draws, a dot rides the tip, both finish on the same frame"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "saas-software-demo",
+   "social-creator"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story",
+   "social-post",
+   "hook-opener"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "premium-luxury",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "counter-roll",
+   "text-on-path",
+   "pull-out",
+   "other:radial-wipe-sync",
+   "path-draw-stroke"
+  ],
+  "communicates": "The number and the shape are one fact; the viewer trusts the figure because the graphic moves with it.",
+  "why_it_works": "When the counter and the fill share one clock and one curve, every intermediate frame is self-consistent, which feels precise and premium. A mismatched counter breaks trust instantly.",
+  "visual_elements": "A radial wedge/ring around a central icon or badge, or a line/area chart; a counter (above, inside, or curved along the rim).",
+  "layout": "Centred hero element; counter above or inside. Portrait: big ring in the middle third.",
+  "sequence": [
+   "ring/chart appears (optionally oversized)",
+   "fill sweeps while the counter counts with the same progress",
+   "optional scale settle of the ring to its resting size during the sweep",
+   "both land on the same frame; small pop or glow"
+  ],
+  "timing": {
+   "duration_s": "0.9–3.3",
+   "pacing": "single continuous move; the landing frame is the hit"
+  },
+  "easing": "Shared ease, typically LIB['out.expo'] or C.land so the last digits slow down; never linear for the counter alone. Ring scale settle on C.heavy.",
+  "motion_character": "Unified and precise; decelerating arrival gives weight to the final number.",
+  "typography": "Tabular numerals; currency/percent sign static while digits roll; optional text on a path along the ring.",
+  "camera_3d": "Optional pull-out: the ring starts oversized and shrinks to rest (the camera effectively pulls back).",
+  "audio": "Recommendation only (clips were not listened to): a rising tick roll ending in a single soft hit at the landing.",
+  "suitable_for": "savings, balances, completion rates, share of total, finance apps",
+  "unsuitable_for": "values that are not proportional to a fill (e.g. unbounded counts on a ring)",
+  "complexity": 2,
+  "requirements": "final value, maximum (for share), icon",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LockedCounterFill",
+   "props": {
+    "value": "final",
+    "max": "ring full value",
+    "mark": "'wedge' | 'ring' | 'line'",
+    "ease": "curve name"
+   },
+   "build": [
+    "p = progress(frame, start, dur, curve(ease)); value_now = value * p.",
+    "Wedge: SVG arc path from -90° to -90° + 360°*(value/max)*p.",
+    "Counter text = format(value_now) with tabular-nums; for rim text use textPath on an arc above the ring.",
+    "Ring scale = tween(frame, start, dur, 1.6, 1, C.heavy) for the pull-out variant."
+   ]
+  },
+  "variations": [
+   "ring segments in category colours",
+   "final value pops in scale",
+   "colour shifts from red to green on crossing a target",
+   "bar chart instead of a ring"
+  ],
+  "combines_with": [
+   "U-DATA-SEGMENT-BRINGS-LABEL",
+   "U-DATA-LANDING-OVERSCALE",
+   "U-DATA-TIP-RIDER-LABEL"
+  ],
+  "aliases": [
+   "y1j7g4ae#0",
+   "s6gzadxv#0",
+   "b4h8j7vm#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-EMPTY-TRACK-FIRST",
+  "name": "Draw the empty containers, then fill the values",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "kmjrv7zw",
+    "t": [
+     1.6,
+     5.9
+    ],
+    "craft": 3,
+    "note": "rounded tubes rise empty one by one, then values shoot up inside in a fast springy cascade"
+   },
+   {
+    "code": "493mb012",
+    "t": [
+     0.3,
+     3.9
+    ],
+    "craft": 2,
+    "note": "ring outlines draw in one by one, then the coloured value arcs sweep in"
+   },
+   {
+    "code": "11h4ery1",
+    "t": [
+     1.0,
+     3.2
+    ],
+    "craft": 3,
+    "note": "a gradient ring sweeps a full turn, then a second colour claims a portion from the same start and a leader drops to the label"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story",
+   "comparison"
+  ],
+  "tones": [
+   "corporate-clean",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "path-draw-stroke",
+   "spring-overshoot",
+   "reveal-by-shape-wipe"
+  ],
+  "communicates": "Here is the scale (100%), now here is how much: the empty track sets the maximum before the value arrives.",
+  "why_it_works": "Showing capacity first gives every value a reference, so the viewer reads proportion, not just size. Two passes also double the rhythm: a slow structural pass, then a fast payoff pass.",
+  "visual_elements": "Empty tubes, ring tracks or full-circle outlines in a muted colour; value fills in an accent; axis ticks optional.",
+  "layout": "Rows of rings or tubes across the frame; single hero ring centred. Landscape suits rows; portrait suits 2–3 items or one ring.",
+  "sequence": [
+   "containers draw/rise one by one (slow, structural)",
+   "short hold on the empty set",
+   "values fill in a quick cascade (faster than the containers)",
+   "optional label or leader line on each value"
+  ],
+  "timing": {
+   "duration_s": "2–4",
+   "pacing": "containers ~0.3–0.6 s each with ~0.3–0.4 s stagger; values ~0.25 s stagger; the value pass should feel twice as fast"
+  },
+  "easing": "Containers C.land; values spring({response:0.35, damping:0.7}) for a lively overshoot inside the tube, or LIB['out.cubic'] for ring arcs. Use react(i) offsets, not an even stagger.",
+  "motion_character": "Calm build, energetic payoff.",
+  "typography": "Values or labels appear after the fill, small and aligned to each container.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): soft clicks for containers, a quick rising arpeggio for the value cascade.",
+  "suitable_for": "survey results, skill/score bars, completion rates, KPI rows",
+  "unsuitable_for": "single numbers without a natural maximum",
+  "complexity": 2,
+  "requirements": "values with a known maximum",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TrackThenFill",
+   "props": {
+    "values": "0–1 shares",
+    "shape": "'tube' | 'ring'",
+    "trackStart": "frame",
+    "fillStart": "frame"
+   },
+   "build": [
+    "Track i: height (or arc length) = tween(frame, trackStart + react(i), 12, 0, full, C.land).",
+    "Fill i: springTo(frame, fillStart + react(i, 0.6), 0, values[i]) mapped to height/arc.",
+    "Ring arcs via strokeDasharray on a circle with rotate(-90deg)."
+   ]
+  },
+  "variations": [
+   "counters at the tube tops",
+   "highest bar changes colour",
+   "rings nested concentrically",
+   "segment pops outward on arrival"
+  ],
+  "combines_with": [
+   "U-DATA-SEGMENT-BRINGS-LABEL",
+   "U-DATA-RING-ROW-SEQUENCE",
+   "U-DATA-TARGET-FIRST"
+  ],
+  "aliases": [
+   "kmjrv7zw#0",
+   "493mb012#0",
+   "11h4ery1#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-TWO-BEAT-SHARE",
+  "name": "A share revealed in two beats with a pause between",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "n9nm8lg0",
+    "t": [
+     1.0,
+     4.5
+    ],
+    "craft": 3,
+    "note": "a single line opens into a narrow wedge for the small share, pause, then the rest of the circle swings open"
+   },
+   {
+    "code": "a7ewfe1p",
+    "t": [
+     0.0,
+     3.1
+    ],
+    "craft": 2,
+    "note": "one bar fills the majority with a slow decelerating sweep, pause, then the minority in a contrasting colour (holds measured)"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "comparison",
+   "stat-highlight",
+   "chart-story"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "calm",
+   "energetic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "shape-morph",
+   "path-draw-stroke",
+   "ease-out-entrance",
+   "other:split-bar-fill"
+  ],
+  "communicates": "A split of a whole, told as two separate statements: 'this part… and the rest'.",
+  "why_it_works": "The pause turns a static proportion into a sentence with a comma; each share gets its own moment, so the small share is not lost next to the big one.",
+  "visual_elements": "A pie/donut or a single horizontal bar; two contrasting colours; optional counter inside each share.",
+  "layout": "Centred circle or full-width bar.",
+  "sequence": [
+   "start state: a single line (pie) or an empty bar",
+   "first share opens/fills",
+   "hold ~0.3–0.6 s",
+   "second share sweeps to complete the whole"
+  ],
+  "timing": {
+   "duration_s": "1.5–3",
+   "pacing": "first share 0.5–1.5 s, pause, second share 0.8–0.9 s"
+  },
+  "easing": "Both beats on LIB['out.cubic'] or C.land (decelerating into rest); the pause is a true hold.",
+  "motion_character": "Deliberate, conversational.",
+  "typography": "Percent labels appear with each share.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): two matching hits, one per share.",
+  "suitable_for": "majority/minority facts, survey splits, time or budget splits",
+  "unsuitable_for": "more than two categories (use U-DATA-SEGMENT-BRINGS-LABEL)",
+  "complexity": 1,
+  "requirements": "two shares summing to 100%",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TwoBeatShare",
+   "props": {
+    "share": "first share 0–1",
+    "form": "'pie' | 'bar'",
+    "pauseFrames": "hold between beats"
+   },
+   "build": [
+    "Beat 1: arc/width 0→share with C.land.",
+    "Hold pauseFrames.",
+    "Beat 2: second arc from share→1 with C.land, in the contrast colour."
+   ]
+  },
+  "variations": [
+   "percentage counters ride the fill edge",
+   "vertical bar",
+   "counter in the big slice",
+   "wedge pops outward afterward"
+  ],
+  "combines_with": [
+   "U-DATA-COUNTER-LOCKED-FILL",
+   "U-DATA-VERDICT-TINT"
+  ],
+  "aliases": [
+   "n9nm8lg0#0",
+   "a7ewfe1p#0"
+  ],
+  "basis": "measured",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-SEGMENT-BRINGS-LABEL",
+  "name": "Segments arrive one by one, each bringing its label",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "8v1d0hfu",
+    "t": [
+     0.5,
+     5.5
+    ],
+    "craft": 2,
+    "note": "each donut segment sweeps in, then an elbow leader draws to its colour-matched label"
+   },
+   {
+    "code": "kndnqw8x",
+    "t": [
+     2.0,
+     6.7
+    ],
+    "craft": 2,
+    "note": "the last segment closes the ring, then long leaders fan out to an aligned label column"
+   },
+   {
+    "code": "58nw93hu",
+    "t": [
+     0.9,
+     3.3
+    ],
+    "craft": 2,
+    "note": "each arc sweeps in at the same moment its legend row slides in"
+   },
+   {
+    "code": "ey5quod0",
+    "t": [
+     1.3,
+     7.4
+    ],
+    "craft": 2,
+    "note": "ring draws as one colour, splits into segments that rotate into place, then elbow hairlines extend to labels"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer",
+   "business-finance"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight",
+   "comparison"
+  ],
+  "tones": [
+   "corporate-clean",
+   "minimal-editorial",
+   "bold-loud",
+   "calm",
+   "warm-friendly"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "orbit-rotation",
+   "mask-reveal"
+  ],
+  "communicates": "A whole broken into named parts, read in order, with colour and name always arriving together.",
+  "why_it_works": "Pairing each segment with its label in time removes the legend lookup; the viewer never has to match colours. Leader lines physically connect the data to the words.",
+  "visual_elements": "Donut or pie, thin elbow leader lines or a legend column, percentage labels, optional centre total.",
+  "layout": "Landscape: chart left or centre, labels in an aligned column or on both sides. Portrait: chart top, legend rows below.",
+  "sequence": [
+   "track or first segment appears",
+   "segment i sweeps in",
+   "its label arrives: simultaneously (legend row) or right after (leader line draws out, label reveals)",
+   "repeat for each segment",
+   "optional centre total counts up"
+  ],
+  "timing": {
+   "duration_s": "0.5–1 per segment, ~0.5–0.8 per leader",
+   "pacing": "steady cadence; total 3–6 s"
+  },
+  "easing": "Segment sweep LIB['inOut.cubic'] or C.land; leader draw C.reveal; label MaskRise.",
+  "motion_character": "Orderly, informational, calm.",
+  "typography": "Labels aligned in a column; percentages in tabular numerals, colour-matched dot or text.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft click per segment; light ticks on leader lines.",
+  "suitable_for": "market share, budget splits, survey results, editorial explainers",
+  "unsuitable_for": "more than ~6 segments; fast social hooks (too slow)",
+  "complexity": 2,
+  "requirements": "category shares, names, colours",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SegmentLabelDonut",
+   "props": {
+    "segments": "{share, color, label}[]",
+    "labelMode": "'legend' | 'leader'",
+    "segFrames": "frames per segment"
+   },
+   "build": [
+    "Segment i arc from cumulative start to end, swept with dashoffset over segFrames using C.land, starting at react-scaled offsets.",
+    "Leader: polyline from the segment mid-angle on the outer radius → elbow → label x; draw with dashoffset on C.reveal after the segment completes.",
+    "Legend row i: MaskRise at the same frame the segment starts.",
+    "Optional centre total = sum of completed shares, counting."
+   ]
+  },
+  "variations": [
+   "active slice pops outward when named",
+   "labels on alternating sides",
+   "centre label swaps per segment",
+   "wedge rotates around the disc and settles before its callout"
+  ],
+  "combines_with": [
+   "U-DATA-EMPTY-TRACK-FIRST",
+   "U-DATA-DOT-MATRIX-SWEEP",
+   "U-DATA-COUNTER-LOCKED-FILL"
+  ],
+  "aliases": [
+   "8v1d0hfu#0",
+   "ey5quod0#0",
+   "kndnqw8x#0",
+   "g6ks4xng#0",
+   "58nw93hu#0",
+   "5uqd3bl0#1"
+  ],
+  "basis": "estimated",
+  "notes": "Merges the legend-row and leader-line variants: the shared principle is label arrival bound to segment arrival.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-DOT-MATRIX-SWEEP",
+  "name": "Dot-matrix half ring filled by an angular sweep",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "xbbufi5q",
+    "t": [
+     1.9,
+     5.4
+    ],
+    "craft": 3,
+    "note": "dots in concentric rows light as a sweep passes, segment by segment, each finished segment sends an elbow leader to its label"
+   },
+   {
+    "code": "m1l9syd4",
+    "t": [
+     2.0,
+     4.8
+    ],
+    "craft": 3,
+    "note": "half ring of small dots switches on as an invisible sweep passes, coloured by segment"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "chart-story",
+   "comparison"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "grid-tile-cascade",
+   "other:dot-matrix-chart",
+   "path-draw-stroke"
+  ],
+  "communicates": "Proportions as countable units: precise, editorial, a little technical.",
+  "why_it_works": "Discrete dots switching on make the fill feel granular and measured (like a print infographic or LED panel); the sweep is a familiar gauge motion, so it reads instantly.",
+  "visual_elements": "A semicircle of dots in concentric rows, 2–4 segment colours plus an unfilled grey, labels on elbow leaders, light paper or grid ground.",
+  "layout": "Half ring centred low in frame, labels left and right. Works in both aspects (portrait: larger ring, labels below).",
+  "sequence": [
+   "empty dot grid (or nothing)",
+   "an invisible angular sweep passes; dots behind it switch on in their segment colour",
+   "each completed segment draws a leader to its label",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "2.8–3.5 total, ~1 s per segment",
+   "pacing": "near-linear sweep; leaders between segments"
+  },
+  "easing": "Sweep angle near-linear (LIB['inOut.sine'] overall); each dot switches with a 2–3 frame scale pop.",
+  "motion_character": "Mechanical and granular, like an instrument.",
+  "typography": "Small labels with percentages on leader ends.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a fine granular crackle or tick-rate tied to the sweep speed.",
+  "suitable_for": "editorial infographics, survey shares, election/seat style results",
+  "unsuitable_for": "tiny screens (dots blur together); emotional hooks",
+  "complexity": 2,
+  "requirements": "segment shares; dot grid density",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "DotMatrixGauge",
+   "props": {
+    "segments": "{share, color, label}[]",
+    "rows": "concentric rows",
+    "dotsPerRow": "number"
+   },
+   "build": [
+    "Precompute dot positions on concentric semicircles with their angle θ.",
+    "Sweep angle a(frame) = π * progress(frame, start, dur, LIB['inOut.sine']).",
+    "Dot is on when θ ≤ a; colour = segment owning θ; scale = clamp01((a-θ)/δ) for a short pop.",
+    "When a passes a segment end, start its leader draw (C.reveal) and label MaskRise."
+   ]
+  },
+  "variations": [
+   "dots pop with scale",
+   "full circle",
+   "dots fall in from above",
+   "numbers count beside labels"
+  ],
+  "combines_with": [
+   "U-DATA-SEGMENT-BRINGS-LABEL",
+   "U-DATA-UNIT-GRID-FILL"
+  ],
+  "aliases": [
+   "xbbufi5q#0",
+   "m1l9syd4#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-RING-ROW-SEQUENCE",
+  "name": "A row of identical rings read as a sequence",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "6zvnyuem",
+    "t": [
+     2.4,
+     4.0
+    ],
+    "craft": 2,
+    "note": "value arcs fill left to right with increasing values (25→100), reading as stages"
+   },
+   {
+    "code": "ptviu6mv",
+    "t": [
+     2.6,
+     9.7
+    ],
+    "craft": 2,
+    "note": "three 24-hour dials each draw an arc over a different third of the day while their hands sweep"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "corporate-clean",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "orbit-rotation"
+  ],
+  "communicates": "Comparison across small multiples: stages of completion, or how time is split.",
+  "why_it_works": "Identical containers make differences in the fill the only variable; filling left to right in order turns a set of stats into a progression.",
+  "visual_elements": "3–5 identical rings or clock dials in a row, accent arcs, labels under each.",
+  "layout": "Horizontal row in landscape; in portrait stack 2×2 or a vertical column.",
+  "sequence": [
+   "empty rings present",
+   "arc 1 fills",
+   "arc 2 fills (stagger)",
+   "…",
+   "final ring completes (optional pulse/check)"
+  ],
+  "timing": {
+   "duration_s": "~0.6–0.8 per ring, 0.35 s stagger",
+   "pacing": "steady; final ring gets the accent"
+  },
+  "easing": "LIB['out.cubic'] per arc; clock hands linear.",
+  "motion_character": "Even, orderly.",
+  "typography": "Labels under each ring.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): ascending notes per ring.",
+  "suitable_for": "process stages, time allocation, multi-stat rows",
+  "unsuitable_for": "single numbers",
+  "complexity": 1,
+  "requirements": "values per ring (or time ranges per dial)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RingRow",
+   "props": {
+    "items": "{value | range, label}[]",
+    "dial": "'ring' | 'clock'"
+   },
+   "build": [
+    "Each ring: arc via dashoffset, start = base + react(i), C.land/out.cubic.",
+    "Clock variant: arc from range.start to range.end angle; hand angle = linear progress over the same range."
+   ]
+  },
+  "variations": [
+   "final ring pulses or checks at 100%",
+   "single dial with three coloured arcs",
+   "arcs fill as wedges"
+  ],
+  "combines_with": [
+   "U-DATA-EMPTY-TRACK-FIRST",
+   "U-DATA-SEGMENT-BRINGS-LABEL"
+  ],
+  "aliases": [
+   "6zvnyuem#0",
+   "ptviu6mv#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-RING-SPLITS-FOR-CLAIM",
+  "name": "Completed ring cleaves open to frame the claim",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "1j2hx0no",
+    "t": [
+     3.1,
+     4.3
+    ],
+    "craft": 2,
+    "note": "gauge arc completes into a full ring, then splits down the middle and the halves slide apart around the key line"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "split-panels",
+   "path-draw-stroke"
+  ],
+  "communicates": "The metric is complete, and it opens the door to the statement it supports.",
+  "why_it_works": "Reusing the chart as the frame for the next line keeps visual continuity and turns the end of the data into a transition.",
+  "visual_elements": "A ring gauge; two half-rings sliding apart; the claim text in the gap.",
+  "layout": "Centred; works in portrait.",
+  "sequence": [
+   "arc completes to a full ring",
+   "ring splits vertically",
+   "halves slide apart",
+   "claim text revealed in the opening"
+  ],
+  "timing": {
+   "duration_s": "~1.1",
+   "pacing": "complete ~0.6 s, split ~0.5 s"
+  },
+  "easing": "Complete on C.land; split on C.whip.",
+  "motion_character": "Mechanical, decisive.",
+  "typography": "Claim revealed by the moving halves (masked).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a click on completion, a mechanical slide on the split.",
+  "suitable_for": "stat-to-headline transitions",
+  "unsuitable_for": "multi-segment rings",
+  "complexity": 2,
+  "requirements": "ring value, claim text",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RingSplit",
+   "props": {
+    "splitAt": "frame",
+    "gap": "px"
+   },
+   "build": [
+    "Ring complete via dashoffset.",
+    "At splitAt render two half-ring paths clipped left/right; translateX ±gap with C.whip.",
+    "Text clipped to the gap rect so it is revealed by the opening."
+   ]
+  },
+  "variations": [
+   "horizontal split",
+   "halves become brackets around a number"
+  ],
+  "combines_with": [
+   "U-DATA-COUNTER-LOCKED-FILL",
+   "U-DATA-HELD-BACK-READING"
+  ],
+  "aliases": [
+   "1j2hx0no#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the transition family (shape-split transition).",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-HELD-BACK-READING",
+  "name": "Gauge reading held back until context is set",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ai6iw9r2",
+    "t": [
+     1.3,
+     7.2
+    ],
+    "craft": 2,
+    "note": "footage cards pile up, the pile darkens and a half-ring gauge sweeps on in front with a big percentage"
+   },
+   {
+    "code": "275jdgw4",
+    "t": [
+     0.0,
+     7.8
+    ],
+    "craft": 2,
+    "note": "ring fill visible from the start; its number fades in only after the explanation finishes"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "social-creator",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "chart-story"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "collage-pop",
+   "path-draw-stroke",
+   "progress-ring",
+   "other:delayed-value-reveal",
+   "ease-out-entrance"
+  ],
+  "communicates": "First the context, then the verdict: the number is the punchline.",
+  "why_it_works": "Withholding the number makes the viewer process the setup and wait for the payoff; dimming the context into a backdrop reuses it as stage set for the reading.",
+  "visual_elements": "Context layer (media pile, explanatory text), a gauge/ring, a big percentage.",
+  "layout": "Gauge centred over the dimmed context.",
+  "sequence": [
+   "context builds (media pile or text)",
+   "context dims/blurs to a backdrop",
+   "gauge sweeps or the number appears",
+   "hold on the reading"
+  ],
+  "timing": {
+   "duration_s": "2–7 including setup",
+   "pacing": "number arrives only after the setup has been read"
+  },
+  "easing": "Dim on LIB['inOut.sine']; gauge sweep C.land.",
+  "motion_character": "Patient, then pointed.",
+  "typography": "Large percentage, soft fade or MaskRise.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): music drops back under the setup and returns on the reading.",
+  "suitable_for": "survey results, 'X% of people…' hooks",
+  "unsuitable_for": "fast cuts where the number should lead",
+  "complexity": 2,
+  "requirements": "context media or text, percentage",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HeldBackGauge",
+   "props": {
+    "revealAt": "frame after the setup",
+    "context": "ReactNode"
+   },
+   "build": [
+    "Context opacity/brightness tween down from revealAt - 15.",
+    "Gauge arc sweeps from revealAt with C.land; percentage counts with the same progress."
+   ]
+  },
+  "variations": [
+   "needle instead of fill",
+   "counter rolls with the arc",
+   "pile blurs instead of darkens",
+   "ring pulses when the number lands"
+  ],
+  "combines_with": [
+   "U-DATA-COUNTER-LOCKED-FILL",
+   "U-DATA-RING-SPLITS-FOR-CLAIM"
+  ],
+  "aliases": [
+   "ai6iw9r2#0",
+   "275jdgw4#0"
+  ],
+  "basis": "estimated",
+  "notes": "275jdgw4 alone is close to a plain delayed fade; kept because the principle (number as late payoff) is sound.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-TUG-OF-WAR",
+  "name": "Contest swings before a decisive win",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "3a5kvwca",
+    "t": [
+     1.0,
+     5.3
+    ],
+    "craft": 3,
+    "note": "shared boundary of a two-colour bar pushes back and forth in springy jumps before one colour floods the bar (holds measured)"
+   },
+   {
+    "code": "j6obhgz5",
+    "t": [
+     0.9,
+     5.4
+    ],
+    "craft": 2,
+    "note": "boundary swings a couple of times, then one side surges to fill"
+   },
+   {
+    "code": "q98f49w6",
+    "t": [
+     0.0,
+     8.5
+    ],
+    "craft": 2,
+    "note": "two separate bars rise and fall against each other, then one shoots off the top with dust and the camera follows it"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "2d-motion-graphics",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "comparison",
+   "chart-story",
+   "stat-highlight",
+   "logo-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "elastic-bounce",
+   "glow-pulse",
+   "other:tug-of-war-bar",
+   "anticipation",
+   "physics-drop",
+   "particle-burst"
+  ],
+  "communicates": "A real contest with a clear winner: tension, then resolution.",
+  "why_it_works": "Back-and-forth motion builds suspense (anticipation) and makes the final surge feel earned; the decisive flood or runaway is a satisfying release.",
+  "visual_elements": "One bar split by a shared boundary in two colours, or two competing bars with icons on top; optional counters at each end.",
+  "layout": "Horizontal bar across the frame (landscape) or two vertical bars side by side (portrait).",
+  "sequence": [
+   "bar appears split near 50/50",
+   "boundary pushes one way, holds, pushes back (2–3 swings)",
+   "pause",
+   "one side surges and floods the whole bar (or shoots out of frame)",
+   "winner colour/glow holds"
+  ],
+  "timing": {
+   "duration_s": "4–8",
+   "pacing": "~0.4 s per push with ~0.8 s holds (measured holds); surge ~0.6–1 s"
+  },
+  "easing": "Each push: spring({response:0.3, damping:0.6}) for a visible overshoot; final surge: anticipate() small counter-move, then C.heavy or LIB['out.expo'].",
+  "motion_character": "Springy and physical, rising tension, then a heavy decisive move.",
+  "typography": "Side labels under each end; optional percent counters riding the boundary.",
+  "camera_3d": "Runaway variant: camera follows the winning bar upward.",
+  "audio": "Recommendation only (clips were not listened to): a thump per push, rising tension bed, impact or crowd swell on the win.",
+  "suitable_for": "A vs B comparisons, polls, product battles, 'which wins' hooks",
+  "unsuitable_for": "close or ambiguous results",
+  "complexity": 2,
+  "requirements": "two sides, a final winner; swing values (invented swings must be labelled as illustrative)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TugOfWarBar",
+   "props": {
+    "swings": "boundary positions 0–1 before the final",
+    "winner": "'a' | 'b'",
+    "holdFrames": "frames between pushes"
+   },
+   "build": [
+    "Boundary x = piecewise springTo between swing values, each starting after holdFrames.",
+    "Final: anticipate(frame, t, x_last, winner ? 1 : 0, {amount: 0.04}).",
+    "Two rects sharing the boundary; on the final, the losing colour cross-fades out (colour linear, not sprung).",
+    "Optional spark at the boundary on each push."
+   ]
+  },
+  "variations": [
+   "percent counters at each end",
+   "ends in a stalemate split",
+   "three bars; loser crumbles",
+   "runaway winner leaves frame and the camera follows"
+  ],
+  "combines_with": [
+   "U-DATA-VERDICT-TINT",
+   "U-DATA-LINE-RACE",
+   "U-DATA-RATE-CONTRAST-BARS"
+  ],
+  "aliases": [
+   "3a5kvwca#0",
+   "j6obhgz5#0",
+   "q98f49w6#0"
+  ],
+  "basis": "measured",
+  "notes": "If the swings are not real data, say so in the copy; the motion implies a history.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-RATE-CONTRAST-BARS",
+  "name": "Bars move at different speeds; the speed is the message",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "fr848vjt",
+    "t": [
+     1.4,
+     5.83
+    ],
+    "craft": 2,
+    "note": "two bars start together; one completes in a fraction of a second, the other crawls in small steps"
+   },
+   {
+    "code": "2q38453m",
+    "t": [
+     0.4,
+     4.9
+    ],
+    "craft": 2,
+    "note": "one bar advances steadily while others stall, then the laggards surge to match and the group changes colour"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "saas-software-demo",
+   "social-creator",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "comparison",
+   "stat-highlight",
+   "chart-story"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "other:speed-contrast",
+   "stagger-cascade",
+   "other:colour-sweep-payoff"
+  ],
+  "communicates": "Speed or efficiency difference: fast vs slow, or everyone catching up.",
+  "why_it_works": "Time is the encoded variable, so the viewer feels the difference rather than reading it; a crawling bar is mildly frustrating, which sells the fast one.",
+  "visual_elements": "Two or more progress bars with labels; optional counters; colour change on completion.",
+  "layout": "Stacked horizontal bars; portrait friendly.",
+  "sequence": [
+   "bars start together",
+   "one completes fast (or advances steadily); others crawl/stall",
+   "pause",
+   "optional: laggards surge and the group changes colour together"
+  ],
+  "timing": {
+   "duration_s": "2–5",
+   "pacing": "fast bar ~0.5 s; slow bar stepped over the rest of the clip"
+  },
+  "easing": "Fast bar LIB['inOut.cubic']; slow bar stepped linear (small discrete jumps); surge LIB['out.cubic'].",
+  "motion_character": "Deliberately uneven.",
+  "typography": "Bar labels (old way / new way).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a quick swoosh for the fast bar, slow ticks for the crawler.",
+  "suitable_for": "workflow speed claims, tool comparisons, catch-up stories",
+  "unsuitable_for": "quantity comparisons (use U-DATA-BAR-CASCADE-GROW)",
+  "complexity": 1,
+  "requirements": "two processes and their relative speed",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RateContrastBars",
+   "props": {
+    "bars": "{label, durFrames, stepped?}[]"
+   },
+   "build": [
+    "Width_i = progress(frame, start, durFrames_i, ease_i).",
+    "Stepped: floor(p*steps)/steps with tiny tweens between steps.",
+    "Surge: on a set frame, tween stalled bars to the leader's value."
+   ]
+  },
+  "variations": [
+   "percentage counters beside bars",
+   "slow bar gives up and resets",
+   "laggards surge at different times",
+   "bars end at 100% with a check"
+  ],
+  "combines_with": [
+   "U-DATA-TUG-OF-WAR",
+   "U-DATA-VERDICT-TINT"
+  ],
+  "aliases": [
+   "fr848vjt#0",
+   "2q38453m#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-BAR-CASCADE-GROW",
+  "name": "Bars grow in a cascade with labels riding the caps",
+  "family": "DATA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "7syaxwv0",
+    "t": [
+     0.4,
+     3.5
+    ],
+    "craft": 1,
+    "note": "bars grow from the axis with an elastic overshoot, label riding the cap (measured)"
+   },
+   {
+    "code": "tgbafz03",
+    "t": [
+     0.0,
+     0.8
+    ],
+    "craft": 3,
+    "note": "bars start bunched at the centre and fan out to their spacing while growing"
+   },
+   {
+    "code": "lvnc147u",
+    "t": [
+     0.1,
+     1.9
+    ],
+    "craft": 2,
+    "note": "mirrored bars grow outward from a central gutter, rows cascading"
+   },
+   {
+    "code": "0m2znq8l",
+    "t": [
+     0.3,
+     6.4
+    ],
+    "craft": 2,
+    "note": "name rows first, then each row fills with a bar"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance",
+   "social-creator"
+  ],
+  "use_cases": [
+   "chart-story",
+   "comparison",
+   "stat-highlight",
+   "list-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "corporate-clean",
+   "minimal-editorial",
+   "bold-loud",
+   "techy-futuristic",
+   "premium-luxury"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "elastic-bounce"
+  ],
+  "communicates": "Ranked or compared quantities, built so the viewer reads each bar as it arrives.",
+  "why_it_works": "A cascade gives each bar its own moment and an order; labels riding the cap keep the value attached to the motion. Overshoot adds physical weight; fanning out adds energy.",
+  "visual_elements": "Vertical or horizontal bars, cap labels or value pills, an axis or a pill-shaped ruler, optional mirrored layout for two groups.",
+  "layout": "Vertical bars for landscape; horizontal rows for portrait. Mirrored bars need a central gutter with labels in it.",
+  "sequence": [
+   "axis/ruler appears (or labels list first)",
+   "bars grow one after another from the axis (optionally fanning out from a bunch)",
+   "cap labels ride the tips",
+   "settle with a small overshoot",
+   "optional winner highlight"
+  ],
+  "timing": {
+   "duration_s": "0.6–1 per bar, 0.2–0.3 s stagger; fan-out ~0.8 s total",
+   "pacing": "complete the set in 1–3 s"
+  },
+  "easing": "Calm: C.land. Physical: withBounce(C.land, 1, {share:0.4}) or spring({response:0.45, damping:0.7}) on height (measured elastic ~1 s per bar). Fan-out: LIB['out.expo'] on x. Use react(i) offsets.",
+  "motion_character": "Weighty grow with a felt landing; avoid more than one visible bounce for premium tone.",
+  "typography": "Labels ride bar tips; values in tabular numerals; ruler numbers 0–100 inside a pill under the bars.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a pluck per bar, rising in pitch with height.",
+  "suitable_for": "rankings, comparisons, survey results, two-group comparisons (mirrored)",
+  "unsuitable_for": "many categories (>8) in portrait",
+  "complexity": 1,
+  "requirements": "values, labels, scale max",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CascadeBars",
+   "props": {
+    "values": "number[]",
+    "labels": "string[]",
+    "orientation": "'v' | 'h' | 'mirrored'",
+    "fanOut": "boolean",
+    "bounce": "boolean"
+   },
+   "build": [
+    "h_i = full_i * (bounce ? springTo(frame, start + react(i), 0, 1, {response:0.45, damping:0.7}) : progress(frame, start + react(i), 18, C.land)).",
+    "fanOut: x_i = mix(centerX, finalX_i, progress(frame, start, 24, LIB['out.expo'])).",
+    "Cap label y follows the bar top; value text counts with the same progress.",
+    "Mirrored: two rects per row growing from the centre line in opposite directions."
+   ]
+  },
+  "variations": [
+   "one overshoot only for a calmer feel",
+   "counters at bar ends",
+   "winner row glows",
+   "bars race simultaneously",
+   "ticks highlight as each bar reaches them"
+  ],
+  "combines_with": [
+   "U-DATA-LIT-BAR-OBJECTS",
+   "U-DATA-RANK-PEDESTALS",
+   "U-DATA-VERDICT-TINT"
+  ],
+  "aliases": [
+   "7syaxwv0#0",
+   "0m2znq8l#0",
+   "lvnc147u#0",
+   "jh59yorb#0",
+   "tgbafz03#0"
+  ],
+  "basis": "measured",
+  "notes": "The baseline bar build. tgbafz03#0 adds a lateral fan-out to the same cascade grow; kept as a variation rather than a separate pattern.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-LIT-BAR-OBJECTS",
+  "name": "Bars staged as lit objects on a horizon",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "e1av60ao",
+    "t": [
+     0.0,
+     3.08
+    ],
+    "craft": 3,
+    "note": "three box bars of different heights stand on the crown of a slowly spinning globe, labels on their top faces"
+   },
+   {
+    "code": "tgbafz03",
+    "t": [
+     0.0,
+     4.2
+    ],
+    "craft": 3,
+    "note": "bars brightest at the floor, dimming upward, with bloom on a dark floor plane"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "data-viz-infographic",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "hook-opener",
+   "comparison",
+   "chart-story"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean",
+   "premium-luxury"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "continuous-loop",
+   "glow-pulse"
+  ],
+  "communicates": "Data with presence and scale: the bars are objects in a world, not ink on a page.",
+  "why_it_works": "Lighting and a ground plane give bars mass and depth; a moving horizon (spinning globe) adds life to an otherwise static result and implies global reach.",
+  "visual_elements": "Box or capsule bars, a floor plane or globe horizon, under-lighting gradient and bloom, small label tags.",
+  "layout": "Bars on the lower third horizon, sky/ground above for the title. Portrait: closer framing, 3 bars max.",
+  "sequence": [
+   "horizon present (globe spinning or dark floor)",
+   "bars rise from the surface",
+   "labels appear on top faces",
+   "continuous slow horizon motion keeps the shot alive"
+  ],
+  "timing": {
+   "duration_s": "3+ (loopable)",
+   "pacing": "rise ~1 s, then continuous linear spin"
+  },
+  "easing": "Rise C.land; spin linear; glow static or slow C.drift breathing.",
+  "motion_character": "Monumental, calm, slow.",
+  "typography": "Small tags on top faces or floating above.",
+  "camera_3d": "True 3D (R3F Studio with boxes on a sphere) or 2.5D with gradients; key light from below the bars for the glow look.",
+  "audio": "Recommendation only (clips were not listened to): low pad; soft impacts as bars land.",
+  "suitable_for": "global stats, premium reports, tech/finance brand moments",
+  "unsuitable_for": "exact value reading; many categories",
+  "complexity": 3,
+  "requirements": "3–5 values, labels; globe texture if using the planet horizon",
+  "tools": [
+   "remotion",
+   "r3f",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HorizonBars",
+   "props": {
+    "values": "number[]",
+    "horizon": "'globe' | 'floor'",
+    "spinSpeed": "deg/s"
+   },
+   "build": [
+    "R3F: Studio scene, sphere with a dot-map texture; group rotation.y = spinSpeed * frame/fps (frame-pure).",
+    "Boxes parented to a non-rotating group at the crown; height scale = tween(frame, s + react(i), 30, 0, v_i, C.land), pivot at the base.",
+    "2.5D floor variant: SVG rects with a vertical gradient (bright at base), a blurred ellipse for bloom on the floor, ContactShadow-like soft shadow."
+   ]
+  },
+  "variations": [
+   "bars stand at real map locations",
+   "reflections on a glossy floor",
+   "glow tracks the tallest bar",
+   "bars grow on the beat"
+  ],
+  "combines_with": [
+   "U-DATA-BAR-CASCADE-GROW",
+   "U-DATA-DEPTH-FIELD-OBJECTS",
+   "U-DATA-CAMERA-TOUR-STOPS"
+  ],
+  "aliases": [
+   "e1av60ao#0",
+   "tgbafz03#1"
+  ],
+  "basis": "estimated",
+  "notes": "tgbafz03#1 is styling only; merged here because the lit-object look is the reusable principle.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-RANK-PEDESTALS",
+  "name": "Pedestals rise to form a ranking",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "psryalzn",
+    "t": [
+     0.3,
+     1.3
+    ],
+    "craft": 2,
+    "note": "pedestals of increasing height push up from the bottom edge in order, labels on top"
+   },
+   {
+    "code": "6vpzh1jw",
+    "t": [
+     0.4,
+     1.5
+    ],
+    "craft": 2,
+    "note": "three podiums rise winner-first, then second and third"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "comparison",
+   "process-steps",
+   "stat-highlight"
+  ],
+  "tones": [
+   "playful",
+   "bold-loud",
+   "corporate-clean"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance"
+  ],
+  "communicates": "Ranking: who is first, who is second, as a physical podium or staircase.",
+  "why_it_works": "A podium is a universal symbol for ranking; height plus order gives two cues at once. Winner-first front-loads the answer; reverse order builds suspense.",
+  "visual_elements": "Pedestals/podiums with badges or logos on top, labels on the faces.",
+  "layout": "Centred row; tallest in the centre (podium) or ascending left to right (staircase).",
+  "sequence": [
+   "empty floor",
+   "pedestals rise from below frame in rank order (winner first, or ascending)",
+   "items land on top",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "1–1.5",
+   "pacing": "~0.3–0.6 s per rise, 0.2–0.4 s apart"
+  },
+  "easing": "C.land with slight motion blur on fast frames; items on top spring({response:0.35, damping:0.75}).",
+  "motion_character": "Quick, proud, upward.",
+  "typography": "Rank numbers on faces.",
+  "camera_3d": "Optional 2.5D faces with shading.",
+  "audio": "Recommendation only (clips were not listened to): three rising hits; a flourish on the winner.",
+  "suitable_for": "top-3 lists, awards, leaderboards",
+  "unsuitable_for": "close values where height differences mislead",
+  "complexity": 1,
+  "requirements": "ranked items, logos/badges",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RankPedestals",
+   "props": {
+    "items": "{label, icon, rank}[]",
+    "order": "'winner-first' | 'ascending' | 'reverse'"
+   },
+   "build": [
+    "Rise order from the order prop; y = tween(frame, s + react(k), 12, frameBottom, restY, C.land).",
+    "Item on top follows with a 3-frame drag() and spring on scale."
+   ]
+  },
+  "variations": [
+   "reverse order for suspense (3rd, 2nd, 1st)",
+   "confetti on the winner",
+   "pedestals as bars with counters",
+   "final pedestal glows"
+  ],
+  "combines_with": [
+   "U-DATA-CAMERA-TOUR-STOPS",
+   "U-DATA-BAR-CASCADE-GROW"
+  ],
+  "aliases": [
+   "psryalzn#0",
+   "6vpzh1jw#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-CAMERA-TOUR-STOPS",
+  "name": "Camera tours the data, stopping on each item",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "f10hha7o",
+    "t": [
+     0.8,
+     8.5
+    ],
+    "craft": 3,
+    "note": "physical columns of rising height carry items; after the wide build the camera climbs the staircase stopping on each in rank order (stops measured)"
+   },
+   {
+    "code": "mkbadzcm",
+    "t": [
+     0.1,
+     4.2
+    ],
+    "craft": 3,
+    "note": "a highlight marker jumps day to day through a calendar grid, accelerating, while the frame tracks and pushes in; far cells go soft"
+   },
+   {
+    "code": "pinz1aww",
+    "t": [
+     0.0,
+     2.9
+    ],
+    "craft": 2,
+    "note": "the camera travels a dashed path from one person icon to the next, each with name and figure"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer",
+   "data-viz-infographic",
+   "personal-intro-portfolio",
+   "3d-motion-product-viz",
+   "business-finance"
+  ],
+  "use_cases": [
+   "comparison",
+   "stat-highlight",
+   "list-reveal",
+   "feature-showcase",
+   "countdown",
+   "hook-opener"
+  ],
+  "tones": [
+   "premium-luxury",
+   "dramatic-cinematic",
+   "urgent",
+   "techy-futuristic",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "pan",
+   "other:camera-follow-highlight",
+   "path-draw-stroke",
+   "typewriter"
+  ],
+  "communicates": "A countdown or a walk-through: each item gets its own close-up moment in order.",
+  "why_it_works": "A wide shot shows the structure; the tour then gives each value a full-frame moment, like a presenter pointing. Accelerating hops build urgency (time running out).",
+  "visual_elements": "A chart or grid larger than the frame (staircase of plinths, calendar, path of figures), a highlight marker, labels per stop.",
+  "layout": "Wide establishing shot, then close framing per stop. Portrait favours vertical tours (staircase); landscape favours horizontal paths.",
+  "sequence": [
+   "establishing wide shot of the whole data set",
+   "camera moves to item 1, holds",
+   "moves to item 2, holds …",
+   "optional acceleration across stops",
+   "final stop holds, or pull back to all"
+  ],
+  "timing": {
+   "duration_s": "4–8",
+   "pacing": "~1.3 s per stop (measured) for rankings; 0.2–0.3 s per hop for accelerating countdowns"
+  },
+  "easing": "Each camera move C.heavy (slow push-off, decisive arrival); for accelerating hops, shorten segment durations with ramp(…, LIB['ramp.speedUp']). Depth blur on non-focused items.",
+  "motion_character": "Guided, presenter-like; weighty moves with clean holds.",
+  "typography": "Labels per stop; the active number can change colour on arrival (see U-DATA-VERDICT-TINT).",
+  "camera_3d": "2D camera (translate/scale) via Camera.tsx keyframes; optional depth-of-field blur on distant items.",
+  "audio": "Recommendation only (clips were not listened to): a whoosh per move and a tick per stop; accelerating ticks for countdowns.",
+  "suitable_for": "rankings, countdowns, comparisons across people/items, deadlines",
+  "unsuitable_for": "short clips (<3 s); sets with more than ~6 stops unless accelerating",
+  "complexity": 3,
+  "requirements": "item positions in a large layout, ranking order",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "DataTour",
+   "props": {
+    "stops": "{x, y, scale, hold}[]",
+    "moveFrames": "frames per move (array for acceleration)"
+   },
+   "build": [
+    "Build Camera keyframes: for each stop a move (C.heavy) followed by a hold.",
+    "Acceleration: moveFrames_i = round(base * (1 - i/(n+2))).",
+    "Blur items by distance from the current focus: filter blur(min(8, d/200)px).",
+    "Highlight marker position tweens with the camera, leading by 2 frames."
+   ]
+  },
+  "variations": [
+   "hops leave trailing marks",
+   "tempo matched to a beat",
+   "marker skips ahead in bursts",
+   "final pull-back shows everything"
+  ],
+  "combines_with": [
+   "U-DATA-RANK-PEDESTALS",
+   "U-DATA-VERDICT-TINT",
+   "U-DATA-FOLLOW-CAM-HEAD",
+   "U-DATA-MILESTONE-TRACK"
+  ],
+  "aliases": [
+   "f10hha7o#0",
+   "mkbadzcm#0",
+   "pinz1aww#1"
+  ],
+  "basis": "measured",
+  "notes": "Overlaps the camera family (guided pan/tour).",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-UNIT-GRID-FILL",
+  "name": "Units in a grid light up one by one",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "6nqi1mjh",
+    "t": [
+     2.0,
+     3.7
+    ],
+    "craft": 3,
+    "note": "a crowd of identical white figures; random ones flash pink then lock red, one after another"
+   },
+   {
+    "code": "h3fqrj8y",
+    "t": [
+     2.0,
+     4.4
+    ],
+    "craft": 3,
+    "note": "days on a month grid turn into solid two-colour blocks in sequence"
+   },
+   {
+    "code": "1yja2yhz",
+    "t": [
+     5.9,
+     6.5
+    ],
+    "craft": 3,
+    "note": "a full-frame grid of cards fills by columns to imply a large library"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "data-viz-infographic",
+   "saas-software-demo",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "hook-opener",
+   "timeline",
+   "announcement",
+   "logo-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "urgent",
+   "bold-loud",
+   "playful",
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "grid-tile-cascade",
+   "glow-pulse"
+  ],
+  "communicates": "Count and proportion as individual units (people, days, items): this many out of all of them.",
+  "why_it_works": "Isotype-style units make numbers human and countable; flagging them one by one gives the statistic a pace, and the random order keeps it organic.",
+  "visual_elements": "A grid or crowd of identical icons/cells, one or two flag colours, optional title.",
+  "layout": "Full-width grid; crowds can bleed off frame to imply 'more'. Works in both aspects.",
+  "sequence": [
+   "neutral grid or crowd present (or filling in fast)",
+   "units flip to the flag colour one by one (random or ordered)",
+   "optional pre-flash before locking",
+   "final proportion holds"
+  ],
+  "timing": {
+   "duration_s": "1.5–2.5",
+   "pacing": "~0.1 s flash, 0.15–0.25 s between units; grid build ~0.6 s total"
+  },
+  "easing": "Flip: colour step with a 2-frame flash (linear); grid entry C.land with a tight stagger by column.",
+  "motion_character": "Granular, accumulating, slightly unsettling for negative stats.",
+  "typography": "Title above; optional counter ticking up as units flip.",
+  "camera_3d": "Optional depth: crowd in 3D with figures at varying distance.",
+  "audio": "Recommendation only (clips were not listened to): a soft tick per flagged unit, accelerating.",
+  "suitable_for": "'1 in 5 people', days used/left, library volume, attendance",
+  "unsuitable_for": "large exact numbers (>200 units become texture)",
+  "complexity": 2,
+  "requirements": "unit icon, total and flagged counts",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "UnitGrid",
+   "props": {
+    "total": "number",
+    "flagged": "number",
+    "order": "'random' | 'reading'",
+    "seed": "number"
+   },
+   "build": [
+    "Positions on a grid (or jittered crowd with rand(seed+i)).",
+    "Choose flagged indices: random permutation from rand(seed).",
+    "Flip frame f_k = start + k*gap; colour = frame < f_k ? base : frame < f_k+3 ? flash : flag.",
+    "Optional counter = number of units with frame ≥ f_k."
+   ]
+  },
+  "variations": [
+   "flags in brand colour",
+   "flagged figures step forward",
+   "count ticks up as they flip",
+   "checkmarks instead of fills",
+   "grid scrolls slowly after filling"
+  ],
+  "combines_with": [
+   "U-DATA-DOT-MATRIX-SWEEP",
+   "U-DATA-VERDICT-TINT",
+   "U-DATA-CAMERA-TOUR-STOPS"
+  ],
+  "aliases": [
+   "6nqi1mjh#0",
+   "h3fqrj8y#0",
+   "1yja2yhz#2"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-VERDICT-TINT",
+  "name": "Colour delivers the verdict after a neutral beat",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "mkbadzcm",
+    "t": [
+     4.1,
+     4.4
+    ],
+    "craft": 3,
+    "note": "when the marker reaches its final cell, only the numeral flips to an alarm hue"
+   },
+   {
+    "code": "v3zayup2",
+    "t": [
+     3.7,
+     7.3
+    ],
+    "craft": 2,
+    "note": "two options in neutral frames; after a beat one turns red, the other green, at the same moment"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "comparison",
+   "countdown",
+   "stat-highlight",
+   "hook-opener"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "urgent",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "scale-burst",
+   "other:verdict-tint",
+   "highlight-box"
+  ],
+  "communicates": "Judgement: this one is bad, that one is good; or: this is the danger number.",
+  "why_it_works": "Holding neutral first lets the viewer compare without bias; the simultaneous colour change is a clear, instant verdict. Changing only the numeral keeps the rest of the design calm.",
+  "visual_elements": "Two options or a final value in neutral styling; red/green or neutral/alarm colours on outlines, numerals or backgrounds.",
+  "layout": "Side by side (landscape) or stacked (portrait).",
+  "sequence": [
+   "neutral presentation",
+   "beat (0.5–1 s)",
+   "colour flips at once on the outline/numeral",
+   "optional icon stamp (check/cross)"
+  ],
+  "timing": {
+   "duration_s": "0.1 colour flip after a 0.5–1 s neutral hold",
+   "pacing": "flip on a beat"
+  },
+  "easing": "Colour change within 1–3 frames (linear); never spring colour. Optional scale pulse spring({response:0.25, damping:0.6}).",
+  "motion_character": "Crisp, decisive.",
+  "typography": "Only the numeral changes; weight and size stay.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a buzz for wrong, a chime for right; or a single alarm hit.",
+  "suitable_for": "do/don't comparisons, deadlines, thresholds",
+  "unsuitable_for": "audiences or brands where red/green reads ambiguously (add icons)",
+  "complexity": 1,
+  "requirements": "two options or a target value; theme meaning colours",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "VerdictTint",
+   "props": {
+    "at": "frame",
+    "targets": "{id, color}[]",
+    "stamp": "boolean"
+   },
+   "build": [
+    "Colour = frame < at ? neutral : verdict colour (cross-fade over 2 frames).",
+    "Optional stamp icon with springTo scale 1.4→1.",
+    "Loser can desaturate via filter saturate(0.2)."
+   ]
+  },
+  "variations": [
+   "check and cross icons stamp on",
+   "losing card desaturates",
+   "the marker itself shifts hue",
+   "numeral shakes"
+  ],
+  "combines_with": [
+   "U-DATA-TUG-OF-WAR",
+   "U-DATA-CAMERA-TOUR-STOPS",
+   "U-DATA-CARDS-THEN-METRICS",
+   "U-DATA-TREND-PHASE-COLOUR"
+  ],
+  "aliases": [
+   "v3zayup2#0",
+   "mkbadzcm#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-CARDS-THEN-METRICS",
+  "name": "Content cards enter, then their metrics light up",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "a0hr3gih",
+    "t": [
+     0.5,
+     2.6
+    ],
+    "craft": 2,
+    "note": "vertical video cards fly up into a row with motion blur; after a beat the row pushes in and each metric pill gets a bright outline"
+   },
+   {
+    "code": "vkr3jodw",
+    "t": [
+     0.3,
+     2.5
+    ],
+    "craft": 2,
+    "note": "two cards shoot up right-first, lock edge to edge, then their metric pills light after a beat"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "comparison",
+   "stat-highlight"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "trail-motion-blur",
+   "highlight-box"
+  ],
+  "communicates": "These pieces of content performed; look at their numbers.",
+  "why_it_works": "Separating the entrance (what) from the highlight (how well) gives two clear beats; the outline draws the eye to the metric without moving the layout.",
+  "visual_elements": "Vertical content cards (video thumbnails), metric pills (views, likes), bright outline highlight.",
+  "layout": "Row of 2–5 portrait cards in landscape; in portrait, 2 cards side by side.",
+  "sequence": [
+   "cards fly up into place one after another with motion blur",
+   "lock into the row",
+   "beat",
+   "row pushes in slightly; metric pills get outlines (staggered)"
+  ],
+  "timing": {
+   "duration_s": "~2",
+   "pacing": "entries ~0.4 s strong ease-out; push ~0.4 s"
+  },
+  "easing": "Entries LIB['out.expo'] with directional blur on fast frames; push C.heavy; outline draw C.reveal.",
+  "motion_character": "Snappy entrance, calm emphasis.",
+  "typography": "Metric values in pills, counted up optionally.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): whooshes per card, a ping per highlighted metric.",
+  "suitable_for": "creator results, A/B content comparisons, social proof",
+  "unsuitable_for": "non-content data",
+  "complexity": 2,
+  "requirements": "thumbnails and metric values",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CardsThenMetrics",
+   "props": {
+    "cards": "{thumb, metric}[]",
+    "highlightAt": "frame"
+   },
+   "build": [
+    "Card y = tween(frame, s + react(i), 12, below, rest, LIB['out.expo']); blur = |dy/dt| mapped to px.",
+    "At highlightAt: group scale tween 1→1.05 C.heavy; pill outlines drawn with dashoffset C.reveal at react(i)."
+   ]
+  },
+  "variations": [
+   "counts roll up",
+   "winner card scales up",
+   "loser card dims"
+  ],
+  "combines_with": [
+   "U-DATA-VERDICT-TINT",
+   "U-DATA-MAGNITUDE-STEPS"
+  ],
+  "aliases": [
+   "a0hr3gih#0",
+   "vkr3jodw#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the UI family (card cascades).",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-PHYSICS-SORT",
+  "name": "Items fall and sort themselves into bins",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "t3cug153",
+    "t": [
+     0.0,
+     2.0
+    ],
+    "craft": 2,
+    "note": "items fall onto a peaked divider and bounce into one of two labelled containers; the piles show the split"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "comparison",
+   "stat-highlight",
+   "chart-story"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "physics-drop",
+   "elastic-bounce",
+   "other:physics-sort-chart"
+  ],
+  "communicates": "A split or distribution built from individual items, as if by nature.",
+  "why_it_works": "Physics makes the result feel inevitable and playful; piles are an intuitive bar chart.",
+  "visual_elements": "Falling items (balls, icons, faces), a peaked divider, two or more labelled bins.",
+  "layout": "Centre-top drop point, bins at the bottom.",
+  "sequence": [
+   "items drop from above",
+   "hit the divider and bounce left or right",
+   "settle into bins",
+   "piles show the proportion"
+  ],
+  "timing": {
+   "duration_s": "~2",
+   "pacing": "continuous stream, quick settle"
+  },
+  "easing": "Precomputed gravity + restitution (bounce damping) per item; no curves.",
+  "motion_character": "Playful, bouncy, physical.",
+  "typography": "Bin labels; optional counters above bins.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): small pings per bounce, layered.",
+  "suitable_for": "playful splits, preferences, A/B outcomes",
+  "unsuitable_for": "serious or precise data",
+  "complexity": 3,
+  "requirements": "counts per bin, item icon",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PhysicsSort",
+   "props": {
+    "counts": "number[]",
+    "seed": "number"
+   },
+   "build": [
+    "Precompute trajectories offline (or deterministically per item with rand(seed+i)): fall, divider bounce, bin landing.",
+    "Render positions by frame lookup (frame-pure); stack landing positions into piles."
+   ]
+  },
+  "variations": [
+   "three bins",
+   "items are logos or faces",
+   "counters above bins tick up"
+  ],
+  "combines_with": [
+   "U-DATA-UNIT-GRID-FILL"
+  ],
+  "aliases": [
+   "t3cug153#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-DEPTH-FIELD-OBJECTS",
+  "name": "Data-themed objects drift through depth around the subject",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "me2tb0a2",
+    "t": [
+     0.7,
+     6.9
+    ],
+    "craft": 3,
+    "note": "chart candles pulled off the chart float at three depths, rising past the camera, near ones blurred"
+   },
+   {
+    "code": "lvfcary0",
+    "t": [
+     0.4,
+     7.6
+    ],
+    "craft": 2,
+    "note": "reward objects rain in front of and behind a device, getting denser as the balance counts up"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "2d-motion-graphics",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "chart-story",
+   "stat-highlight",
+   "app-demo"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "bold-loud"
+  ],
+  "tags": [
+   "parallax-layers",
+   "stagger-cascade",
+   "counter-number",
+   "particle-burst",
+   "physics-drop"
+  ],
+  "communicates": "An atmosphere of the data (markets, rewards) surrounding the subject; abundance or volatility.",
+  "why_it_works": "Layered depth with blur makes flat data feel cinematic; tying density to the counter makes growth visible as abundance.",
+  "visual_elements": "Many small themed objects (candles, coins, icons) at 2–3 depth layers, a central subject (device, person, number).",
+  "layout": "Subject centred; objects all around with near ones large and blurred.",
+  "sequence": [
+   "subject present",
+   "objects rise or fall through the depth layers",
+   "density/speed tied to the counter or the story",
+   "continuous drift after the main beat"
+  ],
+  "timing": {
+   "duration_s": "1.5–7",
+   "pacing": "rise ~1.5 s ease-out, then linear drift; density ramps over ~3 s"
+  },
+  "easing": "Entry LIB['out.cubic']; then linear drift with wiggle() for organic sway.",
+  "motion_character": "Floaty, ambient, layered parallax.",
+  "typography": null,
+  "camera_3d": "2.5D parallax layers (speed and blur by depth) or true 3D instances in R3F.",
+  "audio": "Recommendation only (clips were not listened to): shimmer or coin sounds whose density follows the counter.",
+  "suitable_for": "finance/crypto atmosphere, rewards, creator earnings",
+  "unsuitable_for": "precise data reading",
+  "complexity": 3,
+  "requirements": "object sprites or simple shapes; subject",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "DepthFieldObjects",
+   "props": {
+    "count": "number",
+    "layers": "3",
+    "direction": "'up' | 'down'",
+    "densityAt": "(frame) => 0–1"
+   },
+   "build": [
+    "For object i: depth layer z = i % layers; speed and size scale with z; blur stronger for the nearest layer.",
+    "y = y0 + dir * speed_z * frame (wrap with modulo for loops); x from rand(seed+i).",
+    "Visible when rand(seed+i+99) < densityAt(frame)."
+   ]
+  },
+  "variations": [
+   "red candles falling for loss",
+   "candles snap into a real chart at the end",
+   "coins, hearts or followers instead",
+   "bursts on each digit milestone"
+  ],
+  "combines_with": [
+   "U-DATA-COUNTER-WITH-SPATIAL-MOVE",
+   "U-DATA-LIT-BAR-OBJECTS"
+  ],
+  "aliases": [
+   "me2tb0a2#0",
+   "lvfcary0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the FX family (particles) and the camera family (parallax).",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-COUNT-THEN-LEAP",
+  "name": "Believable count, then a leap to the real figure",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "tqo8qqsd",
+    "t": [
+     0.0,
+     2.2
+    ],
+    "craft": 2,
+    "note": "follower count climbs at a believable pace, then leaps in one burst with ghosted echo digits"
+   },
+   {
+    "code": "h5n9vpxz",
+    "t": [
+     0.0,
+     2.8
+    ],
+    "craft": 2,
+    "note": "metric rolls to a round value, pauses half a second, then jumps higher with a scale pop"
+   },
+   {
+    "code": "0ns81ea6",
+    "t": [
+     1.0,
+     1.8
+    ],
+    "craft": 1,
+    "note": "in a frozen screenshot one small number ticks, then pops to a huge value"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "app-demo"
+  ],
+  "tones": [
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "counter-roll",
+   "scale-pop",
+   "trail-motion-blur"
+  ],
+  "communicates": "Explosive, unexpected growth: the result beat the normal pace.",
+  "why_it_works": "The slow count sets an expectation; breaking it with a sudden jump creates surprise, which is memorable. The hold before the jump is anticipation.",
+  "visual_elements": "A metric in a realistic UI (analytics screen) or a standalone big number; echo/ghost copies or a scale pop on the jump.",
+  "layout": "Number at a readable size; in UI screenshots, the number is the only moving element.",
+  "sequence": [
+   "number counts at a realistic pace",
+   "optional hold on a round value (~0.5 s)",
+   "single-frame or very fast leap to the final figure",
+   "pop (scale overshoot) and/or echo smear, settle"
+  ],
+  "timing": {
+   "duration_s": "1.5–2.8",
+   "pacing": "count ~1.9–2 s, hold ~0.5 s, jump ~0.25 s"
+  },
+  "easing": "Count LIB['out.quad'] (slowing as it approaches the round number); jump instant with spring({response:0.25, damping:0.55}) scale overshoot; echo copies fade linearly over 4–6 frames.",
+  "motion_character": "Measured, then explosive.",
+  "typography": "Tabular numerals; final figure may switch to compact notation (see U-DATA-LANDING-OVERSCALE).",
+  "camera_3d": "Optional push-in toward the number on the jump.",
+  "audio": "Recommendation only (clips were not listened to): ticking that stops for the hold, then an impact or riser hit on the leap.",
+  "suitable_for": "creator growth, viral results, before/after a product",
+  "unsuitable_for": "sober reporting where the jump would read as fake",
+  "complexity": 1,
+  "requirements": "a realistic midpoint and a final value",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CountThenLeap",
+   "props": {
+    "mid": "number reached by counting",
+    "final": "number after the leap",
+    "holdFrames": "pause",
+    "echo": "boolean"
+   },
+   "build": [
+    "value = frame < t1 ? mix(start, mid, progress(frame, s, t1-s, LIB['out.quad'])) : frame < t2 ? mid : final.",
+    "Scale = frame ≥ t2 ? springTo(frame, t2, 1.35, 1, {response:0.25, damping:0.55}) : 1.",
+    "Echo: 3 copies of the final number offset by the jump direction, opacity 0.5→0 over 5 frames."
+   ]
+  },
+  "variations": [
+   "screen shake on the jump",
+   "colour flash on the digits",
+   "confetti or glow at the pop",
+   "push-in toward the number",
+   "highlight ring around it"
+  ],
+  "combines_with": [
+   "U-DATA-LANDING-OVERSCALE",
+   "U-DATA-PERSPECTIVE-CARD",
+   "U-DATA-MAGNITUDE-STEPS"
+  ],
+  "aliases": [
+   "tqo8qqsd#0",
+   "h5n9vpxz#0",
+   "0ns81ea6#0"
+  ],
+  "basis": "estimated",
+  "notes": "Uses a fabricated intermediate pace; when the numbers are real, keep the midpoint truthful.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-LANDING-OVERSCALE",
+  "name": "Final number overshoots its slot on landing",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "998d21my",
+    "t": [
+     2.4,
+     2.9
+    ],
+    "craft": 2,
+    "note": "on landing the final number scales up beyond its slot, overlapping nearby UI text, then shrinks back"
+   },
+   {
+    "code": "0g6m213m",
+    "t": [
+     0.0,
+     1.5
+    ],
+    "craft": 2,
+    "note": "full digits count, then on arrival switch to compact notation (K) with a pop, as if it outgrew the slot"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "business-finance"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "app-demo"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "scale-pop",
+   "counter-roll"
+  ],
+  "communicates": "The number is too big to contain: emphasis at the moment of arrival.",
+  "why_it_works": "Breaking the layout grid for a fraction of a second is a strong emphasis cue; switching to compact notation reinforces 'big' and improves legibility.",
+  "visual_elements": "A counter inside UI or a stat card; the number overlapping its neighbours briefly.",
+  "layout": "Number in its native slot; overscale anchored on its baseline/left edge.",
+  "sequence": [
+   "number counts up in place",
+   "lands; scales to ~1.3–1.6× over neighbours (optionally reformatting to K/M)",
+   "settles back into the slot"
+  ],
+  "timing": {
+   "duration_s": "1.2–1.5 count + 0.25–0.4 pop",
+   "pacing": "the pop is the beat"
+  },
+  "easing": "spring({response:0.3, damping:0.6}) on scale; anchor transform-origin at the slot's text origin.",
+  "motion_character": "Elastic, playful, confident.",
+  "typography": "Reformat at landing: 12,400 → 12.4K; keep numerals tabular during the count.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a pop/boing on the overscale.",
+  "suitable_for": "UI stat callouts, social metrics",
+  "unsuitable_for": "dense dashboards where overlap would obscure important text",
+  "complexity": 1,
+  "requirements": "final value and its compact form",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "OverscaleLanding",
+   "props": {
+    "value": "number",
+    "compact": "boolean",
+    "peakScale": "1.3–1.6"
+   },
+   "build": [
+    "Count with progress(…, LIB['out.cubic']).",
+    "At land frame: scale = springTo(frame, land, peakScale, 1, {response:0.3, damping:0.6}), starting from peakScale.",
+    "Text = frame < land ? full digits : compact form."
+   ]
+  },
+  "variations": [
+   "colour flash",
+   "brief glow",
+   "neighbouring text dims during the pop",
+   "currency symbol bounces separately"
+  ],
+  "combines_with": [
+   "U-DATA-COUNT-THEN-LEAP",
+   "U-DATA-COUNTER-LOCKED-FILL"
+  ],
+  "aliases": [
+   "998d21my#0",
+   "0g6m213m#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-COUNTER-WITH-SPATIAL-MOVE",
+  "name": "Hero counter counts while its framing moves",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "bb7og5f3",
+    "t": [
+     0.1,
+     2.9
+    ],
+    "craft": 3,
+    "note": "a big number rises from below the frame while counting, then card stacks slide in from top and bottom to frame it"
+   },
+   {
+    "code": "yk3g3nhx",
+    "t": [
+     0.4,
+     1.6
+    ],
+    "craft": 2,
+    "note": "a price set so large it bleeds past the frame edge counts up while an object spins beside it"
+   },
+   {
+    "code": "1yiz6fd7",
+    "t": [
+     0.6,
+     2.5
+    ],
+    "craft": 2,
+    "note": "a pointer drags a card open from its corner, the number inside races up, a gloss streak marks the landing"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "social-creator",
+   "logo-brand-ident",
+   "kinetic-typography",
+   "saas-software-demo",
+   "business-finance"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "logo-reveal",
+   "feature-showcase",
+   "outro-cta",
+   "chart-story",
+   "hook-opener"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "minimal-editorial",
+   "premium-luxury",
+   "calm"
+  ],
+  "tags": [
+   "counter-roll",
+   "ease-out-entrance",
+   "scale-burst",
+   "cursor-click-sim",
+   "light-sweep"
+  ],
+  "communicates": "A headline number with energy and scale; the move gives it a stage.",
+  "why_it_works": "A counter alone is static in layout; pairing it with a spatial move (rise, framing, container opening, oversize bleed) gives the eye motion at two scales and makes the number feel monumental.",
+  "visual_elements": "A very large number, a container (card, stacks, frame edge), optional companion object or cursor.",
+  "layout": "Number dominant (40–100% of frame width); bleeding off an edge is allowed for emphasis.",
+  "sequence": [
+   "number enters (rises / container opens / already oversized)",
+   "counts during the move",
+   "framing elements arrive or the container settles",
+   "landing accent (gloss sweep, overshoot)"
+  ],
+  "timing": {
+   "duration_s": "1–3",
+   "pacing": "count and move share one duration; accent on landing"
+  },
+  "easing": "Rise C.land; container open C.whip; count LIB['out.expo']; framing stacks C.land with react(i).",
+  "motion_character": "Bold, monumental; the count and the move land together.",
+  "typography": "Very large display numerals; tabular figures; units smaller.",
+  "camera_3d": "Optional camera pull-back at the end to reveal the full oversized number.",
+  "audio": "Recommendation only (clips were not listened to): riser under the count, impact on landing.",
+  "suitable_for": "social hooks, launch stats, user counts, prices",
+  "unsuitable_for": "multiple numbers at once",
+  "complexity": 2,
+  "requirements": "the number; framing assets (cards, object)",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HeroCounterMove",
+   "props": {
+    "value": "number",
+    "move": "'rise' | 'frame' | 'open' | 'bleed'",
+    "dur": "frames"
+   },
+   "build": [
+    "Count and move share progress p = progress(frame, s, dur, …).",
+    "'rise': y = mix(below, rest, C.land(p)).",
+    "'frame': stacks enter after p>0.6 from top/bottom with react(i).",
+    "'open': container width/height from a corner with C.whip; gloss: a skewed gradient translateX over 9 frames at landing."
+   ]
+  },
+  "variations": [
+   "stacks fan open on landing",
+   "number overshoots and settles",
+   "camera pulls back to reveal the full number",
+   "cursor double-clicks to expand the card"
+  ],
+  "combines_with": [
+   "U-DATA-COUNT-THEN-LEAP",
+   "U-DATA-LANDING-OVERSCALE",
+   "U-DATA-DEPTH-FIELD-OBJECTS"
+  ],
+  "aliases": [
+   "bb7og5f3#1",
+   "yk3g3nhx#0",
+   "1yiz6fd7#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the typography family (oversized type) and UI family (cursor-driven card).",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-MAGNITUDE-STEPS",
+  "name": "Counter climbs in discrete magnitude steps",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "snslhxky",
+    "t": [
+     1.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "while the camera closes in on the card, the count jumps in big steps until it reads a million"
+   },
+   {
+    "code": "mg7tdjxf",
+    "t": [
+     3.8,
+     5.7
+    ],
+    "craft": 2,
+    "note": "every tile's view label jumps together through ~100, 1K, 500K, 1M, 2M at even half-second steps"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "hook-opener",
+   "social-post",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "counter-roll",
+   "swap-replace",
+   "push-in"
+  ],
+  "communicates": "Growth by orders of magnitude: each step is a level-up.",
+  "why_it_works": "Discrete jumps read as milestones and are legible at every step (no blurred digits); synchronising many counters or adding a push-in makes the escalation feel bigger.",
+  "visual_elements": "One counter on a card, or many tiles with view labels; optional camera push.",
+  "layout": "Single card centred, or a grid of tiles.",
+  "sequence": [
+   "start value",
+   "step to the next magnitude on each beat (instant swap)",
+   "optional camera push during the steps",
+   "hold on the final milestone"
+  ],
+  "timing": {
+   "duration_s": "1.5–2.5",
+   "pacing": "~0.5 s per step; steps on the beat"
+  },
+  "easing": "Swaps are instant (cut); push-in C.heavy or LIB['out.cubic'].",
+  "motion_character": "Rhythmic, escalating.",
+  "typography": "Compact notation (1K, 1M); a small scale tick on each swap.",
+  "camera_3d": "Push-in on the card (true 3D or 2D scale).",
+  "audio": "Recommendation only (clips were not listened to): a hit per step, rising in pitch.",
+  "suitable_for": "views/followers milestones, scale claims",
+  "unsuitable_for": "precise values",
+  "complexity": 1,
+  "requirements": "list of milestone values",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MagnitudeSteps",
+   "props": {
+    "steps": "string[] or number[]",
+    "stepFrames": "frames per step",
+    "sync": "boolean (all tiles together)"
+   },
+   "build": [
+    "idx = min(steps.length-1, floor((frame - s)/stepFrames)).",
+    "Text = format(steps[idx]); scale tick = springTo(frame, s + idx*stepFrames, 1.08, 1).",
+    "Optional push: camera scale tween over the whole sequence."
+   ]
+  },
+  "variations": [
+   "smooth roll instead of steps",
+   "scale pop on the final number",
+   "staggered per tile",
+   "one hero counter enlarges at the end"
+  ],
+  "combines_with": [
+   "U-DATA-PERSPECTIVE-CARD",
+   "U-DATA-COUNT-THEN-LEAP",
+   "U-DATA-CARDS-THEN-METRICS"
+  ],
+  "aliases": [
+   "mg7tdjxf#1",
+   "snslhxky#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-TYPED-FIGURES",
+  "name": "Figures and labels typed on character by character",
+  "family": "DATA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "qy74tpx6",
+    "t": [
+     0.3,
+     5.9
+    ],
+    "craft": 3,
+    "note": "a calculation is written one term at a time, operators in a contrast colour, the line shrinks and re-centres to stay in frame (holds measured)"
+   },
+   {
+    "code": "6gdg9qkw",
+    "t": [
+     3.5,
+     5.1
+    ],
+    "craft": 2,
+    "note": "a large number types out digit by digit, led by a solid block cursor"
+   },
+   {
+    "code": "0a0meqps",
+    "t": [
+     0.5,
+     6.6
+    ],
+    "craft": 1,
+    "note": "a static print-style bar chart where title, values, ticks and names type on in sequence while the paper texture boils"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "data-viz-infographic",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "process-steps",
+   "hook-opener",
+   "chart-story"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean",
+   "bold-loud",
+   "dramatic-cinematic",
+   "minimal-editorial",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "typewriter",
+   "letter-stagger",
+   "scale-pop",
+   "counter-roll",
+   "other:texture-boil"
+  ],
+  "communicates": "The number is being written or calculated now; deliberate, explanatory.",
+  "why_it_works": "Typing paces reading exactly to the reveal and implies authorship or computation; refitting a growing equation keeps it legible without cuts.",
+  "visual_elements": "Numbers/terms in a mono or display face, block cursor, operator colour, optional paper texture.",
+  "layout": "Centred line; equations refit to the safe area as they grow.",
+  "sequence": [
+   "cursor appears",
+   "characters type on (per term for equations)",
+   "hold between terms",
+   "line rescales/recentres as it grows",
+   "result lands (optionally counted instead of typed)"
+  ],
+  "timing": {
+   "duration_s": "1–6",
+   "pacing": "~0.08–0.1 s per character; ~1.2 s holds between terms (measured)"
+  },
+  "easing": "Characters appear instantly (step); refit scale/translate on C.land over ~8 frames after each term.",
+  "motion_character": "Deliberate, mechanical, steady.",
+  "typography": "TextFx TypeOn; tabular figures; operators in a contrasting colour; block cursor as a rect.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): keyboard ticks per character; a soft confirm on the result.",
+  "suitable_for": "calculations, pricing breakdowns, editorial/print-themed explainers",
+  "unsuitable_for": "fast hooks; large numbers that should feel explosive (use a count)",
+  "complexity": 1,
+  "requirements": "the figures/terms as strings",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TypedFigures",
+   "props": {
+    "terms": "string[]",
+    "charFrames": "frames per character",
+    "holdFrames": "between terms",
+    "cursor": "'block' | 'bar' | null"
+   },
+   "build": [
+    "Use TextFx TypeOn per term with computed start frames.",
+    "Measure the line width (fixed font metrics or precomputed) and set scale = min(1, safeWidth/width) tweened with C.land after each term.",
+    "Block cursor: rect positioned after the last visible character."
+   ]
+  },
+  "variations": [
+   "digits roll instead of type",
+   "result counts up instead of typing",
+   "highlight box on the result",
+   "cursor blinks on the final digit"
+  ],
+  "combines_with": [
+   "U-DATA-COUNT-THEN-LEAP",
+   "U-DATA-SEGMENT-BRINGS-LABEL"
+  ],
+  "aliases": [
+   "qy74tpx6#0",
+   "6gdg9qkw#0",
+   "0a0meqps#0"
+  ],
+  "basis": "measured",
+  "notes": "Overlaps the typography family (typewriter). 0a0meqps is weak (bars never move) and is kept only as the typed-annotation variant.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-LIQUID-LEVEL",
+  "name": "Progress shown as a rising liquid level",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "19v9y3ml",
+    "t": [
+     3.4,
+     8.2
+    ],
+    "craft": 3,
+    "note": "a glowing fill with a wavy surface rises inside a container while dots travel inward along cables"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "stat-highlight"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "liquid-blob"
+  ],
+  "communicates": "Charging, filling up, accumulating energy or resources.",
+  "why_it_works": "A liquid surface is alive even when the level moves slowly; it reads as physical accumulation.",
+  "visual_elements": "A container (battery, tank, tube), a glowing fill with a sine-wave surface, feeder cables with travelling dots.",
+  "layout": "Container centred; portrait suits tall containers.",
+  "sequence": [
+   "container present, empty",
+   "feed starts (dots travel along cables)",
+   "fill rises with a wavy surface",
+   "stops at the target level (or overflows into the next scene)"
+  ],
+  "timing": {
+   "duration_s": "~4.8 near-linear rise",
+   "pacing": "long and steady under narration"
+  },
+  "easing": "Level near-linear (or LIB['out.sine'] to settle); surface wave continuous.",
+  "motion_character": "Organic, continuous.",
+  "typography": "Optional percentage counter.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a charging hum rising in pitch.",
+  "suitable_for": "battery/energy, savings building up, progress toward a goal",
+  "unsuitable_for": "fast reveals",
+  "complexity": 2,
+  "requirements": "container shape, target level",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LiquidLevel",
+   "props": {
+    "level": "0–1 target",
+    "dur": "frames",
+    "waveAmp": "px"
+   },
+   "build": [
+    "Surface y(x) = levelY + waveAmp*sin(2π(x/λ + frame/30)).",
+    "Path from the surface down to the container bottom, clipped by the container shape.",
+    "Feed dots along cable paths with getPointAtLength at (frame*speed + i*gap) % len."
+   ]
+  },
+  "variations": [
+   "stop at a percentage with a counter",
+   "container overflows into the next scene"
+  ],
+  "combines_with": [
+   "U-DATA-COUNTER-LOCKED-FILL",
+   "U-DATA-EMPTY-TRACK-FIRST"
+  ],
+  "aliases": [
+   "19v9y3ml#1"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the FX family (liquid).",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DATA-RULER-SETTLE",
+  "name": "A tick ruler slides to settle on a reading",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "esj7gohe",
+    "t": [
+     2.6,
+     3.4
+    ],
+    "craft": 2,
+    "note": "a vertical tick ruler at the frame edge slides until a value aligns with the caption, like a gauge settling"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "data-viz-infographic",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "stat-highlight",
+   "title-card"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "urgent",
+   "bold-loud"
+  ],
+  "tags": [
+   "slide-in"
+  ],
+  "communicates": "A measurement being taken: the value is read off an instrument.",
+  "why_it_works": "A moving scale against a fixed pointer mimics analogue instruments; the settle gives the value authority.",
+  "visual_elements": "Tick ruler with numbers, a fixed pointer or caption line.",
+  "layout": "Ruler along a frame edge (vertical in portrait, horizontal in landscape).",
+  "sequence": [
+   "ruler visible, scrolling",
+   "decelerates",
+   "the target value aligns with the pointer/caption",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "~0.8",
+   "pacing": "settle on the beat of the caption"
+  },
+  "easing": "C.land, or withBounce for a needle-like overshoot and settle.",
+  "motion_character": "Precise, mechanical.",
+  "typography": "Small tick numbers; the aligned number may brighten.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a ratchet/click texture that slows to a stop.",
+  "suitable_for": "measurements, scores, temperatures, levels",
+  "unsuitable_for": "multiple values",
+  "complexity": 1,
+  "requirements": "value and scale range",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RulerSettle",
+   "props": {
+    "value": "number",
+    "range": "[min,max]",
+    "orientation": "'v' | 'h'"
+   },
+   "build": [
+    "Ruler offset = tween(frame, s, 24, startOffset, offsetFor(value), C.land).",
+    "Render only ticks within the viewport (frame-pure)."
+   ]
+  },
+  "variations": [
+   "horizontal ruler",
+   "overshoot and settle"
+  ],
+  "combines_with": [
+   "U-DATA-TARGET-FIRST"
+  ],
+  "aliases": [
+   "esj7gohe#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DATA-CHART-BEHIND-AUDIENCE",
+  "name": "Chart rises from behind a foreground audience",
+  "family": "DATA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "qed1n0x6",
+    "t": [
+     0.0,
+     2.4
+    ],
+    "craft": 3,
+    "note": "a crowd of simple heads in the foreground; a chart card slides up from behind them and its line draws as the thing they are watching"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "business-finance"
+  ],
+  "use_cases": [
+   "chart-story",
+   "stat-highlight"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "parallax-layers",
+   "path-draw-stroke"
+  ],
+  "communicates": "Everyone is watching this number: public attention on the data.",
+  "why_it_works": "A foreground silhouette layer adds depth and a point of view, turning a chart into a scene with an audience.",
+  "visual_elements": "Foreground silhouette crowd, a chart card (screen) behind, a drawing line.",
+  "layout": "Crowd along the bottom third, card centred above.",
+  "sequence": [
+   "crowd present",
+   "chart card rises from behind the crowd",
+   "line draws",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "~2.5",
+   "pacing": "rise ~0.6 s, draw ~2 s"
+  },
+  "easing": "Rise C.land; draw LIB['inOut.sine']; crowd slight parallax with C.drift.",
+  "motion_character": "Staged, theatrical.",
+  "typography": null,
+  "camera_3d": "2.5D parallax between crowd and card.",
+  "audio": "Recommendation only (clips were not listened to): crowd murmur rising with the line.",
+  "suitable_for": "market sentiment, public interest, live-event stats",
+  "unsuitable_for": "private or personal data stories",
+  "complexity": 2,
+  "requirements": "silhouette crowd asset, chart",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "AudienceChart",
+   "props": {
+    "chart": "ReactNode"
+   },
+   "build": [
+    "Crowd layer in front (z order), card behind with y tween from below the crowd line.",
+    "Line draw inside the card; crowd x offset small (parallax)."
+   ]
+  },
+  "variations": [
+   "bar chart instead",
+   "screen shows a video",
+   "heads turn to follow"
+  ],
+  "combines_with": [
+   "U-DATA-TIP-RIDER-LABEL",
+   "U-DATA-UNIT-GRID-FILL"
+  ],
+  "aliases": [
+   "qed1n0x6#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ }
+]

@@ -1,0 +1,93 @@
+{
+  "code": "uwjuleu5",
+  "title": "SaaS Launch Video 3D Movement Website Mockup Gallery",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.70 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a landing-page mockup swings up from a 3D tilt and settles; a cursor clicks its video play button and the edit cuts to a moving wall of media tiles",
+    "purpose": "introduce a website/video product, then show the volume of content it produces",
+    "audience": "SaaS prospects, creators",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase", "intro"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; website card centred; second shot is a full-bleed tilted grid of tiles in columns",
+    "palette_note": "violet radial ground; near-black site card with white headline and a violet accent word; tile wall in indigo, navy, teal and purple",
+    "lighting": "radial violet glow behind the card",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "site headline > video slot > nav"
+  },
+  "typography": {"present": true, "faces": "neo-grotesk sans (est.)", "weights_scale": "headline ~4% W with the last word in accent colour; nav ~1% W", "placement": "centred in the card", "line_breaks": "2-line headline", "kinetic": ["static"], "readability": "high"},
+  "motion": {
+    "summary": "The website card rises from below with a strong X-axis tilt, rotating flat and shrinking to a framed size. A hand cursor moves to the play button and clicks, then a hard cut lands on a tilted, full-frame wall of tiles whose columns drift past the camera.",
+    "techniques": ["ease-out-entrance", "cursor-click-sim", "grid-tile-cascade", "parallax-layers"],
+    "easing": "ease-out rotation and scale on the card; tile wall decelerating drift (est.)",
+    "timing": "card rise + tilt 0.4–2.2 s (flow hump ~0.6–1.3 s); cursor 2.2–3.1 s, click ~2.8 s; cut ~3.3 s (measured); tile wall drifts 3.3–4.73 s with decaying speed",
+    "principles": "follow-through: card keeps shrinking slightly after flattening; anticipation: cursor hover before the click",
+    "relationships": "the click directly triggers the cut to content"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 3.3, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut on the click to the tile wall"}
+    ],
+    "rhythm": "smooth reveal, a click, a jolt of content"
+  },
+  "camera_3d": {"moves": ["tilt", "dolly-3d", "pan"], "perspective": "perspective rotateX on the card; angled tile wall", "parallax": "tile columns at slightly different speeds", "lighting_materials": "n/a"},
+  "graphics": ["browser-window", "video-footage-frames", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "proof"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "website headline readable"},
+      {"t": 2.8, "role": "explanation", "what": "play clicked"},
+      {"t": 3.5, "role": "proof", "what": "wall of produced content"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D precomp card with X rotation and scale keys, cursor PNG, second comp of tiles in a 3D-rotated grid with a camera move",
+    "remotion_approach": "card with perspective + rotateX 50°→0 and scale 1.4→0.75 over a spring; cursor path; Sequence cut to a CSS-3D rotated grid translating on Y",
+    "assets_needed": "website screenshot, media tiles, cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Web page rises from a floor tilt into a framed view",
+      "technique_tags": ["ease-out-entrance", "other:perspective-tilt"],
+      "t_start": 0.4, "t_end": 2.2,
+      "what": "A full web page enters from below lying back at a steep angle, then rotates upright while scaling down into a framed card.",
+      "why_it_works": "The tilt gives a flat screenshot a physical entrance and a sense of scale before it settles for reading.",
+      "sequence": ["page enters bottom, rotated back ~50°", "rotates upright as it rises", "scales down to ~70% frame", "slow settle"],
+      "timing_easing": "~1.8 s ease-out (est.)",
+      "requirements": "one page screenshot",
+      "suitable_for": "website launches, landing page promos",
+      "unsuitable_for": "mobile-only products",
+      "variations": "enters from top tilting forward; scroll the page during the rise",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Click cuts to a moving wall of content",
+      "technique_tags": ["hard-cut", "grid-tile-cascade"],
+      "t_start": 2.8, "t_end": 4.7,
+      "what": "The cursor clicks a play control and the edit hard-cuts to a tilted full-frame wall of media tiles drifting past.",
+      "why_it_works": "The click motivates the cut, and the sudden abundance after a calm UI beat lands as a payoff.",
+      "sequence": ["cursor hovers play", "click", "cut", "tile wall drifts and decelerates"],
+      "timing_easing": "instant cut; wall drift ~1.5 s decaying (est.)",
+      "requirements": "many tiles",
+      "suitable_for": "template libraries, content volume claims",
+      "unsuitable_for": "single-feature focus",
+      "variations": "columns move in opposite directions; zoom-through instead of cut",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the floor-tilt reveal is effective and the click-motivated cut works; placeholder content and a cramped duration",
+  "notable": false
+}

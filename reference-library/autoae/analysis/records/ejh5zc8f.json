@@ -1,0 +1,91 @@
+{
+  "code": "ejh5zc8f",
+  "title": "Chef Plate Hold with Left-to-Right Image",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a chef cut-out stands fixed in front while full-frame background images swap behind them",
+    "purpose": "host presents a sequence of dishes or images behind them",
+    "audience": "food creators' viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "chef cut-out centred from waist up; full-bleed image behind",
+    "palette_note": "backgrounds supply colour (sample stripes in crimson, green, orange); chef whites and yellow plate stay constant",
+    "lighting": "photo lighting only",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "chef in front, image behind"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The chef rises in front of the first image and stays put. Twice the background is swapped with a fast left-to-right push while the chef never moves.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur"],
+    "easing": "fast push with blur (est.)",
+    "timing": "chef rise 0.1–0.7 s; background swaps at ~2.0–2.2 s and ~4.1–4.25 s (cuts detected 2.17 and 4.23 s); ~2 s per image",
+    "principles": "none",
+    "relationships": "foreground host is static anchor; only the background layer changes"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 2.17, "type": "push-slide", "duration": 0.2, "basis": "mixed", "note": "background only; host stays"},
+      {"t": 4.23, "type": "push-slide", "duration": 0.2, "basis": "mixed"}
+    ],
+    "rhythm": "even ~2 s per background"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.63, "role": "setup", "what": "host in front of image 1"},
+      {"t": 2.27, "role": "explanation", "what": "image 2 behind host"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cut-out above a background precomp of slides with position keys",
+    "remotion_approach": "background Series with translateX push; cut-out layer outside the Series so it never re-renders",
+    "assets_needed": "host cut-out, several full-frame images",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Fixed host, swapping backdrop",
+      "technique_tags": ["push-slide", "other:persistent-foreground"],
+      "t_start": 0.7, "t_end": 4.3,
+      "what": "A host cut-out stays locked in place while the full-frame images behind them push through one after another.",
+      "why_it_works": "The constant host makes fast slide changes feel like one presenter walking through examples, not a slideshow.",
+      "sequence": ["host rises in front of image 1", "image 2 pushes in behind", "image 3 pushes in behind"],
+      "timing_easing": "~2 s per image, ~0.2 s push (est.)",
+      "requirements": "host cut-out, images with free space around the centre",
+      "suitable_for": "recipe lists, travel spots, product range",
+      "unsuitable_for": "images whose subject is hidden behind the host",
+      "variations": "host reacts per image; backgrounds zoom slightly for parallax",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful layout, but the host covers the image subject and nothing else moves",
+  "notable": false
+}

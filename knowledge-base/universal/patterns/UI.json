@@ -1,0 +1,5167 @@
+[
+ {
+  "id": "U-UI-SINGLE-CONTAINER-STATE-MORPH",
+  "name": "One container morphs through every state of the flow",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ubga0eam",
+    "t": [
+     1.0,
+     8.2
+    ],
+    "craft": 4,
+    "note": "one container morphs through the whole agent loop"
+   },
+   {
+    "code": "oqzmtwtt",
+    "t": [
+     0.3,
+     6.0
+    ],
+    "craft": 3,
+    "note": "one container morphs through every UI state"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "process-steps",
+   "logo-reveal",
+   "announcement"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "warm-friendly",
+   "calm"
+  ],
+  "tags": [
+   "shape-morph",
+   "element-carry-over",
+   "cursor-click-sim"
+  ],
+  "communicates": "A whole product loop (ask, work, result) is one continuous action, not a series of screens.",
+  "why_it_works": "The eye never has to re-find the subject: one outline keeps its identity while width, height and corner radius change, so state changes read as the product thinking rather than as cuts.",
+  "visual_elements": "A single rounded container (button, input bar, status pill, dot, card) on an empty ground; content swaps inside it per state.",
+  "layout": "Centred, one element on screen at a time. Portrait: let the container grow vertically for the card state; landscape: let the input state run wide (60–70% W). (sources: {'landscape': 2})",
+  "sequence": [
+   "container appears as a small pill or circle",
+   "width grows into an input bar; placeholder, then prompt types",
+   "cursor or tap sends",
+   "container contracts into a status pill; label cycles through working states",
+   "pill shrinks to a dot",
+   "dot expands to a result card or full frame"
+  ],
+  "timing": {
+   "duration_s": "0.6–0.8 per morph; holds 0.6–1.5 between",
+   "pacing": "Each morph is a beat; content inside only changes while the shape is still or nearly still."
+  },
+  "easing": "Size/radius morphs on C.heavy (or LIB inOut.cubic) with a felt-not-seen settle: springTo damping 0.85, response 0.45. Content cross-blurs on C.whip.",
+  "motion_character": "Elastic but disciplined: tiny settle at each new size, no bounce on opacity; content lags the shape by 3–5 frames.",
+  "typography": "UI sans at 1.8–2% W for prompts; labels swap with a short blur cross-dissolve, never a hard cut.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): soft whoosh per morph, key-tap ticks while typing, a click on send, a low resolve tone on the final expansion",
+  "suitable_for": "AI tools, chat agents, search products, onboarding flows, launch films",
+  "unsuitable_for": "multi-panel dashboards or any story that needs several things on screen at once",
+  "complexity": 3,
+  "requirements": "one shape whose width, height and radius are animatable; state copy list",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MorphingContainer",
+   "props": {
+    "states": "array of {w, h, radius, content, holdFrames}",
+    "morphFrames": "frames per transition",
+    "accent": "fill for active states"
+   },
+   "build": [
+    "Keep one <div> with width/height/borderRadius driven per frame; never mount a new container per state.",
+    "For state i, interpolate w/h/radius from states[i-1] to states[i] with springTo(frame, start_i, 0, 1, {damping:0.85}).",
+    "Render content for the current state with opacity/blur from progress(frame, start_i + 4, 6, C.whip); fade the previous content out over the first 4 frames.",
+    "Clip content with overflow hidden so text never spills while the shape is small.",
+    "For the final state, scale the dot past the frame edges (C.heavy) and reveal the next scene inside it."
+   ]
+  },
+  "variations": [
+   "the dot becomes the logo",
+   "status pill carries a thin progress bar",
+   "the card ends as a toast confirmation"
+  ],
+  "combines_with": [
+   "U-UI-COLLAPSE-INTO-CTA",
+   "U-UI-SEED-STRETCHES-TO-PROMPT",
+   "U-UI-CLICK-SHOCKWAVE-RING",
+   "U-UI-SCALE-HANDOFF-FULLFRAME"
+  ],
+  "aliases": [
+   "oqzmtwtt#0",
+   "ubga0eam#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-UI-COLLAPSE-INTO-CTA",
+  "name": "Finished component collapses into the call-to-action button",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "e4guwlb9",
+    "t": [
+     4.0,
+     4.9
+    ],
+    "craft": 3,
+    "note": "completed progress card collapses into the CTA button"
+   },
+   {
+    "code": "hqrhndop",
+    "t": [
+     3.4,
+     4.1
+    ],
+    "craft": 3,
+    "note": "toggle switch morphs into a CTA button"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "social-creator",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "process-steps",
+   "outro-cta",
+   "intro",
+   "team-intro",
+   "feature-showcase"
+  ],
+  "tones": [
+   "corporate-clean",
+   "techy-futuristic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "shape-morph",
+   "element-carry-over"
+  ],
+  "communicates": "The action is the natural result of what you just watched.",
+  "why_it_works": "Morphing the same object (card, toggle) into the button keeps attention where it already is, so the CTA lands without a new entrance competing for focus.",
+  "visual_elements": "A completed card or a switched-on toggle; a primary button with label and arrow.",
+  "layout": "Centre or lower-centre; the button rests where the source component's centre was. Works in both aspects. (sources: {'portrait': 1, 'landscape': 1})",
+  "sequence": [
+   "source component reaches its done state",
+   "side parts (tag, knob) slide toward the centre",
+   "outline shrinks/stretches to button size and radius",
+   "label cross-blurs into the CTA word",
+   "button settles"
+  ],
+  "timing": {
+   "duration_s": "0.7–0.9",
+   "pacing": "The final beat of a sequence; hold the CTA 1.5 s or more."
+  },
+  "easing": "C.heavy for the size change with a soft settle (springTo damping 0.85); label swap on C.whip.",
+  "motion_character": "Compact, purposeful; one small settle, no bounce.",
+  "typography": "Label blurs out and the CTA word blurs in at the same position; arrow glyph slides in last.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft compress whoosh and a confirming click on the settle",
+  "suitable_for": "onboarding, tutorials, end cards, signup prompts",
+  "unsuitable_for": "pieces with no action at the end",
+  "complexity": 2,
+  "requirements": "source component and button sharing one rounded-rect style",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CollapseToCta",
+   "props": {
+    "from": "{w, h, radius}",
+    "to": "{w, h, radius}",
+    "label": "CTA text",
+    "start": "frame"
+   },
+   "build": [
+    "Animate a single rect from the source box to the button box with tween(..., C.heavy).",
+    "Slide satellites (tag, knob) to the centre with drag() so they arrive 2–3 frames after the rect starts.",
+    "Swap text by cross-fading blur 8→0 px over 6 frames at the midpoint.",
+    "Add the arrow with progress(frame, end-6, 8, C.land) translating 12 px."
+   ]
+  },
+  "variations": [
+   "progress line shrinks into the button outline",
+   "a check mark draws before the morph"
+  ],
+  "combines_with": [
+   "U-UI-PROGRESS-FILL-AS-CUE",
+   "U-UI-SINGLE-CONTAINER-STATE-MORPH",
+   "U-UI-CURSOR-CLICK-STATE-FLIP"
+  ],
+  "aliases": [
+   "e4guwlb9#0",
+   "hqrhndop#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-INLINE-CHIP-IN-SENTENCE",
+  "name": "A live input chip sits inside a sentence and grows into the product",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "azim48qo",
+    "t": [
+     2.6,
+     4.2
+    ],
+    "craft": 4,
+    "note": "inline input chip inside a sentence expands"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "saas-software-demo",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "intro",
+   "logo-reveal",
+   "app-demo"
+  ],
+  "tones": [
+   "warm-friendly",
+   "minimal-editorial",
+   "premium-luxury"
+  ],
+  "tags": [
+   "shape-morph",
+   "typewriter"
+  ],
+  "communicates": "The product is part of the promise: the sentence literally contains the interface.",
+  "why_it_works": "Copy and product share one line, so the viewer reads the claim and sees the UI at once; the words either side hold still, which makes the chip's growth the only motion.",
+  "visual_elements": "A short sentence with a gap; a small input chip in the gap that types, then expands into a card.",
+  "layout": "Centred line of type; the chip widens and grows taller in place while the words stay put. Landscape gives room for the widening; in portrait break the sentence over two lines with the chip on its own. (sources: {'landscape': 1})",
+  "sequence": [
+   "sentence fades in with an empty chip in the gap",
+   "a prompt types inside the chip",
+   "chip widens and grows taller",
+   "the full card shows mid-sentence",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.8 typing + 0.4 expand",
+   "pacing": "One beat inside a hook or headline scene."
+  },
+  "easing": "Expansion on C.land (fast start, long settle); the surrounding words should not move, or move on drag() by a few px only.",
+  "motion_character": "Light and quick; the chip grows like a text field auto-sizing.",
+  "typography": "Display type for the sentence; UI type inside the chip at ~40% of the sentence size.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): key ticks while typing, a soft pop on the expansion",
+  "suitable_for": "AI tools, search, form-based products, hooks",
+  "unsuitable_for": "products without an input",
+  "complexity": 2,
+  "requirements": "short sentence, chip component",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "InlineChipSentence",
+   "props": {
+    "before": "string",
+    "after": "string",
+    "prompt": "string",
+    "expandTo": "{w, h}"
+   },
+   "build": [
+    "Lay out before/chip/after in a flex row; measure the chip box from props, not the DOM.",
+    "Type the prompt with TextFx TypeOn inside the chip.",
+    "Tween chip width/height with C.land; let flex reposition the after-words, or pin them and reveal the card under them.",
+    "Swap chip content to the card at 60% of the expansion."
+   ]
+  },
+  "variations": [
+   "chip holds an image or a toggle",
+   "chip expands into the full app screen"
+  ],
+  "combines_with": [
+   "U-UI-SEED-STRETCHES-TO-PROMPT",
+   "U-UI-SCALE-HANDOFF-FULLFRAME"
+  ],
+  "aliases": [
+   "azim48qo#1"
+  ],
+  "basis": "estimated",
+  "notes": "Single source (craft 4); also a type pattern, so check overlap with the text family. Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-UI-LINE-GROWS-INTO-PANEL",
+  "name": "A line or seed shape grows into the panel, then the content fills in",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "mlgquur4",
+    "t": [
+     0.0,
+     1.4
+    ],
+    "craft": 3,
+    "note": "card grows out of crossing canvas guides"
+   },
+   {
+    "code": "02mgovcf",
+    "t": [
+     0.0,
+     1.0
+    ],
+    "craft": 2,
+    "note": "line grows into a bar, then a content card"
+   },
+   {
+    "code": "4zq39n5q",
+    "t": [
+     0.1,
+     4.6
+    ],
+    "craft": 2,
+    "note": "cursor tick stretches into a container that fills itself"
+   },
+   {
+    "code": "kn9po8pd",
+    "t": [
+     0.1,
+     2.6
+    ],
+    "craft": 2,
+    "note": "line unfolds into a system dialog, parts staggered in reading order"
+   },
+   {
+    "code": "millgybw",
+    "t": [
+     1.2,
+     2.3
+    ],
+    "craft": 2,
+    "note": "media card stretches out of a thin pill at a ring's centre"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "saas-software-demo",
+   "personal-intro-portfolio",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "team-intro",
+   "outro-cta",
+   "lower-third",
+   "hook-opener"
+  ],
+  "tones": [
+   "corporate-clean",
+   "minimal-editorial",
+   "techy-futuristic",
+   "energetic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "shape-morph",
+   "stagger-cascade",
+   "ease-out-entrance",
+   "element-carry-over",
+   "glow-pulse",
+   "mask-reveal"
+  ],
+  "communicates": "This interface is being built in front of you, on purpose.",
+  "why_it_works": "Starting from a hairline or tiny square makes the container feel designed rather than pasted; growing on one axis, then the other, gives two readable beats before any content appears.",
+  "visual_elements": "A hairline, caret-like bar, small square or crossing guide lines; a card, dialog or window; content (title bar, image, text, buttons).",
+  "layout": "Centred. Portrait: the line runs across, then the panel grows down. Landscape: the panel grows from a centre line both ways. (sources: {'portrait': 1, 'landscape': 5})",
+  "sequence": [
+   "a hairline draws (or a caret bar / small square appears)",
+   "it thickens or widens into a bar",
+   "the bar grows on the other axis into the panel with final radius",
+   "content arrives in reading order: title, media, body, buttons"
+  ],
+  "timing": {
+   "duration_s": "0.5–1.2 for the shape; content 0.3 per part",
+   "pacing": "An opener or a section change; content stagger 0.2–0.6 s apart."
+  },
+  "easing": "Line draw on C.reveal; axis growth on C.land; content on react(i) offsets (uneven) with C.land.",
+  "motion_character": "Clean and architectural; no overshoot on the shape, light overshoot allowed on content pops.",
+  "typography": "Content text fades or types in after the panel stops.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a thin rising tone during the draw, soft ticks per content part",
+  "suitable_for": "intros, profile reveals, OS-style prompts, posts",
+  "unsuitable_for": "busy openers or scenes already full of UI",
+  "complexity": 2,
+  "requirements": "one rect element, content layers",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PanelFromLine",
+   "props": {
+    "axisOrder": "'x-then-y' | 'y-then-x'",
+    "seed": "'line' | 'caret' | 'square' | 'guides'",
+    "parts": "content layers in reading order"
+   },
+   "build": [
+    "Draw the line with scaleX from 0 (transform-origin centre) on C.reveal.",
+    "Animate height from line thickness to panel height on C.land; animate borderRadius from 1 px to final over the same span.",
+    "Mount parts with opacity/translateY from react(i) offsets after the panel settles.",
+    "For the guides variant, draw two crossing SVG lines first and scale the card from their intersection."
+   ]
+  },
+  "variations": [
+   "design-tool crossing guides as the seed",
+   "the bar splits into two cards",
+   "media wipes up from the bottom after the shape lands"
+  ],
+  "combines_with": [
+   "U-UI-READING-ORDER-ASSEMBLY",
+   "U-UI-SEED-STRETCHES-TO-PROMPT"
+  ],
+  "aliases": [
+   "02mgovcf#0",
+   "4zq39n5q#0",
+   "kn9po8pd#0",
+   "millgybw#0",
+   "7qtc7ass#0",
+   "mlgquur4#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-SEED-STRETCHES-TO-PROMPT",
+  "name": "A dot, orb or icon stretches into a prompt or search pill",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "6g0hfzu3",
+    "t": [
+     0.4,
+     2.2
+    ],
+    "craft": 3,
+    "note": "glowing orb stretches into a prompt bar"
+   },
+   {
+    "code": "7so1kvy2",
+    "t": [
+     0.2,
+     1.0
+    ],
+    "craft": 3,
+    "note": "ring stretches into a glass prompt pill"
+   },
+   {
+    "code": "km27szap",
+    "t": [
+     0.3,
+     5.6
+    ],
+    "craft": 2,
+    "note": "icon bubble stretches into a search pill, then 'presses'"
+   },
+   {
+    "code": "s8rz3abh",
+    "t": [
+     0.4,
+     2.6
+    ],
+    "craft": 2,
+    "note": "search bar stretches open under a wordmark, then types"
+   },
+   {
+    "code": "bxhna5hy",
+    "t": [
+     0.2,
+     3.2
+    ],
+    "craft": 1,
+    "note": "prompt bar that grows with its typed text"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "saas-software-demo",
+   "tech-ai-explainer",
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "app-demo",
+   "feature-showcase",
+   "title-card",
+   "product-hero",
+   "list-reveal"
+  ],
+  "tones": [
+   "calm",
+   "techy-futuristic",
+   "premium-luxury",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "shape-morph",
+   "ease-out-entrance",
+   "typewriter",
+   "glow-pulse",
+   "scale-burst"
+  ],
+  "communicates": "Here is where you ask; the product is ready to listen.",
+  "why_it_works": "A small round seed (glowing orb, outlined ring, icon) carries identity, and stretching it sideways turns that identity into a usable field; the left end often keeps the seed as the field's icon, so nothing is lost.",
+  "visual_elements": "Soft gradient orb, ring or icon bubble; long pill with glass or gradient fill; prompt text.",
+  "layout": "Centred, pill 55–70% W in landscape, ~85% W in portrait. The seed sits where the pill's left icon will be or at centre. (sources: {'landscape': 5})",
+  "sequence": [
+   "seed appears and pulses once",
+   "it elongates horizontally into a pill; the seed remains as the left icon",
+   "prompt or query types in",
+   "optionally the field grows taller for a second line",
+   "optional press pulse, then exit or hand-off"
+  ],
+  "timing": {
+   "duration_s": "0.6–0.9 stretch; typing ~20 chars/s",
+   "pacing": "Opening beat of a product demo."
+  },
+  "easing": "Stretch on C.land or LIB inOut.sine for the orb; a single scale pulse on press with springTo damping 0.75.",
+  "motion_character": "Smooth, liquid; the seed's glow keeps breathing slowly via wiggle at low amplitude.",
+  "typography": "Prompt in UI sans, left-aligned; caret blink 2 Hz.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): soft swell under the stretch, typing ticks",
+  "suitable_for": "AI and search products, prompt-led demos",
+  "unsuitable_for": "products with no input step",
+  "complexity": 2,
+  "requirements": "pill component, seed glyph, prompt copy",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SeedToPrompt",
+   "props": {
+    "seed": "'orb' | 'ring' | 'icon'",
+    "finalWidth": "px",
+    "prompt": "string",
+    "multiline": "boolean"
+   },
+   "build": [
+    "Render the pill as one rect; animate width from seed diameter to finalWidth with tween(..., C.land) while keeping height fixed.",
+    "Keep the seed glyph pinned to the left padding of the rect.",
+    "Type the prompt with TextFx TypeOn starting 4 frames after the width settles.",
+    "For multiline, tween height when the typed text reaches the line limit."
+   ]
+  },
+  "variations": [
+   "field grows taller as text wraps",
+   "wordmark above the bar, the group scales up while typing",
+   "press pulse then sink away"
+  ],
+  "combines_with": [
+   "U-UI-QUERY-THEN-RESULTS",
+   "U-UI-CLICK-SHOCKWAVE-RING",
+   "U-UI-ENERGY-RUNS-THROUGH-COMPONENT",
+   "U-UI-SINGLE-CONTAINER-STATE-MORPH"
+  ],
+  "aliases": [
+   "6g0hfzu3#0",
+   "7so1kvy2#0",
+   "km27szap#0",
+   "s8rz3abh#0",
+   "bxhna5hy#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-ANCHOR-UNROLL-PILL",
+  "name": "A pill unrolls from behind its avatar or badge",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "h7idm9um",
+    "t": [
+     0.3,
+     3.0
+    ],
+    "craft": 2,
+    "note": "bar unfurls both ways from a centre badge"
+   },
+   {
+    "code": "vj3aceof",
+    "t": [
+     0.8,
+     3.9
+    ],
+    "craft": 2,
+    "note": "badge-origin bar unroll for a compact CTA chip"
+   },
+   {
+    "code": "vu3zovcs",
+    "t": [
+     0.3,
+     2.6
+    ],
+    "craft": 2,
+    "note": "profile pill unrolls from its avatar"
+   },
+   {
+    "code": "a9dv0bo2",
+    "t": [
+     0.3,
+     2.6
+    ],
+    "craft": 2,
+    "note": "button slides aside and unrolls a tray of logos"
+   },
+   {
+    "code": "mtuwybes",
+    "t": [
+     1.6,
+     5.9
+    ],
+    "craft": 1,
+    "note": "avatar-anchored bar overshoots wide, then tightens around its contents"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "logo-brand-ident",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "outro-cta",
+   "lower-third",
+   "feature-showcase",
+   "list-reveal"
+  ],
+  "tones": [
+   "corporate-clean",
+   "energetic",
+   "warm-friendly",
+   "retro-nostalgic",
+   "techy-futuristic",
+   "bold-loud"
+  ],
+  "tags": [
+   "mask-reveal",
+   "spring-overshoot",
+   "stagger-cascade",
+   "scale-burst",
+   "scale-pop",
+   "shape-morph"
+  ],
+  "communicates": "Who this is, then what to do: identity first, action second.",
+  "why_it_works": "The badge lands first and becomes the anchor; the bar sliding out from behind it reveals content only once there is room, so the read order is enforced by the geometry.",
+  "visual_elements": "Circular avatar/logo badge; pill bar with name, subline, buttons or a row of logo coins.",
+  "layout": "Lower third or centre; one-sided unroll for lower thirds, two-sided from a centre badge for hero cards. Portrait: keep the unrolled pill under ~85% W. (sources: {'landscape': 5})",
+  "sequence": [
+   "badge pops in with a small overshoot",
+   "badge may slide aside",
+   "pill unrolls from behind it (mask from the badge edge)",
+   "contents appear one by one as the mask passes them",
+   "optional overshoot of the bar width, then contract to wrap contents"
+  ],
+  "timing": {
+   "duration_s": "0.3 pop + 0.6–0.8 unroll; contents over 1–2",
+   "pacing": "A lower-third or CTA chip; hold 2 s or more."
+  },
+  "easing": "Badge: springTo response 0.35, damping 0.7. Unroll: C.land on the mask width. Overshoot variant: withBounce(C.land, 0.8).",
+  "motion_character": "Pop then glide; contents ride the reveal with no independent entrance.",
+  "typography": "Name bold, subline lighter; text never animates before the mask uncovers it.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a pop on the badge, a soft zip on the unroll",
+  "suitable_for": "profile and follow chips, channel lower thirds, compact CTAs, integration trays",
+  "unsuitable_for": "long text that would make the pill wider than the frame",
+  "complexity": 2,
+  "requirements": "badge, pill, content items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "AnchorUnrollPill",
+   "props": {
+    "side": "'right' | 'left' | 'both'",
+    "items": "content nodes",
+    "overshootPx": "number"
+   },
+   "build": [
+    "Mount the badge with springTo scale 0→1.",
+    "Place the pill behind the badge; animate clip-path inset (or width with overflow hidden) from badge radius to full with C.land.",
+    "Each item's opacity is gated by the mask edge passing its x position (frame-pure: compute edge x per frame).",
+    "For the overshoot variant drive width with withBounce."
+   ]
+  },
+  "variations": [
+   "two-sided unfurl: identity left, action right",
+   "button slides aside and a tray of logos unrolls",
+   "bar overshoots wide then tightens"
+  ],
+  "combines_with": [
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-GLASS-CHIP-THEN-FOCUS",
+   "U-UI-SLOTS-FILL-ON-BEAT"
+  ],
+  "aliases": [
+   "h7idm9um#0",
+   "vj3aceof#0",
+   "vu3zovcs#0",
+   "a9dv0bo2#0",
+   "mtuwybes#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-SLOTS-FILL-ON-BEAT",
+  "name": "An empty dock or grid fills one item per beat",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "vjefvjn5",
+    "t": [
+     0.1,
+     1.5
+    ],
+    "craft": 3,
+    "note": "glass capsule stretches into an icon dock"
+   },
+   {
+    "code": "i7cpexjc",
+    "t": [
+     3.13,
+     8.0
+    ],
+    "craft": 2,
+    "note": "dock bar fills with icons one beat at a time"
+   },
+   {
+    "code": "9w31lvzz",
+    "t": [
+     2.6,
+     3.6
+    ],
+    "craft": 1,
+    "note": "items pop into a wrapping file-grid around an accent item"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "history-documentary",
+   "educational-explainer",
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "title-card",
+   "section-transition",
+   "feature-showcase",
+   "app-demo",
+   "comparison"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean",
+   "warm-friendly",
+   "premium-luxury",
+   "techy-futuristic",
+   "calm"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "scale-pop",
+   "shape-morph",
+   "other:active-tint"
+  ],
+  "communicates": "Everything you need, gathered in one place.",
+  "why_it_works": "An empty container sets an expectation; filling it on a steady beat gives a countable rhythm that works like a list without words.",
+  "visual_elements": "A rounded dock or capsule (often glass) or a file-browser grid; icons or thumbnails.",
+  "layout": "Centre band; dock 40–70% W. Grid wraps to the next row like a file browser. Portrait: use two rows. (sources: {'landscape': 3})",
+  "sequence": [
+   "empty dock appears or a thin capsule stretches to dock width",
+   "icons pop into slots left to right",
+   "grid variant wraps to the next row",
+   "hold full"
+  ],
+  "timing": {
+   "duration_s": "0.1–1.0 between items",
+   "pacing": "Even beat is the point here; sync to music hits. Total 1.4–4 s."
+  },
+  "easing": "Icons pop with springTo response 0.3, damping 0.7 (light overshoot); dock width on C.land.",
+  "motion_character": "Bouncy, playful; each pop is a small event.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): one soft pop per icon on the beat",
+  "suitable_for": "integrations, feature lists, toolkits, app collections",
+  "unsuitable_for": "long or uneven lists",
+  "complexity": 1,
+  "requirements": "icon set, dock shape",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BeatDock",
+   "props": {
+    "items": "icon nodes",
+    "beatFrames": "frames between items",
+    "wrapAt": "items per row"
+   },
+   "build": [
+    "Stretch the dock with tween(width, C.land).",
+    "Item i starts at start + i*beatFrames; scale via springTo 0→1, opacity via progress over 4 frames.",
+    "Compute grid positions from index and wrapAt."
+   ]
+  },
+  "variations": [
+   "accent item first, neutrals fill around it",
+   "glass capsule stretches before filling"
+  ],
+  "combines_with": [
+   "U-UI-ANCHOR-UNROLL-PILL",
+   "U-UI-LINE-GROWS-INTO-PANEL"
+  ],
+  "aliases": [
+   "i7cpexjc#0",
+   "vjefvjn5#0",
+   "9w31lvzz#0"
+  ],
+  "basis": "estimated",
+  "notes": "Uses an even beat on purpose; elsewhere prefer react() uneven offsets. Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-ITEM-ABSORBED-BY-TARGET",
+  "name": "An item travels into a target that receives it",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "wo8fjrqi",
+    "t": [
+     1.9,
+     3.2
+    ],
+    "craft": 3,
+    "note": "wandering icon docks into a status pill"
+   },
+   {
+    "code": "mchc85kr",
+    "t": [
+     0.9,
+     2.9
+    ],
+    "craft": 3,
+    "note": "app icon docks into the input field"
+   },
+   {
+    "code": "y8a6z4k5",
+    "t": [
+     7.8,
+     11.2
+    ],
+    "craft": 3,
+    "note": "avatar rolls into the button and becomes a handle pill"
+   },
+   {
+    "code": "3r0fl51v",
+    "t": [
+     1.0,
+     2.1
+    ],
+    "craft": 3,
+    "note": "drag-and-drop stack splits into attachment thumbnails"
+   },
+   {
+    "code": "2eqi2kz5",
+    "t": [
+     1.8,
+     2.9
+    ],
+    "craft": 3,
+    "note": "uI control physically catches dropped items"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "tech-ai-explainer",
+   "logo-brand-ident",
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "announcement",
+   "logo-reveal",
+   "hook-opener",
+   "outro-cta"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "corporate-clean",
+   "premium-luxury",
+   "calm",
+   "playful"
+  ],
+  "tags": [
+   "element-carry-over",
+   "cursor-click-sim",
+   "spring-overshoot",
+   "path-draw-stroke",
+   "ease-out-entrance",
+   "shape-morph"
+  ],
+  "communicates": "This goes in there: upload, attach, follow, connect.",
+  "why_it_works": "Motion between two UI elements shows a relationship that a static layout can't; the receiver reacting (bounce, wobble, growth) confirms the hand-off physically.",
+  "visual_elements": "A moving item (file, image stack, icon, avatar) and a receiver (drop zone, input, button, pill); optional cursor.",
+  "layout": "Item enters from one side or starts large at centre; receiver is fixed. Keep the path diagonal for energy. (sources: {'landscape': 5, 'portrait': 1})",
+  "sequence": [
+   "item floats, or a cursor grabs it",
+   "it travels on an arc to the receiver",
+   "on arrival it shrinks or splits into the receiver (thumbnails, icon, docked avatar)",
+   "receiver reacts: bounce, tilt like a tray, or grows to fit",
+   "receiver shows its filled state"
+  ],
+  "timing": {
+   "duration_s": "0.6–1.3 travel; 0.3–0.4 absorb",
+   "pacing": "One clear beat; follow with the outcome."
+  },
+  "easing": "Travel with arc() on weight 1; absorb on C.leave (ease-in) for the shrink; receiver reaction springTo damping 0.6–0.7 (physical).",
+  "motion_character": "Weighty receiver, light item; follow-through on the receiver only.",
+  "typography": "Receiver label may swap (e.g. avatar docks, label becomes the handle).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a whoosh on travel, a soft thud or click on absorb",
+  "suitable_for": "uploads, attachments, follow buttons, integrations, app launch",
+  "unsuitable_for": "abstract concepts with no clear container",
+  "complexity": 2,
+  "requirements": "item asset, receiver component, optional cursor",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "AbsorbIntoTarget",
+   "props": {
+    "from": "{x, y, scale, rot}",
+    "to": "{x, y}",
+    "receiverReact": "'bounce' | 'tray' | 'grow'",
+    "split": "number of thumbnails or 0"
+   },
+   "build": [
+    "Move the item with arc(frame, start, from, to, {weight: 1}).",
+    "In the last 8 frames scale to 0 (or to thumbnail size) with C.leave.",
+    "Trigger the receiver: rotate/scale via springTo with damping 0.65 starting on arrival.",
+    "If split > 0, fan thumbnails to their slots with react(i) offsets and widen the receiver with C.land."
+   ]
+  },
+  "variations": [
+   "cursor drag-and-drop",
+   "stack splits into a row of thumbnails",
+   "avatar rolls into a button",
+   "big app icon shrinks to a corner as the input fades in"
+  ],
+  "combines_with": [
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-SEED-STRETCHES-TO-PROMPT",
+   "U-UI-COLLAPSE-INTO-CTA"
+  ],
+  "aliases": [
+   "wo8fjrqi#0",
+   "mchc85kr#1",
+   "y8a6z4k5#1",
+   "3r0fl51v#0",
+   "xnm17gx0#1",
+   "2eqi2kz5#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-CURSOR-CLICK-STATE-FLIP",
+  "name": "A simulated cursor clicks and the control flips state",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "fcl9ce6u",
+    "t": [
+     5.5,
+     6.9
+    ],
+    "craft": 3,
+    "note": "toggle switch flip as the payoff metaphor"
+   },
+   {
+    "code": "k6322rc6",
+    "t": [
+     3.0,
+     5.5
+    ],
+    "craft": 2,
+    "note": "simulated cursor flips a button state, then a second control"
+   },
+   {
+    "code": "bv8wuzs0",
+    "t": [
+     0.7,
+     3.2
+    ],
+    "craft": 2,
+    "note": "click flips button state, then the button steps aside for the next ask"
+   },
+   {
+    "code": "r0pmzp94",
+    "t": [
+     0.1,
+     5.9
+    ],
+    "craft": 2,
+    "note": "line stretches into a button bar, cursor clicks each control in turn"
+   },
+   {
+    "code": "tfoj23o8",
+    "t": [
+     4.0,
+     5.2
+    ],
+    "craft": 2,
+    "note": "dot cursor press: ring pulse then colour fill"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "kinetic-typography",
+   "saas-software-demo",
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "outro-cta",
+   "social-post",
+   "lower-third",
+   "feature-showcase",
+   "app-demo",
+   "process-steps"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "energetic",
+   "corporate-clean",
+   "techy-futuristic",
+   "warm-friendly",
+   "playful"
+  ],
+  "tags": [
+   "cursor-click-sim",
+   "swap-replace",
+   "shape-morph",
+   "elastic-bounce",
+   "glow-pulse"
+  ],
+  "communicates": "It's this easy: one click and it's done.",
+  "why_it_works": "A familiar cursor gesture is instantly legible; the press dip, then the colour/label change, gives cause and effect within half a second.",
+  "visual_elements": "Cursor (arrow, hand or plain dot); button, toggle or icon with idle and active states.",
+  "layout": "Control near centre; cursor enters from a lower corner on a gentle curve. Portrait: bigger controls (≥ 25% W). (sources: {'portrait': 3, 'landscape': 3})",
+  "sequence": [
+   "cursor glides in on a curve and slows",
+   "short pause on target",
+   "press: cursor and control dip ~4–6%",
+   "control swaps colour/label/icon; toggle knob slides",
+   "optional ring pulse or decoration swap",
+   "cursor drifts off or moves to the next control"
+  ],
+  "timing": {
+   "duration_s": "glide 0.6–1.0; press 0.15; swap 0.2–0.35",
+   "pacing": "1–1.5 s per click; series of clicks ~1 s apart."
+  },
+  "easing": "Glide on C.land with arc(); press on C.whip down and springTo back (damping 0.7); toggle knob LIB inOut.cubic (measured ~0.35 s).",
+  "motion_character": "Crisp; the press has a small squash, the control a small elastic rebound.",
+  "typography": "Label changes to its done state (Subscribe to Subscribed).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a mouse click on the press frame; optional soft chime on the state change",
+  "suitable_for": "subscribe/follow asks, feature toggles, settings demos, before/after metaphors",
+  "unsuitable_for": "pieces with no interactive moment",
+  "complexity": 2,
+  "requirements": "cursor asset, control with two states",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CursorClick",
+   "props": {
+    "path": "array of {x, y, holdFrames}",
+    "targets": "controls with idle/active render",
+    "pressFrames": "number"
+   },
+   "build": [
+    "Move the cursor through waypoints with arc() per leg; ease each leg C.land.",
+    "On each press frame scale cursor and control to 0.95 for 3 frames, then springTo back.",
+    "Swap control state at the bottom of the press (progress on C.whip for colour).",
+    "Toggle: slide knob with tween over ~10 frames at 30 fps; swap track decoration with a cross-fade."
+   ]
+  },
+  "variations": [
+   "dot-cursor with a ring flash then colour fill",
+   "button flips then steps aside for the next instruction",
+   "toggle decoration swaps (day to night) as a metaphor",
+   "a second control wiggles after its click"
+  ],
+  "combines_with": [
+   "U-UI-CLICK-SHOCKWAVE-RING",
+   "U-UI-CLICK-SPAWNS-OUTPUT",
+   "U-UI-COLLAPSE-INTO-CTA",
+   "U-UI-ITEMS-COMPLETE-IN-ORDER"
+  ],
+  "aliases": [
+   "srh41ljg#0",
+   "k6322rc6#0",
+   "bv8wuzs0#0",
+   "r0pmzp94#0",
+   "tfoj23o8#1",
+   "fcl9ce6u#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-CLICK-SPAWNS-OUTPUT",
+  "name": "A click releases its output from the button itself",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "bhimtsfl",
+    "t": [
+     0.0,
+     2.6
+    ],
+    "craft": 3,
+    "note": "click-triggered identity card cascade"
+   },
+   {
+    "code": "qqjrkf7j",
+    "t": [
+     2.2,
+     4.0
+    ],
+    "craft": 3,
+    "note": "click on a claim springs up a deck of results"
+   },
+   {
+    "code": "ji5ir68i",
+    "t": [
+     2.8,
+     4.2
+    ],
+    "craft": 2,
+    "note": "results burst out of the clicked search button"
+   },
+   {
+    "code": "w7t9fv94",
+    "t": [
+     0.5,
+     3.5
+    ],
+    "craft": 2,
+    "note": "each click spits a card out of the button"
+   },
+   {
+    "code": "75of6ddo",
+    "t": [
+     1.0,
+     3.0
+    ],
+    "craft": 2,
+    "note": "clips stream out of a folder into a timeline"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "saas-software-demo",
+   "2d-motion-graphics",
+   "ui-ux-walkthrough",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "app-demo",
+   "intro",
+   "list-reveal",
+   "process-steps",
+   "comparison"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "playful",
+   "minimal-editorial",
+   "premium-luxury",
+   "corporate-clean"
+  ],
+  "tags": [
+   "cursor-click-sim",
+   "stagger-cascade",
+   "scale-burst",
+   "spring-overshoot",
+   "typewriter",
+   "collage-pop"
+  ],
+  "communicates": "Press this and you get all of this.",
+  "why_it_works": "Outputs that emerge from the clicked element prove causation; fanning or stacking them shows abundance in one beat.",
+  "visual_elements": "Button, folder, search button or icon; result cards, profile card, timeline tracks or a printed sheet.",
+  "layout": "Source near centre or upper third; outputs fan below or around it. Portrait: stack vertically under the source. (sources: {'landscape': 6})",
+  "sequence": [
+   "cursor or tap presses the source",
+   "outputs scale up from the source's position",
+   "they fan, stack or spin out to resting spots",
+   "optional: each extra click releases one more",
+   "hold the cluster"
+  ],
+  "timing": {
+   "duration_s": "0.8–1.4; 0.15–0.2 stagger",
+   "pacing": "The payoff after a setup beat."
+  },
+  "easing": "Outputs: springTo response 0.4, damping 0.7 (springy ease-out); positions via arc(); stagger with react(i).",
+  "motion_character": "Energetic burst with slight overshoot; cards may rotate a few degrees and settle.",
+  "typography": "Output cards build their own text after landing.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a click, then a quick rising flurry of pops",
+  "suitable_for": "generators, search, AI results, profile creation, editors",
+  "unsuitable_for": "calm premium pieces",
+  "complexity": 2,
+  "requirements": "source control, 3–6 output cards",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ClickSpawn",
+   "props": {
+    "source": "{x, y}",
+    "outputs": "array of {x, y, rot, node}",
+    "mode": "'burst' | 'perClick' | 'cascadeBelow'"
+   },
+   "build": [
+    "All outputs start at the source position at scale 0.2.",
+    "Output i moves with arc(frame, start + react(i), source, target_i) and scales with springTo.",
+    "perClick: start output i on the i-th press frame.",
+    "cascadeBelow: build the card's parts top-down after it lands."
+   ]
+  },
+  "variations": [
+   "each click spits one card",
+   "a tap on a line of text springs up a deck of results",
+   "a folder click releases tracks and a playhead",
+   "an icon performs its literal function"
+  ],
+  "combines_with": [
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-QUERY-THEN-RESULTS",
+   "U-UI-CLICK-SHOCKWAVE-RING"
+  ],
+  "aliases": [
+   "bhimtsfl#0",
+   "ji5ir68i#0",
+   "w7t9fv94#0",
+   "qqjrkf7j#0",
+   "75of6ddo#0",
+   "v0c0xi5k#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-SCALE-HANDOFF-FULLFRAME",
+  "name": "UI card and full frame hand off by scale",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "s3n28nru",
+    "t": [
+     4.8,
+     7.4
+    ],
+    "craft": 3,
+    "note": "prompt sent, result card grows to full frame"
+   },
+   {
+    "code": "5lr0giwh",
+    "t": [
+     0.0,
+     1.4
+    ],
+    "craft": 2,
+    "note": "full-frame clip pulls back into its interface slot"
+   },
+   {
+    "code": "apj5xzs2",
+    "t": [
+     3.9,
+     6.7
+    ],
+    "craft": 2,
+    "note": "spec labels frame the format, then the media scales to fill"
+   },
+   {
+    "code": "xnm17gx0",
+    "t": [
+     0.3,
+     1.0
+    ],
+    "craft": 2,
+    "note": "oversize slam-down of a UI card"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "social-creator",
+   "ui-ux-walkthrough",
+   "logo-brand-ident",
+   "tech-ai-explainer",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "app-demo",
+   "logo-reveal",
+   "outro-cta",
+   "social-post",
+   "hook-opener"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "bold-loud",
+   "premium-luxury",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "cursor-click-sim",
+   "zoom-through",
+   "stagger-cascade",
+   "other:dimension-callout",
+   "scale-burst"
+  ],
+  "communicates": "The output is the real thing (card grows to full frame), or this footage lives inside the product (full frame shrinks into its slot).",
+  "why_it_works": "Scale continuity bridges interface and content without a cut, so the viewer feels the UI produced the footage, or the footage belongs to the UI.",
+  "visual_elements": "A result card or player slot; footage or a big card face; optional spec labels on the card edges.",
+  "layout": "Card centred; full frame at the end (or start). The oversize variant starts with only the icon and title visible, huge. (sources: {'landscape': 3, 'portrait': 1})",
+  "sequence": [
+   "result card pops where the control was (or footage plays full frame)",
+   "short hold",
+   "card scales to fill the frame (or footage shrinks into the UI slot while the UI slides in around it)",
+   "content continues at the new size"
+  ],
+  "timing": {
+   "duration_s": "0.5–0.8 scale",
+   "pacing": "Bridge between two scenes; usually after a click."
+  },
+  "easing": "Expand on C.heavy (slow push-off, decisive arrival); shrink-to-slot on C.land; oversize slam-down on LIB out.expo.",
+  "motion_character": "Confident; no overshoot at full frame; slam-down can have a 2–3% settle.",
+  "typography": "Spec variant prints dimensions along the card edges, which fade before the scale-up.",
+  "camera_3d": "Optional: slight 3D tilt during the expansion.",
+  "audio": "Recommendation only (clips were not listened to): a swell into full frame; a low thump on the slam-down",
+  "suitable_for": "AI generators, video tools, players, portfolio reels",
+  "unsuitable_for": "pieces where the UI must stay readable",
+  "complexity": 2,
+  "requirements": "card component, footage",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ScaleHandoff",
+   "props": {
+    "direction": "'toFull' | 'toSlot' | 'slam'",
+    "slot": "{x, y, w, h}",
+    "start": "frame"
+   },
+   "build": [
+    "Compute the scale and offset that map the slot to the frame.",
+    "Tween between those transforms with C.heavy (toFull) or C.land (toSlot).",
+    "Animate borderRadius to 0 as scale reaches full frame.",
+    "toSlot: slide surrounding UI in with react(i) offsets as the footage settles."
+   ]
+  },
+  "variations": [
+   "dimension labels before the scale-up",
+   "oversize slam-down from beyond the frame"
+  ],
+  "combines_with": [
+   "U-UI-CLICK-SPAWNS-OUTPUT",
+   "U-UI-SINGLE-CONTAINER-STATE-MORPH",
+   "U-UI-PAGE-SWINGS-UPRIGHT"
+  ],
+  "aliases": [
+   "s3n28nru#1",
+   "5lr0giwh#0",
+   "apj5xzs2#0",
+   "xnm17gx0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-CLICK-SHOCKWAVE-RING",
+  "name": "A textured shockwave ring blasts out from a pressed button",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "poxsv5dc",
+    "t": [
+     1.9,
+     2.95
+    ],
+    "craft": 3,
+    "note": "halftone shockwave ring from a button press"
+   },
+   {
+    "code": "2p8ksx2k",
+    "t": [
+     2.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "halftone shockwave ring from a button press"
+   },
+   {
+    "code": "nv5prv28",
+    "t": [
+     2.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "halftone shockwave ring from a button press"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "warm-friendly"
+  ],
+  "tags": [
+   "scale-burst",
+   "cursor-click-sim"
+  ],
+  "communicates": "Energy sent: a small click has a big effect.",
+  "why_it_works": "A dotted or halftone ring reads as a pressure wave; most of the growth happens in the first fifth of a second, so it feels explosive while still clearing the UI quickly.",
+  "visual_elements": "A clicked button; a thick ring of small dots (halftone) that expands past the frame edges and thins out.",
+  "layout": "Ring centred on the button; it must exit all frame edges. Works in both aspects; in portrait the ring needs a larger final radius. (sources: {'landscape': 3})",
+  "sequence": [
+   "cursor presses the button",
+   "dot ring appears at the button edge",
+   "ring races outward, most growth in ~0.2 s",
+   "ring thins and fades as it leaves the frame"
+  ],
+  "timing": {
+   "duration_s": "0.95–1.0 (measured)",
+   "pacing": "A single punctuating beat on submit/send."
+  },
+  "easing": "Radius on LIB out.expo (measured as expo ease-out); opacity and dot size fall linearly.",
+  "motion_character": "Explosive start, long feathered tail; no overshoot.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a short airy whoomp on the press frame",
+  "suitable_for": "send/submit/generate moments, CTA clicks",
+  "unsuitable_for": "busy light scenes where the dots disappear",
+  "complexity": 2,
+  "requirements": "clickable element, dot pattern",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ShockwaveRing",
+   "props": {
+    "origin": "{x, y}",
+    "maxRadius": "px (beyond the frame diagonal)",
+    "dotSize": "px",
+    "color": "string"
+   },
+   "build": [
+    "Draw an SVG circle with a radial dot pattern stroke (or a mask of dots).",
+    "r = tween(frame, press, 28, r0, maxRadius, LIB['out.expo']).",
+    "Stroke width and opacity fall with progress (linear).",
+    "Optional second ring 4 frames later at 70% opacity."
+   ]
+  },
+  "variations": [
+   "two staggered rings",
+   "ring refracts the background",
+   "dots in brand colour"
+  ],
+  "combines_with": [
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-SEED-STRETCHES-TO-PROMPT",
+   "U-UI-ENERGY-RUNS-THROUGH-COMPONENT"
+  ],
+  "aliases": [
+   "2p8ksx2k#0",
+   "nv5prv28#0",
+   "poxsv5dc#0"
+  ],
+  "basis": "measured",
+  "notes": "Three near-identical sources share base footage; reusable principle, not proof of three independent uses. Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-ENERGY-RUNS-THROUGH-COMPONENT",
+  "name": "Light or energy runs along a component to show it is alive",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "vjm1r2th",
+    "t": [
+     1.6,
+     5.0
+    ],
+    "craft": 3,
+    "note": "neon comet traces the outline of a UI element"
+   },
+   {
+    "code": "ugz6dep9",
+    "t": [
+     2.2,
+     3.6
+    ],
+    "craft": 3,
+    "note": "pill with a drifting multicolour glow"
+   },
+   {
+    "code": "ygdhcobi",
+    "t": [
+     2.0,
+     2.95
+    ],
+    "craft": 2,
+    "note": "pixel-block energy sweep through a component after a click"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "logo-brand-ident",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "intro",
+   "logo-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "energetic",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "other:pixel-block-sweep",
+   "cursor-click-sim",
+   "light-sweep",
+   "path-draw-stroke",
+   "glow-pulse"
+  ],
+  "communicates": "Something is working right now; this component is powered.",
+  "why_it_works": "A moving light source on a static UI element gives it life without changing its layout; the eye follows the travelling energy along the component's shape.",
+  "visual_elements": "A search bar, input or pill; a neon comet with a tail, a clump of flickering pixel blocks, or a soft hue-shifting glow behind the pill.",
+  "layout": "Around or inside one hero component. The comet traces the border; pixel blocks run inside the field; the glow sits behind. (sources: {'landscape': 3})",
+  "sequence": [
+   "component holds",
+   "a comet enters and laps the border (or pixel blocks spawn at the clicked button and run across the field, or a blurred glow slides and shifts hue behind)",
+   "trail fades",
+   "optionally repeats after a camera pull-back"
+  ],
+  "timing": {
+   "duration_s": "0.6–0.9 per pass (pixel sweep measured ~0.9 s, near-linear)",
+   "pacing": "Accent during a hold, or right after a click."
+  },
+  "easing": "Comet on LIB inOut.sine per lap; pixel sweep linear; glow hue drift via wiggle at low frequency.",
+  "motion_character": "Continuous and light; never moves the component itself.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): an electric shimmer or soft riser following the pass",
+  "suitable_for": "AI features, processing states, search bars, sent moments",
+  "unsuitable_for": "calm editorial pieces; dense screens",
+  "complexity": 3,
+  "requirements": "component outline path; glow or pixel sprite",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "EnergyPass",
+   "props": {
+    "mode": "'comet' | 'pixels' | 'glow'",
+    "path": "SVG path of the outline",
+    "passFrames": "number"
+   },
+   "build": [
+    "comet: stroke the outline path with a short dash (strokeDasharray) and move strokeDashoffset over the pass; add a blurred copy for glow.",
+    "pixels: generate square cells with rand(seed) flicker and translate the clump linearly across the field.",
+    "glow: a blurred gradient blob behind the pill, x and hue driven by wiggle()."
+   ]
+  },
+  "variations": [
+   "two comets in opposite directions",
+   "glow intensifies on a click",
+   "sweep leaves the field tinted"
+  ],
+  "combines_with": [
+   "U-UI-SEED-STRETCHES-TO-PROMPT",
+   "U-UI-CLICK-SHOCKWAVE-RING",
+   "U-UI-FEED-FOCUS-REACTS"
+  ],
+  "aliases": [
+   "ygdhcobi#0",
+   "vjm1r2th#0",
+   "ugz6dep9#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-SPIN-IN-LANDING-ACCENT",
+  "name": "A card spins in from depth and lands with a sheen or ripple",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "v0o0h1d4",
+    "t": [
+     0.3,
+     2.8
+    ],
+    "craft": 3,
+    "note": "card rises tilted and wobbles upright while content builds, then a sheen passes"
+   },
+   {
+    "code": "wma0s2e6",
+    "t": [
+     0.1,
+     1.6
+    ],
+    "craft": 2,
+    "note": "spinning tile lands with a glint sweep"
+   },
+   {
+    "code": "onsoqoze",
+    "t": [
+     1.87,
+     2.6
+    ],
+    "craft": 2,
+    "note": "spinning pill levels out with ripple rings"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "title-card",
+   "outro-cta",
+   "stat-highlight",
+   "hook-opener"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "bold-loud",
+   "playful",
+   "retro-nostalgic",
+   "energetic"
+  ],
+  "tags": [
+   "light-sweep",
+   "card-flip",
+   "ease-out-entrance",
+   "letter-stagger",
+   "orbit-rotation",
+   "glow-pulse"
+  ],
+  "communicates": "This one's finished and polished: look here.",
+  "why_it_works": "The accent fires exactly when the element faces forward, so the landing frame is marked twice (motion stops, light arrives) and feels like a product shot.",
+  "visual_elements": "Tile, card or pill; a bright diagonal sheen band or concentric ripple outlines.",
+  "layout": "Centred or stacked tiles; sheen crosses diagonally top-left to bottom-right. (sources: {'portrait': 1, 'landscape': 2})",
+  "sequence": [
+   "element spins or tilts in from depth",
+   "decelerates to face camera (may wobble once)",
+   "on the face-forward frame a sheen crosses (or ripple rings expand)",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.6 per tile; sheen ~0.3",
+   "pacing": "One per element; stagger tiles 0.3–0.6 s."
+  },
+  "easing": "Rotation on C.land; wobble via withBounce(C.land, 0.6); sheen linear or LIB out.quad.",
+  "motion_character": "Weighty spin, crisp accent.",
+  "typography": "Text stacks in top to bottom while the card settles.",
+  "camera_3d": "rotateY/rotateX with perspective 1200–1600 px.",
+  "audio": "Recommendation only (clips were not listened to): a glint shimmer exactly on the sheen",
+  "suitable_for": "CTA tiles, premium cards, end cards",
+  "unsuitable_for": "dense lists; anything where every element lands at once",
+  "complexity": 2,
+  "requirements": "card, sheen gradient",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SpinLand",
+   "props": {
+    "spinDeg": "number",
+    "accent": "'sheen' | 'ripple'",
+    "landFrame": "frame"
+   },
+   "build": [
+    "rotateY from spinDeg to 0 with C.land under a perspective wrapper.",
+    "At landFrame, translate a skewed linear-gradient band across the card (overflow hidden) over ~9 frames.",
+    "ripple: 2–3 rounded outlines scaling 1→1.6 with fading opacity, 4 frames apart."
+   ]
+  },
+  "variations": [
+   "wobble upright like a flexible sheet",
+   "spinning pill levels out with ripples"
+  ],
+  "combines_with": [
+   "U-UI-TILT-SETTLES-AS-CONTENT-FILLS",
+   "U-UI-READING-ORDER-ASSEMBLY"
+  ],
+  "aliases": [
+   "wma0s2e6#0",
+   "v0o0h1d4#0",
+   "onsoqoze#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-QUERY-THEN-RESULTS",
+  "name": "A typed query answered by results arriving over the UI",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "4jlboxyg",
+    "t": [
+     1.8,
+     5.9
+    ],
+    "craft": 2,
+    "note": "typed search followed by result cards swinging in over the UI"
+   },
+   {
+    "code": "q6jai9w9",
+    "t": [
+     0.9,
+     2.4
+    ],
+    "craft": 2,
+    "note": "search query blurs in, spinner implies the answer is coming"
+   },
+   {
+    "code": "gbum0316",
+    "t": [
+     0.6,
+     4.2
+    ],
+    "craft": 2,
+    "note": "bouncing letter build into a search-prompt hook"
+   },
+   {
+    "code": "ji5ir68i",
+    "t": [
+     0.1,
+     1.6
+    ],
+    "craft": 2,
+    "note": "slanted search bar resolves from a motion smear"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "social-creator",
+   "tech-ai-explainer",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "feature-showcase",
+   "app-demo",
+   "title-card"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "minimal-editorial",
+   "energetic"
+  ],
+  "tags": [
+   "typewriter",
+   "spring-overshoot",
+   "blur-in",
+   "other:loading-spinner",
+   "letter-stagger",
+   "elastic-bounce"
+  ],
+  "communicates": "You asked; here is the answer.",
+  "why_it_works": "A question typed on screen is the viewer's own question; results arriving right after it close the loop, and a spinner in between builds a tiny expectation.",
+  "visual_elements": "Search bar or prompt pill; typed query; spinner; result images or cards swinging in over the UI.",
+  "layout": "Search bar upper-middle; results land over or below it at alternating angles. Portrait: stack results below the bar. (sources: {'landscape': 3, 'portrait': 1})",
+  "sequence": [
+   "bar arrives (may resolve from a motion smear)",
+   "query types or blurs in word by word",
+   "optional loading ring",
+   "results swing in one at a time at opposite angles over the UI",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "typing 0.6–1.0; each result ~0.8",
+   "pacing": "Hook or core demo beat."
+  },
+  "easing": "Results on springTo response 0.45, damping 0.7 (overshoot); smear arrival on C.land with blur 30→0 px.",
+  "motion_character": "Bouncy results, steady typing.",
+  "typography": "Query in UI sans; word-by-word blur-in for a softer read.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): typing ticks, a soft whoosh per result",
+  "suitable_for": "search, AI tools, 'everyone asks this' hooks",
+  "unsuitable_for": "long queries",
+  "complexity": 2,
+  "requirements": "search UI, query, 2–4 results",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "QueryResults",
+   "props": {
+    "query": "string",
+    "results": "nodes",
+    "spinner": "boolean",
+    "angles": "array of degrees"
+   },
+   "build": [
+    "Type the query with TextFx TypeOn (or per-word blur 8→0 px).",
+    "Optional spinner: rotate an arc for 15–30 frames.",
+    "Result i enters from below with rotation angles[i], springTo to rest, start = end of typing + react(i)."
+   ]
+  },
+  "variations": [
+   "letters bounce in to form a wordmark first",
+   "spinner only, results implied",
+   "bar arrives as a slanted blurred streak"
+  ],
+  "combines_with": [
+   "U-UI-SEED-STRETCHES-TO-PROMPT",
+   "U-UI-CAMERA-RIDES-THE-CARET",
+   "U-UI-CLICK-SPAWNS-OUTPUT",
+   "U-UI-TILTED-PAGE-CAMERA-SKIM"
+  ],
+  "aliases": [
+   "4jlboxyg#0",
+   "q6jai9w9#0",
+   "gbum0316#0",
+   "ji5ir68i#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-CAMERA-RIDES-THE-CARET",
+  "name": "The camera pushes in and follows the caret as text types",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "kf0c9mha",
+    "t": [
+     0.3,
+     6.97
+    ],
+    "craft": 3,
+    "note": "typed query on a filmed-screen with camera that follows the caret"
+   },
+   {
+    "code": "h2abj30o",
+    "t": [
+     3.6,
+     8.4
+    ],
+    "craft": 3,
+    "note": "push into the input, click, type the payoff"
+   },
+   {
+    "code": "5jflut6i",
+    "t": [
+     0.1,
+     2.4
+    ],
+    "craft": 2,
+    "note": "system dialog types a message, then camera pushes to read it"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "educational-explainer",
+   "saas-software-demo",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "app-demo",
+   "title-card",
+   "social-post",
+   "announcement"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "dramatic-cinematic",
+   "corporate-clean",
+   "retro-nostalgic",
+   "calm"
+  ],
+  "tags": [
+   "typewriter",
+   "cursor-click-sim",
+   "push-in"
+  ],
+  "communicates": "Watch closely: this line matters.",
+  "why_it_works": "Pushing in while typing turns a tiny UI event into the hero of the shot; following the caret keeps the newest letter in the sweet spot and makes typing feel like action.",
+  "visual_elements": "Input field or small dialog; typed text; blinking caret; optional cursor and submit button; optional filmed-screen texture (subpixel mesh, fringing).",
+  "layout": "Starts wide, ends tight on the field; caret kept near frame centre-right. Landscape suits the horizontal travel. (sources: {'landscape': 2, 'portrait': 1})",
+  "sequence": [
+   "wide UI with empty field",
+   "push in while the query types; camera tracks the caret",
+   "hold on the blinking caret",
+   "blurred pan to the submit button",
+   "cursor clicks"
+  ],
+  "timing": {
+   "duration_s": "type 0.9–2; push 0.7–0.9; pan ~1.2",
+   "pacing": "A slow, tense beat; let the hold breathe."
+  },
+  "easing": "Push on C.heavy; caret follow on C.drift; pan with motion blur on LIB inOut.cubic.",
+  "motion_character": "Deliberate, documentary; the camera leads, never jerks.",
+  "typography": "Characters appear at 6–12 per second; caret blinks during holds only.",
+  "camera_3d": "2D camera scale/translate (Camera keyframes); optional slight tilt.",
+  "audio": "Recommendation only (clips were not listened to): key ticks synced to characters, a soft click on submit",
+  "suitable_for": "topic reveals, search hooks, system messages",
+  "unsuitable_for": "long queries; fast montages",
+  "complexity": 3,
+  "requirements": "recreated UI, short keyword, optional screen texture",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CaretCam",
+   "props": {
+    "text": "string",
+    "charsPerSec": "number",
+    "zoomFrom": "number",
+    "zoomTo": "number"
+   },
+   "build": [
+    "Type with TextFx TypeOn; compute caret x from measured glyph advance (frame-pure, fixed-width estimate is fine).",
+    "Camera scale tween zoomFrom→zoomTo with C.heavy; camera x follows caret x with C.drift lag (drag()).",
+    "Pan to the button with directional blur 6–10 px during the move.",
+    "Optional overlay: subpixel RGB mesh at low opacity for a filmed-screen look."
+   ]
+  },
+  "variations": [
+   "filmed-off-a-monitor texture",
+   "OS dialog on a vintage screen"
+  ],
+  "combines_with": [
+   "U-UI-QUERY-THEN-RESULTS",
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-TILTED-PAGE-CAMERA-SKIM"
+  ],
+  "aliases": [
+   "kf0c9mha#0",
+   "h2abj30o#1",
+   "5jflut6i#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-CURSOR-WRITES-TEXT",
+  "name": "The cursor's action produces the text",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "1yja2yhz",
+    "t": [
+     0.2,
+     1.3
+    ],
+    "craft": 3,
+    "note": "3D cursor arrow writes the wordmark"
+   },
+   {
+    "code": "ws2d66tc",
+    "t": [
+     0.0,
+     4.8
+    ],
+    "craft": 3,
+    "note": "oS-native rename gesture as a text reveal"
+   },
+   {
+    "code": "fpcrb96d",
+    "t": [
+     3.2,
+     6.0
+    ],
+    "craft": 2,
+    "note": "cursor clicks an icon to write its label"
+   },
+   {
+    "code": "etx0dqcl",
+    "t": [
+     0.0,
+     2.4
+    ],
+    "craft": 2,
+    "note": "cursor drags a folded strip open into a label"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "logo-brand-ident",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "title-card",
+   "logo-reveal",
+   "intro",
+   "hook-opener",
+   "app-demo"
+  ],
+  "tones": [
+   "playful",
+   "corporate-clean",
+   "energetic",
+   "minimal-editorial",
+   "techy-futuristic",
+   "bold-loud"
+  ],
+  "tags": [
+   "cursor-click-sim",
+   "typewriter",
+   "spring-overshoot",
+   "hand-gesture-prop"
+  ],
+  "communicates": "A familiar gesture delivers the message.",
+  "why_it_works": "Text appears as a consequence of a real-feeling interaction (rename, unfold, click, a pointer passing), so the reveal borrows the viewer's own muscle memory.",
+  "visual_elements": "Cursor (flat or chunky 3D); a desktop object with a default name, an icon, a folded strip; the message text.",
+  "layout": "Object centred; cursor enters from a corner. Portrait suits the single-object rename. (sources: {'landscape': 3, 'portrait': 1})",
+  "sequence": [
+   "object appears with default/blank label",
+   "cursor arrives, selects or presses",
+   "label is retyped, unfolded or written letter by letter as the cursor passes",
+   "cursor confirms with a click and drifts away"
+  ],
+  "timing": {
+   "duration_s": "1.1–4.8 total; ~0.08 s per character",
+   "pacing": "A hook or brand reveal."
+  },
+  "easing": "Cursor on C.land with arc(); object pop springTo damping 0.7; characters stepped.",
+  "motion_character": "Natural, human-paced; small squash on presses.",
+  "typography": "OS-native label style (selected highlight, rename box) or the brand wordmark appearing behind the pointer.",
+  "camera_3d": "Optional chunky 3D cursor swooping in depth.",
+  "audio": "Recommendation only (clips were not listened to): mouse clicks, key ticks",
+  "suitable_for": "brand reveals, playful hooks, desktop or creator tools",
+  "unsuitable_for": "serious or regulated topics",
+  "complexity": 2,
+  "requirements": "cursor asset, object with label",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CursorWrites",
+   "props": {
+    "mode": "'rename' | 'trail' | 'unfold' | 'iconLabel'",
+    "text": "string",
+    "path": "cursor waypoints"
+   },
+   "build": [
+    "rename: show default label, highlight it (selection rect), then TypeOn the new text.",
+    "trail: letter i becomes visible when the cursor's path progress passes its x position.",
+    "unfold: scaleX the strip from a folded width with C.land, then type inside."
+   ]
+  },
+  "variations": [
+   "3D cursor writes a wordmark",
+   "cursor drags a folded strip open",
+   "icon face flips to show its label"
+  ],
+  "combines_with": [
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-CAMERA-RIDES-THE-CARET"
+  ],
+  "aliases": [
+   "1yja2yhz#1",
+   "ws2d66tc#0",
+   "fpcrb96d#0",
+   "etx0dqcl#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-NOTIFICATION-STACK-PUSH",
+  "name": "Messages land on a stack and push older ones along",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "cffng2gp",
+    "t": [
+     4.5,
+     7.2
+    ],
+    "craft": 3,
+    "note": "notification pills drop and stack with tilt"
+   },
+   {
+    "code": "zg06xdmb",
+    "t": [
+     1.4,
+     2.6
+    ],
+    "craft": 2,
+    "note": "lock-screen notification stack (newest pushes oldest down)"
+   },
+   {
+    "code": "3ktu1182",
+    "t": [
+     0.3,
+     3.1
+    ],
+    "craft": 2,
+    "note": "endlessly stacking list that ends in a system alert"
+   },
+   {
+    "code": "npwnnydm",
+    "t": [
+     0.8,
+     1.9
+    ],
+    "craft": 2,
+    "note": "one post triggers a stacking flood of replies"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "social-creator",
+   "product-ad",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "app-demo",
+   "hook-opener",
+   "social-post",
+   "feature-showcase",
+   "intro",
+   "outro-cta"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "energetic",
+   "warm-friendly",
+   "calm",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "spring-overshoot",
+   "cursor-click-sim"
+  ],
+  "communicates": "It keeps coming: volume, demand, social pressure.",
+  "why_it_works": "Each new arrival displaces the last, so the stack itself becomes a counter; tilt and blur on entry make the items feel like they dropped in from the real world.",
+  "visual_elements": "Rounded notification pills or message cards with icon, title, time chip; optional lock screen or input.",
+  "layout": "Centre column; newest on top (lock-screen style) or bottom (chat style). Portrait is natural. (sources: {'landscape': 1, 'portrait': 3})",
+  "sequence": [
+   "first pill drops in tilted and blurred, straightens",
+   "next pill arrives; the stack shifts by one slot",
+   "older pills blur, dim and drift off the far edge",
+   "optional: a system alert interrupts with the consequence"
+  ],
+  "timing": {
+   "duration_s": "0.3–0.5 per drop; 0.15–0.5 apart",
+   "pacing": "Accelerate the cadence to imply a flood."
+  },
+  "easing": "Drop on springTo response 0.35, damping 0.75 (slight overshoot); stack shift C.land; rotation correction C.land.",
+  "motion_character": "Physical, slightly bouncy; stack shift lags the new arrival by 2 frames (drag()).",
+  "typography": "Bold title, light body; time chips.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a notification tick per arrival, getting faster",
+  "suitable_for": "messaging apps, alerts, engagement proof, overwhelm hooks",
+  "unsuitable_for": "serious finance or B2B",
+  "complexity": 2,
+  "requirements": "pill component, 4–10 message texts",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PushStack",
+   "props": {
+    "items": "message nodes",
+    "gapFrames": "number or array (accelerating)",
+    "direction": "'down' | 'up'"
+   },
+   "build": [
+    "Each item i has arrival frame a_i; slot position = count of items arrived after it.",
+    "Item y = tween toward its slot y with C.land every time the count changes (sum of per-arrival tweens).",
+    "New item: rotate 8°→0 and blur 10→0 px with springTo on translate only.",
+    "Fade items past maxVisible."
+   ]
+  },
+  "variations": [
+   "replies flood after a post, pushing the input up",
+   "ends in a system alert",
+   "pills fan into a 3D stack"
+  ],
+  "combines_with": [
+   "U-UI-DEVICE-FEED-SCROLL",
+   "U-UI-SOCIAL-PROOF-RISE"
+  ],
+  "aliases": [
+   "cffng2gp#0",
+   "zg06xdmb#0",
+   "3ktu1182#0",
+   "npwnnydm#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-READING-ORDER-ASSEMBLY",
+  "name": "A card assembles part by part in reading order, and can leave in reverse",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "0thxrfel",
+    "t": [
+     0.0,
+     7.9
+    ],
+    "craft": 2,
+    "note": "media post card assembles and disassembles on one reversible timeline"
+   },
+   {
+    "code": "8gc15v45",
+    "t": [
+     0.0,
+     7.2
+    ],
+    "craft": 2,
+    "note": "social card builds in reading order, then exits by reversing its build"
+   },
+   {
+    "code": "fgfas79e",
+    "t": [
+     0.0,
+     1.0
+    ],
+    "craft": 2,
+    "note": "fast reading-order blur-in for a quoted post"
+   },
+   {
+    "code": "inx27nmp",
+    "t": [
+     0.5,
+     2.9
+    ],
+    "craft": 2,
+    "note": "profile card assembled top-down then rows slide in sideways"
+   },
+   {
+    "code": "qqavv16e",
+    "t": [
+     0.1,
+     2.5
+    ],
+    "craft": 2,
+    "note": "profile builds part by part, then clips flip up in sequence"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "social-post",
+   "testimonial-quote",
+   "outro-cta",
+   "intro",
+   "feature-showcase",
+   "stat-highlight"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean",
+   "bold-loud",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "typewriter",
+   "other:symmetric-build-unbuild",
+   "blur-in",
+   "scale-burst",
+   "card-flip"
+  ],
+  "communicates": "Here is a real post or profile; read it as it appears.",
+  "why_it_works": "Building in the order the eye would read (shell, author, text, counters, actions) guides attention part by part; reversing the same timeline for the exit is economical and feels designed.",
+  "visual_elements": "Social post or profile card: shell, avatar, name, body, media, counters, buttons; optional row of content cards.",
+  "layout": "Centred card ~60% W landscape, ~85% W portrait. Content rows may enter sideways after the vertical build. (sources: {'landscape': 6})",
+  "sequence": [
+   "shell appears",
+   "avatar pops",
+   "name and handle blur or type in",
+   "body text",
+   "counters and actions",
+   "optional content row slides in from one side",
+   "hold",
+   "exit: play the build backwards"
+  ],
+  "timing": {
+   "duration_s": "build 1–2.8; exit ~2",
+   "pacing": "Stagger 0.1–0.3 s per part."
+  },
+  "easing": "Parts on C.land with react(i) offsets; avatar springTo damping 0.7; exit is the mirrored timeline (use C.leave if not mirrored).",
+  "motion_character": "Light, orderly; no part moves after it lands.",
+  "typography": "Name bold; body may type or blur in.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): soft ticks per part, a pop on the like",
+  "suitable_for": "social proof, profiles, quoted posts, creator intros",
+  "unsuitable_for": "content that should land all at once (headline impact)",
+  "complexity": 2,
+  "requirements": "card parts as separate layers",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ReadingOrderCard",
+   "props": {
+    "parts": "ordered nodes",
+    "offsets": "frames (default react(i))",
+    "exitMirror": "boolean"
+   },
+   "build": [
+    "Define one function f(t) that renders the build for t in 0..1.",
+    "Build: t = progress(frame, start, buildFrames); exit: t = 1 - progress(frame, exitStart, exitFrames).",
+    "Part i: opacity/blur/translateY from its window inside t.",
+    "Content row: translateX from 120 px with blur, tight 3-frame stagger."
+   ]
+  },
+  "variations": [
+   "fast blur-in only (1 s total)",
+   "portrait cards flip up in a row after the profile",
+   "rows arrive horizontally"
+  ],
+  "combines_with": [
+   "U-UI-LINE-GROWS-INTO-PANEL",
+   "U-UI-METRIC-COUNT-ON-CARD",
+   "U-UI-SPIN-IN-LANDING-ACCENT"
+  ],
+  "aliases": [
+   "0thxrfel#0",
+   "8gc15v45#0",
+   "fgfas79e#0",
+   "inx27nmp#0",
+   "qqavv16e#1",
+   "xqomtxpi#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-GLASS-CHIP-THEN-FOCUS",
+  "name": "A glass chip lands, then its content comes into focus",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "4ceahynt",
+    "t": [
+     0.0,
+     0.4
+    ],
+    "craft": 2,
+    "note": "glass pill snaps in, text de-blurs a beat later"
+   },
+   {
+    "code": "p1z39c0p",
+    "t": [
+     0.0,
+     0.8
+    ],
+    "craft": 2,
+    "note": "liquid-lens glass chip settles into a follow CTA"
+   },
+   {
+    "code": "0o5gpn6f",
+    "t": [
+     1.2,
+     1.6
+    ],
+    "craft": 2,
+    "note": "ghosted glass box snaps to a solid message card"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "title-card",
+   "lower-third",
+   "outro-cta",
+   "social-post",
+   "hook-opener",
+   "announcement"
+  ],
+  "tones": [
+   "calm",
+   "techy-futuristic",
+   "retro-nostalgic",
+   "bold-loud"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "blur-in",
+   "liquid-blob",
+   "scale-burst",
+   "glitch"
+  ],
+  "communicates": "A small, polished label: a handle, URL or follow prompt.",
+  "why_it_works": "Separating container motion from content focus by a few frames feels like an object settling into a lens; the offset adds polish at almost no cost.",
+  "visual_elements": "Frosted pill or box over footage or a detailed background; text, avatar or follow button inside.",
+  "layout": "Lower third or centre over footage; needs background detail for the frost to read. (sources: {'landscape': 1, 'portrait': 2})",
+  "sequence": [
+   "empty frosted pill below target",
+   "pill rises ~10% H in ~6 frames (or wobbles in like liquid glass, or flickers in ghosted)",
+   "content blur 12→0 px over the next ~6 frames",
+   "hold",
+   "exit reverses: drop and blur out"
+  ],
+  "timing": {
+   "duration_s": "0.2 rise + 0.2 focus (measured); liquid variant ~0.6",
+   "pacing": "A quick label beat; hold 1–3 s."
+  },
+  "easing": "Rise on C.land (steep ease-out, measured); focus on LIB out.cubic; liquid variant springTo damping 0.6 for one secondary wobble.",
+  "motion_character": "Quick and settled; the liquid variant has one refractive wobble.",
+  "typography": "Short text only (handle, URL, title).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft glassy tick on landing",
+  "suitable_for": "handles, URLs, short titles, lower thirds over footage",
+  "unsuitable_for": "flat or plain backgrounds (glass reads as a grey box)",
+  "complexity": 1,
+  "requirements": "background with colour/detail; pill with backdrop blur",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "GlassChip",
+   "props": {
+    "text": "string",
+    "risePx": "number",
+    "focusDelay": "frames (≈6 at 30 fps)"
+   },
+   "build": [
+    "Pill: backdropFilter blur 18–24 px, 1 px light border, translateY risePx→0 with C.land over 6 frames.",
+    "Content: filter blur 12→0 px starting at focusDelay.",
+    "Exit: mirror both with C.leave.",
+    "Ghost variant: two offset colour-shifted copies flicker for 3 frames before the solid card."
+   ]
+  },
+  "variations": [
+   "avatar + follow button inside",
+   "liquid-glass wobble entry",
+   "ghosted glitch snap to a solid card"
+  ],
+  "combines_with": [
+   "U-UI-ANCHOR-UNROLL-PILL",
+   "U-UI-SEED-STRETCHES-TO-PROMPT"
+  ],
+  "aliases": [
+   "4ceahynt#0",
+   "p1z39c0p#0",
+   "0o5gpn6f#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-TILT-SETTLES-AS-CONTENT-FILLS",
+  "name": "A tilted card swings flat while its content completes",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "ctzdekek",
+    "t": [
+     1.4,
+     3.6
+    ],
+    "craft": 3,
+    "note": "swinging glass card with staggered bar fills"
+   },
+   {
+    "code": "75gxtgie",
+    "t": [
+     0.0,
+     2.6
+    ],
+    "craft": 2,
+    "note": "tilted card squares up as its metric climbs"
+   },
+   {
+    "code": "ugrzz2bd",
+    "t": [
+     0.0,
+     1.2
+    ],
+    "craft": 2,
+    "note": "tilted UI panel swings flat while its chart grows"
+   },
+   {
+    "code": "tvcdsgzk",
+    "t": [
+     0.8,
+     2.2
+    ],
+    "craft": 2,
+    "note": "tilted card straightens as avatars pop in"
+   },
+   {
+    "code": "6b8io26k",
+    "t": [
+     0.3,
+     1.6
+    ],
+    "craft": 2,
+    "note": "curved swoop entry with tilt correction"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "social-creator",
+   "saas-software-demo",
+   "business-finance",
+   "data-viz-infographic",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "outro-cta",
+   "stat-highlight",
+   "chart-story",
+   "lower-third"
+  ],
+  "tones": [
+   "corporate-clean",
+   "energetic",
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "card-flip",
+   "counter-roll",
+   "other:perspective-settle",
+   "other:3d-tilt-settle",
+   "spring-overshoot"
+  ],
+  "communicates": "The result is arriving and resolving: it ends clear and front-on.",
+  "why_it_works": "Two motions resolving on the same frame (rotation to flat, number/chart/avatars to final) read as one cause; the 3D rotation adds depth to a flat UI capture without a 3D scene.",
+  "visual_elements": "UI card or panel; a metric counting up, candlesticks growing, avatars popping, bars filling.",
+  "layout": "Card near centre, entering from a lower corner on an arc in some cases. Works in both aspects. (sources: {'landscape': 4, 'portrait': 1})",
+  "sequence": [
+   "card enters rotated a few to 20 degrees in 3D (may arrive on an arc)",
+   "it eases toward front-on",
+   "meanwhile content builds: count-up, bars, chart, avatars",
+   "both finish together",
+   "optional slow sway after"
+  ],
+  "timing": {
+   "duration_s": "1.1–2.5",
+   "pacing": "One beat per card; the shared end frame is the accent."
+  },
+  "easing": "Rotation on C.land or C.heavy; content progress on the same curve and end frame; avatar pops springTo damping 0.7; sway via wiggle.",
+  "motion_character": "Smooth, settling; the content gives the motion its purpose.",
+  "typography": "Numbers tabular; count-up rounded to readable steps.",
+  "camera_3d": "rotateX/rotateY with perspective ~1400 px; optional light sway.",
+  "audio": "Recommendation only (clips were not listened to): a rising tick under the count, landing on a soft chime",
+  "suitable_for": "growth claims, analytics, member counts, progress dashboards",
+  "unsuitable_for": "content that needs to be read during the motion",
+  "complexity": 2,
+  "requirements": "card capture, metric or chart data",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TiltSettle",
+   "props": {
+    "fromRot": "{x, y, z} degrees",
+    "durFrames": "number",
+    "content": "render(t: 0..1)"
+   },
+   "build": [
+    "t = progress(frame, start, durFrames, C.land).",
+    "Wrapper: perspective 1400 px; card rotate = fromRot * (1 - t).",
+    "Pass t to content (counter value, bar lengths, chart heights) so both end on the same frame.",
+    "Optional entry on arc() with tilt correction."
+   ]
+  },
+  "variations": [
+   "curved swoop entry that straightens",
+   "avatars pop in as it flattens",
+   "bar fills staggered while the card sways"
+  ],
+  "combines_with": [
+   "U-UI-METRIC-COUNT-ON-CARD",
+   "U-UI-SPIN-IN-LANDING-ACCENT",
+   "U-UI-SCREEN-FLOATS-AT-ANGLE"
+  ],
+  "aliases": [
+   "75gxtgie#0",
+   "ugrzz2bd#0",
+   "tvcdsgzk#0",
+   "ctzdekek#0",
+   "6b8io26k#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-PAGE-SWINGS-UPRIGHT",
+  "name": "A full page rises from lying back and swings upright",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "uwjuleu5",
+    "t": [
+     0.4,
+     2.2
+    ],
+    "craft": 3,
+    "note": "web page rises from a floor tilt into a framed view"
+   },
+   {
+    "code": "tsmlkrok",
+    "t": [
+     5.9,
+     6.9
+    ],
+    "craft": 3,
+    "note": "screen card swings up from a tilt to fill the frame"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "kinetic-typography",
+   "product-ad"
+  ],
+  "use_cases": [
+   "intro",
+   "app-demo",
+   "feature-showcase",
+   "announcement",
+   "product-hero"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "premium-luxury",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "other:perspective-tilt",
+   "card-flip"
+  ],
+  "communicates": "Here is the whole product page or screen, presented.",
+  "why_it_works": "Starting flat like a slab on a floor gives a dramatic reveal of a full-width capture; rotating upright while scaling sells depth without a 3D scene.",
+  "visual_elements": "A web page or screen capture; dark or gradient ground.",
+  "layout": "Enters from below lying back at a steep angle; ends as a framed card or full frame. Landscape suits web pages; portrait suits phone screens. (sources: {'landscape': 1, 'portrait': 1})",
+  "sequence": [
+   "page enters from below, lying back 50–70 degrees",
+   "rotates upright while scaling (down to a framed card, or up to full frame)",
+   "settles",
+   "content may then play inside"
+  ],
+  "timing": {
+   "duration_s": "1.0–1.8",
+   "pacing": "Scene opener for a product page."
+  },
+  "easing": "Rotation and scale on C.heavy (slow push-off, decisive arrival).",
+  "motion_character": "Heavy, slab-like; no overshoot.",
+  "typography": null,
+  "camera_3d": "rotateX from ~60° to 0 with perspective ~1200 px.",
+  "audio": "Recommendation only (clips were not listened to): a low swell landing on a soft thud",
+  "suitable_for": "website and app showcases, launch pieces",
+  "unsuitable_for": "small components (overkill)",
+  "complexity": 2,
+  "requirements": "full-page capture",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PageSwingUp",
+   "props": {
+    "fromRotX": "degrees",
+    "endScale": "number",
+    "start": "frame"
+   },
+   "build": [
+    "Wrapper perspective 1200 px; transform-origin bottom centre.",
+    "rotateX fromRotX→0 and translateY 40%→0 with C.heavy.",
+    "Scale to endScale on the same curve.",
+    "Add ContactShadow (Environment) under the page that tightens as it rises."
+   ]
+  },
+  "variations": [
+   "ends full frame",
+   "ends as a framed card that then plays footage"
+  ],
+  "combines_with": [
+   "U-UI-TILTED-PAGE-CAMERA-SKIM",
+   "U-UI-SCALE-HANDOFF-FULLFRAME",
+   "U-UI-SCREEN-FLOATS-AT-ANGLE"
+  ],
+  "aliases": [
+   "uwjuleu5#0",
+   "tsmlkrok#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-SCREEN-FLOATS-AT-ANGLE",
+  "name": "A screen comes to rest at a deliberate angle and keeps drifting",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "ewjcvtj6",
+    "t": [
+     1.1,
+     6.0
+    ],
+    "craft": 3,
+    "note": "flat screen tips into a floating 3D plane"
+   },
+   {
+    "code": "5j19c4gy",
+    "t": [
+     6.3,
+     7.1
+    ],
+    "craft": 3,
+    "note": "footage card lands on a deliberate skew instead of flat"
+   },
+   {
+    "code": "7evc4npi",
+    "t": [
+     0.0,
+     2.0
+    ],
+    "craft": 2,
+    "note": "floating tilted panel pairing media with a typed caption"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "saas-software-demo",
+   "social-creator",
+   "kinetic-typography",
+   "product-ad"
+  ],
+  "use_cases": [
+   "app-demo",
+   "product-hero",
+   "section-transition",
+   "comparison",
+   "feature-showcase",
+   "intro"
+  ],
+  "tones": [
+   "corporate-clean",
+   "techy-futuristic",
+   "minimal-editorial",
+   "premium-luxury"
+  ],
+  "tags": [
+   "other:3d-screen-tilt",
+   "trail-motion-blur",
+   "continuous-loop",
+   "typewriter",
+   "other:perspective-float",
+   "card-flip"
+  ],
+  "communicates": "This is a product shot, not a screenshot.",
+  "why_it_works": "A keystoned rest pose leaves dynamic diagonal edges in the final frame, and a slow drift keeps a static capture alive during long holds.",
+  "visual_elements": "Full-frame UI capture or a panel pairing media and caption; label pills.",
+  "layout": "Centred, rotated 10–25 degrees in Y and a few in X. Landscape preferred. (sources: {'landscape': 3})",
+  "sequence": [
+   "capture starts flat full frame (or small)",
+   "tips back into perspective, may swing through a blurred rotation",
+   "lands at an angle, not flat",
+   "slow continuous sway/drift"
+  ],
+  "timing": {
+   "duration_s": "0.7–1 tilt; drift continuous",
+   "pacing": "Background plane for a hold or for text beside it."
+  },
+  "easing": "Tilt on LIB inOut.cubic; drift via wiggle (freq 0.2–0.35) on rotation and y.",
+  "motion_character": "Floaty, calm after a confident entry.",
+  "typography": "Caption may type inside the panel.",
+  "camera_3d": "Perspective transform; optional motion blur during the spin.",
+  "audio": "Recommendation only (clips were not listened to): a soft whoosh into the tilt, ambient bed after",
+  "suitable_for": "website/app showcases, B-roll behind headlines",
+  "unsuitable_for": "screens that must be read in detail",
+  "complexity": 2,
+  "requirements": "UI capture",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "AngledFloat",
+   "props": {
+    "rest": "{rx, ry, rz}",
+    "drift": "amplitudes",
+    "entry": "'tipBack' | 'spin' | 'scaleIn'"
+   },
+   "build": [
+    "Animate to rest rotation with LIB inOut.cubic.",
+    "Add wiggle(frame, {rx: 1.5, ry: 2, y: 6}) after landing (fadeInFrames 12).",
+    "Spin entry: extra 90° on Y with 6–8 px directional blur mid-spin."
+   ]
+  },
+  "variations": [
+   "two cards in one tilted panel (media + caption)",
+   "footage card lands keystoned"
+  ],
+  "combines_with": [
+   "U-UI-PAGE-SWINGS-UPRIGHT",
+   "U-UI-TILTED-PAGE-CAMERA-SKIM",
+   "U-UI-TILT-SETTLES-AS-CONTENT-FILLS"
+  ],
+  "aliases": [
+   "ewjcvtj6#0",
+   "7evc4npi#0",
+   "5j19c4gy#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-TILTED-PAGE-CAMERA-SKIM",
+  "name": "The camera skims across a page laid back in perspective",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "x9xhcqtf",
+    "t": [
+     0.8,
+     4.9
+    ],
+    "craft": 3,
+    "note": "screenshot rises tilted back like a slab, then the camera skims it"
+   },
+   {
+    "code": "sodolmjl",
+    "t": [
+     0.9,
+     13.3
+    ],
+    "craft": 3,
+    "note": "query typed, then a camera glide down a tilted results column"
+   },
+   {
+    "code": "1dkd0vsp",
+    "t": [
+     0.3,
+     3.3
+    ],
+    "craft": 3,
+    "note": "tilted UI list populates row by row under a light lattice"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "saas-software-demo",
+   "social-creator",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "product-hero",
+   "outro-cta",
+   "section-transition"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "corporate-clean",
+   "playful",
+   "premium-luxury"
+  ],
+  "tags": [
+   "device-mockup-scroll",
+   "ease-out-entrance",
+   "push-in",
+   "cursor-click-sim",
+   "typewriter",
+   "stagger-cascade"
+  ],
+  "communicates": "There is a lot here: browse it with me.",
+  "why_it_works": "Laying a long page back in perspective shows more of it at once, and a camera travelling over it gives a tour feel without needing real scrolling.",
+  "visual_elements": "Browser frame or app list laid back in perspective; results column, list rows, optional light lattice in front.",
+  "layout": "Page tilted back 30–50°, camera travels diagonally or down the column. Landscape preferred. (sources: {'landscape': 2, 'portrait': 1})",
+  "sequence": [
+   "page rises tilted back like a slab and settles",
+   "camera pushes in",
+   "camera skims diagonally or glides down the column (rows may populate as it passes)",
+   "camera returns or the page whips out"
+  ],
+  "timing": {
+   "duration_s": "rise ~1.2; each pass ~1; long glides up to ~10 near-linear",
+   "pacing": "Long tour beats; keep glides steady."
+  },
+  "easing": "Rise on C.land; skim passes on LIB inOut.sine; long glides near-linear (C.linear with eased ends via ramp()).",
+  "motion_character": "Smooth dolly; rows pop with light overshoot.",
+  "typography": null,
+  "camera_3d": "3D plane with perspective camera; can be done in CSS 3D or r3f.",
+  "audio": "Recommendation only (clips were not listened to): a soft continuous whoosh bed under the glide",
+  "suitable_for": "website tours, search results, feature lists",
+  "unsuitable_for": "content that must be read word for word",
+  "complexity": 3,
+  "requirements": "long page capture or list data",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "PageSkim",
+   "props": {
+    "tilt": "degrees",
+    "path": "camera keyframes",
+    "rows": "optional row nodes"
+   },
+   "build": [
+    "Place the page in a perspective wrapper (or an r3f plane with the capture as texture).",
+    "Drive camera translate with Camera keyframes; ease each leg LIB inOut.sine; use ramp() for long glides.",
+    "Rows: pop each when the camera's y passes it.",
+    "Exit with a whip (C.whip) and blur."
+   ]
+  },
+  "variations": [
+   "light lattice of diagonal lines in front",
+   "typed query first, then glide down results"
+  ],
+  "combines_with": [
+   "U-UI-PAGE-SWINGS-UPRIGHT",
+   "U-UI-QUERY-THEN-RESULTS",
+   "U-UI-ITEMS-COMPLETE-IN-ORDER"
+  ],
+  "aliases": [
+   "x9xhcqtf#0",
+   "sodolmjl#0",
+   "1dkd0vsp#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-ITEMS-COMPLETE-IN-ORDER",
+  "name": "Items complete one by one, with the camera or caption stepping along",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "ed94mosx",
+    "t": [
+     3.4,
+     12.4
+    ],
+    "craft": 3,
+    "note": "tilted camera walks a checklist toggle by toggle"
+   },
+   {
+    "code": "o11y1v2v",
+    "t": [
+     1.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "checklist ticks synced to caption swaps"
+   },
+   {
+    "code": "g2fxov2o",
+    "t": [
+     3.1,
+     11.0
+    ],
+    "craft": 3,
+    "note": "slider progress synced to a camera tour of slots"
+   },
+   {
+    "code": "nzmhgsz2",
+    "t": [
+     3.0,
+     4.3
+    ],
+    "craft": 2,
+    "note": "status markers flip from pending to done in sequence"
+   },
+   {
+    "code": "gwr9p1vb",
+    "t": [
+     0.3,
+     2.0
+    ],
+    "craft": 2,
+    "note": "staggered list rows with per-row loading rings"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "ui-ux-walkthrough",
+   "educational-explainer",
+   "social-creator",
+   "kinetic-typography",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "feature-showcase",
+   "hook-opener",
+   "app-demo"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "corporate-clean",
+   "calm",
+   "warm-friendly"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "swap-replace",
+   "other:state-flip",
+   "progress-ring",
+   "cursor-click-sim",
+   "dolly-3d"
+  ],
+  "communicates": "Step by step, everything gets done.",
+  "why_it_works": "Each item gets its own moment and a satisfying state change; syncing ticks to caption swaps or camera steps ties the list to the story's rhythm, and a wide-close-wide shape frames the list as finished.",
+  "visual_elements": "Checklist card, toggles, status markers, loading rings or empty slots; optional cursor and slider handle.",
+  "layout": "List card centred; camera may tilt into steep perspective and glide one row per step. Portrait for checklists; landscape for slot rows. (sources: {'portrait': 1, 'landscape': 5})",
+  "sequence": [
+   "wide: all items pending",
+   "optional: camera pushes and tilts into item 1",
+   "item completes (tick, toggle red to green, marker flips, ring closes, slot fills)",
+   "camera or caption steps to the next item",
+   "repeat",
+   "pull back: everything done"
+  ],
+  "timing": {
+   "duration_s": "0.3–0.7 per tick; camera-led ~1.7 per item (measured)",
+   "pacing": "Steady cadence; sync ticks to caption changes or beats."
+  },
+  "easing": "Ticks snap on C.whip; marker flips rotate on C.land; camera steps C.heavy or LIB inOut.cubic; rings via progress linear then ease-out on close.",
+  "motion_character": "Satisfying, repetitive; each completion is a crisp event.",
+  "typography": "Caption changes to the next step as its box ticks.",
+  "camera_3d": "Optional steep perspective tilt with a dolly per row.",
+  "audio": "Recommendation only (clips were not listened to): a tick or toggle click per item; a resolve tone at the pull-back",
+  "suitable_for": "checklists, onboarding, workflows, feature toggles, processes",
+  "unsuitable_for": "long lists (gets repetitive past ~5)",
+  "complexity": 2,
+  "requirements": "list of 3–5 items, tick/toggle component, optional cursor",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CompleteInOrder",
+   "props": {
+    "items": "labels",
+    "stepFrames": "number",
+    "mode": "'tick' | 'toggle' | 'marker' | 'ring' | 'slot'",
+    "camera": "boolean"
+   },
+   "build": [
+    "Step i starts at start + i*stepFrames.",
+    "Render each item's state from progress(frame, step_i, 8, C.whip).",
+    "Camera mode: tween camera y to row i on C.heavy before each step; tilt the list in rotateX 35–50°.",
+    "Pull back to flat at the end with C.heavy."
+   ]
+  },
+  "variations": [
+   "rows drop in with per-row loading rings",
+   "markers flip warning to success",
+   "slots fill as the camera visits; a slider shows the step"
+  ],
+  "combines_with": [
+   "U-UI-CURSOR-CLICK-STATE-FLIP",
+   "U-UI-PROGRESS-FILL-AS-CUE",
+   "U-UI-TILTED-PAGE-CAMERA-SKIM"
+  ],
+  "aliases": [
+   "o11y1v2v#0",
+   "nzmhgsz2#0",
+   "gwr9p1vb#0",
+   "ed94mosx#0",
+   "vn9anubh#0",
+   "g2fxov2o#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-PROGRESS-FILL-AS-CUE",
+  "name": "A progress fill drives the next event",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "e4guwlb9",
+    "t": [
+     0.6,
+     3.3
+    ],
+    "craft": 3,
+    "note": "step-by-step progress line fill with labels lighting on arrival"
+   },
+   {
+    "code": "n37tbqlv",
+    "t": [
+     3.5,
+     5.6
+    ],
+    "craft": 3,
+    "note": "progress ring pull-back that resolves into a drawn check"
+   },
+   {
+    "code": "2hm711gy",
+    "t": [
+     1.5,
+     3.4
+    ],
+    "craft": 2,
+    "note": "progress bar fill as the cue for callouts"
+   },
+   {
+    "code": "onj7xdye",
+    "t": [
+     0.3,
+     1.8
+    ],
+    "craft": 2,
+    "note": "label pill doubles as a progress bar"
+   },
+   {
+    "code": "hant70s5",
+    "t": [
+     3.0,
+     4.0
+    ],
+    "craft": 2,
+    "note": "hand-drawn arrow anchored to a timeline moment"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "social-creator",
+   "business-finance",
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "outro-cta",
+   "app-demo",
+   "process-steps",
+   "list-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "energetic",
+   "corporate-clean",
+   "dramatic-cinematic",
+   "calm"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "other:progress-fill-label",
+   "other:progress-colour-shift",
+   "other:ripple-rings",
+   "arrows-callouts"
+  ],
+  "communicates": "Progress, then payoff: when it is full, something happens.",
+  "why_it_works": "A filling bar or ring is universally read as time or effort; tying labels, callouts or a check to its arrival points makes the fill the conductor of the scene.",
+  "visual_elements": "Progress line with step dots, playback bar, label pill that doubles as a bar, progress ring; arrows, labels, check mark.",
+  "layout": "Bar along the bottom of a device or card, or a ring around a label. Landscape for long bars. (sources: {'portrait': 1, 'landscape': 5})",
+  "sequence": [
+   "bar or ring starts empty",
+   "fill travels (may shift colour along a ramp)",
+   "each step label brightens as the fill reaches its dot",
+   "on completion: callout arrows draw out, a check draws, or a label pops",
+   "optional hand-drawn arrow points from a moment on the bar to a label"
+  ],
+  "timing": {
+   "duration_s": "0.8–1.1 per fill; ~1 per step",
+   "pacing": "The fill is the clock; events hang off it."
+  },
+  "easing": "Fill linear (reads as time) or LIB inOut.cubic per step; arrows path-draw on C.reveal; check draw on C.land.",
+  "motion_character": "Steady fill, snappy payoffs.",
+  "typography": "Step labels brighten on arrival; caps labels at arrow tips.",
+  "camera_3d": "Ring variant: pull back from a tight crop as the ring completes.",
+  "audio": "Recommendation only (clips were not listened to): a rising tone with the fill, a ding on completion",
+  "suitable_for": "processes, downloads, tutorials, timelines, steps",
+  "unsuitable_for": "static information",
+  "complexity": 2,
+  "requirements": "bar/ring component, step labels",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ProgressCue",
+   "props": {
+    "steps": "labels with positions 0..1",
+    "fillFrames": "number",
+    "onComplete": "'arrows' | 'check' | 'pop'",
+    "colorRamp": "optional gradient stops"
+   },
+   "build": [
+    "fill = progress(frame, start, fillFrames) (linear or eased).",
+    "Label i active when fill >= steps[i].pos; brighten with a 4-frame fade.",
+    "On completion, draw SVG paths with strokeDashoffset on C.reveal, 3-frame stagger.",
+    "Colour ramp: interpolate hue by fill."
+   ]
+  },
+  "variations": [
+   "label pill fills like a loading bar",
+   "ring completes into a drawn check",
+   "bar colour shifts warm to cool",
+   "looping hand-drawn arrow from a timeline point"
+  ],
+  "combines_with": [
+   "U-UI-COLLAPSE-INTO-CTA",
+   "U-UI-ITEMS-COMPLETE-IN-ORDER",
+   "U-UI-ZERO-SUM-REBALANCE"
+  ],
+  "aliases": [
+   "e4guwlb9#1",
+   "2hm711gy#0",
+   "onj7xdye#0",
+   "v2qhscca#0",
+   "n37tbqlv#0",
+   "hant70s5#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-ZERO-SUM-REBALANCE",
+  "name": "Ticking one option drains its bar while the others rebalance",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "0mdh1um0",
+    "t": [
+     0.1,
+     4.5
+    ],
+    "craft": 3,
+    "note": "pick-one checkbox drives a zero-sum bar rebalance"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "comparison",
+   "chart-story"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "other:zero-sum-rebalance"
+  ],
+  "communicates": "Choices trade off: picking one costs the others.",
+  "why_it_works": "Linking a checkbox to a shared total makes the trade-off visible; the bars move as one system, which explains allocation better than numbers.",
+  "visual_elements": "Option list with checkboxes; one bar per option summing to a fixed total.",
+  "layout": "Vertical list with bars to the right. Portrait friendly. (sources: {'portrait': 1})",
+  "sequence": [
+   "all bars at baseline",
+   "tick one option",
+   "its bar drains while the others fill",
+   "hold ~1 s",
+   "tick moves to the next option; bars rebalance"
+  ],
+  "timing": {
+   "duration_s": "~0.7 per rebalance (measured); ~1 hold",
+   "pacing": "Stepped states."
+  },
+  "easing": "Rebalance on LIB inOut.cubic; tick snap C.whip.",
+  "motion_character": "Coupled, fluid; total stays constant.",
+  "typography": "Option labels static; values optional.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a tick per choice, a soft slide under the rebalance",
+  "suitable_for": "budget/time allocation, trade-offs, priorities",
+  "unsuitable_for": "independent metrics",
+  "complexity": 2,
+  "requirements": "option list, shares per state",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ZeroSumBars",
+   "props": {
+    "options": "labels",
+    "states": "array of share arrays (sum 1)",
+    "stateFrames": "number"
+   },
+   "build": [
+    "For state k, interpolate shares from states[k-1] to states[k] with LIB inOut.cubic.",
+    "Render bar widths from shares.",
+    "Move the tick to the selected option at the state start."
+   ]
+  },
+  "variations": [
+   "pie instead of bars",
+   "values count alongside"
+  ],
+  "combines_with": [
+   "U-UI-PROGRESS-FILL-AS-CUE",
+   "U-UI-CURSOR-CLICK-STATE-FLIP"
+  ],
+  "aliases": [
+   "0mdh1um0#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-METRIC-COUNT-ON-CARD",
+  "name": "A number on a UI card counts to its target and lands with a pop",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "qpsp1fwo",
+    "t": [
+     1.8,
+     5.3
+    ],
+    "craft": 3,
+    "note": "card depth swap before a growing balance"
+   },
+   {
+    "code": "pkt1duq3",
+    "t": [
+     0.7,
+     2.0
+    ],
+    "craft": 3,
+    "note": "app icon with ticking badge expands into its screen"
+   },
+   {
+    "code": "fpiy6yj5",
+    "t": [
+     0.0,
+     1.75
+    ],
+    "craft": 2,
+    "note": "synchronised dashboard count-up with arrival pop"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "business-finance",
+   "product-ad",
+   "3d-motion-product-viz",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "app-demo",
+   "product-hero",
+   "feature-showcase",
+   "social-post",
+   "hook-opener"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean",
+   "premium-luxury",
+   "dramatic-cinematic",
+   "playful"
+  ],
+  "tags": [
+   "counter-roll",
+   "scale-burst",
+   "card-flip",
+   "ease-out-entrance"
+  ],
+  "communicates": "Growth: the number went up.",
+  "why_it_works": "A count-up inside a believable UI (dashboard, balance card, app badge) makes the claim feel like real data; a small arrival pop marks the target.",
+  "visual_elements": "Analytics screen, balance card or app icon badge; numbers.",
+  "layout": "Number large on the card; dashboards keep all metrics in place. Portrait friendly. (sources: {'portrait': 1, 'landscape': 2})",
+  "sequence": [
+   "card or screen shows starting values",
+   "all metrics roll up together (or digits are added)",
+   "values hit a round target",
+   "brief scale pop on arrival",
+   "optional: icon with badge grows into its app view"
+  ],
+  "timing": {
+   "duration_s": "1.3–1.8 count; 0.3 pop",
+   "pacing": "One accent beat."
+  },
+  "easing": "Count on LIB out.quart (fast then slow); pop springTo response 0.3, damping 0.6.",
+  "motion_character": "Rolling then decisive.",
+  "typography": "Tabular figures; format with separators; round to readable steps.",
+  "camera_3d": "Optional depth swap between two cards before the count.",
+  "audio": "Recommendation only (clips were not listened to): a ticking roll that ends on a chime",
+  "suitable_for": "analytics, finance, creator growth, notifications",
+  "unsuitable_for": "exact figures that must be read mid-count",
+  "complexity": 1,
+  "requirements": "UI card, start/end values",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CardCounter",
+   "props": {
+    "from": "number",
+    "to": "number",
+    "countFrames": "number",
+    "format": "fn"
+   },
+   "build": [
+    "v = mix(from, to, progress(frame, start, countFrames, LIB['out.quart'])).",
+    "Render with tabular-nums and a formatter.",
+    "On land, scale 1→1.12→1 via springTo.",
+    "Badge variant: step the badge integer, then scale the icon into the screen card (C.land)."
+   ]
+  },
+  "variations": [
+   "digits added rather than rolled",
+   "badge count then icon opens",
+   "depth swap of two cards first"
+  ],
+  "combines_with": [
+   "U-UI-TILT-SETTLES-AS-CONTENT-FILLS",
+   "U-UI-READING-ORDER-ASSEMBLY"
+  ],
+  "aliases": [
+   "fpiy6yj5#0",
+   "qpsp1fwo#0",
+   "pkt1duq3#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-FLIP-CARD-CYCLE",
+  "name": "One card flips on its axis to cycle cases, the last one takes the frame",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "gy3b9nbv",
+    "t": [
+     1.8,
+     14.0
+    ],
+    "craft": 2,
+    "note": "single card flips on Y to cycle cases, last one zooms to full frame"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "app-demo"
+  ],
+  "tones": [
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "card-flip",
+   "zoom-through"
+  ],
+  "communicates": "Many examples, one frame: and here's the best one.",
+  "why_it_works": "Changing content at the edge-on moment hides the swap, so one card can show many cases; the final zoom marks the climax.",
+  "visual_elements": "A framed card; a set of case images or clips.",
+  "layout": "Centred card ~50% W. Both aspects. (sources: {'landscape': 1})",
+  "sequence": [
+   "card shows case 1",
+   "flips on Y; content swaps at 90°",
+   "repeat for each case",
+   "final case scales up to full frame"
+  ],
+  "timing": {
+   "duration_s": "~0.5 per flip",
+   "pacing": "Even rhythm; can sync to beats."
+  },
+  "easing": "Flip on LIB inOut.cubic with a small settle (withBounce share 0.3); final zoom C.heavy.",
+  "motion_character": "Snappy rotations, a slight settle.",
+  "typography": null,
+  "camera_3d": "rotateY with perspective.",
+  "audio": "Recommendation only (clips were not listened to): a card whoosh per flip",
+  "suitable_for": "portfolios, case reels, before/after series",
+  "unsuitable_for": "content needing reading time",
+  "complexity": 2,
+  "requirements": "case media",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FlipCycle",
+   "props": {
+    "cases": "media",
+    "flipFrames": "number",
+    "holdFrames": "number"
+   },
+   "build": [
+    "Per case, rotateY 0→180 over flipFrames; render case i when angle < 90, i+1 after (mirror the back).",
+    "Final case: scale to fill (C.heavy)."
+   ]
+  },
+  "variations": [
+   "flip on X",
+   "flip then slide"
+  ],
+  "combines_with": [
+   "U-UI-SCALE-HANDOFF-FULLFRAME",
+   "U-UI-SPIN-IN-LANDING-ACCENT"
+  ],
+  "aliases": [
+   "gy3b9nbv#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-HERO-WITH-SATELLITES",
+  "name": "A hero window or wordmark gathers satellite UI around it",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "mgoddp4r",
+    "t": [
+     0.1,
+     2.7
+    ],
+    "craft": 3,
+    "note": "uI shards converge on a wordmark with depth blur"
+   },
+   {
+    "code": "dmxupatq",
+    "t": [
+     0.5,
+     2.9
+    ],
+    "craft": 2,
+    "note": "anchor window with satellite cards docking on opposite corners"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "tech-ai-explainer",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "app-demo",
+   "logo-reveal",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "corporate-clean",
+   "premium-luxury",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "parallax-layers",
+   "zoom-through"
+  ],
+  "communicates": "A whole ecosystem around one product.",
+  "why_it_works": "Satellites overlapping the hero's corners create depth and hierarchy in a flat layout; fragments converging from different depths frame the centre and pull the eye inward.",
+  "visual_elements": "Main app window or wordmark; smaller cards or UI fragments.",
+  "layout": "Hero centred; satellites dock on opposite corners (top-left and bottom-right) or fly in from every edge at different depths. Landscape preferred. (sources: {'landscape': 2})",
+  "sequence": [
+   "hero bursts up from a small chip (or wordmark appears)",
+   "satellites slide in from opposite sides and overlap its corners",
+   "or: fragments fly in from all edges, blurred near and far, and settle as a frame",
+   "optional camera push through"
+  ],
+  "timing": {
+   "duration_s": "~0.7 burst; satellites ~0.6 each, ~1 apart; fly-in ~1",
+   "pacing": "Opener or overview beat."
+  },
+  "easing": "Burst C.land; satellites C.land with react(i); fly-in fragments C.land with depth-based blur; push C.heavy.",
+  "motion_character": "Layered, parallax-rich; near pieces faster than far.",
+  "typography": "Wordmark centred and static while the frame assembles.",
+  "camera_3d": "Depth via scale and blur per layer (parallax); optional push-through.",
+  "audio": "Recommendation only (clips were not listened to): a layered whoosh, one per depth band",
+  "suitable_for": "platform overviews, launches, feature hubs",
+  "unsuitable_for": "single-feature stories",
+  "complexity": 3,
+  "requirements": "hero capture, 2–8 UI fragments",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HeroSatellites",
+   "props": {
+    "hero": "node",
+    "satellites": "array of {node, from, to, depth}",
+    "pushThrough": "boolean"
+   },
+   "build": [
+    "Hero scales from chip size with C.land.",
+    "Satellite i travels from its edge to its corner slot with C.land at start + react(i).",
+    "Depth: scale and blur = f(depth); near layers travel further in the same time.",
+    "Push: scale the whole group up 3x with C.heavy."
+   ]
+  },
+  "variations": [
+   "two satellites on opposite corners",
+   "full collage frame around a wordmark"
+  ],
+  "combines_with": [
+   "U-UI-SOCIAL-PROOF-RISE",
+   "U-UI-SCALE-HANDOFF-FULLFRAME"
+  ],
+  "aliases": [
+   "dmxupatq#0",
+   "mgoddp4r#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-STEP-ASIDE-REVEAL",
+  "name": "The main card steps aside and a hidden element slides out from behind it",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "gm9tb0r0",
+    "t": [
+     2.0,
+     4.3
+    ],
+    "craft": 3,
+    "note": "index-tab dividers rise to reveal categories"
+   },
+   {
+    "code": "6b8io26k",
+    "t": [
+     2.0,
+     3.5
+    ],
+    "craft": 2,
+    "note": "secondary pill slides out from behind the primary card"
+   },
+   {
+    "code": "tfoj23o8",
+    "t": [
+     1.4,
+     2.8
+    ],
+    "craft": 2,
+    "note": "docked action pill rises from under a shrinking card"
+   },
+   {
+    "code": "zp36grt8",
+    "t": [
+     2.9,
+     5.2
+    ],
+    "craft": 2,
+    "note": "card flexes and steps aside for its description and CTA"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "social-creator",
+   "ui-ux-walkthrough",
+   "product-ad",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "outro-cta",
+   "lower-third",
+   "feature-showcase",
+   "app-demo",
+   "list-reveal",
+   "section-transition"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "corporate-clean",
+   "calm",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "follow-through-overlap",
+   "spring-overshoot",
+   "other:card-flex-wobble",
+   "stagger-cascade"
+  ],
+  "communicates": "There's more to this: details, actions, categories.",
+  "why_it_works": "Elements emerging from behind an object they were occluded by feel like they belonged to it; moving the main card makes room without a cut.",
+  "visual_elements": "Primary card; a hidden secondary pill, action row, description + CTA, or tabbed dividers rising from a box.",
+  "layout": "Main card moves aside (left or shrinks); secondary appears in the vacated space or docks to its edge. Both aspects. (sources: {'landscape': 4})",
+  "sequence": [
+   "primary card pops in (may flex in 3D like a sheet)",
+   "it moves aside or scales down",
+   "a secondary element slides out the opposite way from behind it",
+   "or dividers rise out of a box one after another, each tab label becoming a category"
+  ],
+  "timing": {
+   "duration_s": "1.2–1.5 total; secondary lags ~0.2",
+   "pacing": "Second beat after an entrance."
+  },
+  "easing": "Primary C.heavy; secondary uses drag() lag; flex wobble springTo damping 0.6.",
+  "motion_character": "Overlapping action; follow-through on the secondary.",
+  "typography": "Heading and description appear in the vacated space.",
+  "camera_3d": "Optional 3D flex wobble.",
+  "audio": "Recommendation only (clips were not listened to): a soft slide whoosh",
+  "suitable_for": "product cards, CTAs, categories, action menus",
+  "unsuitable_for": "single-message frames",
+  "complexity": 2,
+  "requirements": "primary and secondary layers",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "StepAside",
+   "props": {
+    "primaryTo": "{x, scale}",
+    "secondary": "node",
+    "lagFrames": "number"
+   },
+   "build": [
+    "Animate the primary with tween(..., C.heavy).",
+    "Place the secondary under it (lower z), translate opposite with the same curve delayed by lagFrames.",
+    "Dividers: each rises with C.land at react(i), tabs offset horizontally."
+   ]
+  },
+  "variations": [
+   "action row docks under a shrinking card",
+   "index-tab dividers rise from a box",
+   "card flexes then slides left for description + CTA"
+  ],
+  "combines_with": [
+   "U-UI-ANCHOR-UNROLL-PILL",
+   "U-UI-COLLAPSE-INTO-CTA"
+  ],
+  "aliases": [
+   "6b8io26k#0",
+   "tfoj23o8#0",
+   "zp36grt8#0",
+   "gm9tb0r0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-DEAL-THEN-PICK",
+  "name": "A set is dealt out, then one is chosen",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "2yprakk4",
+    "t": [
+     2.2,
+     4.5
+    ],
+    "craft": 3,
+    "note": "frosted-glass card deck multiplying sideways"
+   },
+   {
+    "code": "iugw9b97",
+    "t": [
+     0.3,
+     5.1
+    ],
+    "craft": 3,
+    "note": "dealt-deck row with hover lift and a pick"
+   },
+   {
+    "code": "tr3m6a2x",
+    "t": [
+     6.3,
+     9.97
+    ],
+    "craft": 3,
+    "note": "tag cloud cascades in, cursor picks a few"
+   },
+   {
+    "code": "huvrxrpy",
+    "t": [
+     0.0,
+     2.4
+    ],
+    "craft": 2,
+    "note": "spotlight by subtraction: crowd fades, one card stays"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "list-reveal",
+   "hook-opener",
+   "team-intro",
+   "testimonial-quote"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "dramatic-cinematic",
+   "energetic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "cursor-click-sim",
+   "parallax-layers",
+   "carousel-wheel"
+  ],
+  "communicates": "Lots of options, and here is the one.",
+  "why_it_works": "Showing the size of the set first makes the pick meaningful; subtraction or a cursor pick turns choice into motion.",
+  "visual_elements": "Thumbnails dealt into an overlapping row, offset glass cards, tag-pill cloud, profile-card cloud; cursor.",
+  "layout": "Row across the centre or a cloud filling the frame; the chosen item moves to centre. Portrait: a vertical cloud. (sources: {'portrait': 2, 'landscape': 2})",
+  "sequence": [
+   "items dealt in tilted from one side into an overlapping row (or cascade in as a cloud)",
+   "optional pull-back to show the whole set",
+   "cursor scrubs: items lift under it (or picks a few that fill with accent)",
+   "chosen item moves to centre while the rest part and slide off, or fade one by one"
+  ],
+  "timing": {
+   "duration_s": "deal ~2 at 0.1–0.55 stagger (measured cadence 0.55 for the glass deck); pick ~1",
+   "pacing": "Setup then payoff."
+  },
+  "easing": "Deal on C.land with react(i); hover lift springTo damping 0.8; pick-to-centre C.heavy; rest exit C.leave.",
+  "motion_character": "Card-table feel: tilt, overlap, lift.",
+  "typography": "Tag labels fill with accent on pick.",
+  "camera_3d": "Optional depth for the cloud (parallax).",
+  "audio": "Recommendation only (clips were not listened to): card-deal flicks; a soft select tone",
+  "suitable_for": "presets, choices, matching, recommendations",
+  "unsuitable_for": "single-item stories",
+  "complexity": 3,
+  "requirements": "8–20 items, cursor",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DealPick",
+   "props": {
+    "items": "nodes",
+    "pickIndex": "number",
+    "mode": "'row' | 'cloud' | 'subtract'"
+   },
+   "build": [
+    "Deal: item i from offscreen with rotation, to slot i, C.land, start + react(i).",
+    "Hover: lift items within N px of the cursor x (frame-pure distance).",
+    "Pick: chosen item tweens to centre scale 1.4 (C.heavy); others translate out (C.leave).",
+    "Subtract: fade others one by one in random order (rand(seed))."
+   ]
+  },
+  "variations": [
+   "frosted glass cards multiply sideways",
+   "tag cloud with several picks",
+   "spotlight by subtraction"
+  ],
+  "combines_with": [
+   "U-UI-SET-PASSES-FIXED-FOCUS",
+   "U-UI-CURSOR-CLICK-STATE-FLIP"
+  ],
+  "aliases": [
+   "iugw9b97#0",
+   "2yprakk4#0",
+   "tr3m6a2x#0",
+   "huvrxrpy#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-SET-PASSES-FIXED-FOCUS",
+  "name": "A list moves past a fixed focus marker, and the item on it is featured",
+  "family": "UI",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "0hzhwxqv",
+    "t": [
+     1.4,
+     6.2
+    ],
+    "craft": 3,
+    "note": "snap-scrolling list with a magnifying focus line"
+   },
+   {
+    "code": "v99fo37t",
+    "t": [
+     3.4,
+     13.2
+    ],
+    "craft": 3,
+    "note": "curved picker wheel stepping past a fixed pointer"
+   },
+   {
+    "code": "54chbxbd",
+    "t": [
+     0.5,
+     9.4
+    ],
+    "craft": 2,
+    "note": "vertical scroll stack with distance-based focus scaling"
+   },
+   {
+    "code": "kd571h91",
+    "t": [
+     0.1,
+     3.7
+    ],
+    "craft": 2,
+    "note": "peek carousel of statement cards with a drawn trend curve"
+   },
+   {
+    "code": "1kvyfk5r",
+    "t": [
+     0.0,
+     2.9
+    ],
+    "craft": 2,
+    "note": "prize-wheel strip that decelerates onto the chosen item"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "social-creator",
+   "kinetic-typography",
+   "saas-software-demo",
+   "educational-explainer",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "feature-showcase",
+   "timeline",
+   "section-transition",
+   "announcement",
+   "process-steps"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "playful",
+   "minimal-editorial",
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "ease-out-entrance",
+   "scale-burst",
+   "path-draw-stroke",
+   "anticipation",
+   "swap-replace"
+  ],
+  "communicates": "Which one? This one. Shows a range while still featuring single items.",
+  "why_it_works": "A fixed pointer or centre line gives the eye an anchor; stepped motion makes each featured item readable, and curving the column (drum) makes a flat list feel physical.",
+  "visual_elements": "Column or row of pill items, labels or tall cards; a fixed pointer or centre line; optional drawn curve per card.",
+  "layout": "Focus at frame centre (or centre-left with pointer). Portrait: vertical drum. Landscape: horizontal peek carousel or prize strip. (sources: {'landscape': 4, 'portrait': 2})",
+  "sequence": [
+   "list holds with item N on the focus line, enlarged",
+   "list snaps one step; the new item grows, the old shrinks",
+   "hold, repeat",
+   "variant: list spins fast then decelerates onto the chosen item, which lights up",
+   "variant: list fixed, highlight hops along it to a target"
+  ],
+  "timing": {
+   "duration_s": "snap 0.2–0.6 (measured); hold 0.9–2.3 (measured)",
+   "pacing": "Stepped rhythm; good for beat-synced lists."
+  },
+  "easing": "Steps on C.whip or LIB inOut.cubic (measured 0.2 s snap); size by distance from focus; decelerating spin on LIB out.expo.",
+  "motion_character": "Mechanical, precise; distance-based scaling gives depth.",
+  "typography": "Short labels; focused item bold and larger; others dimmed by distance.",
+  "camera_3d": "Drum: rows further from centre swing sideways or rotateX.",
+  "audio": "Recommendation only (clips were not listened to): a click per step; a ratchet that slows for the decelerating spin",
+  "suitable_for": "months, plans, options, category countdowns, 'which one?' hooks",
+  "unsuitable_for": "long phrases; lists over ~20 items",
+  "complexity": 2,
+  "requirements": "ordered list of short labels, pointer glyph",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FocusPicker",
+   "props": {
+    "items": "labels",
+    "stepFrames": "number",
+    "holdFrames": "number",
+    "curve": "'flat' | 'drum'",
+    "spinTo": "optional index for decelerating mode"
+   },
+   "build": [
+    "offset = sum of eased steps: for each step k, progress(frame, k*(step+hold), stepFrames, C.whip).",
+    "Item y = (i - offset) * rowH; scale/opacity = f(|i - offset|).",
+    "Drum: x shift or rotateX proportional to distance.",
+    "Spin mode: offset = tween(frame, start, dur, 0, spinTo + n*len, LIB['out.expo'])."
+   ]
+  },
+  "variations": [
+   "horizontal peek carousel with a curve drawing per card",
+   "prize-wheel strip decelerating",
+   "calendar highlight hopping to a date"
+  ],
+  "combines_with": [
+   "U-UI-DEAL-THEN-PICK",
+   "U-UI-FEED-FOCUS-REACTS"
+  ],
+  "aliases": [
+   "0hzhwxqv#0",
+   "54chbxbd#0",
+   "v99fo37t#0",
+   "kd571h91#0",
+   "1kvyfk5r#0",
+   "7trtf2va#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-FEED-FOCUS-REACTS",
+  "name": "As a feed rolls past, the item at centre changes state",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "6btq5tks",
+    "t": [
+     1.2,
+     5.4
+    ],
+    "craft": 3,
+    "note": "status pills flip as the feed rolls past"
+   },
+   {
+    "code": "h2abj30o",
+    "t": [
+     0.9,
+     3.6
+    ],
+    "craft": 3,
+    "note": "colour wash travels across a stream of UI cards"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough",
+   "social-creator"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "list-reveal",
+   "social-post"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "swap-replace",
+   "stagger-cascade",
+   "light-sweep",
+   "device-mockup-scroll"
+  ],
+  "communicates": "Things are happening across all of these, one after another.",
+  "why_it_works": "Tying a state change (status pill flip, colour wash) to the moment an item reaches centre turns a passive scroll into a wave of activity.",
+  "visual_elements": "Stream of cards with status pills or neutral white UI cards; optional connector curve.",
+  "layout": "Cards flow vertically or diagonally through centre. Landscape. (sources: {'landscape': 2})",
+  "sequence": [
+   "cards stream in",
+   "as each reaches centre its pill switches colour and label with a tiny pop (or a saturated wash passes over it and fades back)",
+   "the wave continues down the feed"
+  ],
+  "timing": {
+   "duration_s": "wave period ~1.2 (measured); swap ~0.2",
+   "pacing": "Continuous; pairs with captions."
+  },
+  "easing": "Scroll on C.drift or linear; swap springTo response 0.25, damping 0.7.",
+  "motion_character": "Rolling, alive.",
+  "typography": "Status labels swap (pending to approved).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft tick per swap",
+  "suitable_for": "workflows, approvals, automation, CRM feeds",
+  "unsuitable_for": "single-object stories",
+  "complexity": 2,
+  "requirements": "card list with two states",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FocusFeed",
+   "props": {
+    "items": "cards with {before, after}",
+    "speed": "px per frame",
+    "focusY": "px"
+   },
+   "build": [
+    "Scroll y = linear in frame.",
+    "Item state = after once its centre passes focusY; pop scale at that frame.",
+    "Wash: gradient overlay opacity peaks when the card is at focusY."
+   ]
+  },
+  "variations": [
+   "colour wash instead of a pill swap",
+   "connector curve links cards"
+  ],
+  "combines_with": [
+   "U-UI-DEVICE-FEED-SCROLL",
+   "U-UI-SET-PASSES-FIXED-FOCUS",
+   "U-UI-ENERGY-RUNS-THROUGH-COMPONENT"
+  ],
+  "aliases": [
+   "6btq5tks#0",
+   "h2abj30o#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-DEVICE-FEED-SCROLL",
+  "name": "A device or post column scrolls to reveal what follows",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "cf1fhml4",
+    "t": [
+     0.63,
+     2.47
+    ],
+    "craft": 3,
+    "note": "thumbnails fly up into a hand-held feed"
+   },
+   {
+    "code": "afno6max",
+    "t": [
+     3.4,
+     5.0
+    ],
+    "craft": 3,
+    "note": "post card scrolls up to reveal its results cards"
+   },
+   {
+    "code": "hblacet0",
+    "t": [
+     2.6,
+     5.4
+    ],
+    "craft": 2,
+    "note": "phone feed scroll flanked by two contrasting labels"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "cinematic-narrative",
+   "data-viz-infographic",
+   "business-finance"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "social-post",
+   "comparison",
+   "stat-highlight",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "dramatic-cinematic",
+   "playful",
+   "urgent",
+   "corporate-clean"
+  ],
+  "tags": [
+   "device-mockup-scroll",
+   "typewriter",
+   "hand-gesture-prop",
+   "stagger-cascade"
+  ],
+  "communicates": "This is what it looks like in a real feed, and here are the results.",
+  "why_it_works": "Scrolling is native to phones, so a moving feed instantly reads as real usage; content flying into the screen or results rising under a post links outside material to the feed.",
+  "visual_elements": "Phone (flat or 3D, optionally hand-held) or a post column; thumbnails, result cards (bars, big number); side labels.",
+  "layout": "Phone centred with labels either side (landscape), or a single column (portrait). (sources: {'landscape': 1, 'portrait': 2})",
+  "sequence": [
+   "post or phone sits alone",
+   "thumbnails rise from the bottom edge and shrink into the screen (optional)",
+   "the column scrolls up",
+   "result cards rise in beneath with a stagger",
+   "side labels type in to frame a contrast"
+  ],
+  "timing": {
+   "duration_s": "0.5 per scroll step; 1.6–1.8 sequence; 0.3 stagger",
+   "pacing": "Mid-video proof beat."
+  },
+  "easing": "Scroll on LIB inOut.cubic; rising cards C.land with react(i).",
+  "motion_character": "Natural thumb-scroll feel.",
+  "typography": "Labels either side type in.",
+  "camera_3d": "Phone3D for a 3D device; optional colour-flash frame.",
+  "audio": "Recommendation only (clips were not listened to): a swipe whoosh per scroll",
+  "suitable_for": "social media services, creator tools, results/case studies",
+  "unsuitable_for": "desktop products",
+  "complexity": 2,
+  "requirements": "feed content, device frame",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "FeedScroll",
+   "props": {
+    "items": "feed nodes",
+    "steps": "scroll positions",
+    "device": "'flat' | 'phone3d' | 'none'"
+   },
+   "build": [
+    "Mask a column to the screen; translateY by eased steps.",
+    "For 3D, draw the column into Phone3D via ScreenDraw.",
+    "Results rise with C.land, react(i)."
+   ]
+  },
+  "variations": [
+   "hand-held phone",
+   "contrast labels left and right"
+  ],
+  "combines_with": [
+   "U-UI-NOTIFICATION-STACK-PUSH",
+   "U-UI-FEED-FOCUS-REACTS",
+   "U-UI-REAL-HAND-TAP-TRIGGER"
+  ],
+  "aliases": [
+   "hblacet0#0",
+   "cf1fhml4#0",
+   "afno6max#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-SOCIAL-PROOF-RISE",
+  "name": "Testimonial cards rise or swing in from depth into a loose layout",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "848y4pjm",
+    "t": [
+     4.0,
+     7.33
+    ],
+    "craft": 3,
+    "note": "testimonial cards float up into a staggered grid"
+   },
+   {
+    "code": "h71wbdtw",
+    "t": [
+     0.3,
+     2.0
+    ],
+    "craft": 3,
+    "note": "testimonial bubbles swing in from depth"
+   },
+   {
+    "code": "mgoddp4r",
+    "t": [
+     2.8,
+     5.5
+    ],
+    "craft": 3,
+    "note": "contact pills sweep up a curved column"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "logo-brand-ident",
+   "product-ad",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "testimonial-quote",
+   "intro",
+   "feature-showcase",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "corporate-clean",
+   "warm-friendly",
+   "premium-luxury",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "parallax-layers",
+   "other:arc-list-scroll"
+  ],
+  "communicates": "People like this: many voices, from all around.",
+  "why_it_works": "Cards arriving from below or from depth at staggered times feel like voices joining; settling into a zig-zag or arc keeps them distinct and readable.",
+  "visual_elements": "Chat or quote bubbles with avatars; contact pills; heading.",
+  "layout": "Two-column zig-zag, or a curved column beside a headline. Landscape preferred. (sources: {'landscape': 3})",
+  "sequence": [
+   "cards rise from below the frame (or start tilted and blurred far away, or travel up an arc)",
+   "each swings to face the camera and settles in its slot",
+   "slow drift continues",
+   "heading types above or beside"
+  ],
+  "timing": {
+   "duration_s": "1.5–2.7 total; ~0.4 apart",
+   "pacing": "A proof section; let cards drift during the hold."
+  },
+  "easing": "Rise on C.land (long ease-out); swing from depth C.land with blur 12→0 px; drift via wiggle.",
+  "motion_character": "Soft, floaty; deceleration into place.",
+  "typography": "Heading types after the cards settle.",
+  "camera_3d": "Depth via rotateY + blur per card.",
+  "audio": "Recommendation only (clips were not listened to): soft pops or a light chime per card",
+  "suitable_for": "testimonials, reviews, community, contacts",
+  "unsuitable_for": "single quotes",
+  "complexity": 2,
+  "requirements": "4–8 quote cards",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ProofRise",
+   "props": {
+    "cards": "nodes",
+    "layout": "'zigzag' | 'arc'",
+    "fromDepth": "boolean"
+   },
+   "build": [
+    "Card i: start = react(i)*2; translateY from 120% H (or along an arc() path) with C.land.",
+    "fromDepth: rotateY 50°→0, blur 12→0, scale 0.7→1.",
+    "Then wiggle(frame, {y: 4, r: 0.6}, {seed: i})."
+   ]
+  },
+  "variations": [
+   "arc column of contact pills",
+   "bubbles swing from steep tilt"
+  ],
+  "combines_with": [
+   "U-UI-NOTIFICATION-STACK-PUSH",
+   "U-UI-HERO-WITH-SATELLITES"
+  ],
+  "aliases": [
+   "848y4pjm#1",
+   "h71wbdtw#0",
+   "mgoddp4r#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-PRESENTER-PITCHES-UI",
+  "name": "A presenter cut-out pitches the interface beside them",
+  "family": "UI",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "408up7in",
+    "t": [
+     0.73,
+     1.8
+    ],
+    "craft": 2,
+    "note": "host gesture anchors a profile layout that assembles beside them"
+   },
+   {
+    "code": "6fnff3cm",
+    "t": [
+     0.0,
+     1.3
+    ],
+    "craft": 2,
+    "note": "presenter cut-out pitches a tilting UI page"
+   },
+   {
+    "code": "9ww4r2a6",
+    "t": [
+     0.0,
+     1.3
+    ],
+    "craft": 2,
+    "note": "pose swap mid-push to aim attention"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "outro-cta",
+   "feature-showcase",
+   "social-post"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean",
+   "warm-friendly"
+  ],
+  "tags": [
+   "parallax-layers",
+   "stagger-cascade",
+   "trail-motion-blur",
+   "ease-out-entrance",
+   "other:pose-swap"
+  ],
+  "communicates": "A person is showing you this: trust and direction.",
+  "why_it_works": "A gesturing person points the eye into the UI; a pose swap mid-move (neutral to pointing) re-aims attention at the key element.",
+  "visual_elements": "Person cut-out (open palm or pointing); UI page or profile layout.",
+  "layout": "Person holds one side in front; UI builds on the other or tilts behind. Landscape. (sources: {'landscape': 3})",
+  "sequence": [
+   "UI page tilts into perspective and pushes toward camera",
+   "person cut-out scales up in front, gesturing",
+   "UI parts build beside them",
+   "optional: pose swaps to pointing at the key element on one frame"
+  ],
+  "timing": {
+   "duration_s": "1.2–1.8",
+   "pacing": "Intro or explainer beat."
+  },
+  "easing": "Push on LIB inOut.cubic; cut-out scale C.land; pose swap is a hard cut on one frame.",
+  "motion_character": "Parallax between person and UI.",
+  "typography": null,
+  "camera_3d": "Foreground/background parallax.",
+  "audio": "Recommendation only (clips were not listened to): a soft whoosh under the push",
+  "suitable_for": "creator channels, course promos, explainers",
+  "unsuitable_for": "brand pieces without a person",
+  "complexity": 2,
+  "requirements": "transparent person cut-outs (2 poses), UI capture",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PresenterUI",
+   "props": {
+    "poses": "image list",
+    "swapFrame": "frame",
+    "ui": "node"
+   },
+   "build": [
+    "Layer the UI behind with rotateY tilt and push (scale) on LIB inOut.cubic.",
+    "Person scales 0.9→1 with C.land; swap pose image at swapFrame."
+   ]
+  },
+  "variations": [
+   "pose swap to pointing",
+   "profile layout assembles beside the host"
+  ],
+  "combines_with": [
+   "U-UI-READING-ORDER-ASSEMBLY",
+   "U-UI-REAL-HAND-TAP-TRIGGER"
+  ],
+  "aliases": [
+   "408up7in#0",
+   "6fnff3cm#0",
+   "9ww4r2a6#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-REAL-HAND-TAP-TRIGGER",
+  "name": "A real hand taps the frame and triggers the change",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "3xkw4o35",
+    "t": [
+     0.6,
+     2.6
+    ],
+    "craft": 2,
+    "note": "physical tap triggers the content swap"
+   },
+   {
+    "code": "6ay4iakn",
+    "t": [
+     1.9,
+     4.2
+    ],
+    "craft": 2,
+    "note": "real hand taps the frame to switch the scene"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "section-transition",
+   "title-card",
+   "app-demo",
+   "intro",
+   "hook-opener"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "dramatic-cinematic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "hand-gesture-prop",
+   "cursor-click-sim",
+   "scale-burst",
+   "flash-white"
+  ],
+  "communicates": "You can touch this: a physical action changes the content.",
+  "why_it_works": "A photographic hand breaking into a graphic world adds surprise and tactility; the press frame is a natural cut point.",
+  "visual_elements": "Photographic hand cut-out; card or whole scene; flash or blurred pop.",
+  "layout": "Hand enters from a lower corner, presses near centre. (sources: {'landscape': 2})",
+  "sequence": [
+   "hand reaches in",
+   "presses the card or the screen plane",
+   "on the press frame: flash or blurred pop",
+   "content, colour or grade changes; hand may be in a second pose"
+  ],
+  "timing": {
+   "duration_s": "approach 0.5–1; press-to-swap ~0.35",
+   "pacing": "Scene switch device."
+  },
+  "easing": "Approach C.land; press dip 3 frames; flash 0.3 s linear fade.",
+  "motion_character": "Tactile; small squash on press.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a tap sound plus a flash whoosh",
+  "suitable_for": "creator content, playful ads, before/after",
+  "unsuitable_for": "premium minimal pieces",
+  "complexity": 2,
+  "requirements": "hand cut-outs",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HandTap",
+   "props": {
+    "hand": "images",
+    "pressFrame": "frame",
+    "after": "node"
+   },
+   "build": [
+    "Translate the hand in with C.land; scale 0.97 on press.",
+    "White flash opacity 1→0 over 9 frames from pressFrame; swap content under the flash."
+   ]
+  },
+  "variations": [
+   "hand in a second pose after",
+   "blurred pop instead of a flash"
+  ],
+  "combines_with": [
+   "U-UI-PRESENTER-PITCHES-UI",
+   "U-UI-CURSOR-CLICK-STATE-FLIP"
+  ],
+  "aliases": [
+   "3xkw4o35#0",
+   "6ay4iakn#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing partly measured from motion strips; easing curves estimated.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-PIXEL-NOISE-RESOLVE",
+  "name": "Grid cards resolve out of pixel noise, one after another",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "9rbxo4gw",
+    "t": [
+     1.6,
+     2.4
+    ],
+    "craft": 3,
+    "note": "content grid resolves out of pixel noise"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "app-demo"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "grid-tile-cascade",
+   "stagger-cascade"
+  ],
+  "communicates": "Content generated or loaded on demand.",
+  "why_it_works": "Coarse pixel blocks settling into images suggest computation or loading, and staggering the resolve reads as a process.",
+  "visual_elements": "Grid of thumbnails; coloured pixel blocks and noise.",
+  "layout": "Grid filling the frame. Landscape. (sources: {'landscape': 1})",
+  "sequence": [
+   "each card starts as coloured blocks and noise",
+   "blocks shrink and settle into the final thumbnail",
+   "next card follows"
+  ],
+  "timing": {
+   "duration_s": "~0.3 per card; ~0.08 stagger",
+   "pacing": "Quick reveal of many items."
+  },
+  "easing": "Pixel size steps down on C.reveal (quantised).",
+  "motion_character": "Digital, stepped.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a short digital shimmer",
+  "suitable_for": "AI generation, galleries, loading reveals",
+  "unsuitable_for": "warm human content",
+  "complexity": 2,
+  "requirements": "thumbnail set",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PixelResolve",
+   "props": {
+    "items": "images",
+    "stagger": "frames",
+    "maxBlock": "px"
+   },
+   "build": [
+    "Render each image downscaled by a block factor then upscaled with image-rendering: pixelated.",
+    "Block factor from maxBlock to 1 with C.reveal, quantised to steps.",
+    "Overlay noise via rand(seed) per cell, fading out."
+   ]
+  },
+  "variations": [
+   "row-by-row resolve",
+   "noise in brand colours"
+  ],
+  "combines_with": [
+   "U-UI-ENERGY-RUNS-THROUGH-COMPONENT",
+   "U-UI-CLICK-SPAWNS-OUTPUT"
+  ],
+  "aliases": [
+   "9rbxo4gw#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-UI-CHAT-BUBBLE-FROM-TAIL",
+  "name": "Speech bubbles grow out of their tail corner in a diagonal call and response",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "v91ftwob",
+    "t": [
+     0.8,
+     3.2
+    ],
+    "craft": 2,
+    "note": "diagonal call-and-response bubbles between two characters"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "testimonial-quote"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "scale-burst",
+   "spring-overshoot"
+  ],
+  "communicates": "A conversation between two sides.",
+  "why_it_works": "Growing from the tail ties each bubble to its speaker, and diagonal placement makes the back-and-forth read without labels.",
+  "visual_elements": "Two speakers (avatars or characters); speech bubbles.",
+  "layout": "Speaker A top-left, B bottom-right; bubbles grow toward the empty space. Portrait. (sources: {'portrait': 1})",
+  "sequence": [
+   "speaker A bubble grows from its tail",
+   "speaker B enters bottom-right",
+   "B's bubble grows from its tail",
+   "continue alternating"
+  ],
+  "timing": {
+   "duration_s": "~0.3 per pop",
+   "pacing": "Conversation rhythm."
+  },
+  "easing": "springTo response 0.3, damping 0.7 with transform-origin at the tail.",
+  "motion_character": "Pop with slight overshoot.",
+  "typography": "Short lines per bubble.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a message pop per bubble",
+  "suitable_for": "dialogues, Q&A, objection handling",
+  "unsuitable_for": "single-voice pieces",
+  "complexity": 1,
+  "requirements": "two speakers, bubbles",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TailBubble",
+   "props": {
+    "lines": "array of {speaker, text}",
+    "gap": "frames"
+   },
+   "build": [
+    "Set transform-origin to the tail corner; scale 0→1 via springTo.",
+    "Alternate positions by speaker."
+   ]
+  },
+  "variations": [
+   "typing indicator before each bubble"
+  ],
+  "combines_with": [
+   "U-UI-NOTIFICATION-STACK-PUSH"
+  ],
+  "aliases": [
+   "v91ftwob#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-UI-PINNED-TO-REAL-PHOTO",
+  "name": "UI pills pinned onto a real photo move with the camera",
+  "family": "UI",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "fhocetlr",
+    "t": [
+     0.1,
+     3.7
+    ],
+    "craft": 2,
+    "note": "uI pills pinned onto a real flat-lay photo"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "social-post",
+   "hook-opener"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "warm-friendly",
+   "playful"
+  ],
+  "tags": [
+   "other:ui-in-real-world",
+   "ease-out-entrance"
+  ],
+  "communicates": "This tool lives in your real workspace.",
+  "why_it_works": "Treating interface pills as stickers on a photographed scene merges product and lifestyle; moving them with the camera sells that they belong there.",
+  "visual_elements": "Flat-lay photo; UI pills, progress bar.",
+  "layout": "Pills placed on objects in the photo. Portrait. (sources: {'portrait': 1})",
+  "sequence": [
+   "photo fills the frame",
+   "pills pop on as if stuck to surfaces",
+   "camera drifts over the photo; the UI moves with it"
+  ],
+  "timing": {
+   "duration_s": "~1.8 per camera swell (measured); pop ~0.2",
+   "pacing": "Ambient beat."
+  },
+  "easing": "Camera C.drift; pops springTo damping 0.7.",
+  "motion_character": "Calm, grounded.",
+  "typography": null,
+  "camera_3d": "2D camera drift applied to photo and UI together.",
+  "audio": "Recommendation only (clips were not listened to): light ambience; a soft pop per pill",
+  "suitable_for": "productivity, lifestyle tech, desk setups",
+  "unsuitable_for": "abstract concepts",
+  "complexity": 1,
+  "requirements": "flat-lay photo, UI pills",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PinnedUI",
+   "props": {
+    "photo": "image",
+    "pins": "array of {x, y, node}"
+   },
+   "build": [
+    "Group photo and pins in one container; drive the camera transform on the container.",
+    "Pop pins with springTo at react(i)."
+   ]
+  },
+  "variations": [
+   "slight perspective tilt to match the photo"
+  ],
+  "combines_with": [
+   "U-UI-SCREEN-FLOATS-AT-ANGLE"
+  ],
+  "aliases": [
+   "fhocetlr#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from contact sheets, not measured.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ }
+]

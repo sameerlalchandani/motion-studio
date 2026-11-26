@@ -1,0 +1,107 @@
+{
+  "code": "b584hhnz",
+  "title": "YouTube Channel Logo Reveal Animation Bold Intro Branding",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three call-to-action words fly through one after another, then a play-button mark wipes in and reveals a channel name",
+    "purpose": "channel intro or outro bumper that chants the engagement asks and lands on the name",
+    "audience": "video creators",
+    "genre": ["social-creator", "kinetic-typography", "logo-brand-ident"],
+    "use_case": ["intro", "outro-cta", "logo-reveal"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single word centred; final lock-up is mark left + name right, centred as a pair",
+    "palette_note": "diagonal gradient from deep red bottom-left to black top-right; white type; saturated red rounded-rect play mark",
+    "lighting": "gradient only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "single word at a time > mark + name lock-up"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy geometric sans caps for the words, semibold sans for the name (est.)",
+    "weights_scale": "words ~11% W bold caps; name ~6% W semibold",
+    "placement": "centre; words travel along curved arcs across the upper half",
+    "line_breaks": "one word per beat",
+    "kinetic": ["slide-in", "swap-replace", "split-reveal"],
+    "readability": "high; each word is near-still ~0.5 s mid-flight"
+  },
+  "motion": {
+    "summary": "Each word blasts in fast, drifts slowly through the middle of its arc with a slight tilt, then accelerates off as the next word arrives. A play mark then slides in from the left while a moving mask edge eats the last word and uncovers the channel name.",
+    "techniques": ["ease-out-entrance", "mask-reveal", "trail-motion-blur"],
+    "easing": "speed-ramp per word: hard ease-out on entry, ease-in on exit (strip shows decaying then rising flow per word) (measured shape from strip)",
+    "timing": "LIKE in ~0.28 s, out ~1.45 s; SHARE in ~1.6 s, out ~2.75 s; SUBSCRIBE in ~2.8 s; mark wipe 4.0–4.8 s; name settled ~5.3 s and holds to 8.0 s (estimated from strip peaks)",
+    "principles": "overlap: one word's exit and the next word's entry share the same flow spike; slow-in middle gives reading time",
+    "relationships": "the mark's leading edge doubles as the mask edge that hides the old word and reveals the new one"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.5, "type": "push-slide", "duration": 0.2, "basis": "estimated", "note": "word-to-word handoff on curved paths"},
+      {"t": 4.0, "type": "mask-wipe", "duration": 0.8, "basis": "estimated", "note": "logo mark wipes the CTA word away and reveals the name"}
+    ],
+    "rhythm": "three equal ~1.2 s word beats, then one slower lock-up and a long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "cta", "reveal"],
+    "beats": [
+      {"t": 0.3, "role": "cta", "what": "first ask word"},
+      {"t": 2.8, "role": "emphasis", "what": "third and biggest ask"},
+      {"t": 5.3, "role": "reveal", "what": "mark + channel name lock-up"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers on motion paths with speed-graph ease, rotation keys; track matte tied to the logo's x position",
+    "remotion_approach": "per-word Sequence with a custom bezier (fast-slow-fast) along an arc; final reveal via clip-path inset driven by the mark's x",
+    "assets_needed": "channel mark",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Speed-ramped word relay on curved paths",
+      "technique_tags": ["slide-in", "swap-replace", "trail-motion-blur"],
+      "t_start": 0.28, "t_end": 4.0,
+      "what": "Single words enter fast along a gentle arc, coast almost still at the centre, then speed off as the next word enters from another side.",
+      "why_it_works": "Fast-slow-fast velocity gives energy and still leaves a readable pause on each word.",
+      "sequence": ["word enters at high speed with slight rotation", "decelerates to near-still at centre", "accelerates out on the same arc", "next word enters on the outgoing word's spike"],
+      "timing_easing": "~1.2 s per word; ~0.25 s entry, ~0.7 s coast, ~0.25 s exit (est. from strip)",
+      "requirements": "3–5 short words",
+      "suitable_for": "chants, CTA lists, slogan beats",
+      "unsuitable_for": "phrases longer than two words",
+      "variations": "alternate directions per word; scale-in from depth instead of arcs",
+      "basis": "estimated"
+    },
+    {
+      "family": "LOGO",
+      "name": "Mark slides in and its edge wipes old text into new",
+      "technique_tags": ["mask-reveal", "slide-in"],
+      "t_start": 4.0, "t_end": 5.3,
+      "what": "An icon travels in from the left; the text in its path disappears behind its edge while the brand name emerges to its right.",
+      "why_it_works": "One object does two jobs, so the swap reads as caused by the brand.",
+      "sequence": ["mark enters from left edge", "outgoing word is clipped at a line moving with the mark", "name slides out from behind the mark", "pair recentres and holds"],
+      "timing_easing": "~0.8 s wipe, ~0.5 s settle, ease-out (est.)",
+      "requirements": "an icon and a name",
+      "suitable_for": "channel bumpers, endcards",
+      "unsuitable_for": "wordmark-only brands",
+      "variations": "mark sweeps right-to-left; mark rotates as it rolls",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "good velocity curves, but stock gradient, default sans and a plain end card",
+  "notable": false
+}

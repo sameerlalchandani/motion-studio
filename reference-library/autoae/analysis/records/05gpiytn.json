@@ -1,0 +1,71 @@
+{
+  "code": "05gpiytn",
+  "title": "Logo-Triggered Text Sequence Reveal",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo ball rolls in revealing a line of text behind it, then rolls on to reveal a second line, leaving a grey copy behind in the middle",
+    "purpose": "ident or statement where the logo 'writes' the message as it travels",
+    "audience": "brands, channels",
+    "genre": ["logo-brand-ident", "kinetic-typography"],
+    "use_case": ["logo-reveal", "title-card"],
+    "tone": ["corporate-clean", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "single horizontal row: text, logo, text, centred",
+    "palette_note": "vignetted off-white paper; violet gloss ball, then a gunmetal ball; graphite italic embossed text",
+    "lighting": "spherical shading and shadows",
+    "depth": "flat-2d",
+    "texture": "paper grain",
+    "hierarchy": "logo > first line = second line"
+  },
+  "typography": {"present": true, "faces": "bold italic sans with emboss (est.)", "weights_scale": "~3% W, shrinks to ~2% when the row widens", "placement": "either side of the logo on one baseline", "line_breaks": "one line each", "kinetic": ["split-reveal", "slide-in"], "readability": "high"},
+  "motion": {
+    "summary": "A glossy logo ball rolls in from the left, uncovering text in its wake, and stops on the right of it. A grey copy appears behind it, then the coloured ball rolls on to the right, uncovering a second line, and leaves frame while the row recentres around the grey ball.",
+    "techniques": ["orbit-rotation", "mask-reveal", "ease-out-entrance"],
+    "easing": "ball rolls with ease-out to a stop; second roll ease-in-out (est.)",
+    "timing": "first roll 0.3–1.4 s (strip peak ~0.5 s); hold 2.1–2.8 s (measured); grey copy ~3.0 s; second roll and recentre 3.4–4.6 s (peak ~4.3 s); hold 4.57–7.0 s (measured)",
+    "principles": "cause and effect: text exists only where the ball has been",
+    "relationships": "text reveal edge is locked to the ball's trailing edge; layout rescales to fit both lines"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "two rolls separated by a hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glossy sphere shading"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "first line revealed"},
+      {"t": 4.6, "role": "payoff", "what": "second line and final layout"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ball with position keys and rotation tied to position (expression), text revealed by a track matte parented to the ball",
+    "remotion_approach": "ball x interpolate with rotate = x / radius in degrees; text clip-path inset from the right tied to ball x",
+    "assets_needed": "round logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Rolling logo uncovers text in its wake",
+      "technique_tags": ["mask-reveal", "orbit-rotation"],
+      "t_start": 0.3, "t_end": 4.6,
+      "what": "A round logo rolls across the frame with correct rotation for its travel, and text is revealed exactly behind its trailing edge, as if it was laying it down.",
+      "why_it_works": "Physically correct rolling plus a locked reveal edge makes the logo the author of the message.",
+      "sequence": ["ball rolls in from off-frame", "text appears behind it", "ball stops, hold", "ball rolls on, second line revealed", "layout recentres"],
+      "timing_easing": "each roll ~1 s, ease-out to stop (est.)",
+      "requirements": "circular mark",
+      "suitable_for": "idents with a tagline, sentence reveals",
+      "unsuitable_for": "non-round logos",
+      "variations": "ball rolls back to erase; text in brand colour; ball bounces in first",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, logical reveal with correct roll physics; dated emboss and gloss",
+  "notable": false
+}

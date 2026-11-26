@@ -1,0 +1,92 @@
+{
+  "code": "tr3m6a2x",
+  "title": "AutoAE SaaS Launch S3 Pt.3 · Tag Selection",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing planet-horizon tagline, a footage card with toggling option pills, then a dense cloud of tag pills that a cursor selects",
+    "purpose": "show personalisation/style choice in a SaaS launch",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "app-demo"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred tagline over a curved horizon glow; then card left with option rows right; then a full-width grid of pill tags in a rounded panel",
+    "palette_note": "deep indigo-violet grounds with vertical curtain stripes; magenta horizon glow; orange-red footage card and option pills; dark pills with white outlines; selected tags turn sky-blue; warm orange glow lower right in the last scene",
+    "lighting": "horizon rim glow, soft corner glows",
+    "depth": "layered-2.5d",
+    "texture": "vertical curtain stripes",
+    "hierarchy": "selected tags / active pills > copy > background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk medium (est.)",
+    "weights_scale": "taglines ~3% W; tag pills ~2% W",
+    "placement": "centred taglines, tags in rows",
+    "line_breaks": "single line taglines",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A bright orb skims along a glowing horizon as the tagline appears. After a cut, a chip pulses next to a line, then a footage card resolves from pixels while option pills slide to their 'on' state. In the last scene rows of tag pills cascade in and the camera pulls back as a cursor clicks tags that light up blue.",
+    "techniques": ["stagger-cascade", "cursor-click-sim", "grid-tile-cascade", "glow-pulse"],
+    "easing": "ease-out row entries; toggles snap with slight overshoot (est.)",
+    "timing": "horizon tagline 0.1–1.4 s; cut 1.47 s (measured); chip line 1.6–2.7 s, hold 1.97–2.73 s (measured); card + toggles 3.2–4.6 s, hold 4.27–4.87 s (measured); cut 5.17 s (measured); line 5.3–6.0 s; tag rows cascade 6.3–7.0 s; cursor selects ~7.3–8.0 s (flow peaks); end pull-back ~9.5–10.0 s",
+    "principles": "overlap: tag rows enter offset in time and size; feedback: selected tags change colour on click",
+    "relationships": "pills scale up from small at the back to large at the front during the cascade"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.47, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 5.17, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "three mini-scenes, each a tagline then a UI beat"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "static"],
+    "perspective": "2D with scale moves",
+    "parallax": "tag rows at different scales",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "app-screen", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.73, "role": "hook", "what": "horizon tagline"},
+      {"t": 3.97, "role": "explanation", "what": "options toggled on a card"},
+      {"t": 7.97, "role": "payoff", "what": "tags selected"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer pills with fill colour keyframes, staggered position/scale per row, cursor layer, pixel transition on card",
+    "remotion_approach": "flex-wrap pill grid with per-row delay spring; selected state colour interpolate at click frames; cursor path via keyframed x/y",
+    "assets_needed": "tag list, card thumbnail",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Tag cloud cascades in, cursor picks a few",
+      "technique_tags": ["stagger-cascade", "cursor-click-sim"],
+      "t_start": 6.3, "t_end": 9.97,
+      "what": "Rows of outlined tag pills slide in at staggered times and sizes, the view pulls back to show the full cloud, and a cursor clicks a few tags that fill with the accent colour.",
+      "why_it_works": "Communicates breadth of choice and personal selection in one shot; the colour fill gives clear feedback.",
+      "sequence": ["first row of large pills enters", "more rows follow, smaller", "camera pulls back to the whole panel", "cursor glides in", "clicked tags fill blue"],
+      "timing_easing": "~0.1 s row stagger, ease-out; click ~0.3 s per tag (est.)",
+      "requirements": "15–40 short tags, cursor sprite",
+      "suitable_for": "preferences, onboarding, category pickers, filters",
+      "unsuitable_for": "single-choice decisions",
+      "variations": "tags drift slowly like a marquee; selected tags fly into a tray",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tag-cloud scene is well paced with real UI feedback; the three mini-scenes feel stitched together",
+  "notable": false
+}

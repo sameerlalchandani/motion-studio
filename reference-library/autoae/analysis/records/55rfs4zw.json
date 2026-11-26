@@ -1,0 +1,73 @@
+{
+  "code": "55rfs4zw",
+  "title": "Dynamic Information Showcase with 4 Floating Text Cards",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four small info cards fly in and orbit a glowing minimal character",
+    "purpose": "surround a simple mascot/presenter with data snippets to suggest it is 'thinking about' several facts",
+    "audience": "social viewers, explainer / survey content",
+    "genre": ["tech-ai-explainer", "2d-motion-graphics"],
+    "use_case": ["stat-highlight", "list-reveal", "social-post"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; character centred (ring head + half-dome body); four cards placed asymmetrically at top, upper-right, left and bottom, partly overlapping the frame edges",
+    "palette_note": "near-black to deep rust radial glow; saturated orange cards with lighter top edge; white type; ring head has an amber rim glow",
+    "lighting": "central radial glow behind the character; rim light on ring and dome",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "character > bottom/top cards (larger) > side cards (smaller, cropped)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "clean grotesk sans (est.)",
+    "weights_scale": "bold card title ~3% W, regular 2-line body ~2% W",
+    "placement": "left-aligned inside each card next to a round icon",
+    "line_breaks": "title + 2 short data lines per card",
+    "kinetic": ["static"],
+    "readability": "low at phone size; cards read as texture more than copy"
+  },
+  "motion": {
+    "summary": "On a fade up from black, four cards slide in from different directions and settle around a minimal glowing character. After ~1.2 s the composition holds with only faint drift.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "glow-pulse"],
+    "easing": "quick ease-out, all motion inside 0.2–1.1 s (measured from strip peak ~0.6 s)",
+    "timing": "fade from black 0–0.3 s; cards enter 0.3–1.1 s; near-static hold 1.27–4.0 s with one tiny nudge ~2.8 s (measured holds)",
+    "principles": "overlap: cards enter from different sides with small offsets so they never land together",
+    "relationships": "cards orbit the character at different depths (larger = closer), implying a ring around it"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.0, "type": "dissolve-crossfade", "duration": 0.3, "basis": "estimated", "note": "fade up from black"}], "rhythm": "one quick burst then a long read hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with size-implied depth", "parallax": "none visible", "lighting_materials": "glow and rim light on simple shapes"},
+  "graphics": ["ui-cards", "illustration-character", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation"], "beats": [{"t": 0.4, "role": "setup", "what": "character and cards arrive"}, {"t": 1.3, "role": "explanation", "what": "all four cards readable"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer character with glow, four card precomps with staggered position keyframes",
+    "remotion_approach": "AbsoluteFill radial gradient; character from divs/SVG with box-shadow glow; cards as absolutely positioned components with spring() from offscreen offsets, delays 0–8 frames",
+    "assets_needed": "none beyond copy and icons",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Data cards orbit a minimal presenter figure",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.3, "t_end": 1.1,
+      "what": "A faceless, glowing figure sits centre-frame while small data cards fly in from several directions and settle at different sizes around it, some cropped by the frame edge.",
+      "why_it_works": "The figure gives the facts an owner, and mixed card sizes plus edge crops fake depth and abundance without any 3D.",
+      "sequence": ["fade up from black with the figure", "cards slide in from top, right, left, bottom with small offsets", "settle into an uneven ring", "hold"],
+      "timing_easing": "~0.8 s for all cards, ease-out, ~0.1 s stagger (est.)",
+      "requirements": "simple character or icon, 3–5 short data cards",
+      "suitable_for": "AI assistant explainers, survey results, 'what the data says' posts",
+      "unsuitable_for": "long copy; anything needing card-by-card reading order",
+      "variations": "cards keep slowly orbiting; cards pop one at a time with the figure reacting",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "warm glow mood is pleasant, but the motion is one generic slide-in and the card copy is unreadable at size",
+  "notable": false
+}

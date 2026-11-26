@@ -1,0 +1,89 @@
+{
+  "code": "co5qr3q9",
+  "title": "Progress Timeline Animation Dynamic Bar with Step Highlight",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single glossy track; a callout tick draws up from it, then a magenta fill grows to the tick and a main label types on beneath",
+    "purpose": "mark how far along a process or timeline we are",
+    "audience": "explainer and creator viewers",
+    "genre": ["data-viz-infographic", "2d-motion-graphics"],
+    "use_case": ["timeline", "stat-highlight", "process-steps"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; track ~80% W across the middle, callout above-left, main label centred below; mark lower-centre",
+    "palette_note": "charcoal ground with soft radial lift; grey glossy track with a travelling white glint; magenta fill; white labels",
+    "lighting": "specular glint sliding along the track",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "fill + main label > callout > track"
+  },
+  "typography": {
+    "present": true,
+    "faces": "regular geometric sans (est.)",
+    "weights_scale": "main label ~4% W; callout ~1.3% W",
+    "placement": "callout at the end of a diagonal tick above the track; main label centred below",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "underline-draw"],
+    "readability": "high for main label, low for callout"
+  },
+  "motion": {
+    "summary": "A highlight glints along an empty track. A diagonal tick draws up from the track and its small label types on; the magenta fill then extends from the left edge to the tick, and the main label types on below it before holding.",
+    "techniques": ["path-draw-stroke", "light-sweep", "ease-out-entrance"],
+    "easing": "fill ease-in-out (single broad flow hump ~2.4–3.5 s) (est.)",
+    "timing": "glint 0.1–1.0 s; tick 0.8–1.4 s; callout types 1.6–2.0 s; fill 2.0–3.3 s; main label types 3.9–4.9 s; hold 4.9–7.0 s (holds 0–1.97, 2.93–7.0 measured include low-motion typing)",
+    "principles": "anticipation: the tick marks the target before the fill arrives",
+    "relationships": "fill stops exactly at the callout"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow and quiet; one fill move"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "glossy track"
+  },
+  "graphics": ["timeline", "arrows-callouts", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "target marked on the track"},
+      {"t": 3.3, "role": "emphasis", "what": "fill reaches the target"},
+      {"t": 4.5, "role": "explanation", "what": "main label names the stage"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) track shape with gradient sweep; Trim Paths on the tick; fill rectangle scale X; typewriter text",
+    "remotion_approach": "track div with moving linear-gradient highlight; SVG line dashoffset for the tick; fill width interpolate; label substring by frame",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Mark the target first, then fill to it",
+      "technique_tags": ["path-draw-stroke", "other:target-then-fill"],
+      "t_start": 0.8, "t_end": 4.9,
+      "what": "A callout tick is drawn at a point on an empty progress track before the fill moves; the fill then travels to meet it and a stage label appears.",
+      "why_it_works": "Setting the target first creates a small expectation the fill then satisfies, so even a short fill reads as an achievement.",
+      "sequence": ["glint along the empty track", "tick draws at target", "callout label types", "fill grows to tick", "main label types beneath"],
+      "timing_easing": "fill ~1.3 s ease-in-out (est.)",
+      "requirements": "one milestone and its label",
+      "suitable_for": "progress updates, 'we are here' timelines",
+      "unsuitable_for": "multiple simultaneous milestones",
+      "variations": "several ticks; fill steps tick to tick",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but sparse; little happens for 7 s and the callout text is tiny",
+  "notable": false
+}

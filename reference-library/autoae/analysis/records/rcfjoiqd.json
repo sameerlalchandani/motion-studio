@@ -1,0 +1,73 @@
+{
+  "code": "rcfjoiqd",
+  "title": "Vintage Kinetic News Opener Animation - 1 Flag Media & 2 Dynamic Text Lines",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "Swiss-style geometric pieces (rules, grid, blocks, dots) snap into a layout in stepped motion around a B&W flag photo, then a headline and subline type on",
+    "purpose": "editorial news / politics opener with a print-design feel",
+    "audience": "news, politics and history channels",
+    "genre": ["2d-motion-graphics", "kinetic-typography", "history-documentary"],
+    "use_case": ["intro", "title-card", "announcement"],
+    "tone": ["retro-nostalgic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; flag photo top-right, grid panel bottom-left with blue/grey blocks, thin red/blue rules and a vertical red/black bar; headline large across the centre, subline right-aligned beneath",
+    "palette_note": "warm grey paper with faint ghosted newsprint; muted blue and crimson accents (rules, dots, block); black type; B&W flag",
+    "lighting": "soft vignette",
+    "depth": "flat-2d",
+    "texture": "paper grain, faint newsprint ghost",
+    "hierarchy": "headline > flag photo > geometric accents"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans, semibold (est.)",
+    "weights_scale": "headline ~13% W; subline ~3% W",
+    "placement": "centred headline, subline right-aligned under it",
+    "line_breaks": "two lines (headline + subline)",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "high; holds ~3.5 s"
+  },
+  "motion": {
+    "summary": "Thin coloured rules slide across, a perspective grid swings flat, blocks and dots drop into position and the flag photo slides down into its corner, all moving in visibly stepped increments like low-frame-rate print animation. The headline then fades up and the subline types on.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "other:stepped-posterized-motion"],
+    "easing": "posterized (motion updates every ~3–4 frames, spikes on the strip), ease-out envelope (measured from strip spacing, est. per element)",
+    "timing": "geometry build 0.0–1.6 s (stepped); headline 1.8–2.4 s; subline types 2.5–3.0 s; small residual twitches to ~3.8 s; static to 6.1 s",
+    "principles": "overlap: several pieces move at once with offset start times",
+    "relationships": "elements snap to a shared grid, so the end frame reads like a designed print layout"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "jerky, fast build then calm read"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat; grid briefly in perspective", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes", "grid-background", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "hook"], "beats": [{"t": 1.2, "role": "setup", "what": "layout assembled with flag"}, {"t": 3.0, "role": "hook", "what": "headline + subline readable"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with position/rotation keyframes, Posterize Time (~8–10 fps) on the build, text animators for type-on",
+    "remotion_approach": "compute element progress from Math.floor(frame/3)*3 to fake on-threes; grid as SVG with a brief rotateX; flag Img slide; headline opacity + subline character slice",
+    "assets_needed": "one B&W photo, paper texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Stepped-time Swiss layout build",
+      "technique_tags": ["stagger-cascade", "other:stepped-posterized-motion"],
+      "t_start": 0.0, "t_end": 1.6,
+      "what": "Rules, blocks, dots and a grid slide and snap into a print-style layout at a deliberately low frame rate, then a headline settles in the open space.",
+      "why_it_works": "Stepped motion reads as handmade/print-era rather than slick, and the snap-to-grid ending makes the composition feel designed.",
+      "sequence": ["coloured rules slide across", "grid swings flat into a corner", "blocks and dots drop in", "photo slides into its frame", "headline and subline type on (smooth)"],
+      "timing_easing": "~1.6 s build at ~8–10 fps posterize, ease-out envelope (est.)",
+      "requirements": "a strict layout grid, 2 accent colours, one photo",
+      "suitable_for": "news openers, editorial titles, retro design channels",
+      "unsuitable_for": "luxury/smooth brands",
+      "variations": "keep the text smooth for contrast (as here) or step everything; animate on beats",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "considered Swiss palette and an intentional stepped-motion choice; type is generic and placeholder newsprint is faint clutter",
+  "notable": false
+}

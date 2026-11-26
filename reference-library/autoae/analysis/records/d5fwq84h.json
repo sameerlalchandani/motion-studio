@@ -1,0 +1,100 @@
+{
+  "code": "d5fwq84h",
+  "title": "Documentary Zoom-Out Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "close on a pinned portrait, the camera zooms out to a corkboard of strung photos, then the centre photo tears and its lower half drops away to reveal the title",
+    "purpose": "investigation-board title reveal",
+    "audience": "history and documentary channels",
+    "genre": ["history-documentary", "cinematic-narrative"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape but content centred in a narrow board ~40% W; central photo with string triangle to corner pins; title on the board below the torn photo",
+    "palette_note": "black surround, tan cork/kraft board, green- and red-toned photos with white borders, glossy red pins and string, dark brown title",
+    "lighting": "spot-lit board, dark surround; drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "kraft board, photo paper, torn edge",
+    "hierarchy": "central photo then title > strings > surrounding prints"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans regular (Poppins-like) (est.)",
+    "weights_scale": "regular ~6% W, low contrast on tan",
+    "placement": "centre of board, under the torn photo edge",
+    "line_breaks": "single line",
+    "kinetic": ["split-reveal"],
+    "readability": "medium (dark brown on tan)"
+  },
+  "motion": {
+    "summary": "Starts tight on a portrait with string running from its pins, then eases out to show the full board. After a quick push back in, the photo rips horizontally and the lower half falls away, uncovering the title on the board behind.",
+    "techniques": ["ease-out-entrance", "physics-drop", "other:paper-tear"],
+    "easing": "smooth ease-in-out pull-out (strip hump peaking ~1.0 s); tear is a fast snap with a falling half (est.)",
+    "timing": "pull-out 0.1–1.8 s; hold 1.8–2.6 s; push/blur and cut ~2.8 s (measured cut); tear and fall 3.0–3.5 s; hold 3.6–6.9 s (estimated)",
+    "principles": "anticipation: hold before the tear; physics: torn half falls with gravity",
+    "relationships": "strings stay pinned as the photo tears, keeping the board intact"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.8, "type": "zoom-through", "duration": 0.3, "basis": "estimated", "note": "blurred push leads into the tear reveal"}],
+    "rhythm": "slow reveal, beat, snap tear, hold"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "zoom-snap"],
+    "perspective": "flat 2D board",
+    "parallax": "slight between prints and board (est.)",
+    "lighting_materials": "photo paper, kraft board"
+  },
+  "graphics": ["photo-frames", "network-graph"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 0.1, "role": "hook", "what": "close on a face"}, {"t": 3.5, "role": "reveal", "what": "title exposed by the tear"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) photo split into two layers with a torn-edge mask, lower half animated with position/rotation fall, camera zoom on a board precomp",
+    "remotion_approach": "two Img layers clipped by a jagged clip-path; lower half translateY + rotate with gravity easing; parent scale for zoom",
+    "assets_needed": "photos, torn-edge mask, board texture, pin PNG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Photo tears in half to uncover the title beneath",
+      "technique_tags": ["physics-drop", "other:paper-tear"],
+      "t_start": 2.8, "t_end": 3.5,
+      "what": "A pinned photo rips across its middle; the lower half drops out of frame, exposing the title that was printed on the board behind it.",
+      "why_it_works": "Destroying the image is a dramatic, physical way to say 'the real story is underneath'.",
+      "sequence": ["hold on photo", "quick push", "jagged tear line appears", "lower half falls with rotation", "title revealed"],
+      "timing_easing": "~0.5 s, ease-in fall (est.)",
+      "requirements": "photo split by a torn mask, text behind",
+      "suitable_for": "exposés, reveals, 'what they didn't tell you' hooks",
+      "unsuitable_for": "light or celebratory pieces",
+      "variations": "tear vertically; both halves fall apart; burn instead of tear",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Pull out from one face to the whole board",
+      "technique_tags": ["pull-out"],
+      "t_start": 0.1, "t_end": 1.8,
+      "what": "The opening frame is a single portrait; the camera eases back to reveal it is one of many pinned, strung photos.",
+      "why_it_works": "Starts personal, ends with context; classic documentary reveal.",
+      "sequence": ["tight portrait", "ease back", "board and strings visible"],
+      "timing_easing": "~1.7 s ease-in-out (est.)",
+      "requirements": "board layout",
+      "suitable_for": "investigation intros",
+      "unsuitable_for": "single-subject pieces",
+      "variations": "rack focus during the pull",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the tear reveal is a memorable beat; narrow board in a landscape frame and low-contrast title weaken it",
+  "notable": false
+}

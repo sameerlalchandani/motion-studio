@@ -1,0 +1,73 @@
+{
+  "code": "3r0fl51v",
+  "title": "SaaS AI Prompt Bar Animation 3 Image Upload Cards",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a frosted-glass AI prompt bar where a prompt types and a cursor drags in a stack of three images that become attachment thumbnails",
+    "purpose": "demonstrate multimodal input (text + image upload) for an AI generation tool",
+    "audience": "SaaS / AI product marketers",
+    "genre": ["saas-software-demo", "tech-ai-explainer"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; translucent prompt panel centred ~45% W over a full-bleed scenic plate",
+    "palette_note": "dreamy blue-violet sky landscape with warm horizon; white frosted glass bar, dark small text",
+    "lighting": "plate provides light; glass has subtle highlight edge",
+    "depth": "layered-2.5d",
+    "texture": "glass blur over photo",
+    "hierarchy": "prompt bar > dragged images > background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans (Inter-like) at UI size (est.)",
+    "weights_scale": "~1.5% W, regular",
+    "placement": "inside the bar, left aligned",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter"],
+    "readability": "low; tiny UI text"
+  },
+  "motion": {
+    "summary": "The prompt types out, then a cursor drags a fanned stack of image cards in from the top-left. On drop the stack spreads into three thumbnails that slot into the bar, which grows taller to fit them, and the cursor moves to the send button.",
+    "techniques": ["cursor-click-sim", "stagger-cascade", "ease-out-entrance"],
+    "easing": "drag path eased, thumbnails snap with small ease-out (est.)",
+    "timing": "typing 0.1–1.0 s; drag in 1.0–1.6 s; thumbnails slot 1.6–2.1 s; cursor to send 2.2–2.8 s (strip peak ~1.0–1.2 s)",
+    "principles": "overlap: bar grows while thumbnails land; staging: cursor leads the eye",
+    "relationships": "thumbnails follow the cursor as one group, then split"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick, UI-paced, one action per ~0.7 s"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "frosted glass backdrop-blur"},
+  "graphics": ["search-bar", "app-screen", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation", "cta"], "beats": [{"t": 0.4, "role": "setup", "what": "prompt typing"}, {"t": 1.4, "role": "explanation", "what": "images dragged in"}, {"t": 2.5, "role": "cta", "what": "cursor on send"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer UI with fast box blur behind, cursor layer on a motion path, precomp stack of cards",
+    "remotion_approach": "div with backdrop-filter blur over Img; typewriter by slicing; cursor and card group translate along eased path; flex row of thumbnails with spring heights",
+    "assets_needed": "background plate, 3 images, cursor SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Drag-and-drop stack splits into attachment thumbnails",
+      "technique_tags": ["cursor-click-sim", "stagger-cascade"],
+      "t_start": 1.0, "t_end": 2.1,
+      "what": "A cursor carries a small fanned stack of images into an input; on release the stack splits into a neat row of thumbnails and the input grows to fit.",
+      "why_it_works": "Shows multimodal input in one gesture people already know; the split confirms 'three files attached'.",
+      "sequence": ["stack enters with cursor", "drop over input", "stack fans into a row", "input expands height"],
+      "timing_easing": "drag ~0.6 s, split ~0.4 s, ease-out (est.)",
+      "requirements": "input UI, 2–4 thumbnails, cursor",
+      "suitable_for": "AI tools, upload features, file-sharing demos",
+      "unsuitable_for": "non-UI stories",
+      "variations": "thumbnails show upload progress rings; files land from different directions",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear, believable UI micro-demo; tiny type and generic AI landscape plate",
+  "notable": false
+}

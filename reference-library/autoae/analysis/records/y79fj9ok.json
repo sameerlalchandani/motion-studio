@@ -1,0 +1,103 @@
+{
+  "code": "y79fj9ok",
+  "title": "AutoAE SaaS Launch S2 Pt.8 · Drag Into Story",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "scattered glass app tiles and footage cards gather into one stack that becomes a text pill; tagline finishes on a white ground",
+    "purpose": "SaaS launch beat: many inputs collapse into one simple action",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "kinetic-typography"],
+    "use_case": ["feature-showcase", "section-transition"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; headline centre-left; tilted tiles scattered over the whole frame, then a single centred pill; second shot centred pill on white",
+    "palette_note": "indigo-to-violet ground; glassy tiles with teal/green/lilac glows; violet-outlined pill; second shot white with a soft lilac radial bloom",
+    "lighting": "inner glow on tiles, soft radial bloom on the white ground",
+    "depth": "layered-2.5d",
+    "texture": "frosted glass tiles",
+    "hierarchy": "headline > tiles cloud > pill text"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (Inter-like) (est.)",
+    "weights_scale": "headline medium ~8% W; pill text regular ~2.5% W, enlarged to ~4% W in shot 2",
+    "placement": "headline left-centre; pill text centred",
+    "line_breaks": "single lines",
+    "kinetic": ["line-mask-rise", "typewriter", "scale-pop"],
+    "readability": "medium; headline is overrun by tiles quickly"
+  },
+  "motion": {
+    "summary": "A headline rises in, then tilted glass tiles and cards pour in from the edges and settle at random angles. They all converge into one stack at centre, the stack stretches into a pill-shaped input, and the tagline types into it before a cut to a white version where the pill scales up.",
+    "techniques": ["stagger-cascade", "collage-pop", "shape-morph", "ease-out-entrance"],
+    "easing": "fast ease-out on tile arrivals with slight drift after; convergence ease-in-out (est.)",
+    "timing": "headline 0.7–1.4 s; tiles flood 2.2–4.4 s (flow peak ~3.4 s); converge to stack ~5.6 s; stack morphs to pill ~6.6–7.2 s; text types 7.3–8.0 s; cut ~8.3 s; pill scale-pop ~9.0–9.6 s; settle 10.1 s (estimated from sheet ticks and strip)",
+    "principles": "overlap: tiles arrive in staggered waves; follow-through: tiles keep drifting after landing",
+    "relationships": "all tiles share a single convergence point; the pill grows out of the collapsed stack"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 6.6, "type": "element-carry-over", "duration": 0.7, "basis": "estimated", "note": "collapsed tile stack morphs into the pill input"},
+      {"t": 8.3, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "scene cut on strip to the white-ground shot"}
+    ],
+    "rhythm": "busy flood, sudden collapse, calm typed line, cut to a quiet finish"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat with tilted 2D cards", "parallax": "slight; tiles at different sizes suggest depth", "lighting_materials": "glassy tiles with inner glow"},
+  "graphics": ["ui-cards", "logo", "video-footage-frames", "search-bar"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "problem", "payoff"],
+    "beats": [
+      {"t": 1.4, "role": "hook", "what": "headline appears"},
+      {"t": 4.1, "role": "problem", "what": "frame fills with scattered assets"},
+      {"t": 7.3, "role": "explanation", "what": "everything becomes one input line"},
+      {"t": 9.6, "role": "payoff", "what": "tagline pill on white"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) many precomp tiles with position/rotation keys and wiggle drift, shared null for convergence, shape-layer rounded rect morph for the pill, typewriter animator",
+    "remotion_approach": "array of tiles with seeded random start positions/angles; interpolate each to a shared centre; pill as a div whose width/radius animates out of the stack; per-char text slice",
+    "assets_needed": "4–6 logo tiles, 2 media cards",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Scattered cloud collapses into a single input field",
+      "technique_tags": ["element-carry-over", "shape-morph", "collage-pop"],
+      "t_start": 5.1, "t_end": 7.3,
+      "what": "A messy field of tilted cards all fly to one point and stack, then the stack stretches horizontally into a rounded input pill.",
+      "why_it_works": "It dramatises 'many things become one simple step' without any copy; the pill inherits the energy of the convergence.",
+      "sequence": ["cards hold at random angles", "all ease toward centre, rotations unwinding", "brief stacked pile", "pile flattens and widens into an outlined pill", "line of text types inside"],
+      "timing_easing": "converge ~0.7 s ease-in; morph ~0.6 s ease-out (est.)",
+      "requirements": "5+ card elements, one pill shape",
+      "suitable_for": "simplification claims, integrations, 'all in one' messages",
+      "unsuitable_for": "precise UI walkthroughs",
+      "variations": "collapse into a button; into a logo; into a progress bar",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Tilted glass tile flood around a headline",
+      "technique_tags": ["stagger-cascade", "collage-pop"],
+      "t_start": 2.2, "t_end": 4.4,
+      "what": "Glass tiles with coloured inner glows land in waves at random angles and sizes, overrunning the headline.",
+      "why_it_works": "Random angles and staggered timing create abundance quickly; the glows keep it from reading as clip-art.",
+      "sequence": ["2–3 small tiles pop near the headline", "headline fades back", "larger cards slide in from the right edge", "all drift slowly"],
+      "timing_easing": "waves ~0.4 s apart, each entry ~0.4 s ease-out (est.)",
+      "requirements": "tile art with soft glow",
+      "suitable_for": "integration lists, 'works with everything' beats",
+      "unsuitable_for": "single-message frames",
+      "variations": "grid-snapped instead of random; depth-sorted 3D cards",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the convergence-to-pill idea is clear and well staged; placeholder art and an abrupt white cut weaken the finish",
+  "notable": false
+}

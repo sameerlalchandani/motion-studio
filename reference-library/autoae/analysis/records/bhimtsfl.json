@@ -1,0 +1,79 @@
+{
+  "code": "bhimtsfl",
+  "title": "Custom YouTube Upload Mockup",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cursor clicks a 'create' pill button and a channel identity card assembles below it",
+    "purpose": "show a channel or profile being created",
+    "audience": "creators, course makers",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "intro"],
+    "tone": ["minimal-editorial", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "pill button top-centre; avatar + name + description + rule + subscriber count stacked below",
+    "palette_note": "near-black ground; mid-grey pill with white label; white serif name; violet glowing avatar",
+    "lighting": "soft glow behind avatar",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "channel name > avatar > button > description / count"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans for button; high-contrast serif for name; serif italic for count (est.)",
+    "weights_scale": "name ~3% H; description tiny; count italic ~2% H",
+    "placement": "centred column, left-aligned block",
+    "line_breaks": "name one line, description two lines",
+    "kinetic": ["typewriter", "underline-draw"],
+    "readability": "medium; description is tiny"
+  },
+  "motion": {
+    "summary": "A cursor drifts to the pill button and clicks; the button tilts slightly as if pressed. The avatar pops in with a glow, the name types on, the description fades in, a rule draws across, and the subscriber count appears.",
+    "techniques": ["cursor-click-sim", "stagger-cascade", "path-draw-stroke"],
+    "easing": "button press tilt with spring return; reveals ease-out (est.)",
+    "timing": "cursor 0–1.2 s; click/press ~1.2–1.4 s; avatar ~1.3 s; name types 1.3–1.8 s; description + rule 2.0–2.6 s; count ~2.4 s; hold 2.37–6.07 s measured",
+    "principles": "squash-like press on the button; overlap across reveals",
+    "relationships": "click triggers everything below"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "cursor lead, quick cascade, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with slight 3D tilt on the button", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["ui-cards", "social-ui", "logo"],
+  "audio": {"present": true, "notes": "not listened; track has measurable audio (mean -26.7 dB); likely click SFX/music"},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.2, "role": "setup", "what": "click on create"},
+      {"t": 2.6, "role": "reveal", "what": "channel card complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cursor precomp, button 3D rotation on click, text animators (typewriter), trim-path rule",
+    "remotion_approach": "cursor path interpolation; button rotateX spring on click frame; staggered children; name substring typewriter",
+    "assets_needed": "avatar, cursor icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Click-triggered identity card cascade",
+      "technique_tags": ["cursor-click-sim", "stagger-cascade", "typewriter"],
+      "t_start": 0.0, "t_end": 2.6,
+      "what": "A cursor presses a call-to-action button; a profile card builds beneath it piece by piece as if the click created it.",
+      "why_it_works": "Cause and effect is clear: the click produces the content, which feels like a product demo.",
+      "sequence": ["cursor approaches button", "button tilts on press", "avatar pops with glow", "name types", "description and rule", "count appears"],
+      "timing_easing": "~1.4 s of cascade after the click, ~0.2 s stagger (est.)",
+      "requirements": "UI rebuilt as layers",
+      "suitable_for": "onboarding, account creation, 'sign up' demos",
+      "unsuitable_for": "data-heavy UI",
+      "variations": "button morphs into the card; count rolls up",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained palette and nice serif/sans pairing; small text and a long empty hold",
+  "notable": false
+}

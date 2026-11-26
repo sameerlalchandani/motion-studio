@@ -1,0 +1,88 @@
+{
+  "code": "ewjcvtj6",
+  "title": "3D Camera Spin Transition",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a full-frame website screenshot that tips back into 3D, swings around and ends on a slowly drifting tilted plane",
+    "purpose": "turn a flat screen recording into a dimensional product shot",
+    "audience": "SaaS and creator-tool audiences",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "product-hero", "section-transition"],
+    "tone": ["corporate-clean", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "screen plane fills the frame at start, then shrinks to ~90% W with dark ground visible around tilted edges",
+    "palette_note": "sample web page is white with lavender wash and a violet accent; surrounding ground is near-black (#171618)",
+    "lighting": "soft shadow under the plane; no specular",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "the screen plane"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none added (text is part of the sample screenshot)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "screenshot stays legible except during the spin"
+  },
+  "motion": {
+    "summary": "The page holds flat, then tips back in perspective with its top edge receding, swings forward through a blurred spin, and lands in a mirrored tilt. It then floats with a slow continuous drift to the end.",
+    "techniques": ["trail-motion-blur", "continuous-loop"],
+    "easing": "ease-in-out on the tilts; spin is fast with motion blur; final drift is linear (est.)",
+    "timing": "flat hold 0–1.1 s (measured); tilt back 1.2–2.4 s; spin 3.0–3.8 s; second swing ~4.4–4.8 s; slow drift 4.8–6.0 s (estimated from strip peaks ~1.5, ~3.3, ~4.6 s)",
+    "principles": "follow-through: the plane keeps drifting after the main swing",
+    "relationships": "single plane; camera and plane rotation read as one move"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.0, "type": "rotate-3d-cube", "duration": 0.8, "basis": "estimated", "note": "plane spins about its x axis; could hide a screen swap"}],
+    "rhythm": "flat start, two swings, floating end"
+  },
+  "camera_3d": {
+    "moves": ["orbit", "pull-out", "tilt"],
+    "perspective": "perspective 3D, single plane",
+    "parallax": "none (single plane)",
+    "lighting_materials": "flat screen texture, soft shadow"
+  },
+  "graphics": ["browser-window", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "flat screen"},
+      {"t": 3.0, "role": "reveal", "what": "plane spins and lands tilted"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer screenshot with X/Y rotation keys and camera, motion blur on",
+    "remotion_approach": "div with CSS perspective + rotateX/rotateY interpolated; or R3F plane with video texture; slow linear drift via frame * k",
+    "assets_needed": "screen capture or screenshot",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Flat screen tips into a floating 3D plane",
+      "technique_tags": ["other:3d-screen-tilt", "trail-motion-blur", "continuous-loop"],
+      "t_start": 1.1, "t_end": 6.0,
+      "what": "A full-frame UI capture tips back into perspective, swings through a blurred rotation and ends floating at an angle with a slow drift.",
+      "why_it_works": "Going from flat to dimensional signals 'product shot' and adds polish to a plain screenshot without new assets.",
+      "sequence": ["flat full-frame hold", "top edge tips away", "fast spin with blur", "lands in mirrored tilt", "slow linear drift"],
+      "timing_easing": "tilts ~1 s ease-in-out, spin ~0.8 s, drift continuous (est.)",
+      "requirements": "one UI capture",
+      "suitable_for": "SaaS demos, website showcases, section changes",
+      "unsuitable_for": "text-heavy screens that must be read while moving",
+      "variations": "spin reveals a second screen on the back; plane lands into a device frame",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, smooth 3D handling; generic idea with no lighting on the plane",
+  "notable": false
+}

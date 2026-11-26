@@ -1,0 +1,1087 @@
+[
+ {
+  "video": "video_001",
+  "id": "OBJ-FLYIN-BLUR",
+  "name": "Object fly-in with directional motion blur and strong ease-out",
+  "time_range": "0.03-0.33, 2.07-2.20",
+  "description": "A hero object enters from below the frame edge into its slot. It is already at speed on its first frame (about 150 px/frame), has a heavy directional smear and a slight tilt, then settles over 3-4 frames without overshoot.",
+  "sequence": [
+   "f1: laptop half off the bottom, smeared, tilted about -8 deg",
+   "f2-f5: about 150 px/frame upward",
+   "f6: at its slot, flow peak 4304 px/s",
+   "f10: still (<200 px/s)"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out, cubic-bezier(0.16,1,0.3,1)",
+  "visual_requirements": "Transparent PNG/3D render of the object on #000. Laptop about 460 px wide at 1080 width.",
+  "reproduction": "Remotion: p = spring({frame, fps:30, config:{damping:27, stiffness:260, mass:0.7}}) (near-critical, settles in about 9 frames). translateY = interpolate(p,[0,1],[700,0]), rotate = interpolate(p,[0,1],[-8,0]). Wrap in <CameraMotionBlur shutterAngle={180} samples={8}> from @remotion/motion-blur, or use an SVG feGaussianBlur stdDeviation='0 N' with N = min(24, |v px/frame| / 6).",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "OBJ-DROP-IN-BLUR",
+  "name": "Small badge/icon drops in from above with blur, ease-out",
+  "time_range": "6.8-7.1, 39.6-41.9",
+  "description": "Crown and chip badges drop into place from above with a vertical smear.",
+  "sequence": [
+   "seen on the 1 fps sheets only"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out",
+  "visual_requirements": "Small PNG icons.",
+  "reproduction": "Same spring as OBJ-FLYIN-BLUR, translateY -120 to 0.",
+  "basis": "estimated"
+ },
+ {
+  "video": "video_001",
+  "id": "OBJ-STICKER-POPOUT",
+  "name": "Sticker/badge pops out of host object and floats above it on a hairline tether",
+  "time_range": "0.60-0.77, 2.60-2.77",
+  "description": "The tiny CPU sticker on the laptop palm rest scales up and rises to float above the laptop as a 150 px badge, joined to it by a hairline. This turns a detail on the object into the object's label.",
+  "sequence": [
+   "f18: sticker small at the palm rest",
+   "f19-f21: growing and rising, blurred, passing over the screen",
+   "f22: settled above the laptop",
+   "f23: hairline tether visible"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-out, cubic-bezier(0.22,1,0.36,1)",
+  "visual_requirements": "Badge PNG (150 px wide at 1080). 1 px tether in about #4A4A4A.",
+  "reproduction": "Remotion: p = interpolate(f,[0,5],[0,1],{easing:Easing.bezier(0.22,1,0.36,1)}). Position = lerp(stickerXY, badgeXY, p), scale = lerp(0.2,1,p), filter blur = 6*sin(pi*p) px. The tether is an SVG line, opacity 0 to 1 at f5.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "OBJ-DISCARD-TUMBLE",
+  "name": "Discard tumble: irrelevant siblings rotate and fall out with blur",
+  "time_range": "9.90-10.10",
+  "description": "Of a row of cards, the ones not under discussion tip away (left CCW, right CW), drop and blur out. The chosen card stays put.",
+  "sequence": [
+   "f297: tilt begins",
+   "f299: about 15 deg, falling",
+   "f301: heavy blur, dim",
+   "f302: gone"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-in, Easing.in(Easing.cubic)",
+  "visual_requirements": "Each card a separate layer.",
+  "reproduction": "Remotion: p = interpolate(f,[0,6],[0,1],{easing:Easing.in(Easing.cubic)}). Side cards: rotate ±18*p deg, translateY 260*p, translateX ∓80*p, blur 10*p px, opacity 1-p. transform-origin is the bottom inner corner.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "OBJ-STAGGER-POP",
+  "name": "Repeated items pop in one after another (about 2-frame stagger)",
+  "time_range": "22.83-23.33",
+  "description": "Rows of identical items (boards, plates) pop in from left to right, so the count reads as it builds.",
+  "sequence": [
+   "f685: first board",
+   "f693: 4 per row",
+   "f700: all 7 per row"
+  ],
+  "duration_s": 0.5,
+  "easing": "per item ease-out pop, 3 frames",
+  "visual_requirements": "Item sprites.",
+  "reproduction": "Remotion: item i starts at s+2i. scale interpolate 0.6 to 1 and opacity 0 to 1 over 3 frames with Easing.out(Easing.back(1.2)).",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "OBJ-ABSORB-INTO",
+  "name": "App windows fly in and get absorbed into a target object",
+  "time_range": "17.27-18.40",
+  "description": "Thumbnails of everyday apps (browser, game, spreadsheet) fly onto the CPU and shrink into it while the die glows. It shows 'the processor runs everything you do'.",
+  "sequence": [
+   "window flies in with blur",
+   "rests on the chip about 0.2 s",
+   "shrinks into the die, which tints orange"
+  ],
+  "duration_s": 1.1,
+  "easing": "ease-out in, ease-in absorb (est.)",
+  "visual_requirements": "App screenshot cards with app-icon badges. Glow tint about #B5501E (est.).",
+  "reproduction": "Remotion: per window, a spring in from off-screen, then scale 1 to 0.1 and opacity 1 to 0 toward the die centre over 6 frames (Easing.in(Easing.cubic)). The die's orange overlay opacity rises 0 to 0.6.",
+  "basis": "estimated"
+ },
+ {
+  "video": "video_001",
+  "id": "OBJ-STAMP-SLAM",
+  "name": "Multiplier badge slams in from oversize with tilt and a shockwave ring",
+  "time_range": "112.20-112.47",
+  "description": "The verdict badge ('4.8x') arrives oversized and translucent, snaps down to size onto the winning bar, and sends out a thin expanding ring. It lands on the spoken number.",
+  "sequence": [
+   "f3366: about 2.6x, semi-transparent, tilted",
+   "f3367: about 1.8x, opaque",
+   "f3368: about 1.2x",
+   "f3369: 1x, -12 deg",
+   "f3370-f3374: ring expands and fades"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-out, Easing.out(Easing.exp), no overshoot",
+  "visual_requirements": "Black #0A0A0A pill, gold stroke about 5 px #E3B33A (est.), '4.8' white JetBrains Mono Bold about 70 px (est.), gold 'x'.",
+  "reproduction": "Remotion: scale = interpolate(f,[0,3],[2.6,1],{easing:Easing.out(Easing.exp)}), opacity interpolate(f,[0,1],[0.4,1]), rotate -12deg. Ring: SVG circle, stroke 2 px rgba(255,255,255,0.5), r interpolate(f,[4,8],[70,220]), opacity 0.6 to 0.",
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "OBJ-CLONE-STREAM",
+  "name": "Each step's state archived as a thumbnail into a growing grid with a counter",
+  "time_range": "43.2-47.2",
+  "description": "(Existing ID; video_002 variant, measured here.) Every typed character spawns a miniature of the current zone map that flies up into the next slot of a grid, labelled with that character; a counter 'N characters, N maps' ticks in step. Shows that the state changes on every input. Exits by streaking back into the keyboard.",
+  "sequence": [
+   "f1297: first thumbnail lifting",
+   "~6 frames per dock",
+   "f1419-f1425: grid streaks down into the keyboard"
+  ],
+  "duration_s": 4.0,
+  "easing": "ease-out per thumbnail (est.)",
+  "visual_requirements": "Scaled copies of the zone-map layer.",
+  "reproduction": "Remotion: map over inputs; each thumbnail interpolates from keyboard rect to grid slot rect (FLIP-style).",
+  "measurements": {
+   "position": "grid 0.05-0.30 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "OBJ-DEPTH-SWAP",
+  "name": "Older object slides in front while the current one recedes",
+  "time_range": "47.73-47.93",
+  "description": "Time-travel swap: the 2007 iPhone rises from the bottom into the foreground while the modern phone scales down and slides right behind it, keeping both briefly visible.",
+  "sequence": [
+   "f1432: old phone peeks in at the bottom",
+   "f1435: crossing",
+   "f1438: old phone centred, new one small at right"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out",
+  "visual_requirements": "Two device renders with screens.",
+  "reproduction": "Remotion: interpolate translateY/scale/zIndex for A and B over 6 frames with Easing.out(Easing.exp).",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "OBJ-DROP-SPLAT",
+  "name": "Liquid drop falls and spreads into a dome",
+  "time_range": "62.35-62.5",
+  "description": "A transparent drop falls from the top, squashes on impact into a flat dome and throws a few splash droplets sideways.",
+  "sequence": [
+   "f3741: drop above surface",
+   "f3745: impact, flattened dome",
+   "f3749-f3753: splash droplets fly"
+  ],
+  "duration_s": 0.15,
+  "easing": "ease-in fall, ease-out spread",
+  "visual_requirements": "glassy drop sprite or SVG with refraction",
+  "reproduction": "translateY ease-in, then scaleX up / scaleY down spring; 4-6 particle sprites",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_004",
+  "id": "OBJ-OVERLAY-RESLOT",
+  "name": "Overlay persists over cut, glides to new slot",
+  "time_range": "3.783-3.95",
+  "description": "Graphic overlays live in screen space above the 3D footage and survive every camera cut. When the beat changes, the card glides to a new slot after the cut (down-right ~210 px, scale 0.86) and drops its tag. On plain dialogue cuts it does not move.",
+  "sequence": [
+   "f227: cut, card unchanged",
+   "f228-231: 28%/49%/64%/76% of travel",
+   "f235: settled"
+  ],
+  "duration_s": 0.17,
+  "easing": "easeOutCubic over ~10 frames",
+  "visual_requirements": "overlay layer separate from footage",
+  "reproduction": "Remotion: overlay outside the footage <Series>; interpolate top/left/scale with Easing.out(Easing.cubic) over 10 frames starting on the cut frame",
+  "measurements": {
+   "size_px": "450 -> 385 px wide",
+   "colors": [],
+   "position": "x 556-1006 / y 320-1126 -> x 623-1008 / y 532-1216"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "OBJ-DIGIT-DRUM-ROLL",
+  "name": "Combination-lock wheels spin with blur, staggered",
+  "time_range": "16.73-17.27",
+  "description": "Three 3D number drums spin with vertical motion blur, starting left to right 6-8 native frames apart, and land on the target digits with an ease-out. Reused for 302 to 427 clicks and at the suitcase match.",
+  "sequence": [
+   "f1004 wheel 1 starts",
+   "f1010 wheel 2",
+   "f1018 wheel 3",
+   "f1036 settled 999",
+   "f1052-1056 back to 000"
+  ],
+  "duration_s": 0.53,
+  "easing": "ease-out per wheel",
+  "visual_requirements": "drum texture strip 0-9, bevelled housing, white digits",
+  "reproduction": "Each wheel = translateY of a digit strip in an overflow-hidden window (or 3D cylinder), interpolate with Easing.out(Easing.cubic), stagger 0.1-0.13 s, CSS blur proportional to velocity.",
+  "measurements": {
+   "size_px": "lock ~600 px wide in close-up (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "OBJ-CLONE-STREAM",
+  "name": "Incremented copies peel off a hero object to fill a grid",
+  "time_range": "17.6-19.4",
+  "description": "Copies of the lock (000, 001, 002, ...) peel off the hero one after another and fly up and away, shrinking, while the camera pulls back to show them tiled into the full grid. A header counter tracks how many exist.",
+  "sequence": [
+   "f1058 first copy",
+   "~every 6 native frames another",
+   "18.1-19.15 counter 0 to 1,000",
+   "19.3 hero fades"
+  ],
+  "duration_s": 1.8,
+  "easing": "copies ease-in; counter ease-in-out",
+  "visual_requirements": "same asset as grid tile",
+  "reproduction": "Sequence copies with stagger; each copy interpolates position from hero to its grid slot; counter = Math.round(1000 * easeInOutSine(t)).",
+  "measurements": {
+   "counter": "45/129/257/415/585/743/871/955/993/1000 at 0.1 s steps"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_012",
+  "id": "OBJ-FLIP-REVEAL-UNDERSIDE",
+  "name": "Object flips or hinges up to show its underside",
+  "time_range": "5.0-5.83, 36.03-36.73",
+  "description": "To say 'look inside / how it's attached', the object is turned over instead of cut to a new view. The laptop closes and flips 180 deg to its vented underside; later a memory package hinges up on one edge to show its solder-ball grid, then lies back.",
+  "sequence": [
+   "f150-157: lid closes while scaling to centre",
+   "f164-171: flip about horizontal axis",
+   "f175: settled",
+   "(memory) f1081-1086 hinge up, f1098-1102 back down"
+  ],
+  "duration_s": 0.23,
+  "easing": "ease-in-out for the flip, ease-out for the hinge",
+  "visual_requirements": "3D render (or two-sided card) with a detailed underside",
+  "reproduction": "Remotion/three: rotateX via interpolate with Easing.inOut(Easing.cubic) over 7 f; swap to back face at 90 deg if using 2D cards",
+  "measurements": {
+   "position": "centred, 0.30-0.62 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_013",
+  "id": "OBJ-WALL-RISE-GRID",
+  "name": "Portfolio wall rises out of the ground",
+  "time_range": "3.17–3.37",
+  "description": "A slab of reel thumbnails, each with a ▸ view count, rises from behind the set to full height as proof. The camera then pushes in until the wall is full-bleed and the wall becomes the backdrop for later shots.",
+  "sequence": [
+   "f95: short slab at floor right",
+   "f98: half height",
+   "f101: full height",
+   "f129-159: dolly-in to full-bleed"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "Grid of real thumbnails with small white view counts on near-black tiles",
+  "reproduction": "Remotion/three: scaleY from 0 anchored at the base, or translateY up from under a floor mask; spring({damping: 200})",
+  "measurements": {
+   "position": "wall 0.12-0.90 W in wide shot"
+  },
+  "basis": "measured (frames), estimated (easing)"
+ },
+ {
+  "video": "video_016",
+  "id": "OBJ-SLOT-INSERT-XRAY",
+  "name": "Part flies into its slot inside an x-ray chassis",
+  "time_range": "2.50-2.83",
+  "description": "A host device appears in one frame behind the floating part, with its lower chassis see-through and its internals visible. The part rotates, shrinks fast and drops into its real slot.",
+  "sequence": [
+   "f75: laptop pops in, translucent base",
+   "f75-80: stick rotates ~45 deg and travels down",
+   "f80-85: shrinks to slot size and seats",
+   "f84: source footnote"
+  ],
+  "duration_s": 0.33,
+  "easing": "ease-in (accelerating shrink)",
+  "visual_requirements": "Device render with an x-ray/translucent internal layer and a slot position",
+  "reproduction": "Remotion: interpolate scale 1->0.1, rotate, translate toward the slot coordinates with Easing.in(Easing.cubic); laptop layer opacity 1 at the start frame",
+  "measurements": {
+   "size_px": "stick ~60% W -> ~6% W",
+   "colors": [],
+   "position": "slot ~0.62 W, 0.53 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "OBJ-SIBLING-THUMB-DOCK",
+  "name": "Siblings shrink into a to-scale strip under the promoted hero",
+  "time_range": "1.33-1.67",
+  "description": "When one item of a set is promoted, the others don't disappear. They shrink and drop into a small row of thumbnails under the hero ('Laptop sticks, to scale'), keeping the set in view as context.",
+  "sequence": [
+   "f40: hero lifts",
+   "f43-50: siblings shrink and fall into a row",
+   "row persists through the shot and returns at 62 s"
+  ],
+  "duration_s": 0.33,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "The same renders as the set",
+  "reproduction": "Remotion: per sibling interpolate scale 1 -> 0.2 and position to row slot i, offset 1 frame each",
+  "measurements": {
+   "size_px": "thumbs ~60 px wide each (est.)",
+   "colors": [],
+   "position": "~0.62 H, centred"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "OBJ-CAPTION-PROP-DROP",
+  "name": "Prop introduced in the caption band, then dropped into the scene",
+  "time_range": "16.80-17.83",
+  "description": "An object (a Windows 11 UI strip) rises into the caption band right under its spoken word and shares the word's keyword box moment. When the phrase clears, it drops down onto the stage set and lands with a ripple ('sits down').",
+  "sequence": [
+   "f503: caption blank",
+   "f504-505: strip rises in, 'Windows' blurs in on top",
+   "f507-511: keyword box builds",
+   "f527-530: caption clears, strip drops",
+   "f531-535: impact ripple on the desk"
+  ],
+  "duration_s": 1.03,
+  "easing": "drop ease-in, ripple ease-out",
+  "visual_requirements": "Small UI strip render; target surface",
+  "reproduction": "Remotion: prop absolutely positioned at caption y (~0.21 H), then interpolate y to target with Easing.in(Easing.quad) over 4 frames; ripple = scaling ring with fading opacity",
+  "measurements": {
+   "size_px": "strip ~250x28 px (est.)",
+   "colors": [],
+   "position": "0.21 H -> 0.30 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_017",
+  "id": "OBJ-SCENE-TO-PRINT",
+  "name": "Full-bleed scene shrinks into a photo print",
+  "time_range": "11.00-12.93",
+  "description": "The playing scene scales down into a white-bordered print, tilts and rocks slowly in 3D, freezing it to make the point 'just a picture'.",
+  "sequence": [
+   "f330: full frame",
+   "f332: white border appears",
+   "f340: settled at ~0.34 W, tilted",
+   "f340-388: slow rock"
+  ],
+  "duration_s": 0.33,
+  "easing": "ease-out on shrink, sine on rock",
+  "visual_requirements": "Frame of the previous scene, white ~8 px border, soft drop shadow",
+  "reproduction": "Remotion: wrap the scene in a div; scale spring({damping: 200}) 1 -> 0.34, border fades in, rotateZ/rotateY sin(frame/45)*6deg with perspective 1200px.",
+  "measurements": {
+   "size_px": "print ~370x570 (est.)",
+   "colors": [
+    "border #F5F5F5 (est.)"
+   ],
+   "position": "centre ~0.58 H"
+  },
+  "basis": "measured (timing), estimated (size)"
+ },
+ {
+  "video": "video_017",
+  "id": "OBJ-FLIP-REVEAL-UNDERSIDE",
+  "name": "Y-axis flip whose back face is a new object (existing pattern, video_012; here print -> phone, 4-5 f)",
+  "time_range": "12.93-13.07",
+  "description": "The print rotates on its vertical axis; past edge-on, the back face is a phone playing the same reel with Reels UI, so the 'picture' becomes a 'video'.",
+  "sequence": [
+   "f388: rotating",
+   "f390: near edge-on, thin sliver",
+   "f392: phone face, settling"
+  ],
+  "duration_s": 0.14,
+  "easing": "ease-in-out",
+  "visual_requirements": "Front face (print) and back face (phone mock), perspective",
+  "reproduction": "Remotion: rotateY 0 -> 180 over 4-5 frames with backface-visibility hidden on two faces; perspective 1000px.",
+  "measurements": {
+   "position": "centre ~0.60 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_017",
+  "id": "OBJ-LOGO-SPIN-IN",
+  "name": "Brand mark spins up out of the vanishing point",
+  "time_range": "18.07-18.17",
+  "description": "The orange starburst grows from small and blurred to full size with rotational blur in 4 frames, landing on the spoken brand name.",
+  "sequence": [
+   "f542: small, radial blur",
+   "f543-544: growing",
+   "f545: sharp, full size"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-out",
+  "visual_requirements": "Vector logo mark",
+  "reproduction": "Remotion: scale 0.3 -> 1 and rotate 90 -> 0 deg with spring({damping: 20}); add a blurred rotated copy for spin blur.",
+  "measurements": {
+   "size_px": "~480 px wide (est.)",
+   "colors": [
+    "~#D86A52"
+   ],
+   "position": "x 0.50 W, y ~0.55 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_018",
+  "id": "OBJ-MARK-DOCK-ENDCARD",
+  "name": "Hero brand mark shrinks and rises to become the end-card emblem",
+  "time_range": "27.20-27.37",
+  "description": "The big spinning Claude starburst that landed on the brand name does not cut away. It scales down to ~20% and moves up to the end card's emblem slot while the scene under it fades out and the background warms, so the CTA is born from the mark.",
+  "sequence": [
+   "f816: starburst 652 px tall centred ~0.55 H",
+   "f818: about half size, rising",
+   "f820: small, phones nearly gone",
+   "f821: 128 px emblem at 0.315 H on warm #1B1B16",
+   "f823: 'Comment' headline blurs in under it"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "Vector brand mark (coral #D16E57 measured), end-card layout with an emblem slot",
+  "reproduction": "Remotion: one persistent <Mark> element across both scenes; interpolate scale 1->0.2 and translateY to slot over 5 f with Easing.inOut(cubic); scene opacity 1->0 in parallel; background colour interpolate #131419 -> #1B1B16.",
+  "measurements": {
+   "size_px": "652 -> 128 px tall",
+   "colors": [
+    "#D16E57",
+    "bg #1B1B16"
+   ],
+   "position": "centre 0.55 H -> 0.315 H, x centred"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_019",
+  "id": "OBJ-LOCK-SPLIT",
+  "name": "Lock clones into per-lane locks",
+  "time_range": "117.87-118.1",
+  "description": "One padlock duplicates into three stacked locks while a horizontal queue of branch chips reflows into three vertical lanes, each lane getting its own lock; lane hairlines draw to the locks.",
+  "sequence": [
+   "f3536: single lock",
+   "f3537-3539: clones fan downward, chips reflow",
+   "f3540-3543: lane lines draw"
+  ],
+  "duration_s": 0.23,
+  "easing": "ease-out",
+  "visual_requirements": "padlock icon, branch chips",
+  "reproduction": "Render N locks at the same origin and spring them to lane y positions; chips use layout transitions to lane slots",
+  "measurements": {
+   "position": "0.36-0.44 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "OBJ-EXTRACT-FALL-TO-CHART",
+  "name": "Object pulled from its host falls to become chart origin",
+  "time_range": "8.73–9.47",
+  "description": "The product is pulled out of its real context (RAM kit out of the motherboard slot), tilts and drops with blur while the host dims, landing at the bottom-left of an empty chart where its starting value blurs in.",
+  "sequence": [
+   "f262-272: kit slides up out of slot",
+   "f273-283: tilts and falls with blur, board dims to ~30%",
+   "f284: '$108' blurs in"
+  ],
+  "duration_s": 0.73,
+  "easing": "ease-in-out pull, then ease-in fall",
+  "visual_requirements": "Product render as separate layer from host render",
+  "reproduction": "translateY up 10 f; then rotate 0 to -30 deg and translate to chart origin with gravity ease-in over 10 f; host opacity 1 to 0.3",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "OBJ-CORNER-REFERENCE-INSET",
+  "name": "Previous hero shrinks to a corner inset kept as baseline",
+  "time_range": "15.6–15.77, 55.2–72",
+  "description": "Instead of leaving, the previous scene's hero shrinks and dims into a corner (chart top-left; RAM+CPU bottom-left) and stays for many shots as the 'your PC' baseline, later getting its own comparative label ('64 WIRES, YOUR RAM').",
+  "sequence": [
+   "f1656: bus scene full",
+   "f1658-1664: shrinks to bottom-left inset",
+   "inset persists to ~72 s and gets labels"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "Hero renders reusable at small size",
+  "reproduction": "One persistent layer; animate scale 1 to 0.2 and translate to corner; opacity 0.6",
+  "measurements": {
+   "position": "inset ~x 0.04-0.20 W, y 0.46-0.49 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "OBJ-STACK-BUILD-COUNT",
+  "name": "Layers drop onto a stack with a synced count",
+  "time_range": "56.4–56.8",
+  "description": "Thin layers drop one by one onto a growing stack while a big counter beside it shows the layer count (1 to 12 DRAM CHIPS); a branded cap lands last.",
+  "sequence": [
+   "f1692: 1",
+   "f1694: 3",
+   "f1696: 5",
+   "f1702: 10",
+   "f1704: 12 + cap"
+  ],
+  "duration_s": 0.4,
+  "easing": "linear steps",
+  "visual_requirements": "Layer slab render",
+  "reproduction": "For i in layers: translateY from -60 px to slot, 2 f each, counter = landed count",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "OBJ-SLOT-LOAD-STREAK",
+  "name": "Items stream into a container's slots as streaks",
+  "time_range": "85.1–86.0",
+  "description": "After one hero item slides into its slot, many copies streak in from off-screen as thin motion-blurred lines, filling the container's slots bottom to top.",
+  "sequence": [
+   "f2549-2553: wafer tilts and slides in",
+   "f2553-2581: streak lines fill slots"
+  ],
+  "duration_s": 0.9,
+  "easing": "linear",
+  "visual_requirements": "Translucent container render",
+  "reproduction": "Per slot, a horizontal line with trailing gradient translates in, 2-3 f stagger",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_023",
+  "id": "OBJ-LIFT-SWAP",
+  "name": "A/B swap by lifting one object out and dropping the other in",
+  "time_range": "6.33–6.50, 9.33–10.60",
+  "description": "To compare two tools on the same set (pen vs finger), the camera stays put: the current object lifts out through the top edge with ease-in, the set holds empty for ~0.5 s, then the other descends with ease-out to the same contact point. The set's reaction (arcs flare or not) is the payoff.",
+  "sequence": [
+   "f280: pen starts rising",
+   "f289: pen gone",
+   "f289-f305: empty glass",
+   "f305: fingertip enters top",
+   "f318: finger near contact"
+  ],
+  "duration_s": 1.3,
+  "easing": "exit ease-in, entry ease-out",
+  "visual_requirements": "Two hero objects that share one contact point on a persistent set.",
+  "reproduction": "Remotion: interpolate(frame,[0,9],[0,-600],{easing: Easing.in(Easing.cubic)}) for exit; spring({damping: 200}) from -600 to 0 for entry, 15-frame hold between.",
+  "measurements": {
+   "size_px": "exit ~10 f, hold ~16 f, entry ~13 f",
+   "colors": [],
+   "position": "contact point ~0.45 W, ~0.40 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_023",
+  "id": "OBJ-BUZZ-SHAKE",
+  "name": "Device buzz jitter on an incoming event",
+  "time_range": "14.73–15.80",
+  "description": "The phone screen swaps to an incoming call in 1 frame and the phone + hand jitter with small rotations (about +-2 deg) for ~1 s, selling a vibrating ring without sound design.",
+  "sequence": [
+   "f441: call UI in",
+   "f442-f462: jitter"
+  ],
+  "duration_s": 1.1,
+  "easing": "oscillation (est.)",
+  "visual_requirements": "Device render with a separable screen layer.",
+  "reproduction": "Remotion: rotate = 2 * Math.sin(frame * 2.6) * decay, translateX = 3 * Math.sin(frame * 3.1); keep the screen UI parented to the device.",
+  "measurements": {
+   "size_px": "~+-2 deg (est.)",
+   "colors": [],
+   "position": "phone centre ~0.55 W, ~0.30 H"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-SCATTER-RAIN",
+  "name": "Many items rain in around a hero with blur",
+  "time_range": "0.00-1.90",
+  "description": "Dozens of small objects (cartridges) arrive one every 1-2 frames from off-frame, each with its own tilt, full motion blur on entry and a hard ease-out stop, piling up around a static hero.",
+  "sequence": [
+   "f0: hero + 1 item",
+   "f4-f12: large items land near hero",
+   "f20-f39: density rises to ~25 items"
+  ],
+  "duration_s": 1.9,
+  "easing": "per item ease-out ~4-6 frames, no overshoot",
+  "visual_requirements": "Transparent renders of the item family",
+  "reproduction": "Seeded random spawn list; each item spring({damping:200}) on translate from offscreen + rotation, blur proportional to velocity",
+  "measurements": {
+   "position": "items fill 0.17-0.72 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-PIXEL-DISINTEGRATE",
+  "name": "Object breaks into square pixel dust",
+  "time_range": "1.90-2.90, 4.90-5.30",
+  "description": "An object (cartridge, avatar) dissolves into ~8 px square chips in its own colours that drift outward and fade over ~1 s. Text-only version exists as TXT-PROMPT-DISINTEGRATE.",
+  "sequence": [
+   "f60: chips appear at edges",
+   "f70: object mostly chips",
+   "f88: last chips fade"
+  ],
+  "duration_s": 1.0,
+  "easing": "linear drift, opacity ease-in",
+  "visual_requirements": "Sample object pixels into a particle grid",
+  "reproduction": "Canvas/three.js: sample sprite into NxN cells, each cell gets random velocity + delay, fade out",
+  "measurements": {
+   "size_px": "~8 px chips"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-SEAL-SLAP",
+  "name": "Brand seal pills slap across device corners",
+  "time_range": "2.17-2.33",
+  "description": "Red Nintendo pill stickers slam diagonally onto opposite corners of the console (locked/owned), each in 3 frames with heavy blur, 3-frame stagger, lands on the spoken word.",
+  "sequence": [
+   "f65: blurred pill top-right",
+   "f67: settled",
+   "f68: second pill blurred bottom-left",
+   "f70: settled"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-out, no overshoot",
+  "visual_requirements": "Brand pill PNG",
+  "reproduction": "translate along its own axis from 300 px away + directional blur, 3 frames",
+  "measurements": {
+   "position": "top-right and bottom-left corners at ~-35 deg"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-CROWD-SWARM",
+  "name": "Avatar bubbles swarm a hero object",
+  "time_range": "3.03-4.90",
+  "description": "Hundreds of circular real-person avatar bubbles pour in from every edge to surround and overrun the hero, standing for 'the community'.",
+  "sequence": [
+   "f91: first bubbles at edges",
+   "f99: ring around hero",
+   "f117: stage filled"
+  ],
+  "duration_s": 0.87,
+  "easing": "per bubble ease-out, ~1 frame stagger",
+  "visual_requirements": "Avatar pool, circular masks",
+  "reproduction": "Seeded positions, spring in from nearest edge, z-sorted",
+  "measurements": {
+   "size_px": "~40-60 px bubbles"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-ROTATE-LANDSCAPE-LAUNCH",
+  "name": "Phone rotates to landscape as the app opens",
+  "time_range": "10.10-10.33, 66.0-66.5",
+  "description": "Portrait phone on its home screen rotates 90 deg to landscape while the game window grows from the icon to full screen; small overshoot past horizontal.",
+  "sequence": [
+   "f303: portrait",
+   "f305: ~45 deg, window growing",
+   "f308: ~-10 deg overshoot",
+   "f310: settled landscape"
+  ],
+  "duration_s": 0.23,
+  "easing": "ease-in-out with ~10 deg overshoot",
+  "visual_requirements": "Phone frame component with screen slot",
+  "reproduction": "spring({damping:14}) on rotate; screen content scale from icon rect to full rect",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-CABLE-TRANSFER",
+  "name": "File rides a cable into a device",
+  "time_range": "63.5-64.9",
+  "description": "A cable draws from the phone to the laptop, the packed file shrinks and slides down the cable into the phone, then the laptop blurs out and the phone is promoted to centre.",
+  "sequence": [
+   "f1905: cable starts",
+   "f1911: cable done",
+   "f1921: file shrinking",
+   "f1925: file on cable",
+   "f1931: laptop gone",
+   "f1947: phone centred"
+  ],
+  "duration_s": 1.4,
+  "easing": "ease-in travel, ease-out promote",
+  "visual_requirements": "SVG cable path, file icon",
+  "reproduction": "strokeDashoffset draw; file position via getPointAtLength",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-RADIAL-ACCRETE-COUNT",
+  "name": "Thumbnails accrete from the centre while a big counter tallies",
+  "time_range": "73.4-74.4",
+  "description": "Game covers spawn outward from the centre in an elliptical cluster that fills to a grid; a huge numeral counts with them (ease-out) to the total, then the covers dim behind it.",
+  "sequence": [
+   "f2202: tiny cluster",
+   "f2210: 10",
+   "f2218: 80",
+   "f2228: 115",
+   "f2232: covers at ~25%"
+  ],
+  "duration_s": 0.87,
+  "easing": "ease-out (count increments 2,6,10,16,22,22,16,10,6,2,1)",
+  "visual_requirements": "Cover image set",
+  "reproduction": "Sort grid cells by distance from centre; reveal first n(t) cells; n(t)=total*easeOutCubic",
+  "measurements": {
+   "size_px": "numeral ~200 px (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "OBJ-SPIN-DOCK",
+  "name": "Device spins and docks beside a new host",
+  "time_range": "52.2-52.53",
+  "description": "The hero phone rotates and drops to dock at the corner of a laptop that rises from below, so the scene changes host without a cut; overlay chips hold their screen position.",
+  "sequence": [
+   "f1566: phone centre",
+   "f1570: ~30 deg, laptop rising",
+   "f1573: phone small at laptop corner",
+   "f1576: docked upright"
+  ],
+  "duration_s": 0.33,
+  "easing": "ease-in-out",
+  "visual_requirements": "Phone and laptop renders",
+  "reproduction": "Animate phone transform to dock rect with rotate keyframe; laptop translateY from bottom",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "OBJ-FLAG-PLANT",
+  "name": "Flag rises out of a pile and unfurls (ownership claim)",
+  "time_range": "2.00–2.27; retract 2.90–3.00",
+  "description": "Pole grows up from the pile top, cloth unfurls with a wave and keeps waving; reverses down into the pile when the next object needs the spot.",
+  "sequence": [
+   "f60: pole tip",
+   "f64: pole full",
+   "f65-68: cloth unfurls",
+   "f87-90: retracts"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-out",
+  "visual_requirements": "animated flag render with alpha",
+  "reproduction": "translateY with spring({damping: 200}) for the pole; scaleX + wave shader or sprite for the cloth",
+  "measurements": {
+   "position": "pile top, ~0.55 W"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_026",
+  "id": "OBJ-RACK-BLADE-PULL",
+  "name": "Server blade slides out of rack to camera",
+  "time_range": "24.37-24.57",
+  "description": "A blade slides out of a photo-real rack and scales toward camera, its front panel becoming a readable mono screen; racks behind dim.",
+  "sequence": [
+   "f0: slot highlights",
+   "f3: blade half out, growing",
+   "f6: settled full width"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out",
+  "visual_requirements": "rack render, blade with barcode strip + screen",
+  "reproduction": "Remotion: translateZ/scale spring from slot rect to target rect; FX-FOCUS-DIM on background",
+  "measurements": {
+   "position": "blade 0.32-0.45 H"
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_028",
+  "id": "OBJ-FOLDER-CARD-RISE",
+  "name": "Folder as hub: items rise out and drop back",
+  "time_range": "7.0-34.1",
+  "description": "A dark 3D folder with a red dot and tracked 'KEY FRAMES' label is the reel's home base. Phones and rule cards rise out of its pocket (3-frame stagger), one gets promoted, and items drop back in. Each case study starts by lifting a phone out and ends by dropping it back.",
+  "sequence": [
+   "f210-216: folder rises, phones sink in",
+   "f259-267: rule cards rise, 3-f stagger",
+   "f374-380: phone lifts out",
+   "f898-905: phone drops back in"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out",
+  "visual_requirements": "3D folder render with front pocket, tracked uppercase label, red status dot",
+  "reproduction": "Folder front as a mask layer above items; items translateY from pocket with spring({damping: 200}), stagger 3 frames",
+  "measurements": {
+   "size_px": "folder ~370-790 px wide depending on framing",
+   "colors": [
+    "#1C1C21 body",
+    "#F8F8F5 cards",
+    "#B63045 dot"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "OBJ-THUMB-SWARM-ASSEMBLE",
+  "name": "Thumbnail swarm assembles into a data cloud",
+  "time_range": "0.00-0.40, 17.93-18.85",
+  "description": "Thousands of tiny photo tiles fly in (some from in front of the lens, large and soft) and converge into a structured 3D point cloud where every point is a real image.",
+  "sequence": [
+   "f538: first oversize tiles appear at frame edges",
+   "f541-554: frame full of tiles at mixed depth, old dots dissolve",
+   "f555-566: tiles converge into the cluster",
+   "f566: settled, slow orbit continues"
+  ],
+  "duration_s": 0.9,
+  "easing": "ease-out, expo-like settle, no overshoot",
+  "visual_requirements": "Sprite atlas of ~10k thumbnails, 3D positions (embedding coordinates), depth-of-field blur on near tiles",
+  "reproduction": "Remotion + three.js InstancedMesh: per-instance start position at random z near camera, interpolate to target with easeOutExpo and a per-instance delay 0-6 frames; blur via size-dependent opacity",
+  "measurements": {
+   "size_px": "settled tiles ~6-10 px; cloud ~560 px wide",
+   "colors": [
+    "photo content",
+    "bg #121212-#222123"
+   ],
+   "position": "cloud centre ~0.48 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "OBJ-POINT-PLUCK-CARD",
+  "name": "One data point plucked into a framed card",
+  "time_range": "4.13-4.43",
+  "description": "A single tile in a dense cloud grows ~10x and travels out to become a framed photo card that then feeds the next diagram; the cloud stays behind as context.",
+  "sequence": [
+   "f124: chosen tile brightens in place",
+   "f125-130: scales up, white frame appears",
+   "f131-133: lands at card position"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out",
+  "visual_requirements": "The same image as the tile, white 3 px frame",
+  "reproduction": "Interpolate translate + scale from tile rect to card rect with spring({damping: 200}); frame stroke opacity 0->1 over the first 4 frames",
+  "measurements": {
+   "size_px": "card ~150 px square (est.)",
+   "colors": [
+    "#FFFFFF frame"
+   ],
+   "position": "card ~0.12 W, 0.36 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_031",
+  "id": "OBJ-TAPE-X-REPAIR",
+  "name": "Tape X repair then state flip",
+  "time_range": "9.10-10.17",
+  "description": "A broken artefact (deleted mod page) shows a red zig-zag crack; two strips of white tape land diagonally to form an X over the crack (second strip on the spoken 'abandoned'), then the card's status flips from dark 'Mod Deleted' to blue '✓ Revived' and the crack disappears. Physical repair metaphor for reviving abandoned code.",
+  "sequence": [
+   "f275: crack + first strip",
+   "f299-301: second strip lands",
+   "f302-305: status bar recolours, footer whitens"
+  ],
+  "duration_s": 1.07,
+  "easing": "strips ease-out 2 f; state flip 3 f fade",
+  "visual_requirements": "tape strip PNG with torn ends and slight shadow; red crack polyline",
+  "reproduction": "Remotion: tape strips scale 1.15->1 + opacity over 2 f with rotate +-30deg; status bar colour interpolate over 3 f",
+  "measurements": {
+   "size_px": "card ~1000 px wide (est.)",
+   "colors": [
+    "crack red ~#D84040 (est.)",
+    "revived bar blue ~#2050A0 (est.)"
+   ],
+   "position": "0.30-0.39 H"
+  },
+  "basis": "measured (timing), colours estimated"
+ },
+ {
+  "video": "video_033",
+  "id": "OBJ-DETAIL-STRIP-WIPE",
+  "name": "Surface detail wipes off to show the raw state",
+  "time_range": "7.73-8.20",
+  "description": "The tread pattern on the hero tire disappears in a top-down band, leaving the smooth uncured version underneath, while camera, label and lighting hold. 'Before it was made' told by subtraction.",
+  "sequence": [
+   "f232: tread intact",
+   "f236-242: smooth band descends from the crown",
+   "f246: fully slick"
+  ],
+  "duration_s": 0.47,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "Two matched renders of the object (detailed and plain), same camera",
+  "reproduction": "Remotion: stack both renders, animate a linear-gradient mask top->bottom on the detailed layer (soft 40 px edge) over 14 frames",
+  "measurements": {
+   "size_px": "tire ~470x560 px",
+   "colors": [
+    "tire #1E1A17-ish",
+    "slick #3A2A20-ish (est.)"
+   ],
+   "position": "centre 0.37 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "OBJ-FALL-AWAY-SHRINK",
+  "name": "Top-down fall-away to target",
+  "time_range": "1.30-1.57",
+  "description": "Seen from above, the dropped object shrinks toward the ground target to a dot, accelerating, then the edit hard-cuts to the impact.",
+  "sequence": [
+   "f39: ~45% W",
+   "f42: ~10% W",
+   "f47: ~6 px dot",
+   "f48: hard cut to whiteout"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-in (scale ~ exponential decay)",
+  "visual_requirements": "aerial plate, object PNG",
+  "reproduction": "scale = interpolate(f,[0,8],[1,0.02],{easing: Easing.in(Easing.exp)})",
+  "measurements": {
+   "position": "drifts toward island centre"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "OBJ-PORTRAIT-PRINT-DROP",
+  "name": "Archival portrait print drops onto desk",
+  "time_range": "55.27-55.97",
+  "description": "A white-bordered black-and-white portrait print lands oversized and tilted, settles in ~4 frames while the background becomes a wooden desk; the name label blurs in above it.",
+  "sequence": [
+   "f1658: print enters large, ~-10 deg",
+   "f1662: settled ~-3 deg",
+   "f1678: name label blurs in"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-out, no overshoot",
+  "visual_requirements": "archival portrait, paper border, wood texture",
+  "reproduction": "spring({damping: 200}) on scale 1.4->1 and rotate -10->-3 deg, drop shadow",
+  "measurements": {
+   "position": "~0.5 W, 0.3-0.42 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_036",
+  "id": "OBJ-COMPONENT-LIFT-OUT",
+  "name": "Internal component lifts out and enlarges",
+  "time_range": "9.0-9.27, 82.57-82.83",
+  "description": "A part inside a device (RAM chip on the board, mic board inside the sphere) lifts out, rotates square to camera and scales up; its face then dissolves into a magnified interior or gains leader labels. Reverses to put it back.",
+  "sequence": [
+   "f270: chip in slot",
+   "f273: lifted, rotated ~35 deg",
+   "f276: square to camera, face dissolving",
+   "f278: magnified card settled"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "cut-out of the component with transparent bg, interior view asset",
+  "reproduction": "Remotion: spring({damping: 200}) on translate/rotate/scale from slot rect to target rect; crossfade face -> interior over last 3 frames",
+  "measurements": {
+   "size_px": "~90 px chip -> ~900 px card",
+   "position": "card centred on stage"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_038",
+  "id": "OBJ-PRINT-EJECT-DEVELOP",
+  "name": "Instant print ejects from the device and develops",
+  "time_range": "27.2-27.8",
+  "description": "To say 'it's a picture', the app card fills the phone, then a dark instant-camera print slides out of the phone's top edge and develops into the screenshot while the phone dims.",
+  "sequence": [
+   "f816-818: card fills screen",
+   "f820-826: dark print slides up out of the phone",
+   "f828-834: print develops to the screenshot, phone greys"
+  ],
+  "duration_s": 0.47,
+  "easing": "eject ease-out, develop linear (est.)",
+  "visual_requirements": "white-bordered print frame, screenshot",
+  "reproduction": "Remotion: print masked by the phone top edge, translateY with spring({damping: 30}); inner image opacity/brightness 0->1 over 7 frames.",
+  "measurements": {
+   "size_px": "print ~150x260 (est.)",
+   "colors": [
+    "#3A3F38 undeveloped (est.)",
+    "#FFFFFF border"
+   ],
+   "position": "above phone, 0.26-0.45 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_041",
+  "id": "OBJ-LID-LIFT-FADE",
+  "name": "Lid lifts toward camera and fades to reveal internals",
+  "time_range": "20.33-20.73",
+  "description": "A product's top cover separates and rises toward camera, growing slightly and losing opacity, until only the internals remain. No cut, no wipe; the object stays registered.",
+  "sequence": [
+   "f610: lid separates, a thin edge of copper shows",
+   "f614-f617: lid ~1.1x, rises ~6% H, copper spiral visible below",
+   "f618-f620: lid at ~40% then ~15% opacity",
+   "f622: lid gone, coil fully exposed"
+  ],
+  "duration_s": 0.4,
+  "easing": "ease-in on rise, linear opacity (est.)",
+  "visual_requirements": "Two registered renders: closed product and same product with cover removed; separate cover layer",
+  "reproduction": "Remotion: cover <Img> translateY(interpolate(f,[0,12],[0,-110])) scale(1->1.15) opacity(1->0 over f6-f12, Easing.in(Easing.quad)); internals layer static underneath",
+  "measurements": {
+   "size_px": "pad ~760 px wide",
+   "colors": [
+    "#F2F2F2 cover",
+    "#B2693F copper"
+   ],
+   "position": "centred x, ~0.40 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_041",
+  "id": "OBJ-EDGE-ON-TURN-IN",
+  "name": "Device rises edge-on and turns to face camera",
+  "time_range": "32.6-33.13",
+  "description": "A phone enters as a thin edge-on silhouette from below with vertical blur, holds briefly, then yaws ~90 deg to present its back flat to camera.",
+  "sequence": [
+   "f979: edge-on sliver rises with blur",
+   "f985-f989: edge-on, slight perspective",
+   "f990-f992: turning",
+   "f994: square to camera"
+  ],
+  "duration_s": 0.5,
+  "easing": "ease-out on rise and turn (est.)",
+  "visual_requirements": "3D phone render with rotateY, or image sequence",
+  "reproduction": "Remotion: rotateY(interpolate(f,[6,15],[88,0],{easing:Easing.out(Easing.cubic)})) with perspective 1200px; translateY from +60% H in first 6 f with blur",
+  "measurements": {
+   "size_px": "phone ~340 px wide face-on",
+   "colors": [
+    "#D98A55 copper body"
+   ],
+   "position": "centred, 0.27-0.70 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_043",
+  "id": "OBJ-GRIPPER-PICK-PLACE",
+  "name": "Gripper picks a part and the camera whips with it to its socket",
+  "time_range": "100.77-101.90",
+  "description": "A two-eyed gripper on a rod drops into the source grid, lifts one die, the camera trucks sideways with motion blur carrying gripper and die to an empty package socket, the die drops in, then companion parts pop in around it and a sheen finishes the product.",
+  "sequence": [
+   "f3023-3027: gripper descends",
+   "f3028-3030: whip pan right with blur",
+   "f3031-3038: die placed, second die lands",
+   "f3039-3045: memory stacks pop ~1/frame",
+   "f3053-3057: sheen"
+  ],
+  "duration_s": 1.13,
+  "easing": "ease-out drop, ease-in-out whip",
+  "visual_requirements": "Top-down renders of wafer, die, package socket and gripper on a riveted white plate",
+  "reproduction": "Remotion: world container translateX over 3 f with blur(8px) during the whip; gripper fixed to screen centre; parts spring({damping: 200}) pops with 1-frame stagger.",
+  "measurements": {
+   "position": "centre of stage band",
+   "colors": [
+    "plate #E8E8EC est.",
+    "gold frame #C8A048 est."
+   ]
+  },
+  "basis": "measured"
+ }
+]

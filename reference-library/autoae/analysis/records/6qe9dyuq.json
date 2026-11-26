@@ -1,0 +1,78 @@
+{
+  "code": "6qe9dyuq",
+  "title": "SaaS Launch Video Multimedia Grid Zoom Transition",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dense wall of portrait media tiles scrolls in columns, then one column opens a gap and a featured tile lands there with a glare sweep",
+    "purpose": "show a large content library, then spotlight one item",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "section-transition"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; full-bleed grid of portrait tiles in staggered columns; later one larger tile in a cleared column centre-left",
+    "palette_note": "deep violet ground, indigo tiles with lilac outlines, violet radial glow behind the featured tile",
+    "lighting": "glare sweep across the featured tile; violet glow in the gap",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "featured tile > wall"
+  },
+  "typography": {"present": false, "faces": "n/a (placeholder labels only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Columns of tiles scroll vertically at slightly different speeds, decelerating over several seconds. One column then clears and a larger featured tile pops into the gap, a diagonal light glint sweeps across it, and the wall settles to a slow idle.",
+    "techniques": ["grid-tile-cascade", "parallax-layers", "light-sweep", "spring-overshoot"],
+    "easing": "long decelerating scroll (flow decays over ~4 s); featured tile pops with overshoot (est.)",
+    "timing": "fast scroll 0–1.0 s decaying to ~3.6 s; column clears 3.7–4.3 s; tile pops ~4.4–4.8 s (strip peak ~4.6 s); glare ~5.2–5.4 s; hold 5.47–10.0 s (measured)",
+    "principles": "follow-through: wall decelerates slowly; staging: gap clears before the hero arrives",
+    "relationships": "adjacent columns move at offset speeds for depth"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.27, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "detected cut inside the scroll, likely a loop seam"},
+      {"t": 1.2, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "detected cut inside the scroll, near-invisible"}
+    ],
+    "rhythm": "fast-to-slow scroll, one pop, very long hold"
+  },
+  "camera_3d": {"moves": ["tilt"], "perspective": "flat 2D grid", "parallax": "column speed offsets", "lighting_materials": "glare sweep"},
+  "graphics": ["video-footage-frames", "grid-background", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "endless content wall"},
+      {"t": 4.6, "role": "reveal", "what": "featured tile spotlit"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) tile grid precomp with per-column Y position keys, one column with opacity/scale to clear, featured tile with gradient-ramp glare pass",
+    "remotion_approach": "columns as flex stacks with translateY driven by an eased progress times per-column speed; hero tile spring scale; glare as a rotated linear-gradient strip translating across with mix-blend",
+    "assets_needed": "many thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Content wall clears a lane for a featured tile",
+      "technique_tags": ["grid-tile-cascade", "spring-overshoot", "light-sweep"],
+      "t_start": 3.7, "t_end": 5.4,
+      "what": "In a full-frame wall of scrolling tiles, one column empties into a soft glow and a larger tile pops into that lane, then a glint sweeps across it.",
+      "why_it_works": "Abundance first, then focus: the empty lane is the spotlight, so the featured item needs no extra framing.",
+      "sequence": ["wall scrolls and slows", "one column fades/slides away", "violet glow fills the gap", "featured tile pops in", "glint sweeps diagonally"],
+      "timing_easing": "clear ~0.6 s; pop ~0.4 s with overshoot; glint ~0.25 s (est.)",
+      "requirements": "grid of tiles, one hero tile",
+      "suitable_for": "template/library promos, 'featured' picks",
+      "unsuitable_for": "small catalogues",
+      "variations": "lane clears horizontally; camera zooms into the hero tile",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "decent idea but monotone placeholder tiles and a very long dead hold",
+  "notable": false
+}

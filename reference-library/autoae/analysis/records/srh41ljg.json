@@ -1,0 +1,126 @@
+{
+  "code": "srh41ljg",
+  "title": "0X100x Style Social Media Follow Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cursor glides to a blue Follow button under an avatar and clicks it; the button flips to a white Following state",
+    "purpose": "follow / subscribe call-to-action sting",
+    "audience": "social followers",
+    "genre": [
+      "social-creator",
+      "ui-ux-walkthrough"
+    ],
+    "use_case": [
+      "outro-cta",
+      "social-post"
+    ],
+    "tone": [
+      "minimal-editorial",
+      "warm-friendly"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; avatar circle + button stack in the upper fifth, centred; rest black",
+    "palette_note": "black; navy avatar disc; platform-blue Follow pill switching to white Following pill; grey arrow cursor",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "button > avatar > cursor"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (system-like) small (est.)",
+    "weights_scale": "button label ~2% W; avatar placeholder bold serif",
+    "placement": "inside button",
+    "line_breaks": "single word",
+    "kinetic": [
+      "swap-replace"
+    ],
+    "readability": "medium; very small"
+  },
+  "motion": {
+    "summary": "A cursor drifts in from lower-right, settles on the button and clicks; the button dips and swaps colour and label. The cursor leaves to the left and the state holds.",
+    "techniques": [
+      "cursor-click-sim",
+      "ease-out-entrance"
+    ],
+    "easing": "cursor travel ease-out; click a quick scale dip (est.)",
+    "timing": "cursor travel 0.2–0.8 s; click ~0.9–1.1 s; label swap ~1.1 s; cursor exits 1.4–1.7 s; holds 0.7–1.2 and 1.7–3.0 s (measured from metrics)",
+    "principles": "anticipation: cursor slows before the button",
+    "relationships": "button state change is triggered by cursor contact"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one click beat then a long hold"
+  },
+  "camera_3d": {
+    "moves": [
+      "static"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "social-ui",
+    "other:cursor",
+    "logo"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "cta"
+    ],
+    "beats": [
+      {
+        "t": 1.1,
+        "role": "cta",
+        "what": "button flips to Following"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cursor PNG with position keys, button precomp with two states and a scale dip",
+    "remotion_approach": "cursor div with spring path; button with scale interpolate dip and conditional label/colour after click frame",
+    "assets_needed": "avatar image, cursor icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Simulated click flips a button state",
+      "technique_tags": [
+        "cursor-click-sim",
+        "swap-replace"
+      ],
+      "t_start": 0.2,
+      "t_end": 1.7,
+      "what": "A cursor travels to a CTA button, presses it with a small dip, and the button swaps colour and label to its active state before the cursor leaves.",
+      "why_it_works": "Showing the action done models the behaviour you want from the viewer.",
+      "sequence": [
+        "cursor enters",
+        "decelerates onto button",
+        "button scale dips ~5%",
+        "colour + label swap",
+        "cursor exits"
+      ],
+      "timing_easing": "~1.5 s total; click ~0.15 s (est.)",
+      "requirements": "button with two states, cursor",
+      "suitable_for": "follow/subscribe CTAs, app demos",
+      "unsuitable_for": "touch-first audiences (use a tap ripple instead)",
+      "variations": "finger tap with ripple; counter ticks up after click",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "functional but bare: tiny UI, placeholder avatar, no polish",
+  "notable": false
+}

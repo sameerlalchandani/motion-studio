@@ -1,0 +1,90 @@
+{
+  "code": "y1j7g4ae",
+  "title": "Trading App 1 Circular Progress Ring Animation Numeric Value Display",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.30 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dollar coin at the centre of a radial fill that sweeps to full while a money value counts up, framed by glowing planet-like arcs",
+    "purpose": "single financial stat reveal for a trading or finance app",
+    "audience": "finance, trading and money-content viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "chart-story"],
+    "tone": ["techy-futuristic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; ring centred in the top half between a glowing arc above and a larger arc below; value label rides the ring's top edge on a curve",
+    "palette_note": "black; electric blue rim glows on the arcs; light-to-mid blue gradient fill; dark grey coin with white currency glyph; white dotted outer ring",
+    "lighting": "rim-light arcs, soft gradient on the fill",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "value > ring fill > coin"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans italic-ish bold (est.)",
+    "weights_scale": "~6% W at start, shrinking with the ring to ~3% W",
+    "placement": "curved along the top of the ring",
+    "line_breaks": "one value",
+    "kinetic": ["counter-roll", "text-on-path"],
+    "readability": "high once settled"
+  },
+  "motion": {
+    "summary": "The ring starts huge and off-centre while a wedge sweeps clockwise from 12 o'clock and the value counts up quickly. The ring scales down and centres as the sweep completes, then tilts slightly into 3D and holds at the final round number before sliding out to the right.",
+    "techniques": ["other:radial-sweep-fill", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "counter and sweep decelerate together; scale-down eases out (sheet values 1,633 -> 13,061 -> 21,224 -> 40,816 -> 69,388 -> 80,000)",
+    "timing": "sweep + count 0.0–3.3 s, value lands ~3.3 s; scale-down/centre 0.3–1.7 s (flow peaks ~0.8-1.0 s); 3D tilt ~1.7–2.2 s; hold ~3.3–3.8 s; exit right 3.9–4.33 s (measured from sheet values and strip)",
+    "principles": "follow-through: the counter keeps creeping after the sweep completes",
+    "relationships": "label rides the ring's edge; ring and label scale together"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.9, "type": "push-slide", "duration": 0.4, "basis": "estimated", "note": "ring slides out right"}
+    ],
+    "rhythm": "one continuous build, short hold, quick exit"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "2D with a slight 3D tilt of the ring",
+    "parallax": "arcs stay fixed while the ring scales",
+    "lighting_materials": "glowing rims"
+  },
+  "graphics": ["progress-ring", "counter-number", "coin-badge", "pie-donut"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "sweep starts, value small"},
+      {"t": 3.3, "role": "payoff", "what": "final round value reached"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) radial wipe or pie shape with end angle linked to a slider that also drives the number, text on a circular path, 3D layer tilt",
+    "remotion_approach": "SVG path arc from 0 to angle(progress); number = round(value*progress); text on textPath along a circle; container scale + rotateX interpolate",
+    "assets_needed": "currency glyph",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Radial sweep fill locked to a counter riding the rim",
+      "technique_tags": ["counter-roll", "text-on-path", "pull-out"],
+      "t_start": 0.0, "t_end": 3.3,
+      "what": "A pie-style wedge sweeps around a central icon while the number above it counts up at the same eased rate, the number curved along the ring's top; the ring shrinks from oversized to its resting size during the sweep.",
+      "why_it_works": "Fill and digits share one progress value, so the eye reads them as the same thing growing; starting oversized adds drama.",
+      "sequence": ["ring oversized, empty", "wedge sweeps clockwise, digits climb", "ring scales down and centres", "sweep closes, number lands on a round value"],
+      "timing_easing": "~3.3 s, ease-out (sheet values)",
+      "requirements": "one value and one icon",
+      "suitable_for": "earnings, goals, completion percentages",
+      "unsuitable_for": "comparisons of several values",
+      "variations": "ring segments in different colours for categories; overshoot then settle",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean single-stat build with good glow framing; the coin icon is flat and the curved label slightly cramped",
+  "notable": false
+}

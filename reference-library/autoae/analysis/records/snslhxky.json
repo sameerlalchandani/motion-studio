@@ -1,0 +1,107 @@
+{
+  "code": "snslhxky",
+  "title": "YouTube Clip Transition with Rising View Count – Viral Growth Effect",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a video card on a 3D grid climbs from hundreds to a million views, then the camera drops to a second card stuck at a tiny count",
+    "purpose": "contrast a viral clip with a dud to set up a lesson or a punchline",
+    "audience": "creators, social-media educators",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["hook-opener", "comparison", "stat-highlight"],
+    "tone": ["dramatic-cinematic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one floating player card per scene, near centre, filling more of the frame as the camera pushes in; final card cropped by the frame",
+    "palette_note": "black void with a glowing light-grey grid fading into red haze at the bottom; slate player cards with a red progress line and white text",
+    "lighting": "red underglow, card drop shadows, depth-of-field blur on the grid",
+    "depth": "true-3d",
+    "texture": "defocused grid bokeh",
+    "hierarchy": "view count > card title > player chrome"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, UI style (est.)",
+    "weights_scale": "title semibold ~3% W at close-up; count bold ~2.5% W",
+    "placement": "inside card, lower-left, mimicking a player caption",
+    "line_breaks": "title line + count line",
+    "kinetic": ["counter-roll", "swap-replace"],
+    "readability": "medium early (small, moving), high in the close-up hold"
+  },
+  "motion": {
+    "summary": "A 3D camera swings around a floating video card as it settles, then pushes in while its view count jumps up through the magnitudes. A blurred whip down reveals a second card with a pitiful count, held in a slow handheld-like drift.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur", "continuous-loop"],
+    "easing": "camera moves ease-in-out with heavy motion blur at peaks (est.)",
+    "timing": "orbit-in 0–1.0 s; blur push 1.0–1.3 s (detected cut 1.13 s); counter steps ~1.9 / 2.3 / 3.0 s; whip down 3.3–3.6 s (detected cut 3.47 s); push to close-up 4.0–5.3 s; slow drift to 15 s (measured cut times, rest estimated)",
+    "principles": "anticipation: the card dips before the whip; follow-through: camera drift never fully stops in the hold",
+    "relationships": "the grid floor moves opposite the camera, giving strong parallax between cards and ground"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.13, "type": "blur-transition", "duration": 0.3, "basis": "measured", "note": "detector cut is a motion-blur push, not a hard cut"},
+      {"t": 3.47, "type": "whip-pan", "duration": 0.4, "basis": "measured", "note": "vertical whip down to the second card"}
+    ],
+    "rhythm": "fast escalating first 3.5 s, then a long, deadpan hold on the low number"
+  },
+  "camera_3d": {
+    "moves": ["orbit", "push-in", "tilt", "shake"],
+    "perspective": "3D camera with depth of field",
+    "parallax": "strong between cards and the grid plane",
+    "lighting_materials": "flat-shaded UI cards, emissive grid lines"
+  },
+  "graphics": ["video-footage-frames", "counter-number", "grid-background", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "comparison", "payoff"],
+    "beats": [
+      {"t": 1.9, "role": "hook", "what": "view count starts climbing"},
+      {"t": 3.0, "role": "emphasis", "what": "count hits a million"},
+      {"t": 5.0, "role": "payoff", "what": "second card shows a tiny count, held"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with an AE camera, depth of field and motion blur; source-text keys for the counter",
+    "remotion_approach": "R3F or CSS 3D: cards as planes, camera animated with spline keys; postprocessing DoF and motion blur; counter stepped through a list",
+    "assets_needed": "two clip thumbnails, player chrome",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera whip from success card to failure card",
+      "technique_tags": ["whip-pan", "trail-motion-blur", "push-in"],
+      "t_start": 3.0, "t_end": 5.3,
+      "what": "After a number peaks, the camera snaps down through blur to a second card in the same 3D space and pushes in on its low number.",
+      "why_it_works": "Same space, same card design, opposite outcome: the whip makes the contrast feel like a reveal, not a slide change.",
+      "sequence": ["card A peaks and dips slightly", "camera tilts down with heavy blur", "card B emerges", "slow push-in to a cropped close-up", "drift hold"],
+      "timing_easing": "whip ~0.4 s ease-in-out, push ~1.2 s ease-out (est.)",
+      "requirements": "two comparable cards placed in one 3D space",
+      "suitable_for": "vs comparisons, 'what most people do' hooks",
+      "unsuitable_for": "sequences of more than two states",
+      "variations": "horizontal whip; whip back to card A for the answer",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Counter escalates during a camera push",
+      "technique_tags": ["counter-roll", "push-in"],
+      "t_start": 1.0, "t_end": 3.0,
+      "what": "While the camera closes in on the card, its count jumps up in big steps until it reads a million.",
+      "why_it_works": "Physical push-in and numeric growth amplify each other.",
+      "sequence": ["count shows hundreds", "camera pushes in", "count steps to thousands", "count lands on a million as the push settles"],
+      "timing_easing": "steps ~0.5 s apart, ease-out push (est.)",
+      "requirements": "a card with a numeric field",
+      "suitable_for": "growth stats, milestones",
+      "unsuitable_for": "precise figures",
+      "variations": "smooth roll instead of steps; scale-pop on the final number",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "real 3D camera, DoF and a funny contrast beat; cards are muddy and the 10 s hold is long",
+  "notable": false
+}

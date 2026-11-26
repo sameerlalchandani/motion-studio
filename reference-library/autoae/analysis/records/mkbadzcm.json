@@ -1,0 +1,104 @@
+{
+  "code": "mkbadzcm",
+  "title": "Deadline Calendar Animation – Highlighted 31st Date",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–7.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a highlight disc hops day by day across a tilted calendar grid and lands on the last date, which turns red",
+    "purpose": "visual for a deadline, end-of-month or 'time is running out' beat",
+    "audience": "explainer and creator video viewers",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["countdown", "stat-highlight", "hook-opener"],
+    "tone": ["urgent", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; calendar grid filling frame at a slight tilt; the active date stays near centre while the grid slides",
+    "palette_note": "near-black ground with a violet edge glow; white numerals; violet disc accent; final numeral switches to red",
+    "lighting": "soft violet vignette at the left edge",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "highlighted date > neighbouring dates (blurred) > ground"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans numerals (est.)",
+    "weights_scale": "regular numerals; active numeral grows from ~5% to ~10% W with the push-in",
+    "placement": "grid; active numeral centre",
+    "line_breaks": "n/a",
+    "kinetic": ["counter-roll", "highlight-box"],
+    "readability": "high for the active date; others intentionally soft"
+  },
+  "motion": {
+    "summary": "A violet disc jumps from date to date on a calendar while the camera tracks it and slowly pushes in, with depth blur growing on the other numbers. The hops speed up toward the end, and the last date lands with its numeral flipping to red, then the shot settles with a gentle wobble.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "continuous-loop"],
+    "easing": "each hop a quick ease-in-out; camera follows smoothly with lag (est.)",
+    "timing": "hops roughly every 0.2–0.3 s from 0.1 to ~4.2 s (regular flow spikes on strip); red reveal ~4.2 s; low-amplitude drift 4.3–7.07 s (measured spike spacing, est. per-hop)",
+    "principles": "accelerating rhythm builds tension; follow-through as the camera keeps drifting after the final hop",
+    "relationships": "camera follows the disc; grid counter-moves; blur scales with distance from the disc"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "ticking, metronomic hops into a long held end state"
+  },
+  "camera_3d": {
+    "moves": ["follow", "push-in", "dutch-roll"],
+    "perspective": "tilted 2D plane with depth-of-field blur",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "disc starts at day 1"},
+      {"t": 2.4, "role": "emphasis", "what": "push-in tightens, hops continue"},
+      {"t": 4.2, "role": "payoff", "what": "last date lands and turns red"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) calendar text grid in a 3D layer with camera tracking a null on the disc; camera lens blur for DOF; disc position keyed per date",
+    "remotion_approach": "CSS grid of numerals in a rotated container; disc position from an index stepped by frame with short eases; container translate to keep the disc centred; CSS filter blur on distant cells",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Accelerating step-highlight through a grid, camera-tracked",
+      "technique_tags": ["stagger-cascade", "other:camera-follow-highlight"],
+      "t_start": 0.1, "t_end": 4.2,
+      "what": "A highlight marker jumps cell to cell through a grid while the frame tracks it and slowly pushes in. Cells far from the marker go soft.",
+      "why_it_works": "The ticking rhythm reads as time passing; tracking plus blur keeps focus on 'now' without losing the grid context.",
+      "sequence": ["marker on first cell, wide view", "regular hops, camera follows with lag", "push-in tightens, DOF increases", "marker lands on target cell"],
+      "timing_easing": "~0.2–0.3 s per hop, ~4 s total; ease-in-out per hop (est.)",
+      "requirements": "ordered grid (dates, seats, levels)",
+      "suitable_for": "deadlines, countdowns, streaks, 'day X of Y'",
+      "unsuitable_for": "non-sequential data",
+      "variations": "hops leave trailing marks; tempo matched to a beat; marker skips ahead in bursts",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Target value flips to warning colour on arrival",
+      "technique_tags": ["highlight-box"],
+      "t_start": 4.1, "t_end": 4.4,
+      "what": "When the marker reaches its final cell, only the numeral changes colour to an alarm hue while the marker stays the same.",
+      "why_it_works": "A single colour flip on the payoff carries the emotion ('this is the deadline') without extra text.",
+      "sequence": ["marker lands", "numeral recolours instantly", "slight settle wobble, long hold"],
+      "timing_easing": "colour swap within ~1–2 frames (est.)",
+      "requirements": "contrasting warning colour reserved until the end",
+      "suitable_for": "deadlines, limits, thresholds",
+      "unsuitable_for": "neutral data stories",
+      "variations": "marker itself shifts hue; numeral shakes",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "effective tension build with tracking and DOF; red-on-violet final numeral has poor contrast and the long end hold is static",
+  "notable": false
+}

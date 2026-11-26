@@ -1,0 +1,271 @@
+{
+  "video": "video_010",
+  "topic": "/full-visual promo: type 'how memory chips are made', Claude renders the explainer, showreel of outputs, $150 editor joke, video wall + usage meter, 'Comment FOLDER' CTA",
+  "sampling": "2 contact sheets at 1 fps (22 frames) + 13 frame_strip close-ups (5 at 60 fps every frame, 8 at 30 fps; 433 frames, about 11.8 s of the 21.2 s frame by frame) + measure_frame on 7 frames (f60, f240, f400, f440, f1100, f1190, f1250) + per-frame diff_stage check around all 16 candidate changes. Internals of the showcase clips are described from strips/sheets only.",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 3.2,
+      "narration": "type slash full visual how memory chips are made, and Claude",
+      "visual_concept": "Redrawn Claude mobile app (Code tab, warm near-black). The spoken prompt is typed into the composer with iOS key-preview balloons; '/' opens a slash-command palette row '/full-visual - Full-screen animated explainer'.",
+      "layout": "Full-bleed UI, no narrator. Caption band y 306-414 (centre 0.188 H). Greeting + asterisk ~0.30-0.37 H, palette row ~0.44 H, composer ~0.50-0.60 H, keyboard 0.64-0.98 H.",
+      "elements": ["claude-app-redraw", "orange-asterisk", "serif-greeting", "slash-palette-row", "composer", "ios-keyboard", "key-preview-balloon"],
+      "caption_style": "keyword-box ('slash', 'Claude')",
+      "animations": [
+        {"what": "caption 'Type'", "type": "word blur-in", "start": 0.033, "end": 0.05, "easing": "1-2 frames", "basis": "measured: f2", "notes": "white while active, drops to grey #A0A0A2 on f18 when 'slash' arrives f20"},
+        {"what": "keyword box on 'slash'", "type": "selection box build", "start": 0.4, "end": 0.5, "easing": "handles, stroke, fill", "basis": "measured: f24-f30 (30 fps sampling)", "notes": "same 2-handle box as house"},
+        {"what": "'/' typed", "type": "palette row appears + send button turns orange", "start": 0.4, "end": 0.42, "easing": "instant", "basis": "measured: f24", "notes": "palette row sits above the composer"},
+        {"what": "prompt typing", "type": "character typing with key-preview balloons", "start": 0.97, "end": 3.1, "easing": "linear, ~1 char per 2-4 frames at 60 fps", "basis": "measured: f58-f78 '/f'..'/full-vis'", "notes": "typed text runs ~0.3 s behind the caption in the opening (caption 'full' f54 vs speech 0.62)"}
+      ],
+      "transition_out": {"type": "continuous (send)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable (transients 0.60, 2.08, 2.79, 3.11 all sit on or near words; typing clicks possible but not separable)",
+      "pattern_ids": ["UI-PROMPT-TYPING", "CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 2, "start": 3.2, "end": 3.65,
+      "narration": "made this.",
+      "visual_concept": "Send: greeting and palette fade, the prompt becomes a sent bubble top-right, keyboard drops, 'Animating with /full-visual...' status appears, an inline portrait result card pixel-resolves into the AI chip explainer, then lifts and expands to full-bleed.",
+      "layout": "Sent bubble ~0.42-0.47 H right, status line ~0.49 H, result card left ~0.48 W x 0.50-0.90 H.",
+      "elements": ["sent-bubble", "orange-command-tag", "status-line", "inline-result-card", "pixel-block-placeholder"],
+      "caption_style": "keyword-box ('Claude')",
+      "animations": [
+        {"what": "send", "type": "greeting fade + bubble flight + keyboard slide down", "start": 3.2, "end": 3.5, "easing": "ease-out (est.)", "basis": "measured window: f192-f210 at 30 fps sampling", "notes": "greeting fades f192-f196; keyboard gone by ~f210"},
+        {"what": "result card", "type": "pixel-block resolve", "start": 3.37, "end": 3.55, "easing": "stepped", "basis": "measured: f202-f212 (30 fps sampling)", "notes": "dark block grid -> random white/colour blocks -> render; ~0.17 s"},
+        {"what": "card expand", "type": "lift + scale to full-bleed", "from": "inline card (0.48 W)", "start": 3.55, "end": 3.65, "easing": "ease-in-out: width 0.48, 0.52, 0.67, 0.86, 0.94, 0.99, 1.0 W", "basis": "measured: f213-f219 at 60 fps", "notes": "6 frames; card first nudges up-right, then grows; chat UI hidden behind it"}
+      ],
+      "transition_out": {"type": "card-to-fullscreen", "duration": 0.1, "basis": "measured"},
+      "sfx_guess": "unverifiable (transient 3.11 near 'Claude' 3.14; 3.62 on 'this.')",
+      "pattern_ids": ["UI-CHAT-SEND-FLIGHT", "FX-PIXEL-RESOLVE", "TRN-CARD-TO-FULLSCREEN", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 3, "start": 3.65, "end": 6.25,
+      "narration": "this. Took me like 20 minutes,",
+      "visual_concept": "Output 1, 'AI chip explainer': bright white set, a wafer in a chrome ring is diced into chips, a pick head lifts dies, defective dies go black. Proof clip with credit lower-third.",
+      "layout": "Full-bleed white. Caption 0.188 H in the dark-on-light palette. Wafer 0.30-0.70 H. Credit 'AI chip explainer / with Claude Code' at ~0.84 H.",
+      "elements": ["showcase-clip", "credit-lower-third"],
+      "caption_style": "other: light-background invert (active ~#181818, prior grey, box fill #D8E8F8, stroke #3878C8)",
+      "animations": [
+        {"what": "caption 'this.'", "type": "blur-in grey -> dark, then keyword box", "start": 3.617, "end": 3.75, "easing": "blur 2-3 frames; box handles f221, stroke f223, fill f225-f227", "basis": "measured: f217-f227 at 60 fps", "notes": "box is pale blue on white"},
+        {"what": "phrase clear", "type": "caption blank before cut", "start": 6.15, "end": 6.2, "easing": "instant", "basis": "measured: f369", "notes": "'Took me like twenty minutes.' clears 6 frames before the cut; next word 'Or' blurs in on the white clip at f373, 2 frames before the cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f374->f375, single-frame diff spike 62.7"},
+      "sfx_guess": "unverifiable (4.94, 5.36 near 'Took'/'20')",
+      "pattern_ids": ["CAP-LIGHT-BG-INVERT", "CAP-KEYWORD-SELECT-BOX", "CAP-PHRASE-CLEAR", "TXT-CREDIT-LOWER-THIRD", "TRN-SHOWREEL-HARDCUT", "AUD-CUT-ON-PHRASE"]
+    },
+    {
+      "id": 4, "start": 6.25, "end": 7.683,
+      "narration": "or this one.",
+      "visual_concept": "Output 2, 'PCA explainer': 3D point cloud of image thumbnails on dim-1/dim-2 axes, camera rotates to a PC1 view.",
+      "layout": "Dark full-bleed, cloud 0.30-0.62 H, credit bottom-left ~0.83 H.",
+      "elements": ["showcase-clip", "credit-lower-third"],
+      "caption_style": "keyword-box ('this')",
+      "animations": [
+        {"what": "caption palette switch", "type": "instant swap to white-on-dark at the cut", "start": 6.25, "end": 6.25, "easing": "instant", "basis": "measured: f375", "notes": "'Or' was grey/dark on f373-f374, white from f375"},
+        {"what": "credit lower-third", "type": "two-line blur-in, staggered", "start": 6.317, "end": 6.4, "easing": "title f379-f381, byline f382-f384", "basis": "measured: 60 fps", "notes": "starts 4 frames after the cut; ~3-frame stagger between lines"},
+        {"what": "caption blank in pause", "type": "no caption", "start": 6.9, "end": 7.68, "easing": "n/a", "basis": "measured: f456-f460 empty (sheet est. for start)", "notes": "0.92 s VO pause lets the output play alone"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f460->f461, spike 98.1"},
+      "sfx_guess": "unverifiable (6.41 on 'this')",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "TXT-CREDIT-LOWER-THIRD", "CAP-WORD-BLUR-IN", "AUD-SILENT-BEAT-REVEAL"]
+    },
+    {
+      "id": 5, "start": 7.683, "end": 8.733,
+      "narration": "Claude can now make",
+      "visual_concept": "Output 3: macro of a red 'Claude'-style crown cap popping off a cola bottle, foam erupts; then a wide of the bottle with the cap spinning away.",
+      "layout": "Full-bleed, no credit label. Caption 0.188 H sits over foam with a soft dark scrim band.",
+      "elements": ["showcase-clip", "caption-scrim"],
+      "caption_style": "standard (with scrim on bright foam)",
+      "animations": [
+        {"what": "caption 'Claude'", "type": "blur-in", "start": 7.733, "end": 7.767, "easing": "2 frames", "basis": "measured: f464-f466", "notes": "speech 7.70; dark band visible behind it once foam fills the top (f476+)"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f523/f525 sampled, single-frame spike 69.1 at 8.733"},
+      "sfx_guess": "candidate pop/fizz 8.10 (strength 1.40, 0.08 s after 'can' 8.02); others on words",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "CAP-SCRIM-BAND", "CAP-WORD-BLUR-IN"]
+    },
+    {
+      "id": 6, "start": 8.733, "end": 9.8,
+      "narration": "all of that for you.",
+      "visual_concept": "Output 4: a hugging-face emoji sitting in a bed of red beads cracks, flashes gold and shatters toward camera.",
+      "layout": "Full-bleed, emoji 0.33-0.62 H.",
+      "elements": ["showcase-clip"],
+      "caption_style": "keyword-box ('all')",
+      "animations": [
+        {"what": "keyword box on 'all'", "type": "selection box build", "start": 8.75, "end": 8.9, "easing": "handles then stroke/fill", "basis": "measured: f525-f535 (30 fps sampling)", "notes": "box holds while 'of that' are added"},
+        {"what": "phrase reset", "type": "phrase clear then 'for'", "start": 9.217, "end": 9.3, "easing": "instant", "basis": "measured: f553 blank, f557 'for'", "notes": "next phrase 'You' arrives f587, 2 frames before the cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f587/f589, spike 96.7"},
+      "sfx_guess": "unverifiable (8.27-8.72 cluster all on words)",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "CAP-KEYWORD-SELECT-BOX", "CAP-PHRASE-CLEAR", "AUD-CUT-ON-PHRASE"]
+    },
+    {
+      "id": 7, "start": 9.8, "end": 11.033,
+      "narration": "You don't even need an editor.",
+      "visual_concept": "Output 5: white AirPod over a black body with gold particle swirls; orange stripes wipe across it. The orange '/full-visual' command chip with pixel mascot pops in as an overlay.",
+      "layout": "Earbud 0.30-0.55 H; chip centred at ~0.62 H (~0.40 W wide).",
+      "elements": ["showcase-clip", "command-chip-mascot"],
+      "caption_style": "keyword-box ('editor.')",
+      "animations": [
+        {"what": "/full-visual chip", "type": "scale pop with overshoot", "start": 10.25, "end": 10.6, "easing": "from ~0.35x with fade, peaks ~1.08-1.1x at f625-f628, settles ~f636", "basis": "measured timing f615-f636 at 60 fps; overshoot est.", "notes": "lands just before 'editor' 10.50; mascot sprite swaps poses while it sits (f631, f640)"},
+        {"what": "chip exit", "type": "shrink + fade", "start": 10.967, "end": 11.017, "easing": "~3-4 frames", "basis": "measured: f658-f661", "notes": "gone 1 frame before the cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f661->f662, spike 54.4"},
+      "sfx_guess": "none detected",
+      "pattern_ids": ["UI-COMMAND-CHIP", "TRN-SHOWREEL-HARDCUT", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 8, "start": 11.033, "end": 11.65,
+      "narration": "When I asked an editor",
+      "visual_concept": "Output 6: dark PCB with a chip; a bundle of glowing fibres streams in from top-right. Outgoing WhatsApp-dark bubble 'Can you match my editing style?' pops in.",
+      "layout": "Bubble left-centre at ~0.62-0.68 H (in stage, below content).",
+      "elements": ["showcase-clip", "chat-bubble-outgoing"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "outgoing bubble", "type": "scale up from tail corner, rising", "start": 11.067, "end": 11.2, "easing": "ease-out, no overshoot (est.)", "basis": "measured: f664-f672 at 60 fps", "notes": "starts 2 frames after the cut, ~8 frames; text readable from f668"}
+      ],
+      "transition_out": {"type": "hard cut (bubble persists)", "duration": 0.0, "basis": "measured: f699->f700, spike 63.0"},
+      "sfx_guess": "unverifiable (11.62 on 'editor')",
+      "pattern_ids": ["UI-CHAT-THREAD-STACK", "TRN-SHOWREEL-HARDCUT"]
+    },
+    {
+      "id": 9, "start": 11.65, "end": 12.517,
+      "narration": "to match my",
+      "visual_concept": "Output 7: macro of a dark keyboard with gold-tinted keys (g, h, space), slow drift.",
+      "layout": "Bubble unchanged at ~0.65 H.",
+      "elements": ["showcase-clip", "chat-bubble-outgoing"],
+      "caption_style": "keyword-box ('editor' carried over, then standard)",
+      "animations": [
+        {"what": "phrase clear", "type": "1-2 blank frames then 'to'", "start": 11.833, "end": 11.9, "easing": "instant", "basis": "measured: f710-f714", "notes": ""}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f750->f751, spike 60.2"},
+      "sfx_guess": "none detected",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "UI-CHAT-THREAD-STACK", "CAP-PHRASE-CLEAR"]
+    },
+    {
+      "id": 10, "start": 12.517, "end": 13.283,
+      "narration": "editing style,",
+      "visual_concept": "Output 8: glowing gold memory-module bar between copper heat-pipe arcs.",
+      "layout": "Module band 0.38-0.52 H, bubble ~0.65 H.",
+      "elements": ["showcase-clip", "chat-bubble-outgoing"],
+      "caption_style": "keyword-box ('style,')",
+      "animations": [
+        {"what": "keyword box 'style,'", "type": "selection box build", "start": 12.85, "end": 13.0, "easing": "handles, stroke, fill", "basis": "measured: f771-f779 (30 fps sampling)", "notes": ""}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f796->f797, spike 60.3"},
+      "sfx_guess": "unverifiable (12.87 on 'style')",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 11, "start": 13.283, "end": 16.55,
+      "narration": "he quoted me $150 per video.",
+      "visual_concept": "Output 9: extreme macro of a green human eye with lashes and veins, slow push. Incoming reply 'Yeah bro, I can do it for $150 a video if you want.' pushes the stack up; in the 0.42 s pause the silent punchline 'Nah, I'm good.' pops below.",
+      "layout": "Stack 0.55-0.75 H, left-aligned; caption 0.188 H.",
+      "elements": ["showcase-clip", "chat-bubble-outgoing", "chat-bubble-incoming", "chat-bubble-reply"],
+      "caption_style": "keyword-box ('quoted', 'dollars.', 'video.'); number spelled out 'a hundred and fifty dollars'",
+      "animations": [
+        {"what": "incoming bubble", "type": "scale from tail + push stack up", "start": 13.317, "end": 13.417, "easing": "ease-out (est.)", "basis": "measured: f799-f805", "notes": "stack lifts ~200 px (est. from tiles)"},
+        {"what": "'Nah, I'm good.' bubble", "type": "scale from tail + push stack up", "start": 16.35, "end": 16.45, "easing": "ease-out (est.)", "basis": "measured: f983-f987 (30 fps sampling)", "notes": "lands in the VO pause 16.18-16.60, no caption word for it"}
+      ],
+      "transition_out": {"type": "hard cut (only newest bubble survives)", "duration": 0.0, "basis": "measured: f992->f993, spike 66.5"},
+      "sfx_guess": "unverifiable (16.60 on 'With')",
+      "pattern_ids": ["UI-CHAT-THREAD-STACK", "AUD-SILENT-BEAT-REVEAL", "CAP-KEYWORD-SELECT-BOX", "TRN-SHOWREEL-HARDCUT"]
+    },
+    {
+      "id": 12, "start": 16.55, "end": 17.267,
+      "narration": "With this,",
+      "visual_concept": "Output 10: gold machined valve with a red indicator lens and a chrome dial. Only the 'Nah, I'm good.' bubble remains.",
+      "layout": "Valve fills 0.26-0.72 H; bubble ~0.66 H.",
+      "elements": ["showcase-clip", "chat-bubble-reply"],
+      "caption_style": "keyword-box ('this,')",
+      "animations": [
+        {"what": "caption 'With'", "type": "blur-in before the cut", "start": 16.517, "end": 16.55, "easing": "grey blur f991, white f993", "basis": "measured", "notes": "caption leads the cut by 2 frames"}
+      ],
+      "transition_out": {"type": "hard cut to 2x2 wall", "duration": 0.0, "basis": "measured: f1036->f1037, spike 58.5"},
+      "sfx_guess": "candidate 16.74 (weak, 0.04 s after 'this' 16.70) - effectively unverifiable",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "UI-CHAT-THREAD-STACK", "AUD-CUT-ON-PHRASE"]
+    },
+    {
+      "id": 13, "start": 17.267, "end": 19.033,
+      "narration": "you make as many as your Claude plan allows.",
+      "visual_concept": "Abundance: frame hard-steps 1 -> 2x2 -> 3x3 -> 4x4 wall of playing outputs on 'make', 'many', 'your'. A redrawn Claude 'Your usage' panel blurs in and both meters count up (session 0->25%, week 0->47%).",
+      "layout": "Wall full-bleed. Usage panel ~0.11-0.90 W x ~0.33-0.64 H. 'Nah, I'm good.' bubble survives the 2x2 step, gone at 3x3.",
+      "elements": ["video-wall", "usage-panel-redraw", "progress-bar", "live-percent-counter"],
+      "caption_style": "keyword-box ('Claude', 'allows.')",
+      "animations": [
+        {"what": "wall subdivide", "type": "hard grid steps", "start": 17.267, "end": 17.95, "easing": "instant", "basis": "measured: 17.267 (2x2), 17.617 (3x3), 17.95 (4x4), single-frame spikes 58.5/56.6/50.7", "notes": "speech: make 17.28, many 17.54, your 17.96"},
+        {"what": "usage panel enter", "type": "blur + scale up", "start": 17.85, "end": 17.97, "easing": "ease-out (est.)", "basis": "measured: f1071-f1078 (30 fps sampling)", "notes": ""},
+        {"what": "'This week' counter + bar", "type": "count up 0 -> 47%", "start": 17.967, "end": 18.5, "easing": "ease-in-out: 0,2,7,13,19,25,30,34,37,40,42,44,45,46,46,47 every 2 frames", "basis": "measured: f1080-f1110", "notes": "session meter ends 25%; final values held to the cut"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f1140->f1142 sampled, spike 36.8 at 19.033"},
+      "sfx_guess": "unverifiable (17.28, 17.62 on grid steps and words)",
+      "pattern_ids": ["DIA-VIDEO-WALL-SUBDIVIDE", "UI-REDRAWN-INTERFACE", "TXT-LIVE-COUNTER", "DIA-BAR-COUNT", "AUD-CUT-ON-PHRASE"]
+    },
+    {
+      "id": 14, "start": 19.033, "end": 21.22,
+      "narration": "Just comment folder, and I'll send you the link.",
+      "visual_concept": "CTA end card on #1B1B16: orange asterisk, 'Comment', orange '“FOLDER”', subline 'and I'll send you the link', two pixel-resolving portrait thumbnails of other outputs.",
+      "layout": "Asterisk y 240-359, 'Comment' 412-480, FOLDER 518-661, subline 703-785; thumbnails 390 px wide each (x 130-520, 558-948), y ~840-1500; caption relocated to centre 0.830 H.",
+      "elements": ["end-card", "orange-asterisk", "cta-keyword", "thumbnail-cards"],
+      "caption_style": "keyword-box ('folder', 'link.'), relocated to 0.83 H",
+      "animations": [
+        {"what": "asterisk + 'Comment'", "type": "blur/fade in", "start": 19.033, "end": 19.133, "easing": "~6 frames", "basis": "measured: f1142-f1148 (30 fps sampling)", "notes": "leads spoken 'comment' 19.28 by 0.25 s"},
+        {"what": "thumbnails", "type": "pixel-block resolve, left before right", "start": 19.067, "end": 19.3, "easing": "stepped", "basis": "measured: f1144-f1158", "notes": "right card lags ~2-4 frames"},
+        {"what": "'FOLDER'", "type": "blur-in", "start": 19.6, "end": 19.7, "easing": "~6 frames", "basis": "measured: f1176-f1182", "notes": "speech 'folder' 19.56"},
+        {"what": "subline", "type": "blur-in", "start": 20.067, "end": 20.133, "easing": "~4 frames", "basis": "measured: f1204-f1208", "notes": "speech 'and' 20.14"}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable (19.14 strength 1.46 sits 0.04 s before 'Just' 19.18)",
+      "pattern_ids": ["TXT-CTA-KEYWORD-ENDCARD", "CAP-LOWER-RELOCATE", "FX-PIXEL-RESOLVE", "CAP-KEYWORD-SELECT-BOX"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "TRN-CARD-TO-FULLSCREEN", "name": "Inline result card expands to full-bleed", "time_range": "3.55-3.65",
+      "description": "The inline portrait result card nudges up-right, then scales to fill the frame, covering the chat UI.",
+      "sequence": ["f213: card 0.48 W inline", "f214: 0.52 W, lifted", "f215: 0.67 W", "f216: 0.86 W", "f217: 0.94 W", "f218: 0.99 W", "f219: full-bleed"],
+      "duration_s": 0.1, "easing": "ease-in-out (measured width increments .04/.15/.19/.08/.05/.01)",
+      "visual_requirements": "result clip rendered at full res, rounded card mask",
+      "reproduction": "Remotion: interpolate(frame,[0,6],[0,1],{easing: Easing.inOut(Easing.cubic)}) driving left/top/width/height from card rect to frame rect; border-radius to 0",
+      "measurements": {"size_px": "520 -> 1080 W", "position": "card starts x 0.02-0.50 W, y 0.50-0.90 H"},
+      "basis": "measured", "status": "reused (first seen video_007); video_007 called it ease-in over 4 frames, video_009 ease-in-out 4 frames; here 6 frames ease-in-out"
+    },
+    {
+      "id": "UI-COMMAND-CHIP", "name": "Command chip pops with overshoot", "time_range": "10.25-11.02",
+      "description": "Orange '/full-visual' pill with pixel mascot on a dark pill, overlayed on a showcase clip, popped on 'need an' and removed just before the cut.",
+      "sequence": ["f615: ~0.35x faint", "f625-f628: ~1.08-1.1x peak", "f636: settled 1.0x", "f658-f661: shrink + fade out", "f662: cut"],
+      "duration_s": 0.35, "easing": "back-out, ~8-10% overshoot (est.)",
+      "visual_requirements": "pill #181818-ish, orange #D87858 text and 8-bit mascot sprite (2-3 pose frames)",
+      "reproduction": "Remotion: spring({damping: 12, stiffness: 180}) on scale from 0.35, opacity 0->1 over 4 frames; sprite frame index = floor(frame/9)%2",
+      "measurements": {"position": "centre ~0.50 W, 0.62 H", "size_px": "~430 px wide (est.)"},
+      "basis": "measured timing, estimated overshoot", "status": "reused (first seen video_007)"
+    },
+    {
+      "id": "TXT-LIVE-COUNTER", "name": "Usage meter count-up", "time_range": "17.97-18.50",
+      "description": "Redrawn Claude usage panel; 'This week' percent and its bar count 0 -> 47% while 'Current session' counts 0 -> 25%.",
+      "sequence": ["f1080: 0%", "f1086: 13%", "f1092: 30%", "f1098: 40%", "f1104: 45%", "f1110: 47% held"],
+      "duration_s": 0.5, "easing": "ease-in-out (increments rise 2->6 then decay to 1 per 2 frames)",
+      "visual_requirements": "dark #1E1E1E-ish card, blue #3878C8-ish bar, white bold %",
+      "reproduction": "Remotion: Math.round(interpolate(frame,[0,30],[0,47],{easing: Easing.inOut(Easing.quad)})), bar width bound to the same value",
+      "measurements": {"position": "panel ~0.11-0.90 W, 0.33-0.64 H (est.)"},
+      "basis": "measured", "status": "reused (first seen video_001); video_007 read the same meter as near-linear"
+    },
+    {
+      "id": "TXT-CREDIT-LOWER-THIRD", "name": "Credit lower-third rebuilt after each cut", "time_range": "6.32-6.40",
+      "description": "Two-line credit, bold sans title ('PCA explainer') over italic serif 'with Claude Code', blurs in after the cut with the byline staggered.",
+      "sequence": ["f375: cut, no credit", "f379-f381: title blurs in", "f382-f384: byline blurs in"],
+      "duration_s": 0.15, "easing": "blur-in, ~3-frame stagger",
+      "visual_requirements": "Inter/Figtree bold ~26 px + italic serif ~24 px (est.), white on dark / near-black on white",
+      "reproduction": "Remotion: per-line opacity + filter blur(8px->0) over 3 frames, line 2 delayed 3 frames, sequence offset 4 frames after cut",
+      "measurements": {"position": "bottom-left ~0.05 W, 0.83 H on dark clips; centred 0.84 H on the white chip clip"},
+      "basis": "measured", "status": "reused (first seen video_008); same as TXT-CREDIT-LABEL (video_009)"
+    },
+    {
+      "id": "AUD-CUT-ON-PHRASE", "name": "Picture cut on the phrase's first word, caption 1-2 frames early", "time_range": "6.25, 9.80, 16.55, 17.27-17.95",
+      "description": "Showreel cuts land on the onset of a phrase-initial word (or, You, With, make/many/your) within about +/-0.1 s. The new caption word starts blurring in 1-2 frames (60 fps) before the picture cut, so text leads image.",
+      "sequence": ["6.217 'Or' blurs in on the old clip", "6.250 cut", "9.783 'You'", "9.800 cut", "16.517 'With'", "16.550 cut"],
+      "duration_s": 0.033, "easing": "n/a",
+      "visual_requirements": "word-timed transcript; clip list",
+      "reproduction": "Remotion: place each <Sequence> boundary at wordStart(phraseFirstWord) and start the caption word 2 frames earlier",
+      "measurements": {"offsets_s": "cut - word onset: 6.25/6.26, 7.683/7.70, 9.80/9.80, 11.033/11.10, 16.55/16.60, 17.267/17.28, 17.95/17.96"},
+      "basis": "measured", "status": "NEW in patterns_seen.txt (ID first proposed in video_009 analysis but never appended)"
+    }
+  ]
+}

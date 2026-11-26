@@ -1,0 +1,107 @@
+{
+  "code": "azim48qo",
+  "title": "Agent Launch Video Modern Brand Intro Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a short word whose 'o' is an orange gradient orb; the camera dives into the orb to a warm fluid gradient where a sentence carries an inline input chip that expands, then cuts to a product web UI",
+    "purpose": "brand intro for an AI product that leads into the app",
+    "audience": "AI product users, founders",
+    "genre": ["logo-brand-ident", "saas-software-demo", "kinetic-typography"],
+    "use_case": ["intro", "logo-reveal", "app-demo"],
+    "tone": ["warm-friendly", "minimal-editorial", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; centred word; then centred single-line sentence on a full-bleed gradient; then a centred browser-style card on a soft blurred background",
+    "palette_note": "white ground, black wordmark, tangerine-to-peach gradient orb; inside, swirling orange/peach/lilac fluid gradient; white chip with black button; final soft cream with orange bokeh",
+    "lighting": "gradient light baked into the fluid backdrop",
+    "depth": "layered-2.5d",
+    "texture": "fluid gradient mesh",
+    "hierarchy": "word/orb > sentence with chip > product UI"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), medium for the opener, light for sentences (est.)",
+    "weights_scale": "opener ~9% W medium; sentence ~2% W light",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["word-by-word", "blur-in", "typewriter"],
+    "readability": "opener high; sentences medium (small)"
+  },
+  "motion": {
+    "summary": "The camera pushes into the orange orb that replaces a letter, the other letters blurring past, until the orb's gradient fills the frame and starts to flow. A sentence fades in word by word with an inline input chip in its middle; the chip types and then grows into a text card before a cut to the product UI.",
+    "techniques": ["mask-reveal", "trail-motion-blur", "shape-morph", "liquid-blob"],
+    "easing": "accelerating ease-in on the push, settling as the gradient fills (est.)",
+    "timing": "word hold 0.1–0.8 s; push into orb 0.8–1.5 s (flow peak ~1.3 s); sentence 1 1.5–2.2 s, hold 1.63–2.5 s (measured); chip sentence 2.6 s; chip typing 3.0–3.8 s, hold 3.07–3.77 s (measured); chip expands ~3.9–4.2 s; cut 4.37 s (measured); UI settle 4.4–5.0 s; hold 4.97–5.7 s (measured)",
+    "principles": "continuity: the orb is the portal into the next space; secondary motion in the ever-flowing gradient",
+    "relationships": "letters fly outward past the camera as the orb grows"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 0.8, "type": "zoom-through", "duration": 0.7, "basis": "estimated", "note": "dive into the letter-orb"},
+      {"t": 4.37, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "to product UI"}
+    ],
+    "rhythm": "quick logo dive, calm sentence beats, cut to product"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "2D with a scale-based zoom-through",
+    "parallax": "letters vs orb during the dive",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "gradient-blob", "search-bar", "browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "reveal"],
+    "beats": [
+      {"t": 0.3, "role": "hook", "what": "word with orb letter"},
+      {"t": 2.6, "role": "setup", "what": "sentence with inline input"},
+      {"t": 4.5, "role": "reveal", "what": "product UI"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) scale keyframe on the whole word with the anchor on the orb, directional blur, fractal/gradient-mesh backdrop, shape-layer chip with size keyframes",
+    "remotion_approach": "scale transform with transform-origin on the orb letter (exponential interpolate), CSS blur; animated mesh gradient via shader or layered radial gradients; chip div width/height spring",
+    "assets_needed": "product UI screenshot",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Dive through a letter-orb into its colour world",
+      "technique_tags": ["zoom-through", "mask-reveal"],
+      "t_start": 0.8, "t_end": 1.5,
+      "what": "One letter of a word is replaced by a gradient orb; the camera scales into it until the orb's gradient becomes the full-frame background of the next scene.",
+      "why_it_works": "The brand colour becomes a place; the transition is motivated by the logo itself.",
+      "sequence": ["word holds with orb letter", "scale accelerates toward the orb", "other letters blur past the edges", "orb gradient fills frame and begins to flow"],
+      "timing_easing": "~0.7 s, exponential ease-in (est.)",
+      "requirements": "a round element inside the wordmark",
+      "suitable_for": "brand intros, app launches",
+      "unsuitable_for": "marks with no enclosed or round shape",
+      "variations": "dive into a counter of a letter; reverse at the end to pull out",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Inline input chip inside a sentence expands",
+      "technique_tags": ["shape-morph", "typewriter"],
+      "t_start": 2.6, "t_end": 4.2,
+      "what": "A sentence reads 'Doing [input] something' with a small live input chip in the gap; text types into the chip and it grows into a full card while the words either side hold.",
+      "why_it_works": "Merges copy and product in one line: the sentence literally contains the interface.",
+      "sequence": ["sentence fades in with an empty chip", "chip types a prompt", "chip widens and grows taller", "full card shown mid-sentence"],
+      "timing_easing": "~0.8 s typing, ~0.4 s expand, ease-out (est.)",
+      "requirements": "short sentence, chip component",
+      "suitable_for": "AI tools, search, form-based products",
+      "unsuitable_for": "products without an input",
+      "variations": "chip contains an image or a toggle; chip expands into the full app",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "warm fluid palette, a logo-motivated dive and a clever inline UI chip; the product-UI end is plain",
+  "notable": true
+}

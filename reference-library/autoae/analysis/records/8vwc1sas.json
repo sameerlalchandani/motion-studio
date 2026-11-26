@@ -1,0 +1,88 @@
+{
+  "code": "8vwc1sas",
+  "title": "3D Flip Camera Transition",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a small website screen grows out of the dark in 3D, then flips to reveal a second page that settles almost flat",
+    "purpose": "move from a landing page to an inner page in a product demo",
+    "audience": "SaaS and creator-tool audiences",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "section-transition"],
+    "tone": ["corporate-clean", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "screen plane centred, grows from ~10% W to ~90% W; second page fills most of the frame",
+    "palette_note": "near-black ground; sample pages are white UIs with violet accents and a grid of dark thumbnails",
+    "lighting": "soft shadow under the plane",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "the active screen plane"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none added",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "screens readable at rest"
+  },
+  "motion": {
+    "summary": "A tiny screen springs out of the centre to near full size at a slight tilt and straightens. It then flips away in a fast 3D turn and a second page swings in from the opposite tilt, easing to almost flat with a slow drift.",
+    "techniques": ["scale-burst", "card-flip", "trail-motion-blur"],
+    "easing": "fast ease-out on the grow; flip snappy with blur; slow settle (est.)",
+    "timing": "grow 0.1–0.4 s; straighten to ~1.2 s; flip ~1.5–1.8 s (cut detected 1.67 s); second page swings ~2.4–3.2 s; hold/drift 4.17–6.0 s (measured holds and cut, rest est.)",
+    "principles": "follow-through: second page keeps easing toward flat after the flip",
+    "relationships": "one plane leaves on the same rotation axis the next one arrives on"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 1.67, "type": "rotate-3d-cube", "duration": 0.3, "basis": "mixed", "note": "3D flip swaps the screen; detector marks it as a cut"}],
+    "rhythm": "pop, hold, flip, settle"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "orbit"],
+    "perspective": "perspective 3D",
+    "parallax": "none",
+    "lighting_materials": "flat screen textures"
+  },
+  "graphics": ["browser-window", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.37, "role": "setup", "what": "landing page appears"},
+      {"t": 2.77, "role": "reveal", "what": "inner gallery page lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D screenshot layers with scale and Y rotation keys; second layer starts at the end of the first's rotation",
+    "remotion_approach": "two divs in a perspective container; rotateY 0→90° on A, then −90°→~5° on B with spring; motion blur via a short blur filter during the flip",
+    "assets_needed": "two UI captures",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Edge-on flip swaps one screen for the next",
+      "technique_tags": ["card-flip", "rotate-3d-cube"],
+      "t_start": 1.5, "t_end": 3.2,
+      "what": "The first screen rotates until it is edge-on and vanishes; the next screen continues the same rotation from edge-on into view and eases to nearly flat.",
+      "why_it_works": "The shared axis makes two separate screens read as one continuous turn, like turning to another page.",
+      "sequence": ["screen A rotates to 90°", "swap at edge-on", "screen B continues rotation into view", "B eases to a slight residual tilt"],
+      "timing_easing": "~0.3 s fast flip, ~0.8 s settle (est.)",
+      "requirements": "two screens of the same ratio",
+      "suitable_for": "page-to-page product demos, before/after UI",
+      "unsuitable_for": "screens with different ratios",
+      "variations": "vertical flip; cube turn with both faces visible",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tidy and useful for demos; plain execution without lighting or depth cues",
+  "notable": false
+}

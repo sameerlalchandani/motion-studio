@@ -1,0 +1,470 @@
+{
+  "video": "video_019",
+  "topic": "System-design breakdown of GitHub: one push followed through front door, storage (Spokes), app (Kafka) and Actions, then why it keeps going down",
+  "sampling": "7 contact sheets at 1 fps (126 frames) + 12 frame_strip close-ups at 30 fps (480 frames, 16 s frame by frame: 0.0-1.3, 2.0-3.3, 4.0-5.3 caption, 12.8-14.1, 18.1-19.4, 30.8-32.1, 42.6-43.9, 86.7-88.0, 93.9-95.2, 103.6-104.9, 116.8-118.1, 121.1-122.4) + measure_frame on 12 frames. Shots 3-5, 8, 12-19, 22 internals come from the sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 2.13,
+      "narration": "Let's design GitHub. GitHub stores a",
+      "visual_concept": "Hero 3D GitHub logo puck (chrome disc, black Octocat) on near-black; it expands vertically into an exploded stack of glass layers, each layer a subsystem labelled on a leader line (load balancers, babeld, Spokes 5 copies, Ruby on Rails, Kafka, MySQL, Actions). The whole video is a tour of this stack.",
+      "layout": "No narrator 0-3.1 s. Stack centred, 0.22-0.62 H; GitHub wordmark under it at ~0.62 H; band of green contribution-graph squares crosses the frame behind the puck at ~0.38 H.",
+      "elements": ["3d-logo-puck", "exploded-layer-stack", "leader-labels-mono", "contribution-square-band", "wordmark", "shockwave-ring"],
+      "caption_style": "keyword-box (dark theme) on 'GitHub.'",
+      "animations": [
+        {"what": "puck rotates from tilted 3/4 to top-down 3/4", "type": "3D rotate-in, already at speed", "from": "tilted", "start": 0.0, "end": 0.1, "easing": "ease-out", "basis": "measured: frames 0-3", "notes": "events burst 0.03-0.83 peaks on f1"},
+        {"what": "shockwave ring", "type": "thin elliptical ring expands from puck past the frame edge", "from": "puck rim", "start": 0.067, "end": 0.367, "easing": "ease-out (est.)", "basis": "measured: frames 2-11", "notes": "perspective ellipse matches the puck plane"},
+        {"what": "stack explodes", "type": "vertical layer separation, layers become translucent glass discs", "from": "single puck", "start": 0.5, "end": 0.633, "easing": "ease-out (est.)", "basis": "measured: frames 15-19", "notes": "GitHub wordmark blurs in on f15"},
+        {"what": "layer labels", "type": "leader line + mono label blur-in, alternating left/right", "from": "layer edge", "start": 0.633, "end": 0.967, "easing": "2-frame stagger", "basis": "measured: frames 19-29", "notes": "labels carry tiny brand icons (Rails, Azure-like A)"}
+      ],
+      "transition_out": {"type": "theme flip dark->light via grey cross-fade while stack morphs into a repo card", "duration": 0.13, "basis": "measured: frames 64-67"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-EXPLODED-LAYERS", "TXT-LEADER-CALLOUT", "CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "OBJ-STAGGER-POP"]
+    },
+    {
+      "id": 2, "start": 2.13, "end": 3.17,
+      "narration": "billion repositories",
+      "visual_concept": "Light theme. Stack collapses into a white GitHub repo-list card (torvalds/linux, kestrelferry/booking-api, rust-lang/rust) headed by a mono counter that drum-rolls to 1,000,000,000.",
+      "layout": "Card 0.33-0.62 H, centred, ~70% W. Wordmark stays below. Chapter rail draws in at ~0.29 H at 3.07 s while the narrator rises into the bottom zone.",
+      "elements": ["repo-list-card", "mono-counter", "chapter-rail"],
+      "caption_style": "other: CAP-LIGHT-BG-INVERT (active near-black bold, prior grey, pale-blue keyword box)",
+      "animations": [
+        {"what": "counter", "type": "per-digit drum roll with vertical blur, digits land left to right", "from": "random digits", "start": 2.2, "end": 2.533, "easing": "ease-out per digit", "basis": "measured: frames 66-76", "notes": "card rows un-blur over the same frames"},
+        {"what": "chapter rail", "type": "fade/draw-in from left", "from": "left", "start": 3.067, "end": 3.233, "easing": "est. ease-out", "basis": "measured: frames 92-97", "notes": "rail persists to the end of the video"}
+      ],
+      "transition_out": {"type": "in-place swap: counter re-rolls to the next number, card swaps beneath", "duration": 0.2, "basis": "measured: frames 96-99"},
+      "sfx_guess": "candidate tick at 3.61 (transient 1.63, >=0.1 s from word starts)",
+      "pattern_ids": ["OBJ-DIGIT-DRUM-ROLL", "UI-REDRAWN-INTERFACE", "CAP-LIGHT-BG-INVERT", "UI-CHAPTER-RAIL-STAT"]
+    },
+    {
+      "id": 3, "start": 3.17, "end": 5.2,
+      "narration": "for 225 million developers,",
+      "visual_concept": "Counter rolls to 225,000,000; a developer profile card with contribution heatmap (Ines Okafor, the protagonist whose push we follow) then a dense mosaic of ~200 avatar faces = 'developers'.",
+      "layout": "Counter at ~0.37 H, card/mosaic 0.4-0.62 H.",
+      "elements": ["mono-counter", "profile-card", "contribution-heatmap", "avatar-mosaic"],
+      "caption_style": "other: CAP-LIGHT-BG-INVERT with keyword box on '225'",
+      "animations": [
+        {"what": "counter re-roll", "type": "drum roll", "from": "1,000,000,000", "start": 3.2, "end": 3.6, "easing": "ease-out", "basis": "estimated (sheet + burst 3.17-3.93)", "notes": ""},
+        {"what": "caption 'million'", "type": "1-frame blur-in", "from": "-", "start": 4.267, "end": 4.3, "easing": "-", "basis": "measured: frame 128", "notes": "phrase clears f154 (fade), f155-156 blank"}
+      ],
+      "transition_out": {"type": "in-place swap", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-DIGIT-DRUM-ROLL", "CAP-WORD-BLUR-IN", "CAP-PHRASE-CLEAR", "CAP-LIGHT-BG-INVERT"]
+    },
+    {
+      "id": 4, "start": 5.2, "end": 7.97,
+      "narration": "and runs 124 million actions jobs a day.",
+      "visual_concept": "Counter ticks 124,000,842 (live) then 124,000,000 with an Actions icon; a single job-run card multiplies into a grid of 12 Actions run cards.",
+      "layout": "Counter ~0.35 H, grid 0.4-0.6 H.",
+      "elements": ["mono-counter", "actions-icon", "job-run-card", "card-grid"],
+      "caption_style": "keyword-box on 'Actions'",
+      "animations": [
+        {"what": "single card -> card grid", "type": "replicate into grid", "from": "centre", "start": 6.43, "end": 6.87, "easing": "ease-out (events hint)", "basis": "estimated (sheet + burst 6.43-6.87)", "notes": ""}
+      ],
+      "transition_out": {"type": "zoom/blur: a blurred laptop rises over the grid and sharpens", "duration": 1.0, "basis": "estimated (sheet 8.0, burst 7.97-9.17)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-LIVE-COUNTER", "OBJ-STAGGER-POP", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 5, "start": 7.97, "end": 12.93,
+      "narration": "Let's follow one push and see how GitHub checks it, stores it, reacts to it, and tests it.",
+      "visual_concept": "A laptop terminal runs 'git push origin fix-seat-hold'. Then one stage card per verb: checks = repo Manage access card; stores = server chassis 'a3f9c1e 5/5'; reacts = PR 'Fix double-booked seats on the 7:40 ferry' with checks pending; tests = CI #214 pass card. A five-beat chapter preview.",
+      "layout": "Single card centred 0.33-0.6 H; chapter rail labels light up one per verb.",
+      "elements": ["laptop-terminal", "access-card", "server-chassis", "pr-card", "ci-card"],
+      "caption_style": "keyword-box on each verb",
+      "animations": [
+        {"what": "card swaps on each verb", "type": "in-place swap with blur", "from": "-", "start": 9.73, "end": 12.07, "easing": "-", "basis": "estimated: events hard changes 9.73, 10.43, 11.07, 12.07", "notes": "swap lands on the verb"}
+      ],
+      "transition_out": {"type": "theme flip light->dark: a dark rectangle grows from the CI card to full frame", "duration": 0.1, "basis": "measured: frames 387-390"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "DIA-PAYLOAD-THREAD", "UI-CHAPTER-RAIL-STAT", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 6, "start": 12.93, "end": 18.2,
+      "narration": "First, the front door. Your push comes in from the open internet, so before anything else, GitHub has to know it's you.",
+      "visual_concept": "Dark chapter. The CI card morphs into the push card (ines-okafor pushed 1 commit, a3f9c1e), which splits into two git-graph cards: origin (kestrelferry/booking-api) and local (ines-okafor). Commit node a3f9c1e travels up a hairline from local to origin; a MacBook Pro SSH auth key row slides in and is verified (green check on avatar).",
+      "layout": "Two stacked cards 0.33-0.55 H; FRONT DOOR rail node active.",
+      "elements": ["push-card", "git-graph-card", "commit-node", "ssh-key-row", "progress-bar-orange"],
+      "caption_style": "keyword-box (dark) on 'door.'",
+      "animations": [
+        {"what": "push card -> two git-graph cards", "type": "split + blur cross-fade", "from": "centre card", "start": 13.33, "end": 13.7, "easing": "est. ease-out", "basis": "measured: frames 400-411", "notes": "graph nodes and branch curves draw left to right over ~6 frames"},
+        {"what": "orange progress bar under origin card", "type": "wipe-in", "from": "right", "start": 13.93, "end": 14.0, "easing": "-", "basis": "measured: frames 418-420", "notes": ""},
+        {"what": "keyword box 'door.'", "type": "select box build", "from": "-", "start": 13.97, "end": 14.07, "easing": "-", "basis": "measured: frames 419-422", "notes": "4 frames like house style"}
+      ],
+      "transition_out": {"type": "cards blur out, only the commit node survives; rack rises from below", "duration": 0.2, "basis": "measured: frames 545-551"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PAYLOAD-THREAD", "UI-REDRAWN-INTERFACE", "DIA-HIT-SIGNAL-TRAVEL", "CAP-KEYWORD-SELECT-BOX", "UI-CHAPTER-RAIL-STAT"]
+    },
+    {
+      "id": 7, "start": 18.2, "end": 22.8,
+      "narration": "It hits the load balancers, then HAProxy, then babeld, GitHub's git proxy.",
+      "visual_concept": "Server rack (load balancers / HAProxy / babeld units) wired into a circuit-board network of orthogonal hairlines with green packets streaming along them = internet traffic. The commit node (white ring) is routed along a wire into the load-balancer unit, then down to HAProxy and babeld rows as each is named.",
+      "layout": "Rack 0.3-0.62 H centred, wires to the frame edges; rail at 0.29 H.",
+      "elements": ["server-rack", "network-wires", "green-packets", "commit-node", "unit-tag-labels"],
+      "caption_style": "keyword-box on 'load', 'HAProxy,', 'babeld,'",
+      "animations": [
+        {"what": "rack enters", "type": "rise + scale from below with blur", "from": "bottom", "start": 18.3, "end": 18.43, "easing": "ease-out", "basis": "measured: frames 549-553", "notes": ""},
+        {"what": "commit node routed", "type": "dot travels along an orthogonal wire path around the rack into a unit", "from": "top right", "start": 18.5, "end": 18.8, "easing": "est. ease-in-out", "basis": "measured: frames 555-564", "notes": "white ring flashes on arrival (f564-565)"},
+        {"what": "packets", "type": "constant-speed green dots along wires, looping", "from": "edges", "start": 18.3, "end": 30.9, "easing": "linear", "basis": "measured: frames 549-582 (est. for the rest)", "notes": "ambient; events burst 18.2-31.57 is this traffic"}
+      ],
+      "transition_out": {"type": "continuous (same rack, cards pop over it)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable (19.85, 22.77 are >=0.1 s from words but weak)",
+      "pattern_ids": ["DIA-NETWORK-PACKET-WIRES", "DIA-PAYLOAD-THREAD", "DIA-HIT-SIGNAL-TRAVEL", "UI-CHAPTER-RAIL-STAT"]
+    },
+    {
+      "id": 8, "start": 22.8, "end": 30.9,
+      "narration": "babeld asks gitauth, GitHub's login service, if you have push access. And right before your branch moves, one last check enforces the repository's rules.",
+      "visual_concept": "Rack recedes and dims; a gitauth row lights; an access card (ines-okafor / kestrelferry/booking-api / write) pops over the rack. Then a branch card 'fix-seat-hold 9c41d0b -> a3f9c1e' with a rules checklist (Block force pushes, Require linear history, Require signed commits) ticking green.",
+      "layout": "Card overlays the rack at ~0.45 H; rack dims behind.",
+      "elements": ["server-rack", "access-card", "branch-ref-card", "rules-checklist"],
+      "caption_style": "keyword-box",
+      "animations": [
+        {"what": "rules tick", "type": "green check chips per rule", "from": "-", "start": 29.0, "end": 30.4, "easing": "-", "basis": "estimated (sheets)", "notes": ""}
+      ],
+      "transition_out": {"type": "theme flip dark->light: light rectangle grows from the rule card to full frame in 3 frames", "duration": 0.1, "basis": "measured: frames 927-929"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["FX-FOCUS-DIM", "UI-CHECKLIST-CHIP", "UI-REDRAWN-INTERFACE", "TRN-THEME-FLIP-RECT"]
+    },
+    {
+      "id": 9, "start": 30.9, "end": 35.3,
+      "narration": "Next, storage. A disk can die at any moment, so your code can never live on just one.",
+      "visual_concept": "Light chapter. Rule card shrinks back into the push card; a single 3.5-inch HDD slides in from the right with blur and the push card docks into a label slot on the drive. On 'die' the drive dims/greys.",
+      "layout": "Drive ~0.47-0.62 H, ~70% W, centred; STORAGE rail node active.",
+      "elements": ["hdd-3d", "push-card", "drive-label-slot"],
+      "caption_style": "keyword-box on 'storage.', 'disk'",
+      "animations": [
+        {"what": "HDD enters", "type": "slide-in with motion blur", "from": "right", "start": 31.233, "end": 31.333, "easing": "ease-out", "basis": "measured: frames 937-940", "notes": "already at speed on frame 1"},
+        {"what": "push card docks into drive", "type": "shrink + translate into slot", "from": "card centre", "start": 31.333, "end": 31.667, "easing": "ease-out (est.)", "basis": "measured: frames 940-950", "notes": ""}
+      ],
+      "transition_out": {"type": "replace: drive becomes Spokes rack", "duration": 0.5, "basis": "estimated (burst 35.07-35.63)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-FLYIN-BLUR", "OBJ-ABSORB-INTO", "DIA-PAYLOAD-THREAD", "FX-FOCUS-DIM", "TRN-THEME-FLIP-RECT"]
+    },
+    {
+      "id": 10, "start": 35.3, "end": 40.2,
+      "narration": "Spokes, GitHub's storage system, keeps a full copy of your repository on five different machines.",
+      "visual_concept": "A five-unit rack titled 'Spokes git storage'; a repo chip fans out along a bracket into all five units, each showing kestrelferry/booking-api fix-seat-hold 9c41d0b.",
+      "layout": "Rack 0.33-0.55 H; bracket on the left edge; rail stat '5 copies' at top right.",
+      "elements": ["spokes-rack", "fan-bracket", "replica-rows", "rail-stat"],
+      "caption_style": "keyword-box on 'system,', 'copy', 'five'",
+      "animations": [
+        {"what": "replica rows fill", "type": "row-by-row stagger", "from": "top", "start": 38.6, "end": 40.0, "easing": "est.", "basis": "estimated (sheets)", "notes": ""}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-STAGGER-POP", "UI-CHAPTER-RAIL-STAT"]
+    },
+    {
+      "id": 11, "start": 40.2, "end": 44.0,
+      "narration": "Your push goes to all five, and your branch only moves once most of them agree,",
+      "visual_concept": "Quorum vote. Header 'fix-seat-hold 9c41d0b -> a3f9c1e'; a 'k of 5' counter in the rack header rolls 0->1->2->3 as green checks land on rows in non-sequential order. At 3 of 5 the old hash rolls out and every row's hash updates to a3f9c1e, top to bottom.",
+      "layout": "Rack 0.33-0.55 H; ref header above it at ~0.31 H.",
+      "elements": ["spokes-rack", "vote-counter", "row-checks", "ref-header"],
+      "caption_style": "keyword-box on 'most'",
+      "animations": [
+        {"what": "vote counter", "type": "vertical digit roll per vote", "from": "0 of 5", "start": 42.767, "end": 43.233, "easing": "-", "basis": "measured: 1 at f1283, 2 at f1291, 3 at f1297", "notes": "votes 8 then 6 frames apart"},
+        {"what": "ref commit", "type": "old hash rolls up and out, rows update with 1-frame stagger", "from": "top row", "start": 43.267, "end": 43.433, "easing": "-", "basis": "measured: frames 1298-1303", "notes": "lands ~0.4 s after 'agree' (43.3)"}
+      ],
+      "transition_out": {"type": "rack blurs, three consumer cards slide up", "duration": 0.2, "basis": "estimated (burst 44.0-44.23)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-QUORUM-TALLY", "OBJ-DIGIT-DRUM-ROLL", "DIA-PAYLOAD-THREAD"]
+    },
+    {
+      "id": 12, "start": 44.0, "end": 47.3,
+      "narration": "so the website, the API, and your tests all see the same version.",
+      "visual_concept": "Three stacked dark cards (website PR view, API JSON response, test terminal) each showing a3f9c1e; the hash highlights in all three on 'same version'.",
+      "layout": "Cards 0.33-0.6 H, stacked.",
+      "elements": ["website-card", "api-json-card", "terminal-card", "hash-highlight"],
+      "caption_style": "keyword-box on 'API', 'version.'",
+      "animations": [
+        {"what": "cards stack in", "type": "slide-up + blur, one per noun", "from": "bottom", "start": 44.0, "end": 45.77, "easing": "ease-out", "basis": "estimated: bursts 44.0, 44.73, 45.63", "notes": ""}
+      ],
+      "transition_out": {"type": "cut back to Spokes rack", "duration": 0.0, "basis": "estimated (burst 47.27)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "DIA-PAYLOAD-THREAD"]
+    },
+    {
+      "id": 13, "start": 47.3, "end": 51.3,
+      "narration": "While they vote, the whole repository is locked, so pushes to it take turns.",
+      "visual_concept": "Spokes rack with a padlock badge on its header corner; a queue of branch chips (main, docs-typo, bump-deps) above it advances one at a time while the counter reads 0, 2, 3 of 5. A gold 3D padlock is also shown as a held prop.",
+      "layout": "Rack 0.33-0.55 H; queue row at ~0.31 H.",
+      "elements": ["spokes-rack", "padlock-badge", "branch-queue-chips", "vote-counter"],
+      "caption_style": "keyword-box on 'vote,', 'turns.'",
+      "animations": [],
+      "transition_out": {"type": "theme flip light->dark (rect expand)", "duration": 0.1, "basis": "estimated (events 51.3/51.37; same look as measured flips)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-QUORUM-TALLY", "TRN-THEME-FLIP-RECT"]
+    },
+    {
+      "id": 14, "start": 51.3, "end": 58.4,
+      "narration": "Then, the app. When your push lands, more than 60 jobs have to react. Your pull request updates, web hooks go out, your workflows start.",
+      "visual_concept": "Dark chapter. Push card alone, then a checklist card 'push -> a3f9c1e' with 6 jobs (Pull requests synchronized, webhooks dispatched, workflows triggered, apps installed, Pages, Codespaces + 'And much, much more'); spinners turn to yellow ticks. Then one card per named job (PR page, Recent deliveries JSON, workflow runs).",
+      "layout": "Card 0.33-0.6 H; rail stat '60+ jobs per push'.",
+      "elements": ["push-card", "job-checklist", "pr-card", "webhook-deliveries-card", "workflow-runs-card"],
+      "caption_style": "keyword-box on 'app.', 'lands,', '60', 'updates,', 'webhooks', 'workflows'",
+      "animations": [
+        {"what": "job rows", "type": "rows blur in with stagger, status icons flip", "from": "top", "start": 54.0, "end": 55.8, "easing": "est.", "basis": "estimated (sheets)", "notes": ""}
+      ],
+      "transition_out": {"type": "in-place card swaps", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-AGENT-TODO-ADVANCE", "UI-REDRAWN-INTERFACE", "DIA-PAYLOAD-THREAD", "UI-CHAPTER-RAIL-STAT"]
+    },
+    {
+      "id": 15, "start": 58.4, "end": 62.9,
+      "narration": "So the main app, nearly two million lines of Ruby on Rails, posts one event",
+      "visual_concept": "Code-editor card (file tree + Rails models); a blurred overlay with 'nearly 2,000,000' mono counter; the Rails logo; then a JSON push-event card (ref, before, after, repository, pusher).",
+      "layout": "Card 0.33-0.55 H.",
+      "elements": ["editor-card", "mono-counter", "rails-logo", "json-event-card"],
+      "caption_style": "keyword-box on 'main', 'two', 'Rails,', 'one'",
+      "animations": [],
+      "transition_out": {"type": "JSON card collapses into a Kafka event chip", "duration": 0.3, "basis": "estimated (burst 62.97-63.33)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-LIVE-COUNTER", "FX-FOCUS-DIM", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 16, "start": 62.9, "end": 66.63,
+      "narration": "on Kafka, a feed every service listens to, and each job picks it up on its own.",
+      "visual_concept": "Kafka logo with the event chip; a log column of push offsets (6814 push -> 7e1b4d2 ... 6818 push -> a3f9c1e) with hairlines fanning to consumer cards (Pull requests, Webhooks, Workflows, Apps, Pages, Codespaces), each with its own offset.",
+      "layout": "Log left 0.38 W, consumers right; 0.35-0.55 H.",
+      "elements": ["kafka-logo", "offset-log", "consumer-cards", "fan-lines"],
+      "caption_style": "keyword-box on 'feed'",
+      "animations": [],
+      "transition_out": {"type": "theme flip dark->light", "duration": 0.1, "basis": "estimated (events 66.63/66.93)"},
+      "sfx_guess": "candidate at 67.11 (transient 1.49, >=0.1 s from words) right after the flip",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "TRN-THEME-FLIP-RECT"]
+    },
+    {
+      "id": 17, "start": 66.63, "end": 71.2,
+      "narration": "Then, actions. A workflow can run any code at all,",
+      "visual_concept": "Light chapter. Workflow run card -> ci.yml editor (steps: uses actions/checkout, run: npm test) -> yml rewrites to 'run: python3 -m pytest' with test output.",
+      "layout": "Dark card on light ground 0.33-0.6 H.",
+      "elements": ["workflow-run-card", "yml-editor-card", "test-output"],
+      "caption_style": "keyword-box on 'any'",
+      "animations": [],
+      "transition_out": {"type": "card multiplies into three job cards", "duration": 0.3, "basis": "estimated (burst 71.17-71.53)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "UI-PROMPT-TYPING"]
+    },
+    {
+      "id": 18, "start": 71.2, "end": 76.4,
+      "narration": "so it can never touch anyone else's. Every job on GitHub's runners gets its own new virtual machine, mostly in Azure, Microsoft's cloud.",
+      "visual_concept": "Three job cards from different users each get an outline box (isolation). Then a 'test - waiting for a runner' bar above a 'runners' pool containing four VM tiles; label chips 'virtual machine', 'Azure', 'Microsoft' pop onto the pool header.",
+      "layout": "Stack 0.33-0.56 H.",
+      "elements": ["job-cards", "isolation-outline", "runner-pool", "vm-tiles", "label-chips"],
+      "caption_style": "keyword-box on 'else's.', 'job', 'virtual', 'Azure,', 'cloud.'",
+      "animations": [],
+      "transition_out": {"type": "zoom into one VM tile (ubuntu-latest)", "duration": 0.9, "basis": "estimated (burst 76.17-77.13)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 19, "start": 76.4, "end": 86.9,
+      "narration": "Inside it, a small open source program called the Runner calls out to GitHub, picks up your job, runs each step, and sends back the logs. Then the whole machine is thrown away, so nothing carries over to the next job.",
+      "visual_concept": "Empty VM terminal (ubuntu-latest, 2 CPU 8 GB) -> actions/runner window with a 'runner' chip -> arrows up to the job bar (calls out), arrows down (picks up) -> step list ticks green (Set up job, checkout, npm test, Complete) -> log lines float up into the job bar. On 'thrown away' the VM blacks out; a fresh VM with a new runner appears for the next job.",
+      "layout": "Job bar ~0.33 H, VM 0.4-0.55 H.",
+      "elements": ["vm-terminal", "runner-chip", "call-arrows", "step-list", "log-lines", "job-bar"],
+      "caption_style": "keyword-box on 'open-source', 'runner', 'picks', 'step', 'machine', 'nothing'",
+      "animations": [
+        {"what": "steps tick", "type": "per-step check on each verb", "from": "top", "start": 81.0, "end": 83.0, "easing": "-", "basis": "estimated (sheets)", "notes": ""},
+        {"what": "machine thrown away", "type": "VM content wiped to black, then rebuilt", "from": "-", "start": 84.6, "end": 86.2, "easing": "-", "basis": "estimated (sheets + bursts 84.97, 85.8)", "notes": ""}
+      ],
+      "transition_out": {"type": "recap: current card shrinks into a thumbnail as 4 accordion rows fly in", "duration": 0.27, "basis": "measured: frames 2613-2621"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-AGENT-TODO-ADVANCE", "UI-REDRAWN-INTERFACE", "DIA-PAYLOAD-THREAD"]
+    },
+    {
+      "id": 20, "start": 86.9, "end": 94.0,
+      "narration": "So GitHub is a front door that checks you, five copies that vote on every push, one app that fans it out, and a fresh machine for every job.",
+      "visual_concept": "Recap accordion: four pale rows (FRONT DOOR, STORAGE, APP, ACTIONS) on a vertical dot timeline. Each row expands on its clause and shows a miniature of that chapter's scene (babeld rack with access card; Spokes 3 of 5; Kafka fan-out; runner VMs), then collapses to a header with a thumbnail on the right.",
+      "layout": "Accordion 0.3-0.56 H, ~85% W; vertical timeline on the left edge.",
+      "elements": ["accordion-rows", "vertical-timeline", "scene-thumbnails", "row-headers"],
+      "caption_style": "keyword-box on 'five', 'app', 'fresh'",
+      "animations": [
+        {"what": "rows fly in", "type": "4 slabs drop in tilted in perspective, then flatten", "from": "top", "start": 87.133, "end": 87.3, "easing": "ease-out", "basis": "measured: frames 2614-2619", "notes": "old card shrinks and docks bottom-right of the ACTIONS row"},
+        {"what": "FRONT DOOR row expands", "type": "row grows to ~3x height, thumbnail fades grey->dark, content blurs in", "from": "-", "start": 87.5, "end": 87.8, "easing": "ease-out (est.)", "basis": "measured: frames 2625-2634", "notes": "lands with 'front'"}
+      ],
+      "transition_out": {"type": "theme flip light->dark (rect grows from stage)", "duration": 0.1, "basis": "measured: frames 2819-2822"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-RECAP-ACCORDION", "TRN-THEME-FLIP-RECT"]
+    },
+    {
+      "id": 21, "start": 94.0, "end": 98.9,
+      "narration": "But this year, it keeps going down, 52 incidents in nine months, and GitHub points to agents.",
+      "visual_concept": "Dark chapter AGENTS. Accordion rows peel upward one by one; '2026' resolves from the last row; a JAN-SEP month axis draws left to right; '2026' drum-rolls to '52' while red unit blocks stack into monthly columns. Chapter rail dots turn red. Then the GitHub logo with a pointer stem.",
+      "layout": "Number at ~0.39 H (cap height 136 px, measured), bars ~0.5-0.56 H, axis under them.",
+      "elements": ["year-number", "month-axis", "unit-block-bars", "red-rail", "github-logo"],
+      "caption_style": "keyword-box on '52'",
+      "animations": [
+        {"what": "rows peel up", "type": "rows slide up and fade, 1-2 frame stagger", "from": "top row first", "start": 94.333, "end": 94.5, "easing": "ease-in (est.)", "basis": "measured: frames 2830-2835", "notes": ""},
+        {"what": "month axis", "type": "labels type in left to right", "from": "left", "start": 94.567, "end": 95.1, "easing": "linear", "basis": "measured: frames 2837-2853", "notes": ""},
+        {"what": "2026 -> 52 + bars", "type": "drum roll + unit blocks stacking", "from": "baseline", "start": 95.2, "end": 95.8, "easing": "ease-out (est.)", "basis": "measured start: frames 2856-2861", "notes": "number begins rolling on 'down' (95.06) and lands near '52' (95.72)"}
+      ],
+      "transition_out": {"type": "in-place swap", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "candidate at 95.89 (transient 1.74, >=0.1 s from words)",
+      "pattern_ids": ["DIA-UNIT-BLOCK-BARS", "OBJ-DIGIT-DRUM-ROLL", "UI-CHAPTER-RAIL-STAT", "DIA-BAR-COUNT"]
+    },
+    {
+      "id": 22, "start": 98.9, "end": 106.13,
+      "narration": "More than 40% of pull requests now start with an agent, and pushes hit 17.9 billion in a year, more than the two years before combined.",
+      "visual_concept": "Copilot icon + '40%+' over a redrawn pull-request list where Copilot-authored rows highlight. Then commit nodes stream along the chapter rail; '17.9' drum-rolls to 'billion'; the hero number shrinks into a tile and an equation builds: [17.9 billion] > [2024] + [2025].",
+      "layout": "Number ~0.3-0.4 H; equation row ~0.38 H across 85% W.",
+      "elements": ["copilot-icon", "pr-list", "mono-hero-number", "equation-tiles", "rail-commit-stream"],
+      "caption_style": "keyword-box on '40%', '17.9', 'combined.'",
+      "animations": [
+        {"what": "sub-label typed", "type": "typewriter ~1 char/frame, no cursor ('pushes, past 12 months')", "from": "left", "start": 103.733, "end": 104.4, "easing": "linear", "basis": "measured: frames 3112-3132", "notes": ""},
+        {"what": "hero number -> tile", "type": "shrink + slide left into a dark tile", "from": "centre", "start": 104.333, "end": 104.467, "easing": "ease-out", "basis": "measured: frames 3130-3134", "notes": "PR list fades out under it"},
+        {"what": "'>' then '2024' tile", "type": "blur-in", "from": "-", "start": 104.5, "end": 104.833, "easing": "-", "basis": "measured: '>' f3135, '2024' f3143-3146 (4-frame blur)", "notes": "'+ 2025' follows on 'combined' (sheets)"}
+      ],
+      "transition_out": {"type": "cut to Spokes rack with lock", "duration": 0.0, "basis": "estimated (event 106.13)"},
+      "sfx_guess": "candidate at 102.61 (transient 1.57)",
+      "pattern_ids": ["OBJ-DIGIT-DRUM-ROLL", "TXT-TYPEWRITER-CURSOR", "DIA-COMPARE-EQUATION-TILES", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 23, "start": 106.13, "end": 115.42,
+      "narration": "Remember the lock? Pushes to one repository still take turns, and for most repositories, two of the five copies now sit in Azure, 25 milliseconds away, so every turn takes longer.",
+      "visual_concept": "Callback: the locked Spokes rack and branch queue (fix-seat-hold, copilot/cache, copilot/index) return. Two replicas split off into a second rack 'Microsoft Azure' beside 'GitHub data center'; an arc joins them labelled 23 ms -> 25 ms; votes travel the arc, '3 of 5' -> '5 of 5'.",
+      "layout": "Two racks side by side 0.48-0.56 H; arc peaks ~0.44 H; queue row ~0.31 H; rail stat '25 ms round trip'.",
+      "elements": ["spokes-rack", "padlock-badge", "branch-queue-chips", "azure-rack", "latency-arc", "vote-counter"],
+      "caption_style": "keyword-box on 'lock?', 'repository', 'turns,', 'two', '25'",
+      "animations": [
+        {"what": "rack splits into two sites", "type": "rack shrinks, two units slide right into a new rack", "from": "centre", "start": 111.27, "end": 112.27, "easing": "ease-in-out", "basis": "estimated (burst 111.27-112.27 + sheets)", "notes": ""},
+        {"what": "latency arc + label", "type": "arc draws, mono 'ms' label counts", "from": "left rack", "start": 112.5, "end": 113.8, "easing": "est.", "basis": "estimated (sheets)", "notes": ""}
+      ],
+      "transition_out": {"type": "continuous (same set, racks dim)", "duration": 0.0, "basis": "measured: frames 3504-3507 racks already dim"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-LATENCY-ARC", "DIA-QUORUM-TALLY", "UI-CHAPTER-RAIL-STAT"]
+    },
+    {
+      "id": 24, "start": 115.42, "end": 121.2,
+      "narration": "So GitHub is rebuilding spokes with one lock per branch, and pushes to different branches will stop waiting on each other.",
+      "visual_concept": "Single padlock above the dimmed sites; on 'one lock per' it clones into three, and the horizontal branch queue reflows into three vertical lanes, each with its own lock; locks open and green checks appear per lane.",
+      "layout": "Lanes 0.36-0.44 H; dimmed racks below.",
+      "elements": ["padlock", "branch-lanes", "lane-checks", "dimmed-racks"],
+      "caption_style": "keyword-box on 'Spokes'",
+      "animations": [
+        {"what": "lock splits + queue reflows", "type": "clone into 3 vertically + chips move from a row into lanes", "from": "single lock", "start": 117.867, "end": 118.0, "easing": "ease-out", "basis": "measured: frames 3536-3540", "notes": "on 'lock' (117.62), lead ~0.25 s after the word"},
+        {"what": "lane lines draw to locks", "type": "hairline draw-in", "from": "left", "start": 118.0, "end": 118.1, "easing": "-", "basis": "measured: frames 3540-3543", "notes": ""}
+      ],
+      "transition_out": {"type": "theme flip dark->light (rect grows from stage), scene shrinks into a phone", "duration": 0.1, "basis": "measured: frames 3636-3638"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-LOCK-SPLIT", "UI-CHECKLIST-CHIP", "FX-FOCUS-DIM", "TRN-THEME-FLIP-RECT"]
+    },
+    {
+      "id": 25, "start": 121.2, "end": 125.94,
+      "narration": "Follow for more breakdowns, and share it with a dev friend whose actions are stuck in the queue.",
+      "visual_concept": "The current frame becomes a reel inside an Instagram phone UI; Follow flips to Following with a tap ring; phone slides to the profile grid; share sheet with friend avatars; GitHub Actions list with 'Fix timezone offset bug - Queued 14:02' (hourglass prop).",
+      "layout": "Phone 0.3-0.6 H, ~70% W.",
+      "elements": ["phone-ui", "follow-button", "tap-ring", "profile-grid", "share-sheet", "actions-queue-card"],
+      "caption_style": "other: CAP-LIGHT-BG-INVERT, keyword-box on 'Follow', 'share', 'stuck'",
+      "animations": [
+        {"what": "pull-out into phone", "type": "scene scales into phone screen, blur -> sharp", "from": "full", "start": 121.267, "end": 121.367, "easing": "ease-out", "basis": "measured: frames 3638-3641", "notes": ""},
+        {"what": "Follow -> Following", "type": "tap ring + state flip", "from": "-", "start": 121.433, "end": 121.533, "easing": "-", "basis": "measured: frames 3643-3646", "notes": ""},
+        {"what": "phone navigates to profile", "type": "horizontal slide", "from": "right", "start": 122.033, "end": 122.133, "easing": "ease-out", "basis": "measured: frames 3661-3664", "notes": ""}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate at 122.07 (transient 1.70, on the phone slide)",
+      "pattern_ids": ["CAM-PULLOUT-INTO-UI", "UI-FOLLOW-ENDCARD", "UI-SHARE-SHEET-SEND", "UI-TAP-DEMO", "TRN-THEME-FLIP-RECT", "CAP-LIGHT-BG-INVERT"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "TRN-THEME-FLIP-RECT", "name": "Chapter palette flip via expanding rectangle", "time_range": "12.93-13.00, 30.90-30.97, 94.00-94.07, 121.20-121.27",
+      "description": "Each chapter alternates light (#F8F8F8) and dark (#111111) grounds. The next chapter's ground appears as a rectangle just larger than the focused stage card and grows to full frame in 3 frames, carrying the card with it; caption and rail recolour on the same frames.",
+      "sequence": ["f0: rect of the new ground ~card size + 20 px margin behind the card", "f1: rect ~1.6x, covers the stage zone", "f2: full frame; card re-themed"],
+      "duration_s": 0.1, "easing": "ease-in (rect accelerates to the frame edge), est.",
+      "visual_requirements": "two complete theme token sets (bg, card, text, caption active/prior, keyword box)",
+      "reproduction": "Remotion: absolutely positioned div with the new bg, animate inset from card bounds to 0 over 3 frames with Easing.in(Easing.cubic); swap theme context at the last frame",
+      "measurements": {"colors": ["light bg #F8F8F8", "dark bg #111111", "grid lines ~60 px pitch on both"], "position": "rect centred on stage card ~0.45 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-CHAPTER-RAIL-STAT", "name": "Persistent chapter rail with running stat", "time_range": "3.07-125.94",
+      "description": "Thin horizontal rail under the caption with a GitHub glyph at the left and 5 chapter nodes (FRONT DOOR, STORAGE, APP, ACTIONS, AGENTS, ~12 px tracked mono labels). Done = green dot, active = green ring, upcoming = grey ring. A right-aligned mono stat ('5 copies', '60+ jobs per push', '52 incidents Jan-Sep', '40%+ PRs started by an agent', '17.9 billion', '25 ms round trip') updates per beat. In AGENTS the dots go red; at 103 s commit tokens stream along it.",
+      "sequence": ["3.07: rail draws in from left with the narrator", "each chapter: node turns green ring on the chapter word", "stat swaps with a blur on its spoken number"],
+      "duration_s": 0.17, "easing": "est. ease-out",
+      "visual_requirements": "rail line, node dots, mono label font",
+      "reproduction": "A <ChapterRail chapters active stat tone> component rendered once above all scenes; drive active and stat from the timeline",
+      "measurements": {"position": "y 536-602 px (0.28-0.31 H), x 50-1000", "colors": ["green dots", "grey #686868-#989898 labels"]},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-PAYLOAD-THREAD", "name": "One payload threaded through every subsystem", "time_range": "8.0-86.0",
+      "description": "A single concrete object (the ines-okafor push card / commit a3f9c1e) is the protagonist. It appears in each chapter: becomes a git-graph node, is routed along wires into the rack, docks into a drive label, is the hash replicas vote on, is the Kafka event and the CI job. It gives a 2-minute tour one thread.",
+      "sequence": ["push card", "commit node on a wire", "card docks into HDD", "hash updates on 5 replicas", "event in Kafka log", "job in runner"],
+      "duration_s": 78.0, "easing": "n/a",
+      "visual_requirements": "consistent hash, avatar and branch name everywhere",
+      "reproduction": "Single source data object (commit) passed as props to every scene; shared-element style transitions between scenes",
+      "measurements": {},
+      "basis": "measured (presence across sheets and 6 close-ups)"
+    },
+    {
+      "id": "DIA-NETWORK-PACKET-WIRES", "name": "Circuit-style wires with streaming packets", "time_range": "18.2-30.9",
+      "description": "Orthogonal hairlines run from the frame edges into rack units; small green dots stream along them at constant speed as ambient traffic. The protagonist packet is a larger white ring that takes a specific route and flashes on arrival.",
+      "sequence": ["f0: wires draw with the rack", "constant loop of green dots", "white ring routed around the rack into a unit, ring flash"],
+      "duration_s": 12.7, "easing": "linear for traffic; ease-in-out for the routed node (est.)",
+      "visual_requirements": "rack render, SVG paths",
+      "reproduction": "SVG paths + getPointAtLength for each dot; offset dots by phase; routed node uses interpolate over its own path",
+      "measurements": {"colors": ["green dots", "grey wires"]},
+      "basis": "measured: frames 549-582"
+    },
+    {
+      "id": "DIA-QUORUM-TALLY", "name": "Replica quorum vote", "time_range": "42.6-43.5",
+      "description": "N replica rows; green checks land in non-sequential order while a 'k of N' header counter rolls up. At majority the ref header's old hash rolls out and every row's hash updates top to bottom.",
+      "sequence": ["f1283: 1 of 5", "f1291: 2 of 5", "f1297: 3 of 5", "f1298-1303: ref + rows update, 1-frame stagger"],
+      "duration_s": 0.7, "easing": "votes irregular (8 then 6 frames apart)",
+      "visual_requirements": "rack rows with hash text, check icon",
+      "reproduction": "Array of vote frames; counter uses a vertical digit roll; on majority map rows with delay i*1 frame",
+      "measurements": {"position": "rack 0.33-0.55 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-RECAP-ACCORDION", "name": "Chapter recap accordion with scene thumbnails", "time_range": "87.13-94.0",
+      "description": "Four chapter rows drop in tilted and flatten; on each recap clause one row expands to show a miniature of that chapter's scene, then collapses to a header with a thumbnail. A vertical dot timeline runs down the left.",
+      "sequence": ["f2614-2619: 4 slabs drop in, perspective tilt to flat", "f2621: previous scene docked as thumbnail", "f2625-2634: row expands, thumbnail grey->dark, content blurs in"],
+      "duration_s": 0.3, "easing": "ease-out (est.)",
+      "visual_requirements": "scaled-down renders of earlier scenes",
+      "reproduction": "Reuse earlier scene components at scale 0.35 inside rows; animate row height with spring({damping: 200})",
+      "measurements": {"position": "0.3-0.56 H, ~85% W"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-UNIT-BLOCK-BARS", "name": "Unit-block histogram with rolling total", "time_range": "94.57-96.0",
+      "description": "A month axis types in, then each column builds from small red blocks (one per incident) while the big number above drum-rolls from the year to the total.",
+      "sequence": ["f2837-2853: JAN..SEP labels in", "f2856: number starts rolling, first blocks appear", "~96.0: columns complete, total = 52"],
+      "duration_s": 0.6, "easing": "ease-out (est.)",
+      "visual_requirements": "red block colour, mono numerals",
+      "reproduction": "For each month render n blocks; block i appears at frame start + i*1; total = sum of visible blocks",
+      "measurements": {"size_px": "'52' cap height 136 px", "position": "number 0.37-0.44 H"},
+      "basis": "measured start, end est."
+    },
+    {
+      "id": "DIA-COMPARE-EQUATION-TILES", "name": "Comparison equation built from tiles", "time_range": "104.33-105.9",
+      "description": "Hero stat shrinks into a dark tile and slides left; an operator glyph and comparison tiles blur in one by one on the spoken words: [17.9 billion] > [2024] + [2025].",
+      "sequence": ["f3130-3134: hero -> tile", "f3135: '>'", "f3143-3146: '2024' tile 4-frame blur-in", "on 'combined': '+ 2025'"],
+      "duration_s": 1.5, "easing": "ease-out",
+      "visual_requirements": "mono numerals, dark tile",
+      "reproduction": "Flex row; each item gets blur(8px->0)+opacity over 4 frames at its word frame",
+      "measurements": {"position": "~0.38 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-LATENCY-ARC", "name": "Two-site latency arc", "time_range": "111.3-121.2",
+      "description": "Replicas split into two sites (GitHub data center, Microsoft Azure) joined by a thin arc labelled with the round-trip time in mono ms; votes travel the arc and a 'k of N' counter sits on it.",
+      "sequence": ["rack splits into two", "arc draws", "'23 ms' -> '25 ms'", "'3 of 5' -> '5 of 5'"],
+      "duration_s": 2.0, "easing": "est.",
+      "visual_requirements": "two rack renders, SVG arc",
+      "reproduction": "SVG quadratic path, stroke-dashoffset draw, label on apex",
+      "measurements": {"position": "racks 0.48-0.56 H, arc apex ~0.44 H"},
+      "basis": "estimated (sheets) + measured frames 3504-3543 steady state"
+    },
+    {
+      "id": "OBJ-LOCK-SPLIT", "name": "Lock clones into per-lane locks", "time_range": "117.87-118.1",
+      "description": "One padlock duplicates into three stacked locks while a horizontal queue of branch chips reflows into three vertical lanes, each lane getting its own lock; lane hairlines draw to the locks.",
+      "sequence": ["f3536: single lock", "f3537-3539: clones fan downward, chips reflow", "f3540-3543: lane lines draw"],
+      "duration_s": 0.23, "easing": "ease-out",
+      "visual_requirements": "padlock icon, branch chips",
+      "reproduction": "Render N locks at the same origin and spring them to lane y positions; chips use layout transitions to lane slots",
+      "measurements": {"position": "0.36-0.44 H"},
+      "basis": "measured"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "code": "6zvnyuem",
+  "title": "4 Circular Progress Animations Full Stage Percent Rings",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up; same build as 493mb012 with a fourth ring",
+  "content": {
+    "subject": "four percentage rings stepping 25/50/75/100 in a row under a headline",
+    "purpose": "show four percentages or stages side by side",
+    "audience": "business, survey and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "process-steps"],
+    "tone": ["corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; headline top-centre; four equal rings across the middle; captions under each",
+    "palette_note": "black to deep red diagonal gradient; ring accents red, sky blue, mustard, lime green over dim tinted tracks; white numbers",
+    "lighting": "corner glow; the 100% ring glows",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "percent numbers > arcs > headline > captions"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans (est.)",
+    "weights_scale": "numbers ~3% W; headline ~3% W; captions ~0.8% W",
+    "placement": "numbers centred in rings; headline top; captions below",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "counter-roll"],
+    "readability": "high for numbers, captions too small"
+  },
+  "motion": {
+    "summary": "Headline types on while the four ring tracks draw in sequence. Then the coloured arcs sweep to 25, 50, 75 and 100 percent left to right with numbers fading in, so the row reads as a progression; the group floats afterwards.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "continuous-loop"],
+    "easing": "ease-out arc sweeps (est.)",
+    "timing": "tracks 0.3–2.0 s, stagger ~0.4 s; arcs 2.4–4.0 s, stagger ~0.35 s; float 4–10 s (estimated from sheet and strip)",
+    "principles": "stagger overlap only",
+    "relationships": "values rise left to right, so position and value agree"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "structure cascade, value cascade, long idle"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["progress-ring", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 2.0, "role": "setup", "what": "empty rings in place"},
+      {"t": 4.0, "role": "proof", "what": "100% ring completes the row"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path rings with layer offsets; slider-driven numbers",
+    "remotion_approach": "SVG circles with dashoffset, two staggered passes; numbers via interpolate",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Ring row as a staged progression (25 to 100)",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 2.4, "t_end": 4.0,
+      "what": "Value arcs fill left to right with increasing values, so the row reads as stages of completion rather than separate stats.",
+      "why_it_works": "Ordering both position and value the same way turns four numbers into one story of progress.",
+      "sequence": ["empty tracks drawn", "ring 1 sweeps to 25%", "ring 2 to 50%", "ring 3 to 75%", "ring 4 closes at 100% with a stronger glow"],
+      "timing_easing": "~0.6 s each, ~0.35 s stagger, ease-out (est.)",
+      "requirements": "rising values",
+      "suitable_for": "project stages, onboarding progress, funnels",
+      "unsuitable_for": "unordered stats",
+      "variations": "final ring pulses or checkmarks at 100%",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but stock; red ground clashes with the ring colours, captions illegible",
+  "notable": false
+}

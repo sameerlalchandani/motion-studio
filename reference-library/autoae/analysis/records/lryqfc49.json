@@ -1,0 +1,99 @@
+{
+  "code": "lryqfc49",
+  "title": "Glowing Text Step-by-Step Reveal 3 Steps",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + 1 strip 6.9–7.7 s @15fps (13 frames)",
+  "content": {
+    "subject": "a camera rides a glowing cable from one ringed text node to the next, then pulls back to show the whole three-node path",
+    "purpose": "step-by-step reveal of three points, ending on a map of the journey",
+    "audience": "explainers, creators listing steps",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "timeline", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "close-up: one ringed node fills ~40% H with the cable exiting frame; final: three small nodes joined by a winding line across the frame",
+    "palette_note": "charcoal radial ground; yellow cable and text; orange ring and glow; the overview line turns thin orange",
+    "lighting": "glow on ring, text and cable",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "current node > cable > other nodes"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed caps (est.)",
+    "weights_scale": "one weight; ~10% W in close-up, ~2% W in overview",
+    "placement": "inside each ring",
+    "line_breaks": "one word",
+    "kinetic": ["slide-in", "static"],
+    "readability": "high in close-ups, low in the overview"
+  },
+  "motion": {
+    "summary": "The first word whips in and a ring draws around it, then the camera rushes along the glowing cable, swinging through curves until it lands on the next node, three times. A fast zoom-out then reveals all nodes joined by one winding path.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "camera travel accelerates out of each node and decelerates into the next (est.)",
+    "timing": "node 1 0.0–1.4 s; travel 1.4–3.9 s; node 2 ~3.9–4.3 s; travel to node 3 ~4.4–5.6 s; node 3 holds ~5.6–7.0 s; pull-back 7.0–7.5 s (measured on strip; cut detected 7.33 s); hold 7.53–10.0 s (measured)",
+    "principles": "anticipation: brief hold on each node before the camera leaves; follow-through: cable tail swings after the stop",
+    "relationships": "the cable is the camera path; nodes are stops on it"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.43, "type": "whip-pan", "duration": 0.5, "basis": "estimated", "note": "camera leaves node 1 along the cable"},
+      {"t": 5.57, "type": "whip-pan", "duration": 0.4, "basis": "estimated", "note": "arrival at node 3"},
+      {"t": 7.0, "type": "zoom-through", "duration": 0.5, "basis": "measured", "note": "fast pull-back to the overview; cable thins from tube to line"}
+    ],
+    "rhythm": "stop, rush, stop, rush, stop, big reveal, long hold"
+  },
+  "camera_3d": {"moves": ["follow", "pan", "pull-out"], "perspective": "2D plane with camera tracking and zoom", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "timeline", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [{"t": 0.7, "role": "setup", "what": "step 1 node"}, {"t": 3.97, "role": "explanation", "what": "step 2 node"}, {"t": 5.67, "role": "explanation", "what": "step 3 node"}, {"t": 7.5, "role": "payoff", "what": "overview of the whole path"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one large 2D layout of nodes and a stroked path; camera (or null-parented layout) keyframed along the path; trim paths for ring draw",
+    "remotion_approach": "build the full node map as one SVG; animate a viewBox/transform that follows getPointAtLength() along the path between node stops; zoom out to full viewBox at the end",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Ride the connector between nodes, then pull back to the map",
+      "technique_tags": ["path-draw-stroke", "trail-motion-blur"],
+      "t_start": 1.4, "t_end": 7.5,
+      "what": "The camera sits tight on one node, then travels along the line that leaves it, following every curve until it stops on the next node. After the last node it pulls all the way back to show the full route.",
+      "why_it_works": "Riding the path makes each step feel like progress, and the final pull-back pays off by showing the shape of the whole journey the viewer just travelled.",
+      "sequence": ["close on node with ring", "camera rushes along the connector", "decelerates onto next node", "repeat per step", "fast zoom-out to full map"],
+      "timing_easing": "travel ~1–2.5 s per leg with ease-in-out; pull-back ~0.5 s (strip measured)",
+      "requirements": "a node map laid out on one large canvas",
+      "suitable_for": "process steps, roadmaps, timelines, user journeys",
+      "unsuitable_for": "unordered lists; short durations",
+      "variations": "camera rides a map route; nodes are photos; overview line draws during the pull-back",
+      "basis": "mixed"
+    },
+    {
+      "family": "TXT",
+      "name": "Word whips in, ring draws around it",
+      "technique_tags": ["slide-in", "path-draw-stroke"],
+      "t_start": 0.0, "t_end": 1.4,
+      "what": "A heavy word streaks in with motion blur and a thin circle strokes on around it, framing it as a node.",
+      "why_it_works": "The ring turns a word into a stop on a route, ready for the camera move.",
+      "sequence": ["word streaks in from the side", "ring trims on clockwise", "brief hold"],
+      "timing_easing": "~0.7 s, ease-out (est.)",
+      "requirements": "short word",
+      "suitable_for": "node labels, step numbers",
+      "unsuitable_for": "long labels",
+      "variations": "number in ring; ring draws as the cable arrives",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the follow-the-cable camera with a map pull-back is a genuinely useful structure; glow styling and type are stock",
+  "notable": true
+}

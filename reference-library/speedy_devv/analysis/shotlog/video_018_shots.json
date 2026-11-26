@@ -1,0 +1,267 @@
+{
+  "video": "video_018",
+  "topic": "Problem-first re-edit of video_017: can't edit / hate camera -> 'you bring the idea, Claude does the rest' -> sample questions typed into a Claude composer over the reels they produced -> picture vs whole video -> droste 'made by Claude too' -> Comment FOLDER CTA that loops to an empty profile",
+  "sampling": "2 contact sheets at 1 fps (31 frames) + 20 frame_strip close-ups (17 at 30 fps, 1 at 20 fps, 1 at 15 fps, 1 short 30 fps re-run; ~640 frames, about 22 s of the 30 s frame by frame; windows 0-1.3, 1.6-2.9, 3.2-5.9, 6.9-8.2, 10.2-13.5, 14.3-19.5 (gaps 15.8-15.9), 19.5-22.1, 22.2-24.8 @15, 24.6-26.0, 26.3-28.0, 28.0-30.13 @20) + measure_frame on f2, f12, f30, f200, f400, f420, f640, f810, f845, f860. Gaps not seen frame by frame: 8.2-10.2, 13.5-14.3, 17.0-17.1 internals (sheets only). Compared against video_017 shotlog (same assets, different order).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 1.7,
+      "narration": "If you've ever wanted to post videos,",
+      "visual_concept": "Empty-state Instagram profile card '@your_account 0 posts' with a glowing orange 'Share your first reel' pill. On 'post' the grid fills with generated reel thumbnails, the posts count ticks up and each tile's view counter races up. The wish is shown as a profile that fills itself.",
+      "layout": "Caption band centred ~0.19-0.21 H. Profile card x 74-1005 (86% W), y 606-1559 (0.32-0.81 H), header strip 606-690. No narrator; card sits mid-frame on #101011-#131419 near-black.",
+      "elements": ["profile-card-redrawn", "avatar-placeholder", "posts-count", "empty-grid-hairlines", "share-first-reel-pill", "reel-thumbnail", "view-counter"],
+      "caption_style": "keyword-box ('post')",
+      "animations": [
+        {"what": "caption words", "type": "1-frame blur-in, prior words dim", "from": "", "start": 0.0, "end": 1.7, "easing": "step", "basis": "measured: 'you've' blurred f4 only, 'ever' f9, 'wanted' f15", "notes": "Phrase clear f20-21 (1 grey/blank frame), 'to' blurs in f22"},
+        {"what": "keyword box on 'post'", "type": "selection box build", "from": "", "start": 0.933, "end": 1.0, "easing": "step", "basis": "measured: handles f28, stroke f29, fill f30", "notes": "3-4 frames as house style"},
+        {"what": "thumbnails fill grid", "type": "fade/rise in, left to right then next row", "from": "slot", "start": 0.867, "end": 1.3, "easing": "ease-out (est.)", "basis": "measured: 1st f26, 2nd f29, 3rd f33; posts 0->1 f24, 2 f28, 3 f32, 4 f34, 5 f39, 6 f48", "notes": "Burst 0.867-1.10 in events.json matches"},
+        {"what": "view counters", "type": "live counter", "from": "0.0M", "start": 0.9, "end": 1.6, "easing": "ease-out (est.)", "basis": "measured: tile 1 15.8M f30 -> 18.2M f38", "notes": "Final values 18.2M, 10.0M, 3.2M"},
+        {"what": "Share-first-reel pill exits", "type": "fade", "from": "", "start": 1.0, "end": 1.067, "easing": "linear", "basis": "measured: dims f31, gone f32", "notes": ""}
+      ],
+      "transition_out": {"type": "blur dissolve / container morph: profile card dissolves into the editor window of similar size", "duration": 0.1, "basis": "measured: f50 blend, f51-52 editor resolving"},
+      "sfx_guess": "unverifiable (transient 0.03 on 'If')",
+      "pattern_ids": ["CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "CAP-PHRASE-CLEAR", "UI-REDRAWN-INTERFACE", "DIA-SLOT-GRID-FILL", "TXT-LIVE-COUNTER", "TRN-BLUR-DISSOLVE"]
+    },
+    {
+      "id": 2, "start": 1.7, "end": 3.3,
+      "narration": "but you can't edit or you hate",
+      "visual_concept": "Pain beat 1: redrawn desktop video editor 'Final_FINAL_v3 - Edit' with a crowded purple/pink/green multi-track timeline. OS dialogs pile up in a cascade: Exporting (progress), Export failed (red), Missing file (yellow), Save changes before closing? (blue). The error badge top right turns red.",
+      "layout": "Editor window ~0.31-0.74 H, nearly full width; dialogs cascade down-right from the window's upper-left third.",
+      "elements": ["editor-window-redrawn", "multitrack-timeline", "dialog-exporting", "dialog-export-failed", "dialog-missing-file", "dialog-save-changes", "error-count-badge"],
+      "caption_style": "keyword-box ('edit,')",
+      "animations": [
+        {"what": "Exporting dialog", "type": "blur/fade in", "from": "", "start": 1.967, "end": 2.0, "easing": "step", "basis": "measured: ghost f59, solid f60", "notes": "On 'can't' (1.96)"},
+        {"what": "Export failed dialog + badge red", "type": "blur/fade in, offset down-right", "from": "", "start": 2.3, "end": 2.333, "easing": "step", "basis": "measured: f69 ghost, f70 solid; badge red f69", "notes": "On 'edit' (2.34)"},
+        {"what": "Missing file dialog", "type": "blur/fade in", "from": "", "start": 2.433, "end": 2.467, "easing": "step", "basis": "measured: f73-74", "notes": "4 frames after previous"},
+        {"what": "Save changes dialog", "type": "blur/fade in", "from": "", "start": 2.567, "end": 2.6, "easing": "step", "basis": "measured: f77-78", "notes": "4 frames after previous"}
+      ],
+      "transition_out": {"type": "phone slides up from below over the editor while the editor dims (continuous)", "duration": 0.17, "basis": "measured: f99-f103"},
+      "sfx_guess": "unverifiable (transients 1.71, 1.93, 2.29 all within 0.05 s of words)",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "UI-ERROR-DIALOG-CASCADE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 3, "start": 3.3, "end": 5.4,
+      "narration": "being on camera, you're out of excuses.",
+      "visual_concept": "Pain beat 2: a phone in selfie-video mode rises over the dimmed editor; a dashed head-and-shoulders silhouette and viewfinder corners draw on, a red REC 00:00 badge appears. On 'excuses' a radial crack web hits the glass in one frame.",
+      "layout": "Phone ~0.05-1.0 H, ~51% W centred, its top overlapping the caption band (caption reads over the phone's top bezel). Editor visible dimmed at left and right edges.",
+      "elements": ["phone-frame", "camera-app-ui", "dashed-face-guide", "viewfinder-corners", "rec-badge", "crack-web"],
+      "caption_style": "keyword-box ('camera,', 'excuses.')",
+      "animations": [
+        {"what": "phone rises", "type": "slide up with motion blur, ease-out", "from": "bottom", "start": 3.3, "end": 3.433, "easing": "ease-out, no overshoot", "basis": "measured: f99-f103 (5 frames)", "notes": "Editor behind dims to ~40% (FX-FOCUS-DIM). events burst 3.333-3.5"},
+        {"what": "face guide + corners draw", "type": "stroke fade/draw", "from": "", "start": 3.467, "end": 3.733, "easing": "ease-out (est.)", "basis": "measured: oval f104-f111, corners f110-f112", "notes": ""},
+        {"what": "REC badge", "type": "pop/fade", "from": "", "start": 3.867, "end": 3.9, "easing": "step", "basis": "measured: f116 faint, f117 solid", "notes": "Lands with caption word 'camera,' (f116); REC timer 00:00 -> 00:01 at f139"},
+        {"what": "crack web", "type": "instant overlay", "from": "", "start": 4.8, "end": 4.8, "easing": "step (1 frame)", "basis": "measured: f143 clean, f144 full crack", "notes": "1 frame before 'excuses' (4.84); crack lines extend beyond the phone across the frame"}
+      ],
+      "transition_out": {"type": "glass shatter: shards separate radially and fly toward camera, revealing the next scene behind", "duration": 0.37, "basis": "measured: f162 gaps open, f168 next scene visible, f173 clear"},
+      "sfx_guess": "unverifiable (3.65, 4.50 within 0.04 s of words)",
+      "pattern_ids": ["UI-CAMERA-VIEWFINDER", "OBJ-FLYIN-BLUR", "FX-FOCUS-DIM", "TRN-GLASS-SHATTER", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 4, "start": 5.4, "end": 7.03,
+      "narration": "You bring the idea,",
+      "visual_concept": "Behind the glass is a finished sample reel (magnified touchscreen cross-section: fingertip, stylus, gold field arcs over an RGB subpixel row, 'Magnified illustration' footnote). The Claude-style composer floats mid-stage and types 'Your idea'; on 'Claude' the send button fires.",
+      "layout": "Scene full-bleed. Composer card ~0.48-0.53 H, ~74% W (est.; 798x182 measured on video_017). Caption at house position.",
+      "elements": ["sample-reel-touchscreen", "composer-card", "send-button-orange", "model-pill-opus", "spec-labels", "magnified-footnote"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "composer types 'Your idea'", "type": "typewriter with orange caret", "from": "placeholder", "start": 5.9, "end": 6.4, "easing": "linear (est.)", "basis": "estimated from sheet 6.0 'You' typed and strip f207 complete", "notes": "Text mirrors the VO"},
+        {"what": "send fires", "type": "button state flip orange -> grey", "from": "", "start": 6.933, "end": 6.967, "easing": "step", "basis": "measured: f207 orange, f208 grey", "notes": ""}
+      ],
+      "transition_out": {"type": "camera pull-out: prompt dusts away, scene shrinks into one tile of the creator's 3x3 profile grid", "duration": 0.17, "basis": "measured: f211 shrink starts, f215 grid readable, f216 settled"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-COMPOSER-VO-MIRROR", "UI-PROMPT-TYPING", "TXT-PROMPT-DISINTEGRATE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 5, "start": 7.03, "end": 8.03,
+      "narration": "Claude does the rest.",
+      "visual_concept": "Proof: the real speedy_devv profile grid (3x3 of the channel's reels) with every view counter racing up. Then the camera dives straight back into one tile (the touchscreen reel) and play resumes with an empty 'Reply to Claude...' composer. A round trip out and back inside one second.",
+      "layout": "Profile header at ~0.30 H; grid 0.32-1.0 H full width. Caption band above.",
+      "elements": ["profile-header-redrawn", "reel-grid-3x3", "view-counter", "composer-card"],
+      "caption_style": "keyword-box ('Claude')",
+      "animations": [
+        {"what": "pull-out into grid", "type": "scale-down with blur, prompt text dusts off", "from": "full frame", "start": 7.033, "end": 7.2, "easing": "ease-out (fast start)", "basis": "measured: f211-f216", "notes": "events hard change 7.133 is this move, not a cut"},
+        {"what": "grid view counters", "type": "live counter", "from": "~0", "start": 7.2, "end": 7.9, "easing": "ease-out (est.)", "basis": "measured: tile values change every frame f216-f235, settle ~f236", "notes": "e.g. 244 / 130K / 3.2M / 10.0M / 2.0M / 18.2M"},
+        {"what": "dive back into tile", "type": "scale-up into right-middle tile", "from": "grid", "start": 7.967, "end": 8.067, "easing": "ease-in then settle (events: peak at 0.91 of burst)", "basis": "measured: f239 mid, f241 nearly full, f242 settled", "notes": "events hard change 8.0 is this dive"}
+      ],
+      "transition_out": {"type": "continuous (dive lands in next scene)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate whoosh at 7.21 (0.11 s from nearest word start, during pull-out)",
+      "pattern_ids": ["CAM-PULLOUT-INTO-UI", "CAM-ZOOM-DIVE", "TXT-LIVE-COUNTER", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 6, "start": 8.03, "end": 12.4,
+      "narration": "Why does your phone feel your finger but not a pen? And it makes this.",
+      "visual_concept": "Sample question 1 typed live into the composer over the touchscreen reel. On 'pen' a stylus sweeps in from top right and touches the glass, no field arcs bend toward it. Send; the prompt glyphs crumble into gold flecks that fall into the field lines; push-in on 'this.'",
+      "layout": "Composer ~0.50 H; stylus enters top-right toward 0.55 H; field band ~0.58-0.62 H; footnote ~0.70 H.",
+      "elements": ["sample-reel-touchscreen", "stylus-3d", "fingertip-render", "gold-field-arcs", "rgb-subpixel-row", "composer-card", "spec-labels"],
+      "caption_style": "keyword-box ('phone', 'pen?', 'this.')",
+      "animations": [
+        {"what": "typing mirrors VO", "type": "typewriter ~1 char/frame", "from": "placeholder", "start": 8.2, "end": 10.87, "easing": "linear, pauses with speech", "basis": "measured: 'pen' typed f316-f319 as the word is spoken (10.52)", "notes": "Typing trails the caption word by 0-3 frames"},
+        {"what": "stylus sweeps in", "type": "fly-in diagonal with blur", "from": "top-right", "start": 10.3, "end": 10.533, "easing": "ease-out", "basis": "measured: f309 start, f316 at rest", "notes": "Lands on 'pen' (10.52). events burst 10.333-10.667"},
+        {"what": "send + chrome fade", "type": "button flip then container fade", "from": "", "start": 11.2, "end": 11.3, "easing": "linear", "basis": "measured: f336 send grey, f337-f339 card fades leaving bare text", "notes": "Send on 'And' (11.14)"},
+        {"what": "glyphs scatter into scene", "type": "per-glyph particle dissolve, gold tint, falls to field", "from": "composer text", "start": 11.367, "end": 11.733, "easing": "ease-in fall (est.)", "basis": "measured: f341 first glyph jitter, f345 scattered, f352 absorbed", "notes": "Field arcs flare as flecks land"},
+        {"what": "push-in on 'this.'", "type": "camera dolly toward stylus tip", "from": "", "start": 11.767, "end": 12.4, "easing": "ease-out (est.)", "basis": "measured start f353; end est.", "notes": "~1.3x (est.). Field arcs rise into tall loops"}
+      ],
+      "transition_out": {"type": "blur dissolve: composer fades back in empty, then 3-frame crossfade to the keyboard reel", "duration": 0.13, "basis": "measured: f371 composer ghost, f372-f374 blend, f375 clean"},
+      "sfx_guess": "unverifiable; 9.56 is 0.12 s from a word with no visible event",
+      "pattern_ids": ["UI-COMPOSER-VO-MIRROR", "OBJ-FLYIN-BLUR", "TXT-PROMPT-DISINTEGRATE", "CAM-ZOOM-DIVE", "TRN-BLUR-DISSOLVE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 7, "start": 12.4, "end": 14.57,
+      "narration": "How does your keyboard know which key you meant?",
+      "visual_concept": "Sample question 2 over the keyboard reel: extreme macro of iPhone keycaps (a s d / z x) with gold gaps, finger above; an 'e' key-preview balloon pops; a white 'touch zone, invisible' leader label; disclosure note 'Zones drawn visible. On a real iPhone they are invisible.'",
+      "layout": "Keys fill 0.50-0.95 H; composer ~0.49 H; disclosure note bottom right ~0.71 H, 'Magnified illustration' bottom left.",
+      "elements": ["sample-reel-keyboard", "keycaps-macro", "key-preview-balloon", "leader-label", "disclosure-note", "composer-card"],
+      "caption_style": "keyword-box ('keyboard', 'key')",
+      "animations": [
+        {"what": "typing mirrors VO", "type": "typewriter", "from": "'H'", "start": 12.467, "end": 14.3, "easing": "linear", "basis": "measured: 'H' f374, 'How' f377, 'How does your k' f387", "notes": "Starts during the dissolve, on 'How' (12.46)"},
+        {"what": "key preview 'e'", "type": "pop", "from": "", "start": 12.9, "end": 12.933, "easing": "step / tiny overshoot (est.)", "basis": "measured: f387 half, f388 full", "notes": "On 'keyboard' (12.92); strongest transient 12.9 sits on the word"},
+        {"what": "'touch zone, invisible' leader label", "type": "line draw + text blur-in", "from": "", "start": 13.367, "end": 13.433, "easing": "step", "basis": "measured: f401 appears, f402 sharp", "notes": "Fades out f433-f434"}
+      ],
+      "transition_out": {"type": "iris wipe from the send button, thin orange rim", "duration": 0.17, "basis": "measured: send f436, circle f437 small, f440 ~70% W radius, f441 full"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-COMPOSER-VO-MIRROR", "UI-KEY-PREVIEW-POPUP", "TXT-LEADER-CALLOUT", "TXT-DISCLOSURE-NOTE", "TRN-IRIS-FROM-BUTTON", "TXT-PROMPT-DISINTEGRATE"]
+    },
+    {
+      "id": 8, "start": 14.57, "end": 17.17,
+      "narration": "Does keeping your laptop plugged in kill the battery?",
+      "visual_concept": "Sample question 3 over a battery reel: low side view of a laptop edge and cable, a warm amber bloom, the camera orbits up to a 3/4 top view of a plugged-in laptop. On 'kill' a glowing Voronoi crack network spreads from the charging port across the lid, then on 'battery' the lid bursts into shards exposing a molten red-orange core.",
+      "layout": "Laptop fills 0.35-0.75 H; composer ~0.48 H overlapping it.",
+      "elements": ["sample-reel-laptop", "laptop-3d", "magsafe-cable", "warm-bloom", "glow-crack-network", "shards", "molten-core", "composer-card"],
+      "caption_style": "keyword-box ('laptop', 'battery?')",
+      "animations": [
+        {"what": "warm bloom + orbit", "type": "amber light flash masks a camera orbit from side elevation to 3/4 overhead", "from": "", "start": 15.333, "end": 15.8, "easing": "flash 1 frame then decay; orbit ease-out (est.)", "basis": "measured: f459 clean, f460 bloom peak, f462-f474 orbit", "notes": "events hard change 15.333 is this bloom, not a cut"},
+        {"what": "glow crack propagation", "type": "emissive crack network grows from a point", "from": "charging port (bottom-left)", "start": 16.3, "end": 16.467, "easing": "ease-out spread (est.)", "basis": "measured: f489 small cell cluster at port, f492 covers half the lid, f494 whole lid", "notes": "Scene grades to orange at f489; on 'kill' (16.24)"},
+        {"what": "lid bursts", "type": "shards blow outward/upward, core revealed", "from": "", "start": 16.467, "end": 16.867, "easing": "ease-out (est.)", "basis": "measured: f494 first separation, f497 core visible, f506 shards still drifting", "notes": "Peaks with 'battery' (16.58)"},
+        {"what": "send", "type": "button flip", "from": "", "start": 17.1, "end": 17.133, "easing": "step", "basis": "measured: f513 grey", "notes": ""}
+      ],
+      "transition_out": {"type": "iris wipe from the send button into the montage", "duration": 0.17, "basis": "measured: f515 circle, f517 ~half, f519 complete"},
+      "sfx_guess": "candidate at 15.45 (0.15 s from word, right after the warm bloom); others unverifiable",
+      "pattern_ids": ["UI-COMPOSER-VO-MIRROR", "TRN-FLASH-WASH", "CAM-ORBIT-REVEAL", "FX-HEAT-CRACK-BURST", "TRN-IRIS-FROM-BUTTON", "TXT-PROMPT-DISINTEGRATE"]
+    },
+    {
+      "id": 9, "start": 17.17, "end": 18.37,
+      "narration": "Whatever you're curious about.",
+      "visual_concept": "Showreel of other generated reels flashed under the persistent composer: AirPods engine-noise cross-section, rocket/sharp scene with floating bubbles, brand logo + portrait, AirPods again, a burst of circular app icons, a red prohibited sign over the logo, 'Ajax' wordmark.",
+      "layout": "Clips full-bleed or centred tiles; composer fixed at ~0.49 H throughout.",
+      "elements": ["sample-reel-clips", "composer-card"],
+      "caption_style": "keyword-box ('curious')",
+      "animations": [
+        {"what": "montage swaps", "type": "clips held 5-6 frames with 1-2 frame blends", "from": "", "start": 17.267, "end": 18.37, "easing": "step", "basis": "measured: f518-520, f521-526, f527-532, f533-538, f539-544, f545-550", "notes": "Composer keeps typing through every swap"}
+      ],
+      "transition_out": {"type": "1-frame blend back to the touchscreen reel", "duration": 0.033, "basis": "measured: f551 blend, f552 clean"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-SHOWREEL-HARDCUT", "UI-COMPOSER-VO-MIRROR"]
+    },
+    {
+      "id": 10, "start": 18.37, "end": 21.03,
+      "narration": "And it doesn't give you a picture, it gives you the whole",
+      "visual_concept": "'Not a picture': the prompt dusts away, then the full-bleed touchscreen reel shrinks into a white-bordered photo print that tilts and rocks slowly in 3D, a still image. Then it flips on its vertical axis.",
+      "layout": "Print ~0.30-0.80 H, ~42% W at rest, centred; rest of frame near-black.",
+      "elements": ["photo-print-white-border", "sample-reel-still"],
+      "caption_style": "keyword-box ('picture.')",
+      "animations": [
+        {"what": "prompt dust-off", "type": "glyph particle dissolve", "from": "", "start": 18.9, "end": 19.067, "easing": "", "basis": "measured: f567-f572", "notes": ""},
+        {"what": "shrink to print", "type": "scale-down + white border grows + tilt", "from": "full frame", "start": 19.067, "end": 19.4, "easing": "ease-out", "basis": "measured: f572 border appears, f581 rest size", "notes": "events burst 19.1-20.27 peak 18548 px/s is the border/scale artefact"},
+        {"what": "print rock", "type": "slow 3D tilt sway about ±6-8 deg", "from": "", "start": 19.4, "end": 20.9, "easing": "sine (est.)", "basis": "estimated from strip f581-f627", "notes": "Reads as a still object"},
+        {"what": "Y-axis flip", "type": "card flip, edge-on mid-way", "from": "print", "start": 20.933, "end": 21.1, "easing": "ease-in-out", "basis": "measured: f628 starts, f631 edge-on (blank), f632 phone back face, f634 settled", "notes": "events hard change none; burst 20.433-21.133"}
+      ],
+      "transition_out": {"type": "card flip (print becomes phone)", "duration": 0.17, "basis": "measured: f628-f634"},
+      "sfx_guess": "unverifiable (19.78 is 0.16 s from a word during the rock; no visible event)",
+      "pattern_ids": ["TXT-PROMPT-DISINTEGRATE", "OBJ-SCENE-TO-PRINT", "OBJ-FLIP-REVEAL-UNDERSIDE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 11, "start": 21.03, "end": 24.8,
+      "narration": "video with the voice and the captions ready to post.",
+      "visual_concept": "Phone mock-up of an Instagram Reels post playing the touchscreen reel. Each named deliverable is added on its word: an orange voice waveform scrubber on 'voice', in-video karaoke captions on 'captions', an orange Post pill on 'ready', which turns green 'Posted' on 'post' while a view counter races to 18.2M.",
+      "layout": "Phone x 261-834 (53% W), ~0.27-0.80 H, centred. Caption band above.",
+      "elements": ["phone-frame", "reels-ui-redrawn", "voice-waveform-scrubber", "in-video-caption", "post-pill", "posted-pill-green", "view-counter"],
+      "caption_style": "keyword-box ('video,', 'voice', 'captions,', 'post.')",
+      "animations": [
+        {"what": "waveform", "type": "fade/blur in, playhead scrubs", "from": "", "start": 22.067, "end": 22.133, "easing": "step", "basis": "measured: f662 hint, f664 solid", "notes": "On 'voice' (22.10)"},
+        {"what": "in-video caption", "type": "word blur-in inside phone", "from": "", "start": 22.867, "end": 22.9, "easing": "step", "basis": "measured: f686", "notes": "On 'captions' (22.88)"},
+        {"what": "Post pill", "type": "pop", "from": "", "start": 23.533, "end": 23.6, "easing": "step (est.)", "basis": "measured at 15 fps: f706 blurred, f708 solid", "notes": "'ready' 23.38, ~0.2 s lag"},
+        {"what": "Posted + counter", "type": "colour flip orange->green, counter expo-out", "from": "0.0M", "start": 24.0, "end": 24.33, "easing": "expo-out (est.)", "basis": "measured: f720 Posted + 0.0M, f726 18.?M, f730 18.2M", "notes": "'post.' at 23.92"}
+      ],
+      "transition_out": {"type": "zoom into the phone until the bezel nearly fills the frame (droste begins)", "duration": 0.2, "basis": "measured: f744-f750"},
+      "sfx_guess": "unverifiable (22.55 is 0.19 s from a word, during waveform scrub)",
+      "pattern_ids": ["UI-REEL-ASSEMBLY-LAYERS", "TXT-LIVE-COUNTER", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 12, "start": 24.8, "end": 27.37,
+      "narration": "Like this one, this video was made by Claude too.",
+      "visual_concept": "Recursion: the phone scales up to ~94% W with a warm copper rim glow; its screen shows this very reel, phone inside phone inside phone, under a slow continuous push. The caption now sits inside the outer phone's screen. On 'Claude' a big coral Claude starburst spins in over the phones, then shrinks and rises to become the end card's small emblem while the phones fade out.",
+      "layout": "Outer phone 0.20-0.97 H, ~78-94% W; caption inside screen top at house y; starburst centred ~0.55 H, 652 px tall (measured f810).",
+      "elements": ["phone-frame-rim-glow", "droste-recursion", "composer-card", "claude-starburst"],
+      "caption_style": "keyword-box ('one.', 'Claude')",
+      "animations": [
+        {"what": "zoom into phone", "type": "scale-up 0.53W -> ~0.85W with copper rim glow fade-in", "from": "", "start": 24.8, "end": 25.0, "easing": "ease-out", "basis": "measured: f744-f750", "notes": "Screen content crossfades to the recursive view f746-f749"},
+        {"what": "recursive push", "type": "slow continuous dolly", "from": "", "start": 25.0, "end": 27.2, "easing": "linear (est.)", "basis": "estimated from strips", "notes": ""},
+        {"what": "starburst spin-in", "type": "scale + opacity + rotation", "from": "small, translucent", "start": 26.467, "end": 26.567, "easing": "ease-out", "basis": "measured: f794 faint, f795 half, f796-797 solid", "notes": "f794 = 26.467 vs 'Claude' 26.46: exactly on the word. Slow rotation continues (est. ~20 deg/s)"},
+        {"what": "starburst docks to end card", "type": "scale-down (~0.2x) + rise, scene fades, bg warms", "from": "centre", "start": 27.2, "end": 27.367, "easing": "ease-in-out (est.)", "basis": "measured: f816 full size, f818 half, f821 128 px emblem at 0.315 H", "notes": "Background shifts to warm #1B1B16 by f822"}
+      ],
+      "transition_out": {"type": "emblem dock + 5-frame fade to the end card", "duration": 0.17, "basis": "measured: f816-f822"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-DROSTE-RECURSION", "OBJ-LOGO-SPIN-IN", "OBJ-MARK-DOCK-ENDCARD", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 13, "start": 27.37, "end": 29.2,
+      "narration": "Comment folder and I'll send you",
+      "visual_concept": "End card on warm near-black: coral starburst emblem, big 'Comment' (white Bold) + 'FOLDER' (coral), coral 'to get the link' pill, and a row of 4 reel thumbnails with view counters (18.2M, 10.0M, 3.2M, 2.0M).",
+      "layout": "Emblem centre 0.315 H (128 px). Headline y 736-817 (0.38-0.43 H), x 97-985 (82% W). Pill y 875-899 band, x 368-710 (32% W). Thumbnails y ~1082-1300 (0.56-0.68 H), x 135-945.",
+      "elements": ["claude-starburst", "cta-headline", "cta-keyword-coral", "pill-to-get-the-link", "reel-thumbnail", "view-counter"],
+      "caption_style": "keyword-box ('FOLDER')",
+      "animations": [
+        {"what": "'Comment' headline", "type": "blur-in", "from": "", "start": 27.433, "end": 27.5, "easing": "step", "basis": "measured: f823 blurred, f825 sharp", "notes": "Leads 'Comment' (27.52) by 2-3 frames"},
+        {"what": "'FOLDER' in coral", "type": "blur-in", "from": "", "start": 27.9, "end": 27.967, "easing": "step", "basis": "measured: f837 blurred, f839 sharp", "notes": "'folder' at 27.74 (Whisper), ~0.16 s lag"},
+        {"what": "thumbnails", "type": "stagger fade/rise in, left to right", "from": "", "start": 28.0, "end": 28.2, "easing": "ease-out (est.)", "basis": "measured: f840, f842, f844, f846 (2-frame stagger)", "notes": "View counters run ~0.5 s, settle ~f856"},
+        {"what": "pill", "type": "scale/fade in", "from": "", "start": 28.2, "end": 28.333, "easing": "ease-out (est.)", "basis": "measured: f846 small, f850 full", "notes": ""}
+      ],
+      "transition_out": {"type": "crossfade (~8 frames) back to the empty-profile opening state", "duration": 0.27, "basis": "measured: f876 first ghost, f884 clean"},
+      "sfx_guess": "candidate at 27.41 (0.11 s from nearest word, as the end card lands)",
+      "pattern_ids": ["TXT-CTA-KEYWORD-ENDCARD", "OBJ-STAGGER-POP", "TXT-LIVE-COUNTER", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 14, "start": 29.2, "end": 30.13,
+      "narration": "the link.",
+      "visual_concept": "Loop closer: the frame returns to the exact opening state, the empty '@your_account 0 posts' profile with the glowing 'Share your first reel' pill, so autoplay restarts on the wish.",
+      "layout": "Identical to shot 1 frame 0 except the caption.",
+      "elements": ["profile-card-redrawn", "share-first-reel-pill"],
+      "caption_style": "standard",
+      "animations": [],
+      "transition_out": {"type": "loop to frame 0", "duration": 0.0, "basis": "measured: f902 matches f0 apart from caption"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-LOOP-BOOKEND"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "FX-HEAT-CRACK-BURST", "name": "Emissive crack network spreads, then the shell bursts to reveal a molten core", "time_range": "16.30-16.87",
+      "description": "Damage drawn as heat. On the verb the scene grades orange, a cluster of glowing Voronoi cells appears at the source (charging port), the crack network spreads across the whole surface in ~6 frames, then the shell breaks into thick shards that blow outward and upward while a red-orange glowing core and sparks show through.",
+      "sequence": ["f489: orange grade + small glowing cell cluster at port", "f492: network over half the lid", "f494: whole lid cracked, first shards lift", "f497: core visible", "f506: shards drifting outward"],
+      "duration_s": 0.57, "easing": "spread ease-out (est.), burst ease-out (est.)",
+      "visual_requirements": "3D object with a separable shell (pre-fractured mesh or shard sprites), emissive crack texture revealed by a growing radial mask, glowing core layer underneath",
+      "reproduction": "Remotion: crack layer = Voronoi SVG/texture masked by a circle whose radius interpolates from the source point (0->1 over 6 f, Easing.out(cubic)); add a glow (drop-shadow/blur copy). Then shards: per-piece translate along outward normal + rotateZ, spring({damping: 20}); core layer opacity 0->1 under it.",
+      "measurements": {"colors": ["crack glow ~#FFB060 (est.)", "core red-orange ~#E0401A (est.)"], "position": "source at bottom-left port ~x 0.15 W, y 0.62 H"},
+      "basis": "measured (frame times), estimated (colours, easing)"
+    },
+    {
+      "id": "OBJ-MARK-DOCK-ENDCARD", "name": "Hero brand mark shrinks and rises to become the end-card emblem", "time_range": "27.20-27.37",
+      "description": "The big spinning Claude starburst that landed on the brand name does not cut away. It scales down to ~20% and moves up to the end card's emblem slot while the scene under it fades out and the background warms, so the CTA is born from the mark.",
+      "sequence": ["f816: starburst 652 px tall centred ~0.55 H", "f818: about half size, rising", "f820: small, phones nearly gone", "f821: 128 px emblem at 0.315 H on warm #1B1B16", "f823: 'Comment' headline blurs in under it"],
+      "duration_s": 0.17, "easing": "ease-in-out (est.)",
+      "visual_requirements": "Vector brand mark (coral #D16E57 measured), end-card layout with an emblem slot",
+      "reproduction": "Remotion: one persistent <Mark> element across both scenes; interpolate scale 1->0.2 and translateY to slot over 5 f with Easing.inOut(cubic); scene opacity 1->0 in parallel; background colour interpolate #131419 -> #1B1B16.",
+      "measurements": {"size_px": "652 -> 128 px tall", "colors": ["#D16E57", "bg #1B1B16"], "position": "centre 0.55 H -> 0.315 H, x centred"},
+      "basis": "measured"
+    },
+    {
+      "id": "CAM-PULLOUT-INTO-UI", "name": "Pull-out into the creator's profile grid, then dive back (round trip)", "time_range": "7.03-8.07",
+      "description": "Reused. Here the pull-out is followed ~0.8 s later by a CAM-ZOOM-DIVE into a tile, so the grid is a 1-second proof flash rather than an ending (video_017 used the pull-out as its pre-CTA beat).",
+      "sequence": ["f211 shrink starts", "f216 grid settled, counters run", "f239 dive starts", "f242 settled in tile"],
+      "duration_s": 1.03, "easing": "out: ease-out; back: ease-in into settle",
+      "visual_requirements": "Profile grid of real reel thumbnails with counters",
+      "reproduction": "Scale the current scene to the tile rect (5 f), hold, scale a different tile to full frame (4 f)",
+      "measurements": {"position": "grid 0.32-1.0 H full width"},
+      "basis": "measured"
+    }
+  ]
+}

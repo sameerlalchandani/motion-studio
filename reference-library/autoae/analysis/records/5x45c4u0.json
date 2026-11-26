@@ -1,0 +1,94 @@
+{
+  "code": "5x45c4u0",
+  "title": "Character Animations with Red Grid Background MrBeast and Iman Gadzhi-Style",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 8 frames (0.10–2.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a faceless 3D bust that pulls back onto a red grid with a condensed serif headline",
+    "purpose": "punchy portrait hook card for faceless-channel content",
+    "audience": "short-form / faceless creators",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait 9:16; bust centred lower half; headline across the top",
+    "palette_note": "charcoal-to-black bust; saturated red ground with darker grid lines fading to black at the top; white headline",
+    "lighting": "rim light on the bust; red glow ground",
+    "depth": "layered-2.5d",
+    "texture": "grid",
+    "hierarchy": "faceless bust > headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed high-contrast serif, caps (est.)",
+    "weights_scale": "regular, ~9% W",
+    "placement": "top, centred",
+    "line_breaks": "one line, two short phrases",
+    "kinetic": ["other:noise-dissolve-in"],
+    "readability": "high once resolved"
+  },
+  "motion": {
+    "summary": "From a dark frame the bust appears very close and quickly pulls back to a mid shot, revealing the red grid. The headline resolves at the top from a noisy, scratchy dissolve into clean letters.",
+    "techniques": ["ease-out-entrance", "other:noise-dissolve-in"],
+    "easing": "pull-back fast ease-out (est.)",
+    "timing": "dark 0–0.5 s; bust close at ~0.7 s, pulled back by ~1.0 s; headline dissolves in 1.0–1.6 s; hold 1.57–2.17 s measured; net zoom -23 (pull-out)",
+    "principles": "anticipation from the dark lead",
+    "relationships": "headline enters after the camera settles"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "dark lead, fast reveal, short hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D", "parallax": "bust vs grid", "lighting_materials": "rim-lit dark matte bust render"},
+  "graphics": ["3d-object", "grid-background"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB)"},
+  "story": {
+    "structure": ["hook"],
+    "beats": [
+      {"t": 0.7, "role": "hook", "what": "faceless bust fills frame"},
+      {"t": 1.6, "role": "hook", "what": "headline resolves"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) bust render with scale keyframes, grid shape layer with gradient, text revealed via fractal-noise matte",
+    "remotion_approach": "Img scale 2→1 spring; headline masked with an animated noise threshold (SVG feTurbulence + feComponentTransfer)",
+    "assets_needed": "faceless bust render",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Headline resolves through a scratchy noise dissolve",
+      "technique_tags": ["other:noise-dissolve-in"],
+      "t_start": 1.0, "t_end": 1.6,
+      "what": "The title appears as broken, scratchy fragments that fill in to solid letters over about half a second.",
+      "why_it_works": "Feels like ink or film grain developing, which suits gritty, dramatic hooks.",
+      "sequence": ["fragments of strokes appear", "noise threshold drops", "letters solid"],
+      "timing_easing": "~0.6 s, ease-out (est.)",
+      "requirements": "noise matte",
+      "suitable_for": "dramatic titles, documentary hooks",
+      "unsuitable_for": "clean corporate looks",
+      "variations": "dissolve out the same way; per-word staggered dissolve",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Extreme close pull-back reveal of a central figure",
+      "technique_tags": ["pull-out"],
+      "t_start": 0.5, "t_end": 1.0,
+      "what": "The figure is first seen too close to read, then the frame pulls back quickly to reveal it with the background.",
+      "why_it_works": "Starting too close creates a jolt and the reveal gives an instant read of the subject.",
+      "sequence": ["dark", "figure fills frame", "fast pull-back to mid shot"],
+      "timing_easing": "~0.3–0.5 s, ease-out (est.)",
+      "requirements": "high-res subject",
+      "suitable_for": "hooks, character intros",
+      "unsuitable_for": "small or low-res assets",
+      "variations": "add a slight rotation that settles",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong graphic contrast and a tidy hook; the bust render is generic stock",
+  "notable": false
+}

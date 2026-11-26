@@ -1,0 +1,85 @@
+{
+  "code": "ev7ws4va",
+  "title": "Dual Image Crossover Spin & Reveal",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–7.01 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two rounded footage cards that cross past each other in tilted 3D, then one settles as a single hero card",
+    "purpose": "energetic footage transition / double-clip showcase",
+    "audience": "social and creator-video viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["section-transition", "feature-showcase"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two large cards on opposing diagonals (upper and lower halves), oversized so they crop at frame edges; ends with one centred card",
+    "palette_note": "charcoal ground; cards are placeholder striped blue/white footage slots; no accent of their own",
+    "lighting": "flat, no shadows",
+    "depth": "layered-2.5d",
+    "texture": "motion blur on fast moves",
+    "hierarchy": "footage cards only"
+  },
+  "typography": {"present": false, "faces": "n/a (placeholder text is inside the footage slot)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Two cards slide in from opposite sides on tilted planes, pass each other, whip, swap places and briefly merge into one blurred card. One card finally sits centred with a gentle perspective tilt before falling out the bottom of frame.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance", "other:perspective-tilt-cards"],
+    "easing": "fast ease-in-out whips with heavy motion blur; settles are soft (est.)",
+    "timing": "enter 0.3–1.0 s; crossover/merge peak ~2.2–2.6 s; second swap 3.5–4.3 s; hero hold 5.0–6.1 s; drop-out 6.3–7.0 s (estimated from sheet and strip peaks)",
+    "principles": "overlap: the two cards move with offset timing; follow-through in the tilt as each settles",
+    "relationships": "cards move on mirrored, counter-directional vectors so they always read as a pair"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "whip-pan", "duration": 0.5, "basis": "estimated", "note": "cards whip and blur into one; detector logs false cuts here"},
+      {"t": 6.3, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "hero card exits downward"}
+    ],
+    "rhythm": "four motion bursts separated by short holds; the detector's 13 'shots' are motion artefacts, not cuts"
+  },
+  "camera_3d": {
+    "moves": ["static", "dutch-roll"],
+    "perspective": "2.5D layers with per-card Y/X rotation",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "two cards cross in"},
+      {"t": 2.4, "role": "reveal", "what": "cards merge into one"},
+      {"t": 5.9, "role": "reveal", "what": "single hero card settles"},
+      {"t": 6.7, "role": "ending", "what": "card drops out of frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two 3D footage layers with rounded mask, position + Y-rotation keyframes, CC Force Motion Blur",
+    "remotion_approach": "two divs with perspective + rotateY/rotateZ, translate keyframes via interpolate with Easing.inOut; CSS blur proportional to velocity",
+    "assets_needed": "two video clips or images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Counter-sliding tilted card pair that merges into one",
+      "technique_tags": ["push-slide", "trail-motion-blur", "element-carry-over"],
+      "t_start": 0.3, "t_end": 2.6,
+      "what": "Two oversized media cards slide in from opposite sides on diagonal tilted planes, pass each other, then whip together into a single blurred card.",
+      "why_it_works": "Opposing vectors create tension; the merge gives a clean single focus to cut on.",
+      "sequence": ["card A enters top from left, card B bottom from right", "both drift to offset positions", "fast whip toward each other with blur", "they overlap into one card"],
+      "timing_easing": "entries ~0.6 s ease-out; whip ~0.4 s ease-in-out (est.)",
+      "requirements": "two media clips, motion blur",
+      "suitable_for": "before/after, two-clip openers, fast montage hand-offs",
+      "unsuitable_for": "calm or text-heavy pieces",
+      "variations": "three cards; vertical stack for portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "busy and energetic but repetitive; heavy blur hides the moves and the ending drop is abrupt",
+  "notable": false
+}

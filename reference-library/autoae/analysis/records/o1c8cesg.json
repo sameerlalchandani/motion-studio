@@ -1,0 +1,80 @@
+{
+  "code": "o1c8cesg",
+  "title": "Dynamic Text Break Segment-by-Segment Reveal",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 8 frames (0.10–1.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a plain white headline breaks and re-forms as a two-line glowing title with one skewed segment",
+    "purpose": "quick headline stinger that turns a flat title into a styled one",
+    "audience": "gaming, sports and hype edits",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred single line, then a two-line stack (small kicker above, main line below)",
+    "palette_note": "black ground; white type at start; yellow kicker and orange main line with a warm glow after the break",
+    "lighting": "outer glow on type",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "main line > kicker line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed grotesk, caps (est.); last segment italic-skewed",
+    "weights_scale": "main line ~6% W cap height; kicker ~4.5% W",
+    "placement": "centred, upper third",
+    "line_breaks": "kicker 1 line, main line split into two segments with a gap",
+    "kinetic": ["split-reveal", "stretch-squash", "swap-replace"],
+    "readability": "high once settled (~1 s hold)"
+  },
+  "motion": {
+    "summary": "A static white headline snaps away and the title re-forms segment by segment in warm colours, with one word group skewed for attitude. Segments wobble into their final slant and then hold.",
+    "techniques": ["scale-burst", "follow-through-overlap"],
+    "easing": "snappy pop with small settling wobble (est.)",
+    "timing": "white title 0.0–0.3 s; break ~0.37 s (detected cut); segments settle 0.4–0.83 s; hold 0.83–1.9 s (measured)",
+    "principles": "follow-through: skewed segment keeps rocking briefly after landing",
+    "relationships": "kicker and main line appear together; the skewed segment is offset from its neighbour"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 0.37, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "detected cut where the white title is replaced by the coloured build"}],
+    "rhythm": "one hit then hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; the single hit at ~0.37 s suggests a sound-effect sync"},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [{"t": 0.1, "role": "hook", "what": "plain title shown"}, {"t": 0.4, "role": "emphasis", "what": "title breaks into styled segments"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text split into separate layers per segment, skew/rotation keyframes, glow and gradient fill",
+    "remotion_approach": "split title into spans; spring() on scale and skewX per span with a stagger; text-shadow glow",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Flat title snaps into styled segments",
+      "technique_tags": ["split-reveal", "stretch-squash"],
+      "t_start": 0.3, "t_end": 0.83,
+      "what": "A neutral headline is shown first, then cut to a version where the words are split into segments, coloured, glowing, and one segment is skewed differently from the rest.",
+      "why_it_works": "The before state makes the styling feel like an event; the one off-axis segment adds energy without breaking legibility.",
+      "sequence": ["plain headline holds briefly", "hard swap on a beat", "segments pop in with small rotations", "kicker line lands above", "everything settles and holds"],
+      "timing_easing": "~0.45 s settle after the cut, springy (est.)",
+      "requirements": "a short headline that splits into 2–3 word groups",
+      "suitable_for": "hype titles, chapter stingers, reaction captions",
+      "unsuitable_for": "corporate or calm tones",
+      "variations": "segments enter from different directions; colour change per segment",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic but the orange glow and condensed caps are stock-looking; the before/after idea is the only takeaway",
+  "notable": false
+}

@@ -1,0 +1,73 @@
+{
+  "code": "zg06xdmb",
+  "title": "Realistic Phone Notification Animation with 3 Stacking Texts",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a phone lock screen rises into frame and three message notifications stack onto it",
+    "purpose": "show incoming messages as a hook or story beat",
+    "audience": "social creators, app marketers",
+    "genre": ["ui-ux-walkthrough", "social-creator"],
+    "use_case": ["hook-opener", "app-demo", "social-post"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; phone ~50% W centred; notifications stack in the lower half of the screen above the dock icons",
+    "palette_note": "dark teal-grey radial backdrop; lock screen with blue/lavender abstract wallpaper; translucent dark notification cards with green app icon; white clock",
+    "lighting": "soft radial backdrop glow",
+    "depth": "layered-2.5d",
+    "texture": "glass blur on notification cards",
+    "hierarchy": "clock > notification stack > wallpaper"
+  },
+  "typography": {
+    "present": true,
+    "faces": "system UI sans (SF-like, est.)",
+    "weights_scale": "clock large; notification text ~1.5% W",
+    "placement": "inside notification cards",
+    "line_breaks": "app label + title + one-line message per card",
+    "kinetic": ["slide-in"],
+    "readability": "low; notification copy is tiny"
+  },
+  "motion": {
+    "summary": "The phone slides up from below the frame and settles at centre. Three notifications then drop onto the lock screen one after another, each pushing the stack down, and the scene holds.",
+    "techniques": ["ease-out-entrance", "stagger-cascade"],
+    "easing": "ease-out rise; notifications drop with slight ease-out (est.)",
+    "timing": "phone rise 0.3–1.2 s (flow peak ~0.6 s); notifications ~1.5, ~2.0, ~2.5 s; hold 2.6–15.0 s (measured)",
+    "principles": "overlap: each new card shifts the earlier ones",
+    "relationships": "newest card on top, older ones pushed down: real iOS stacking logic"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "2.5 s of action, 12 s static hold (template padding)"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D mockup", "parallax": "none", "lighting_materials": "glassy notification cards"},
+  "graphics": ["phone-mockup", "notification", "app-screen"],
+  "audio": {"present": true, "notes": "not listened; notification arrivals likely synced to ping sounds"},
+  "story": {"structure": ["hook", "setup"], "beats": [{"t": 1.0, "role": "hook", "what": "phone appears"}, {"t": 2.5, "role": "setup", "what": "third message lands"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) phone mockup precomp with position keyframes; notification precomps with staggered position + opacity",
+    "remotion_approach": "phone frame component; notifications array rendered with index-based delay; each card spring translateY -20→0 and previous cards' y offset interpolated by count",
+    "assets_needed": "phone frame, wallpaper",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Lock-screen notification stack (newest pushes oldest down)",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 1.4, "t_end": 2.6,
+      "what": "Message cards land at the top of a stack on a lock screen, each new one nudging the earlier ones down, with ~0.5 s between arrivals.",
+      "why_it_works": "Viewers know the feeling of messages piling up, so the rhythm alone says 'something is happening' before the text is read.",
+      "sequence": ["phone rises into frame", "card 1 drops in", "card 2 drops above, card 1 shifts down", "card 3 repeats", "hold"],
+      "timing_easing": "~0.5 s apart, ~0.3 s per drop, ease-out (est.)",
+      "requirements": "phone mockup, 3 short messages",
+      "suitable_for": "story hooks, social proof, app launch, 'you've got orders' moments",
+      "unsuitable_for": "landscape-only formats; long messages",
+      "variations": "accelerating arrivals; phone tilts and zooms into the top card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "convincing mockup and correct stacking behaviour, but tiny copy and a 12 s dead hold",
+  "notable": false
+}

@@ -1,0 +1,88 @@
+{
+  "code": "3reoqhoz",
+  "title": "3D Left-to-Right Diagonal Slide",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a full-frame website screenshot pulls back into a tilted 3D slab, slides diagonally across, and pushes back in to full frame",
+    "purpose": "out-and-back showcase move for a web page; loopable",
+    "audience": "SaaS marketers, web designers",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "section-transition"],
+    "tone": ["corporate-clean", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "starts and ends full-bleed; mid-clip the slab sits ~60% W, tilted, travelling from left to right and down",
+    "palette_note": "dark surround revealed only mid-move; page is light with purple accents (sample content)",
+    "lighting": "faint rim glow on the slab",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "page headline > UI"
+  },
+  "typography": {
+    "present": false,
+    "faces": "only the sample page",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "headline readable throughout"
+  },
+  "motion": {
+    "summary": "The page shrinks back from full frame with a tilt toward the upper-left, drifts diagonally rightward while slowly flattening, and then pushes forward until it fills the frame again.",
+    "techniques": ["continuous-loop", "trail-motion-blur"],
+    "easing": "ease-out on pull-back; slow drift; ease-in-out push-in with some jitter in flow near the end (est.)",
+    "timing": "pull-back 0.1–1.0 s (flow peak ~0.3 s); drift 1.0–3.5 s; push to full frame 3.6–4.9 s (estimated); no holds; net pan (-71,-82) px (measured)",
+    "principles": "symmetry: the move starts and ends on the same framing",
+    "relationships": "tilt decreases as the slab nears centre, so it flattens as it returns"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one continuous arc"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "pan", "push-in"],
+    "perspective": "3D plane in perspective",
+    "parallax": "none (single plane)",
+    "lighting_materials": "rim glow"
+  },
+  "graphics": ["browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["loop"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "slab reveals its edges"},
+      {"t": 4.9, "role": "loop", "what": "back to full frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer position/rotation keys with AE camera, first and last keys matched",
+    "remotion_approach": "CSS 3D transform keyframes with matching first/last values; Easing.inOut(Easing.cubic)",
+    "assets_needed": "one screenshot",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Full-frame screen pulls out to a tilted slab and returns to full frame",
+      "technique_tags": ["pull-out", "push-in", "continuous-loop"],
+      "t_start": 0.1, "t_end": 4.9,
+      "what": "A screen that fills the frame backs away into a tilted object, travels a diagonal arc, and comes back to fill the frame.",
+      "why_it_works": "It reveals the screen as an object, which adds production value, and because it returns to full frame it can bridge two full-screen clips.",
+      "sequence": ["full-frame screen", "pull back and tilt", "diagonal drift while flattening", "push in to full frame"],
+      "timing_easing": "~5 s arc, ease-in-out at both ends (est.)",
+      "requirements": "one screen capture",
+      "suitable_for": "bridging between screen recordings, SaaS demos",
+      "unsuitable_for": "beat-driven montage",
+      "variations": "return to a different screen (swap at the far point)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "smooth and practical; very similar to sibling screenshot moves, nothing distinctive",
+  "notable": false
+}

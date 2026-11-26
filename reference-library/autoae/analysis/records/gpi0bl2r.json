@@ -1,0 +1,83 @@
+{
+  "code": "gpi0bl2r",
+  "title": "3-Step Box Flowchart Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a big numbered tile with a typed label shrinks into a row of three numbered tiles",
+    "purpose": "three-step list or plan overview",
+    "audience": "YouTubers, course creators",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred tile, then three tiles evenly spaced in a row with labels beneath",
+    "palette_note": "black ground with faint hexagon mesh; glossy purple-gradient tiles; white numerals and labels",
+    "lighting": "glossy highlight on tiles",
+    "depth": "layered-2.5d",
+    "texture": "hex mesh, glossy tiles",
+    "hierarchy": "numbers > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans, bold (est.)",
+    "weights_scale": "numerals ~25% of tile; labels ~4% H",
+    "placement": "numeral inside tile, label below",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A large tile with '1' floats up and its label types in below. It then shrinks into the first slot of a row as two empty tiles appear, whose numerals and labels fill in; the row scales down slightly and holds.",
+    "techniques": ["ease-out-entrance", "stagger-cascade"],
+    "easing": "smooth ease-out; slight drift (est.)",
+    "timing": "tile 1 + label 0.1–1.9 s; shrink to row ~2.0–2.2 s (cut detected ~2.1 s); tiles 2–3 fill 2.2–3.3 s; settle 3.3–4.3 s; hold 4.4–10.0 s (from strip)",
+    "principles": "none strong; mostly linear builds",
+    "relationships": "tile 1 carries over from hero to row slot"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.1, "type": "element-carry-over", "duration": 0.3, "basis": "estimated", "note": "hero tile becomes first row tile; registered as a cut"}],
+    "rhythm": "hero beat, quick fill, very long hold (5.6 s)"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glossy gradient tiles"},
+  "graphics": ["counter-number", "geometric-shapes", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "step 1 introduced"},
+      {"t": 3.97, "role": "explanation", "what": "all three steps in a row"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp tiles with scale/position keys, text animator type-on",
+    "remotion_approach": "hero tile layoutId-style interpolation from centre-large to slot 1; tiles 2–3 spring in; labels via character slice",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Hero item shrinks into the first slot of its list",
+      "technique_tags": ["element-carry-over", "stagger-cascade"],
+      "t_start": 1.9, "t_end": 3.3,
+      "what": "The first item is shown big on its own, then scales down and moves into the first slot of a row while the remaining slots appear and fill.",
+      "why_it_works": "Introduces item one with weight, then shows it is part of a set without a cut.",
+      "sequence": ["hero tile centred with label", "tile scales to ~50% and moves left", "slots 2 and 3 appear empty", "numbers and labels fill in order"],
+      "timing_easing": "~0.3 s shrink, ~1 s fill (est.)",
+      "requirements": "a numbered list of 3–5",
+      "suitable_for": "steps, agendas, plans",
+      "unsuitable_for": "items that need long descriptions",
+      "variations": "each item gets its own hero beat before docking",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "glossy gradient tiles on hex mesh look dated; 5.6 s dead hold",
+  "notable": false
+}

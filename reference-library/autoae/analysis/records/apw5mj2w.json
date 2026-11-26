@@ -1,0 +1,89 @@
+{
+  "code": "apw5mj2w",
+  "title": "6 Highlighted Footage Boxes with Bold Titles",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "portrait info cards (image, highlighted title, body) emerge one by one from behind the previous card to build a row of three, then a second row of three rises in front",
+    "purpose": "present six items, tips or products as overlapping cards",
+    "audience": "YouTube list viewers, marketers",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["list-reveal", "feature-showcase"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "one centred card; then overlapping rows of three, back row shifted up, front row overlapping its lower half",
+    "palette_note": "deep indigo grid ground; each card's image in a different saturated hue; magenta highlight bar behind each title; white card bodies",
+    "lighting": "soft drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "newest card > title > body"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold sans titles with highlight bar; small body text (est.)",
+    "weights_scale": "titles ~2% H; body ~1.2% H",
+    "placement": "inside cards under the image",
+    "line_breaks": "one-line title, 4-line body",
+    "kinetic": ["highlight-box"],
+    "readability": "titles medium; body too small"
+  },
+  "motion": {
+    "summary": "The first card zooms in with blur, and its title highlight wipes on. Each next card slides out from behind the last with blur, nudging the row left to keep it centred, and its highlight wipes on. Once three are in, the row shrinks and lifts, and a second row of three rises from below in front of it.",
+    "techniques": ["stagger-cascade", "trail-motion-blur", "mask-reveal"],
+    "easing": "ease-out on slides; row reflow ease-in-out (est.)",
+    "timing": "card 1 0.1–0.5 s; highlight ~0.9 s; card 2 1.1–1.9 s; card 3 2.9–3.7 s; row lift 4.3–4.7 s; second row 4.8–5.6 s; holds 0.37–0.87, 2.53–3.03, 3.73–4.37, 5.67–7.03 s (measured)",
+    "principles": "overlap: each new card overlaps the last; follow-through on row reflow",
+    "relationships": "cards emerge from behind their predecessor; existing row shifts to keep the group centred"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "steady build, one card per ~1 s, second row arrives as a group"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "first card"},
+      {"t": 3.7, "role": "explanation", "what": "row of three"},
+      {"t": 5.7, "role": "payoff", "what": "six cards in two rows"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomps with position keys and motion blur; title highlight via animated mask; group scale on a null",
+    "remotion_approach": "cards absolutely positioned by index; each new card translateX from the previous card's x; container translate to recentre; highlight as a scaleX bar behind the title",
+    "assets_needed": "six images, card copy",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Each card emerges from behind the last; row recentres; second row rises in front",
+      "technique_tags": ["stagger-cascade", "mask-reveal", "other:layout-reflow"],
+      "t_start": 1.1, "t_end": 5.6,
+      "what": "New cards slide out from behind the previous one while the whole row shifts to stay centred; when a row is full it shrinks and lifts so a second row can rise in front, overlapping it.",
+      "why_it_works": "Growth from behind keeps every card connected to the last and the frame balanced, and the overlapping second row gives depth without 3D.",
+      "sequence": ["single card centred", "card 2 slides out right from behind, row recentres", "card 3 the same", "row scales down and moves up", "row 2 rises from below in front"],
+      "timing_easing": "~0.8 s per card, ease-out; row lift ~0.4 s (est.)",
+      "requirements": "4–6 cards",
+      "suitable_for": "top lists, product ranges, team members",
+      "unsuitable_for": "items needing long readable text",
+      "variations": "columns instead of rows; cards flip to reveal backs",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "good reflow logic; lorem-sized body text and loud placeholder colours look stock",
+  "notable": false
+}

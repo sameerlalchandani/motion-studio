@@ -1,0 +1,87 @@
+{
+  "code": "gy3b9nbv",
+  "title": "AutoAE SaaS Launch Pt.5 · 3D Fast Case Showcase",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–16.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single glass-framed media card flips on its vertical axis to show six cases in turn, the last one scaling up to fill the frame",
+    "purpose": "quick-fire showcase of six example outputs",
+    "audience": "SaaS prospects, creators",
+    "genre": ["saas-software-demo", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "app-demo"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; one card centred at ~45% W; small caption in the frosted frame above the media; final card full-frame",
+    "palette_note": "white with soft lilac radial haze; frosted translucent card frame; media placeholders in blue, violet, pink, green, orange, slate",
+    "lighting": "soft shadow under card; frame catches a light tint of the media colour",
+    "depth": "true-3d",
+    "texture": "frosted glass frame",
+    "hierarchy": "media > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk small (est.)",
+    "weights_scale": "caption ~1.5% W",
+    "placement": "top of card frame",
+    "line_breaks": "one line",
+    "kinetic": ["static"],
+    "readability": "low; caption tiny"
+  },
+  "motion": {
+    "summary": "The card fades up, then every ~2.3 s it spins around its vertical axis in perspective, swapping to the next case when edge-on, and settles with a slight wobble. After the sixth case it scales up until the media fills the frame.",
+    "techniques": ["card-flip", "follow-through-overlap", "ease-out-entrance"],
+    "easing": "flips fast ease-in-out with a small settle wobble (est.)",
+    "timing": "card in 0.1–1.0 s; flips at ~1.8, ~4.0, ~6.4, ~8.8, ~11.2 s (strip peaks, measured); final scale-up ~13.0–14.0 s (peak ~13.5 s); holds 2.33–3.6, 4.4–6.07, 6.87–8.4, 9.27–10.77, 11.7–12.67, 13.83–16.03 s (measured)",
+    "principles": "follow-through: card wobbles after each flip",
+    "relationships": "one object carries all content; swap happens at the edge-on moment"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.8, "type": "rotate-3d-cube", "duration": 0.5, "basis": "estimated", "note": "Y-axis card flip swap; repeated 5 times"},
+      {"t": 13.0, "type": "zoom-through", "duration": 1.0, "basis": "estimated", "note": "last card scales to full frame"}
+    ],
+    "rhythm": "metronomic ~2.4 s per case, long full-frame hold at the end"
+  },
+  "camera_3d": {"moves": ["static", "push-in"], "perspective": "perspective 3D card", "parallax": "none", "lighting_materials": "frosted glass frame"},
+  "graphics": ["video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof", "payoff"],
+    "beats": [
+      {"t": 1.07, "role": "proof", "what": "case 1"},
+      {"t": 11.73, "role": "proof", "what": "case 6"},
+      {"t": 14.0, "role": "payoff", "what": "final case fills frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer card with Y-rotation keyframes, media swapped by opacity at 90°, scale to fill",
+    "remotion_approach": "div with perspective + rotateY spring per step; render media index = floor(step) switched when |angle|>90; final scale interpolate",
+    "assets_needed": "6 media clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Single card flips on Y to cycle cases, last one zooms to full frame",
+      "technique_tags": ["card-flip", "zoom-through"],
+      "t_start": 1.8, "t_end": 14.0,
+      "what": "One framed card keeps flipping on its vertical axis, changing content at the edge-on moment, and the final case scales up to become the full screen.",
+      "why_it_works": "Keeps the eye in one spot for many items, and the final zoom marks the end of the list.",
+      "sequence": ["card holds case N", "spins to edge", "swaps to case N+1", "lands with wobble", "repeat", "last case scales to full frame"],
+      "timing_easing": "~0.5 s per flip, ease-in-out with settle (est.)",
+      "requirements": "uniform-aspect media set",
+      "suitable_for": "portfolio reels, examples, case showcases",
+      "unsuitable_for": "items needing comparison side by side",
+      "variations": "flip direction alternates; flip on X axis; card tilts toward camera between flips",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but very repetitive; six identical flips at a fixed beat with no variation",
+  "notable": false
+}

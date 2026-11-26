@@ -1,0 +1,109 @@
+{
+  "code": "txetu8he",
+  "title": "3D Object Typography Animation 3 Message Scenes",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three two-word messages, each with a symbolic 3D object (clock, balance symbol, compass) parked in front of the headline and smaller copies floating around",
+    "purpose": "brand message reel: three slogans each tied to a metaphor object, ending on a brand line",
+    "audience": "social viewers; brand or agency audiences",
+    "genre": ["kinetic-typography", "3d-motion-product-viz"],
+    "use_case": ["title-card", "announcement", "outro-cta"],
+    "tone": ["bold-loud", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; headline centred at mid-height; one large object overlapping the headline centre; 2–3 smaller copies of the object at the corners",
+    "palette_note": "white ground crossed by soft grey window-blind shadows; black or red bold italic display type; objects in black, white and brass",
+    "lighting": "soft gobo shadows across the ground, glossy speculars on the objects",
+    "depth": "layered-2.5d",
+    "texture": "window-light shadow pattern",
+    "hierarchy": "object + headline lock-up > brand subline > floating copies"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic grotesque display + regular sans subline (est.)",
+    "weights_scale": "display black italic ~17% W per line; subline ~7% W",
+    "placement": "centred two-line stack with the object over the middle letters; subline right-aligned under it",
+    "line_breaks": "two words, one per line",
+    "kinetic": ["outline-to-fill", "split-reveal", "typewriter"],
+    "readability": "medium-high; each message holds ~2 s, though the object covers middle letters"
+  },
+  "motion": {
+    "summary": "Each scene starts with outlined letters that fill in while the hero object spins gently in front, and floating copies drift at the corners. Scenes change with a horizontal-slice smear, and the last scene pushes in so the object grows to the top-left and the brand line types on.",
+    "techniques": ["orbit-rotation", "parallax-layers", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "smooth ease-out settles; the final push is a broad ease-in-out (flow ramp on strip, est.)",
+    "timing": "scene 1 0–3.2 s; slice transition ~3.3 s; scene 2 3.5–6.2 s; slice transition ~6.3 s; scene 3 holds 6.8–9.2 s (measured hold); push 9.2–10.4 s; end card to 12.0 s",
+    "principles": "overlap: the outline fill and object spin run together; follow-through: corner copies keep drifting during holds",
+    "relationships": "the hero object and its corner copies rotate in sync, so the whole frame reads as one object family"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.3, "type": "glitch", "duration": 0.3, "basis": "estimated", "note": "everything breaks into horizontal slices that smear sideways, then resolve into the next scene"},
+      {"t": 6.3, "type": "glitch", "duration": 0.3, "basis": "estimated", "note": "same slice smear"},
+      {"t": 9.5, "type": "zoom-through", "duration": 0.9, "basis": "estimated", "note": "push-in reframes the last scene into the end card"}
+    ],
+    "rhythm": "three even ~3 s message blocks, last block extended into an end card"
+  },
+  "camera_3d": {
+    "moves": ["static", "push-in"],
+    "perspective": "3D objects over a flat text plane",
+    "parallax": "slight between corner copies and the headline",
+    "lighting_materials": "glossy plastic and brushed brass objects with crisp highlights"
+  },
+  "graphics": ["3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "cta"],
+    "beats": [
+      {"t": 1.57, "role": "hook", "what": "first message filled with its object"},
+      {"t": 3.97, "role": "emphasis", "what": "second message in red"},
+      {"t": 7.17, "role": "emphasis", "what": "third message"},
+      {"t": 10.37, "role": "cta", "what": "brand line types on under the enlarged object"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-rendered or Element 3D objects with Y rotation; text with stroke-to-fill; Venetian-blinds or slice displacement for transitions; gobo shadow as a blurred image layer",
+    "remotion_approach": "R3F GLTF objects rotating on Y over a DOM headline; outline-to-fill via -webkit-text-stroke then color interpolate; slice transition as N clip-path strips with staggered translateX + blur",
+    "assets_needed": "3 GLTF/PNG-sequence objects; a blurred window-shadow plate",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Metaphor object parked over the headline centre",
+      "technique_tags": ["orbit-rotation", "parallax-layers"],
+      "t_start": 0.77, "t_end": 9.2,
+      "what": "A large spinning 3D object overlaps the middle of a two-line headline, with small copies of the same object floating at the frame corners.",
+      "why_it_works": "The object adds meaning to the slogan without extra copy, and covering part of the words forces a closer read.",
+      "sequence": ["object spins into place over the text", "outlined letters fill", "corner copies drift", "subline reveals under the lock-up"],
+      "timing_easing": "lock-up builds in ~1 s; holds ~2 s (est.)",
+      "requirements": "one symbolic 3D object per message; heavy display type",
+      "suitable_for": "slogans, value statements, chapter titles",
+      "unsuitable_for": "long copy; text that must stay fully legible",
+      "variations": "object passes behind one line and in front of the other; object swaps per word",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Horizontal-slice smear between message scenes",
+      "technique_tags": ["glitch", "trail-motion-blur"],
+      "t_start": 3.3, "t_end": 3.6,
+      "what": "The whole frame splits into thin horizontal bands that streak sideways at different speeds, then reassemble as the next scene.",
+      "why_it_works": "It is fast and on-beat, and it keeps the same objects visible through the cut so the scenes feel linked.",
+      "sequence": ["bands begin offsetting left/right", "streaks with motion blur", "next scene's bands snap back into alignment"],
+      "timing_easing": "~0.3 s total, ease-in then hard stop (est.)",
+      "requirements": "none beyond two scenes",
+      "suitable_for": "fast scene swaps in typographic reels",
+      "unsuitable_for": "calm, premium pacing",
+      "variations": "vertical slices; slices in brand colour; stagger by band index",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong object-as-metaphor idea and nice window-shadow ground; the slice transitions and outline-to-fill are stock moves",
+  "notable": false
+}

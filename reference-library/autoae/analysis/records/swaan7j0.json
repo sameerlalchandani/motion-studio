@@ -1,0 +1,83 @@
+{
+  "code": "swaan7j0",
+  "title": "Dynamic Point-to-Point Transition Video",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two labelled diamond nodes linked by a line, each with a media thumbnail beneath",
+    "purpose": "show a move or progression from point A to point B",
+    "audience": "explainer and creator-video viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two nodes at left and right thirds on one horizontal line, labels above, thumbnails below",
+    "palette_note": "charcoal grid ground with dust specks; magenta diamond nodes with soft glow; white connector and labels; thumbnails carry their own colour",
+    "lighting": "faint glow on nodes, drop shadow on labels",
+    "depth": "flat-2d",
+    "texture": "dust and faint grid",
+    "hierarchy": "nodes > labels > thumbnails"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold sans (Impact-like, est.)",
+    "weights_scale": "labels ~5% H",
+    "placement": "above each node",
+    "line_breaks": "single word + number",
+    "kinetic": ["scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The first node bounces up from below with its label and thumbnail. The whole set pans left as a line shoots out to a second node, which pops on with its own thumbnail.",
+    "techniques": ["elastic-bounce", "path-draw-stroke", "other:stop-motion-stepping"],
+    "easing": "bouncy pops, stepped/jittery frame cadence (est.)",
+    "timing": "node 1 rises 0.1–0.6 s; thumbnail 1 at ~1.0 s; slide left + line draw 1.1–1.5 s; node 2 + thumbnail 1.6–2.1 s; hold to 3.0 s (est.)",
+    "principles": "overlap: line draws while the frame is still panning",
+    "relationships": "the pan follows the line's direction, so the move reads as travel"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.2, "type": "push-slide", "duration": 0.35, "basis": "estimated", "note": "node 1 group slides left to make room; detector logs a false cut"}],
+    "rhythm": "quick, two beats then hold"
+  },
+  "camera_3d": {"moves": ["pan"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "point 1 appears"},
+      {"t": 1.6, "role": "explanation", "what": "line reaches point 2"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with bounce expression, Trim Paths line, Posterize Time, parent null for the pan",
+    "remotion_approach": "flex row inside a translateX wrapper; spring() pops; SVG line scaleX; thumbnails as Img cards",
+    "assets_needed": "two images or clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Node-to-node hop with pan that follows the connector",
+      "technique_tags": ["path-draw-stroke", "push-slide", "elastic-bounce"],
+      "t_start": 0.1, "t_end": 2.1,
+      "what": "A labelled node pops on, then the frame slides it aside while a connector shoots to a second node that pops on; each node carries a small media card.",
+      "why_it_works": "Panning in the line's direction makes a static diagram feel like a journey.",
+      "sequence": ["node A bounces in with label", "media card A pops under it", "group slides left as connector draws right", "node B and card B pop in"],
+      "timing_easing": "~2 s total, bouncy pops (est.)",
+      "requirements": "two labels, two media items",
+      "suitable_for": "step 1 → step 2, before/after, travel stops",
+      "unsuitable_for": "more than 4 nodes without scrolling",
+      "variations": "chain of nodes with continuous pan; vertical timeline",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and quick; generic glow diamonds and dated label shadows",
+  "notable": false
+}

@@ -1,0 +1,99 @@
+{
+  "code": "s73o4gxc",
+  "title": "Dynamic Text Reveal with Motion Footage Placeholder",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.00 s) + 1 strip 1.95–2.85 s @30fps (28 frames)",
+  "content": {
+    "subject": "a typed motivational sentence with highlighted key words, a zoom-blur punch into a footage card, and a giant one-word payoff",
+    "purpose": "vertical quote/hook beat that hands off from text to footage with an impact zoom",
+    "audience": "short-form creators, motivational and business reels",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "testimonial-quote", "social-post"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; text block left-aligned at upper third; after the punch a footage card sits mid-frame with a small line above and a huge word below",
+    "palette_note": "speckled light-grey concrete ground; near-black caps; mustard-yellow highlight boxes and the payoff word",
+    "lighting": "flat; faint chromatic fringe on edges",
+    "depth": "flat-2d",
+    "texture": "speckle noise ground",
+    "hierarchy": "payoff word > footage > small lead-in line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed-ish bold grotesk caps (est.)",
+    "weights_scale": "body ~6% W with mixed sizes per word; payoff ~20% W",
+    "placement": "left-aligned block, then centred stack around the card",
+    "line_breaks": "3 lines, key nouns on their own highlighted line",
+    "kinetic": ["typewriter", "highlight-box", "letter-stagger"],
+    "readability": "medium; fast typing, but the text holds ~0.5 s before the punch"
+  },
+  "motion": {
+    "summary": "Words type on letter by letter, with key words sitting in yellow highlight boxes that grow as letters arrive. The whole block then rushes toward camera with a radial zoom blur, a tiled repeat of the footage card flashes past, and the card lands sharp while a new line and a giant word type on.",
+    "techniques": ["trail-motion-blur", "scale-burst", "ease-out-entrance"],
+    "easing": "zoom accelerates (ease-in) into the cut and decelerates hard after it (measured from strip)",
+    "timing": "typing 0.1–1.9 s, ~2 letters per frame-pair; push starts 2.13 s; peak blur 2.30–2.37 s; card sharp by 2.47 s; second line and payoff type 2.43–3.2 s; hold 3.17–4.03 s (measured)",
+    "principles": "anticipation: the text block shrinks and stretches horizontally for ~5 frames before the punch",
+    "relationships": "outgoing text is stretched sideways while the incoming card arrives oversized and blurred, so the two halves share one zoom vector"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.13, "type": "zoom-through", "duration": 0.34, "basis": "measured", "note": "radial blur push with a motion-tiled repeat of the next card at the midpoint (f70)"}],
+    "rhythm": "steady typing, a sharp 10-frame punch, fast second type-on, short hold"
+  },
+  "camera_3d": {"moves": ["zoom-snap"], "perspective": "flat 2D with simulated push", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "statement types on"},
+      {"t": 2.3, "role": "emphasis", "what": "zoom punch into footage"},
+      {"t": 3.1, "role": "payoff", "what": "giant key word completes"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator typewriter with box highlights, CC Radial Blur + Motion Tile on a scale-keyed adjustment layer, slight RGB split",
+    "remotion_approach": "per-character slice() typewriter; highlight div width tied to characters shown; transition as a scale interpolate with an SVG feGaussianBlur/streak approximation or a shader radial blur; repeat card in a CSS grid for the tile flash",
+    "assets_needed": "one clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Radial zoom-blur punch from text block into media card",
+      "technique_tags": ["zoom-through", "trail-motion-blur"],
+      "t_start": 2.13, "t_end": 2.47,
+      "what": "The text block squashes and smears sideways while the frame rushes forward with a radial blur. At the midpoint a tiled repeat of the next card flashes, then the card lands sharp.",
+      "why_it_works": "Ten frames of violent motion read as one impact, a strong full stop between the statement and the visual.",
+      "sequence": ["f64: text starts shrinking and stretching horizontally", "f67–69: radial blur builds, text smears to streaks", "f70: tiled grid of the next card at small scale", "f71: card arrives oversized and blurred", "f74: card sharp, new text starts typing"],
+      "timing_easing": "0.34 s total; ease-in to the midpoint, hard ease-out after (measured)",
+      "requirements": "radial blur and tile (mirror-repeat) effect",
+      "suitable_for": "hooks into footage, beat drops, reel transitions",
+      "unsuitable_for": "calm or premium pieces",
+      "variations": "pull-out instead of push; tile shows several different clips",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Typewriter with highlight boxes that grow with the letters",
+      "technique_tags": ["typewriter", "highlight-box"],
+      "t_start": 0.1, "t_end": 1.9,
+      "what": "A sentence types on in mixed sizes, and the important words get yellow boxes that extend letter by letter as they type.",
+      "why_it_works": "Emphasis is built in during the read instead of added afterwards, so the eye lands on the key words immediately.",
+      "sequence": ["line 1 types in black", "key word types on a yellow box that grows with it", "small connector word in smaller type", "final key phrase on its own box"],
+      "timing_easing": "~1.8 s for ~35 characters, linear (est.)",
+      "requirements": "one bold sans, one accent colour",
+      "suitable_for": "quotes, hooks, captions",
+      "unsuitable_for": "long paragraphs",
+      "variations": "box wipes after the word; box colour per speaker",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "punchy, well-timed transition and readable emphasis system; textured ground and RGB fringe are trendy stock but it works",
+  "notable": false
+}

@@ -1,0 +1,367 @@
+{
+  "video": "video_014",
+  "topic": "How swipe typing works: the keyboard matches the shape of the line your finger draws against every dictionary word's line",
+  "sampling": "4 contact sheets at 1 fps (74 frames) + 18 frame_strip close-ups (15 at 30 fps, 3 at 15 fps; 719 frames, about 27 s frame by frame: 0-2.7, 5.9-7.2, 16.0-17.3, 19.6-20.9, 27.6-29.0, 31.0-32.3, 35.6-38.2, 39.8-45.2, 47.4-51.1, 55.6-56.9, 60.5-63.1, 66.4-67.7, 69.5-70.8) + measure_frame/OpenCV pixel reads on 9 frames. Shots 3, 11 (53-55 s), 13 (57-60 s) and 15 (71-73.6 s) internals are from the sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 5.9,
+      "narration": "Your keyboard writes the right word when you swipe, even though your finger slides over letters you never meant.",
+      "visual_concept": "Hook: low-angle macro of a 3D phone keyboard with orange key underglow. A rendered fingertip enters from the right and slides across the keys; every key it crosses latches gold, then a glowing warm-white trail appears along the path. Literal demonstration of 'slides over letters you never meant'.",
+      "layout": "No narrator for 0-~5.5 s; keyboard fills 0.24-0.75 H and bleeds off left/right edges. Caption band 0.16-0.22 H. Disclosure note 'Trail colour added.' top-left from ~1.43 s.",
+      "elements": ["3d-phone-keyboard-macro", "rendered-fingertip", "gold-latched-keys", "glow-swipe-trail", "disclosure-note"],
+      "caption_style": "standard + keyword-box with inline keyboard icon ('keyboard'), boxed 'slides', 'never'",
+      "animations": [
+        {"what": "camera drift", "type": "slow lateral dolly across the macro keyboard", "from": "right", "start": 0.0, "end": 5.9, "easing": "linear-ish", "basis": "estimated", "notes": "frame 0 already in motion; no fade-in from black"},
+        {"what": "fingertip enters", "type": "slide-in", "from": "right edge", "start": 0.967, "end": 1.067, "easing": "ease-out", "basis": "measured: f29-f32", "notes": "already at speed on its first frame (burst 1.0-1.3, peak 1.067)"},
+        {"what": "keys latch gold under finger", "type": "colour latch", "from": "dark grey key", "start": 1.53, "end": 2.3, "easing": "~2-frame switch per key", "basis": "measured: C key turns gold at f47", "notes": "latched keys stay gold after the finger leaves"},
+        {"what": "glow trail appears", "type": "light trail ramp", "from": "path under finger", "start": 2.33, "end": 2.47, "easing": "ease-out", "basis": "measured: f70-f74", "notes": "warm white core, gold bloom, sparkle streaks"},
+        {"what": "camera pull-back + orbit to tilted phone", "type": "continuous camera move", "from": "macro", "start": 6.03, "end": 6.8, "easing": "ease-in-out", "basis": "measured: f181-f204", "notes": "orange underglow fades as the view widens; continues into shot 2"}
+      ],
+      "transition_out": {"type": "camera pull-back/orbit (no cut)", "duration": 0.77, "basis": "measured"},
+      "sfx_guess": "candidate at 1.17 (transient 1.17, 0.11 s from nearest word start), aligned with finger entry; otherwise unverifiable",
+      "pattern_ids": ["CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "CAP-INLINE-EMOJI-ICON", "CAP-PHRASE-CLEAR", "FX-SWIPE-TRAIL-GLOW", "TXT-DISCLOSURE-NOTE"]
+    },
+    {
+      "id": 2, "start": 5.9, "end": 11.3,
+      "narration": "So how does it know which ones to skip? It isn't really reading the letters, it's reading the line your finger drew.",
+      "visual_concept": "Same keyboard from a 3/4 high angle. The text field shows the raw letters crossed ('cfrewsaszxdfty') with small x marks; the latched gold keys and trail persist. Then the trail is isolated as a clean glowing polyline.",
+      "layout": "Tilted phone 0.22-0.72 H, bleeding behind the narrator. Note 'Illustrative' top-right.",
+      "elements": ["tilted-3d-phone", "gold-latched-keys", "glow-swipe-trail", "raw-letter-string", "illustrative-note"],
+      "caption_style": "standard + keyword-box ('reading', 'line')",
+      "animations": [
+        {"what": "letters appear in the field then are crossed out", "type": "text swap", "from": "-", "start": 8.6, "end": 9.4, "easing": "-", "basis": "estimated from sheets", "notes": "shows 'reading the letters' as wrong"}
+      ],
+      "transition_out": {"type": "continuous (lines added on same set)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "FX-SWIPE-TRAIL-GLOW", "TXT-DISCLOSURE-NOTE"]
+    },
+    {
+      "id": 3, "start": 11.3, "end": 16.9,
+      "narration": "Every word draws a line on the keyboard, through the middle of each of its letters. Your phone knows every word in its dictionary,",
+      "visual_concept": "Word line drawn through key centres; then dozens of thin white polylines (other words) web across the keyboard to show every word has one.",
+      "layout": "Same tilted phone; 'Trail colour added. / Word lines drawn visible.' two-line note top-left.",
+      "elements": ["word-line-polyline", "many-white-word-lines", "disclosure-note-2-lines"],
+      "caption_style": "standard + keyword-box ('middle')",
+      "animations": [
+        {"what": "white word lines appear", "type": "many polylines fade/draw on", "from": "-", "start": 15.5, "end": 16.0, "easing": "est. ease-out", "basis": "estimated from sheets + s03 start", "notes": "thin ~2 px white, no glow, distinct from the gold user trail"}
+      ],
+      "transition_out": {"type": "morph: keyboard plane becomes glass slab and camera pulls out", "duration": 0.6, "basis": "measured: f512-f530"},
+      "sfx_guess": "candidate at 16.2 (0.14 s from a word start)",
+      "pattern_ids": ["DIA-PATH-DRAW-COMET", "TXT-DISCLOSURE-NOTE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 4, "start": 16.9, "end": 19.75,
+      "narration": "so it knows every word's line.",
+      "visual_concept": "Dictionary metaphor: a white outline frames the keyboard, the keyboard plane lifts into a frosted glass slab, and it multiplies into a stack of translucent template layers, each tagged with a word (list, been, health, web, home...). A small boxed 'DICTIONARY' card-file prop appears near the narrator.",
+      "layout": "Stack centred 0.30-0.62 H; word tags as small dark pills with white text on the left and right edges of the layers. Note 'Word list: Google web counts.' top-left.",
+      "elements": ["glass-template-slab", "template-stack", "word-tag-pills", "dictionary-box-prop", "source-note"],
+      "caption_style": "keyword-box with inline book icon ('dictionary'), boxed 'every'",
+      "animations": [
+        {"what": "outline frame draws around keyboard", "type": "stroke appear", "from": "-", "start": 17.07, "end": 17.13, "easing": "2 frames", "basis": "measured: f512-f514"},
+        {"what": "keyboard plane lifts into glass slab, camera pulls out", "type": "extrude + scale down", "from": "keyboard", "start": 17.13, "end": 17.6, "easing": "ease-in-out", "basis": "measured: f514-f528"},
+        {"what": "stack of template layers with tags", "type": "layers stack up, tags pop", "from": "slab", "start": 18.1, "end": 19.0, "easing": "est. ease-out", "basis": "estimated (burst 18.13-19.03)"}
+      ],
+      "transition_out": {"type": "stack collapses into phone + camera orbit to upright", "duration": 1.0, "basis": "measured: f592-f620"},
+      "sfx_guess": "candidates at 17.23 and 18.4 (0.11/0.14 s from word starts)",
+      "pattern_ids": ["DIA-TEMPLATE-STACK", "DIA-WORD-SHAPE-CARD", "CAP-INLINE-EMOJI-ICON", "TXT-DISCLOSURE-NOTE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 5, "start": 19.75, "end": 27.83,
+      "narration": "Imagine you swipe hello. Its line goes from the H up to the E, across to the L, and up to the O. You never do anything special for the two L's,",
+      "visual_concept": "Worked example. Stack collapses back into the phone; phone orbits to a near-frontal 3/4 view with an iMessage thread. Fingertip swipes h-e-l-o; keys latch gold and the glowing line follows. Macro push onto the L key shows the line making a small loop on it (the double L).",
+      "layout": "Phone 0.22-0.75 H, finger enters from right at ~0.42 H.",
+      "elements": ["3d-phone", "imessage-thread-redraw", "rendered-fingertip", "gold-latched-keys", "glow-swipe-trail", "key-macro"],
+      "caption_style": "standard + keyword-box ('hello.', 'L's,')",
+      "animations": [
+        {"what": "stack collapses into phone with ghost layers", "type": "layers compress downward + fade", "from": "stack", "start": 19.73, "end": 20.3, "easing": "ease-in", "basis": "measured: f592-f609"},
+        {"what": "camera orbit to upright", "type": "orbit", "from": "low oblique", "start": 20.3, "end": 20.8, "easing": "ease-out", "basis": "measured: f609-f624"},
+        {"what": "finger swipe h-e-l-o with trail", "type": "path follow", "from": "H", "start": 21.6, "end": 26.9, "easing": "segment-wise ease-in-out, timed to each spoken letter", "basis": "estimated from sheets + bursts"},
+        {"what": "macro push onto L key", "type": "camera push", "from": "keyboard", "start": 26.1, "end": 26.9, "easing": "ease-in-out", "basis": "estimated (burst 26.13-26.87)"}
+      ],
+      "transition_out": {"type": "fast pull-out with motion blur (events.json hard change 27.833 is this, not a cut)", "duration": 0.33, "basis": "measured: f835-f845"},
+      "sfx_guess": "candidates at 22.72 and 26.54 (0.12 s from word starts)",
+      "pattern_ids": ["FX-SWIPE-TRAIL-GLOW", "CAM-ORBIT-REVEAL", "CAM-ZOOM-DIVE", "UI-REDRAWN-INTERFACE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 6, "start": 27.83, "end": 31.6,
+      "narration": "because the line is the same, and the dictionary knows hello has two.",
+      "visual_concept": "Template comparison: the 'hello' template card (gold glass, line through h-e-l-o) sits on the keyboard; a second card labelled 'helo' slides in from the left and lands on top, the lines coincide. Then a close-up of the 'hello' card with the two L letters glowing orange.",
+      "layout": "Cards at 0.28-0.55 H, labels top-left and top-right of each card (white Figtree bold ~40 px est.).",
+      "elements": ["word-shape-card-hello", "word-shape-card-helo", "letter-glow"],
+      "caption_style": "standard + keyword-box ('same,', 'two.')",
+      "animations": [
+        {"what": "'helo' card slides in and overlays 'hello'", "type": "slide + settle", "from": "left, off-frame", "start": 28.23, "end": 28.8, "easing": "ease-out, no overshoot", "basis": "measured: f847-f864"},
+        {"what": "cards lift and zoom toward camera", "type": "camera push", "from": "-", "start": 29.5, "end": 30.9, "easing": "ease-in", "basis": "estimated (burst 29.47-31.77; 28,059 px/s peak is a dissolve/blur artefact)"},
+        {"what": "LL letters glow orange", "type": "letter colour glow", "from": "white", "start": 31.07, "end": 31.17, "easing": "3 frames", "basis": "measured: f932-f935", "notes": "lands on 'has' just before 'two'"}
+      ],
+      "transition_out": {"type": "blur pull-back + cross-dissolve to the stack scene", "duration": 0.4, "basis": "measured: f948-f960"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-WORD-SHAPE-CARD", "DIA-SHAPE-OVERLAY-COMPARE", "TXT-LETTER-GLOW", "TRN-BLUR-DISSOLVE"]
+    },
+    {
+      "id": 7, "start": 31.6, "end": 36.03,
+      "narration": "While you swipe, your phone looks for the words whose line best matches yours,",
+      "visual_concept": "Template stack fans up out of the phone; the user's glowing line floats through it while word tags (been, there, web, home, agreement, humble, heel, yell...) pop on layers; one layer 'yell' isolates as the match being tested; then a compact stack with tags (help, hello, heel, gel, yell, hep).",
+      "layout": "Stack 0.40-0.62 H, centred; 'Word list: Google web counts.' note top-left.",
+      "elements": ["template-stack", "word-tag-pills", "glow-input-line"],
+      "caption_style": "standard + keyword-box ('matches')",
+      "animations": [
+        {"what": "stack fades up behind phone", "type": "fade + rise", "from": "phone screen", "start": 32.07, "end": 32.3, "easing": "ease-out", "basis": "measured: f962-f969"},
+        {"what": "word tags pop", "type": "stagger pop", "from": "-", "start": 32.2, "end": 32.3, "easing": "~1-2 frame stagger", "basis": "measured: f966-f969"}
+      ],
+      "transition_out": {"type": "stack swoops down onto the phone and becomes the template card", "duration": 0.33, "basis": "measured: f1081-f1091"},
+      "sfx_guess": "candidate at 34.9 (0.12 s from word start)",
+      "pattern_ids": ["DIA-TEMPLATE-STACK", "OBJ-STAGGER-POP", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 8, "start": 36.03, "end": 38.9,
+      "narration": "and it checks how close your finger actually came to each key.",
+      "visual_concept": "Stack collapses with heavy motion blur onto the phone as the gold 'hello' card; camera dives into the L key; thin rays from the line cross the key (distance to key centre); whip pan to the O key. The narrator's magnifier prop echoes 'checks'.",
+      "layout": "Key macro fills 0.30-0.75 H.",
+      "elements": ["template-card", "key-macro", "distance-rays", "glow-swipe-trail"],
+      "caption_style": "standard + keyword-box ('close')",
+      "animations": [
+        {"what": "stack swoop onto phone", "type": "fly-down + collapse with blur", "from": "above", "start": 36.03, "end": 36.37, "easing": "ease-in then hard settle", "basis": "measured: f1081-f1091 (events hard change 36.167)"},
+        {"what": "zoom dive into L key", "type": "camera push-in", "from": "keyboard", "start": 37.1, "end": 37.73, "easing": "ease-in (accelerating), settles by 37.8", "basis": "measured: f1113-f1132 (events hard change 37.233)"},
+        {"what": "distance rays appear on key", "type": "thin lines fade on", "from": "-", "start": 37.77, "end": 37.83, "easing": "2 frames", "basis": "measured: f1133-f1135"},
+        {"what": "whip pan L to O", "type": "lateral whip with blur", "from": "L", "start": 38.13, "end": 38.2, "easing": "3 frames", "basis": "measured: f1144-f1146"}
+      ],
+      "transition_out": {"type": "pull-back out of macro", "duration": 0.6, "basis": "estimated (burst 38.67-39.83)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-ZOOM-DIVE", "CAM-TRUCK-PAN", "DIA-KEY-DISTANCE-RAY", "FX-SWIPE-TRAIL-GLOW"]
+    },
+    {
+      "id": 9, "start": 38.9, "end": 41.4,
+      "narration": "The few that match best become candidates.",
+      "visual_concept": "Suggestion bar redrawn with three candidates (help / hello / gel), each with a tiny line thumbnail. The middle candidate 'hello' lifts out of the bar as a gold glass card while the phone recedes.",
+      "layout": "Phone 0.22-0.72 H; note 'Candidates from our own matcher on Google's word counts, not Apple's model.' top-left (2 lines).",
+      "elements": ["suggestion-bar-redraw", "line-thumbnails", "gold-template-card", "disclosure-note"],
+      "caption_style": "standard + keyword-box ('candidates.')",
+      "animations": [
+        {"what": "candidate chip lifts out and grows into card", "type": "hero promote", "from": "suggestion bar", "start": 40.7, "end": 41.1, "easing": "ease-out", "basis": "measured: f1221-f1233"}
+      ],
+      "transition_out": {"type": "sheen-masked morph of card into a research paper page", "duration": 0.37, "basis": "measured: f1242-f1253"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-HERO-PROMOTE", "UI-REDRAWN-INTERFACE", "TXT-DISCLOSURE-NOTE"]
+    },
+    {
+      "id": 10, "start": 41.4, "end": 48.5,
+      "narration": "Two researchers at IBM published this idea in 2003, and on iPhone it arrived in 2019, as slide to type.",
+      "visual_concept": "History beat. The gold card's sheen sweep turns it into the 'Shorthand Writing on Stylus Keyboard' paper (authors highlighted yellow), which pushes toward camera. Scroll to its word-shape figure ('the', 'word', 'have'), over which gold trails are traced. Paper recedes into the phone screen; the screen shows a redrawn news article (June 3, 2019) whose date and 'swipe typing' get yellow highlighter wipes; article dissolves into the chat keyboard.",
+      "layout": "Paper fills 0.22-0.95 H at peak (overlaps narrator zone, narrator drawn over it). Article inside phone 0.25-0.72 H.",
+      "elements": ["research-paper-redraw", "author-highlight", "paper-figure-trace", "news-article-redraw", "highlighter-wipe", "inline-phone-icon"],
+      "caption_style": "keyword-box ('IBM', '2003,', '2019,', 'slide') + inline phone icon before 'iPhone'",
+      "animations": [
+        {"what": "card to paper", "type": "diagonal sheen sweep + cross-morph gold to white", "from": "gold card", "start": 41.4, "end": 41.77, "easing": "linear sweep", "basis": "measured: f1242-f1253"},
+        {"what": "paper push toward camera", "type": "scale up", "from": "on phone", "start": 42.27, "end": 42.43, "easing": "ease-in", "basis": "measured: f1268-f1273"},
+        {"what": "gold trails traced over paper figure", "type": "path trace", "from": "-", "start": 44.13, "end": 44.33, "easing": "est. ease-out", "basis": "measured at 15 fps: f1324-f1330"},
+        {"what": "'swipe typing' highlighter wipe", "type": "left-to-right wipe", "from": "left", "start": 47.53, "end": 47.73, "easing": "linear", "basis": "measured at 15 fps (±1 frame)"},
+        {"what": "article dissolves into chat keyboard", "type": "cross-dissolve inside screen", "from": "-", "start": 48.4, "end": 48.53, "easing": "4 frames", "basis": "measured at 15 fps"}
+      ],
+      "transition_out": {"type": "continuous (same phone)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate at 46.69 (0.43 s from nearest word start; strongest isolated transient in the reel)",
+      "pattern_ids": ["TRN-SHEEN-MORPH", "FX-SHEEN-SWEEP", "UI-PAPER-HIGHLIGHT", "DIA-SOURCE-FIGURE-TRACE", "UI-REDRAWN-INTERFACE", "CAP-INLINE-EMOJI-ICON"]
+    },
+    {
+      "id": 11, "start": 48.5, "end": 55.6,
+      "narration": "But some words draw almost the same line, like vampire and value, Google's own example, and short words, most of all.",
+      "visual_concept": "A glass template card rises off the keyboard; 'vampire' line drawn in white, 'value' line drawn in orange on the same card, near-identical. Google's original figure (a translucent white keyboard with red/orange lines, 'Google AI blog, 2017.') is laid over for 'Google's own'. Then a small inset card shows 'for' vs 'four' (short words).",
+      "layout": "Card 0.47-0.70 H; inset card above it at 0.45-0.55 H; note 'Word lines drawn visible.' top-left.",
+      "elements": ["word-shape-card", "white-line", "orange-line", "comet-head", "google-figure-overlay", "inset-card"],
+      "caption_style": "standard + keyword-box ('almost', 'value,', 'Google's')",
+      "animations": [
+        {"what": "vampire line draws", "type": "stroke draw with ball head", "from": "left", "start": 49.47, "end": 49.8, "easing": "ease-in-out", "basis": "measured at 15 fps"},
+        {"what": "value line draws", "type": "stroke draw with ball head", "from": "left", "start": 49.8, "end": 50.13, "easing": "ease-out", "basis": "measured: f1494-f1504"},
+        {"what": "card settles flat", "type": "tilt settle", "from": "oblique", "start": 49.9, "end": 50.4, "easing": "ease-out", "basis": "measured: f1497-f1512"}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "candidate at 55.59 (0.25 s from word start)",
+      "pattern_ids": ["DIA-SHAPE-OVERLAY-COMPARE", "DIA-PATH-DRAW-COMET", "DIA-WORD-SHAPE-CARD", "TXT-SOURCE-FOOTNOTE", "TXT-DISCLOSURE-NOTE"]
+    },
+    {
+      "id": 12, "start": 55.6, "end": 57.5,
+      "narration": "Then, the words around it decide.",
+      "visual_concept": "Context chips: key-cap-style grey chips 'Dracula' 'is' 'a' appear above the vampire/value card, then swap to gold-tinted 'such' 'good' (the context that picks the other word).",
+      "layout": "Chips row at ~0.40 H over the card at 0.47-0.70 H.",
+      "elements": ["context-chips", "word-shape-card"],
+      "caption_style": "keyword-box ('around')",
+      "animations": [
+        {"what": "context chips stagger in", "type": "fade/blur in", "from": "-", "start": 55.67, "end": 55.83, "easing": "~2-frame stagger, 3-frame fade each", "basis": "measured: f1670-f1675"},
+        {"what": "chip set swaps", "type": "cross-fade", "from": "-", "start": 56.77, "end": 56.9, "easing": "4 frames", "basis": "measured: f1703-f1707"}
+      ],
+      "transition_out": {"type": "camera pull-back to full phone", "duration": 0.5, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-CONTEXT-CHIPS", "OBJ-STAGGER-POP"]
+    },
+    {
+      "id": 13, "start": 57.5, "end": 64.0,
+      "narration": "And it's why a word your phone doesn't know yet comes out wrong. It isn't in its dictionary, so it picks the closest word it knows.",
+      "visual_concept": "Chat shows a lamp photo and 'keep it?'; swiping 'yet'-like path gives 'just yet' / wrong word. The keyboard layer extrudes into a tall stack of outlined glass templates; the input line rises through it searching; the top layers come forward with 'yet' lighting as the closest match.",
+      "layout": "Tall stack 0.20-0.72 H, phone at bottom-right behind the narrator; 'Illustrative' note top-left.",
+      "elements": ["imessage-redraw", "photo-bubble", "template-stack", "glow-input-line", "match-glow-ring"],
+      "caption_style": "keyword-box ('wrong.', 'dictionary,', 'closest')",
+      "animations": [
+        {"what": "phone shrinks, keyboard extrudes into stack", "type": "extrude upward", "from": "keyboard", "start": 60.7, "end": 61.4, "easing": "ease-out", "basis": "measured at 15 fps: f1821-f1841"},
+        {"what": "camera cranes up the stack while line rises", "type": "crane + object rise", "from": "bottom", "start": 61.4, "end": 62.0, "easing": "ease-in-out", "basis": "measured at 15 fps"},
+        {"what": "stack reframes, top layers forward, 'yet' match glow", "type": "push-in + ring glow", "from": "-", "start": 62.6, "end": 63.1, "easing": "ease-out", "basis": "measured at 15 fps: f1879-f1893"}
+      ],
+      "transition_out": {"type": "pull-back to chat phone", "duration": 0.3, "basis": "estimated"},
+      "sfx_guess": "candidate at 61.38 (0.12 s from word start)",
+      "pattern_ids": ["DIA-TEMPLATE-STACK", "CAM-CRANE-TILT", "UI-REDRAWN-INTERFACE", "TXT-DISCLOSURE-NOTE"]
+    },
+    {
+      "id": 14, "start": 64.0, "end": 69.5,
+      "narration": "So when you swipe, you're not really spelling anything, you're drawing the word, and your phone recognizes the drawing.",
+      "visual_concept": "Recap: finger swipes; only the keys on the path stay gold and all others go flat dark; then an exploded view: the glass screen layer carrying the glowing line lifts off the phone body while the camera tilts to oblique, and a second template layer ('crazy') floats above to match it.",
+      "layout": "Phone 0.24-0.72 H; layers separate upward into 0.24-0.40 H.",
+      "elements": ["gold-path-keys", "dimmed-keys", "glow-line", "exploded-glass-layer", "template-layer"],
+      "caption_style": "keyword-box ('spelling', 'drawing', 'recognizes')",
+      "animations": [
+        {"what": "off-path keys dim", "type": "focus dim", "from": "-", "start": 65.0, "end": 65.6, "easing": "est.", "basis": "estimated from sheets"},
+        {"what": "screen layer lifts off phone + camera tilt", "type": "exploded layer separation", "from": "phone body", "start": 66.9, "end": 67.5, "easing": "ease-in-out", "basis": "measured: f2007-f2025"},
+        {"what": "template layer descends to match", "type": "layer float", "from": "above", "start": 68.2, "end": 69.3, "easing": "est. ease-in-out", "basis": "estimated (bursts 68.23, 68.9)"}
+      ],
+      "transition_out": {"type": "phone swing/tilt with screen swap to profile", "duration": 0.3, "basis": "measured: f2085-f2094"},
+      "sfx_guess": "candidate at 65.62 (0.16 s from word start)",
+      "pattern_ids": ["FX-FOCUS-DIM", "DIA-EXPLODED-LAYERS", "DIA-WORD-SHAPE-CARD", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 15, "start": 69.5, "end": 73.58,
+      "narration": "Follow me, and send this to someone who still types one letter at a time.",
+      "visual_concept": "CTA walkthrough on the same 3D phone: redrawn profile page, fingertip taps Follow (turns grey 'Following'), share sheet slides up with contact avatars, then a DM keyboard where the finger types ('one letter at a time' ends on a blurred key macro).",
+      "layout": "Phone 0.22-0.75 H, finger from right at ~0.45 H.",
+      "elements": ["profile-page-redraw", "follow-button", "share-sheet", "dm-keyboard", "rendered-fingertip"],
+      "caption_style": "keyword-box ('Follow', 'send', 'one')",
+      "animations": [
+        {"what": "phone swing + screen swap to profile", "type": "tilt with content swap", "from": "keyboard", "start": 69.53, "end": 69.8, "easing": "ease-out", "basis": "measured: f2086-f2094"},
+        {"what": "Follow tap", "type": "tap + state flip", "from": "finger from right", "start": 69.83, "end": 70.43, "easing": "state flips on 1 frame", "basis": "measured: f2095-f2113"},
+        {"what": "share sheet slides up, background dims", "type": "slide-up", "from": "bottom", "start": 70.53, "end": 70.73, "easing": "ease-out", "basis": "measured: f2116-f2122"}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-FOLLOW-ENDCARD", "UI-TAP-DEMO", "UI-SHARE-SHEET-SEND"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "FX-SWIPE-TRAIL-GLOW", "name": "Swipe trail with latching gold keys", "time_range": "1.53-2.70",
+      "description": "A fingertip (or invisible cursor) slides over a keyboard. Each key it passes switches from dark grey to warm gold and stays lit. A glowing line (white-hot core, gold bloom, sparkle streaks) then appears along the path.",
+      "sequence": ["f47: C key under finger turns gold", "f47-f69: further keys latch gold as finger moves left", "f70: trail glow appears", "f74: trail at full brightness"],
+      "duration_s": 1.2, "easing": "per-key switch ~2 frames; trail ramp 4 frames ease-out",
+      "visual_requirements": "3D or 2.5D keyboard with per-key material, path as polyline through key centres",
+      "reproduction": "Remotion: key fill interpolate(grey->gold) when path progress passes key centre; SVG polyline with stroke-dashoffset tied to finger position, 3 stacked strokes (core 3 px #FFF6E8, mid 8 px gold, outer 24 px gold blur(12px))",
+      "measurements": {"colors": ["latched key ~#C3A47A mid / #E7D6BE highlight (measured frame 80)", "trail core ~#F8E8D8 (measured)"], "position": "keyboard 0.24-0.75 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-PATH-DRAW-COMET", "name": "Polyline drawn with a bright ball head", "time_range": "49.47-50.13",
+      "description": "A word's path through key centres draws on as a thick rounded stroke led by a bright dot, like a comet. Each word gets its own colour.",
+      "sequence": ["ball appears at first letter", "stroke extends segment by segment", "ball rests on last letter"],
+      "duration_s": 0.33, "easing": "ease-in-out per word (est.)",
+      "visual_requirements": "polyline coordinates from key layout",
+      "reproduction": "SVG path pathLength=1, strokeDashoffset 1->0 with Easing.inOut(Easing.cubic); circle positioned with getPointAtLength",
+      "measurements": {"colors": ["white line ~#E1DEDB", "orange line ~#C69C49 (measured frame 1520)"], "size_px": "stroke ~10 px at 1080 W (est.)"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-WORD-SHAPE-CARD", "name": "Glass template card of a word's shape", "time_range": "28.2-31.6, 39.9-41.4, 49.3-57.5",
+      "description": "A translucent glass card the size of the keyboard (faint key grid visible) carrying one word's polyline and its label in the top corner. Used as the 'dictionary entry'. Gold-tinted when it is the active candidate, clear/white otherwise.",
+      "sequence": ["card lifts off keyboard plane", "label fades in top-left", "line draws"],
+      "duration_s": 0.5, "easing": "ease-out",
+      "visual_requirements": "keyboard layout as faint strokes; rounded rect with 1-2 px light stroke and ~15% fill",
+      "reproduction": "div with backdrop-filter blur, border 1.5px rgba(255,240,210,0.6), 3D transform rotateX for perspective; SVG polyline inside",
+      "measurements": {"colors": ["gold glass tint, est. #A08A5A at ~40% alpha", "label white"], "position": "on top of phone keyboard, 0.45-0.70 H"},
+      "basis": "estimated"
+    },
+    {
+      "id": "DIA-SHAPE-OVERLAY-COMPARE", "name": "Overlay two word shapes to compare", "time_range": "28.23-28.80, 49.5-55.5",
+      "description": "Two templates are superposed so the viewer sees whether their lines coincide: either a second card slides in from the side and lands on the first (helo onto hello), or two differently coloured lines are drawn on one card (vampire white vs value orange).",
+      "sequence": ["f847: second card enters from left edge", "f864: settled exactly on top, lines coincide"],
+      "duration_s": 0.57, "easing": "ease-out, no overshoot",
+      "visual_requirements": "two word-shape cards, labels at opposite corners so both stay readable",
+      "reproduction": "translateX from -W to 0 with spring({damping: 200}), opacity 0.6 on top card",
+      "measurements": {"position": "labels top-left and top-right of the card"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-TEMPLATE-STACK", "name": "Dictionary as a stack of template layers", "time_range": "17.1-19.7, 32.0-36.0, 60.7-63.1",
+      "description": "The keyboard plane extrudes into a stack of thin outlined glass layers, one per dictionary word, with small word-tag pills on the edges. The user's glowing line floats through the stack; the best match lights and comes forward. The stack also collapses back into the phone.",
+      "sequence": ["outline frame around keyboard (2 f)", "plane lifts into slab (14 f)", "layers multiply upward (~20 f)", "tags pop with 1-2 f stagger", "camera cranes up the stack", "match layer glows"],
+      "duration_s": 2.5, "easing": "extrude ease-out; collapse ease-in",
+      "visual_requirements": "n layered planes with 1 px light outline, faint word lines on each, tag pills",
+      "reproduction": "Remotion 3D (three.js/@remotion/three) or CSS 3D: map index i -> translateZ(i*gap) with staggered spring; camera Y interpolated for the crane",
+      "measurements": {"position": "stack 0.20-0.72 H, centred"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-CONTEXT-CHIPS", "name": "Context words as key-cap chips", "time_range": "55.67-56.90",
+      "description": "Surrounding words of a sentence appear as small key-cap-shaped chips above the ambiguous shape ('Dracula' 'is' 'a'), then swap to another context ('such' 'good', gold-tinted) to show context choosing the word.",
+      "sequence": ["f1670 'Dracula' fades in", "f1672 'is'", "f1675 'a'", "f1703-1707 swap to 'such' 'good'"],
+      "duration_s": 0.17, "easing": "~2-frame stagger, 3-frame fade each",
+      "visual_requirements": "rounded grey chips with 1 px light rim, white text ~30 px",
+      "reproduction": "flex row of chips, opacity + blur(4px->0) with delay i*2 frames",
+      "measurements": {"position": "row at ~0.40 H, left-aligned to card"},
+      "basis": "measured"
+    },
+    {
+      "id": "TXT-DISCLOSURE-NOTE", "name": "Top-left honesty note", "time_range": "1.43-69.5",
+      "description": "Tiny grey note in the top-left corner (above the caption) that discloses artistic liberties: 'Trail colour added.', 'Word lines drawn visible.', 'Illustrative', 'Candidates from our own matcher on Google's word counts, not Apple's model.' Lines stack as more liberties are taken and the note changes per scene.",
+      "sequence": ["fades in with the scene", "second line added when a new liberty appears"],
+      "duration_s": 0.1, "easing": "fade (est.)",
+      "visual_requirements": "none",
+      "reproduction": "absolute top-left text, 16-18 px, grey, 1.2 line height",
+      "measurements": {"size_px": "line box 22 px tall (measured frame 1520)", "colors": ["~#8E8E8E (measured)"], "position": "x 49 px (4.5% W), y 238 px (12.4% H)"},
+      "basis": "measured"
+    },
+    {
+      "id": "TXT-LETTER-GLOW", "name": "Letters inside a label glow", "time_range": "31.07-31.17",
+      "description": "Specific letters inside a word label light up orange with a soft glow (the two L's in 'hello') to point at the detail being discussed.",
+      "sequence": ["f932: white", "f935: orange with bloom"],
+      "duration_s": 0.1, "easing": "3 frames",
+      "visual_requirements": "label split per glyph",
+      "reproduction": "span per letter; color + text-shadow interpolate over 3 frames",
+      "measurements": {"colors": ["orange ~#F09030 (est.)"]},
+      "basis": "measured"
+    },
+    {
+      "id": "TRN-SHEEN-MORPH", "name": "Sheen sweep masks a material swap", "time_range": "41.40-41.77",
+      "description": "A diagonal specular sheen crosses an object; behind the sheen the object turns into something else (gold candidate card becomes a white research paper), so the swap reads as one continuous object.",
+      "sequence": ["f1242 sheen enters top-left", "f1248 sheen mid, gold fading", "f1253 paper fully resolved"],
+      "duration_s": 0.37, "easing": "linear sweep, cross-fade under it",
+      "visual_requirements": "two images in the same frame/aspect",
+      "reproduction": "stack A and B; B opacity follows sheen progress; sheen = rotated linear-gradient strip translated across with mix-blend screen",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-SOURCE-FIGURE-TRACE", "name": "Explainer line traced over a source figure", "time_range": "44.13-45.2",
+      "description": "The original figure in a cited paper gets the reel's own gold glowing trail drawn over its strokes, tying the historical source to the reel's visual language.",
+      "sequence": ["figure visible", "gold trail draws over each word shape", "holds while the year is spoken"],
+      "duration_s": 0.2, "easing": "est. ease-out",
+      "visual_requirements": "scanned/redrawn paper figure, polyline coordinates traced from it",
+      "reproduction": "SVG path over the image, strokeDashoffset draw",
+      "measurements": {},
+      "basis": "estimated"
+    },
+    {
+      "id": "DIA-KEY-DISTANCE-RAY", "name": "Distance rays on a key macro", "time_range": "37.77-38.9",
+      "description": "In an extreme close-up of one key, thin light rays from the swipe line cross the key towards its centre to show how close the finger came, then a whip pan moves to the next key.",
+      "sequence": ["f1133 rays appear", "f1144-1146 whip pan to next key"],
+      "duration_s": 1.1, "easing": "rays 2 frames; whip 3 frames",
+      "visual_requirements": "3D key macro",
+      "reproduction": "thin SVG lines with low opacity, then translateX whip with blur(20px)",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-SHARE-SHEET-SEND", "name": "Share sheet CTA after Follow", "time_range": "70.53-73.58",
+      "description": "After the Follow tap, the redrawn app's share sheet slides up with contact avatars, then a DM compose keyboard, all on the same tilted 3D phone driven by the rendered fingertip, synced to 'send this to someone'.",
+      "sequence": ["f2116 screen dims", "f2122 sheet up with avatars", "finger hovers contacts", "DM keyboard"],
+      "duration_s": 0.2, "easing": "ease-out",
+      "visual_requirements": "redrawn share sheet with avatars",
+      "reproduction": "translateY(100% -> 0) with spring({damping: 200}), backdrop opacity 0 -> 0.5",
+      "measurements": {"position": "sheet occupies bottom ~45% of the phone screen"},
+      "basis": "measured"
+    }
+  ]
+}

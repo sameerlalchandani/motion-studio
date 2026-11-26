@@ -1,0 +1,89 @@
+{
+  "code": "oifbl59y",
+  "title": "Envelope Reveal Animation – Replaceable Image",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dark envelope rises into frame, its flap opens and a bright card slides up out of it holding an image slot",
+    "purpose": "reveal a piece of media or a message as if opening a letter",
+    "audience": "creators, event and announcement videos",
+    "genre": ["2d-motion-graphics", "event-promo"],
+    "use_case": ["announcement", "title-card", "feature-showcase"],
+    "tone": ["warm-friendly", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; envelope centred, bottom edge running off-frame; card emerges to upper-middle",
+    "palette_note": "warm near-black ground with diffuse amber glows in opposite corners; charcoal envelope with thin grey fold lines; card is a red-to-amber vertical gradient",
+    "lighting": "corner glows drift slightly; envelope interior darker when opened",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "card content > envelope > ground"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded sans placeholder in the image slot (est.)",
+    "weights_scale": "one line ~4% W (slot placeholder only)",
+    "placement": "centred on the card",
+    "line_breaks": "one line",
+    "kinetic": ["static"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The closed envelope drifts up from below while scaling up toward the viewer. The flap flips open on its top hinge, a hot sliver of colour shows inside, and the card slides up and settles with a small bounce, then the scene holds.",
+    "techniques": ["ease-out-entrance", "card-flip", "mask-reveal", "spring-overshoot"],
+    "easing": "slow ease-out rise; quick flap flip; card slide with a small overshoot (oscillating flow spikes after 2.6 s) (est.)",
+    "timing": "envelope rises 0.9–2.4 s; flap opens ~2.4–2.7 s; card slides 2.7–3.2 s with settle to ~3.3 s; hold 3.2–8.0 s (hold measured, rest est.)",
+    "principles": "anticipation: the colour sliver inside the opened flap previews the card; overshoot on the card's arrival",
+    "relationships": "envelope front masks the card's lower half throughout"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow approach, quick open, long hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "flat 2D with a 3D flap flip",
+    "parallax": "none",
+    "lighting_materials": "matte paper envelope"
+  },
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "closed envelope rises"},
+      {"t": 2.5, "role": "reveal", "what": "flap opens"},
+      {"t": 3.0, "role": "payoff", "what": "card with media slides out"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) envelope back, card and front as separate layers; flap as a 3D layer with X-rotation on a top-edge anchor; card position keyframes with overshoot expression",
+    "remotion_approach": "stacked divs: back, card, front pocket (clip-path V shape); flap with rotateX from 0 to 180deg around top edge using perspective; card translateY via spring()",
+    "assets_needed": "one image or video for the card",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Envelope open: flap flips, card rises from the pocket",
+      "technique_tags": ["card-flip", "mask-reveal"],
+      "t_start": 2.4, "t_end": 3.3,
+      "what": "An envelope's top flap rotates open on its hinge, then a card slides upward out of the pocket while the envelope front keeps hiding its lower half.",
+      "why_it_works": "A universally understood 'you've got something' gesture; the front pocket acts as a natural mask, so the reveal is physical.",
+      "sequence": ["closed envelope settles", "flap rotates ~180° on top hinge", "colour glimpse inside", "card slides up with slight overshoot", "card holds half-out"],
+      "timing_easing": "flap ~0.3 s, card ~0.5 s with overshoot (est.)",
+      "requirements": "card content (image, title), three-layer envelope",
+      "suitable_for": "invitations, announcements, 'new message', reveals of a result",
+      "unsuitable_for": "fast data content",
+      "variations": "card flies out fully and turns to face camera; envelope tears open",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tidy, believable fold geometry and warm glow; card gradient is loud and the 5 s static hold is long",
+  "notable": false
+}

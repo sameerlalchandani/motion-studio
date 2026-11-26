@@ -1,0 +1,88 @@
+{
+  "code": "hqrhndop",
+  "title": "Video Editor Intro Pt.4 · Profile Credentials Card",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.27 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a question hook, then a freelancer profile built from floating UI chips around a big logo (name line, role, toggle, CTA button, experience badge, tag), ending with three portrait work samples",
+    "purpose": "freelancer intro: hook, credentials, work samples",
+    "audience": "clients looking for editors; freelancers marketing themselves",
+    "genre": ["personal-intro-portfolio", "ui-ux-walkthrough"],
+    "use_case": ["intro", "team-intro", "feature-showcase"],
+    "tone": ["warm-friendly", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; question centred; then big circular logo left-centre with name block right; chips and badges orbit the logo; final three portrait cards in a row",
+    "palette_note": "pale periwinkle blurred cloud ground, royal-blue accents on name, button, badges; teal logo disc; white chips",
+    "lighting": "soft, airy, blurred background shapes",
+    "depth": "layered-2.5d",
+    "texture": "soft blurred cloud shapes",
+    "hierarchy": "name line > logo > CTA button > badges"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like) regular + medium (est.)",
+    "weights_scale": "name line ~5% W two-tone (black + blue); role ~1.5% W caps",
+    "placement": "right of logo, left aligned",
+    "line_breaks": "name line, role line, button",
+    "kinetic": ["typewriter", "blur-in", "underline-draw", "slide-in"],
+    "readability": "high for name and question"
+  },
+  "motion": {
+    "summary": "A question types in with a swoosh underline drawing under the key words, then a logo disc pops and grows as the name line types next to it, a toggle switches on and morphs into a CTA button. The camera then pushes around the logo as badges and a tag chip slide in, pulls back to the full card, and the frame changes to three portrait work cards sliding into a row.",
+    "techniques": ["ease-out-entrance", "shape-morph", "stagger-cascade", "cursor-click-sim"],
+    "easing": "smooth ease-in-out camera pushes (flow peaks ~4.5 s and ~7.8 s on strip); chips pop with slight overshoot (est.)",
+    "timing": "question 0.3–1.4 s (hold 0.27–1.77 measured); logo 2.0 s; name + role 2.7–3.6 s; toggle to button 3.4–4.1 s; push to logo + badges 4.3–6.1 s; full card 6.8 s; work cards 7.6–9.0 s; hold 9.4–10.3 s (measured)",
+    "principles": "staging: camera visits each credential; overlap of chip entries",
+    "relationships": "chips orbit the logo disc as the hub"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 7.6, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "profile slides out, work cards slide in"}], "rhythm": "hook, build, tour, proof"},
+  "camera_3d": {"moves": ["push-in", "pan", "pull-out"], "perspective": "flat 2D", "parallax": "background clouds slower than UI", "lighting_materials": "n/a"},
+  "graphics": ["logo", "ui-cards", "social-ui", "video-footage-frames", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup", "proof", "cta"], "beats": [{"t": 1.37, "role": "hook", "what": "question to the client"}, {"t": 3.4, "role": "setup", "what": "name and role"}, {"t": 5.13, "role": "proof", "what": "experience badge"}, {"t": 6.83, "role": "cta", "what": "see my work button"}, {"t": 8.87, "role": "proof", "what": "three work samples"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer UI chips, toggle-to-button morph via rounded-rect size keys, camera null pushes, footage precomps",
+    "remotion_approach": "AbsoluteFill with blurred blobs; UI components with spring entries; one div morphing toggle to button (width, radius, label); container scale/translate for camera tour",
+    "assets_needed": "logo, name, 3 portrait clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Toggle switch morphs into a CTA button",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 3.4, "t_end": 4.1,
+      "what": "A toggle switch flips on, then stretches and relabels into a primary call-to-action button with an arrow.",
+      "why_it_works": "Switching 'on' then becoming the CTA implies 'ready to work with you' in one UI gesture.",
+      "sequence": ["toggle appears", "knob slides to on", "pill widens", "label and arrow fade in"],
+      "timing_easing": "~0.7 s, ease-in-out (est.)",
+      "requirements": "pill toggle and button share a shape",
+      "suitable_for": "availability, 'start now', freelancer CTAs",
+      "unsuitable_for": "non-UI aesthetics",
+      "variations": "checkbox ticks then becomes a button",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Credential chips orbiting a logo hub with camera tour",
+      "technique_tags": ["stagger-cascade", "push-in"],
+      "t_start": 4.3, "t_end": 6.9,
+      "what": "Small badges (experience, specialities, availability) attach around a large logo disc while the camera pushes in to each, then pulls back to show the whole card.",
+      "why_it_works": "Turns a CV into a playful UI cluster and gives each credential its own moment.",
+      "sequence": ["camera pushes on logo", "badge slides to top-right", "tag chip slants in lower-left", "pull back to full layout"],
+      "timing_easing": "~2.5 s, ease-in-out pushes (est.)",
+      "requirements": "logo/avatar plus 2–4 short credentials",
+      "suitable_for": "freelancer and team intros, about-us beats",
+      "unsuitable_for": "data-heavy proof",
+      "variations": "chips counter-roll numbers; avatar instead of logo",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "friendly, clear and well-paced UI storytelling; placeholder logo and stock blue palette are generic",
+  "notable": false
+}

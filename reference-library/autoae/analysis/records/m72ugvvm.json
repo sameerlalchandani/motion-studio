@@ -1,0 +1,92 @@
+{
+  "code": "m72ugvvm",
+  "title": "3D Breakdown Animation 1 Footage Explained with 3 Key Texts",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one footage plane floating in dark space, with three short text labels placed around it that a moving camera visits in turn",
+    "purpose": "explain one clip or image through three key words",
+    "audience": "social / explainer viewers",
+    "genre": ["kinetic-typography", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; footage plane enters centre then is framed to one side as text appears in the gap; last label sits alone near centre",
+    "palette_note": "black ground with a teal radial glow; placeholder footage in violet; labels white then a final cobalt-blue label",
+    "lighting": "central teal glow; soft white glow around labels",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "footage > current label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans (est.)",
+    "weights_scale": "labels medium ~9% W; final label larger ~12% W",
+    "placement": "beside the footage plane, then centre",
+    "line_breaks": "1 short label per beat",
+    "kinetic": ["slide-in", "blur-in"],
+    "readability": "medium; labels move with the camera and some crop mid-move"
+  },
+  "motion": {
+    "summary": "A footage card fades up in 3D space, then the camera tracks sideways and rolls so the card slides off one edge while a label comes into view. Two more camera swings bring in the second and third labels, the last landing in a contrasting colour and holding.",
+    "techniques": ["ease-out-entrance", "parallax-layers"],
+    "easing": "ease-in-out camera swings with a slow settle (est.)",
+    "timing": "card fades in 0.1–1.0 s; swing 1 ~1.4–2.2 s (flow peak ~1.8 s); swing 2 ~3.0–3.8 s (flow peak ~3.4 s); swing 3 ~4.0–4.8 s (flow peak ~4.4 s); hold 4.83–8.0 s (measured)",
+    "principles": "anticipation: slight drift before each swing; no overshoot",
+    "relationships": "footage and labels sit at different Z depths, so the camera move separates them with parallax"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.4, "type": "whip-pan", "duration": 0.8, "basis": "estimated", "note": "soft 3D camera pan, not a hard whip"},
+      {"t": 3.0, "type": "rotate-3d-cube", "duration": 0.8, "basis": "estimated", "note": "camera rolls and the card exits top"}
+    ],
+    "rhythm": "three swings ~1.3 s apart, then a 3 s hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "dutch-roll", "dolly-3d"],
+    "perspective": "3D perspective camera",
+    "parallax": "between footage plane and labels",
+    "lighting_materials": "unlit planes, glow only"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "emphasis"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "footage appears"},
+      {"t": 2.1, "role": "explanation", "what": "label 1 and 2 visited"},
+      {"t": 4.6, "role": "emphasis", "what": "final label in accent colour"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with an animated camera (position + Z rotation), footage on a plane, text layers at different Z",
+    "remotion_approach": "R3F scene with a footage texture plane and Text meshes; camera keyframes interpolated per beat; or CSS 3D with a perspective container",
+    "assets_needed": "one footage clip or image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera tour of labels placed around one hero plane",
+      "technique_tags": ["dolly-3d", "dutch-roll", "parallax-layers"],
+      "t_start": 1.4, "t_end": 4.8,
+      "what": "Labels are parked in 3D space around a single footage plane; each camera swing reframes so the plane slides aside and the next label enters view.",
+      "why_it_works": "One asset carries the whole piece; the camera move itself becomes the transition between ideas.",
+      "sequence": ["hero plane centred", "camera tracks/rolls; plane exits one side", "label 1 enters with parallax", "repeat for labels 2 and 3", "last label held"],
+      "timing_easing": "~0.8 s per swing, ease-in-out (est.)",
+      "requirements": "one footage/image plane, 3 labels, a 3D camera",
+      "suitable_for": "breaking down a single clip, screenshot or product shot",
+      "unsuitable_for": "long text; viewers prone to motion discomfort",
+      "variations": "labels connected to the plane by leader lines; plane stays in view the whole time",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the camera-tour idea is reusable, but the swings feel aimless, labels crop mid-move and the final 3 s hold is empty",
+  "notable": false
+}

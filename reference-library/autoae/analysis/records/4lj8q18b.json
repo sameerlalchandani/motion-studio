@@ -1,0 +1,73 @@
+{
+  "code": "4lj8q18b",
+  "title": "Investigation Board Reveal 5-Text",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "camera pulls back from pinned paper labels to reveal an evidence board with red string, stamps, sticky notes and a drawn arrow",
+    "purpose": "set up a mystery / case-file explainer with several linked clues",
+    "audience": "true-crime, history and investigation creators",
+    "genre": ["history-documentary", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "title-card", "list-reveal"],
+    "tone": ["dramatic-cinematic", "urgent"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; stacked paper strips centre with red push-pins joined by red string; yellow sticky notes at top and as a bottom label; stamps and year scrawl around the edges",
+    "palette_note": "dark grey grid board with vignette; off-white and lavender paper strips; yellow sticky notes; red pins, string, stamp and marker; one violet stamp",
+    "lighting": "central pool of light with heavy vignette; drop shadows under paper",
+    "depth": "layered-2.5d",
+    "texture": "paper, stamp ink, grid board",
+    "hierarchy": "two main strips > sticky notes > stamps and scribbles"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold grotesk on strips; handwritten marker for year (est.)",
+    "weights_scale": "main strips ~10% W; sticky notes ~6% W",
+    "placement": "centre stack, notes at corners",
+    "line_breaks": "one line per strip",
+    "kinetic": ["typewriter", "static"],
+    "readability": "high for main strips; edge items cropped"
+  },
+  "motion": {
+    "summary": "The shot starts close on two pinned paper strips and pulls back and up quickly, revealing more clues, stamps and a red marker arrow drawing around the cluster. The last note types in its text and the board holds.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "collage-pop"],
+    "easing": "fast ease-out pull-back peaking ~0.5 s (strip), settles by ~2 s",
+    "timing": "pull-back 0.0–1.5 s; arrow draws 0.8–1.6 s; stamps/year appear 1.0–1.6 s; note 5 types 2.0–2.4 s; hold 2.17–4.0 s (measured)",
+    "principles": "follow-through: board keeps drifting slightly after the main pull-back",
+    "relationships": "string physically links the pinned strips, implying cause and effect"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one fast reveal, a beat for the final label, short hold"},
+  "camera_3d": {"moves": ["pull-out", "tilt"], "perspective": "flat board, 2D camera scale", "parallax": "slight between pinned paper and board (est.)", "lighting_materials": "spotlight vignette, paper shadows"},
+  "graphics": ["arrows-callouts", "hand-drawn-doodle", "network-graph", "other:evidence-board"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup"], "beats": [{"t": 0.1, "role": "hook", "what": "close on pinned clues"}, {"t": 1.3, "role": "setup", "what": "full board with stamps and arrow"}, {"t": 2.4, "role": "emphasis", "what": "final note labelled"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 2D board precomp with scale/position on a null for the pull-back; stroke trim-paths for the red arrow; typewriter text animator; stamp PNGs with opacity pop",
+    "remotion_approach": "board as AbsoluteFill with child elements; interpolate scale 2.2→1 with easeOut; SVG arrow strokeDashoffset; pins/string as SVG lines between element anchors",
+    "assets_needed": "paper, sticky note and stamp textures; pin icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Evidence-board pull-back (close clue to linked cluster)",
+      "technique_tags": ["other:pull-back-reveal", "path-draw-stroke", "collage-pop"],
+      "t_start": 0.0, "t_end": 2.4,
+      "what": "Open tight on one pinned clue, then pull back to show it is part of a cluster joined by string, stamped and annotated with a hand-drawn arrow; a final label is filled in last.",
+      "why_it_works": "Going from one detail to the web of connections mimics how an investigation unfolds, and the string makes relationships readable without diagrams.",
+      "sequence": ["tight on two pinned strips", "fast pull-back with slight upward tilt", "stamps and year scrawl pop at the edges", "red arrow draws around the cluster", "last sticky note types its text"],
+      "timing_easing": "pull-back ~1.5 s, ease-out; arrow ~0.8 s (est.)",
+      "requirements": "4–6 labelled clues, string/pin elements",
+      "suitable_for": "true-crime, conspiracy explainers, research recaps, 'connecting the dots' hooks",
+      "unsuitable_for": "light or celebratory topics",
+      "variations": "push-in from wide to the key clue; string draws between pins on beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing tactile board with good lighting; dense props crowd a short clip and the type is plain",
+  "notable": false
+}

@@ -1,0 +1,104 @@
+{
+  "code": "ocryhsx7",
+  "title": "Minimalist Wavy Text Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.12–5.08 s) + motion strip + 1 strip 0.4–3.4 s @12fps (37 frames)",
+  "content": {
+    "subject": "black-and-white graphic shapes (wobbly rings, a rotating text tile, a diagonal wipe, a clock-wipe circle of repeated text) hand off to a film-strip ground with warm text",
+    "purpose": "short, punchy vertical text opener with a graphic, hand-made feel",
+    "audience": "social creators, music/fashion content",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["energetic", "retro-nostalgic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mixed",
+    "composition": "portrait; everything centred on one radial axis; final card text left-centre over film sprocket holes",
+    "palette_note": "pure black and white graphic phase over a grainy dark film plate with warm light leaks; final card dark teal-green film with amber text",
+    "lighting": "light leaks at the top edge; teal/red bokeh in the final card",
+    "depth": "flat-2d",
+    "texture": "film dust and hairs, wobbly boiling outlines, film sprocket strip",
+    "hierarchy": "single text slot per phase"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans (Myriad-like) (est.)",
+    "weights_scale": "regular; ~6% W in the tile, ~7% W stacked, ~9% W final",
+    "placement": "centred; final left-aligned",
+    "line_breaks": "one line, then the same line repeated 4 times as a stack",
+    "kinetic": ["scale-pop", "kinetic-stack", "other:wave-distort-settle"],
+    "readability": "medium; each phase under 1 s"
+  },
+  "motion": {
+    "summary": "A small badge bursts into concentric wobbly white rings that expand past the frame while a rounded text tile grows and twists. A rotated white diamond sweeps across as a wipe, a clock-wipe reveals a black circle of stacked repeated text, the circle grows into a white flash, and the last card's words settle out of a wavy distortion on a film-strip plate.",
+    "techniques": ["scale-burst", "reveal-by-shape-wipe", "shape-morph", "other:boiling-outline"],
+    "easing": "fast ease-out bursts; clock-wipe near linear; final text wave decays (est.)",
+    "timing": "opening white frames 0–0.3 s; badge 0.38 s → rings + tile full 0.42–0.9 s; tile rotates 1.0–1.6 s; diamond wipe 1.46–2.0 s; clock-wipe 2.0–2.4 s; circle grows 2.8–3.0 s; white 3.0–3.25 s; final card 3.29–5.14 s with wave settle ~3.3–4.0 s (measured on strip; cuts at ~0.3, 3.3 s from the strip)",
+    "principles": "overlap: rings keep expanding while the tile rotates; every phase hands off via a shape rather than a cut",
+    "relationships": "all graphic phases share the frame centre as their origin"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.46, "type": "shape-wipe", "duration": 0.55, "basis": "measured", "note": "rotated white diamond sweeps across"},
+      {"t": 2.0, "type": "mask-wipe", "duration": 0.4, "basis": "measured", "note": "clock-wipe reveals the black text circle"},
+      {"t": 2.9, "type": "iris-circle", "duration": 0.15, "basis": "measured", "note": "circle grows, then the frame goes white"},
+      {"t": 3.29, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "to the film-strip text card"}
+    ],
+    "rhythm": "rapid sub-second graphic phases, likely cut to music, then a calmer final card"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes", "video-footage-frames"],
+  "audio": {"present": true, "notes": "not listened; phase changes every ~0.5 s suggest beat-cut"},
+  "story": {
+    "structure": ["hook", "emphasis", "reveal"],
+    "beats": [
+      {"t": 0.9, "role": "hook", "what": "rings burst around text 1"},
+      {"t": 2.4, "role": "emphasis", "what": "stacked repeat of text 2"},
+      {"t": 3.8, "role": "reveal", "what": "final line settles on film"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with Wiggle Paths or Turbulent Displace for boiling rings, Radial Wipe for the clock reveal, Wave Warp on the final text, film overlay plates",
+    "remotion_approach": "SVG rings with feTurbulence + feDisplacementMap re-seeded every 2 frames; conic-gradient mask for the clock wipe; final text with an SVG displacement whose scale decays to 0",
+    "assets_needed": "film dust overlay, film-strip plate",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Boiling concentric rings burst around a text tile",
+      "technique_tags": ["scale-burst", "other:boiling-outline"],
+      "t_start": 0.38, "t_end": 1.4,
+      "what": "Thick white rings with wobbly, re-drawn edges expand outward from centre while a rounded text tile grows and then rotates inside them.",
+      "why_it_works": "The boiling edges make a vector burst feel hand-drawn and alive, and the rings frame the text like a target.",
+      "sequence": ["tiny badge appears", "3 rings expand at different speeds", "tile scales to full", "tile rotates ~45° as rings drift out"],
+      "timing_easing": "burst ~0.4 s ease-out; rotation ~0.6 s ease-in (measured on strip)",
+      "requirements": "two-colour palette, displacement noise",
+      "suitable_for": "hooks, music edits, bold openers",
+      "unsuitable_for": "corporate clean",
+      "variations": "squares instead of rings; rings in brand colour",
+      "basis": "measured"
+    },
+    {
+      "family": "TRN",
+      "name": "Clock-wipe circle of repeated text",
+      "technique_tags": ["mask-wipe", "kinetic-stack"],
+      "t_start": 2.0, "t_end": 3.0,
+      "what": "A black disc is revealed by a radial clock-wipe, holding the same line repeated four times; then the disc swells and the frame goes white.",
+      "why_it_works": "Repetition stamps the line in, and the radial wipe keeps the energy circular, matching the previous rings.",
+      "sequence": ["white diamond wipe clears the frame", "clock-wipe sweeps clockwise from 12", "stack holds ~0.4 s", "disc scales up, white takes over"],
+      "timing_easing": "wipe ~0.4 s near linear; scale ~0.2 s ease-in (measured on strip)",
+      "requirements": "short line",
+      "suitable_for": "slogans, emphasis beats",
+      "unsuitable_for": "long copy",
+      "variations": "counter-clockwise; each repeat in a different weight",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "graphic, confident black-and-white phases with real hand-made texture; the final film card feels disconnected from the rest",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "b45hb1oe",
+  "title": "Interactive Text Response Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": "oom9qrzi",
+  "variant_note": "structurally different",
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a one-line statement followed by a hesitant reply word; a cursor double-clicks the reply, it highlights like selected text and is replaced by a different word, then the frame zoom-blurs away",
+    "purpose": "playful 'edit your answer' text gag for hooks or captions",
+    "audience": "creator / social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; single line of small text centred mid-frame, reply word to its right",
+    "palette_note": "pure white ground, black text, pale blue selection highlight, black cursor",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "reply word > statement"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like, est.)",
+    "weights_scale": "~2.5% W: very small for portrait",
+    "placement": "centred mid-height",
+    "line_breaks": "1 line",
+    "kinetic": ["typewriter", "highlight-box", "swap-replace"],
+    "readability": "low-medium: tiny type"
+  },
+  "motion": {
+    "summary": "The statement types on with an ellipsis, a grey reply word fades in and darkens, then a cursor glides to it, selects it with a blue highlight and the word is replaced by a bigger, more confident one. The whole line then rushes toward camera with heavy motion blur.",
+    "techniques": ["cursor-click-sim", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "smooth ease-in-out cursor glide; zoom-out exit with strong ease-in (est.)",
+    "timing": "statement 0.3–0.9 s; reply word 1.2–1.7 s; cursor arrives 1.9–2.6 s; selection ~2.9 s; hold 2.0–4.43 s (measured); swap ~3.9 s; blur rush 4.5–4.95 s (flow peak ~4.8 s)",
+    "principles": "anticipation: the cursor hovers before the selection; payoff swap is small but legible",
+    "relationships": "cursor action causes the text change (cause and effect)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.5, "type": "zoom-through", "duration": 0.45, "basis": "estimated", "note": "line scales toward camera with motion blur"}
+    ],
+    "rhythm": "slow, conversational, one punch at the end"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "statement"},
+      {"t": 1.5, "role": "setup", "what": "hesitant reply"},
+      {"t": 3.9, "role": "reveal", "what": "reply edited to a confident word"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers, cursor PNG with position keys, shape-layer highlight rectangle, scale + CCMotion blur exit",
+    "remotion_approach": "spans; cursor div interpolated to the word's measured rect; highlight div behind the word; conditional text swap at a frame; exit scale with CSS blur",
+    "assets_needed": "cursor icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Cursor selects a word and edits it to the real answer",
+      "technique_tags": ["cursor-click-sim", "highlight-box", "swap-replace"],
+      "t_start": 1.9, "t_end": 4.2,
+      "what": "A cursor moves onto a word, selects it with a text-selection highlight and the word is replaced, as if the author changed their mind.",
+      "why_it_works": "Viewers recognise the editing gesture instantly; showing the 'wrong' word first and correcting it makes the final word land harder.",
+      "sequence": ["line with hesitant word", "cursor glides to it", "selection highlight appears", "word replaced with the confident one"],
+      "timing_easing": "glide ~0.6 s ease-in-out; swap instant (est.)",
+      "requirements": "one line of text, a cursor",
+      "suitable_for": "hooks, reframes ('not X, Y'), humour",
+      "unsuitable_for": "tiny type like this one; long paragraphs",
+      "variations": "strike-through instead of replace; backspace then retype; autocomplete suggestion",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun, relatable gesture, but the type is far too small and the zoom-blur exit is generic",
+  "notable": false
+}

@@ -1,0 +1,88 @@
+{
+  "code": "lag92vui",
+  "title": "Glowing 3-Line Key Points Reveal",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 7 frames (0.10–1.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a three-item numbered list in glowing amber type over a faint grid",
+    "purpose": "show three short key points (e.g. story structure) as a compact list",
+    "audience": "creator/educational social viewers",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["list-reveal", "title-card"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "left-aligned 3-line list block slightly left of centre, upper half",
+    "palette_note": "black ground with a very faint olive grid; warm amber-gold type with soft glow",
+    "lighting": "outer glow on type",
+    "depth": "flat-2d",
+    "texture": "faint square grid lines",
+    "hierarchy": "three equal numbered lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "medium grotesk sans, uppercase with number prefixes (est.)",
+    "weights_scale": "single weight, ~3% W cap height",
+    "placement": "left-aligned block, upper-middle",
+    "line_breaks": "one item per line, numbered 01–03",
+    "kinetic": ["slide-in"],
+    "readability": "medium; small type, short clip"
+  },
+  "motion": {
+    "summary": "The three lines start at staggered horizontal offsets and jitter sideways independently before snapping into a shared left edge. The grid drifts slightly underneath, giving a glitchy settle.",
+    "techniques": ["stagger-cascade", "ease-out-entrance"],
+    "easing": "jerky stepped offsets, then a final ease into alignment (est.)",
+    "timing": "offsets visible 0.1–1.3 s; aligned from ~1.6 s; flow bumps at ~0.3 s and ~1.3 s (estimated from sheet and strip)",
+    "principles": "lines settle at different times (overlap)",
+    "relationships": "each line moves on its own horizontal offset; they converge on one alignment edge"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "single short reveal, ends on the aligned list"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "slight grid drift (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["grid-background"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "list visible but misaligned"},
+      {"t": 1.6, "role": "payoff", "what": "lines lock to a common edge"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) per-line position wiggle or hold keyframes, Glow effect, grid layer",
+    "remotion_approach": "map lines; per-line x offset from seeded random stepped every few frames, interpolated to 0 by ~45 frames; CSS grid background",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Misaligned list lines jitter into a shared edge",
+      "technique_tags": ["stagger-cascade", "other:offset-jitter-align"],
+      "t_start": 0.1, "t_end": 1.6,
+      "what": "Every line of a list starts horizontally offset and steps sideways at its own rhythm, then they all snap to one left edge.",
+      "why_it_works": "The moment of alignment reads as 'order from noise' and draws the eye to the list once it is readable.",
+      "sequence": ["lines at random x offsets", "offsets step a few times", "offsets decay to zero line by line", "hold aligned"],
+      "timing_easing": "~1.5 s; stepped jitter then ease-out to 0 (est.)",
+      "requirements": "short multi-line list",
+      "suitable_for": "key-point lists, agendas, glitch/tech looks",
+      "unsuitable_for": "long paragraphs, calm premium brands",
+      "variations": "vertical jitter for columns; align to centre; colour flicker on lock",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and readable; the jitter is subtle to the point of looking like misregistration and the type is small",
+  "notable": false
+}

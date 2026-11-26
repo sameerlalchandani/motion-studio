@@ -1,0 +1,84 @@
+{
+  "code": "yk54ayjg",
+  "title": "Triple-Line Text Reveal with Lightning Glow",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–4.80 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three numbered list lines that ignite one at a time",
+    "purpose": "punchy numbered list or three-point summary for a creator video",
+    "audience": "social / YouTube viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred left-aligned stack of three lines, full width, all three visible from frame one as pixelated placeholders",
+    "palette_note": "near-black ground; inactive lines pixelated grey; active lines saturated yellow-to-orange with warm outer glow; electric blue-white lightning as the activator",
+    "lighting": "soft warm halo behind lit lines; brief white bloom where the bolt passes",
+    "depth": "flat-2d",
+    "texture": "mosaic/pixelation on inactive lines",
+    "hierarchy": "line being lit > lit lines > pending pixelated lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (Impact/Anton-like) (est.)",
+    "weights_scale": "single bold weight, ~6% H per line, number prefix inline",
+    "placement": "centred block, left-aligned, upper-middle",
+    "line_breaks": "one item per line, three lines",
+    "kinetic": ["highlight-box", "other:pixelate-to-sharp"],
+    "readability": "high once lit; pending lines intentionally unreadable"
+  },
+  "motion": {
+    "summary": "All three lines sit pixelated and grey; a horizontal lightning bolt streaks across one line at a time, and the line behind it snaps sharp and turns glowing yellow. The three ignitions are spaced well apart so each item gets a beat.",
+    "techniques": ["light-sweep", "glow-pulse"],
+    "easing": "bolt is a fast linear streak; colour/glow settles with a short ease-out (est.)",
+    "timing": "line 1 lit 0.1–0.9 s, line 2 1.6–2.2 s, line 3 3.5–4.1 s; flow peaks align with each ignition (strip); hold 0.8–1.43 s measured",
+    "principles": "follow-through: glow keeps blooming briefly after the bolt has passed",
+    "relationships": "strict sequence top to bottom; lit lines stay static while the next line activates"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three discrete ignition beats with uneven gaps (~1.5 s then ~1.9 s), held end"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["other:lightning-bolt"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "three censored lines show the list length up front"},
+      {"t": 1.6, "role": "reveal", "what": "second item ignites"},
+      {"t": 3.5, "role": "payoff", "what": "last item ignites, full list glows"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) mosaic effect keyed off per line, Saber/lightning effect on a mask path, glow + fill colour keyframes",
+    "remotion_approach": "per-line state machine; pixelation via CSS filter on a downscaled canvas or SVG feComponentTransfer; bolt as an animated SVG path with jittered points and blur glow",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Censored list lines unlocked one by one by a sweeping energy streak",
+      "technique_tags": ["light-sweep", "other:pixelate-to-sharp"],
+      "t_start": 0.1, "t_end": 4.1,
+      "what": "Every list line is on screen from the start but pixelated and grey. A bright streak crosses one line and leaves it sharp and coloured; the rest wait their turn.",
+      "why_it_works": "Showing the count of items up front creates anticipation; the censored look makes viewers wait for each reveal.",
+      "sequence": ["all lines pixelated, desaturated", "streak travels left to right across line N", "line N de-pixelates and fills with accent colour + glow", "pause, then next line"],
+      "timing_easing": "streak ~0.4–0.6 s per line, gaps 1.5–2 s (est.)",
+      "requirements": "short list lines, one accent colour",
+      "suitable_for": "top-3 lists, steps, spoilers, rankings",
+      "unsuitable_for": "long paragraphs, calm or premium tones",
+      "variations": "blur instead of pixelate; underline draws instead of a bolt; reveal bottom-up for countdowns",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear list mechanic and readable pacing; lightning and heavy glow look dated and the yellow-orange gradient is loud stock styling",
+  "notable": false
+}

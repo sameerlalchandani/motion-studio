@@ -1,0 +1,85 @@
+{
+  "code": "lvnc147u",
+  "title": "4 Dual-Bar Comparison Animation Horizontal Data Split",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a four-row butterfly chart: blue bars grow left and yellow bars grow right from a central gap",
+    "purpose": "compare two groups across four categories at a glance",
+    "audience": "business and survey viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["comparison", "chart-story"],
+    "tone": ["corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; headline and two-item legend top-centre; four rows of mirrored rounded bars meeting at a central gutter; row label centred above each row",
+    "palette_note": "black to deep red diagonal gradient; grey rounded tracks; series A azure blue, series B golden yellow; white labels",
+    "lighting": "corner glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headline > bar lengths > legend > row labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans headline; small caps sans labels (est.)",
+    "weights_scale": "headline ~3.5% W bold; labels ~1% W",
+    "placement": "centred column",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter"],
+    "readability": "headline high; row labels low"
+  },
+  "motion": {
+    "summary": "Grey tracks extend outward from the centre gutter, then coloured fills grow from the centre to their values, row after row top to bottom, while row labels type on. The whole build is done in under two seconds and holds.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "mask-reveal"],
+    "easing": "ease-out bar growth (est.)",
+    "timing": "tracks 0.1–0.8 s; fills 0.9–1.9 s, row stagger ~0.2 s; hold 1.87–10 s (measured hold)",
+    "principles": "overlap via row stagger; mirror symmetry",
+    "relationships": "paired bars grow on opposite vectors from one origin"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "very fast build, 8 s hold for voiceover"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["comparison"],
+    "beats": [{"t": 1.9, "role": "comparison", "what": "all eight bars at value"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangles with scale X anchored at the centre gutter, staggered by layer offset",
+    "remotion_approach": "two flex halves per row; fill width interpolated with spring and row delay; left half uses flex-direction row-reverse",
+    "assets_needed": "two 4-value arrays",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Mirrored bars grow outward from a central gutter",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 1.9,
+      "what": "Each row has two bars that start at a shared centre line and grow in opposite directions, one per group. Rows cascade top to bottom.",
+      "why_it_works": "Shared origin makes the two groups directly comparable per row, and the outward motion emphasises difference.",
+      "sequence": ["grey tracks extend from the centre", "coloured fills grow outward", "rows follow with ~0.2 s stagger", "labels type above"],
+      "timing_easing": "~0.6 s per bar, ease-out (est.)",
+      "requirements": "two groups with values per category",
+      "suitable_for": "male/female, before/after, us vs competitor by category",
+      "unsuitable_for": "more than two groups",
+      "variations": "values count up at bar ends; winner per row brightens",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear chart type, very fast build; tiny labels and generic red gradient",
+  "notable": false
+}

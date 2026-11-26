@@ -1,0 +1,76 @@
+{
+  "code": "8xo14lq7",
+  "title": "Retro Target-Style Text Animation",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a small spinning ring badge grows into a big flat target roundel with a short title in the middle",
+    "purpose": "retro sticker-style title or callout",
+    "audience": "social, retro-themed promos",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "announcement"],
+    "tone": ["retro-nostalgic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one centred roundel ~45% H",
+    "palette_note": "near-black ground with faint grid and dust specks; flat orange-red disc, yellow ring, orange-red outer ring; yellow-orange title with small drop shadow",
+    "lighting": "flat; faint soft edge on discs",
+    "depth": "flat-2d",
+    "texture": "film dust specks and a faint grid that boil frame to frame",
+    "hierarchy": "roundel > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold caps (est.)",
+    "weights_scale": "~3.5% W",
+    "placement": "centred in the disc",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A tiny ring with the title spins in, its arc drawing around as it rotates and grows. It snaps to a big plain disc, then a yellow ring and an outer red ring pop outward around it to complete the target, while dust and grid jitter like old film.",
+    "techniques": ["orbit-rotation", "path-draw-stroke", "scale-burst", "other:frame-boil"],
+    "easing": "spin ease-out; ring pops with small overshoot (est.)",
+    "timing": "spin-in 0.5–1.4 s; disc snap ~1.5–1.7 s; rings pop ~1.8–2.0 s (largest strip spikes); hold ~2.2–5.0 s; strip shows a regular frame-to-frame zigzag = texture boil",
+    "principles": "overshoot on ring pops",
+    "relationships": "rings expand concentrically from the disc"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "spin, snap, pop, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["coin-badge", "geometric-shapes", "grid-background"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["reveal"],
+    "beats": [{"t": 0.63, "role": "reveal", "what": "spinning badge appears"}, {"t": 1.97, "role": "reveal", "what": "target complete"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with trim paths and rotation, scale keyframes; dust/grain overlay with posterize-time",
+    "remotion_approach": "SVG circles; spin + strokeDashoffset for the arc; concentric rings spring scale; noise overlay re-seeded every 2 frames",
+    "assets_needed": "optional dust overlay",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Spinning seed snaps into a concentric roundel",
+      "technique_tags": ["orbit-rotation", "scale-burst"],
+      "t_start": 0.5, "t_end": 2.0,
+      "what": "A small badge spins in with its outline drawing around it, snaps to a large plain disc, then concentric rings pop outward to finish a target or sticker shape.",
+      "why_it_works": "The small-to-big snap gives a satisfying arrival, and the ring pops add two extra beats of emphasis without new content.",
+      "sequence": ["small ring spins in, arc drawing", "snap to large disc", "inner ring pops", "outer ring pops"],
+      "timing_easing": "~1.5 s total; pops ~0.1 s each with slight overshoot (est.)",
+      "requirements": "short title, 2–3 flat colours",
+      "suitable_for": "sale badges, retro stickers, callouts",
+      "unsuitable_for": "minimal premium looks",
+      "variations": "rings in brand colours; badge then slaps onto a photo",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "retro flat palette and dust boil give some charm; motion is basic",
+  "notable": false
+}

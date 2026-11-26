@@ -1,0 +1,107 @@
+{
+  "code": "phf7yt5z",
+  "title": "3D Coin Logo Reveal 4-Step Word Sequence with Glow",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.27 s) + motion strip + 1 strip 3.3–4.4 s @15fps (17 frames)",
+  "content": {
+    "subject": "a glowing 3D logo coin that rises, tumbles and then flips once per step while four step words orbit around it",
+    "purpose": "logo ident that doubles as a four-step process statement (choose, edit, preview, export)",
+    "audience": "software or creator-tool users on social",
+    "genre": ["logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["logo-reveal", "process-steps"],
+    "tone": ["techy-futuristic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; coin centred at mid-height on a dark vertical light panel; short headline in the top quarter; step words sit just left of the coin",
+    "palette_note": "near-black navy ground, electric blue rim glow, a soft teal-green bloom off frame-left, white glyph and type",
+    "lighting": "rim-lit metallic coin, blue under-glow, a dim vertical panel of light behind",
+    "depth": "true-3d",
+    "texture": "subtle gradient bloom; no grain",
+    "hierarchy": "coin > step word > headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), regular headline, semibold step words (est.)",
+    "weights_scale": "headline ~5% W regular; step words ~5% W semibold",
+    "placement": "headline top-centre; step words on an arc beside the coin",
+    "line_breaks": "single short line each",
+    "kinetic": ["text-on-path", "swap-replace"],
+    "readability": "medium; each step word holds ~0.4–0.6 s"
+  },
+  "motion": {
+    "summary": "The coin rises from the bottom edge, rolls up onto a horizon line and spins to face camera, then the light panel splits diagonally and the scene opens. After that the coin tumbles about its horizontal axis once per step, and each step word swings in on an arc from below the coin and swings out above it as the next flip starts.",
+    "techniques": ["orbit-rotation", "card-flip", "glow-pulse", "ease-out-entrance"],
+    "easing": "each tumble eases in and out; words decelerate into their rest position on the arc (measured from strip)",
+    "timing": "rise 0.1–1.4 s; panel split ~2.1 s; step cycle ~0.9–1 s: tumble 3.30–3.43 s, word arcs in 3.50–3.70 s, next tumble 3.83–4.17 s, word arcs out 4.23–4.37 s (strip measured); last flip ~6.8 s, end 7.3 s",
+    "principles": "overlap: the outgoing word is still leaving while the next tumble starts; anticipation: the coin dips edge-on before each new word",
+    "relationships": "words are parented to an invisible ring around the coin centre, so they orbit rather than slide"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.1, "type": "mask-wipe", "duration": 0.4, "basis": "estimated", "note": "diagonal split in the background panel opens the headline scene"}
+    ],
+    "rhythm": "slow reveal, then a metronomic one-word-per-flip cadence"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D perspective on the coin; flat background planes",
+    "parallax": "slight between coin and back panel",
+    "lighting_materials": "dark metallic disc with bright blue bevel rim, emissive logo face, volumetric-looking glow"
+  },
+  "graphics": ["coin-badge", "logo", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation", "ending"],
+    "beats": [
+      {"t": 1.4, "role": "reveal", "what": "coin faces camera with the logo"},
+      {"t": 2.5, "role": "setup", "what": "headline appears above the coin"},
+      {"t": 3.7, "role": "explanation", "what": "first step word lands beside the coin"},
+      {"t": 7.27, "role": "ending", "what": "coin alone after the last step word leaves"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Element 3D or extruded shape coin with X rotation keyframes; text layers parented to a rotating null for the arc",
+    "remotion_approach": "R3F cylinder with an emissive logo texture, rotation.x stepped with easeInOut per step; words in a DOM layer with transform rotate(θ) translateX(r) around the coin centre",
+    "assets_needed": "logo mark as SVG or PNG",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Coin tumble as a step metronome",
+      "technique_tags": ["card-flip", "orbit-rotation"],
+      "t_start": 3.3, "t_end": 7.27,
+      "what": "A logo disc tumbles once about its horizontal axis for each new step. The flip is the beat that swaps the step label.",
+      "why_it_works": "The mark stays the hero while the copy changes, and the repeated flip gives a clear count the eye can follow.",
+      "sequence": ["disc goes edge-on", "disc returns face-on", "label arrives as the disc settles", "label leaves as the next tumble begins"],
+      "timing_easing": "tumble ~0.35 s ease-in-out; full cycle ~1 s (measured from strip)",
+      "requirements": "a round mark; 3–5 one-word labels",
+      "suitable_for": "process steps, feature lists in a logo sting",
+      "unsuitable_for": "long labels; marks that are not round",
+      "variations": "flip on the Y axis; label printed on the back face; count digits instead of words",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Labels orbit in and out on an arc around a central object",
+      "technique_tags": ["text-on-path", "orbit-rotation"],
+      "t_start": 3.5, "t_end": 4.37,
+      "what": "Each label enters rotated from below the object, swings along a circle to its upright rest position, and later continues along the same circle up and away.",
+      "why_it_works": "Rotation about the object's centre makes the words feel attached to it, a cleaner swap than a fade or slide.",
+      "sequence": ["label appears below-left, tilted ~45°", "rotates upright to rest beside the object", "holds", "continues rotating up and fades"],
+      "timing_easing": "in ~0.2 s ease-out, out ~0.15 s ease-in (measured)",
+      "requirements": "a fixed pivot point; short words",
+      "suitable_for": "step lists, rotating taglines, feature words around a product",
+      "unsuitable_for": "multi-line copy",
+      "variations": "words orbit on a tilted 3D ring; two labels at opposite ends of the ring",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "tight rhythm, cohesive glow lighting and a clever orbiting-label swap; generic dark-blue tech look keeps it short of reference-grade",
+  "notable": true
+}

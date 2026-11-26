@@ -1,0 +1,123 @@
+{
+  "code": "6btq5tks",
+  "title": "Professional Talent Showcase",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–8.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a feed of candidate cards (avatar, name, status pill) threaded by a flowing blue tube, statuses flip from pending to replied, then a headline",
+    "purpose": "show outreach/recruiting progress as a lively card feed before a title",
+    "audience": "recruiting, outreach and HR-tech SaaS audiences",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "app-demo", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; dark rounded cards staggered left/right in a diagonal cascade; a thick glowing blue tube loops behind and between them; ending title centred",
+    "palette_note": "dark teal-slate ground; near-black cards; sky-blue 'pending' pills and tube; bright green 'replied' pills; coloured avatar rings (pink, teal, yellow)",
+    "lighting": "soft glow on the tube, faint radial streaks in the ground",
+    "depth": "layered-2.5d",
+    "texture": "faint radial lines",
+    "hierarchy": "status pill > name + avatar > body copy"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "card names small bold; title ~4% H medium",
+    "placement": "card text left-aligned; title centred",
+    "line_breaks": "title one line",
+    "kinetic": ["swap-replace", "blur-in", "letter-stagger"],
+    "readability": "cards are glance-only; title high"
+  },
+  "motion": {
+    "summary": "Cards cascade in diagonally while the camera tracks down and across the feed in rolling waves; a blue tube snakes through the layout, looping around cards. Status pills switch from blue pending to green replied as each card passes, and the feed blurs away into a letter-staggered title.",
+    "techniques": ["stagger-cascade", "ribbon-flow", "device-mockup-scroll", "ease-out-entrance"],
+    "easing": "smooth ease-in-out camera waves; pills swap instantly with a small pop (est.)",
+    "timing": "five regular motion waves peaking ~1.3, 2.4, 3.6, 4.9, 6.1 s (~1.2 s period); cuts 3.2 and 4.43 s (measured); title blur-in 5.9–7.0 s; hold 6.87–9.0 s (measured peaks/holds from strip/CSV)",
+    "principles": "overlap: the tube keeps moving through card settles; follow-through on each camera wave",
+    "relationships": "the tube links cards like a thread; camera and cards move in counter-directions per wave"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 3.2, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut mid-wave, hidden by motion"},
+      {"t": 4.43, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut mid-wave"},
+      {"t": 5.9, "type": "blur-transition", "duration": 0.8, "basis": "estimated", "note": "cards thin out as the title blurs in"}
+    ],
+    "rhythm": "steady pulse of ~1.2 s waves, then a held title"
+  },
+  "camera_3d": {
+    "moves": ["pan", "tilt"],
+    "perspective": "orthographic 2D",
+    "parallax": "tube and cards at slightly different speeds",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "social-ui", "other:status-pill", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "payoff"],
+    "beats": [
+      {"t": 1.2, "role": "setup", "what": "feed of pending candidates"},
+      {"t": 3.6, "role": "proof", "what": "statuses flip to replied"},
+      {"t": 7.0, "role": "payoff", "what": "headline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomps on a camera null with eased waves, a stroked path with trim/offset for the tube, pill text swap with hold keys",
+    "remotion_approach": "feed container translated by a sum-of-eased-steps; SVG path with thick stroke, dashoffset animated; pill colour/label switched by frame; title per-letter blur stagger",
+    "assets_needed": "avatar set (illustrated)",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Status pills flip as the feed rolls past",
+      "technique_tags": ["swap-replace", "stagger-cascade"],
+      "t_start": 1.2, "t_end": 5.4,
+      "what": "Each card carries a coloured status pill; as the camera brings a card into the centre, its pill switches from one state colour and label to another with a tiny pop.",
+      "why_it_works": "Progress is shown, not stated: the colour change does the storytelling across many items fast.",
+      "sequence": ["cards enter with neutral pills", "camera wave centres a card", "pill pops to success colour", "next wave"],
+      "timing_easing": "~1.2 s per wave, pill swap ~0.2 s (strip period measured, swap est.)",
+      "requirements": "card list with a two-state pill",
+      "suitable_for": "outreach, tasks, orders, approvals",
+      "unsuitable_for": "single-item demos",
+      "variations": "counter in the corner ticks up with each flip",
+      "basis": "mixed"
+    },
+    {
+      "family": "COMP",
+      "name": "Glowing tube threads through a card feed",
+      "technique_tags": ["ribbon-flow", "path-draw-stroke"],
+      "t_start": 1.6, "t_end": 5.4,
+      "what": "A thick, softly glowing line loops behind and around cards, sometimes crossing over, linking them into one journey.",
+      "why_it_works": "It ties scattered UI pieces together and adds organic motion against rigid cards.",
+      "sequence": ["tube draws in behind first cards", "loops around a card", "exits frame and re-enters with the next wave"],
+      "timing_easing": "continuous, follows camera waves (est.)",
+      "requirements": "a bezier path and layered z-order",
+      "suitable_for": "pipelines, journeys, connected users",
+      "unsuitable_for": "minimal single-card shots",
+      "variations": "gradient tube; dots travelling along it",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Rhythmic camera waves through a feed",
+      "technique_tags": ["pan", "tilt"],
+      "t_start": 0.5, "t_end": 6.5,
+      "what": "The camera moves through the card layout in evenly spaced eased pushes, each settling briefly before the next.",
+      "why_it_works": "A steady pulse makes the feed feel alive and gives a hidden place for cuts.",
+      "sequence": ["ease to card cluster", "brief settle", "ease to next cluster", "cuts hidden at peak speed"],
+      "timing_easing": "~1.2 s period, ease-in-out (measured from strip)",
+      "requirements": "a layout larger than the frame",
+      "suitable_for": "feeds, dashboards, timelines",
+      "unsuitable_for": "reading long text",
+      "variations": "sync waves to a beat",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "lively rhythm and a good status-flip story; cards are lorem-heavy, the tube's purpose is vague and the end title is generic",
+  "notable": false
+}

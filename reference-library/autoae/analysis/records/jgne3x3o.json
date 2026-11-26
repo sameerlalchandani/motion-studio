@@ -1,0 +1,88 @@
+{
+  "code": "jgne3x3o",
+  "title": "Retro TV Mockup Animation Welcome Banner Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.80 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cosy retro den with a small CRT TV; a magenta welcome banner pops over the TV",
+    "purpose": "warm retro welcome card for a vertical intro",
+    "audience": "creators with a nostalgic aesthetic",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["intro", "title-card"],
+    "tone": ["retro-nostalgic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; TV in the upper-middle on a cabinet, flip clock and records above; banner overlaps the lower half of the TV",
+    "palette_note": "warm amber lamp light and browns; navy-violet TV screen placeholder; hot magenta banner with white rounded type and a dotted white border",
+    "lighting": "low warm practicals, lava lamp glow, deep shadows",
+    "depth": "layered-2.5d",
+    "texture": "photographic room, faint grid on the banner",
+    "hierarchy": "banner > TV screen > room props"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded humanist sans lowercase (est.)",
+    "weights_scale": "~4% H regular, two lines",
+    "placement": "centred in the banner",
+    "line_breaks": "greeting / name",
+    "kinetic": ["scale-pop"],
+    "readability": "high; holds ~3 s"
+  },
+  "motion": {
+    "summary": "The scene shakes hard as if the camera was bumped, the TV plate pushes in a little and the banner pops on with the jolt. The shake decays over about a second and everything settles.",
+    "techniques": ["scale-burst", "other:frame-jitter"],
+    "easing": "per-frame noise with decaying amplitude (strip)",
+    "timing": "jitter strongest 0.0–0.5 s, decays to ~1.1 s; banner visible from ~0.3 s, solid by ~0.7 s; still from ~1.2 s to 3.84 s (measured decay from strip oscillation)",
+    "principles": "follow-through via the decaying shake",
+    "relationships": "banner and room shake as one plate"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one jolt, then a long hold"
+  },
+  "camera_3d": {
+    "moves": ["shake", "push-in"],
+    "perspective": "photo plate",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["other:tv-mockup", "video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "room with TV"},
+      {"t": 0.7, "role": "reveal", "what": "welcome banner lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) wiggle expression on position with keyframed amplitude, banner scale keys, footage comped onto the TV",
+    "remotion_approach": "Img plate; translate = noise(frame) * amplitude(frame) with exponential decay; banner spring scale",
+    "assets_needed": "retro room photo with TV screen area",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Bump-shake that decays as the card lands",
+      "technique_tags": ["shake", "scale-burst"],
+      "t_start": 0.0, "t_end": 1.2,
+      "what": "The whole frame jolts with strong per-frame shake that dies away exponentially as a card pops on.",
+      "why_it_works": "The impact sells the card as having physically slammed in, without adding particles or flashes.",
+      "sequence": ["max shake on frame 1", "card pops in during the shake", "amplitude halves every ~0.2 s", "still"],
+      "timing_easing": "~1.1 s decay (strip oscillation measured)",
+      "requirements": "plate with overscan",
+      "suitable_for": "welcome cards, impact titles",
+      "unsuitable_for": "calm or premium pieces",
+      "variations": "shake only on the y-axis for a 'drop'; repeat on beats",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice moody room photo; the effect is a single preset shake and a plain banner",
+  "notable": false
+}

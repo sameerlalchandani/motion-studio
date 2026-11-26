@@ -1,0 +1,100 @@
+{
+  "code": "5uqd3bl0",
+  "title": "Animated Pie Chart Presentation (3 Data Segments)",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a highlighter-marked heading, a three-slice pie that wipes in slice by slice, a legend with percentages and a paragraph that types on",
+    "purpose": "present a three-part share breakdown in a notebook style",
+    "audience": "explainer, education and business presentation content",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["minimal-editorial", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; heading top-left; pie left-centre; legend to the right of the pie; body copy under heading",
+    "palette_note": "warm off-white grid paper with soft vignette, flat red / sky blue / mid grey slices, mustard-yellow highlighter swipe behind heading, dark grey type",
+    "lighting": "soft centre-bright vignette",
+    "depth": "flat-2d",
+    "texture": "faint graph-paper grid",
+    "hierarchy": "heading > pie > legend > body copy"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk bold heading, italic numerals in legend, small regular body (est.)",
+    "weights_scale": "heading bold ~3.5% W; legend ~1.5% W; body ~1% W",
+    "placement": "left-aligned column",
+    "line_breaks": "heading 1 line, body 2–3 lines",
+    "kinetic": ["highlight-box", "typewriter", "blur-in"],
+    "readability": "medium; legend and body are very small"
+  },
+  "motion": {
+    "summary": "A yellow highlighter swipes behind the heading as it fades up, then pie slices wipe on clockwise one at a time while legend rows appear alongside. The body copy types on under the heading and the chart then holds.",
+    "techniques": ["mask-reveal", "stagger-cascade"],
+    "easing": "ease-in-out radial wipes; highlighter has a quick ease-out (est.)",
+    "timing": "highlighter 0.5–1.4 s; grey and red slices 1.4–2.4 s; legend rows 1.8–2.4 s; blue slice 3.6–4.3 s (strip peak ~3.9 s); body typing 2.5–6.0 s; hold to 9.1 s (estimated)",
+    "principles": "overlap: legend rows and slices share timing",
+    "relationships": "each legend row appears with its slice"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even build, long read hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [{"t": 1.0, "role": "setup", "what": "heading highlighted"}, {"t": 4.3, "role": "explanation", "what": "full pie and legend"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) radial wipe on solid slices, highlighter as masked brush stroke, text typewriter preset",
+    "remotion_approach": "SVG arcs with strokeDasharray conic reveal or conic-gradient mask; highlighter div scaleX from left with rough edge mask",
+    "assets_needed": "grid paper texture, brush stroke PNG",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Highlighter swipe behind a heading word",
+      "technique_tags": ["highlight-box", "mask-reveal"],
+      "t_start": 0.5, "t_end": 1.4,
+      "what": "A rough-edged marker stroke wipes left to right behind the key word of a heading as it fades in.",
+      "why_it_works": "Feels like a student marking notes; it flags the key term without a colour block.",
+      "sequence": ["first word fades in", "marker swipe grows left to right", "second word sits on the swipe"],
+      "timing_easing": "~0.6 s swipe, ease-out (est.)",
+      "requirements": "brush-edge mask or texture",
+      "suitable_for": "educational headings, notebook styles",
+      "unsuitable_for": "luxury or dark tech pieces",
+      "variations": "underline swipe; circle scribble",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Pie slices wipe on one at a time beside a legend",
+      "technique_tags": ["mask-reveal", "stagger-cascade"],
+      "t_start": 1.4, "t_end": 4.3,
+      "what": "Each slice of a pie sweeps on radially in turn, with the matching legend row fading in.",
+      "why_it_works": "Revealing one share at a time lets the viewer read each part before the whole.",
+      "sequence": ["small slice", "large slice", "legend rows", "final slice completes the circle"],
+      "timing_easing": "~0.5–0.7 s per slice, ease-in-out (est.)",
+      "requirements": "pie with 2–5 slices",
+      "suitable_for": "market share, budget split",
+      "unsuitable_for": "many tiny slices",
+      "variations": "donut with centre total; slice pops out when named",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and friendly but plain; tiny legend and body copy, flat default chart colours",
+  "notable": false
+}

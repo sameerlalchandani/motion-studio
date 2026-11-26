@@ -1,0 +1,80 @@
+{
+  "code": "8ppjdxfq",
+  "title": "Shaking Zoom with Red Shatter Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–2.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a white headline shakes, flushes red, cracks and shatters into falling shards",
+    "purpose": "aggressive title destroy, for a hit or a transition out",
+    "audience": "gaming, sports, hype edits",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["bold-loud", "urgent"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one centred line on pure black",
+    "palette_note": "pure black; white type that shifts pink then saturated red; red shards",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "crack lines over the type",
+    "hierarchy": "single headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed caps (est.)",
+    "weights_scale": "~7% W",
+    "placement": "centred, upper third",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop", "split-reveal"],
+    "readability": "high only in the first second"
+  },
+  "motion": {
+    "summary": "The headline jitters and zooms in short shaky pulses while its colour shifts from white to red. Cracks spread across the letters and the word breaks into shards that fly outward and fall off the bottom of the frame.",
+    "techniques": ["scale-burst", "particle-burst", "physics-drop"],
+    "easing": "jittery steps on the shake; shards fall with gravity (est.)",
+    "timing": "shake and colour shift 0.0–1.0 s; cracks ~1.1–1.2 s; shatter ~1.2–1.5 s (detected cuts ~1.17 and ~1.4 s); shards fall ~1.5–2.5 s; empty by ~2.7 s",
+    "principles": "anticipation: shake and colour flush before the break; follow-through: shards keep falling",
+    "relationships": "shards inherit the letter shapes and colour"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [{"t": 1.2, "type": "glitch", "duration": 0.3, "basis": "estimated", "note": "shatter breaks the title apart; scene detect sees cuts"}],
+    "rhythm": "jitter, crack, burst, fall"
+  },
+  "camera_3d": {"moves": ["shake", "zoom-snap"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; the jitter pulses look beat- or impact-synced"},
+  "story": {
+    "structure": ["emphasis", "ending"],
+    "beats": [{"t": 0.87, "role": "emphasis", "what": "title turns red"}, {"t": 1.47, "role": "ending", "what": "title shatters"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Shatter effect on the text layer, wiggle scale/position, fill colour keyframes",
+    "remotion_approach": "Voronoi polygons clip the text into shards (precomputed); each shard gets velocity and gravity; jittered scale before the break; colour interpolation white→red",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Heat-up then shatter",
+      "technique_tags": ["particle-burst", "physics-drop", "anticipation"],
+      "t_start": 0.0, "t_end": 2.5,
+      "what": "A word trembles and zooms in jolts while its colour heats from white to red; cracks appear and it breaks into shards that fall away.",
+      "why_it_works": "The colour shift warns the viewer something is about to happen, so the shatter feels like a payoff rather than random destruction.",
+      "sequence": ["jittery zoom pulses", "colour shifts toward red", "crack lines appear", "breaks into shards", "shards fly and fall out of frame"],
+      "timing_easing": "~1.2 s build, ~1.3 s fall (est.)",
+      "requirements": "short bold word",
+      "suitable_for": "stingers, 'broken' myths, game-over moments, exits",
+      "unsuitable_for": "brand names that should stay intact",
+      "variations": "shards reassemble into the next word; shards drop on a beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "effective but stock shatter look on pure black",
+  "notable": false
+}

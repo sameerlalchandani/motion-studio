@@ -1,0 +1,104 @@
+{
+  "code": "vutbovas",
+  "title": "Chart Animation with Smooth Ascent",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip + 1 strip 2.1–3.1 s @15fps (16 frames)",
+  "content": {
+    "subject": "a single rising line chart drawn in close-up, then framed in a box with a one-line label",
+    "purpose": "growth/upward-trend accent for an explainer or finance point",
+    "audience": "explainer and creator-video viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "starts as an extreme close-up following the line tip; ends centred: outlined chart box upper-middle, label below",
+    "palette_note": "near-black ground with a faint centre vignette; white stroke and box outline; one acid-green accent for flicker frames and the area fill",
+    "lighting": "soft glow on the stroke tip only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "line shape > filled area > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans bold (Rubik-like, est.)",
+    "weights_scale": "one bold line ~6% W",
+    "placement": "centred under the chart box",
+    "line_breaks": "single short line",
+    "kinetic": ["slide-in", "other:letter-colour-flicker"],
+    "readability": "high once settled; ~1.5 s hold"
+  },
+  "motion": {
+    "summary": "The camera rides the tip of a glowing line as it draws left to right in close-up, then snaps out to reveal the whole curve inside an outlined box while a label rises under it. The area under the curve floods with green and random letters of the label flicker green.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "other:area-fill-flood"],
+    "easing": "draw is roughly linear with the camera locked to the tip; pull-out is a fast ease-out (est.)",
+    "timing": "hold to ~1.0 s; draw 1.0–2.5 s; pull-out + box + label 2.5–2.9 s (measured on strip); fill 3.3–3.97 s; letter flicker 3.9–5.0 s (est. from sheet)",
+    "principles": "overlap: label rises while the pull-out is still settling; stroke flickers white/green every few frames during the draw",
+    "relationships": "camera is parented to the draw head, so the line feels like it is pulling the viewer forward"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.5, "type": "element-carry-over", "duration": 0.4, "basis": "measured", "note": "close-up line becomes the framed chart via a camera pull-out"}],
+    "rhythm": "empty hold, steady draw, one sharp pull-out, calm fill and hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "line starts drawing in close-up"},
+      {"t": 2.5, "role": "reveal", "what": "pull-out shows the full rising curve in a box"},
+      {"t": 3.6, "role": "emphasis", "what": "area under the curve floods green"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer path with Trim Paths, camera/null position expression tied to the trim end point, scale keyframe for the pull-out; text animator with random fill colour",
+    "remotion_approach": "SVG path with stroke-dashoffset; getPointAtLength() drives a translate/scale wrapper so the view follows the tip, then interpolate scale to 1; clipPath rect grows for the area fill",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera rides the draw head, then pulls out to show the whole line",
+      "technique_tags": ["path-draw-stroke", "follow", "pull-out"],
+      "t_start": 1.0, "t_end": 2.9,
+      "what": "A line draws in tight close-up with the view locked to its moving tip. At the end the view zooms out fast and the full curve lands inside a frame.",
+      "why_it_works": "The close-up hides the overall shape, so the pull-out is a mini reveal: the viewer finally sees the trend they were riding.",
+      "sequence": ["empty frame hold", "stroke enters from left edge, view follows tip", "tip reaches end", "fast scale-down to ~1/3, outline box draws around the curve", "label rises below"],
+      "timing_easing": "draw ~1.5 s near-linear; pull-out ~0.4 s ease-out (measured on strip)",
+      "requirements": "one SVG path; a transform wrapper",
+      "suitable_for": "trend reveals, growth/decline stats, route lines",
+      "unsuitable_for": "multi-series charts where context matters from the start",
+      "variations": "descending line in red; pull-out lands on axes instead of a box; route on a map",
+      "basis": "measured"
+    },
+    {
+      "family": "DATA",
+      "name": "Outline chart floods into a solid area",
+      "technique_tags": ["other:area-fill-flood", "mask-reveal"],
+      "t_start": 3.3, "t_end": 4.0,
+      "what": "After the line settles, the region under it fills from transparent to a saturated accent, turning a line chart into an area chart.",
+      "why_it_works": "Second beat of emphasis without adding new elements; the colour commits the meaning (up = good).",
+      "sequence": ["line holds white", "area fades in at low opacity", "opacity rises to full accent"],
+      "timing_easing": "~0.7 s, ease-in-out (est.)",
+      "requirements": "closed path under the line",
+      "suitable_for": "positive/negative trend punctuation",
+      "unsuitable_for": "precise data reading",
+      "variations": "fill wipes left to right; gradient fill",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the follow-then-pull-out is a smart reveal; the white/green stroke flicker and random letter recolour feel cheap",
+  "notable": false
+}

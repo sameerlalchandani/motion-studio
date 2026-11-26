@@ -1,0 +1,5582 @@
+[
+ {
+  "id": "U-TXT-DIM-TO-INK-WORD-BUILD",
+  "name": "Words arrive dim and darken to full ink in reading order",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "hgi539aq",
+    "t": [
+     1.37,
+     1.5
+    ],
+    "craft": 3,
+    "note": "grey word confirms to dark 2-4 frames later; red underline on the key word"
+   },
+   {
+    "code": "aky9f9zm",
+    "t": [
+     0.4,
+     4.4
+    ],
+    "craft": 3,
+    "note": "next word ghosts in light grey before it darkens, sentence reads ahead"
+   },
+   {
+    "code": "zksvp17e",
+    "t": [
+     0.1,
+     1.2
+    ],
+    "craft": 3,
+    "note": "words grow from small and grey to full size and black"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "saas-software-demo",
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "section-transition",
+   "hook-opener",
+   "logo-reveal",
+   "title-card"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "playful",
+   "warm-friendly"
+  ],
+  "tags": [
+   "word-by-word",
+   "blur-in",
+   "underline-draw",
+   "scale-pop"
+  ],
+  "communicates": "This is being said right now; the line is spoken, not printed.",
+  "why_it_works": "Layout is fixed from the start so the eye never hunts; only value (brightness) changes, which the eye tracks faster than position. The lag between appear and confirm reads like speech timing.",
+  "visual_elements": "One or two lines of text; inactive words in a low-contrast tone of the ink colour, active word at full contrast; optional accent colour or underline on the key word.",
+  "layout": "Centred or left-aligned block in the safe area. Portrait: 2-4 words per line, large. Landscape: one long line is fine.",
+  "sequence": [
+   "set the full line in place at ~25-35% contrast (or invisible, then ghost)",
+   "on each word's voice timestamp, lift it to full contrast (optionally with 2-4 px rise and slight scale 0.96 to 1)",
+   "the previous word stays at full ink; the next word may pre-ghost one beat early",
+   "key word gets an accent colour or a short underline after it confirms"
+  ],
+  "timing": {
+   "duration_s": "0.15-0.3 per word; confirm step 2-4 frames",
+   "pacing": "Paced by voiceover; whole line 1-2.5 s, then hold."
+  },
+  "easing": "C.reveal or out.quart over 4-8 frames for the brightness step; no overshoot. Scale-in variant: spring damping 0.9.",
+  "motion_character": "Low energy, no travel; all emphasis is tonal. Tiny upward settle at most.",
+  "typography": "Neutral grotesque, medium or bold; two tones of one hue (grey 35% to ink 100%, or grey to white on dark).",
+  "camera_3d": null,
+  "audio": "Recommendation: lock each confirm to the word onset in words.json; no SFX needed, soft key tick optional.",
+  "suitable_for": "Voiceover explainers, captions that double as headlines, quotes, calm hooks.",
+  "unsuitable_for": "High-energy promos, very short single-word beats, text over busy footage where the dim tone vanishes.",
+  "complexity": 1,
+  "requirements": "Word timestamps (words.json) or a fixed per-word stagger.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "InkWordBuild",
+   "props": {
+    "words": "string[]",
+    "onsets": "frame[] per word (from timeline.at)",
+    "dim": "0-1 opacity/contrast of inactive words",
+    "keyIndex": "number|null"
+   },
+   "build": [
+    "split the line into word spans in one flex row so layout is fixed",
+    "per word: p = progress(frame, onsets[i], 6, C.reveal); colour = mix(dimColour, inkColour, p)",
+    "optional: translateY = mix(4, 0, p), scale = mix(0.96, 1, p)",
+    "key word: after p reaches 1, draw an underline with scaleX = progress(frame, onsets[k]+3, 8, C.land)"
+   ]
+  },
+  "variations": [
+   "ghost the next word one beat early",
+   "blur 4px to 0 instead of grey",
+   "letter-level warming",
+   "accent colour only on the last word"
+  ],
+  "combines_with": [
+   "U-TXT-HIERARCHY-STACK",
+   "U-TXT-ACCENT-UNDERLINE-DRAW",
+   "U-TXT-HIGHLIGHT-INVERTS-TEXT",
+   "U-TXT-SETTLE-INTO-ALIGNMENT"
+  ],
+  "aliases": [
+   "2etw64to#1",
+   "6wgzc9tj#1",
+   "aky9f9zm#0",
+   "hgi539aq#1",
+   "mhsf6d0u#0",
+   "zksvp17e#1"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-SETTLE-INTO-ALIGNMENT",
+  "name": "Displaced words or lines settle onto a shared edge",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "axoiic4g",
+    "t": [
+     0.1,
+     1.2
+    ],
+    "craft": 3,
+    "note": "words enter at scattered heights and grey, then slide to the baseline and darken"
+   },
+   {
+    "code": "lag92vui",
+    "t": [
+     0.1,
+     1.6
+    ],
+    "craft": 2,
+    "note": "list lines start offset and step sideways at their own rhythm, then snap to one left edge"
+   },
+   {
+    "code": "g6ks4xng",
+    "t": [
+     1.8,
+     3.0
+    ],
+    "craft": 2,
+    "note": "label words drift down from different heights onto one line"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "kinetic-typography",
+   "data-viz-infographic",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "title-card",
+   "stat-highlight",
+   "chart-story",
+   "list-reveal"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "calm",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "word-by-word",
+   "slide-in"
+  ],
+  "communicates": "Order emerging from mess; the idea is coming together.",
+  "why_it_works": "The final alignment is a satisfying closure the eye anticipates; each element's individual offset gives a cheap but organic stagger.",
+  "visual_elements": "Words of one line, or rows of a list, each with its own start offset in x, y or rotation.",
+  "layout": "Final state is a clean line or a left-aligned column. Works in both aspects; portrait favours vertical offsets.",
+  "sequence": [
+   "place each element at its final slot plus a seeded random offset (height, x or rotation)",
+   "fade each in with its offset, staggered by react(i) uneven delays",
+   "ease every offset to zero; the last one locks the edge",
+   "optional colour flicker or darkening on lock"
+  ],
+  "timing": {
+   "duration_s": "1.0-1.5 total; 0.2 s stagger",
+   "pacing": "Opens a beat or sets up a statement; follow with a hold."
+  },
+  "easing": "C.land for the settle; the stepped variant holds offsets on fours, then C.land to zero.",
+  "motion_character": "Soft, no overshoot; small offsets (10-40 px). The stepped variant feels hand-made.",
+  "typography": "Any; works best with a clean sans so the final alignment is crisp.",
+  "camera_3d": null,
+  "audio": "Recommendation: soft tick on the final lock, or none.",
+  "suitable_for": "Thesis statements, 'it all comes together' moments, list intros.",
+  "unsuitable_for": "Long paragraphs; brand lines that must be legible from frame one.",
+  "complexity": 2,
+  "requirements": "None beyond the text.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SettleLine",
+   "props": {
+    "items": "string[]",
+    "axis": "'y'|'x'|'rot'",
+    "spread": "px or deg of max offset",
+    "seed": "number"
+   },
+   "build": [
+    "layout items in their final flex positions",
+    "offset_i = (rand(seed+i)*2-1)*spread; start_i = react(i)",
+    "value = offset_i * (1 - progress(frame, start_i, 12, C.land)); opacity = progress(frame, start_i, 6)",
+    "stepped variant: quantise frame to multiples of 4 before the settle starts"
+   ]
+  },
+  "variations": [
+   "rotation offsets instead of height",
+   "alternate sides that cross before locking",
+   "centre alignment instead of left edge"
+  ],
+  "combines_with": [
+   "U-TXT-DIM-TO-INK-WORD-BUILD",
+   "U-TXT-TRACKING-COLLAPSE",
+   "U-TXT-ACTIVE-ITEM-LIST"
+  ],
+  "aliases": [
+   "g6ks4xng#1",
+   "lag92vui#0",
+   "tggwqlvh#0",
+   "axoiic4g#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-TRACKING-COLLAPSE",
+  "name": "Letter or word spacing collapses as the text lands",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "1f84ss4y",
+    "t": [
+     0.5,
+     2.6
+    ],
+    "craft": 3,
+    "note": "each new word arrives dim and widely tracked, slides left while tightening and brightening"
+   },
+   {
+    "code": "1hnhy5i3",
+    "t": [
+     2.1,
+     3.3
+    ],
+    "craft": 3,
+    "note": "words appear in order but far apart; gaps shrink until the line sets normally"
+   },
+   {
+    "code": "10enjdux",
+    "t": [
+     1.3,
+     2.8
+    ],
+    "craft": 3,
+    "note": "wide-tracked title tightens inside a soft glow ring"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "saas-software-demo",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "intro",
+   "outro-cta",
+   "hook-opener"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "word-by-word",
+   "blur-in",
+   "glow-pulse"
+  ],
+  "communicates": "Things clicking into focus; precision, premium calm.",
+  "why_it_works": "Spacing change reads as motion without the text travelling, so it stays legible the whole time while still feeling alive.",
+  "visual_elements": "A line or word with letter-spacing (or word gaps) animating from wide to normal, usually with an opacity or brightness rise.",
+  "layout": "Centred lines; leave ~20% extra width at the start so the wide state does not clip. Portrait: keep lines short.",
+  "sequence": [
+   "word appears with letter-spacing ~0.5-1 em (or word gaps ~3x normal) at low opacity",
+   "spacing eases to the set value while opacity and brightness rise",
+   "next word starts as the previous one is ~60% settled",
+   "optional: final CTA word collapses last and hardest"
+  ],
+  "timing": {
+   "duration_s": "0.3-0.4 per word; whole title 1.2-1.5",
+   "pacing": "Slow enough to feel deliberate; good as an opener or end card."
+  },
+  "easing": "C.reveal or out.expo (most of the tightening early, long tail). Engine TextFx.TrackIn covers the single-line case.",
+  "motion_character": "Weightless, smooth, no overshoot.",
+  "typography": "Caps or wide sans look best; tracking set value usually slightly positive (0.02-0.08 em).",
+  "camera_3d": null,
+  "audio": "Recommendation: soft whoosh or riser tail that resolves on the final lock.",
+  "suitable_for": "Premium titles, CTAs, end cards, tech product names.",
+  "unsuitable_for": "Long sentences; playful or chaotic tones.",
+  "complexity": 1,
+  "requirements": "Text only.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TrackCollapse",
+   "props": {
+    "text": "string",
+    "fromEm": "number",
+    "toEm": "number",
+    "per": "'word'|'line'",
+    "start": "frame"
+   },
+   "build": [
+    "use TextFx.TrackIn for one line; for per-word builds wrap each word in its own span",
+    "letterSpacing = mix(fromEm, toEm, progress(frame, start_i, 12, C.reveal)) + 'em'",
+    "opacity and colour rise over the first 6 frames of the same window",
+    "word-gap variant: animate column-gap of the flex row instead of letter-spacing"
+   ]
+  },
+  "variations": [
+   "tighten from both sides symmetrically",
+   "tracking opens out on exit",
+   "collapse only on the final word of a CTA"
+  ],
+  "combines_with": [
+   "U-TXT-DIM-TO-INK-WORD-BUILD",
+   "U-TXT-LIGHT-IGNITION",
+   "U-TXT-SLICE-SPLIT"
+  ],
+  "aliases": [
+   "10enjdux#0",
+   "1f84ss4y#0",
+   "esj2n2nd#0",
+   "1hnhy5i3#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-SLICE-SPLIT",
+  "name": "A line or cut splits a word into offset parts",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "36rbbrmu",
+    "t": [
+     3.9,
+     4.6
+    ],
+    "craft": 3,
+    "note": "a drawing timeline line runs straight through the last label and splits it into offset halves"
+   },
+   {
+    "code": "v1np0vs2",
+    "t": [
+     0.1,
+     1.7
+    ],
+    "craft": 2,
+    "note": "a shared diagonal splits a tall word stack into two tones"
+   },
+   {
+    "code": "o1c8cesg",
+    "t": [
+     0.3,
+     0.83
+    ],
+    "craft": 2,
+    "note": "flat title cuts to a segmented, coloured, skewed version"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "maps-timelines-geo",
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "timeline",
+   "process-steps"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "split-reveal",
+   "path-draw-stroke",
+   "stretch-squash",
+   "letter-stagger"
+  ],
+  "communicates": "Disruption or a turning point: this word is where things break or change.",
+  "why_it_works": "Breaking the letterforms along one clean edge keeps the word readable while making it feel struck; a moving line that causes the split gives cause and effect.",
+  "visual_elements": "A word (or stack) with a clipping edge; parts offset slightly along the cut; optional second tone on one side.",
+  "layout": "Centred hero word or the last label of a sequence. Works in both aspects.",
+  "sequence": [
+   "word holds in its clean state",
+   "a line travels into it (or a hard cut lands)",
+   "the word is clipped into two parts along the line; parts shift 5-20 px apart in opposite directions",
+   "parts settle with the offset held or close back"
+  ],
+  "timing": {
+   "duration_s": "0.45-0.6",
+   "pacing": "A punctuation beat at the end of a build."
+  },
+  "easing": "C.whip for the split; spring damping 0.7 for the springy segmented variant.",
+  "motion_character": "Sharp, decisive, small displacement.",
+  "typography": "Heavy sans or condensed caps give enough mass to show the split.",
+  "camera_3d": null,
+  "audio": "Recommendation: a slice or blade swish on the split.",
+  "suitable_for": "Turning points, 'final' labels, bold statements, glitch-lite styling.",
+  "unsuitable_for": "Thin or script faces; calm corporate pieces.",
+  "complexity": 2,
+  "requirements": "None.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SliceWord",
+   "props": {
+    "text": "string",
+    "angleDeg": "number",
+    "offsetPx": "number",
+    "at": "frame"
+   },
+   "build": [
+    "render the word twice in a wrapper, each copy with clip-path polygon covering one side of the cut line",
+    "p = progress(frame, at, 8, C.whip); translate each copy +/- offsetPx*p along the cut normal",
+    "optional: draw the travelling line as an SVG stroke that reaches the word at `at`",
+    "tone variant: give one copy a second colour and keep the offset at 0"
+   ]
+  },
+  "variations": [
+   "halves fall away under gravity",
+   "the slice opens a gap that reveals a new word",
+   "three tones across two cuts"
+  ],
+  "combines_with": [
+   "U-TXT-TRACKING-COLLAPSE",
+   "U-TXT-OVERSCALE-SLAM",
+   "U-TXT-HAND-DRAWN-ANNOTATION"
+  ],
+  "aliases": [
+   "36rbbrmu#0",
+   "o1c8cesg#0",
+   "v1np0vs2#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-FRAME-PARTS-REVEAL",
+  "name": "Text emerges as a frame, brackets or a covering element parts",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "6g0hfzu3",
+    "t": [
+     5.7,
+     6.4
+    ],
+    "craft": 3,
+    "note": "status word spreads from its centre, halves sliding apart as outer letters fade in"
+   },
+   {
+    "code": "7e5d18h5",
+    "t": [
+     0.0,
+     1.0
+    ],
+    "craft": 2,
+    "note": "hairline box widens from a sliver and the word exists only inside it"
+   },
+   {
+    "code": "jsgdqgma",
+    "t": [
+     0.1,
+     3.2
+    ],
+    "craft": 3,
+    "note": "code brackets slide out to fit each new word"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "saas-software-demo",
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "title-card",
+   "feature-showcase",
+   "logo-reveal",
+   "app-demo"
+  ],
+  "tones": [
+   "calm",
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "mask-reveal",
+   "split-reveal",
+   "slide-in",
+   "swap-replace",
+   "particle-burst"
+  ],
+  "communicates": "Opening up, unveiling; something hidden is being shown.",
+  "why_it_works": "The parting edges act as a moving mask that motivates the reveal, and the symmetric opening anchors the eye at the centre.",
+  "visual_elements": "A word plus two edges: brackets, box sides, a logo group or the word's own halves.",
+  "layout": "Centred. Brackets or box need ~10% horizontal room. Portrait: keep the word short.",
+  "sequence": [
+   "the edges start together at the centre (or the cover sits over the text)",
+   "they slide outward symmetrically; the text is masked to the space between them",
+   "edges stop at the word's width plus padding; optional snap shut on exit",
+   "for swaps, edges re-fit to each new word's width"
+  ],
+  "timing": {
+   "duration_s": "0.5-1.0; bracket re-fit ~0.3",
+   "pacing": "One reveal per title or one per swapped word."
+  },
+  "easing": "out.expo or C.reveal for the opening; C.whip for re-fit between words.",
+  "motion_character": "Clean, symmetric, slight overshoot allowed on bracket stops.",
+  "typography": "Monospace or geometric sans with code-like brackets; any clean face inside a box.",
+  "camera_3d": null,
+  "audio": "Recommendation: short mechanical slide or click as edges stop.",
+  "suitable_for": "Status words, developer and tech products, taglines that sit under a logo.",
+  "unsuitable_for": "Long multi-line copy.",
+  "complexity": 2,
+  "requirements": "Measured word width (use a hidden measuring span or fixed-width font).",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PartingReveal",
+   "props": {
+    "text": "string",
+    "edge": "'brackets'|'box'|'halves'|'cover'",
+    "pad": "px",
+    "start": "frame"
+   },
+   "build": [
+    "measure text width w once (measureText or a ref)",
+    "half = mix(0, w/2 + pad, progress(frame, start, 15, C.reveal))",
+    "place left edge at -half and right edge at +half; clip the text to [-half, +half]",
+    "halves variant: split text at the centre and translate each half by +/- (1-p)*w/4 while fading outer letters"
+   ]
+  },
+  "variations": [
+   "box opens vertically",
+   "brackets snap shut on exit",
+   "logo group slides aside to uncover a tagline",
+   "punctuation debris floats out from the brackets"
+  ],
+  "combines_with": [
+   "U-TXT-CONTAINER-FORMS-AROUND-WORD",
+   "U-TXT-STEM-SLOT-SWAP",
+   "U-TXT-LIGHT-IGNITION"
+  ],
+  "aliases": [
+   "6g0hfzu3#1",
+   "7e5d18h5#0",
+   "xgy2xy9c#0",
+   "jsgdqgma#0",
+   "68xz6b0t#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-ANCHOR-MARK-THEN-TYPE",
+  "name": "A small mark claims the space, then text types into it",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "p365die9",
+    "t": [
+     4.2,
+     7.0
+    ],
+    "craft": 3,
+    "note": "oversized quote marks pop at opposite corners, then the quote types between them"
+   },
+   {
+    "code": "rxk11ubp",
+    "t": [
+     2.1,
+     3.7
+    ],
+    "craft": 3,
+    "note": "a slanted accent bar appears, then the quote types in the photo's dark area"
+   },
+   {
+    "code": "aoxsht9k",
+    "t": [
+     2.0,
+     6.4
+    ],
+    "craft": 2,
+    "note": "an icon anchors left while bullet lines type on one at a time"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "cinematic-narrative",
+   "history-documentary"
+  ],
+  "use_cases": [
+   "testimonial-quote",
+   "title-card",
+   "list-reveal"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "premium-luxury",
+   "calm",
+   "playful"
+  ],
+  "tags": [
+   "typewriter",
+   "ease-out-entrance",
+   "scale-pop",
+   "stagger-cascade"
+  ],
+  "communicates": "Pay attention here; a considered statement is coming.",
+  "why_it_works": "The anchor tells the eye where to look before any words arrive, so the typing is read from its first letter.",
+  "visual_elements": "A small graphic anchor (quote marks, bar, icon) and a typed text block.",
+  "layout": "Anchor at the top-left of the text block, or bracketing corners. Place in the negative space of the background image.",
+  "sequence": [
+   "anchor pops (scale 0 to 1 with small overshoot)",
+   "short pause (~0.2-0.7 s)",
+   "text types on inside the defined space",
+   "optional attribution or second line fades last"
+  ],
+  "timing": {
+   "duration_s": "1.5-3.0",
+   "pacing": "Anchor 0.2 s, typing paced to ~10-15 chars/s."
+  },
+  "easing": "Anchor: spring damping 0.6-0.7 (visible pop). Typing: linear, hard-on characters.",
+  "motion_character": "One lively pop, then calm and mechanical.",
+  "typography": "Quote marks in a heavy accent colour; body in a readable sans or serif.",
+  "camera_3d": null,
+  "audio": "Recommendation: soft pop on the anchor, light key ticks optional.",
+  "suitable_for": "Quotes, testimonials, bullet takeaways, editorial intros.",
+  "unsuitable_for": "Fast hooks under 1 s.",
+  "complexity": 1,
+  "requirements": "Background with a clear negative-space zone for the text.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "AnchorType",
+   "props": {
+    "anchor": "'quotes'|'bar'|'icon'",
+    "text": "string",
+    "start": "frame",
+    "cps": "chars per second"
+   },
+   "build": [
+    "anchor scale = springTo(frame, start, 0, 1, {damping: 0.65})",
+    "TextFx.TypeOn from start + 0.3 s at cps",
+    "for quotes: second mark pops ~0.5 s after the first at the opposite corner",
+    "list variant: chain TypeOn per line, each starting when the previous ends"
+   ]
+  },
+  "variations": [
+   "marks slide in from frame edges",
+   "bar becomes the underline",
+   "icon swaps per bullet line"
+  ],
+  "combines_with": [
+   "U-TXT-HUMAN-TYPEWRITER",
+   "U-TXT-MARK-GROWS-WITH-TYPING",
+   "U-TXT-DIM-TO-INK-WORD-BUILD"
+  ],
+  "aliases": [
+   "rxk11ubp#0",
+   "p365die9#0",
+   "aoxsht9k#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-HUMAN-TYPEWRITER",
+  "name": "Typewriter with a cursor and human rhythm",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "jmsnna61",
+    "t": [
+     3.0,
+     4.4
+    ],
+    "craft": 3,
+    "note": "typed onto a photographed paper surface with uneven key gaps (~9 chars/s)"
+   },
+   {
+    "code": "y65oince",
+    "t": [
+     0.1,
+     4.3
+    ],
+    "craft": 2,
+    "note": "centred serif typing on a notebook page with faint handheld jitter"
+   },
+   {
+    "code": "1yegxukr",
+    "t": [
+     0.1,
+     1.8
+    ],
+    "craft": 1,
+    "note": "lone cursor blinks for a beat before a fast centred type-on"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "developer-content",
+   "educational-explainer",
+   "history-documentary"
+  ],
+  "use_cases": [
+   "title-card",
+   "intro",
+   "hook-opener",
+   "list-reveal"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "retro-nostalgic",
+   "calm"
+  ],
+  "tags": [
+   "typewriter",
+   "continuous-loop",
+   "shake",
+   "letter-stagger"
+  ],
+  "communicates": "Someone is writing this now; personal, live, or a terminal at work.",
+  "why_it_works": "Uneven inter-key timing and a blinking cursor are strong signals of a human or a live system; perfectly even typing reads as a robot.",
+  "visual_elements": "Text, a bar or block cursor, often a textured surface (paper, terminal).",
+  "layout": "Left-anchored for long lines (avoids re-centring jitter); centred only for short lines or with wrapping. Portrait: wrap every 2-4 words.",
+  "sequence": [
+   "cursor blinks alone for 2-3 cycles",
+   "characters appear hard-on, one at a time, with jittered gaps",
+   "optional typo, backspace and retype",
+   "cursor keeps blinking through the hold, then disappears"
+  ],
+  "timing": {
+   "duration_s": "~9-15 chars/s; pre-roll 0.6-1.0; blink period ~0.5-1.0 (on/off)",
+   "pacing": "Whole line usually 1-2.5 s."
+  },
+  "easing": "None per character (hard on). Use rand(seed+i) to jitter each keystroke interval by +/-40%.",
+  "motion_character": "Staccato, mechanical but irregular.",
+  "typography": "Typewriter serif or mono on paper; mono with block cursor for terminals.",
+  "camera_3d": null,
+  "audio": "Recommendation: key clacks on each character, varied in pitch; a bell or return on line end.",
+  "suitable_for": "Prompts, terminals, letters, notes, AI/product demos, documentary dates.",
+  "unsuitable_for": "Long paragraphs (too slow); fast energetic edits.",
+  "complexity": 1,
+  "requirements": "Optional paper or terminal background.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HumanType",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "cps": "number",
+    "jitter": "0-1",
+    "cursor": "'bar'|'block'"
+   },
+   "build": [
+    "precompute keystroke frames: t_i = t_{i-1} + (fps/cps) * (1 + jitter*(rand(seed+i)*2-1))",
+    "visible = count of t_i <= frame; render text.slice(0, visible)",
+    "cursor opacity = Math.floor(frame / blinkFrames) % 2 while idle, solid while typing",
+    "optional 1px vertical jolt per keystroke for typewriter feel"
+   ]
+  },
+  "variations": [
+   "typo and backspace",
+   "labels typed along a tilted path",
+   "ink-bleed on each character",
+   "green phosphor terminal with prompt glyph"
+  ],
+  "combines_with": [
+   "U-TXT-ANCHOR-MARK-THEN-TYPE",
+   "U-TXT-TYPING-EDGE-TRAIL",
+   "U-TXT-SLOT-REWRITE"
+  ],
+  "aliases": [
+   "1yegxukr#0",
+   "nqaelv7r#0",
+   "jmsnna61#0",
+   "y65oince#0",
+   "anu6lsp4#1"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-LIGHT-IGNITION",
+  "name": "Light switches the type on: flicker, spark and glint",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "uszb10as",
+    "t": [
+     0.0,
+     7.5
+    ],
+    "craft": 2,
+    "note": "a spark travels the baseline, each letter lights as it passes, then random letters flicker"
+   },
+   {
+    "code": "8vyjrr07",
+    "t": [
+     7.43,
+     8.7
+    ],
+    "craft": 2,
+    "note": "neon title blinks irregularly in fragments before staying lit (measured blink cuts)"
+   },
+   {
+    "code": "g2z6c6wv",
+    "t": [
+     3.4,
+     5.0
+    ],
+    "craft": 3,
+    "note": "tagline finishes with a tiny four-point sparkle that twinkles twice"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "slideshow-photo-montage",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "title-card",
+   "intro",
+   "hook-opener",
+   "list-reveal"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "energetic",
+   "warm-friendly",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "glow-pulse",
+   "light-sweep",
+   "letter-stagger",
+   "word-by-word",
+   "trail-motion-blur"
+  ],
+  "communicates": "Energy turning on; nightlife, premium shine, or a finishing flourish.",
+  "why_it_works": "Brightness changes are pre-attentive; irregular flicker reads as a real tube or lamp, and a final glint marks the end of a phrase.",
+  "visual_elements": "Glowing text with bloom; optionally a travelling spark or a small sparkle glyph.",
+  "layout": "Centred title on a dark ground; sparkle at the last letter or brand word.",
+  "sequence": [
+   "text starts unlit (dim outline or invisible)",
+   "lighting event: irregular blinks, or a spark moving left to right lighting letters in turn",
+   "settle fully lit with bloom",
+   "idle: rare single-letter dropouts of 1-3 frames, or a sparkle glint at the end"
+  ],
+  "timing": {
+   "duration_s": "ignite 1.0-1.3; blinks of 1-3 frames; sparkle ~0.5",
+   "pacing": "Opener or end-card finish."
+  },
+  "easing": "Flicker is stepped (no easing), driven by a seeded noise1 threshold. Spark: linear travel.",
+  "motion_character": "Electric, crackly, no positional motion.",
+  "typography": "Neon-style rounded sans or script with outer glow (drop-shadow layers).",
+  "camera_3d": null,
+  "audio": "Recommendation: electrical buzz and clicks on blinks; chime on the sparkle.",
+  "suitable_for": "Nightlife, gaming, retro, premium launches, end cards.",
+  "unsuitable_for": "Corporate clean pieces; light backgrounds (glow disappears).",
+  "complexity": 2,
+  "requirements": "Dark background.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "Ignite",
+   "props": {
+    "text": "string",
+    "mode": "'flicker'|'spark'|'glint'",
+    "start": "frame",
+    "seed": "number"
+   },
+   "build": [
+    "flicker: on = noise1(frame*0.9, seed) > threshold(frame) where threshold ramps from 0.8 to -1 over the ignite window",
+    "spark: x_s = mix(x0, x1, progress(frame, start, dur)); letter i lit when x_s > letterX_i; glow = layered text-shadow",
+    "idle dropouts: for each letter, off when noise1(frame, seed+i) > 0.97",
+    "glint: four-point star SVG scales 0>1>0.6>1 at the last letter with a short rotation"
+   ]
+  },
+  "variations": [
+   "horizontal light-ray burst on the landing frame",
+   "spark traces an underline",
+   "flicker synced to hi-hats"
+  ],
+  "combines_with": [
+   "U-TXT-SCRAMBLE-DECODE",
+   "U-TXT-RANDOM-ORDER-LETTERS",
+   "U-TXT-TRACKING-COLLAPSE"
+  ],
+  "aliases": [
+   "8vyjrr07#1",
+   "uszb10as#0",
+   "g2z6c6wv#1",
+   "hh70v2ax#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-LETTER-DISPERSE-EXIT",
+  "name": "Text exits by breaking into letters that scatter, spiral or drop away",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "glbmr217",
+    "t": [
+     2.67,
+     4.2
+    ],
+    "craft": 3,
+    "note": "each line in turn breaks into letters that spin outward into a swirl, ~0.13 s line stagger (measured)"
+   },
+   {
+    "code": "142qxxa9",
+    "t": [
+     1.67,
+     3.33
+    ],
+    "craft": 2,
+    "note": "all letters get their own outward vector and spin at once, long decay"
+   },
+   {
+    "code": "4ielmada",
+    "t": [
+     1.4,
+     2.3
+    ],
+    "craft": 2,
+    "note": "headline letters spiral outward and keep orbiting small while the next line pops in the centre"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "section-transition",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "particle-burst",
+   "letter-stagger",
+   "stagger-cascade",
+   "orbit-rotation"
+  ],
+  "communicates": "The statement is done and makes way; release, energy dissipating.",
+  "why_it_works": "An exit with its own motion gives closure and clears the frame without a cut; per-letter physics feels expensive.",
+  "visual_elements": "The held text, then many individual letters with spin, blur and fading opacity.",
+  "layout": "Any; letters need room to travel (keep 20% margins clear).",
+  "sequence": [
+   "hold the statement",
+   "trigger per line or all at once; each letter gets a seeded velocity and spin",
+   "letters travel with exponential slow-down while fading",
+   "frame clears or the next line takes the centre"
+  ],
+  "timing": {
+   "duration_s": "0.6-1.5",
+   "pacing": "Staggered per line ~0.1-0.15 s; impulse in 2 frames, decay over ~1.3 s."
+  },
+  "easing": "Impulse then exponential decay: out.expo on distance; opacity on C.leave.",
+  "motion_character": "Explosive start, floaty tail; rotation continues after travel slows.",
+  "typography": "Heavy sans reads best as separate fragments.",
+  "camera_3d": null,
+  "audio": "Recommendation: whoosh or shatter tail aligned to the impulse.",
+  "suitable_for": "Scene closers, transitions between statements, energetic social pieces.",
+  "unsuitable_for": "Serious or sombre content; the last words of a brand line.",
+  "complexity": 3,
+  "requirements": "Per-letter spans with measured positions.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "LetterDisperse",
+   "props": {
+    "lines": "string[]",
+    "start": "frame",
+    "mode": "'burst'|'spiral'|'sequential'",
+    "seed": "number"
+   },
+   "build": [
+    "split each line into letters at their laid-out positions",
+    "t_i = start + lineIndex*4 (sequential: + letterIndex*2)",
+    "p = progress(frame, t_i, 40, LIB['out.expo']); pos = home + vel_i*p; rot = spin_i*p",
+    "spiral: angle grows with p around the frame centre, radius grows; opacity = 1 - progress(frame, t_i+10, 30, C.leave)"
+   ]
+  },
+  "variations": [
+   "letters exit one by one in reading order",
+   "letters drop with gravity",
+   "letters regroup into the next line",
+   "spiral into a drain at centre"
+  ],
+  "combines_with": [
+   "U-TXT-CHAOS-TO-ORDER-ASSEMBLE",
+   "U-TXT-ESCALATING-BUILD",
+   "U-TXT-ELASTIC-LETTERS"
+  ],
+  "aliases": [
+   "142qxxa9#0",
+   "glbmr217#0",
+   "4ielmada#0",
+   "zpzdwdt9#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-CHAOS-TO-ORDER-ASSEMBLE",
+  "name": "Scattered fragments fly together to form the word",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "dey8zfxc",
+    "t": [
+     3.7,
+     5.1
+    ],
+    "craft": 3,
+    "note": "fragments drift slowly, then one fast whip converges them into the letters (measured ~0.2 s snap)"
+   },
+   {
+    "code": "7kcyutuc",
+    "t": [
+     2.0,
+     4.45
+    ],
+    "craft": 3,
+    "note": "labelled tokens dive into a container and each landing pops a chunk of the final word"
+   },
+   {
+    "code": "06nckq6p",
+    "t": [
+     0.0,
+     1.3
+    ],
+    "craft": 3,
+    "note": "oversized rotated digits fly and unrotate into a tidy tracked year"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "history-documentary",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "timeline",
+   "announcement"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "dramatic-cinematic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "particle-burst",
+   "scale-pop",
+   "element-carry-over",
+   "trail-motion-blur",
+   "physics-drop"
+  ],
+  "communicates": "Pieces coming together into one answer; the key that sets the story.",
+  "why_it_works": "Chaos-to-order is satisfying closure; a slow drift then a sudden snap creates anticipation and a strong hit.",
+  "visual_elements": "Fragments (digits, shards, tokens) that end as letters of a word or number.",
+  "layout": "Final word centred; fragments start across the frame, partly off-screen.",
+  "sequence": [
+   "fragments appear scattered, oversized or rotated",
+   "optional slow drift (builds tension)",
+   "fast convergence: each fragment flies, unrotates and scales to its slot",
+   "lock into the word; small secondary line appears"
+  ],
+  "timing": {
+   "duration_s": "1.2-1.5 total; snap 0.2-0.25",
+   "pacing": "Opener or reveal beat; hold after the lock."
+  },
+  "easing": "Drift: C.drift. Snap: C.whip or in.cubic into a hard stop, no overshoot (measured in the strongest source).",
+  "motion_character": "Tension then impact; decisive lock.",
+  "typography": "Bold, widely tracked numerals or caps.",
+  "camera_3d": "Optional depth: fragments start at different z for parallax.",
+  "audio": "Recommendation: rising tone during the drift, hit on the lock.",
+  "suitable_for": "Dates, stats, names, product reveals, 'all comes together' moments.",
+  "unsuitable_for": "Long words or sentences.",
+  "complexity": 3,
+  "requirements": "Short word or number.",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "Assemble",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "driftFrames": "number",
+    "snapFrames": "number",
+    "seed": "number"
+   },
+   "build": [
+    "for each glyph i: home_i from layout; start pose = home + random offset (300-900 px), rotation +/-60 deg, scale 1.5-3",
+    "drift: pose += small velocity * progress(frame, start, driftFrames, C.drift)",
+    "snap: q = progress(frame, start+driftFrames+react(i), snapFrames, C.whip); pose = mix(driftPose, home, q)",
+    "container variant: glyph chunks pop with 2-frame blur when the matching token lands"
+   ]
+  },
+  "variations": [
+   "fragments come from a shattered card",
+   "digits scatter out the same way as the exit",
+   "reverse-shatter in, shatter out"
+  ],
+  "combines_with": [
+   "U-TXT-LETTER-DISPERSE-EXIT",
+   "U-TXT-SETUP-PAYOFF-SCALE",
+   "U-TXT-TRACKING-COLLAPSE"
+  ],
+  "aliases": [
+   "06nckq6p#0",
+   "dey8zfxc#0",
+   "lxd4kg5d#0",
+   "7kcyutuc#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-RANDOM-ORDER-LETTERS",
+  "name": "Letters resolve in random order instead of left to right",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "ctw1f7us",
+    "t": [
+     0.3,
+     1.3
+    ],
+    "craft": 3,
+    "note": "each letter enters as a tall faint smear and snaps to normal height, in random order"
+   },
+   {
+    "code": "t70oxcpm",
+    "t": [
+     4.7,
+     7.0
+    ],
+    "craft": 3,
+    "note": "after a busy scene clears, letters pop in scattered order into a two-line statement"
+   },
+   {
+    "code": "zxagl3nd",
+    "t": [
+     0.1,
+     1.1
+    ],
+    "craft": 2,
+    "note": "letters emerge from blur out of order, then the whole word ignites with bloom"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "business-finance",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "comparison",
+   "testimonial-quote"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "dramatic-cinematic",
+   "bold-loud"
+  ],
+  "tags": [
+   "letter-stagger",
+   "scramble-decode",
+   "stretch-squash",
+   "blur-in",
+   "glow-pulse"
+  ],
+  "communicates": "The word is materialising; a little glitchy, a little magical.",
+  "why_it_works": "Random order denies reading until near the end, building a small suspense, while the final word is still delivered all at once.",
+  "visual_elements": "One word or short line; each letter has its own appear event (opacity, smear, blur).",
+  "layout": "Centred; works in both aspects.",
+  "sequence": [
+   "word is invisible",
+   "letters switch on in a seeded random order, each with a short entry (smear, blur, pop)",
+   "last letter completes the word",
+   "optional ignition or colour shift on the whole word"
+  ],
+  "timing": {
+   "duration_s": "~1.0 total; ~0.1 s per letter; ignition ~0.3",
+   "pacing": "Short title beat."
+  },
+  "easing": "Per letter: out.quart or hard ease-out from scaleY 3 to 1 (smear); opacity stepped.",
+  "motion_character": "Crisp, stuttered, unpredictable but quick.",
+  "typography": "Bold sans or italic display; the smear variant needs tall letters.",
+  "camera_3d": null,
+  "audio": "Recommendation: tiny ticks per letter, a swell on the ignition.",
+  "suitable_for": "Titles, names, creator intros, tech.",
+  "unsuitable_for": "Long phrases where the order makes them unreadable.",
+  "complexity": 2,
+  "requirements": "None.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "RandomLetters",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "per": "frames per letter",
+    "seed": "number",
+    "entry": "'smear'|'blur'|'pop'"
+   },
+   "build": [
+    "order = shuffle(indices, seed); t_i = start + order.indexOf(i)*per",
+    "p = progress(frame, t_i, 4, LIB['out.quart'])",
+    "smear: scaleY = mix(3, 1, p), opacity = mix(0.2, 1, p); blur: filter blur(mix(8,0,p))",
+    "ignite: after the last letter, colour mix to accent + text-shadow bloom over 9 frames"
+   ]
+  },
+  "variations": [
+   "letters flicker through glyphs before settling",
+   "horizontal smears",
+   "ignite only one word of the phrase"
+  ],
+  "combines_with": [
+   "U-TXT-SCRAMBLE-DECODE",
+   "U-TXT-LIGHT-IGNITION",
+   "U-TXT-PLACEHOLDER-RESOLVE"
+  ],
+  "aliases": [
+   "t70oxcpm#0",
+   "ctw1f7us#0",
+   "zxagl3nd#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-SCRAMBLE-DECODE",
+  "name": "Characters scramble then lock into the real text",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "dht67uur",
+    "t": [
+     0.0,
+     4.0
+    ],
+    "craft": 2,
+    "note": "title decodes from random characters, then a glare sweep and idle flicker"
+   },
+   {
+    "code": "gsp5nc0r",
+    "t": [
+     0.1,
+     6.0
+    ],
+    "craft": 2,
+    "note": "locked labels unlock and decode at different paces"
+   },
+   {
+    "code": "abkgzgnl",
+    "t": [
+     1.5,
+     4.0
+    ],
+    "craft": 3,
+    "note": "tiny corner strings keep re-scrambling as ambient texture around a clean line"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "tech-ai-explainer",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "list-reveal",
+   "logo-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "dramatic-cinematic",
+   "bold-loud"
+  ],
+  "tags": [
+   "scramble-decode",
+   "elastic-bounce",
+   "light-sweep",
+   "glow-pulse",
+   "text-on-path"
+  ],
+  "communicates": "Decryption, computation, secrets revealed; techy and live.",
+  "why_it_works": "Constant character change holds attention, and the progressive lock gives a sense of progress the viewer can watch finish.",
+  "visual_elements": "Monospace or bold text whose characters cycle through random glyphs before settling.",
+  "layout": "Centred title or a cloud of labels; ambient strings in corners.",
+  "sequence": [
+   "characters start as random glyphs",
+   "each position cycles every 1-2 frames",
+   "positions lock left to right (or randomly), each at its own time",
+   "optional seal: icon or glare on completion"
+  ],
+  "timing": {
+   "duration_s": "decode 0.8-1.3 per line; lock ~0.6",
+   "pacing": "Can run long (1-4 s) for label clouds; compress for social."
+  },
+  "easing": "Lock time per character on C.land across the line; glyph changes stepped. Engine TextFx.Scramble covers the basic case.",
+  "motion_character": "Busy, digital, settles to stillness.",
+  "typography": "Monospace or a tech sans so widths do not jump; consider fixed-width slots.",
+  "camera_3d": null,
+  "audio": "Recommendation: data chatter or ticking that stops on the lock.",
+  "suitable_for": "Security, AI, data, hacking themes, reveals of names or codes.",
+  "unsuitable_for": "Warm or human brands; long sentences.",
+  "complexity": 1,
+  "requirements": "Glyph set for the scramble.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "Decode",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "dur": "frames",
+    "charset": "string",
+    "seed": "number"
+   },
+   "build": [
+    "use TextFx.Scramble where it fits",
+    "lock_i = start + dur * C.land(i / n) (or a seeded random order)",
+    "char_i = frame >= lock_i ? text[i] : charset[floor(rand(seed + i*97 + floor(frame/2)) * charset.length)]",
+    "ambient variant: never lock; regenerate every 2-4 frames at low opacity"
+   ]
+  },
+  "variations": [
+   "text on a rotating arc that decodes as the ring turns",
+   "a lock icon closes to seal the line",
+   "decode only the hovered label"
+  ],
+  "combines_with": [
+   "U-TXT-LIGHT-IGNITION",
+   "U-TXT-PLACEHOLDER-RESOLVE",
+   "U-TXT-RANDOM-ORDER-LETTERS"
+  ],
+  "aliases": [
+   "7sx1hk1h#0",
+   "dht67uur#0",
+   "gsp5nc0r#0",
+   "erap3yrx#0",
+   "abkgzgnl#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-PLACEHOLDER-RESOLVE",
+  "name": "Layout appears as unreadable placeholders, then resolves item by item",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "yk54ayjg",
+    "t": [
+     0.1,
+     4.1
+    ],
+    "craft": 2,
+    "note": "every list line is pixelated grey; a bright streak crosses one line and leaves it sharp and coloured"
+   },
+   {
+    "code": "4i2xdju1",
+    "t": [
+     0.0,
+     4.3
+    ],
+    "craft": 2,
+    "note": "words arrive as mosaic blocks to set the layout, then a second pass sharpens them"
+   },
+   {
+    "code": "y5tk93he",
+    "t": [
+     0.1,
+     1.6
+    ],
+    "craft": 2,
+    "note": "lines resolve from coarse mosaic to sharp text top to bottom"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "hook-opener",
+   "process-steps",
+   "title-card"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "techy-futuristic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "scramble-decode",
+   "light-sweep",
+   "kinetic-stack"
+  ],
+  "communicates": "There is more coming; each point is unlocked in turn.",
+  "why_it_works": "Showing the shape of the whole list first sets expectation and pacing; each resolve is a small reward.",
+  "visual_elements": "A list or line in pixelated, blurred or redacted form; resolves to sharp text.",
+  "layout": "Lists stacked vertically; good in portrait. Landscape: 3-5 short rows.",
+  "sequence": [
+   "all items appear as placeholders (mosaic, blur or bars)",
+   "pause",
+   "item 1 resolves (stepped de-pixelation or a sweeping streak)",
+   "next items resolve on cue, often voice-timed"
+  ],
+  "timing": {
+   "duration_s": "0.3-0.6 per resolve; gaps 0.8-2.0",
+   "pacing": "Paced to narration; good for countdowns and lists."
+  },
+  "easing": "Stepped: pixel size halves every 2-3 frames (16 > 8 > 4 > 1). Streak: linear across the line.",
+  "motion_character": "Digital, staged, discrete steps.",
+  "typography": "Bold sans for the resolved state; placeholder in muted tone.",
+  "camera_3d": null,
+  "audio": "Recommendation: digital blip or zap on each resolve.",
+  "suitable_for": "Top-N lists, feature lists, reveals, privacy or AI themes.",
+  "unsuitable_for": "Single words; slow calm pieces.",
+  "complexity": 2,
+  "requirements": "Pixelation via SVG filter or canvas; or simple blur.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PlaceholderList",
+   "props": {
+    "items": "string[]",
+    "resolveAt": "frame[]",
+    "mode": "'pixel'|'blur'|'bar'"
+   },
+   "build": [
+    "render each item; before resolveAt[i] apply the placeholder state",
+    "pixel: render text to an offscreen canvas and draw scaled-down then up with imageSmoothing off; block = [16,8,4,1][step]",
+    "blur: filter blur(mix(12, 0, progress(frame, resolveAt[i], 8, C.reveal)))",
+    "streak variant: a bright bar travels x across the row; resolve each letter when the bar passes it"
+   ]
+  },
+  "variations": [
+   "blur instead of mosaic",
+   "redacted bars",
+   "reveal in non-reading order for a twist",
+   "feed-scroll caption swap that sharpens as it arrives"
+  ],
+  "combines_with": [
+   "U-TXT-PROBE-PASS",
+   "U-TXT-ACTIVE-ITEM-LIST",
+   "U-TXT-SCRAMBLE-DECODE"
+  ],
+  "aliases": [
+   "4i2xdju1#0",
+   "mi84eckv#0",
+   "y5tk93he#0",
+   "yk54ayjg#0",
+   "otiv8mdb#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-TXT-DEPTH-SANDWICH",
+  "name": "Giant type sandwiched in depth with the subject or an image",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "2drye1v5",
+    "t": [
+     6.1,
+     6.9
+    ],
+    "craft": 3,
+    "note": "frame-wide ultra-bold word sits behind a subject cut-out that covers its middle letters"
+   },
+   {
+    "code": "i9wf9y6z",
+    "t": [
+     0.1,
+     1.0
+    ],
+    "craft": 2,
+    "note": "one huge word twice: behind the subject at top, in front at bottom"
+   },
+   {
+    "code": "oz0vu6bh",
+    "t": [
+     3.0,
+     3.7
+    ],
+    "craft": 3,
+    "note": "giant phrase bleeding off both sides rises behind a diagram, its base fading out"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "cinematic-narrative",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "logo-reveal",
+   "list-reveal"
+  ],
+  "tones": [
+   "bold-loud",
+   "minimal-editorial",
+   "calm",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "scale-pop",
+   "glow-pulse",
+   "line-mask-rise",
+   "kinetic-stack",
+   "mask-reveal"
+  ],
+  "communicates": "Poster-grade boldness; the subject and the message are one.",
+  "why_it_works": "Occlusion gives instant depth and integrates type into the image; the word stays readable because the eye completes covered letters.",
+  "visual_elements": "Huge word (often wider than frame), a cut-out subject or image layer in front or behind.",
+  "layout": "Word spans the frame width; subject centred over it. Portrait: stack the word twice or wrap to two lines.",
+  "sequence": [
+   "background and subject established",
+   "giant word scales or rises in behind the subject",
+   "optional second copy in front of the subject",
+   "hold; slight brightening or slow drift"
+  ],
+  "timing": {
+   "duration_s": "0.5-0.9 entrance",
+   "pacing": "Hero moment, then long hold."
+  },
+  "easing": "C.land for the scale or rise; stepped brightening allowed.",
+  "motion_character": "Monumental, little motion, maximum scale.",
+  "typography": "Ultra-bold or condensed caps; outline variant for the back copy.",
+  "camera_3d": "Layered 2.5D: background, word, subject cut-out, optional front word. Slight parallax drift sells depth.",
+  "audio": "Recommendation: deep hit on the word's arrival.",
+  "suitable_for": "Posters, music, sport, fashion, character intros, hero titles.",
+  "unsuitable_for": "Subjects without a clean cut-out; long words in portrait.",
+  "complexity": 2,
+  "requirements": "Subject cut-out with alpha (or a matte).",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DepthSandwich",
+   "props": {
+    "word": "string",
+    "bg": "asset",
+    "subject": "asset with alpha",
+    "front": "boolean"
+   },
+   "build": [
+    "stack AbsoluteFill layers: bg, word, subject, optional front word",
+    "word scale = mix(1.15, 1, progress(frame, start, 15, C.land)); or translateY rise with a linear-gradient mask fading its base",
+    "add slow parallax: word x drifts 10 px, subject 20 px over the hold",
+    "image-band variant: a footage strip slides behind only the centre row of an echoed word"
+   ]
+  },
+  "variations": [
+   "word slides in from the side",
+   "outline-only back copy",
+   "echo rows with a video band behind the centre row",
+   "phrase scrolls slowly sideways"
+  ],
+  "combines_with": [
+   "U-TXT-OUTLINE-SOLID-CONTRAST",
+   "U-TXT-OVERSCALE-SLAM",
+   "U-TXT-HIERARCHY-STACK"
+  ],
+  "aliases": [
+   "2drye1v5#0",
+   "i9wf9y6z#0",
+   "oz0vu6bh#1",
+   "bb7og5f3#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-OUTLINE-SOLID-CONTRAST",
+  "name": "Outline and solid versions of type set the hierarchy",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "qg6vaahw",
+    "t": [
+     9.2,
+     10.9
+    ],
+    "craft": 3,
+    "note": "three-line stack where only the name line is solid, lines around it outlined"
+   },
+   {
+    "code": "z2dugjhz",
+    "t": [
+     2.6,
+     3.6
+    ],
+    "craft": 3,
+    "note": "heavy italic word over a larger outline ghost of the next word"
+   },
+   {
+    "code": "4jzc01jj",
+    "t": [
+     0.4,
+     3.1
+    ],
+    "craft": 3,
+    "note": "frame-filling word behind a tilted card swaps between solid and outline"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "personal-intro-portfolio",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "intro",
+   "title-card",
+   "logo-reveal"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "energetic",
+   "bold-loud",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "outline-to-fill",
+   "kinetic-stack"
+  ],
+  "communicates": "This one matters; the others are context or echo.",
+  "why_it_works": "Fill vs stroke is a strong figure/ground cue that keeps everything legible while ranking it; swapping fill gives motion without movement.",
+  "visual_elements": "Same typeface in solid fill and stroke-only; stacked lines or a ghost echo behind.",
+  "layout": "Stacked centre lines or a hero word over a larger ghost. Works in both aspects.",
+  "sequence": [
+   "lay out the stack with key line solid, others outline",
+   "lines appear (cascade or cut)",
+   "optionally swap which line is solid on beats",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.5 per swap",
+   "pacing": "Static hold or beat-synced swaps."
+  },
+  "easing": "Swaps are hard cuts or 3-frame crossfades.",
+  "motion_character": "Graphic, mostly still.",
+  "typography": "Wide or condensed heavy caps; stroke 1.5-3 px at 1080 width.",
+  "camera_3d": null,
+  "audio": "Recommendation: beat-synced swaps on kicks.",
+  "suitable_for": "Name reveals, music, fashion, studio and agency titles.",
+  "unsuitable_for": "Thin faces (outline disappears); small sizes.",
+  "complexity": 1,
+  "requirements": "None.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "OutlineStack",
+   "props": {
+    "lines": "string[]",
+    "solidIndex": "number | frame-indexed array",
+    "stroke": "px"
+   },
+   "build": [
+    "render each line with WebkitTextStroke and color transparent for outline, solid fill for the key line",
+    "beat swaps: solidIndex = keyframes[floor over frame]",
+    "ghost variant: render the next word 1.4x larger in outline behind the current solid word at 40% opacity"
+   ]
+  },
+  "variations": [
+   "outline lines fill on the beat",
+   "word split by a card in front",
+   "ghost fills when it becomes current"
+  ],
+  "combines_with": [
+   "U-TXT-DEPTH-SANDWICH",
+   "U-TXT-HIERARCHY-STACK",
+   "U-TXT-STEM-SLOT-SWAP"
+  ],
+  "aliases": [
+   "qg6vaahw#1",
+   "z2dugjhz#1",
+   "4jzc01jj#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-ESCALATING-BUILD",
+  "name": "Each new line or word lands bigger, ending on a dominant finale",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "glbmr217",
+    "t": [
+     0.1,
+     2.2
+    ],
+    "craft": 3,
+    "note": "three lines pop inside a bulging screen, each larger, ending on a coloured key word"
+   },
+   {
+    "code": "wqrmbp5d",
+    "t": [
+     0.1,
+     3.0
+    ],
+    "craft": 2,
+    "note": "tilted keywords pile up, the last lands level and much larger"
+   },
+   {
+    "code": "5xyxc3u5",
+    "t": [
+     0.1,
+     0.8
+    ],
+    "craft": 3,
+    "note": "four lines, each heavier in weight, ending in a black-weight accent"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "list-reveal",
+   "intro"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "bold-loud",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "kinetic-stack",
+   "slide-in",
+   "trail-motion-blur",
+   "scale-pop",
+   "spring-overshoot"
+  ],
+  "communicates": "Building to the point; the last thing is the most important.",
+  "why_it_works": "Increasing size or weight creates a visual crescendo, so the payoff word lands with the most emphasis without needing extra effects.",
+  "visual_elements": "3-6 lines or keywords with increasing size, weight or colour intensity; final item in accent colour.",
+  "layout": "Ordered stack (centred) or a loose pile at angles. Portrait: vertical stack. Landscape: scatter pile with finale centre.",
+  "sequence": [
+   "first item appears small or light",
+   "each following item appears larger/heavier, stacked or scattered",
+   "final item lands level, largest, in accent colour",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.2-0.7 between items; total 0.8-3.0",
+   "pacing": "Beat-synced; finale on the downbeat."
+  },
+  "easing": "spring damping 0.6-0.7 (visible overshoot) for pops; C.land for slides.",
+  "motion_character": "Escalating energy; last pop is the heaviest.",
+  "typography": "One family across a weight or size ladder (e.g. 300 > 500 > 700 > 900).",
+  "camera_3d": null,
+  "audio": "Recommendation: rising stingers per item, biggest hit on the finale.",
+  "suitable_for": "Hooks, lists of benefits, slogans, social promos.",
+  "unsuitable_for": "Equal-weight items that should not be ranked.",
+  "complexity": 1,
+  "requirements": "None.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "EscalatingBuild",
+   "props": {
+    "items": "string[]",
+    "at": "frame[]",
+    "layout": "'stack'|'pile'",
+    "sizes": "px[] ascending"
+   },
+   "build": [
+    "item i scale = springTo(frame, at[i], 0, 1, {damping: 0.65}); fontSize = sizes[i]",
+    "pile: rotation_i = (rand(i)-0.5)*20 deg except the last (0)",
+    "finale gets the accent colour and the largest size",
+    "optional barrel-distortion frame: wrap in an SVG feDisplacementMap screen"
+   ]
+  },
+  "variations": [
+   "weight ladder instead of size",
+   "labels streak in from alternating sides around a subject",
+   "phrases fly to scattered spots, finale centre",
+   "lines spring in tilted and level out"
+  ],
+  "combines_with": [
+   "U-TXT-OVERSCALE-SLAM",
+   "U-TXT-HIERARCHY-STACK",
+   "U-TXT-LETTER-DISPERSE-EXIT"
+  ],
+  "aliases": [
+   "glbmr217#1",
+   "ehrrwntg#0",
+   "5xyxc3u5#0",
+   "wqrmbp5d#0",
+   "zgci8i3t#0",
+   "3tpeh8wk#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-HIERARCHY-STACK",
+  "name": "Typographic lockup: small connectives, huge key words, built in speech rhythm",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "oom9qrzi",
+    "t": [
+     0.1,
+     2.34
+    ],
+    "craft": 3,
+    "note": "quote set as a zig-zag stack; each phrase its own weight, italic and colour, switched on instantly (measured)"
+   },
+   {
+    "code": "2i5f06a6",
+    "t": [
+     2.4,
+     2.9
+    ],
+    "craft": 3,
+    "note": "small italic connectives above one big bold key word, brightened in reading order (measured)"
+   },
+   {
+    "code": "jivcmhgz",
+    "t": [
+     0.1,
+     0.9
+    ],
+    "craft": 3,
+    "note": "diagonal stair: big word, tiny connector, big word, each blurring in"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "product-ad",
+   "ecommerce-retail"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "list-reveal",
+   "product-hero"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "minimal-editorial",
+   "bold-loud",
+   "premium-luxury"
+  ],
+  "tags": [
+   "word-by-word",
+   "kinetic-stack",
+   "blur-in",
+   "letter-stagger",
+   "stagger-cascade"
+  ],
+  "communicates": "Read the important words; the line has a voice and emphasis.",
+  "why_it_works": "Scale contrast mirrors spoken stress; the viewer can skim the big words and still get the meaning.",
+  "visual_elements": "A phrase split into chunks with different sizes, weights, italics and tones; sometimes a giant faint glyph behind.",
+  "layout": "Zig-zag or stair-step stack in portrait; two-tier or diagonal in landscape. Big words 3-6x the connectives.",
+  "sequence": [
+   "split the sentence into stressed and unstressed chunks",
+   "lay out the lockup with fixed positions",
+   "switch on each chunk on its spoken onset (hard-on or 4-frame blur-in)",
+   "hold the complete lockup"
+  ],
+  "timing": {
+   "duration_s": "0.15-0.7 between chunks; total 1-2.5",
+   "pacing": "Speech-led."
+  },
+  "easing": "Hard on (no easing) for rhythm, or C.reveal blur-in over 4-6 frames.",
+  "motion_character": "Staccato, typographic, almost no travel.",
+  "typography": "One family with weight and italic contrast; connectives light/italic, key words black/condensed; texture fill optional on the hero word.",
+  "camera_3d": null,
+  "audio": "Recommendation: sync to voiceover syllables; a light hit on the biggest word.",
+  "suitable_for": "Quotes, voiceover hooks, manifesto lines, motivational content.",
+  "unsuitable_for": "Neutral information where no word deserves stress.",
+  "complexity": 2,
+  "requirements": "Word timings; a hand-designed lockup per phrase.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "Lockup",
+   "props": {
+    "chunks": "{text, size, weight, italic, colour, x, y, onset}[]"
+   },
+   "build": [
+    "position each chunk absolutely from a per-aspect layout table",
+    "visible when frame >= onset; optional blur(mix(6,0,progress(frame, onset, 5, C.reveal)))",
+    "optional brightness step: dim to full as in the ink build",
+    "giant faint glyph (?, number, mark) at 8% opacity behind the block"
+   ]
+  },
+  "variations": [
+   "diagonal tilted baseline with two alternating tones",
+   "texture-filled condensed hero word with stacked kickers",
+   "key word letter-staggers in"
+  ],
+  "combines_with": [
+   "U-TXT-DIM-TO-INK-WORD-BUILD",
+   "U-TXT-OUTLINE-SOLID-CONTRAST",
+   "U-TXT-SETUP-PAYOFF-SCALE"
+  ],
+  "aliases": [
+   "2i5f06a6#1",
+   "jivcmhgz#0",
+   "oom9qrzi#0",
+   "qjl8k3gr#2",
+   "a4w3myqq#0",
+   "0pdnucv6#1"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-BEAT-PUNCH-ZOOM",
+  "name": "Held text is punched in scale on the beat",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "ywa5mhyg",
+    "t": [
+     0.6,
+     4.5
+    ],
+    "craft": 2,
+    "note": "one line jumps to a larger size with a short blurred zoom, holds, then jumps again (holds measured)"
+   },
+   {
+    "code": "m4n7003g",
+    "t": [
+     1.57,
+     2.0
+    ],
+    "craft": 2,
+    "note": "title does one fast blurred zoom in and back; a tilted sticker stamps on as it lands"
+   },
+   {
+    "code": "3fwqpvls",
+    "t": [
+     3.4,
+     6.8
+    ],
+    "craft": 2,
+    "note": "a word's tremor grows over seconds until it bursts and is replaced"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "outro-cta"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic",
+   "playful",
+   "urgent"
+  ],
+  "tags": [
+   "scale-pop",
+   "zoom-snap",
+   "shake",
+   "anticipation",
+   "scale-burst"
+  ],
+  "communicates": "Rising emphasis without new words; urgency.",
+  "why_it_works": "Keeping the same text while changing scale isolates intensity as the message, matching music hits.",
+  "visual_elements": "One held line; zoom blur on steps; optional shake or a sticker stamp.",
+  "layout": "Centred, with room to grow (start at ~50% of max width).",
+  "sequence": [
+   "line holds at size A",
+   "on a beat: 3-5 frame zoom with motion blur to size B",
+   "hold",
+   "repeat or end with a stamp, shake or burst"
+  ],
+  "timing": {
+   "duration_s": "step 0.3; holds 0.8-0.9",
+   "pacing": "Strictly on beats; 2-3 steps max."
+  },
+  "easing": "out.expo for the step; anticipate() with a small wind for the burst variant.",
+  "motion_character": "Punchy, percussive; tremor variant builds slowly then pops.",
+  "typography": "Bold condensed caps.",
+  "camera_3d": null,
+  "audio": "Recommendation: kick or hit on each step; riser under the tremor build.",
+  "suitable_for": "Hooks, sale or CTA lines, music-driven social clips.",
+  "unsuitable_for": "Calm or premium tones.",
+  "complexity": 1,
+  "requirements": "Beat map.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BeatPunch",
+   "props": {
+    "text": "string",
+    "beats": "frame[]",
+    "scales": "number[]"
+   },
+   "build": [
+    "k = last beat index <= frame; s = mix(scales[k-1], scales[k], progress(frame, beats[k], 4, LIB['out.expo']))",
+    "zoom blur: during the step add a radial blur approximation (3 stacked copies at 1.02x, 1.04x, low opacity)",
+    "tremor: offset = wiggle(frame, {x: amp(t), r: amp(t)/4}) with amp ramping up",
+    "sticker: springTo scale 1.4>1 with rotation -8 deg on the return frame"
+   ]
+  },
+  "variations": [
+   "colour change on each step",
+   "add a word each step",
+   "shake decays to stillness",
+   "RGB split on impact"
+  ],
+  "combines_with": [
+   "U-TXT-OVERSCALE-SLAM",
+   "U-TXT-BEAT-WORD-FLASH",
+   "U-TXT-ESCALATING-BUILD"
+  ],
+  "aliases": [
+   "ywa5mhyg#0",
+   "m4n7003g#0",
+   "wp5emqzg#0",
+   "3fwqpvls#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-TXT-INLINE-OBJECT-WORD",
+  "name": "An object takes a word's place inside the sentence",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "1yja2yhz",
+    "t": [
+     4.0,
+     5.2
+    ],
+    "craft": 3,
+    "note": "an app tile scales up mid-line and the words either side slide apart to make room"
+   },
+   {
+    "code": "0nhbfwiv",
+    "t": [
+     3.7,
+     5.0
+    ],
+    "craft": 3,
+    "note": "a toggle switch sits in the statement and flips on as the words appear"
+   },
+   {
+    "code": "vcjy494o",
+    "t": [
+     1.3,
+     3.2
+    ],
+    "craft": 3,
+    "note": "a filled pill with the key phrase slides in and pushes the old words out"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "logo-brand-ident",
+   "product-ad",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "feature-showcase",
+   "intro",
+   "app-demo"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "corporate-clean",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "slide-in",
+   "scale-pop",
+   "word-by-word",
+   "highlight-box",
+   "swap-replace"
+  ],
+  "communicates": "The product is part of the sentence; it does what the words say.",
+  "why_it_works": "Reading flow carries the eye straight into the object, and the reflow of the surrounding words shows it as an active part of the message.",
+  "visual_elements": "A sentence with an icon, UI control or pill inline at word height.",
+  "layout": "Single centred line in landscape; two lines in portrait with the object on the break.",
+  "sequence": [
+   "the sentence appears with a gap or without the object",
+   "the object scales up in place; neighbours slide outward to make room",
+   "the object performs (toggle flips, tile cycles icons)",
+   "line holds as one unit"
+  ],
+  "timing": {
+   "duration_s": "0.5-1.0",
+   "pacing": "One beat inside a headline."
+  },
+  "easing": "Object: spring damping 0.7. Neighbour reflow: C.land with the same duration so they move as one.",
+  "motion_character": "Tidy and physical; the reflow is the clever part.",
+  "typography": "Clean sans matching the UI style; object height = cap height to x-height x2.",
+  "camera_3d": null,
+  "audio": "Recommendation: UI click on the toggle or pop.",
+  "suitable_for": "App and SaaS promos, feature lines, launch headlines.",
+  "unsuitable_for": "Abstract statements without a product moment.",
+  "complexity": 2,
+  "requirements": "An icon or UI control asset; measured word widths.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "InlineObject",
+   "props": {
+    "before": "string",
+    "after": "string",
+    "object": "ReactNode",
+    "objWidth": "px",
+    "at": "frame"
+   },
+   "build": [
+    "lay out before | slot | after in a flex row; slot width = objWidth * p where p = progress(frame, at, 12, C.land)",
+    "object scale = springTo(frame, at, 0, 1, {damping: 0.7}) centred in the slot",
+    "object state change (toggle) at at + 12 frames with C.whip",
+    "pill-push variant: pill translates in while old words fade and shift away"
+   ]
+  },
+  "variations": [
+   "slider or checkbox in place of a toggle",
+   "tile cycles several icons",
+   "pill expands from a word instead of sliding"
+  ],
+  "combines_with": [
+   "U-TXT-STEM-SLOT-SWAP",
+   "U-TXT-HIGHLIGHT-INVERTS-TEXT",
+   "U-TXT-HEADLINE-MAKES-ROOM"
+  ],
+  "aliases": [
+   "1yja2yhz#0",
+   "0nhbfwiv#1",
+   "vcjy494o#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-SLOT-REWRITE",
+  "name": "The same line rewrites itself to turn the message",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "j2kr3s63",
+    "t": [
+     1.5,
+     2.2
+    ],
+    "craft": 3,
+    "note": "a subline completes a negative headline in two quick swaps, turning it positive (measured)"
+   },
+   {
+    "code": "ff0qcelj",
+    "t": [
+     0.9,
+     3.0
+    ],
+    "craft": 3,
+    "note": "a gain statement holds, then the paired saving statement replaces it in the same slot"
+   },
+   {
+    "code": "3w87p1zr",
+    "t": [
+     0.5,
+     2.4
+    ],
+    "craft": 2,
+    "note": "a line types, is backspaced away, and a second line types in its place"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "announcement",
+   "feature-showcase",
+   "title-card"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "techy-futuristic",
+   "bold-loud"
+  ],
+  "tags": [
+   "swap-replace",
+   "blur-in",
+   "typewriter"
+  ],
+  "communicates": "Here is the twist; actually, it is this.",
+  "why_it_works": "Reusing the exact slot makes the viewer compare old and new directly, so the change in meaning is the message.",
+  "visual_elements": "A single text slot (headline, subline or popup) whose content changes.",
+  "layout": "Fixed position; keep width similar across states to avoid reflow. Works in both aspects.",
+  "sequence": [
+   "statement A holds long enough to be read",
+   "swap: quick crossfade, blur swap or backspace-and-retype",
+   "statement B holds",
+   "optional third beat completes the thought"
+  ],
+  "timing": {
+   "duration_s": "swap 0.1-0.3; holds 0.5-1.5",
+   "pacing": "Two or three beats per line."
+  },
+  "easing": "Crossfade with 4px blur over 4-8 frames (C.whip); or hard cut.",
+  "motion_character": "Minimal; the content does the work.",
+  "typography": "Same style across states so only words change.",
+  "camera_3d": null,
+  "audio": "Recommendation: soft click or keystroke on the swap.",
+  "suitable_for": "Myth vs fact, before/after claims, taglines that flip, AI prompt edits.",
+  "unsuitable_for": "Statements too long to read in the hold.",
+  "complexity": 1,
+  "requirements": "Paired copy.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SlotRewrite",
+   "props": {
+    "states": "string[]",
+    "at": "frame[]",
+    "mode": "'blur'|'cut'|'retype'"
+   },
+   "build": [
+    "k = current state index from at[]; p = progress(frame, at[k], 6, C.whip)",
+    "blur: old opacity 1-p with blur 4p px, new opacity p with blur 4(1-p) px",
+    "retype: backspace old at 20 chars/s, then TextFx.TypeOn the new",
+    "only-the-changing-word variant: split the line and swap just that span"
+   ]
+  },
+  "variations": [
+   "only the last word swaps",
+   "line 1 struck through instead of erased",
+   "headline strikes through when the subline completes"
+  ],
+  "combines_with": [
+   "U-TXT-STRIKE-AND-CORRECT",
+   "U-TXT-STEM-SLOT-SWAP",
+   "U-TXT-HUMAN-TYPEWRITER"
+  ],
+  "aliases": [
+   "ff0qcelj#1",
+   "j2kr3s63#1",
+   "qmy0wh20#1",
+   "3w87p1zr#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-TYPEFACE-STROBE",
+  "name": "Same word or slot strobes through typefaces at a fixed cadence",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "97fa1k78",
+    "t": [
+     0.0,
+     0.8
+    ],
+    "craft": 3,
+    "note": "one word per card, swapped every 4 frames, each in a different face and weight (measured)"
+   },
+   {
+    "code": "32xfi4fs",
+    "t": [
+     0.33,
+     4.33
+    ],
+    "craft": 3,
+    "note": "the same headline on rapid differently designed front pages, cutting every 10 frames (measured)"
+   },
+   {
+    "code": "gwq2n1wo",
+    "t": [
+     0.0,
+     5.33
+    ],
+    "craft": 3,
+    "note": "backgrounds hard-cut every 0.433 s while one highlighted word stays locked in place, restyled each time (measured)"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "history-documentary",
+   "social-creator",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "intro",
+   "list-reveal"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "energetic",
+   "urgent",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "swap-replace",
+   "hard-cut",
+   "match-cut",
+   "highlight-box"
+  ],
+  "communicates": "Range, variety, creative energy; or 'everyone is saying this'.",
+  "why_it_works": "Keeping the word and position fixed while style changes makes the eye read style itself; the metronomic cadence feels musical.",
+  "visual_elements": "One word or headline; a library of 5-12 contrasting faces; optional changing backgrounds or page designs.",
+  "layout": "Word locked to one screen position. Works in both aspects.",
+  "sequence": [
+   "word appears in face 1",
+   "hard-cut to face 2, 3... every N frames, position fixed",
+   "optional: backgrounds or pages change with each cut",
+   "end on the brand face and hold"
+  ],
+  "timing": {
+   "duration_s": "4-13 frames per state; run 0.8-5 s",
+   "pacing": "Metronomic; tie N to BPM."
+  },
+  "easing": "None: hard cuts are the technique.",
+  "motion_character": "Strobing, rhythmic, zero travel.",
+  "typography": "Deliberately contrasting faces (serif, script, mono, condensed, display) at matched optical size.",
+  "camera_3d": null,
+  "audio": "Recommendation: cut on hi-hats or eighth notes; a clap on the final face.",
+  "suitable_for": "Creative tools, font or design brands, editorial and press montages, music clips.",
+  "unsuitable_for": "Photosensitive audiences at very fast rates; corporate clean tone.",
+  "complexity": 1,
+  "requirements": "5-12 bundled fonts (licensing).",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FaceStrobe",
+   "props": {
+    "text": "string",
+    "faces": "FontFamily[]",
+    "every": "frames",
+    "start": "frame",
+    "final": "FontFamily"
+   },
+   "build": [
+    "k = floor((frame - start) / every); face = k < faces.length ? faces[k] : final",
+    "optionally match cap height per face with a per-font scale table",
+    "news variant: each state is a full page layout component with the headline in a new face, crop and angle",
+    "anchored-word variant: background cuts on the same cadence; keyword stays at fixed x,y"
+   ]
+  },
+  "variations": [
+   "cycle colour instead of face",
+   "accelerate the interval toward a reveal",
+   "flicker faces for a frame or two at irregular intervals on a held phrase",
+   "anchor a logo instead of a word"
+  ],
+  "combines_with": [
+   "U-TXT-STEM-SLOT-SWAP",
+   "U-TXT-BEAT-WORD-FLASH",
+   "U-TXT-TEXT-CARD-INTERCUT"
+  ],
+  "aliases": [
+   "32xfi4fs#0",
+   "97fa1k78#0",
+   "dyvpwp72#1",
+   "gwq2n1wo#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-ACTIVE-ITEM-LIST",
+  "name": "A list steps through one active item while the rest recede",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "olj6ytsc",
+    "t": [
+     7.5,
+     11.6
+    ],
+    "craft": 4,
+    "note": "fixed prefix plus a vertical drum of words stepping one item at a time; neighbours shrink and fade"
+   },
+   {
+    "code": "y8a6z4k5",
+    "t": [
+     0.5,
+     3.0
+    ],
+    "craft": 3,
+    "note": "vertical word wheel: the active word lands bold and sharp, neighbours light and blurred"
+   },
+   {
+    "code": "x3q4wt9q",
+    "t": [
+     0.7,
+     2.77
+    ],
+    "craft": 3,
+    "note": "items pop in bright; when the next arrives, previous ones darken to a deep tone of the same hue"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "logo-brand-ident",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "intro",
+   "feature-showcase",
+   "outro-cta"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "dramatic-cinematic",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "kinetic-stack",
+   "scale-pop",
+   "counter-roll",
+   "blur-in"
+  ],
+  "communicates": "One thing at a time, out of many; the range and the current focus.",
+  "why_it_works": "Showing neighbours keeps context (there are many) while a strong focus state says which one now; the stepping cadence reads like a selector.",
+  "visual_elements": "A vertical list or drum; one item in full weight, size and contrast; others smaller, blurred or dim.",
+  "layout": "Portrait: vertical drum centred. Landscape: fixed prefix left, drum right of centre.",
+  "sequence": [
+   "list or drum enters",
+   "active index steps on cues; drum scrolls so the active item lands in the reading slot",
+   "active item swells (scale 1.05-1.15, full contrast); neighbours fall back",
+   "end on the final item, optionally in accent colour"
+  ],
+  "timing": {
+   "duration_s": "0.4-0.7 per step",
+   "pacing": "Steady ticks or accelerating to a final word."
+  },
+  "easing": "C.whip or inOut.cubic for each tick; swell on C.land; delayed swell start ~0.1 s after landing.",
+  "motion_character": "Mechanical, detented, like a dial.",
+  "typography": "Sans with clear weight contrast between states.",
+  "camera_3d": "Drum may use slight rotateX per item for a cylinder feel.",
+  "audio": "Recommendation: detent tick per step; resolve sound on the last.",
+  "suitable_for": "Feature lists, use cases ('for X, Y, Z'), menus, rankings.",
+  "unsuitable_for": "Two-item comparisons; long item text.",
+  "complexity": 2,
+  "requirements": "Item list; step cues.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ActiveList",
+   "props": {
+    "items": "string[]",
+    "steps": "frame[]",
+    "prefix": "string|null",
+    "mode": "'drum'|'stack'"
+   },
+   "build": [
+    "f = fractional active index: k + progress(frame, steps[k], 10, C.whip)",
+    "drum: y_i = (i - f) * rowH; scale_i = mix(1, 0.7, min(1, |i-f|)); opacity and blur by distance",
+    "stack: items fixed; active colour/scale by |i-f| < 0.5; previous items take the dim tone",
+    "accelerating variant: shrink step spacing with ramp('ramp.speedUp')"
+   ]
+  },
+  "variations": [
+   "horizontal wheel",
+   "dim items get a strike-through",
+   "captions cycle through one slot and tuck behind an image",
+   "karaoke underline instead of scale"
+  ],
+  "combines_with": [
+   "U-TXT-STEM-SLOT-SWAP",
+   "U-TXT-PLACEHOLDER-RESOLVE",
+   "U-TXT-SETTLE-INTO-ALIGNMENT"
+  ],
+  "aliases": [
+   "olj6ytsc#0",
+   "y8a6z4k5#0",
+   "krfl40l5#0",
+   "x3q4wt9q#0",
+   "v99fo37t#1",
+   "37lvjzth#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-TXT-STEM-SLOT-SWAP",
+  "name": "Fixed stem phrase with one cycling word slot",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "dyvpwp72",
+    "t": [
+     5.2,
+     7.93
+    ],
+    "craft": 3,
+    "note": "stem stays while the word beneath swaps every ~0.3-0.6 s in a new face; background inverts per swap (measured)"
+   },
+   {
+    "code": "6i49guc5",
+    "t": [
+     3.0,
+     5.2
+    ],
+    "craft": 3,
+    "note": "first word anchored, second swaps rapidly, phrase re-centring each time"
+   },
+   {
+    "code": "huawr20t",
+    "t": [
+     1.0,
+     4.4
+    ],
+    "craft": 3,
+    "note": "label box on dotted design guides cycles words and resizes to each"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "personal-intro-portfolio",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "intro",
+   "list-reveal",
+   "team-intro"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "bold-loud",
+   "warm-friendly"
+  ],
+  "tags": [
+   "swap-replace",
+   "highlight-box",
+   "path-draw-stroke",
+   "stagger-cascade"
+  ],
+  "communicates": "One idea, many applications: 'Make it bold / visible / creative'.",
+  "why_it_works": "The constant stem is read once, so each swap costs the viewer only one word; rapid substitution shows breadth.",
+  "visual_elements": "Stem text plus a slot (often boxed or highlighted) whose word changes.",
+  "layout": "Stem and slot on one line (landscape) or stacked (portrait). Decide whether the phrase re-centres or the stem stays fixed.",
+  "sequence": [
+   "stem appears",
+   "slot shows word 1",
+   "word swaps every 0.3-0.7 s (cut, roll or rise)",
+   "final word holds, often in accent colour"
+  ],
+  "timing": {
+   "duration_s": "0.25-0.7 per swap",
+   "pacing": "4-8 swaps; can sync to beats."
+  },
+  "easing": "Hard cuts, or vertical roll on C.whip; box width eased on C.land.",
+  "motion_character": "Snappy, rhythmic.",
+  "typography": "Stem in a quiet weight; slot word can change face, weight or colour per swap.",
+  "camera_3d": null,
+  "audio": "Recommendation: tick per swap; hit on the final word.",
+  "suitable_for": "Taglines, feature breadth, 'for everyone' messages.",
+  "unsuitable_for": "Swaps longer than one or two words.",
+  "complexity": 1,
+  "requirements": "List of slot words.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "StemSwap",
+   "props": {
+    "stem": "string",
+    "words": "string[]",
+    "at": "frame[]",
+    "anchor": "'stem'|'centre'",
+    "box": "boolean"
+   },
+   "build": [
+    "k = index of current word from at[]",
+    "box width = mix(w(words[k-1]), w(words[k]), progress(frame, at[k], 6, C.land))",
+    "roll variant: incoming word translateY from +100% to 0, outgoing 0 to -100%, both clipped to the slot",
+    "polarity variant: invert bg/fg on each swap"
+   ]
+  },
+  "variations": [
+   "slot-machine vertical roll",
+   "two-slot highlight bar refilled one slot at a time",
+   "stem also cycles fonts"
+  ],
+  "combines_with": [
+   "U-TXT-TYPEFACE-STROBE",
+   "U-TXT-ACTIVE-ITEM-LIST",
+   "U-TXT-FRAME-PARTS-REVEAL",
+   "U-TXT-SLOT-REWRITE"
+  ],
+  "aliases": [
+   "6i49guc5#0",
+   "dyvpwp72#0",
+   "huawr20t#0",
+   "iocrg9dh#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-STRIKE-AND-CORRECT",
+  "name": "Strike out the wrong line and supply the right one",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "7ttpxiq2",
+    "t": [
+     6.6,
+     9.5
+    ],
+    "craft": 3,
+    "note": "red marker crosses over a line on a folder, then a much bolder line scales in beneath"
+   },
+   {
+    "code": "9jmw6kjl",
+    "t": [
+     2.0,
+     4.8
+    ],
+    "craft": 2,
+    "note": "a pen line crosses out a list item and a short correction types in the margin"
+   },
+   {
+    "code": "b45hb1oe",
+    "t": [
+     1.9,
+     4.2
+    ],
+    "craft": 2,
+    "note": "a cursor selects a word and replaces it with the real answer"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "history-documentary",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "intro",
+   "list-reveal"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "scale-pop",
+   "path-draw-stroke",
+   "typewriter",
+   "cursor-click-sim",
+   "highlight-box"
+  ],
+  "communicates": "Not that; this. Correction, myth-busting, an editor's mind changing.",
+  "why_it_works": "The struck text stays readable, so the viewer sees both the wrong and right answer and the contrast lands.",
+  "visual_elements": "Original text, a strike (line, X, scribble or selection), replacement text bolder or in a new colour.",
+  "layout": "Replacement beneath, beside or in place. Works in both aspects.",
+  "sequence": [
+   "show the original line",
+   "strike draws across it (or a selection highlight)",
+   "brief hold",
+   "replacement appears bigger, bolder, or typed in the margin"
+  ],
+  "timing": {
+   "duration_s": "strike 0.3-0.4; replacement 0.5",
+   "pacing": "Two beats; can repeat for several items."
+  },
+  "easing": "Strike: C.land path draw. Replacement: spring damping 0.75 scale-in or TypeOn.",
+  "motion_character": "Decisive, editorial.",
+  "typography": "Hand marker strike in red; replacement in heavy sans or handwriting.",
+  "camera_3d": null,
+  "audio": "Recommendation: marker squeak on the strike, pop on the replacement.",
+  "suitable_for": "Myth vs fact, price drops, rewrites, comparison ads.",
+  "unsuitable_for": "Positive-only messaging.",
+  "complexity": 2,
+  "requirements": "None.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "StrikeCorrect",
+   "props": {
+    "wrong": "string",
+    "right": "string",
+    "at": "frame",
+    "style": "'line'|'x'|'select'"
+   },
+   "build": [
+    "strike: SVG path across the measured text bbox; strokeDashoffset = len*(1 - progress(frame, at, 9, C.land))",
+    "X: two strokes, second starts 4 frames after the first",
+    "select: highlight rect width grows, then swap text instantly",
+    "replacement: springTo scale 0.6>1 at at+15, or TypeOn"
+   ]
+  },
+  "variations": [
+   "strike line through a keyword in an equation layout",
+   "stamp 'FALSE'",
+   "replacement slides in over the struck line"
+  ],
+  "combines_with": [
+   "U-TXT-SLOT-REWRITE",
+   "U-TXT-HAND-DRAWN-ANNOTATION",
+   "U-TXT-ACCENT-UNDERLINE-DRAW"
+  ],
+  "aliases": [
+   "7ttpxiq2#1",
+   "9jmw6kjl#0",
+   "b45hb1oe#0",
+   "maapgzyg#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-ACCENT-UNDERLINE-DRAW",
+  "name": "An underline draws under the key words after they land",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "kaloyfod",
+    "t": [
+     0.37,
+     1.0
+    ],
+    "craft": 2,
+    "note": "thick-to-thin brush stroke draws under the key line and ends with a short upward flick"
+   },
+   {
+    "code": "601h3qqp",
+    "t": [
+     1.8,
+     2.9
+    ],
+    "craft": 2,
+    "note": "accent bars draw under only the first few rows of a ranked list"
+   },
+   {
+    "code": "z33cu9u7",
+    "t": [
+     2.9,
+     4.0
+    ],
+    "craft": 2,
+    "note": "letters arrive on twos like cut paper, then a coloured bar draws under the subline"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "list-reveal",
+   "logo-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "warm-friendly",
+   "playful"
+  ],
+  "tags": [
+   "underline-draw",
+   "path-draw-stroke",
+   "stagger-cascade",
+   "letter-stagger"
+  ],
+  "communicates": "This part is the takeaway.",
+  "why_it_works": "A line drawn after the text is read redirects attention without obscuring it; the drawing motion itself draws the eye.",
+  "visual_elements": "Text plus a single stroke (brush, bar or rule) under part of it.",
+  "layout": "Under the key words only; extend slightly past the word edges.",
+  "sequence": [
+   "text lands and settles",
+   "underline draws left to right",
+   "optional end flick or overshoot",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.15-0.6 per underline",
+   "pacing": "Right after the text settles."
+  },
+  "easing": "C.reveal or C.land for the draw; tapered brush via stroke width varying along the path.",
+  "motion_character": "Quick, confident gesture.",
+  "typography": "Any; brush strokes suit handwritten or editorial styles.",
+  "camera_3d": null,
+  "audio": "Recommendation: short marker swipe.",
+  "suitable_for": "Key phrases, top-N rankings, CTAs.",
+  "unsuitable_for": "Every line (loses meaning if overused).",
+  "complexity": 1,
+  "requirements": "None.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "UnderlineDraw",
+   "props": {
+    "targetBox": "{x,y,w}",
+    "at": "frame",
+    "style": "'bar'|'brush'|'rule'"
+   },
+   "build": [
+    "bar: div with transform scaleX(progress(frame, at, 8, C.reveal)), origin left",
+    "brush: SVG path with variable width (filled shape) revealed by a clip rect growing on x",
+    "flick: last 15% of path curves up; draws in the final 3 frames",
+    "stepped variant: quantise the frame to twos for a cut-paper feel"
+   ]
+  },
+  "variations": [
+   "double underline",
+   "underline grows under the current spoken word",
+   "underline becomes a highlight box"
+  ],
+  "combines_with": [
+   "U-TXT-DIM-TO-INK-WORD-BUILD",
+   "U-TXT-MARKER-SWIPE",
+   "U-TXT-STRIKE-AND-CORRECT"
+  ],
+  "aliases": [
+   "kaloyfod#0",
+   "601h3qqp#0",
+   "z33cu9u7#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-TXT-HAND-DRAWN-ANNOTATION",
+  "name": "Hand-drawn loops, lassos and leader lines annotate the type",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 9,
+   "instances": 9
+  },
+  "sources": [
+   {
+    "code": "rhd46uao",
+    "t": [
+     0.9,
+     3.7
+    ],
+    "craft": 3,
+    "note": "a marker loop circles the headline and continues without lifting into an arrow at the evidence"
+   },
+   {
+    "code": "0v35faxz",
+    "t": [
+     0.6,
+     6.0
+    ],
+    "craft": 3,
+    "note": "scattered rotated words with a boiling hand-drawn ring around the key phrase (boil measured)"
+   },
+   {
+    "code": "67t1u700",
+    "t": [
+     0.97,
+     1.3
+    ],
+    "craft": 2,
+    "note": "a loose red ellipse draws around the emphasised words in one quick stroke, overshooting its start"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "2d-motion-graphics",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "stat-highlight",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "energetic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "underline-draw",
+   "word-by-word",
+   "blur-in",
+   "element-carry-over"
+  ],
+  "communicates": "Look here, and here is why; a human is pointing it out.",
+  "why_it_works": "A hand-drawn gesture adds personality and directs attention like a presenter's pen; leader lines create explicit cause and evidence links.",
+  "visual_elements": "Irregular marker strokes: ellipse, lasso, arrow, dashed curved leaders, connector lines to dots or notes.",
+  "layout": "Around or from the key phrase toward a target (object, note, next scene). Leave room for the tail.",
+  "sequence": [
+   "key text lands",
+   "stroke draws around it in one gesture, overshooting its start with a tail",
+   "optionally continues as a leader to a target or note",
+   "arrowhead or note pops at the end; optional line boil while holding"
+  ],
+  "timing": {
+   "duration_s": "circle 0.3-1.2; tail 0.6-0.9; total up to 2.8",
+   "pacing": "Lands just after the phrase is read."
+  },
+  "easing": "inOut.sine or C.land along the path; fast circles use out.quart.",
+  "motion_character": "Loose, human, slightly imperfect; boil every 2-4 frames on hold.",
+  "typography": "Pairs with clean type; strokes in a single accent colour (red, yellow).",
+  "camera_3d": null,
+  "audio": "Recommendation: marker squeak synced to the draw.",
+  "suitable_for": "Explainers, documentaries, evidence and comparison, tutorials.",
+  "unsuitable_for": "Luxury minimal pieces; text-heavy frames with no clear target.",
+  "complexity": 2,
+  "requirements": "Hand-drawn SVG paths (author or generate with noise).",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "Annotate",
+   "props": {
+    "path": "SVG d",
+    "at": "frame",
+    "dur": "frames",
+    "boil": "boolean",
+    "target": "{x,y}|null"
+   },
+   "build": [
+    "length = path.getTotalLength(); dashoffset = length*(1 - progress(frame, at, dur, C.land))",
+    "generate the loop with an ellipse plus noise1 radius wobble and an overshoot of ~20 deg past the start",
+    "boil: every 3 frames re-seed the wobble (seed = floor(frame/3))",
+    "leaders: draw dashed curves after the loop; pop arrowhead/note with springTo at the end"
+   ]
+  },
+  "variations": [
+   "lasso with a tail to a small note",
+   "connectors from drifting dots to the first and last letters",
+   "chalk line from a character to a typed label",
+   "double loop"
+  ],
+  "combines_with": [
+   "U-TXT-MARKER-SWIPE",
+   "U-TXT-STRIKE-AND-CORRECT",
+   "U-TXT-ACCENT-UNDERLINE-DRAW"
+  ],
+  "aliases": [
+   "67t1u700#0",
+   "c3p0e6zu#0",
+   "0v35faxz#0",
+   "rhd46uao#0",
+   "nrguar3w#0",
+   "aazzh7e3#1",
+   "dfjxop8d#0",
+   "ii361ntt#0",
+   "j8y5niy1#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-CONTAINER-FORMS-AROUND-WORD",
+  "name": "A ring, frame or badge forms around the word",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "lryqfc49",
+    "t": [
+     0.0,
+     1.4
+    ],
+    "craft": 3,
+    "note": "a heavy word whips in with blur and a thin circle strokes on around it like a node"
+   },
+   {
+    "code": "8aa18rx7",
+    "t": [
+     0.1,
+     2.0
+    ],
+    "craft": 2,
+    "note": "a glowing hand-drawn rounded rectangle draws and tightens from oversized to snug as the title types"
+   },
+   {
+    "code": "djxn43qg",
+    "t": [
+     0.0,
+     2.8
+    ],
+    "craft": 2,
+    "note": "a disc pops, a white disc grows from its centre to make a ring, a word pops in and swaps once"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "social-creator",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "title-card",
+   "process-steps",
+   "list-reveal",
+   "section-transition"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "techy-futuristic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "scale-burst",
+   "swap-replace",
+   "slide-in",
+   "typewriter"
+  ],
+  "communicates": "This word is a node, a badge, a status; it is now a thing.",
+  "why_it_works": "Enclosure groups the word into one unit; drawing it on gives a beat of motion that confirms the word's importance.",
+  "visual_elements": "Word plus a stroke ring, rounded rectangle, or filled disc badge.",
+  "layout": "Centred hero word, or nodes along a path. Frames need ~15-25% padding.",
+  "sequence": [
+   "word arrives (whip, pop or type)",
+   "container draws or pops around it (or tightens from oversized)",
+   "optional word swap inside",
+   "exit: badge scales to a point or flips away"
+  ],
+  "timing": {
+   "duration_s": "draw 0.4-0.7; badge swaps ~0.3-0.4; collapse ~0.5-0.8",
+   "pacing": "Short title beats or node builds."
+  },
+  "easing": "Draw: C.land. Pops: spring damping 0.6. Collapse: C.leave.",
+  "motion_character": "Neat, graphic, slight overshoot on pops.",
+  "typography": "Bold short words or numbers.",
+  "camera_3d": null,
+  "audio": "Recommendation: pop on the badge, soft swish on the stroke.",
+  "suitable_for": "Labels, status badges, node graphs, 'new' tags, numbers.",
+  "unsuitable_for": "Long phrases.",
+  "complexity": 2,
+  "requirements": "None.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "Enclose",
+   "props": {
+    "text": "string",
+    "shape": "'ring'|'rect'|'disc'",
+    "at": "frame",
+    "pad": "px"
+   },
+   "build": [
+    "ring/rect: SVG stroke with dashoffset draw over 12-20 frames on C.land",
+    "tighten: rect size = mix(1.4, 1, p) * textBox + pad",
+    "disc ring: outer disc springTo scale; inner disc in bg colour scales 0>0.8 from centre 4 frames later",
+    "swap: inner word crossfade; exit scale to 0 on C.leave"
+   ]
+  },
+  "variations": [
+   "disc replaced by the next disc growing from its centre",
+   "outline box draws while the background blurs",
+   "speech-bubble shape",
+   "nodes connected by a cable"
+  ],
+  "combines_with": [
+   "U-TXT-FRAME-PARTS-REVEAL",
+   "U-TXT-HAND-DRAWN-ANNOTATION",
+   "U-TXT-STEM-SLOT-SWAP"
+  ],
+  "aliases": [
+   "lryqfc49#1",
+   "8aa18rx7#0",
+   "apj5xzs2#1",
+   "767sgv4n#1",
+   "itydz665#0",
+   "djxn43qg#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-HIGHLIGHT-INVERTS-TEXT",
+  "name": "A solid box wipes behind the text and inverts its colour at the edge",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "1f84ss4y",
+    "t": [
+     2.5,
+     3.2
+    ],
+    "craft": 3,
+    "note": "full-height box wipes behind a line; letters flip white to dark exactly at the wipe edge"
+   },
+   {
+    "code": "5n8nkyzh",
+    "t": [
+     0.6,
+     2.1
+    ],
+    "craft": 3,
+    "note": "after a grey-to-black build, a dark box grows behind the key phrase, flipping it to white"
+   },
+   {
+    "code": "mz2ahdlj",
+    "t": [
+     2.0,
+     5.5
+    ],
+    "craft": 2,
+    "note": "bold italic payoff line set white on an accent box that wipes open from the left"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "business-finance"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "social-post",
+   "feature-showcase"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean",
+   "dramatic-cinematic",
+   "energetic"
+  ],
+  "tags": [
+   "highlight-box",
+   "reveal-by-shape-wipe",
+   "word-by-word",
+   "kinetic-stack"
+  ],
+  "communicates": "This is the payoff; selected, emphasised, final.",
+  "why_it_works": "The inversion at the wipe edge makes the box feel like a physical selection and keeps contrast perfect throughout.",
+  "visual_elements": "Text line plus a full-height solid box; two copies of the text in opposite colours clipped at the box edge.",
+  "layout": "Key phrase or second tier of a two-line lockup. Both aspects.",
+  "sequence": [
+   "text is visible in its normal colour",
+   "box wipes from the left behind it",
+   "text under the box switches to the inverse colour exactly at the edge",
+   "hold; optional wipe-off to swap"
+  ],
+  "timing": {
+   "duration_s": "0.4-0.7",
+   "pacing": "Lands after the line is read."
+  },
+  "easing": "C.reveal or inOut.cubic for the wipe.",
+  "motion_character": "Crisp, graphic, no overshoot.",
+  "typography": "Bold or bold italic; tight box padding (0.1-0.2 em).",
+  "camera_3d": null,
+  "audio": "Recommendation: quick swipe.",
+  "suitable_for": "Payoff lines, key terms, CTAs, editorial explainers.",
+  "unsuitable_for": "Multi-line paragraphs.",
+  "complexity": 2,
+  "requirements": "None.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "InvertWipe",
+   "props": {
+    "text": "string",
+    "at": "frame",
+    "boxColour": "colour",
+    "invColour": "colour"
+   },
+   "build": [
+    "render text normally; overlay box + inverse-coloured text, both clipped with clip-path inset(0 calc((1-p)*100%) 0 0)",
+    "p = progress(frame, at, 14, C.reveal)",
+    "wipe-off: animate the left inset instead to clear the box",
+    "TextFx.Wipe can supply the clip timing"
+   ]
+  },
+  "variations": [
+   "box from the right",
+   "box wipes off to reveal new text",
+   "box overshoots then settles"
+  ],
+  "combines_with": [
+   "U-TXT-DIM-TO-INK-WORD-BUILD",
+   "U-TXT-MARKER-SWIPE",
+   "U-TXT-SETUP-PAYOFF-SCALE"
+  ],
+  "aliases": [
+   "1f84ss4y#1",
+   "5n8nkyzh#0",
+   "mz2ahdlj#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-MARK-GROWS-WITH-TYPING",
+  "name": "A highlight or underline grows in step with the typing",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "c159utsp",
+    "t": [
+     5.0,
+     5.6
+    ],
+    "craft": 3,
+    "note": "a marker bar extends a few characters ahead of the text and the letters type into it (measured)"
+   },
+   {
+    "code": "s73o4gxc",
+    "t": [
+     0.1,
+     1.9
+    ],
+    "craft": 3,
+    "note": "important words get yellow boxes that extend letter by letter as they type"
+   },
+   {
+    "code": "jbdsqmfe",
+    "t": [
+     0.2,
+     2.1
+    ],
+    "craft": 2,
+    "note": "editor-style selection box with corner handles widens as each word types inside"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "abstract-experimental",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "announcement",
+   "stat-highlight"
+  ],
+  "tones": [
+   "bold-loud",
+   "minimal-editorial",
+   "retro-nostalgic",
+   "urgent"
+  ],
+  "tags": [
+   "typewriter",
+   "highlight-box",
+   "underline-draw",
+   "word-by-word"
+  ],
+  "communicates": "This is being written and marked as important at the same time.",
+  "why_it_works": "Linking the mark's length to the text means the emphasis never runs ahead of the reading, and the pairing makes typing feel more physical.",
+  "visual_elements": "Typed text plus a box, brush stroke, wavy underline or selection frame whose width tracks the typed extent.",
+  "layout": "Left-aligned lines; mark sits behind or under the text.",
+  "sequence": [
+   "typing starts",
+   "the mark's right edge follows the last character (or leads it by a few characters)",
+   "line finishes, mark finishes",
+   "next line starts its own mark"
+  ],
+  "timing": {
+   "duration_s": "~0.6-1.8 per line; 20-35 chars/s",
+   "pacing": "Linear with the typing."
+  },
+  "easing": "Mark width follows typed width; smooth it with a 2-frame lag (drag()).",
+  "motion_character": "Continuous, coupled, mechanical.",
+  "typography": "Bold caps or mono; brush style for grungy looks.",
+  "camera_3d": null,
+  "audio": "Recommendation: key ticks plus a continuous marker hiss.",
+  "suitable_for": "Titles typed on, key-term emphasis, editor/tool demos, captions.",
+  "unsuitable_for": "Centred lines (the edge drifts as the line re-centres).",
+  "complexity": 2,
+  "requirements": "Character advance widths (monospace or measured).",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TypedMark",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "cps": "number",
+    "lead": "chars",
+    "markStyle": "'box'|'brush'|'wavy'|'select'"
+   },
+   "build": [
+    "n = visible chars; typedW = width(text.slice(0, n + lead))",
+    "markW = drag-smoothed typedW; render mark behind the text with width markW",
+    "brush: rough-edged SVG with clip width markW; wavy: sin path clipped to markW",
+    "select: rect stroke with 4 handle squares at its corners"
+   ]
+  },
+  "variations": [
+   "bar wipes after the text",
+   "film jitter and dust over a red brush",
+   "cursor drags a handle to resize"
+  ],
+  "combines_with": [
+   "U-TXT-HUMAN-TYPEWRITER",
+   "U-TXT-MARKER-SWIPE",
+   "U-TXT-TYPING-EDGE-TRAIL"
+  ],
+  "aliases": [
+   "65m6hzb9#0",
+   "c159utsp#0",
+   "jbdsqmfe#0",
+   "s73o4gxc#1",
+   "4kxqfgrg#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-TYPING-EDGE-TRAIL",
+  "name": "The newest typed characters carry a transient state, then settle",
+  "family": "TXT",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "mchc85kr",
+    "t": [
+     3.0,
+     5.5
+    ],
+    "craft": 3,
+    "note": "the last ~8-10 characters ride a small rising arc in a lighter accent, then drop onto the baseline (strip measured)"
+   },
+   {
+    "code": "wp75q110",
+    "t": [
+     0.67,
+     4.4
+    ],
+    "craft": 2,
+    "note": "each new letter arrives in accent colour and fades to white as later letters land"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "tech-ai-explainer",
+   "ui-ux-walkthrough",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "app-demo",
+   "feature-showcase",
+   "hook-opener",
+   "title-card"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "letter-stagger",
+   "text-on-path",
+   "typewriter",
+   "light-sweep"
+  ],
+  "communicates": "Live generation: the text is streaming in right now.",
+  "why_it_works": "A moving colour or arc at the typing edge makes the cursor position visible without a cursor and feels fluid instead of mechanical.",
+  "visual_elements": "Typed line where the last N characters differ in colour, lift or blur.",
+  "layout": "Prompt bars, chat UIs, single lines. Left-anchored.",
+  "sequence": [
+   "characters arrive at a steady fast rate",
+   "each arrives lifted on an arc and/or tinted accent",
+   "over ~0.25 s it settles to the baseline and base colour",
+   "a gradient sweep may run across the finished line"
+  ],
+  "timing": {
+   "duration_s": "~0.08 per letter or up to 35 chars/s; settle ~0.25 per char",
+   "pacing": "Continuous while typing."
+  },
+  "easing": "Per-character settle on LIB['out.cubic'].",
+  "motion_character": "Fluid wave riding the edge.",
+  "typography": "UI sans for prompts; accent colour from the brand.",
+  "camera_3d": null,
+  "audio": "Recommendation: soft streaming texture rather than key clicks.",
+  "suitable_for": "AI products, prompt inputs, chat, generative tools.",
+  "unsuitable_for": "Retro typewriter looks.",
+  "complexity": 2,
+  "requirements": "Per-character spans.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "EdgeTrail",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "cps": "number",
+    "settleFrames": "number",
+    "lift": "px"
+   },
+   "build": [
+    "t_i = start + i*fps/cps; age = frame - t_i; hidden if age < 0",
+    "q = progress(frame, t_i, settleFrames, LIB['out.cubic'])",
+    "y = -lift * sin(PI * (1 - q)) (arc) ; colour = mix(accent, base, q)",
+    "finish: gradient mask sweep across the line over 1 s"
+   ]
+  },
+  "variations": [
+   "trail as a wave below the baseline",
+   "trail with blur",
+   "multi-stop brand gradient",
+   "wave reverses on exit"
+  ],
+  "combines_with": [
+   "U-TXT-HUMAN-TYPEWRITER",
+   "U-TXT-MARK-GROWS-WITH-TYPING",
+   "U-TXT-SLOT-REWRITE"
+  ],
+  "aliases": [
+   "mchc85kr#0",
+   "wp75q110#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-ORBIT-LABELS",
+  "name": "Labels travel on orbital or radial paths around a hub",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "phf7yt5z",
+    "t": [
+     3.5,
+     4.37
+    ],
+    "craft": 4,
+    "note": "each label enters rotated below an object, swings along a circle to upright, then leaves along the same circle (measured)"
+   },
+   {
+    "code": "6ovpww92",
+    "t": [
+     1.6,
+     6.4
+    ],
+    "craft": 3,
+    "note": "half-visible dial on the frame edge rotates in quarter steps; labels ride the spokes into a reading slot (measured)"
+   },
+   {
+    "code": "vcjy494o",
+    "t": [
+     4.1,
+     5.1
+    ],
+    "craft": 3,
+    "note": "a keyword pill squashes, rings pop out and small tags fly to fixed spots around it"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "3d-motion-product-viz",
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "logo-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "playful",
+   "techy-futuristic",
+   "premium-luxury",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "text-on-path",
+   "scale-burst",
+   "stagger-cascade"
+  ],
+  "communicates": "These ideas all belong to one centre; the product is the hub of features.",
+  "why_it_works": "A shared circular path gives labels a consistent, predictable motion and ties them visually to the central object.",
+  "visual_elements": "Central object or keyword; labels with rotation matching their position on the circle; optional rings.",
+  "layout": "Portrait: hub on the bottom or side edge with half the dial visible. Landscape: hub centred, labels around.",
+  "sequence": [
+   "hub established",
+   "label enters along the arc, rotating with its tangent",
+   "reaches the reading position (upright) and rests",
+   "continues along the arc to exit as the next arrives"
+  ],
+  "timing": {
+   "duration_s": "in ~0.2-0.8; rest 0.6-1.2",
+   "pacing": "One label per narration beat."
+  },
+  "easing": "Turns: inOut.cubic; entries C.land; exits C.leave (measured short ease-in out).",
+  "motion_character": "Smooth, rotational, mechanical precision.",
+  "typography": "Short labels in clean sans; upright only in the reading slot.",
+  "camera_3d": "Optional: tilted 3D ring for depth.",
+  "audio": "Recommendation: soft whoosh per label; ratchet ticks for dial steps.",
+  "suitable_for": "Feature tours, workflows (pick / edit / preview / render), product hubs.",
+  "unsuitable_for": "Long labels; content without a central object.",
+  "complexity": 3,
+  "requirements": "Hub object; label list.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "OrbitLabels",
+   "props": {
+    "labels": "string[]",
+    "at": "frame[]",
+    "radius": "px",
+    "centre": "{x,y}",
+    "restAngle": "deg"
+   },
+   "build": [
+    "angle_i(frame) = restAngle + mix(-90, 0, progress(frame, at[i], 8, C.land)) + mix(0, 90, progress(frame, at[i+1], 6, C.leave))",
+    "position = centre + radius*(cos, sin); rotate label by angle - restAngle so it is upright at rest",
+    "dial: rotate a parent group by quarter steps; labels are children on spokes",
+    "burst variant: tags fly from the hub to fixed polar positions with spring damping 0.65"
+   ]
+  },
+  "variations": [
+   "tilted 3D ring",
+   "compass, gear or wheel as the hub",
+   "tags orbit slowly after landing",
+   "tags collapse back on exit"
+  ],
+  "combines_with": [
+   "U-TXT-PHYSICAL-PROP-AGENCY",
+   "U-TXT-OBJECT-WRITES-TEXT",
+   "U-TXT-CONTAINER-FORMS-AROUND-WORD"
+  ],
+  "aliases": [
+   "phf7yt5z#1",
+   "6ovpww92#0",
+   "vcjy494o#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-TXT-OPTICAL-SETTLE",
+  "name": "Text arrives through an optical defect that resolves",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "ofwwug96",
+    "t": [
+     2.53,
+     3.2
+    ],
+    "craft": 4,
+    "note": "word inside a ring seen as if through thick glass, stretched and tinted; distortion relaxes as the ring widens (measured, craft 4)"
+   },
+   {
+    "code": "k6ji94ld",
+    "t": [
+     0.5,
+     3.5
+    ],
+    "craft": 2,
+    "note": "text pulses in scale and blur, almost sharp then blurry, until it locks fully sharp"
+   },
+   {
+    "code": "5x45c4u0",
+    "t": [
+     1.0,
+     1.6
+    ],
+    "craft": 3,
+    "note": "title appears as scratchy noise fragments that fill in to solid letters"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "logo-brand-ident",
+   "abstract-experimental"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "premium-luxury",
+   "techy-futuristic",
+   "calm"
+  ],
+  "tags": [
+   "blur-in"
+  ],
+  "communicates": "Clarity arriving; focus found.",
+  "why_it_works": "The viewer's eye tries to resolve the image along with the effect, so the final sharp frame feels like their own moment of focus.",
+  "visual_elements": "One word or title; distortion layer (refraction warp, blur, noise mask, chromatic split).",
+  "layout": "Centred, often inside a ring or lens shape.",
+  "sequence": [
+   "text appears distorted (warped, blurred, noisy)",
+   "distortion relaxes (or hunts in pulses)",
+   "locks sharp",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.6-0.65 for a single settle; hunt up to ~3",
+   "pacing": "Title moment."
+  },
+  "easing": "out.expo or C.reveal for the relax; hunts on beats.",
+  "motion_character": "Optical, liquid, calm resolve.",
+  "typography": "Light-to-regular grotesque for elegance; bold for noise variants.",
+  "camera_3d": "Lens refraction implies depth; can be faked with SVG feDisplacementMap.",
+  "audio": "Recommendation: soft glassy shimmer resolving to a clean tone.",
+  "suitable_for": "Premium idents, system names, title cards, tech.",
+  "unsuitable_for": "Quick social hooks.",
+  "complexity": 3,
+  "requirements": "SVG filters (displacement, turbulence) or a shader.",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "OpticalSettle",
+   "props": {
+    "text": "string",
+    "at": "frame",
+    "mode": "'lens'|'hunt'|'noise'"
+   },
+   "build": [
+    "lens: feDisplacementMap with a radial map, scale = mix(60, 0, progress(frame, at, 20, LIB['out.expo'])); chromatic: 3 offset colour copies converging",
+    "hunt: blur = |sin(beat phase)| * mix(12, 0, progress over 3 s); lock to 0 at the end",
+    "noise: feTurbulence threshold mask; threshold moves from 1 to 0 over 18 frames",
+    "keep the text layer static; only the filter animates"
+   ]
+  },
+  "variations": [
+   "distortion follows a passing glass disc",
+   "each pulse sharper than the last",
+   "dissolve out the same way"
+  ],
+  "combines_with": [
+   "U-TXT-CONTAINER-FORMS-AROUND-WORD",
+   "U-TXT-TRACKING-COLLAPSE",
+   "U-TXT-LIGHT-IGNITION"
+  ],
+  "aliases": [
+   "ofwwug96#0",
+   "k6ji94ld#0",
+   "5x45c4u0#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-TXT-TEXT-CARD-INTERCUT",
+  "name": "Short phrases on full-bleed colour cards cut between image beats",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "wwbgen31",
+    "t": [
+     5.0,
+     12.0
+    ],
+    "craft": 4,
+    "note": "short phrases alone on blue or white cards cut between collage beats, ~0.8-1.2 s per card (measured cuts)"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "announcement",
+   "social-post"
+  ],
+  "tones": [
+   "bold-loud",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "kinetic-stack",
+   "hard-cut"
+  ],
+  "communicates": "Rhythm and clarity: one idea per beat, image then word.",
+  "why_it_works": "Alternating text and image keeps both readable and gives the edit a strong pulse; colour cards reset the eye between busy collage frames.",
+  "visual_elements": "Full-bleed flat colour cards (two alternating colours) with one short phrase; image or collage shots between.",
+  "layout": "Phrase centred on the card; both aspects.",
+  "sequence": [
+   "image beat",
+   "hard cut to colour card with a phrase",
+   "hard cut to next image beat",
+   "alternate card colour each time"
+  ],
+  "timing": {
+   "duration_s": "0.8-1.2 per card",
+   "pacing": "Cut on beats; total sequence 5-10 s."
+  },
+  "easing": "Hard cuts; optional slight scale-up of the words during the card (1.0 to 1.04 linear).",
+  "motion_character": "Editorial, rhythmic, clean.",
+  "typography": "Large clean sans, 1-3 words.",
+  "camera_3d": null,
+  "audio": "Recommendation: cuts on the beat grid.",
+  "suitable_for": "Brand sizzles, social promos, manifesto edits.",
+  "unsuitable_for": "Narration-heavy explainers.",
+  "complexity": 1,
+  "requirements": "Image beats; beat map.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CardIntercut",
+   "props": {
+    "beats": "frame[]",
+    "items": "({type:'card', text, colour}|{type:'image', src})[]"
+   },
+   "build": [
+    "Sequence per item from consecutive beats; no transitions",
+    "cards alternate between two theme colours",
+    "card text scale = mix(1, 1.04, progress(frame, beatStart, beatLen))"
+   ]
+  },
+  "variations": [
+   "card words scale up between cuts",
+   "colour alternates per beat",
+   "phrase continues across cards"
+  ],
+  "combines_with": [
+   "U-TXT-BEAT-WORD-FLASH",
+   "U-TXT-TYPEFACE-STROBE",
+   "U-TXT-OVERSCALE-SLAM"
+  ],
+  "aliases": [
+   "wwbgen31#1"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-TXT-ELASTIC-LETTERS",
+  "name": "Rubbery letters bounce, wobble and squash into place",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "a87ytzdz",
+    "t": [
+     1.9,
+     3.3
+    ],
+    "craft": 3,
+    "note": "list line letters hop up into place one after another, leading number in accent colour"
+   },
+   {
+    "code": "73f4t586",
+    "t": [
+     0.0,
+     3.8
+    ],
+    "craft": 2,
+    "note": "headline swoops in on an arc and keeps a gentle out-of-phase wobble per letter"
+   },
+   {
+    "code": "y0zb3py1",
+    "t": [
+     0.1,
+     2.4
+    ],
+    "craft": 2,
+    "note": "words pop in alternating zones, warped and oversized, then wobble back to clean shape"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "announcement",
+   "list-reveal",
+   "title-card"
+  ],
+  "tones": [
+   "playful",
+   "bold-loud",
+   "techy-futuristic",
+   "calm"
+  ],
+  "tags": [
+   "elastic-bounce",
+   "stretch-squash",
+   "stagger-cascade",
+   "continuous-loop",
+   "squash-stretch"
+  ],
+  "communicates": "Fun, friendly, bouncy energy.",
+  "why_it_works": "Squash, stretch and overshoot give type the physics of a soft object, which reads as playful and alive.",
+  "visual_elements": "Bold rounded type; per-letter or per-word transforms with squash/stretch and overshoot.",
+  "layout": "Headlines above a presenter or centred; list lines left aligned.",
+  "sequence": [
+   "letter/word enters (drop, hop or warp) with overshoot",
+   "squash on landing, stretch on rebound",
+   "settles, or keeps a small idle wobble",
+   "next unit follows on a short stagger"
+  ],
+  "timing": {
+   "duration_s": "0.3-0.5 per unit; 0.03 per letter stagger",
+   "pacing": "Beat or word-timed."
+  },
+  "easing": "withBounce(C.land, 0.5) or spring damping 0.45-0.6; idle wobble via wiggle at 1-2 Hz.",
+  "motion_character": "Bouncy, overlapping, squash and stretch.",
+  "typography": "Heavy rounded sans or chunky display.",
+  "camera_3d": null,
+  "audio": "Recommendation: boing or bubble pops per word; wobble can follow audio level.",
+  "suitable_for": "Kids, creator content, playful brands, social hooks.",
+  "unsuitable_for": "Serious, premium or corporate tone.",
+  "complexity": 2,
+  "requirements": "Per-letter spans.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ElasticLetters",
+   "props": {
+    "text": "string",
+    "start": "frame",
+    "stagger": "frames",
+    "idle": "boolean"
+   },
+   "build": [
+    "per letter: y = springTo(frame, start + i*stagger, 40, 0, {response: 0.35, damping: 0.5})",
+    "squash: scaleY = 1 - 0.25*velocitySign, scaleX = 1/scaleY around landing",
+    "idle: rotate/scale from wiggle(frame, {r: 3, s: 0.03}, {seed: i})",
+    "warp-pop variant: start scale 1.4 with skew, spring back to identity"
+   ]
+  },
+  "variations": [
+   "letters drop from above",
+   "wobble amplitude driven by audio level",
+   "final word larger as payoff",
+   "wobbly headline bookends whip-panned sublines"
+  ],
+  "combines_with": [
+   "U-TXT-ESCALATING-BUILD",
+   "U-TXT-OVERSCALE-SLAM",
+   "U-TXT-LETTER-DISPERSE-EXIT"
+  ],
+  "aliases": [
+   "73f4t586#0",
+   "y0zb3py1#0",
+   "q2ka2gn3#0",
+   "a87ytzdz#0",
+   "7pzv45pt#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-MARKER-SWIPE",
+  "name": "Highlighter swipe behind a word or line",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "43bvd32w",
+    "t": [
+     0.1,
+     1.0
+    ],
+    "craft": 2,
+    "note": "thick bar over the lower half of the letters grows from the left behind a phrase"
+   },
+   {
+    "code": "aezdroie",
+    "t": [
+     0.6,
+     5.0
+    ],
+    "craft": 2,
+    "note": "yellow highlighter on an archival print line while the page jitters on fours (measured)"
+   },
+   {
+    "code": "gj27sj1h",
+    "t": [
+     5.7,
+     7.3
+    ],
+    "craft": 3,
+    "note": "a strip of yellow tape wipes on at a slight angle, then the label fades onto it"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer",
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "title-card",
+   "chart-story",
+   "hook-opener"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "retro-nostalgic",
+   "warm-friendly",
+   "urgent"
+  ],
+  "tags": [
+   "highlight-box",
+   "mask-reveal",
+   "word-by-word",
+   "reveal-by-shape-wipe"
+  ],
+  "communicates": "Highlighted: the part you would underline in a book.",
+  "why_it_works": "It borrows a familiar study gesture, so emphasis reads instantly and keeps the original text intact.",
+  "visual_elements": "Rough-edged or flat colour band behind text (full or half height); optional tape or paper texture.",
+  "layout": "Behind the key word or line; slight angle for tape. Both aspects.",
+  "sequence": [
+   "text is visible (or fading in)",
+   "band wipes left to right behind it",
+   "optional jitter or grain while holding"
+  ],
+  "timing": {
+   "duration_s": "0.5-1.0",
+   "pacing": "Right after the phrase is read."
+  },
+  "easing": "C.reveal or out.cubic for the wipe.",
+  "motion_character": "Quick, tactile.",
+  "typography": "Pairs with bold sans or print serifs; half-height band for a marker look.",
+  "camera_3d": null,
+  "audio": "Recommendation: marker squeak or tape rip.",
+  "suitable_for": "Editorial, documentary, education, social explainers.",
+  "unsuitable_for": "Dark luxury aesthetics.",
+  "complexity": 1,
+  "requirements": "Optional rough-edge brush texture.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "MarkerSwipe",
+   "props": {
+    "targetBox": "{x,y,w,h}",
+    "at": "frame",
+    "height": "'full'|'half'",
+    "angleDeg": "number"
+   },
+   "build": [
+    "band div behind the text with scaleX(progress(frame, at, 14, C.reveal)), transform-origin left",
+    "rough edges: SVG mask with turbulence or a brush PNG",
+    "half height: band covers the lower 45-55% of the cap height",
+    "stepped jitter: page translate rand(floor(frame/4)) * 2px"
+   ]
+  },
+  "variations": [
+   "bar grows from the centre",
+   "bar skewed",
+   "label-maker or torn paper strip",
+   "highlight then zoom onto the phrase"
+  ],
+  "combines_with": [
+   "U-TXT-HIGHLIGHT-INVERTS-TEXT",
+   "U-TXT-HAND-DRAWN-ANNOTATION",
+   "U-TXT-MARK-GROWS-WITH-TYPING"
+  ],
+  "aliases": [
+   "1alqpt38#1",
+   "1gmd47dq#1",
+   "43bvd32w#0",
+   "5uqd3bl0#0",
+   "aezdroie#0",
+   "gj27sj1h#1"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-PROBE-PASS",
+  "name": "A moving probe (lens, light, window) changes only the letters it passes",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "8g6dkobl",
+    "t": [
+     0.2,
+     4.9
+    ],
+    "craft": 3,
+    "note": "a magnifier slides along pixelated text and only the words inside the lens are sharp"
+   },
+   {
+    "code": "w7y3q6hh",
+    "t": [
+     0.6,
+     4.27
+    ],
+    "craft": 3,
+    "note": "a glowing ball circles a word; each letter's brightness follows its distance from the ball"
+   },
+   {
+    "code": "no0h6ssm",
+    "t": [
+     0.4,
+     6.6
+    ],
+    "craft": 2,
+    "note": "lens glides along a line; letters inside are ~2x larger with slight colour fringing"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "history-documentary",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "stat-highlight",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "dramatic-cinematic",
+   "calm",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "mask-reveal",
+   "hand-gesture-prop",
+   "orbit-rotation",
+   "light-sweep",
+   "word-by-word"
+  ],
+  "communicates": "Inspect, discover, read closely; the product is the thing that reveals.",
+  "why_it_works": "The viewer follows the probe and reads at its pace; the localised change makes the probe feel like a real optical or light source.",
+  "visual_elements": "Text line, a probe (lens, orb, band, circular windows), a local effect (magnify, unblur, brighten, tint).",
+  "layout": "Single line across the frame; probe path along the baseline or orbiting.",
+  "sequence": [
+   "text in a base state (pixelated, plain, dim)",
+   "probe enters and travels",
+   "letters within the probe's radius change (sharp, larger, bright, coloured)",
+   "probe exits; optionally the whole line resolves"
+  ],
+  "timing": {
+   "duration_s": "0.6-1.2 per pass or ~0.6 per word; orbit ~3",
+   "pacing": "Reads at narration pace."
+  },
+  "easing": "Probe travel inOut.sine; per-letter falloff smoothstep on distance.",
+  "motion_character": "Smooth, investigative.",
+  "typography": "Bold sans; magnified copy uses the same face.",
+  "camera_3d": null,
+  "audio": "Recommendation: glassy swoosh following the probe.",
+  "suitable_for": "Search, inspection, AI analysis, privacy, 'hidden detail' reveals.",
+  "unsuitable_for": "Long text; fast cuts.",
+  "complexity": 3,
+  "requirements": "Two text renders (base and affected) or per-letter spans.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ProbePass",
+   "props": {
+    "text": "string",
+    "path": "(frame)=>{x,y}",
+    "radius": "px",
+    "effect": "'magnify'|'sharpen'|'brighten'|'tint'"
+   },
+   "build": [
+    "base layer: text in base state",
+    "affected layer: same text with the effect, clipped by circle(radius at probe position)",
+    "magnify: affected layer scaled 2x about the probe centre before clipping",
+    "brighten/tint: per letter k = smoothstep(radius, 0, dist(letter, probe)); colour = mix(base, lit, k)"
+   ]
+  },
+  "variations": [
+   "lens stops on one keyword and holds",
+   "two circular windows slide together to show the full phrase",
+   "colour band sweeps through letters",
+   "multiple coloured lights"
+  ],
+  "combines_with": [
+   "U-TXT-PLACEHOLDER-RESOLVE",
+   "U-TXT-OBJECT-WRITES-TEXT",
+   "U-TXT-LIGHT-IGNITION"
+  ],
+  "aliases": [
+   "8g6dkobl#0",
+   "no0h6ssm#0",
+   "nwb6m5m8#0",
+   "w7y3q6hh#0",
+   "onsoqoze#0",
+   "cvk8t1cs#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-OBJECT-WRITES-TEXT",
+  "name": "A travelling object reveals the text in its wake",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "03dpkfn5",
+    "t": [
+     0.5,
+     2.2
+    ],
+    "craft": 3,
+    "note": "a vehicle travels along the line and the copy is revealed only behind it, constant speed (measured)"
+   },
+   {
+    "code": "etrm2tgt",
+    "t": [
+     0.8,
+     4.0
+    ],
+    "craft": 3,
+    "note": "an illustrated hand's pen tip unmasks script text, then withdraws"
+   },
+   {
+    "code": "05gpiytn",
+    "t": [
+     0.3,
+     4.6
+    ],
+    "craft": 3,
+    "note": "a round mark rolls with correct rotation and lays down text behind its trailing edge"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "logo-brand-ident",
+   "product-ad"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "retro-nostalgic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "mask-reveal",
+   "orbit-rotation",
+   "light-sweep",
+   "hand-gesture-prop",
+   "path-draw-stroke"
+  ],
+  "communicates": "The product or brand authors the message.",
+  "why_it_works": "The mask edge is locked to the object, so reveal speed equals object speed and reads as cause and effect.",
+  "visual_elements": "A cut-out object (vehicle, ball, orb, pen hand) and text aligned to its path.",
+  "layout": "Text along the object's path: horizontal in landscape, can run vertical in portrait. Circular path variant writes a ring.",
+  "sequence": [
+   "object enters at one end of the line",
+   "travels along it; text mask edge follows its trailing edge",
+   "object stops or exits; full line visible",
+   "optional second line on a second pass"
+  ],
+  "timing": {
+   "duration_s": "1.0-1.7 per line",
+   "pacing": "Constant speed for vehicles; ease-out to stop for rolling marks."
+  },
+  "easing": "Linear (measured constant speed) for passes; C.land to stop for rolling; exit on C.leave.",
+  "motion_character": "Physical and causal; rolling objects rotate by distance / radius.",
+  "typography": "Bold sans for roads/vehicles; script for pen writing.",
+  "camera_3d": null,
+  "audio": "Recommendation: object sound (engine, roll, pen scratch) panned with its position.",
+  "suitable_for": "Automotive, delivery, travel, sport, signatures, idents with a tagline.",
+  "unsuitable_for": "Long headlines; objects that do not travel naturally.",
+  "complexity": 2,
+  "requirements": "Cut-out object with alpha; text aligned to its path.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "WakeReveal",
+   "props": {
+    "text": "string",
+    "object": "asset",
+    "from": "{x,y}",
+    "to": "{x,y}",
+    "start": "frame",
+    "dur": "frames"
+   },
+   "build": [
+    "objX = mix(from.x, to.x, progress(frame, start, dur, C.linear))",
+    "text clip-path inset to objX minus the object's trailing offset",
+    "rolling: rotation = (objX - from.x) / radius in radians",
+    "circular: character i visible when the leader angle passes its angle on the ring"
+   ]
+  },
+  "variations": [
+   "object leaves a coloured trail that becomes a highlight bar",
+   "orb becomes the dot of an i",
+   "ball rolls back to erase",
+   "chalk hand on a board"
+  ],
+  "combines_with": [
+   "U-TXT-PROBE-PASS",
+   "U-TXT-PHYSICAL-PROP-AGENCY",
+   "U-TXT-ORBIT-LABELS"
+  ],
+  "aliases": [
+   "03dpkfn5#0",
+   "05gpiytn#0",
+   "e400qz9z#0",
+   "etrm2tgt#0",
+   "ixc4fvfk#0"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-PHYSICAL-PROP-AGENCY",
+  "name": "A physical prop delivers, tears or unfurls to present the text",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "d5fwq84h",
+    "t": [
+     2.8,
+     3.5
+    ],
+    "craft": 3,
+    "note": "a pinned photo rips across its middle and the lower half drops, exposing the title"
+   },
+   {
+    "code": "xvve7qqh",
+    "t": [
+     0.3,
+     2.4
+    ],
+    "craft": 3,
+    "note": "a looping walking figure and its caption grow together from distance as one unit"
+   },
+   {
+    "code": "4vcz2z5a",
+    "t": [
+     0.4,
+     5.4
+    ],
+    "craft": 2,
+    "note": "a tethered leader tugs a word in from off-frame in short pulls, then snaps the tether and exits"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "history-documentary",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "list-reveal",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "bold-loud",
+   "retro-nostalgic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "physics-drop",
+   "slide-in",
+   "follow-through-overlap",
+   "kinetic-stack",
+   "particle-burst"
+  ],
+  "communicates": "The message is part of the world, not an overlay.",
+  "why_it_works": "Giving the text a physical cause (pulled, carried, uncovered) makes its arrival believable and memorable.",
+  "visual_elements": "A prop (tether, carrier shape, container, paper, banner) and the text it handles.",
+  "layout": "Depends on prop; leave room for the carrier's path in and out.",
+  "sequence": [
+   "prop enters or is established",
+   "prop acts: tugs, carries, flings, tears or unrolls",
+   "text is left in position (or flung and caught)",
+   "prop exits; text may later shatter or settle"
+  ],
+  "timing": {
+   "duration_s": "0.5-2.0",
+   "pacing": "Tugs ~0.5 each; tear fall ~0.5 ease-in; unfurl ~1.1."
+  },
+  "easing": "Tugs: anticipate() wind then C.land; falls: in.cubic; flings: arc() ballistic.",
+  "motion_character": "Weighty, physical, with follow-through.",
+  "typography": "Bold type that can read as an object.",
+  "camera_3d": "Light depth via shadows; tears and unfurls benefit from 2.5D shading.",
+  "audio": "Recommendation: rope creak, paper rip, unfurl swish.",
+  "suitable_for": "Playful explainers, collage and scrapbook styles, social promos.",
+  "unsuitable_for": "Minimal UI pieces.",
+  "complexity": 3,
+  "requirements": "Prop artwork; tear edge texture.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PropDelivers",
+   "props": {
+    "text": "string",
+    "prop": "'tether'|'carrier'|'fling'|'tear'|'unfurl'",
+    "start": "frame"
+   },
+   "build": [
+    "tether: word x = sum of tug steps, each anticipate(frame, t_k, x_k, x_k+1, {amount: 0.1})",
+    "tear: two clipped copies of the photo split along a jagged path; lower half y += g*t^2, rotate slightly",
+    "fling: arc() from container to apex and back with rotation",
+    "unfurl: banner scaleX from 0 with a roll cylinder at its edge; text pops on with spring 0.6"
+   ]
+  },
+  "variations": [
+   "carrier rolls away and the lines shatter",
+   "container flings words up and catches them",
+   "banner unrolls over an icon",
+   "burn instead of tear"
+  ],
+  "combines_with": [
+   "U-TXT-OBJECT-WRITES-TEXT",
+   "U-TXT-ORBIT-LABELS",
+   "U-TXT-LETTER-DISPERSE-EXIT"
+  ],
+  "aliases": [
+   "4vcz2z5a#0",
+   "xni01s9s#0",
+   "e8mk3st9#0",
+   "xvve7qqh#0",
+   "d5fwq84h#0",
+   "vrmd9b5p#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-DIRECTIONAL-RELAY-SWAP",
+  "name": "Words hand off in one slot with directional blur moves",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "vldq641v",
+    "t": [
+     0.0,
+     4.4
+    ],
+    "craft": 2,
+    "note": "each swap is a quick horizontal smear where old and new overlap, then the new word bounces into place (holds measured)"
+   },
+   {
+    "code": "oobdnlwa",
+    "t": [
+     0.0,
+     1.03
+    ],
+    "craft": 2,
+    "note": "a word whips in sideways and stops dead; the reverse move carries it out and brings the next in"
+   },
+   {
+    "code": "b584hhnz",
+    "t": [
+     0.28,
+     4.0
+    ],
+    "craft": 2,
+    "note": "words enter fast on a gentle arc, coast almost still at centre, then speed off"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "list-reveal",
+   "intro"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "playful"
+  ],
+  "tags": [
+   "swap-replace",
+   "spring-overshoot",
+   "trail-motion-blur",
+   "blur-transition",
+   "slide-in"
+  ],
+  "communicates": "Momentum: one idea passes the baton to the next.",
+  "why_it_works": "Directional blur and a shared slot keep the eye still while motion carries the energy; the speed ramp (fast-slow-fast) gives readable holds.",
+  "visual_elements": "One centred word at a time; motion blur on entries and exits.",
+  "layout": "Centre slot; both aspects.",
+  "sequence": [
+   "word enters fast from one side with blur",
+   "coasts or stops in the slot (readable)",
+   "exits fast as the next word enters",
+   "alternate directions optional"
+  ],
+  "timing": {
+   "duration_s": "~0.2-0.25 per move; 0.4-0.7 hold",
+   "pacing": "One word per beat or per spoken word."
+  },
+  "easing": "ramp('ramp.slowMid') for the fast-slow-fast pass; C.whip for stop-dead whips; small spring 0.7 settle.",
+  "motion_character": "Fast, kinetic, with readable rests.",
+  "typography": "Bold condensed caps.",
+  "camera_3d": null,
+  "audio": "Recommendation: whoosh per swap.",
+  "suitable_for": "Hype edits, lists of single words, trailers.",
+  "unsuitable_for": "Calm explainers.",
+  "complexity": 2,
+  "requirements": "Word timings or beats.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "RelaySwap",
+   "props": {
+    "words": "string[]",
+    "at": "frame[]",
+    "dir": "'left'|'right'|'alt'",
+    "path": "'line'|'arc'"
+   },
+   "build": [
+    "each word lives from at[i] to at[i+1]+moveFrames",
+    "x = ramp(frame, at[i], moveFrames, span) mapped from +W to -W across its life",
+    "motion blur: 3-5 copies offset along velocity with falling opacity, proportional to |dx|",
+    "arc: y offset = -k*sin(PI*phase)"
+   ]
+  },
+  "variations": [
+   "vertical smear",
+   "words spring up, tilt in 3D and fall away",
+   "blur with colour split"
+  ],
+  "combines_with": [
+   "U-TXT-BEAT-WORD-FLASH",
+   "U-TXT-MOVING-TYPE-TRACK",
+   "U-TXT-OVERSCALE-SLAM"
+  ],
+  "aliases": [
+   "vldq641v#0",
+   "oobdnlwa#0",
+   "b584hhnz#0",
+   "ezsx07q3#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-TXT-BEAT-WORD-FLASH",
+  "name": "One word per beat replaces the last in place",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "l4cp72um",
+    "t": [
+     0.0,
+     2.0
+    ],
+    "craft": 2,
+    "note": "short labels replace each other every ~0.28 s with a tiny scale-and-blur settle (measured)"
+   },
+   {
+    "code": "ttaparvx",
+    "t": [
+     0.0,
+     1.8
+    ],
+    "craft": 2,
+    "note": "words swap in one spot; a tinted flash precedes the larger final word (measured cuts)"
+   },
+   {
+    "code": "b8lmjij9",
+    "t": [
+     0.1,
+     2.5
+    ],
+    "craft": 2,
+    "note": "one word per screen on a fixed beat, short words scaled up so each fills a similar width"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "list-reveal",
+   "title-card",
+   "outro-cta"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "urgent"
+  ],
+  "tags": [
+   "swap-replace",
+   "scale-pop",
+   "word-by-word",
+   "flash-white"
+  ],
+  "communicates": "Rapid-fire rhythm; the phrase hits like a drum pattern.",
+  "why_it_works": "Fixed position plus fixed cadence lets the viewer read one word per beat effortlessly; a flash or size jump marks the end.",
+  "visual_elements": "One word on screen at a time; optional flash frame; final word larger.",
+  "layout": "Centre; fit each word to a similar width.",
+  "sequence": [
+   "word 1 cuts in slightly large and settles",
+   "next word replaces on the next beat",
+   "before the final word: short flash",
+   "final word lands larger and holds"
+  ],
+  "timing": {
+   "duration_s": "0.28-0.5 per word; flash ~0.2",
+   "pacing": "Strictly on beat."
+  },
+  "easing": "Scale 1.08 to 1 over 4 frames on out.quart; hard cuts between words.",
+  "motion_character": "Staccato, percussive.",
+  "typography": "Heavy sans; auto-size each word to a target width.",
+  "camera_3d": null,
+  "audio": "Recommendation: cuts on the beat grid; flash on a crash.",
+  "suitable_for": "Hooks, slogans, music-led promos.",
+  "unsuitable_for": "Complex sentences.",
+  "complexity": 1,
+  "requirements": "Beat map.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BeatFlash",
+   "props": {
+    "words": "string[]",
+    "beats": "frame[]",
+    "fitWidth": "px",
+    "flashBeforeLast": "boolean"
+   },
+   "build": [
+    "k = current word index from beats; fontSize = fitWidth / measuredWidth(words[k]) clamped",
+    "scale = mix(1.08, 1, progress(frame, beats[k], 4, LIB['out.quart']))",
+    "flash: tinted full-frame layer opacity 1>0 over 6 frames before the last word",
+    "last word: 1.3x size"
+   ]
+  },
+  "variations": [
+   "accelerate the rate toward the end",
+   "alternate two faces per word",
+   "shake on the final word"
+  ],
+  "combines_with": [
+   "U-TXT-TYPEFACE-STROBE",
+   "U-TXT-BEAT-PUNCH-ZOOM",
+   "U-TXT-TEXT-CARD-INTERCUT"
+  ],
+  "aliases": [
+   "l4cp72um#0",
+   "b8lmjij9#0",
+   "ttaparvx#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-TXT-MOVING-TYPE-TRACK",
+  "name": "Type rides a moving track: ticker, strip or giant slide-past",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "tsmlkrok",
+    "t": [
+     0.5,
+     4.7
+    ],
+    "craft": 3,
+    "note": "words appear one at a time on one horizontal track, sliding in with blur and drifting on over a moving colour blob"
+   },
+   {
+    "code": "z8jibnjb",
+    "t": [
+     0.1,
+     4.5
+    ],
+    "craft": 2,
+    "note": "frame-filling words side by side on one strip that whips left between words"
+   },
+   {
+    "code": "10enjdux",
+    "t": [
+     0.5,
+     1.3
+    ],
+    "craft": 3,
+    "note": "one word far larger than the frame races through, readable for a few frames, before the title"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "saas-software-demo",
+   "business-finance",
+   "product-ad"
+  ],
+  "use_cases": [
+   "intro",
+   "announcement",
+   "title-card",
+   "hook-opener"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "slide-in",
+   "word-by-word",
+   "trail-motion-blur",
+   "liquid-blob",
+   "push-slide"
+  ],
+  "communicates": "Continuous flow and speed; the story keeps moving.",
+  "why_it_works": "A single track gives a consistent direction of reading; scale and speed create energy while holds keep it readable.",
+  "visual_elements": "One horizontal line of words (often oversize); motion blur scaled to speed.",
+  "layout": "Horizontal track across centre. Portrait: giant words overflow the frame. Landscape: ticker lines.",
+  "sequence": [
+   "words are appended to (or exist on) one long strip",
+   "the strip moves so the current word sits near centre",
+   "between words the strip whips or slides with blur",
+   "final word holds; optionally zoom out to show the whole line"
+  ],
+  "timing": {
+   "duration_s": "whip ~0.6; hold 0.7-2; giant pass ~0.8-0.9",
+   "pacing": "Per word or as a one-off hook."
+  },
+  "easing": "Whips: C.whip; ticker shift: C.land; giant pass: linear or inOut.sine.",
+  "motion_character": "Fast lateral flow; blur proportional to velocity.",
+  "typography": "Heavy condensed caps at very large sizes.",
+  "camera_3d": null,
+  "audio": "Recommendation: whoosh per whip; continuous wind under a slide.",
+  "suitable_for": "Hooks, trailers, launch lines, transitions between sections.",
+  "unsuitable_for": "Dense information.",
+  "complexity": 2,
+  "requirements": "Measured word positions on the strip.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TypeTrack",
+   "props": {
+    "words": "string[]",
+    "at": "frame[]",
+    "size": "px",
+    "mode": "'ticker'|'strip'|'pass'"
+   },
+   "build": [
+    "lay all words on one flex row; compute centre x_i of each",
+    "trackX = -mix(x_{k-1}, x_k, progress(frame, at[k], 18, C.whip)) + W/2",
+    "motion blur = stacked offset copies proportional to d(trackX)/dframe",
+    "pass: single word translateX from +W to -W linear over 24 frames at 3x frame height"
+   ]
+  },
+  "variations": [
+   "vertical track",
+   "words highlight as they pass",
+   "final frame zooms out to show the whole line",
+   "word whips in and stops huge"
+  ],
+  "combines_with": [
+   "U-TXT-DIRECTIONAL-RELAY-SWAP",
+   "U-TXT-OVERSCALE-SLAM",
+   "U-TXT-HEADLINE-MAKES-ROOM"
+  ],
+  "aliases": [
+   "vbgx8h2p#0",
+   "tsmlkrok#0",
+   "z8jibnjb#0",
+   "10enjdux#1",
+   "22wz61u5#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-OVERSCALE-SLAM",
+  "name": "Word arrives oversized or from depth and slams to its resting size",
+  "family": "TXT",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "1hnhy5i3",
+    "t": [
+     0.0,
+     0.5
+    ],
+    "craft": 3,
+    "note": "opening word fills and overflows the frame, then shrinks fast to normal centred size"
+   },
+   {
+    "code": "6nw8a9wh",
+    "t": [
+     0.47,
+     3.0
+    ],
+    "craft": 2,
+    "note": "each word slams in overscaled and tilted with heavy blur, then swings to a smaller resting angle"
+   },
+   {
+    "code": "x823c444",
+    "t": [
+     0.0,
+     1.7
+    ],
+    "craft": 2,
+    "note": "a word drifts slowly from far away, then rushes forward in a few frames and lands"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic",
+   "minimal-editorial",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "scale-pop",
+   "scale-burst",
+   "trail-motion-blur",
+   "ease-out-entrance",
+   "word-by-word"
+  ],
+  "communicates": "Impact: this word hits.",
+  "why_it_works": "Large scale change in very few frames creates a strong motion transient that the eye reads as impact; landing size gives legibility.",
+  "visual_elements": "One word per beat; heavy blur during the slam; optional tilt, stamp colour or shake on landing.",
+  "layout": "Centred; both aspects. Leave space for the overshoot.",
+  "sequence": [
+   "word starts at 3-5x scale (or tiny far away)",
+   "slams to rest size in 3-8 frames with blur",
+   "small settle (tilt swing, overshoot)",
+   "next word repeats or a different-colour stamp word lands on top"
+  ],
+  "timing": {
+   "duration_s": "slam 0.2-0.4; settle 0.3-0.6",
+   "pacing": "Word- or beat-synced; creep variant ~0.9 creep then 0.25 rush."
+  },
+  "easing": "out.expo for overscale-down; in.expo for the Z-rush, then spring damping 0.6 for the settle.",
+  "motion_character": "Violent arrival, quick recovery.",
+  "typography": "Heavy sans; alternate tilt direction per word.",
+  "camera_3d": "Z-rush implies depth; can add a slight camera shake on landing.",
+  "audio": "Recommendation: impact hit or bass drop on each landing.",
+  "suitable_for": "Hooks, sport, gaming, captions with stressed words.",
+  "unsuitable_for": "Calm or luxury tone; long sentences.",
+  "complexity": 1,
+  "requirements": "Beat or word timings.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "Slam",
+   "props": {
+    "word": "string",
+    "at": "frame",
+    "fromScale": "number",
+    "tiltDeg": "number",
+    "mode": "'down'|'rush'"
+   },
+   "build": [
+    "down: scale = mix(fromScale, 1, progress(frame, at, 6, LIB['out.expo'])) then springTo for the settle",
+    "rush: scale = mix(0.1, 1, progress(frame, at, 6, LIB['in.expo'])) after a slow creep",
+    "blur proportional to scale velocity; rotate from tiltDeg to tiltDeg*0.3",
+    "stamp: final stressed word in a contrasting colour at a new angle over the previous line"
+   ]
+  },
+  "variations": [
+   "text bursts out of a small opening toward camera",
+   "RGB split on the first beat only",
+   "camera shake on landing",
+   "previous line dims under the stamp"
+  ],
+  "combines_with": [
+   "U-TXT-BEAT-PUNCH-ZOOM",
+   "U-TXT-ESCALATING-BUILD",
+   "U-TXT-DEPTH-SANDWICH"
+  ],
+  "aliases": [
+   "1hnhy5i3#1",
+   "6nw8a9wh#0",
+   "71zwy3ea#0",
+   "x823c444#0",
+   "2wkh2blz#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-HEADLINE-MAKES-ROOM",
+  "name": "The headline shifts aside to make room for incoming content",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "32e02s6s",
+    "t": [
+     1.7,
+     2.4
+    ],
+    "craft": 3,
+    "note": "a centred headline shrinks and slides to one end while a row of cards whips in to fill the space"
+   },
+   {
+    "code": "il615vvw",
+    "t": [
+     0.3,
+     1.9
+    ],
+    "craft": 2,
+    "note": "title lands centre, then shifts up as rows of smaller keywords pop in beneath"
+   },
+   {
+    "code": "keltgylt",
+    "t": [
+     0.7,
+     1.5
+    ],
+    "craft": 2,
+    "note": "full-frame footage scales down to a card and a stack of chunky caption bars pops in beneath"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "event-promo",
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "feature-showcase",
+   "announcement",
+   "lower-third"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "bold-loud"
+  ],
+  "tags": [
+   "kinetic-stack",
+   "stagger-cascade",
+   "push-slide",
+   "element-carry-over",
+   "highlight-box"
+  ],
+  "communicates": "The headline introduces; now here is the detail.",
+  "why_it_works": "Moving rather than removing the headline keeps the topic visible while the layout reorganises, so the eye follows continuity.",
+  "visual_elements": "Headline plus incoming elements (cards, keyword rows, caption bars).",
+  "layout": "Portrait: headline moves up, content below. Landscape: headline moves to one side.",
+  "sequence": [
+   "headline lands centred",
+   "headline shrinks and translates to its new anchor",
+   "content enters into the freed space in sync",
+   "hold the composed layout"
+  ],
+  "timing": {
+   "duration_s": "0.7-1.6",
+   "pacing": "One layout change per scene."
+  },
+  "easing": "C.heavy for the headline move; content enters on C.land with ~0.1 s stagger.",
+  "motion_character": "Coordinated layout motion, no overshoot on the headline.",
+  "typography": "Headline keeps style; content in smaller tiers.",
+  "camera_3d": null,
+  "audio": "Recommendation: soft swoosh on the shift.",
+  "suitable_for": "Explainers, product overviews, title-to-detail transitions.",
+  "unsuitable_for": "Single-statement beats.",
+  "complexity": 2,
+  "requirements": "Layout for both states per aspect.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MakeRoom",
+   "props": {
+    "headline": "ReactNode",
+    "content": "ReactNode[]",
+    "at": "frame",
+    "anchor": "'top'|'left'"
+   },
+   "build": [
+    "p = progress(frame, at, 20, C.heavy); headline transform = mix(centreState, anchorState, p)",
+    "content item i enters at at + 6 + i*3 with C.land from the opposite side",
+    "define both states in an aspect table so portrait and landscape differ"
+   ]
+  },
+  "variations": [
+   "cards rise from below",
+   "rows slide in from alternate sides",
+   "tags count up"
+  ],
+  "combines_with": [
+   "U-TXT-ANCHORED-PAGING",
+   "U-TXT-INLINE-OBJECT-WORD",
+   "U-TXT-MOVING-TYPE-TRACK"
+  ],
+  "aliases": [
+   "32e02s6s#1",
+   "keltgylt#0",
+   "il615vvw#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-ANCHORED-PAGING",
+  "name": "A fixed anchor stays put while text pages slide through",
+  "family": "TXT",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "46ami9hv",
+    "t": [
+     1.37,
+     1.97
+    ],
+    "craft": 3,
+    "note": "the wall slides sideways inside a fixed light beam; the first line exits the beam, the second enters (measured)"
+   },
+   {
+    "code": "d0vfwkzj",
+    "t": [
+     0.0,
+     6.0
+    ],
+    "craft": 2,
+    "note": "a fixed number tile anchors the layout while each page's text whips in with blur and stops hard"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "educational-explainer",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "title-card",
+   "hook-opener"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "bold-loud",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "slide-in",
+   "trail-motion-blur",
+   "push-slide"
+  ],
+  "communicates": "Same frame, next point; continuity across steps.",
+  "why_it_works": "A stable anchor (light, number, frame) gives the eye a home, so sliding pages read as progression rather than scene changes.",
+  "visual_elements": "Anchor element (beam of light, number tile) plus text pages that slide.",
+  "layout": "Anchor fixed (left or centre); pages slide horizontally under/through it.",
+  "sequence": [
+   "anchor established",
+   "page 1 text in place",
+   "page slides out sideways as page 2 slides in",
+   "repeat per point"
+  ],
+  "timing": {
+   "duration_s": "slide 0.4-0.6; 2-3 s per page",
+   "pacing": "Narration-paced."
+  },
+  "easing": "inOut.cubic or C.whip (measured short ease-in-out slide); hard stop for blur whips.",
+  "motion_character": "Lateral, rhythmic, calm between moves.",
+  "typography": "Second statement may be larger and build word by word as it arrives.",
+  "camera_3d": "Light-beam variant: a fixed spotlight mask over a moving wall.",
+  "audio": "Recommendation: soft whoosh per page.",
+  "suitable_for": "Step-by-step lists, numbered tips, statements in sequence.",
+  "unsuitable_for": "One-off titles.",
+  "complexity": 2,
+  "requirements": "None.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "AnchoredPages",
+   "props": {
+    "pages": "ReactNode[]",
+    "at": "frame[]",
+    "anchor": "ReactNode"
+   },
+   "build": [
+    "pages in a horizontal strip; stripX = -W * fractional index from at[] with C.whip over 12 frames",
+    "anchor rendered above the strip, static",
+    "beam variant: radial or trapezoid mask fixed in frame applied to the strip",
+    "number variant: anchor rolls its digit with each page"
+   ]
+  },
+  "variations": [
+   "vertical slide",
+   "beam narrows on the punchline",
+   "number rolls like a counter"
+  ],
+  "combines_with": [
+   "U-TXT-HEADLINE-MAKES-ROOM",
+   "U-TXT-DIM-TO-INK-WORD-BUILD",
+   "U-TXT-ACTIVE-ITEM-LIST"
+  ],
+  "aliases": [
+   "d0vfwkzj#0",
+   "46ami9hv#1"
+  ],
+  "basis": "measured",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-TXT-SETUP-PAYOFF-SCALE",
+  "name": "Small setup line, then a much bigger payoff",
+  "family": "TXT",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "reip4xai",
+    "t": [
+     0.9,
+     2.0
+    ],
+    "craft": 3,
+    "note": "a small tracked date line types on, then a heavy year appears ~6x larger below it"
+   },
+   {
+    "code": "bf3bvs19",
+    "t": [
+     2.95,
+     3.3
+    ],
+    "craft": 2,
+    "note": "the first statement defocuses into the background and the follow-up lands on top in a contrasting colour"
+   },
+   {
+    "code": "e4xx7r4w",
+    "t": [
+     1.2,
+     2.27
+    ],
+    "craft": 2,
+    "note": "footage drops to greyscale on a cut and a single saturated word becomes the only colour"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "history-documentary",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "bold-loud",
+   "dramatic-cinematic",
+   "energetic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "scale-pop",
+   "typewriter",
+   "letter-stagger",
+   "kinetic-stack",
+   "blur-in"
+  ],
+  "communicates": "Context, then the point.",
+  "why_it_works": "The setup primes a question; the payoff's jump in scale or colour gives the answer the emphasis of a punchline.",
+  "visual_elements": "Small setup text and one large payoff (number, word, statement), often in an accent colour.",
+  "layout": "Setup above or behind the payoff; payoff centred, 4-6x setup size.",
+  "sequence": [
+   "setup line appears small (type-on or fade)",
+   "beat",
+   "payoff pops large (or old line blurs back and payoff lands on top)",
+   "hold"
+  ],
+  "timing": {
+   "duration_s": "0.3-1.0 after setup",
+   "pacing": "Two-beat structure."
+  },
+  "easing": "Payoff: spring damping 0.7 or out.back-like overshoot via withBounce; blur-back on C.land.",
+  "motion_character": "Quiet, then emphatic.",
+  "typography": "Setup light/tracked caps; payoff heavy, often numerals.",
+  "camera_3d": "Rack-focus variant layers lines in depth.",
+  "audio": "Recommendation: pause before the payoff, hit on it.",
+  "suitable_for": "Stats, dates, punchlines, reveals.",
+  "unsuitable_for": "Equal-weight statements.",
+  "complexity": 1,
+  "requirements": "None.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SetupPayoff",
+   "props": {
+    "setup": "string",
+    "payoff": "string",
+    "at": "frame",
+    "ratio": "number",
+    "mode": "'pop'|'rackfocus'|'colour-isolate'"
+   },
+   "build": [
+    "setup via TextFx.TypeOn",
+    "payoff scale = springTo(frame, at, 0, 1, {damping: 0.7}); fontSize = setupSize*ratio",
+    "rackfocus: setup blur 0>8 px and scale 1>1.05 over 9 frames on C.land while payoff lands",
+    "colour-isolate: grade footage to greyscale on the cut; payoff in saturated accent"
+   ]
+  },
+  "variations": [
+   "the year counts up to its value",
+   "one letter of the payoff arrives late from a point",
+   "chain three layers deep"
+  ],
+  "combines_with": [
+   "U-TXT-HIERARCHY-STACK",
+   "U-TXT-CHAOS-TO-ORDER-ASSEMBLE",
+   "U-TXT-ESCALATING-BUILD"
+  ],
+  "aliases": [
+   "reip4xai#2",
+   "k389w9b1#0",
+   "e4xx7r4w#0",
+   "bf3bvs19#0"
+  ],
+  "basis": "estimated",
+  "notes": "Audio is a recommendation; the source clips were not listened to.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ }
+]

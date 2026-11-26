@@ -1,0 +1,76 @@
+{
+  "code": "yyvxyi15",
+  "title": "Split Flowchart Animation for Process Explanation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a yellow line draws from a small clip thumbnail to a label, continues under an explanation, then forks into two branches with end labels while the camera pans along",
+    "purpose": "explain a process that branches into two outcomes",
+    "audience": "explainer and education viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; diagram runs left to right wider than the frame; the trunk line is at mid-height, branches curve to upper-right and lower-right",
+    "palette_note": "charcoal ground with faint grid and dust specks; bright yellow line and labels; orange node dots; tan explanation text",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "dust specks, faint grid",
+    "hierarchy": "node labels > explanation text > line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans for labels; condensed bold for the explanation (est.)",
+    "weights_scale": "node labels ~5% H, explanation ~2% H, end labels ~2.5% H",
+    "placement": "label at the end of each segment; explanation sits on the trunk line",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "slide-in"],
+    "readability": "medium; explanation small"
+  },
+  "motion": {
+    "summary": "A thin line grows out of a thumbnail, curves down and lands on a dot with a label. The camera pans right with the line as it extends under a typed explanation and then forks into two smooth branches that end in labelled dots.",
+    "techniques": ["path-draw-stroke", "stagger-cascade"],
+    "easing": "line draw ease-out per segment; pans ease-in-out (est.)",
+    "timing": "thumbnail 0–0.6 s; curve draws 0.6–1.6 s; label 1.6 s; pan 2.2–2.6 s; trunk + explanation 2.6–3.0 s; fork draws 3.2–3.6 s (strip peak ~3.2 s); end labels 3.6–4.0 s; pan 4.3–4.6 s (strip peak ~4.4 s) (estimated)",
+    "principles": "none strong; follow-the-line staging",
+    "relationships": "camera leads the line tip so the drawing edge stays in frame"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow start, two pan pushes, quick fork"},
+  "camera_3d": {"moves": ["pan", "follow"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "video-footage-frames", "grid-background"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "explanation", "comparison"],
+    "beats": [{"t": 1.6, "role": "setup", "what": "first node labelled"}, {"t": 3.0, "role": "explanation", "what": "explanation on the trunk"}, {"t": 3.9, "role": "comparison", "what": "two branch outcomes"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with trim paths; camera/null pan following the stroke end; text animators",
+    "remotion_approach": "single SVG path set; strokeDashoffset over time; container translateX tracks getPointAtLength(current).x minus a lead offset",
+    "assets_needed": "small thumbnail clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Camera follows a drawing line that forks into outcomes",
+      "technique_tags": ["path-draw-stroke", "other:camera-tour"],
+      "t_start": 0.6, "t_end": 4.6,
+      "what": "One continuous stroke draws the whole diagram while the camera chases its tip; text appears beside each segment as the stroke passes, and the line ends by splitting into two branches.",
+      "why_it_works": "The viewer's eye is locked to the drawing tip, so the reading order is enforced without arrows or numbers.",
+      "sequence": ["start node", "curve to first label", "camera pans as line extends", "explanation on the trunk", "line forks into two labelled ends"],
+      "timing_easing": "~0.5–1 s per segment (est.)",
+      "requirements": "diagram as one path set",
+      "suitable_for": "if/then flows, decision outcomes, cause → effects",
+      "unsuitable_for": "dense diagrams needing overview",
+      "variations": "end with a pull-out to the full map; more than two branches",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean draw-and-follow logic; thin yellow lines and dust overlay look basic",
+  "notable": false
+}

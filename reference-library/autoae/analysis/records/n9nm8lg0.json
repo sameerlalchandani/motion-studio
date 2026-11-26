@@ -1,0 +1,89 @@
+{
+  "code": "n9nm8lg0",
+  "title": "Animated Pie Chart Comparison – Highlight 2 Perspectives with Contrast",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–7.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dotted line that opens into a thin wedge for one side, then swings open into a large dashed pie for the other",
+    "purpose": "contrast a small share against a large share (minority vs majority view)",
+    "audience": "explainer, opinion and business viewers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["comparison", "stat-highlight"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; chart centred; small-share label left, large-share label right, both magenta at mid-height",
+    "palette_note": "charcoal #141316 with radial vignette; white dotted outlines only; soft magenta radial glow fills the large slice; magenta labels",
+    "lighting": "radial glow inside the big slice",
+    "depth": "flat-2d",
+    "texture": "dotted/dashed strokes",
+    "hierarchy": "big slice glow > labels > small wedge"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold sans (est.)",
+    "weights_scale": "labels ~4% W",
+    "placement": "left and right of the chart, vertically centred",
+    "line_breaks": "one short label each",
+    "kinetic": ["blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A horizontal dotted line sits in the centre, then its left half splits open into a narrow wedge, like a beak, with the first label blurring in. After a long beat the right half swings round in a wide arc to close the circle as a pac-man shape, the glow fills it and the second label appears.",
+    "techniques": ["shape-morph", "path-draw-stroke", "glow-pulse"],
+    "easing": "wedge open ease-out; big sweep ease-in-out with a fast middle (est.)",
+    "timing": "line 0.1–1.0 s; small wedge opens 1.0–1.5 s (flow peak ~1.2 s); big sweep 3.2–4.1 s (flow peak ~3.8 s); glow and label 4.0–4.5 s; hold 4.13–7.5 s (measured hold)",
+    "principles": "anticipation: the long pause on the thin wedge makes the big sweep land harder",
+    "relationships": "both slices share the same centre point and start from one line"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "small beat, long pause, big beat, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "small share opens with its label"},
+      {"t": 3.8, "role": "comparison", "what": "large share sweeps open"},
+      {"t": 4.5, "role": "payoff", "what": "glow fills the majority slice"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two dashed pie-slice shape paths with angle keyframes from a shared centre; radial gradient fill fades in",
+    "remotion_approach": "SVG path for each sector built from start/end angle; angles interpolated; strokeDasharray for dots; radialGradient opacity interpolate",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Split line opens into minority wedge, then majority sweeps round",
+      "technique_tags": ["shape-morph", "path-draw-stroke"],
+      "t_start": 1.0, "t_end": 4.5,
+      "what": "A single line is the starting state. It opens into a narrow wedge for the small share, and after a pause the rest of the circle swings open in one wide arc for the large share.",
+      "why_it_works": "Separating the two sides in time and size dramatises the contrast; starting from one line says both views come from the same population.",
+      "sequence": ["dotted line at rest", "half of it opens into a thin wedge + label", "pause", "other half sweeps ~300° to close the pie", "glow fills the big slice, second label"],
+      "timing_easing": "wedge ~0.5 s, sweep ~0.9 s, ease-in-out (est.)",
+      "requirements": "a two-part split with a clear imbalance",
+      "suitable_for": "survey splits, myth vs majority, 'only 10% do this'",
+      "unsuitable_for": "near-even splits or 3+ parts",
+      "variations": "counter in the big slice; wedge pops outward afterward",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained dotted line work and a good dramatic pause; the glow fill is soft and slightly muddy",
+  "notable": false
+}

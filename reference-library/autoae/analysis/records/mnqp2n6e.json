@@ -1,0 +1,80 @@
+{
+  "code": "mnqp2n6e",
+  "title": "Text Burn Transition into Footage",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-line title card burns away from a point to reveal footage behind it",
+    "purpose": "title-to-footage transition",
+    "audience": "video editors, social creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; centred two-line title on a dark violet card; then full-frame footage",
+    "palette_note": "dark violet-navy ground with faint grid; white glowing caps; burn edge dark smoky brown; footage colours after",
+    "lighting": "glow on type",
+    "depth": "flat-2d",
+    "texture": "smoky charred edge on the burn",
+    "hierarchy": "title, then footage"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded heavy caps (est.)",
+    "weights_scale": "~6% H per line",
+    "placement": "centred",
+    "line_breaks": "2 lines",
+    "kinetic": ["static"],
+    "readability": "high for 0–1.2 s"
+  },
+  "motion": {
+    "summary": "The title holds, then a dark scorch spot appears on it and expands irregularly, eating the card and revealing footage through the hole. The burn finishes in under a second.",
+    "techniques": ["mask-reveal", "other:burn-away"],
+    "easing": "burn grows slowly at first then accelerates (ease-in) (est.)",
+    "timing": "hold 0–1.2 s; scorch starts ~1.2 s; burn spreads 1.3–1.9 s (strip peak ~1.6–1.9 s); footage alone from ~1.9 s (estimated)",
+    "principles": "anticipation: a small dark spot before the spread",
+    "relationships": "burn origin is off-centre on the text, so the title disappears unevenly"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.2, "type": "other:burn-away", "duration": 0.7, "basis": "estimated"}],
+    "rhythm": "read, burn, footage"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "title readable"}, {"t": 1.9, "role": "reveal", "what": "footage revealed"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) animated fractal-noise luma matte with a threshold sweep, plus an edge glow/darken for char",
+    "remotion_approach": "WebGL or canvas: noise texture + radial distance from origin, threshold rising over time; edge band coloured dark brown; or SVG feTurbulence + feComponentTransfer mask",
+    "assets_needed": "footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Noise-threshold burn from title card into footage",
+      "technique_tags": ["mask-reveal", "other:burn-away"],
+      "t_start": 1.2, "t_end": 1.9,
+      "what": "A ragged hole with a charred edge opens from one point of the title card and grows until the card is gone and the footage beneath is visible.",
+      "why_it_works": "Organic edges feel physical and give the cut a sense of time passing or destruction.",
+      "sequence": ["title holds", "small scorch appears", "hole spreads with dark ragged edge", "card fully consumed"],
+      "timing_easing": "~0.7 s, ease-in (est.)",
+      "requirements": "noise mask",
+      "suitable_for": "history, drama, 'gone forever' moments",
+      "unsuitable_for": "corporate or upbeat edits",
+      "variations": "ink bleed, paper tear, melt",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the burn is a fine stock effect; title styling is generic",
+  "notable": false
+}

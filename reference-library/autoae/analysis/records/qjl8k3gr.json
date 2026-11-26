@@ -1,0 +1,124 @@
+{
+  "code": "qjl8k3gr",
+  "title": "2-Product Comparison Animation Side-by-Side Question Reveal",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.00–9.57 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two products set up by a question hook, compared side by side, closed with an answer line",
+    "purpose": "short comparison ad that opens a question and answers it with the product pair",
+    "audience": "social viewers, e-commerce shoppers",
+    "genre": ["product-ad", "ecommerce-retail"],
+    "use_case": ["hook-opener", "comparison", "product-hero"],
+    "tone": ["premium-luxury", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; centred type in the upper-middle; products enter from the top and bottom edges, then sit on a horizontal band at mid-height",
+    "palette_note": "warm off-white ground with a soft top vignette; one desaturated mauve accent used as the comparison band; dark brown display type; ends on warm sand fills",
+    "lighting": "soft grey top glow, gentle drop shadows under product cut-outs",
+    "depth": "layered-2.5d",
+    "texture": "faint wavy tonal ripples in the ground",
+    "hierarchy": "question headline > product pair > answer line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans display (Poppins-like) + serif italic subline (est.)",
+    "weights_scale": "headline mixes light and bold in one phrase, ~10% W; italic subline ~3.5% W; labels light ~8% W",
+    "placement": "centred, upper-middle; labels top-left aligned over the band",
+    "line_breaks": "2-line headline with the weight change at the line break; labels stack one per line",
+    "kinetic": ["word-by-word", "blur-in", "swap-replace"],
+    "readability": "high; headline holds ~3 s, labels ~2 s"
+  },
+  "motion": {
+    "summary": "A question builds word by word over a large faint question mark, then products slide in from the frame edges as if answering it. They rotate inward and lock onto a colour band that carries the comparison, and the band widens into a full-frame card for the answer line.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "reveal-by-shape-wipe", "follow-through-overlap"],
+    "easing": "strong ease-out on product entries, no visible overshoot (est.)",
+    "timing": "headline 0.6–1.9 s; top product enters 2.5 s, bottom 3.2 s; swing into the band 4.3–5.1 s (flow peak ~4.6 s on strip); labels 5.1–6.4 s; band grows to a card 7.6–8.3 s; white flash-out ~9.5 s (estimated from sheet ticks and strip)",
+    "principles": "overlap: the second product starts before the first settles; follow-through: the band keeps widening after the products land",
+    "relationships": "products move on mirrored vectors (top-down vs bottom-up), so the band reads as where they meet"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.3, "type": "element-carry-over", "duration": 0.8, "basis": "estimated", "note": "the products themselves turn the hook layout into the comparison layout"},
+      {"t": 7.6, "type": "shape-wipe", "duration": 0.7, "basis": "estimated", "note": "the band expands to fill the frame and becomes the answer card"},
+      {"t": 9.3, "type": "flash-white", "duration": 0.3, "basis": "estimated"}
+    ],
+    "rhythm": "slow, read-friendly hook; one fast motion burst at the swap; calm hold for labels; quick close"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D with drop-shadow depth",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "comparison", "payoff"],
+    "beats": [
+      {"t": 0.6, "role": "hook", "what": "question headline builds"},
+      {"t": 2.5, "role": "setup", "what": "products arrive from opposite edges"},
+      {"t": 5.1, "role": "comparison", "what": "labels name each side of the band"},
+      {"t": 7.9, "role": "payoff", "what": "answer line replaces the labels"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer band with scale/rotation keyframes, product PNGs parented to the band, text animators with blur",
+    "remotion_approach": "AbsoluteFill layers; springTo() for product entries with mirrored vectors; band as a div whose width/height interpolate to full frame; TextFx word reveal",
+    "assets_needed": "two transparent product cut-outs",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Mirrored entries lock onto a shared band (layout carried by the objects)",
+      "technique_tags": ["element-carry-over", "ease-out-entrance"],
+      "t_start": 2.5, "t_end": 5.1,
+      "what": "Two objects enter from opposite edges on mirrored paths, then rotate inward and settle onto a horizontal band between them. The band becomes the comparison axis.",
+      "why_it_works": "The eye follows the objects, so the layout change from hook to comparison never feels like a cut. Mirrored vectors say 'these two belong together'.",
+      "sequence": ["A enters from the top edge, ease-out", "B enters from the bottom ~0.7 s later (overlap)", "both swing ~45° toward centre", "a band grows between them and both lock onto its ends"],
+      "timing_easing": "entries ~0.5 s each, swing ~0.8 s; ease-out, no overshoot (est.)",
+      "requirements": "two cut-out objects, one shape",
+      "suitable_for": "A vs B, before/after, old vs new, two plans",
+      "unsuitable_for": "single-subject stories; more than three items",
+      "variations": "vertical band for landscape; the band becomes a chart axis; three items on a triangle",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Accent band expands into the next full-frame card",
+      "technique_tags": ["reveal-by-shape-wipe", "element-carry-over"],
+      "t_start": 7.6, "t_end": 8.3,
+      "what": "The coloured band that held the comparison grows in height until it fills the frame, and the closing line types onto it.",
+      "why_it_works": "It reuses an element the viewer already knows, so the ending feels earned rather than pasted on.",
+      "sequence": ["labels fade out", "band height grows from ~15% to 100% H", "fill shifts from mauve to sand", "answer line reveals word by word"],
+      "timing_easing": "~0.7 s, ease-in-out (est.)",
+      "requirements": "an accent band already on screen",
+      "suitable_for": "conclusions, CTAs, chapter changes",
+      "unsuitable_for": "scenes with no persistent shape to grow",
+      "variations": "a circle grows into an iris; a chart bar grows into the next scene",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Question headline split by weight at the line break",
+      "technique_tags": ["word-by-word", "blur-in"],
+      "t_start": 0.6, "t_end": 1.9,
+      "what": "A two-line question where the first words are light and the key words are bold, revealed word by word over a huge faint glyph (a question mark) behind it.",
+      "why_it_works": "The weight shift tells you which words matter, and the giant ghost glyph sets the mood without extra copy.",
+      "sequence": ["ghost glyph fades in behind", "line 1 light words blur in", "line 2 bold words follow", "small italic subline last"],
+      "timing_easing": "~1.3 s total, ~0.15 s per word (est.)",
+      "requirements": "one display family with light and bold weights",
+      "suitable_for": "hooks, questions, chapter titles",
+      "unsuitable_for": "long sentences",
+      "variations": "the ghost glyph is a number, a symbol or a logo mark",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, restrained palette and a smart carry-over transition; product cut-outs are generic and the closing flash is a cheap exit",
+  "notable": false
+}

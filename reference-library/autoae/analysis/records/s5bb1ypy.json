@@ -1,0 +1,110 @@
+{
+  "code": "s5bb1ypy",
+  "title": "Epic Sculpture-Style Animation 3 Bold Ideas with Cinematic Finale",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "classical statue cut-out over a red sun and fog, three text cards separated by glitch hits, ending on one huge word behind the statue's head",
+    "purpose": "dramatic hook/intro for a name or a three-word idea",
+    "audience": "motivational, fitness and stoic-quote creators",
+    "genre": ["social-creator", "kinetic-typography", "cinematic-narrative"],
+    "use_case": ["hook-opener", "intro", "title-card"],
+    "tone": ["dramatic-cinematic", "bold-loud", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; statue fills lower 2/3, red disc behind its head; type stacked in the upper half, sometimes overlapping the figure",
+    "palette_note": "black ground, saturated red sun and red eye bar, greyscale marble; glitch frames flood with electric blue and magenta; one white daylight scene with red italic type",
+    "lighting": "rim glow from the red disc; volumetric fog at the base",
+    "depth": "layered-2.5d",
+    "texture": "fog, star specks, datamosh/pixel smear on glitches",
+    "hierarchy": "statue > headline > sun"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neon outline sans (yellow), heavy italic sans (red), heavy condensed grotesk caps for the finale (est.)",
+    "weights_scale": "neon two-line ~22% W; italic ~13% W; finale word ~35% W",
+    "placement": "upper half, often overlapping the figure",
+    "line_breaks": "1–2 lines, 1–2 words each",
+    "kinetic": ["typewriter", "slide-in", "split-reveal"],
+    "readability": "medium in the middle (glitches interrupt), high at the 6.6 s hold"
+  },
+  "motion": {
+    "summary": "A red sun swells over fog, a statue rises in front of it and a red bar slaps over its eyes. Three title cards are separated by blue-magenta datamosh glitches, then everything resolves into a long hold of a giant word tucked behind the statue's head.",
+    "techniques": ["ease-out-entrance", "scale-burst", "parallax-layers", "other:datamosh-glitch"],
+    "easing": "slow ease-out rises; glitches are instant (est.)",
+    "timing": "sun grows 0–1.0 s; statue rises 1.0–1.8 s (flow peak ~1.2 s); first text 2.3–3.4 s; glitch cuts 3.5, 3.87, 4.27, 4.63 s; white temple card 4.63–5.9 s; glitch 5.9–6.27 s; finale hold 6.37–13.0 s (cuts measured)",
+    "principles": "contrast of tempo: two calm swells then a dense glitch burst, then a long still finale",
+    "relationships": "text is depth-sorted behind the statue head in the finale, so type and figure share one space"
+  },
+  "editing": {
+    "shot_count": 7,
+    "transitions": [
+      {"t": 3.5, "type": "glitch", "duration": 0.37, "basis": "measured", "note": "blue/magenta pixel smear"},
+      {"t": 4.27, "type": "glitch", "duration": 0.36, "basis": "measured"},
+      {"t": 5.9, "type": "glitch", "duration": 0.37, "basis": "measured"}
+    ],
+    "rhythm": "slow open, a fast glitch-cut middle on what looks like beat timing, then a 6.6 s hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "static"],
+    "perspective": "2.5D cut-out layers",
+    "parallax": "statue vs sun vs fog drift (est.)",
+    "lighting_materials": "marble photo, glow on red disc"
+  },
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; glitch cuts land at ~0.37 s spacing, consistent with beat-cut timing"},
+  "story": {
+    "structure": ["hook", "emphasis", "payoff"],
+    "beats": [
+      {"t": 1.2, "role": "hook", "what": "statue rises in front of the sun"},
+      {"t": 2.6, "role": "emphasis", "what": "eye bar + first word"},
+      {"t": 4.0, "role": "emphasis", "what": "neon name card"},
+      {"t": 5.2, "role": "emphasis", "what": "daylight temple card"},
+      {"t": 6.6, "role": "payoff", "what": "giant word behind the head, held"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cut-out statue PNG, stock fog, Datamosh/pixel-sort glitch preset on adjustment layers, head mask duplicated above the title for depth",
+    "remotion_approach": "layered Img with translateY springs; glitch = brief blue/magenta duplicate layers with steps() offsets; finale = text between body layer and a masked head layer",
+    "assets_needed": "statue cut-out plus a separate head matte, fog plate, temple photo",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Headline tucked behind the subject's head",
+      "technique_tags": ["other:depth-sorted-type"],
+      "t_start": 6.37, "t_end": 13.0,
+      "what": "A huge single word sits behind the subject's head but in front of the background, so the head overlaps the letters.",
+      "why_it_works": "It fakes depth with one matte and makes the type feel part of the scene, magazine-cover style.",
+      "sequence": ["background and disc", "headline layer", "body", "duplicate head layer masked on top"],
+      "timing_easing": "appears on a cut, then holds ~6.6 s (measured)",
+      "requirements": "subject cut-out with a separate head matte",
+      "suitable_for": "covers, finale cards, speaker intros",
+      "unsuitable_for": "busy backgrounds where the overlap is lost",
+      "variations": "word slides in from behind the head; letters split around the figure",
+      "basis": "measured"
+    },
+    {
+      "family": "TRN",
+      "name": "Datamosh colour-flood glitch between cards",
+      "technique_tags": ["glitch"],
+      "t_start": 3.5, "t_end": 6.27,
+      "what": "Between title cards the frame floods electric blue and magenta, with smeared pixel blocks and horizontal bars, for about a third of a second.",
+      "why_it_works": "A fixed-length, high-contrast hit is a strong beat marker and hides the layout change.",
+      "sequence": ["previous card", "colour flood + pixel smear ~0.37 s", "next card hard-cut in"],
+      "timing_easing": "~0.37 s per hit (measured cuts)",
+      "requirements": "two accent colours far from the main palette",
+      "suitable_for": "music-led edits, retro/vaporwave",
+      "unsuitable_for": "calm or corporate pieces",
+      "variations": "single-channel RGB split; glitch only on the subject",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong poster finale and committed vaporwave mood; glitch smears are preset-looking and the middle cards clash stylistically",
+  "notable": false
+}

@@ -1,0 +1,88 @@
+{
+  "code": "huvrxrpy",
+  "title": "Team Member Spotlight Animation Highlighting 1 User Profiles",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a scattered field of small glassy profile cards; one larger card slides in to the front while the others fade away",
+    "purpose": "pick one person out of a crowd of users or team members",
+    "audience": "SaaS communities, team pages, creator networks",
+    "genre": ["ui-ux-walkthrough", "2d-motion-graphics", "saas-software-demo"],
+    "use_case": ["team-intro", "testimonial-quote", "social-post"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; small cards scattered across the upper half, one hero card slightly larger near centre-left",
+    "palette_note": "pure black ground, deep navy-to-electric-blue frosted cards, white name/role text",
+    "lighting": "blue glow inside each card",
+    "depth": "layered-2.5d",
+    "texture": "frosted glass cards, motion blur on movers",
+    "hierarchy": "hero card > other cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans, regular + bold value (est.)",
+    "weights_scale": "card text ~2% W (tiny)",
+    "placement": "inside cards, right of avatar",
+    "line_breaks": "2 lines: name / role",
+    "kinetic": ["static"],
+    "readability": "low; card text is very small"
+  },
+  "motion": {
+    "summary": "Cards drift in from the left with blur as a loose cloud, and the hero card overtakes them to sit in front. The background cards dim and fade one by one, leaving the hero alone, which then blurs off to the right.",
+    "techniques": ["parallax-layers", "trail-motion-blur", "stagger-cascade"],
+    "easing": "ease-out arrival; ease-in exit (est.)",
+    "timing": "cloud drifts in 0.0–0.7 s (flow peak ~0.4 s); hold 0.7–1.33 s; others fade 1.5–2.2 s; hero exits 2.4–2.8 s (flow peak ~2.6 s); empty ~2.9 s (holds measured, rest est.)",
+    "principles": "staging by subtraction: everything else leaves so one stays",
+    "relationships": "hero card moves faster and sits closer (larger), cards at different depths drift at different speeds"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quick in, short hold, fade, quick out"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2.5D with depth by scale",
+    "parallax": "cards at different depths drift at different speeds",
+    "lighting_materials": "frosted glass"
+  },
+  "graphics": ["ui-cards", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "crowd of profile cards"},
+      {"t": 2.2, "role": "emphasis", "what": "only the hero card remains"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomp duplicated with random position/scale, position keys with motion blur, opacity offsets",
+    "remotion_approach": "array of cards with seeded positions and depth-based speed; hero card spring; others opacity interpolate with per-index delay; backdrop-filter for frost",
+    "assets_needed": "avatar placeholders, names/roles",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Spotlight by subtraction: crowd fades, one card stays",
+      "technique_tags": ["stagger-cascade", "parallax-layers"],
+      "t_start": 0.0, "t_end": 2.4,
+      "what": "Many small profile cards drift in as a cloud with one slightly bigger card in front; the others fade out one by one until only the chosen card remains.",
+      "why_it_works": "Shows community size and then focuses attention without zooming or new graphics.",
+      "sequence": ["cloud of cards drifts in", "brief hold", "background cards fade in stagger", "hero card alone"],
+      "timing_easing": "~2.4 s total (est.)",
+      "requirements": "6–10 profile cards",
+      "suitable_for": "user spotlights, team intros, winner reveals",
+      "unsuitable_for": "detailed profiles in the same shot",
+      "variations": "hero card then scales up to a full profile; spotlight cone instead of fades",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "neat idea and nice glassy cards, but everything is tiny and it ends almost as soon as it starts",
+  "notable": false
+}

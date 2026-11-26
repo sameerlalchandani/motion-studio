@@ -1,0 +1,93 @@
+{
+  "code": "6224ixog",
+  "title": "High-Impact Glitch Card Transition with 3-Logo Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a floating promo banner card whose design swaps each time a social-app icon flies up past it",
+    "purpose": "show one design adapted for several platforms, or swap between two creatives",
+    "audience": "designers and agencies showing banner/ad work",
+    "genre": ["personal-intro-portfolio", "2d-motion-graphics", "social-creator"],
+    "use_case": ["feature-showcase", "section-transition", "social-post"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one landscape card ~70% W in the upper-middle; icons travel up from the bottom edge",
+    "palette_note": "dark teal-navy vignette, card designs in amber-on-black then mint-on-black, saturated app-icon colours as accents",
+    "lighting": "soft spot on the card, drop shadow below",
+    "depth": "layered-2.5d",
+    "texture": "subtle grain/vignette",
+    "hierarchy": "card > flying icon > ground"
+  },
+  "typography": {
+    "present": false,
+    "faces": "type only inside the sample card artwork",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A banner card scales up from small and floats with slight 3D tilt. Three app icons in turn shoot up from the bottom edge, and as each passes the card it glitches and its artwork switches, partly at first, fully on the next pass.",
+    "techniques": ["ease-out-entrance", "other:icon-pass-triggers-swap", "parallax-layers"],
+    "easing": "icons accelerate upward (ease-in); card drift is a gentle sine (est.)",
+    "timing": "card in 0.0–0.5 s; icon passes and swaps at ~0.9–1.1, ~1.9–2.2, ~2.6–3.0 s (flow peaks); settled 3.2–4.0 s (est. from strip)",
+    "principles": "cause and effect: each flying object triggers the change",
+    "relationships": "icons pass on a vertical vector crossing the card; the swap fires at the crossing"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.0, "type": "glitch", "duration": 0.2, "basis": "estimated", "note": "partial artwork swap as first icon passes"},
+      {"t": 2.0, "type": "glitch", "duration": 0.3, "basis": "estimated"},
+      {"t": 2.7, "type": "glitch", "duration": 0.3, "basis": "estimated", "note": "full swap to second design"}
+    ],
+    "rhythm": "three evenly spaced hits about 0.8–1 s apart"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2.5D; card has slight perspective tilt",
+    "parallax": "icons in front of the card",
+    "lighting_materials": "glossy icon tiles"
+  },
+  "graphics": ["ui-cards", "icons", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "comparison", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "reveal", "what": "card appears"},
+      {"t": 1.0, "role": "comparison", "what": "first icon pass, partial swap"},
+      {"t": 2.7, "role": "payoff", "what": "full swap to second design"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layer with two artwork precomps, glitch/displacement preset triggered by markers, icon layers with position keys",
+    "remotion_approach": "card div with CSS 3D tilt; icon divs translating Y; at crossing frame swap image with a 6-frame RGB-split/clip-path slice glitch",
+    "assets_needed": "two card designs, 3 platform icons",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Passing object triggers a glitch swap",
+      "technique_tags": ["glitch", "other:icon-pass-triggers-swap"],
+      "t_start": 0.9, "t_end": 3.0,
+      "what": "Small objects fly across a held card; the moment each one crosses it, the card glitches and its content changes.",
+      "why_it_works": "A visible cause makes the swap feel motivated, and the series of passes builds a rhythm.",
+      "sequence": ["card holds", "object enters from the bottom edge", "crosses card: slice glitch + content swap", "repeat with the next object"],
+      "timing_easing": "~0.2–0.3 s glitch per pass, passes ~0.8–1 s apart (est.)",
+      "requirements": "two or more versions of one layout, small trigger objects",
+      "suitable_for": "platform adaptations, before/after designs, version reveals",
+      "unsuitable_for": "slow, calm pieces",
+      "variations": "a cursor or swipe triggers it; the swap travels with the object as a wipe line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the triggered-swap idea is neat but the glitch is preset-looking and the card is small and murky",
+  "notable": false
+}

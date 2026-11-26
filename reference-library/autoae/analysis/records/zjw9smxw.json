@@ -1,0 +1,73 @@
+{
+  "code": "zjw9smxw",
+  "title": "7-Photo Film Collage Animation 3-Word Red Poster Title",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 7 frames (0.10–1.73 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a three-word red poster title over a film-scan paper layout scattered with photo prints, all jittering like stop-motion",
+    "purpose": "punchy poster-style title card or reel opener with an analogue feel",
+    "audience": "creators, fashion and lifestyle social",
+    "genre": ["kinetic-typography", "slideshow-photo-montage"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["retro-nostalgic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; three words stepped diagonally (top-centre, middle-right, bottom-left); photo prints scattered at edges and centre; film edge markings top and bottom",
+    "palette_note": "warm grey concrete-paper ground, deep red condensed type, desaturated green landscape photos, black film-border marks",
+    "lighting": "flat scan lighting",
+    "depth": "flat-2d",
+    "texture": "paper and concrete grain, film-edge printing, soft shadow under prints",
+    "hierarchy": "red words > photos > film markings"
+  },
+  "typography": {
+    "present": true,
+    "faces": "ultra-condensed bold sans (Bebas-like) (est.)",
+    "weights_scale": "~25% H stacked words, each word on its own line",
+    "placement": "stepped diagonal, words overlap photos",
+    "line_breaks": "one word per line, staggered left/right",
+    "kinetic": ["word-by-word", "stretch-squash"],
+    "readability": "high; three huge words"
+  },
+  "motion": {
+    "summary": "Words fade in one after another while the whole layout jitters by a few pixels every other frame, like a stop-motion scan. Near the end the type stretches taller and the composition shifts slightly.",
+    "techniques": ["stagger-cascade", "collage-pop", "other:stop-motion-jitter"],
+    "easing": "stepped: position changes on alternating frames with no interpolation (zig-zag flow on strip)",
+    "timing": "words 0.3–0.9 s; jitter throughout; type stretch ~1.6–1.77 s (estimated from sheet and strip)",
+    "principles": "none of the classic ones; the charm is in deliberate imperfection",
+    "relationships": "type and photos jitter independently, so layers feel like loose paper"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "single held card with constant nervous energy"},
+  "camera_3d": {"moves": ["shake"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook"], "beats": [{"t": 0.87, "role": "hook", "what": "three-word title complete"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) wiggle expression posterised to 12–15 fps (posterizeTime) on each layer; scanned paper texture; text layers with opacity keyframes",
+    "remotion_approach": "seeded random offsets recomputed every 2 frames (Math.floor(frame/2)) per layer; noise texture overlay; word opacity stagger",
+    "assets_needed": "paper/film-scan texture, 5–7 photos",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "On-twos layer jitter for an analogue collage",
+      "technique_tags": ["other:stop-motion-jitter", "collage-pop"],
+      "t_start": 0.0, "t_end": 1.77,
+      "what": "Each layer jumps by a few pixels on every second frame with no easing, while content otherwise holds still.",
+      "why_it_works": "It reads as handmade stop-motion or a re-scanned print, adding energy to a static poster.",
+      "sequence": ["layout placed", "random offset per layer every 2 frames", "words fade in during the jitter"],
+      "timing_easing": "stepped at ~15 updates/s, offsets ~2–6 px (est.)",
+      "requirements": "texture-heavy layout",
+      "suitable_for": "retro, fashion, zine-style titles",
+      "unsuitable_for": "clean corporate or UI content",
+      "variations": "jitter rotation too; jitter only on the beat; jitter amplitude falls off to a lock",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing analogue poster texture and strong type; very short and thin on motion ideas",
+  "notable": false
+}

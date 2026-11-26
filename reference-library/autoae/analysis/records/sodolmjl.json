@@ -1,0 +1,80 @@
+{
+  "code": "sodolmjl",
+  "title": "Animated Google Search with Images",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a search page where a cursor types a query, then the camera travels down a tilted stack of result images, ending on a logo and tagline",
+    "purpose": "'search it and see' style showcase of several images that ends on a brand",
+    "audience": "creators, marketers",
+    "genre": ["ui-ux-walkthrough", "social-creator"],
+    "use_case": ["feature-showcase", "app-demo", "outro-cta"],
+    "tone": ["corporate-clean", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "search logo + bar in the upper half; result cards stacked vertically below and seen at a tilted 3D angle; ends on a small centred logo with a typed line",
+    "palette_note": "light grey ground; dark pill search bar; violet/indigo placeholder cards; violet logo disc",
+    "lighting": "soft drop shadows on cards",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "search query > result cards > closing logo"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (est.)",
+    "weights_scale": "query ~2.5% H; closing line small",
+    "placement": "inside the search bar; closing line under the logo",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter"],
+    "readability": "medium"
+  },
+  "motion": {
+    "summary": "A cursor clicks a dark search bar and types a query while the page tilts slightly. After the search click the camera glides down a long tilted column of image cards that pass by with gentle rotation. It cuts to a small logo with a typed tagline.",
+    "techniques": ["cursor-click-sim", "device-mockup-scroll", "parallax-layers"],
+    "easing": "typing linear; camera travel slow continuous with soft ease (est.)",
+    "timing": "typing 0.9–2.6 s; search click ~2.9 s; tilt and scroll 3.5–13.3 s (shot cut 3.5 s measured); logo end 13.37–14.5 s (hold 13.53–14.5 s measured)",
+    "principles": "follow-through: cards keep drifting while the camera decelerates",
+    "relationships": "cards share one tilted plane; camera moves along it"
+  },
+  "editing": {"shot_count": 3, "transitions": [{"t": 3.5, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "cut detector at the start of the tilt; visually near-continuous"}, {"t": 13.37, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "cut to logo end card"}], "rhythm": "short UI setup, very long scroll, short end card"},
+  "camera_3d": {"moves": ["dolly-3d", "tilt"], "perspective": "3D tilted plane, moderate perspective", "parallax": "cards at slightly different depths", "lighting_materials": "flat cards with soft shadows"},
+  "graphics": ["search-bar", "browser-window", "photo-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof", "cta"],
+    "beats": [
+      {"t": 0.9, "role": "hook", "what": "query typed"},
+      {"t": 3.6, "role": "proof", "what": "results pour down"},
+      {"t": 13.5, "role": "cta", "what": "logo + tagline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers for the page and cards, camera dolly with keyframed position/orientation, typewriter animator, cursor precomp",
+    "remotion_approach": "CSS 3D: page container rotateX/rotateZ, translateY tied to frame for scroll; cards spaced along Y with small random rotation; typed query via substring",
+    "assets_needed": "generic search UI (no real engine branding), 5–6 images, logo",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Query typed, then a camera glide down a tilted results column",
+      "technique_tags": ["cursor-click-sim", "device-mockup-scroll", "typewriter"],
+      "t_start": 0.9, "t_end": 13.3,
+      "what": "A cursor types into a search bar and clicks; the page tilts into 3D and the camera travels down a long column of image results.",
+      "why_it_works": "The search frames the images as 'what you get'; the tilted scroll shows many items quickly with depth.",
+      "sequence": ["cursor clicks bar", "query types", "search click", "page tilts", "camera glides down cards with light rotation"],
+      "timing_easing": "typing ~1.7 s; scroll ~9.8 s near-linear (est.)",
+      "requirements": "rebuilt search UI, a set of result images",
+      "suitable_for": "portfolio reels, 'search results' showcases, product grids",
+      "unsuitable_for": "short edits; scroll is long",
+      "variations": "grid results instead of a column; speed ramp to a hero result",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "coherent narrative and decent 3D scroll; the long uniform glide and placeholder end card are flat",
+  "notable": false
+}

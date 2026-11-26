@@ -1,0 +1,79 @@
+{
+  "code": "fvpv58cc",
+  "title": "3D Slide-In with 4-Footage Reveal",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a row of three labelled footage cards slides in, then the row swings back in 3D and up while a fourth large card and a text block rise beneath",
+    "purpose": "vertical post showing three items then one featured item",
+    "audience": "short-form creators, portfolio posts",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["energetic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; upper half: three cards in a perspective row with heading; lower half: text block left + large card right",
+    "palette_note": "charcoal ground with soft centre glow; green / purple / navy placeholder cards; white type",
+    "lighting": "soft centre glow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "featured card + text > card row"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold grotesk (est.)",
+    "weights_scale": "heading ~3% H; labels small caps; lower block ~5% H, 4 short lines",
+    "placement": "heading above row, labels under cards, text block lower-left",
+    "line_breaks": "lower block one word per line",
+    "kinetic": ["slide-in"],
+    "readability": "medium; heading and labels small"
+  },
+  "motion": {
+    "summary": "Three cards slide in from the right in a flat row under a heading. The row then rotates into perspective and moves up and left, and a large card plus a stacked text block rise into the space it leaves.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "parallax-layers"],
+    "easing": "ease-out slide; smooth 3D swing (est.)",
+    "timing": "row in 0.3–1.0 s; swing + lower reveal 1.5–2.4 s (flow peak ~2.0 s); hold 2.4–4.03 s (from strip)",
+    "principles": "overlap: lower content rises while the row is still rotating",
+    "relationships": "row moves up/back as the new content moves up/forward: shared vertical vector, different depths"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.5, "type": "push-slide", "duration": 0.9, "basis": "estimated", "note": "the row's 3D swing makes room for the second section"}], "rhythm": "two beats then hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "row rotated on Y into perspective", "parallax": "row recedes while lower content comes forward", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "three items"},
+      {"t": 2.4, "role": "emphasis", "what": "featured item + text"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers parented to a null; Y rotation + position keys",
+    "remotion_approach": "row container with perspective and rotateY/translate interpolation; lower section translateY with spring",
+    "assets_needed": "four clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Row swings back into perspective to make room for the featured item",
+      "technique_tags": ["parallax-layers", "ease-out-entrance"],
+      "t_start": 1.5, "t_end": 2.4,
+      "what": "A flat row of items rotates away into perspective and shifts up, freeing the lower half for a larger featured item and its text.",
+      "why_it_works": "Rotating the old content back demotes it without removing it, so the new item clearly ranks higher.",
+      "sequence": ["flat row holds", "row rotates ~25° on Y and moves up-left", "featured card + text rise from below"],
+      "timing_easing": "~0.9 s, ease-in-out (est.)",
+      "requirements": "a row of 3 items and one featured item",
+      "suitable_for": "'three options, one pick', portfolio highlights",
+      "unsuitable_for": "landscape layouts with little vertical space",
+      "variations": "row tilts on X and slides to the top as a shelf",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the demotion move is smart; the cropped first card and small labels look unfinished",
+  "notable": false
+}

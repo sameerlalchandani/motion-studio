@@ -1,0 +1,72 @@
+{
+  "code": "o6xbwa5j",
+  "title": "Square Video Flowchart with Glowing Points & Linked Text",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dashed square traced by a glowing node with labelled badges at three corners, ending in a wide shot with a centre logo",
+    "purpose": "3-step process or cycle diagram",
+    "audience": "business and explainer creators",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "square centred; badges at three corners; logo orb centred at the end",
+    "palette_note": "near-black with soft grey centre glow; dashed grey guide; orange-to-yellow traced edges; violet badges; orange labels",
+    "lighting": "glow on badges",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "centre logo > active node > labels"
+  },
+  "typography": {"present": true, "faces": "bold sans (est.)", "weights_scale": "~2% W close, ~1% W wide", "placement": "beside each corner", "line_breaks": "one short label each", "kinetic": ["typewriter"], "readability": "high close, low wide"},
+  "motion": {
+    "summary": "Same system as the pentagon version but on a square: the node runs down and along the edges with the camera locked on it, stamping labelled badges. Here the camera makes a big jump between corners (a fast whip/reframe), then pulls out to the whole square and a logo pops into the middle.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "scale-burst"],
+    "easing": "edge travel ease-in-out; reframes fast (est.)",
+    "timing": "first edge 0.1–1.4 s; second ~2.3–3.3 s; camera jump ~5.0–5.6 s (large diff/flow peaks); third corner ~6.6 s; pull-back 7.0–7.6 s; logo ~7.8 s; holds 1.13–1.87, 3.77–4.47 and 8.13–10.7 s (measured)",
+    "principles": "staging: one corner at a time",
+    "relationships": "camera follows the node; badges persist"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 5.0, "type": "whip-pan", "duration": 0.6, "basis": "estimated", "note": "camera jumps to the next unexplored edge"}], "rhythm": "steps with holds, a whip, a pull-back"},
+  "camera_3d": {"moves": ["follow", "pan", "pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["flow-diagram", "logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "step 1"},
+      {"t": 4.3, "role": "explanation", "what": "step 2"},
+      {"t": 7.8, "role": "payoff", "what": "full square with centre logo"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) same rig as the pentagon flowchart: dashed guide, gradient stroke Trim Paths, node on trim end, camera null",
+    "remotion_approach": "SVG square path; dashoffset per edge; badge via getPointAtLength; container transform keyed per step",
+    "assets_needed": "icon per node",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Close-follow on a diagram with a whip to the next unvisited edge",
+      "technique_tags": ["follow", "whip-pan", "path-draw-stroke"],
+      "t_start": 0.1, "t_end": 7.6,
+      "what": "The camera stays tight on a node as it traces a square, then whips across to pick up the next edge instead of following the whole way, before pulling back for the overview.",
+      "why_it_works": "Skipping dead travel with a whip keeps pace up, while the final wide pays off the hidden shape.",
+      "sequence": ["node traces edge, camera tight", "label at corner", "fast camera whip to next edge start", "node continues", "pull-back reveals the square", "centre mark pops"],
+      "timing_easing": "~1.5 s per edge; whip ~0.6 s (est.)",
+      "requirements": "closed path diagram",
+      "suitable_for": "3–4 step cycles",
+      "unsuitable_for": "long sequences",
+      "variations": "whip with motion blur; numbered nodes",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "same competent rig as its siblings; the square version feels emptier and the whip is unmotivated",
+  "notable": false
+}

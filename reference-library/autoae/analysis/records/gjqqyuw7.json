@@ -1,0 +1,79 @@
+{
+  "code": "gjqqyuw7",
+  "title": "10-Point Map Causal Relationship Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a stylised parchment map of ten labelled regions split by a winding river; a glowing orb travels the river from bottom to top past each region",
+    "purpose": "show a chain of linked factors or places along one path",
+    "audience": "history, geography and explainer viewers",
+    "genre": ["maps-timelines-geo", "educational-explainer", "history-documentary"],
+    "use_case": ["map-route", "process-steps", "list-reveal"],
+    "tone": ["retro-nostalgic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; S-curving river runs diagonally top-left to bottom-right; ten irregular region plates fill both banks; labels set along each plate's angle",
+    "palette_note": "brown and tan parchment; dark chocolate river; pale cream gaps between plates; white glowing orb",
+    "lighting": "soft vignette; orb has a white comet glow",
+    "depth": "flat-2d",
+    "texture": "paper grain, embossed plate edges",
+    "hierarchy": "moving orb > region labels > river"
+  },
+  "typography": {
+    "present": true,
+    "faces": "grotesk medium (est.)",
+    "weights_scale": "labels vary ~2–6% W by plate size",
+    "placement": "inside each plate, rotated to the plate's long axis",
+    "line_breaks": "one short label per plate",
+    "kinetic": ["static"],
+    "readability": "medium; labels are on screen the whole time"
+  },
+  "motion": {
+    "summary": "The whole map is static except a subtle paper boil; a bright orb with a short trail enters from the bottom-right and flows up the river, passing every region, and exits at the top. The map then holds.",
+    "techniques": ["trail-motion-blur", "other:path-follow-orb", "other:paint-boil-jitter"],
+    "easing": "orb speed fairly constant, slight acceleration in straights (est.)",
+    "timing": "orb enters ~0.6 s, mid-river ~3.0 s, exits top ~5.4 s; holds 0.47–1.0, 6.9–8.33, 8.37–9.1 s (measured from metrics); boil on twos throughout, stronger 2.0–5.0 s (strip sawtooth)",
+    "principles": "none beyond steady travel",
+    "relationships": "the orb links regions in the order of the river; position on the path implies sequence or causation"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one continuous traverse, long hold after"},
+  "camera_3d": {"moves": ["static"], "perspective": "top-down map", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["map", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "orb enters at river mouth"},
+      {"t": 5.43, "role": "explanation", "what": "orb reaches the source"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) illustrated map plate, solid with trail via echo or motion sketch along river path, posterize-time boil",
+    "remotion_approach": "SVG river path; getPointAtLength for orb position by frame; trail = a few lagging copies with decreasing opacity",
+    "assets_needed": "region map illustration",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Glowing orb follows a river to link regions in order",
+      "technique_tags": ["other:path-follow-orb", "trail-motion-blur"],
+      "t_start": 0.6, "t_end": 5.4,
+      "what": "A bright dot with a soft comet trail travels a winding channel across a labelled map, touching each region in turn.",
+      "why_it_works": "One moving light ties many labels into a sequence without arrows, and the meandering path keeps the eye busy.",
+      "sequence": ["orb enters at one end", "follows the channel's curves", "passes each region", "exits the other end"],
+      "timing_easing": "~4.8 s traverse, near-constant speed (est.)",
+      "requirements": "one central path, regions along it",
+      "suitable_for": "cause chains, supply routes, journey stories",
+      "unsuitable_for": "non-linear relationships",
+      "variations": "regions light up as the orb passes; orb pauses at each",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice textured map, but the orb doesn't interact with regions, so the 'causal' idea isn't shown",
+  "notable": false
+}

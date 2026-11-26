@@ -1,0 +1,80 @@
+{
+  "code": "z8jibnjb",
+  "title": "3-Text Carousel with Smooth Blur Transition",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.43 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three oversized words that slide through the frame like a horizontal reel",
+    "purpose": "punch out three key words in sequence",
+    "audience": "social / short-form viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["list-reveal", "title-card"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one word fills ~80% of frame width, vertically centred; the previous word stays partly visible at the left edge",
+    "palette_note": "pure black and white only",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "current word > blurred previous word sliver"
+  },
+  "typography": {
+    "present": true,
+    "faces": "ultra-condensed heavy grotesk, all caps (est.)",
+    "weights_scale": "black weight, ~45% H cap height",
+    "placement": "centred, edge to edge",
+    "line_breaks": "single line",
+    "kinetic": ["slide-in", "swap-replace"],
+    "readability": "very high"
+  },
+  "motion": {
+    "summary": "A huge word slowly grows on screen, then the whole row whips left with heavy horizontal motion blur and the next word lands. The previous word stays as a blurred sliver at the left edge, so it reads like a strip passing a window.",
+    "techniques": ["trail-motion-blur", "carousel-wheel"],
+    "easing": "fast ease-in-out whip with blur peaking mid-move; slow linear scale drift during holds (est.)",
+    "timing": "whip 1: ~2.0–2.6 s; whip 2: ~3.9–4.5 s (flow plateaus on strip); words hold ~1.5–2 s between",
+    "principles": "anticipation absent; blur sells speed",
+    "relationships": "all words on one strip that moves as a unit"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.0, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "strip whip with motion blur"}, {"t": 3.9, "type": "push-slide", "duration": 0.6, "basis": "estimated"}], "rhythm": "hold, whip, hold, whip, hold"},
+  "camera_3d": {"moves": ["push-in", "pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB); whip spacing ~1.9 s suggests beat-synced cuts"},
+  "story": {
+    "structure": ["hook", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "first word fills frame"},
+      {"t": 2.6, "role": "emphasis", "what": "second word lands"},
+      {"t": 4.5, "role": "payoff", "what": "third word lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one text row with position keyframes, directional blur or native motion blur, slow scale on a parent null",
+    "remotion_approach": "flex row translateX between word offsets with easeInOut; filter blur scaled by velocity; parent scale interpolate 1→1.08",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Edge-to-edge word strip with velocity blur whips",
+      "technique_tags": ["trail-motion-blur", "push-slide"],
+      "t_start": 0.1, "t_end": 4.5,
+      "what": "Words sit side by side on one strip, each big enough to fill the frame. The strip whips left between words with blur scaled to speed, leaving the last word as a sliver at the edge.",
+      "why_it_works": "Keeps type at maximum size while still feeling like continuous movement; the leftover sliver connects each word to the last.",
+      "sequence": ["word N holds with slow push-in", "strip accelerates left, blur rises", "word N+1 lands centred, blur clears", "word N remains cropped at the left edge"],
+      "timing_easing": "~0.6 s whip, ease-in-out; holds ~1.5–2 s (est.)",
+      "requirements": "short words in a condensed face",
+      "suitable_for": "three-word slogans, beat-synced word hits",
+      "unsuitable_for": "sentences, small text",
+      "variations": "vertical strip; alternate colours per word; whip on every beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "bold and readable, blur is well handled; very basic and the sliver framing looks slightly accidental",
+  "notable": false
+}

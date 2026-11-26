@@ -1,0 +1,1470 @@
+{
+ "video": "video_044",
+ "topic": "Let's design Cloudflare Workers: one deploy (hash 3f9a1c2e) followed through ship, reach, run, warm, data and attack",
+ "sampling": "8 contact sheets at 1 fps (151 frames) + 15 frame_strip close-ups (11 at 30 fps, 4 at 15 fps; 600 frames, about 24 s inspected frame by frame) + measure_frame on 7 frames. Internals of shots 7, 13 (before 92.3), 14 and 16 (after 134.6) come from sheets only (est.).",
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.0,
+   "narration": "Let's design Cloudflare Workers.",
+   "visual_concept": "Hero 3D orange Cloudflare cloud with floor reflection on near-black. A sheen crosses it, it tilts and explodes into an iso layer stack (table of contents) with mono leader labels QUICKSILVER, ANYCAST, SERVERS, WORKERD, DURABLE OBJECTS and a CLOUDFLARE wordmark below. On 'Workers' the orange Workers chevron emblem lights on the top layer and emits a ground ring.",
+   "layout": "No narrator 0-2.3 s. Stack centred 0.30-0.62 H, labels left/right on leaders, wordmark at ~0.64 H.",
+   "elements": [
+    "3d-brand-logo",
+    "iso-layer-stack",
+    "mono-leader-labels",
+    "wordmark",
+    "product-emblem",
+    "ground-ring"
+   ],
+   "caption_style": "keyword-box (dark) on 'Workers.'",
+   "animations": [
+    {
+     "what": "sheen across cloud",
+     "type": "specular sweep",
+     "from": "left",
+     "start": 0.033,
+     "end": 0.2,
+     "easing": "linear (est.)",
+     "basis": "measured: f1-f6",
+     "notes": ""
+    },
+    {
+     "what": "cloud explodes into layer stack",
+     "type": "tilt to iso + vertical separation",
+     "from": "flat logo",
+     "start": 0.233,
+     "end": 0.4,
+     "easing": "ease-out",
+     "basis": "measured: f7-f12",
+     "notes": "events burst 0.03-0.87 peaks at 0.2"
+    },
+    {
+     "what": "leader labels",
+     "type": "blur-in, staggered ~2 f",
+     "from": "-",
+     "start": 0.43,
+     "end": 0.67,
+     "easing": "step",
+     "basis": "measured: f13-f20",
+     "notes": ""
+    },
+    {
+     "what": "CLOUDFLARE wordmark",
+     "type": "blur-in",
+     "from": "-",
+     "start": 0.6,
+     "end": 0.7,
+     "easing": "ease-out",
+     "basis": "measured: f18-f21",
+     "notes": ""
+    },
+    {
+     "what": "Workers emblem + ring",
+     "type": "emblem lights on top layer, thin orange ellipse ring expands across the floor plane",
+     "from": "stack top",
+     "start": 1.233,
+     "end": 1.6,
+     "easing": "ease-out",
+     "basis": "measured: f37-f48",
+     "notes": "lands on 'Workers.' (1.28)"
+    },
+    {
+     "what": "emblem extracted",
+     "type": "emblem grows and glows while stack dims",
+     "from": "top layer",
+     "start": 1.6,
+     "end": 1.87,
+     "easing": "ease-out (est.)",
+     "basis": "measured: f48-f56",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip dark->light: scene smears down with vertical blur, ground passes through grey, only the Workers emblem survives",
+    "duration": 0.13,
+    "basis": "measured: f56-f60"
+   },
+   "sfx_guess": "unverifiable (transient 0.30 within 0.3 s of 'Let's')",
+   "pattern_ids": [
+    "DIA-ISO-STACK-TOC",
+    "FX-SHEEN-SWEEP",
+    "TRN-HERO-PROMOTE",
+    "TRN-THEME-FLIP-CHAPTER",
+    "TRN-PUSH-UP-BLUR",
+    "CAP-KEYWORD-SELECT-BOX"
+   ]
+  },
+  {
+   "id": 2,
+   "start": 2.0,
+   "end": 5.23,
+   "narration": "A worker is your code running the moment a request arrives.",
+   "visual_concept": "On light #F9F9F9 the surviving Workers emblem shrinks and docks as the file-tab icon of a redrawn code editor card (src/index.ts, wrangler.jsonc, chat-api). The fetch handler types in. A 'GET /rooms/42' pill drops above; REQUEST and RESPONSE panels fill ('200 OK', 'hi from CDG').",
+   "layout": "Narrator rises in from the bottom at 2.3 s. Editor card 0.34-0.47 H, request/response strip 0.48-0.53 H.",
+   "elements": [
+    "code-editor-card",
+    "file-tab-icon",
+    "request-pill",
+    "request-response-panels",
+    "syntax-highlighted-code"
+   ],
+   "caption_style": "other: light theme (CAP-LIGHT-BG-INVERT), keyword box on 'code', 'request'",
+   "animations": [
+    {
+     "what": "emblem docks into editor tab",
+     "type": "shrink + translate into tab icon slot while card rises with blur",
+     "from": "stage centre",
+     "start": 2.33,
+     "end": 2.5,
+     "easing": "ease-out",
+     "basis": "measured: f70-f75",
+     "notes": ""
+    },
+    {
+     "what": "code typing",
+     "type": "typewriter, ~1 token per frame",
+     "from": "-",
+     "start": 2.5,
+     "end": 3.3,
+     "easing": "linear",
+     "basis": "measured: f75-f78+",
+     "notes": ""
+    },
+    {
+     "what": "request pill + panels",
+     "type": "drop-in + fill",
+     "from": "top",
+     "start": 3.8,
+     "end": 4.6,
+     "easing": "ease-out (est.)",
+     "basis": "estimated: sheet 4-5 s, burst 3.8-4.2",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "in-place continuation (terminal appears below editor)",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "TXT-TYPEWRITER-CURSOR",
+    "CAP-LIGHT-BG-INVERT",
+    "TRN-THEME-FLIP-CHAPTER"
+   ]
+  },
+  {
+   "id": 3,
+   "start": 5.23,
+   "end": 7.03,
+   "narration": "You type wrangler deploy, and seconds later,",
+   "visual_concept": "A dark zsh terminal card slides in under the editor joined by a small down arrow; '$ npx wrangler deploy' types, then the deploy log prints (Total Upload, Uploaded chat-api, Current Version ID 3f9a1c2e).",
+   "layout": "Editor 0.33-0.41 H, arrow, terminal 0.43-0.50 H.",
+   "elements": [
+    "terminal-card",
+    "flow-arrow",
+    "deploy-log",
+    "version-hash"
+   ],
+   "caption_style": "standard light; 'seconds' word blurs heavily on entry",
+   "animations": [
+    {
+     "what": "terminal enters",
+     "type": "fly-in with blur",
+     "from": "bottom",
+     "start": 5.13,
+     "end": 5.5,
+     "easing": "ease-out",
+     "basis": "events burst 5.13-6.73 peak 0.15",
+     "notes": "flow 9691 px/s is a blur artefact"
+    },
+    {
+     "what": "command typing + log print",
+     "type": "typewriter then line dump",
+     "from": "-",
+     "start": 5.5,
+     "end": 6.7,
+     "easing": "linear (est.)",
+     "basis": "estimated: sheets 5-7 s",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "dock: terminal shrinks to a thumbnail top-left while a Workers dashboard card rises",
+    "duration": 0.2,
+    "basis": "measured: f209-f215"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "TXT-TYPEWRITER-CURSOR",
+    "OBJ-SIBLING-THUMB-DOCK"
+   ]
+  },
+  {
+   "id": 4,
+   "start": 7.03,
+   "end": 11.97,
+   "narration": "it runs in more than 330 cities on Cloudflare's own servers.",
+   "visual_concept": "Redrawn Workers dashboard: Requests 0->1 with a spike, Versions row types the hash 3f9a1c2e. The hash lifts out as a white pill, a night-earth globe grows out of the card centre, city lights pop orange as a big counter rolls to 330 and an orange '+' pops; then the globe spins with mono IATA codes (CDG, IST, LOS, JNB...). Footnote 'cloudflare.com/network'.",
+   "layout": "Counter top-left ~0.42 H, hash pill beside it, globe 0.43-0.62 H centred.",
+   "elements": [
+    "dashboard-card",
+    "metric-sparkline",
+    "hash-pill",
+    "night-globe",
+    "city-dot-lights",
+    "big-counter",
+    "iata-labels",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (light) on '330'",
+   "animations": [
+    {
+     "what": "hash pill lifts from Versions row",
+     "type": "extract + scale",
+     "from": "dashboard row",
+     "start": 7.9,
+     "end": 8.03,
+     "easing": "ease-out",
+     "basis": "measured: f237-f241",
+     "notes": ""
+    },
+    {
+     "what": "globe grows out of card",
+     "type": "scale-up from card centre, card dissolves",
+     "from": "card centre",
+     "start": 7.97,
+     "end": 8.17,
+     "easing": "ease-out",
+     "basis": "measured: f239-f245",
+     "notes": ""
+    },
+    {
+     "what": "city counter 170->330",
+     "type": "count-up with city dots popping in sync",
+     "from": "-",
+     "start": 8.03,
+     "end": 8.7,
+     "easing": "expo-out",
+     "basis": "measured: 240@f243, 302@f247, 325@f253, 329@f259, 330@f261",
+     "notes": ""
+    },
+    {
+     "what": "orange '+' suffix",
+     "type": "pop",
+     "from": "-",
+     "start": 8.83,
+     "end": 8.9,
+     "easing": "step",
+     "basis": "measured: f265",
+     "notes": ""
+    },
+    {
+     "what": "globe spin + IATA labels",
+     "type": "slow rotation, labels blur in",
+     "from": "-",
+     "start": 9.1,
+     "end": 11.5,
+     "easing": "linear (est.)",
+     "basis": "measured start f275; rest est.",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "globe exits, chapter rail draws in at top of stage; phones fan in",
+    "duration": 0.3,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "DIA-PAYLOAD-THREAD",
+    "TXT-EXTRACT-SCALE",
+    "DIA-GLOBE-CITY-COUNT",
+    "TXT-LIVE-COUNTER",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 5,
+   "start": 11.97,
+   "end": 14.43,
+   "narration": "Let's follow it from that command to someone's screen.",
+   "visual_concept": "The chapter rail draws on: Cloudflare cloud mark plus six tiny mono uppercase chapters SHIP REACH RUN WARM DATA ATTACK on a hairline with a progress tick. Three iPhones fan in (centre one forward) showing the 'room-42' chat app, with user avatars at the sides.",
+   "layout": "Rail at 0.28-0.31 H (measured y 538-599), phones 0.31-0.56 H.",
+   "elements": [
+    "chapter-rail",
+    "brand-mark",
+    "phone-fan",
+    "chat-app-ui",
+    "avatar-chips"
+   ],
+   "caption_style": "keyword-box (light) on 'screen.'",
+   "animations": [
+    {
+     "what": "rail draws in",
+     "type": "labels blur in left to right, hairline draws",
+     "from": "left",
+     "start": 12.57,
+     "end": 12.8,
+     "easing": "ease-out (est.)",
+     "basis": "estimated: sheet 12-13, burst 12.57-12.8",
+     "notes": ""
+    },
+    {
+     "what": "phones fan in",
+     "type": "rise + spread with blur",
+     "from": "bottom",
+     "start": 12.97,
+     "end": 13.53,
+     "easing": "ease-in-out (est.)",
+     "basis": "events burst 12.97-13.53",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip light->dark: phones drop with vertical blur while ground passes light grey -> mid grey -> #111, server grid rises",
+    "duration": 0.13,
+    "basis": "measured: f432-f436"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-CHAPTER-RAIL-STAT",
+    "UI-REDRAWN-INTERFACE",
+    "TRN-THEME-FLIP-CHAPTER",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 6,
+   "start": 14.43,
+   "end": 28.9,
+   "narration": "First, shipping it. Every Cloudflare server reads from Quicksilver, Cloudflare's own settings database. Your deploy is written once in a few core data centers, then passed down a tree to every city. 99% of changes arrive everywhere in about a quarter of a second.",
+   "visual_concept": "SHIP chapter on dark. A 5x3 grid of mini server racks labelled LHR FRA CDG AMS MAD / NRT SIN ORD IAD BOM / JNB SYD DXB LAX GRU. A dark Quicksilver key/value panel (dns/chat-api 104.21.32.1, waf/rules ...) types rows. Three 'core' chips (one with the hash) light orange; a tree of relay nodes draws down to the city racks. A stopwatch gauge appears with a % readout (97% -> 99%) and a slowed timer 0.00 -> 0.25 s while an orange arc sweeps behind the hand and orange dots run down the tree; racks outline orange as reached. Footnote 'median 107 ms, Cloudflare blog'.",
+   "layout": "Rail 0.28-0.31 H, panel/core row 0.33-0.40 H, racks 0.55-0.66 H, gauge centred ~0.44 H over the dimmed tree.",
+   "elements": [
+    "chapter-rail",
+    "server-rack-grid",
+    "iata-labels",
+    "kv-table-panel",
+    "core-chips",
+    "tree-diagram",
+    "stopwatch-gauge",
+    "packet-dots",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (dark) on 'shipping', 'core', 'tree', 'city.', '99%', 'everywhere', 'quarter'",
+   "animations": [
+    {
+     "what": "SHIP label turns orange",
+     "type": "colour swap on spoken 'shipping'",
+     "from": "-",
+     "start": 15.2,
+     "end": 15.27,
+     "easing": "step",
+     "basis": "measured: f456-f458",
+     "notes": ""
+    },
+    {
+     "what": "Quicksilver panel rows",
+     "type": "rows type in",
+     "from": "-",
+     "start": 17.0,
+     "end": 19.7,
+     "easing": "linear (est.)",
+     "basis": "estimated: sheets",
+     "notes": ""
+    },
+    {
+     "what": "tree draws to cities",
+     "type": "line draw + node pop",
+     "from": "core chips",
+     "start": 24.23,
+     "end": 25.03,
+     "easing": "ease-in (est.)",
+     "basis": "events burst 24.23-25.03",
+     "notes": ""
+    },
+    {
+     "what": "stopwatch timer + arc",
+     "type": "hand sweep with filled arc, timer counts slowed time",
+     "from": "0.00 s",
+     "start": 25.67,
+     "end": 27.9,
+     "easing": "ease-in (accelerating)",
+     "basis": "measured: 0.01@f771, 0.03@f782, 0.13@f795; 0.25 s at ~27.9 (sheet)",
+     "notes": ""
+    },
+    {
+     "what": "packets down tree",
+     "type": "orange dots travel the tree edges",
+     "from": "core",
+     "start": 26.13,
+     "end": 26.5,
+     "easing": "linear (est.)",
+     "basis": "measured: f782-f795",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "in-chapter swap: grid fades, white docs card rises (blur push)",
+    "duration": 0.2,
+    "basis": "estimated (hard-change candidate 28.9, burst 28.9-30.0)"
+   },
+   "sfx_guess": "candidate whoosh/tick at 15.74 (transient 1.77, 0.06 s after 'it.' end, ≥0.1 s from word starts); 26.78 candidate tick",
+   "pattern_ids": [
+    "TRN-THEME-FLIP-CHAPTER",
+    "UI-CHAPTER-RAIL-STAT",
+    "DIA-PAYLOAD-THREAD",
+    "UI-REDRAWN-INTERFACE",
+    "DIA-NETWORK-PACKET-WIRES",
+    "UI-STOPWATCH-COUNT",
+    "TXT-SOURCE-FOOTNOTE",
+    "FX-GRID-PAPER-BG",
+    "FX-FOCUS-DIM"
+   ]
+  },
+  {
+   "id": 7,
+   "start": 28.9,
+   "end": 35.3,
+   "narration": "And pages, Cloudflare's website hosting? It always ran on workers underneath, so new projects should start on workers.",
+   "visual_concept": "Redrawn Cloudflare Docs page card 'Cloudflare Pages' with a blue callout 'Are you sure you want to use Pages?'. A 'my-site' Pages project card slides up; on 'underneath' it flips to reveal an orange 'Asset Server Worker' card (GET /index.html 200). The line 'Start new projects with Workers.' gets highlighted.",
+   "layout": "White card 0.33-0.55 H on dark ground.",
+   "elements": [
+    "docs-page-card",
+    "callout-box",
+    "project-card",
+    "underside-reveal-card",
+    "text-highlight"
+   ],
+   "caption_style": "keyword-box (dark) on 'Workers', 'start'",
+   "animations": [
+    {
+     "what": "docs card enters",
+     "type": "rise with blur",
+     "from": "bottom",
+     "start": 28.9,
+     "end": 29.2,
+     "easing": "ease-out",
+     "basis": "events burst 28.9-30.0 peak 0.12",
+     "notes": ""
+    },
+    {
+     "what": "project card -> Asset Server Worker",
+     "type": "flip/replace underneath",
+     "from": "-",
+     "start": 31.93,
+     "end": 32.33,
+     "easing": "ease-in (est.)",
+     "basis": "events burst 31.93-32.33",
+     "notes": ""
+    },
+    {
+     "what": "highlight sentence",
+     "type": "marker sweep",
+     "from": "left",
+     "start": 34.8,
+     "end": 35.1,
+     "easing": "linear (est.)",
+     "basis": "estimated: sheet 35 s",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip dark->light: card shrinks/pushes up with blur, satellite map rises, ground through grey",
+    "duration": 0.17,
+    "basis": "measured: f1059-f1063"
+   },
+   "sfx_guess": "candidate at 35.56 (transient 1.19 near the flip; unverifiable)",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "OBJ-FLIP-REVEAL-UNDERSIDE",
+    "UI-PAPER-HIGHLIGHT",
+    "TRN-THEME-FLIP-CHAPTER",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 8,
+   "start": 35.3,
+   "end": 47.87,
+   "narration": "Next, reaching it. Someone in Paris opens your app. Every Cloudflare city uses the same IP addresses. That's anycast, one address that exists in many places at once. So the internet sends each visitor to the closest city.",
+   "visual_concept": "REACH chapter on light. Satellite photo of Europe/Africa in a rounded card. A 'Léa · Paris' avatar pin drops; a phone shows the chat app; a DNS tag 'chat-api.speedy.workers.dev A 104.21.32.1'. Istanbul and Johannesburg tags show the same IP; on 'anycast' the three tags converge into one big orange-outlined IP tag with a glow pulse; the map pulls out to the world; the tag bursts into hundreds of orange city pins with a '0 -> 330+ cities' counter. Then Dubai and Lagos avatars appear routed to their nearest pins.",
+   "layout": "Map card 0.33-0.56 H, full stage width minus 12 px margins.",
+   "elements": [
+    "satellite-map-card",
+    "avatar-pin",
+    "phone-mockup",
+    "dns-tag",
+    "ip-tags",
+    "hero-ip-tag",
+    "city-pins",
+    "city-counter"
+   ],
+   "caption_style": "keyword-box (light) on 'reaching', 'Paris', 'anycast,', 'places', 'closest'",
+   "animations": [
+    {
+     "what": "REACH label turns orange",
+     "type": "colour swap",
+     "from": "-",
+     "start": 36.2,
+     "end": 36.27,
+     "easing": "step",
+     "basis": "measured: f1086-f1088",
+     "notes": ""
+    },
+    {
+     "what": "three IP tags merge",
+     "type": "converge to centre with blur, scale up to hero tag",
+     "from": "Istanbul / Johannesburg / DNS",
+     "start": 42.07,
+     "end": 42.6,
+     "easing": "ease-out",
+     "basis": "measured: f1262-f1278",
+     "notes": "lags 'anycast' (41.86) by ~0.2 s"
+    },
+    {
+     "what": "map pull-out",
+     "type": "zoom out to world",
+     "from": "-",
+     "start": 43.6,
+     "end": 44.1,
+     "easing": "ease-in-out (est.)",
+     "basis": "measured: f1308-f1320",
+     "notes": ""
+    },
+    {
+     "what": "tag bursts into city pins + counter",
+     "type": "radial scatter of orange dots, counter from 0",
+     "from": "hero tag",
+     "start": 44.13,
+     "end": 45.5,
+     "easing": "ease-out (est.)",
+     "basis": "measured start f1324; end from sheet 45 s",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "in-chapter: map shrinks to a thumbnail at top, DevTools panel rises",
+    "duration": 0.3,
+    "basis": "estimated (hard-change 48.0)"
+   },
+   "sfx_guess": "unverifiable (46.78 weak candidate)",
+   "pattern_ids": [
+    "TRN-THEME-FLIP-CHAPTER",
+    "UI-CHAPTER-RAIL-STAT",
+    "DIA-ADDRESS-MERGE-BURST",
+    "TXT-LIVE-COUNTER",
+    "UI-REDRAWN-INTERFACE"
+   ]
+  },
+  {
+   "id": 9,
+   "start": 47.87,
+   "end": 52.67,
+   "narration": "Check the cfray header in your dev tools. It ends with the airport code of the city that answered.",
+   "visual_concept": "Map shrinks to a small thumbnail with a CDG pin; a redrawn Chrome DevTools Network > Headers panel for rooms/42. The cf-ray row highlights, its '-CDG' suffix becomes an orange pill, a black split-flap airport board slides in from the left and the pill flies up into it; the flaps flip and resolve to 'C D G / PARIS / CHARLES DE GAULLE'. Response tab shows 'hi from CDG'.",
+   "layout": "Board + map thumb 0.33-0.40 H, DevTools 0.41-0.53 H.",
+   "elements": [
+    "map-thumbnail",
+    "devtools-panel",
+    "row-highlight",
+    "token-pill",
+    "split-flap-board"
+   ],
+   "caption_style": "keyword-box (light) on 'airport', 'answered.'",
+   "animations": [
+    {
+     "what": "cf-ray row highlight + suffix pill",
+     "type": "row tint then orange pill on '-CDG'",
+     "from": "-",
+     "start": 50.13,
+     "end": 50.3,
+     "easing": "step",
+     "basis": "measured: f1504-f1509",
+     "notes": ""
+    },
+    {
+     "what": "split-flap board slides in",
+     "type": "slide with heavy horizontal blur",
+     "from": "left",
+     "start": 50.57,
+     "end": 50.73,
+     "easing": "ease-out",
+     "basis": "measured: f1517-f1522",
+     "notes": ""
+    },
+    {
+     "what": "token flies to board",
+     "type": "pill lifts from row, arcs up-left into the board",
+     "from": "devtools row",
+     "start": 50.73,
+     "end": 50.97,
+     "easing": "ease-out",
+     "basis": "measured: f1522-f1529",
+     "notes": ""
+    },
+    {
+     "what": "flaps resolve",
+     "type": "letters scramble per flap, settle left to right; sub-lines scramble longer",
+     "from": "-",
+     "start": 50.8,
+     "end": 51.4,
+     "easing": "step",
+     "basis": "measured: f1524-f1540",
+     "notes": "airport (50.76) lands on the board entry"
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip light->dark: server rack rises with vertical blur, ground grey for 2 frames",
+    "duration": 0.13,
+    "basis": "measured: f1580-f1584"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "TXT-SPLIT-FLAP-BOARD",
+    "TXT-SCRAMBLE-SETTLE",
+    "TRN-THEME-FLIP-CHAPTER",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 10,
+   "start": 52.67,
+   "end": 62.07,
+   "narration": "Then, running it. That server also runs thousands of other customers' code. A virtual machine for each means booting a whole computer, which is slow.",
+   "visual_concept": "RUN chapter on dark. 'CDG Paris, one rack of Gen 13 servers': a 'GET /rooms/42' chip with Léa's avatar slides down the rack and stops on one server, which slides out and scales up to a silver 2U chassis. It becomes a top-down AMD EPYC 9965 board (192 cores, 768 GB) with the chat-api chip; tenant chips (rate-limit, geo-redirect, pdf-render...) pop around it. Then a 'memory 768 GB' grid of per-tenant VM cards (runtime / OS / kernel rows) fills to a red 'full' bar; one VM card shows a boot log with a timer to 1.38 s.",
+   "layout": "Rack/board 0.33-0.55 H; queue chips row ~0.56 H.",
+   "elements": [
+    "server-rack",
+    "request-chip",
+    "server-chassis",
+    "motherboard-topdown",
+    "tenant-chips",
+    "vm-card-grid",
+    "memory-bar",
+    "boot-log",
+    "timer-readout"
+   ],
+   "caption_style": "keyword-box (dark) on 'running', 'thousands', 'virtual', 'booting'",
+   "animations": [
+    {
+     "what": "request chip descends rack",
+     "type": "slide down rows",
+     "from": "top",
+     "start": 52.83,
+     "end": 53.4,
+     "easing": "linear (est.)",
+     "basis": "measured: f1585-f1602",
+     "notes": ""
+    },
+    {
+     "what": "server pulls out to camera",
+     "type": "blade slides out, scales to stage",
+     "from": "rack row",
+     "start": 53.5,
+     "end": 53.7,
+     "easing": "ease-out",
+     "basis": "measured: f1605-f1611 (6 f)",
+     "notes": ""
+    },
+    {
+     "what": "tenant chips pop",
+     "type": "stagger pop",
+     "from": "-",
+     "start": 54.07,
+     "end": 54.57,
+     "easing": "ease-out",
+     "basis": "events burst 54.07-54.57",
+     "notes": ""
+    },
+    {
+     "what": "boot timer",
+     "type": "count-up 0.38 -> 1.38 s",
+     "from": "-",
+     "start": 59.7,
+     "end": 60.7,
+     "easing": "linear (est.)",
+     "basis": "estimated: sheets 59-60",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "in-chapter morph (VM cards strip to isolates)",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "unverifiable (57.28 weak candidate)",
+   "pattern_ids": [
+    "TRN-THEME-FLIP-CHAPTER",
+    "DIA-PAYLOAD-THREAD",
+    "OBJ-RACK-BLADE-PULL",
+    "OBJ-STAGGER-POP",
+    "DIA-CAPACITY-DESK",
+    "UI-REDRAWN-INTERFACE"
+   ]
+  },
+  {
+   "id": 11,
+   "start": 62.07,
+   "end": 74.33,
+   "narration": "So workers use V8 isolates, sealed spaces inside one program that's already running, built on Chrome's JavaScript engine. One program, worker deep, holds tens of thousands of them.",
+   "visual_concept": "A blue V8 logo swoops in and lands as the icon of a new 'one process' panel. On the same frames the VM cards shed their runtime/OS/kernel rows, which fly away as tilted streaks; the bare tenant names slide together and repack into a dense 4-column grid of small 'heap' cells (our chat-api cell orange); queued tenants fly in to fill freed slots. 'up 41d' uptime ticks. Chrome icon joins V8, a typed note 'V8 = the JavaScript engine in Chrome'. Panel becomes the workerd GitHub repo card; the grid zooms out into a noise field of thousands of tiny cells with a counter 9,973 -> 10,000+ 'isolates, one process'.",
+   "layout": "Panel 0.33-0.55 H, counter bottom-right of the panel.",
+   "elements": [
+    "v8-logo",
+    "process-panel",
+    "isolate-grid",
+    "heap-cells",
+    "flying-row-streaks",
+    "uptime-readout",
+    "repo-card",
+    "noise-cell-field",
+    "counter",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (dark) on 'sealed', 'workerd,', 'tens'",
+   "animations": [
+    {
+     "what": "V8 logo swoop + dock",
+     "type": "fly-in with blur, docks as panel icon",
+     "from": "right",
+     "start": 61.9,
+     "end": 62.27,
+     "easing": "ease-out",
+     "basis": "measured: f1857-f1868",
+     "notes": ""
+    },
+    {
+     "what": "VM rows strip away",
+     "type": "rows detach as tilted streaks flying diagonally out with motion blur",
+     "from": "VM cards",
+     "start": 62.07,
+     "end": 62.6,
+     "easing": "ease-out",
+     "basis": "measured: f1862-f1878",
+     "notes": ""
+    },
+    {
+     "what": "names repack into isolate grid",
+     "type": "translate to dense grid, cells gain 'heap' labels, queued chips fly in",
+     "from": "-",
+     "start": 62.67,
+     "end": 63.2,
+     "easing": "ease-in-out",
+     "basis": "measured: f1880-f1896",
+     "notes": ""
+    },
+    {
+     "what": "counter to 10,000+",
+     "type": "count-up with '+' in orange",
+     "from": "9,973",
+     "start": 75.0,
+     "end": 75.6,
+     "easing": "expo-out (est.)",
+     "basis": "estimated: sheets 75-76",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "in-chapter: field shrinks to a thumbnail, comparison bars appear",
+    "duration": 0.3,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable (71.83 weak candidate)",
+   "pattern_ids": [
+    "DIA-LAYER-STRIP-REPACK",
+    "OBJ-FLYIN-BLUR",
+    "CAM-PULLBACK-MULTIPLY",
+    "TXT-LIVE-COUNTER",
+    "TXT-TYPEWRITER-CURSOR",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 12,
+   "start": 74.33,
+   "end": 81.03,
+   "narration": "And an isolate starts about 100 times faster than a container. Strangers in one program? That program can't touch files or the network, and the chip itself locks each customer's memory.",
+   "visual_concept": "Two thin timeline bars: 'isolate in workerd ~5 ms' (tiny) vs 'container Node in a container ~500 ms' (long, grey), with a counter '~88x -> ~100x faster to start'. Then a 'workerd one process' panel of coloured hexagon cells with a light-blue sandbox wall; a pink stranger cell sends a probe line to the wall which stops with an x; a 'Files / 0 items' card drops in, then a second probe and 'Network connect(): blocked' card, and a 'one door: UNIX socket' tag. Finally an AMD EPYC chip with an arrow down to a row of coloured key slots (key 1, key 8...), each heap locked with its own hardware key; footnote 'Memory Protection Keys, in production since Sept 2025'.",
+   "layout": "Bars/hex panel 0.33-0.48 H; capability cards 0.49-0.55 H.",
+   "elements": [
+    "timeline-bars",
+    "ratio-counter",
+    "hex-cell-grid",
+    "sandbox-wall",
+    "probe-line",
+    "x-mark",
+    "capability-cards",
+    "chip-render",
+    "colour-key-row",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (dark) on 'hundred', 'container.', 'Strangers', 'network,', 'chip', 'memory.'",
+   "animations": [
+    {
+     "what": "ratio counter ~88x -> ~100x",
+     "type": "count-up, turns orange",
+     "from": "-",
+     "start": 77.0,
+     "end": 77.9,
+     "easing": "expo-out (est.)",
+     "basis": "estimated: sheets 77-78",
+     "notes": ""
+    },
+    {
+     "what": "files probe",
+     "type": "line extends from stranger cell to wall, x tick at wall, card drops in",
+     "from": "pink cell",
+     "start": 76.83,
+     "end": 77.13,
+     "easing": "ease-out",
+     "basis": "measured: f2304-f2314",
+     "notes": ""
+    },
+    {
+     "what": "network probe",
+     "type": "second line to right wall, red mono status types",
+     "from": "pink cell",
+     "start": 77.67,
+     "end": 78.0,
+     "easing": "ease-out",
+     "basis": "measured: f2330-f2340",
+     "notes": ""
+    },
+    {
+     "what": "UNIX socket tag",
+     "type": "blur-in",
+     "from": "-",
+     "start": 78.13,
+     "end": 78.2,
+     "easing": "step",
+     "basis": "measured: f2344-f2346",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip dark->light with blur push",
+    "duration": 0.13,
+    "basis": "estimated (hard-change 81.03; same mechanics as measured flips)"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "DIA-SPLIT-RACE",
+    "TXT-LIVE-COUNTER",
+    "DIA-SANDBOX-PROBE-BLOCKED",
+    "DIA-REGION-TINT-LEGEND",
+    "TXT-SOURCE-FOOTNOTE",
+    "TRN-THEME-FLIP-CHAPTER"
+   ]
+  },
+  {
+   "id": 13,
+   "start": 81.03,
+   "end": 95.67,
+   "narration": "Then, keeping it warm. A Cloudflare building has hundreds of servers. Loading your code on each one means hundreds of cold starts. So your code gets one home server per building, and the others pass requests to it. Now, only one request in 10,000 starts cold.",
+   "visual_concept": "WARM chapter on light. A silver data-centre box 'CDG · Paris'; camera dives into a top-down floor plan of hundreds of servers. Léa's request lands; blue cold-start dots spread and a loupe shows 'cold start / compile... / run top level'. A big orange ring marks one 'home' server; arcs from other servers converge on it with a '<1 ms' tag. Whip-blur to a graph-paper sample square revealed by a diagonal wipe; ten blue ringed dots and '10 in 10,000'; each ring turns orange and collapses while the counter drops 10 -> 1. Footnote '0.1% -> 0.01% · Cloudflare, Sept 2025'.",
+   "layout": "Floor plan 0.33-0.55 H; sample square 0.33-0.52 H with counter below.",
+   "elements": [
+    "datacenter-box",
+    "server-floorplan",
+    "request-chip",
+    "cold-start-dots",
+    "magnifier-loupe",
+    "home-ring",
+    "routing-arcs",
+    "latency-tag",
+    "sample-square",
+    "ratio-counter",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (light) on 'warm.', 'hundreds', 'cold', 'home', 'pass', 'thousand'",
+   "animations": [
+    {
+     "what": "dive into building",
+     "type": "zoom-through to floor plan",
+     "from": "box",
+     "start": 83.67,
+     "end": 84.53,
+     "easing": "ease-in (est.)",
+     "basis": "events burst 83.67-84.53",
+     "notes": ""
+    },
+    {
+     "what": "cold-start loupe",
+     "type": "circular lens grows",
+     "from": "server",
+     "start": 87.4,
+     "end": 87.6,
+     "easing": "ease-out (est.)",
+     "basis": "estimated: sheet 87-88",
+     "notes": ""
+    },
+    {
+     "what": "arcs to home server",
+     "type": "curved lines draw to the ring",
+     "from": "other servers",
+     "start": 92.0,
+     "end": 92.4,
+     "easing": "ease-out (est.)",
+     "basis": "estimated: sheet 92",
+     "notes": ""
+    },
+    {
+     "what": "whip to sample square",
+     "type": "horizontal smear 5 f, then diagonal wipe reveal 6 f",
+     "from": "-",
+     "start": 92.77,
+     "end": 93.07,
+     "easing": "ease-in then ease-out",
+     "basis": "measured: f2783-f2792",
+     "notes": "flow 12,043 px/s is the smear"
+    },
+    {
+     "what": "rings + counter countdown",
+     "type": "rings pop blue, then turn orange and collapse one by one as counter drops",
+     "from": "10",
+     "start": 93.2,
+     "end": 95.0,
+     "easing": "step (est.)",
+     "basis": "measured: 10@f2796, 9@f2805, 8@f2808; rest est.",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip light->dark",
+    "duration": 0.13,
+    "basis": "estimated (hard-change 95.67, caption change 95.667)"
+   },
+   "sfx_guess": "candidate at 94.83 (transient 1.21, unverifiable)",
+   "pattern_ids": [
+    "TRN-THEME-FLIP-CHAPTER",
+    "CAM-ZOOM-DIVE",
+    "FX-MAGNIFIER-LOUPE",
+    "DIA-LATENCY-ARC",
+    "DIA-RATE-SAMPLE-SQUARE",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 14,
+   "start": 95.67,
+   "end": 113.7,
+   "narration": "Then, saving data. Your code runs everywhere, but a chat room needs one place for its messages. That's a durable object. One copy of your code with its own small SQLite database. And every request for that room goes there. Each save is copied to five machines in five different buildings, and counts once three confirmed.",
+   "visual_concept": "DATA chapter on dark. A '# room-42' chat card splits into three city copies (CDG Paris, YUL Montréal, NRT Tokyo) with different messages and red '≠' signs, 'not here' rows and '3 copies, 3 different conversations'. An orange-outlined code card types 'ChatRoom idFromName(\"room-42\")', '1 instance, worldwide', grows an SQLite room-42.sqlite table; arrows from all three copies converge on it and the table fills rows (Léa, Sam, Ken). A 'deal, 8:15' save pill sits above; five rack icons AMS FRA LHR MRS ZRH get orange checks while 'followers confirmed 0/5 -> 3/5' ticks and the pill reads 'delivered'.",
+   "layout": "Copies row 0.33-0.40 H, durable object card 0.42-0.52 H, machine row 0.54 H.",
+   "elements": [
+    "chat-room-cards",
+    "inequality-signs",
+    "code-card",
+    "sqlite-table",
+    "converge-arrows",
+    "save-pill",
+    "replica-rack-row",
+    "quorum-counter",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (dark) on 'everywhere,', 'one', 'Durable', 'copy', 'SQLite', 'there.', 'five', 'three'",
+   "animations": [
+    {
+     "what": "room card splits to three copies",
+     "type": "clone + slide apart",
+     "from": "centre",
+     "start": 97.57,
+     "end": 97.9,
+     "easing": "ease-in-out (est.)",
+     "basis": "events burst 97.57-97.9",
+     "notes": ""
+    },
+    {
+     "what": "durable object card types",
+     "type": "typewriter",
+     "from": "-",
+     "start": 102.6,
+     "end": 103.4,
+     "easing": "linear (est.)",
+     "basis": "estimated: sheets 102-103",
+     "notes": ""
+    },
+    {
+     "what": "arrows converge + table fills",
+     "type": "arrows draw, rows append",
+     "from": "copies",
+     "start": 107.33,
+     "end": 109.2,
+     "easing": "ease-out (est.)",
+     "basis": "events bursts 107.33-108.07, 108.3-109.2",
+     "notes": ""
+    },
+    {
+     "what": "quorum 3 of 5",
+     "type": "checks pop on racks, counter ticks",
+     "from": "-",
+     "start": 111.8,
+     "end": 113.5,
+     "easing": "step (est.)",
+     "basis": "estimated: sheets 113-114",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "dark->dark swap to night map (no theme flip)",
+    "duration": 0.13,
+    "basis": "estimated (hard-change 113.7)"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TXT-TYPEWRITER-CURSOR",
+    "DIA-QUORUM-TALLY",
+    "DIA-PAYLOAD-THREAD",
+    "TXT-SOURCE-FOOTNOTE",
+    "TRN-THEME-FLIP-CHAPTER"
+   ]
+  },
+  {
+   "id": 15,
+   "start": 113.7,
+   "end": 133.43,
+   "narration": "Now imagine an attack. Hack devices flooding your site with fake traffic. The biggest one ever recorded hit 31.4 terabits per second. Anycast splits it, because each device lands in its own closest city. So hundreds of cities each take a slice. Every server filters its share, and Cloudflare blocked it without paging a single engineer.",
+   "visual_concept": "ATTACK chapter, full-bleed night-earth map with a white 'chat-api' target. Three device cards (TV box, IP camera, home router) pop below; hundreds of pink lines stream from the world into the target. A huge tilted crimson pill '31.4 Tbps' rides the bundle with 'one server: 0.2 Tbps' along it; a ratio counter rolls to '157x wider than one server'. On 'Anycast splits' the pill collapses and the view pulls out; streams retarget to many orange '104.21.32.1' city dots. A 'CDG Paris' card shows 'its slice of the flood 0.3 -> 0.1 Tbps' vs 'its capacity ≈1.5 Tbps' (31.4 Tbps ÷ 330 cities). A 'one server in CDG, its network card' diagram drops packets at a filter; a 'World record: 31.4 Tbps DDoS' area chart; a lock-screen phone '19:35 on call' with 'No engineer was paged.'",
+   "layout": "Map full width 0.33-0.50 H; cards 0.34-0.55 H.",
+   "elements": [
+    "night-earth-map",
+    "target-label",
+    "device-cards",
+    "flood-streams",
+    "magnitude-pill",
+    "ratio-counter",
+    "city-ip-dots",
+    "slice-card",
+    "capacity-bars",
+    "filter-diagram",
+    "area-chart",
+    "lockscreen-phone",
+    "source-footnote"
+   ],
+   "caption_style": "keyword-box (dark) on 'attack:', 'hacked', '31.4', 'Anycast', 'closest', 'hundreds', 'filters', 'engineer.'",
+   "animations": [
+    {
+     "what": "device cards pop",
+     "type": "stagger pop",
+     "from": "-",
+     "start": 116.27,
+     "end": 116.57,
+     "easing": "ease-out (est.)",
+     "basis": "events burst 116.27-116.57",
+     "notes": ""
+    },
+    {
+     "what": "flood streams build",
+     "type": "lines accumulate continuously",
+     "from": "world edges",
+     "start": 116.73,
+     "end": 122.3,
+     "easing": "linear",
+     "basis": "events burst 116.73-125.87 (9.1 s)",
+     "notes": ""
+    },
+    {
+     "what": "ratio counter 122x -> 157x",
+     "type": "count-up",
+     "from": "-",
+     "start": 120.93,
+     "end": 121.13,
+     "easing": "expo-out",
+     "basis": "measured: 122@f3628, 152@f3630, 156@f3632, 157@f3634",
+     "notes": ""
+    },
+    {
+     "what": "pill collapse + pull-out, streams split to cities",
+     "type": "pill shrinks into target, zoom out, orange IP dots appear",
+     "from": "target",
+     "start": 122.27,
+     "end": 122.6,
+     "easing": "ease-out",
+     "basis": "measured: f3668-f3678",
+     "notes": ""
+    },
+    {
+     "what": "slice card 0.3 -> 0.1 Tbps",
+     "type": "value swap with bar shrink",
+     "from": "-",
+     "start": 132.0,
+     "end": 133.0,
+     "easing": "ease-out (est.)",
+     "basis": "estimated: sheets 132-133",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "stage content squashes up into the rail with vertical blur and clears to empty dark stage",
+    "duration": 0.13,
+    "basis": "measured: f3999-f4003"
+   },
+   "sfx_guess": "candidate at 122.19 (transient 1.63, matches pill collapse f3666-3670); 119.78 candidate",
+   "pattern_ids": [
+    "DIA-FLOOD-STREAM-PILL",
+    "OBJ-STAGGER-POP",
+    "TXT-LIVE-COUNTER",
+    "DIA-SPAN-WIDTH-BAR",
+    "UI-LOCKSCREEN-NOTIF-STACK",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 16,
+   "start": 133.43,
+   "end": 146.3,
+   "narration": "When someone calls your worker, Quicksilver already shipped it. Anycast brought them to the nearest city. An isolate ran it in milliseconds. Its home server kept it warm, and a durable object kept the data in one place, all from one command.",
+   "visual_concept": "Recap. The empty stage holds only the rail; the hash chip 3f9a1c2e appears at the rail's right end. The rail labels drop one by one down a diagonal and land as headers of six stacked rows (SHIP, REACH, RUN, WARM, DATA, ATTACK). On each spoken subsystem its row fills with a miniature of that chapter (tree + '0.25 s 99% of writes'; map strip + Léa pin; isolate strip '~5 ms'; home ring + server row; SQLite card + 5 rack icons; ATTACK row keeps a pink streak). '$ npx wrangler deploy' types above the table; a phone peeks in with 'hi from CDG'.",
+   "layout": "Table 0.30-0.56 H, rows ~40 px tall, full stage width.",
+   "elements": [
+    "chapter-rail",
+    "hash-chip",
+    "recap-table-rows",
+    "scene-miniatures",
+    "terminal-line",
+    "phone-peek"
+   ],
+   "caption_style": "keyword-box (dark) on 'Quicksilver', 'anycast', 'isolate', 'home', 'Durable', 'one'",
+   "animations": [
+    {
+     "what": "hash chip on rail",
+     "type": "blur-in",
+     "from": "-",
+     "start": 133.73,
+     "end": 133.8,
+     "easing": "step",
+     "basis": "measured: f4012-f4014",
+     "notes": ""
+    },
+    {
+     "what": "rail unfolds into stack",
+     "type": "labels peel off one by one and fall diagonally into row slots",
+     "from": "rail",
+     "start": 134.07,
+     "end": 134.6,
+     "easing": "ease-in-out",
+     "basis": "measured: f4022-f4034+; events burst 134.07-134.77",
+     "notes": ""
+    },
+    {
+     "what": "rows fill with miniatures",
+     "type": "per clause, row expands and its miniature blurs in",
+     "from": "-",
+     "start": 135.0,
+     "end": 145.5,
+     "easing": "ease-out (est.)",
+     "basis": "estimated: sheets 135-145",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "theme flip dark->light: table pushes up with blur while white profile card rises from the bottom, ground passes grey",
+    "duration": 0.27,
+    "basis": "measured: f4387-f4395"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TRN-RAIL-UNFOLD-TO-STACK",
+    "DIA-RECAP-ACCORDION",
+    "DIA-PAYLOAD-THREAD",
+    "UI-CHAPTER-RAIL-STAT",
+    "TRN-THEME-FLIP-CHAPTER",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 17,
+   "start": 146.3,
+   "end": 151.28,
+   "narration": "Follow for more breakdowns, and share it with a friend who still deploys to one region.",
+   "visual_concept": "Light CTA. Redrawn Instagram profile card (speedy_devv, 246 posts, 68K followers) fills in; a cursor taps Follow, it flips to grey 'Following' and a blue '+1' pops over followers; the reel grid slides in. A share sheet with four contact avatars rises; a message 'still deploying to one region?' is typed, cursor taps Send which flips to '✓ Sent'.",
+   "layout": "Profile card 0.31-0.56 H; share sheet overlaps lower half.",
+   "elements": [
+    "profile-card",
+    "cursor",
+    "follow-button",
+    "plus-one-badge",
+    "reel-grid",
+    "share-sheet",
+    "contact-avatars",
+    "send-button"
+   ],
+   "caption_style": "keyword-box (light) on 'Follow', 'one'",
+   "animations": [
+    {
+     "what": "profile card fill",
+     "type": "fields blur in top to bottom",
+     "from": "-",
+     "start": 146.47,
+     "end": 146.7,
+     "easing": "ease-out",
+     "basis": "measured: f4394-f4401",
+     "notes": ""
+    },
+    {
+     "what": "Follow tap -> Following + '+1'",
+     "type": "button colour flip",
+     "from": "-",
+     "start": 146.73,
+     "end": 146.87,
+     "easing": "step",
+     "basis": "measured: f4402-f4406",
+     "notes": ""
+    },
+    {
+     "what": "share sheet rise",
+     "type": "slide up",
+     "from": "bottom",
+     "start": 147.8,
+     "end": 148.37,
+     "easing": "ease-in-out (est.)",
+     "basis": "events burst 147.8-148.37",
+     "notes": ""
+    },
+    {
+     "what": "Send -> Sent",
+     "type": "button flip",
+     "from": "-",
+     "start": 150.5,
+     "end": 150.8,
+     "easing": "step (est.)",
+     "basis": "estimated: sheet 150-151",
+     "notes": ""
+    }
+   ],
+   "transition_out": {
+    "type": "end",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "candidate click at 147.34 (transient 1.23, unverifiable)",
+   "pattern_ids": [
+    "UI-PROFILE-HEADER-ENDCARD",
+    "UI-FOLLOW-ENDCARD",
+    "UI-SHARE-SHEET-SEND",
+    "TRN-THEME-FLIP-CHAPTER"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "id": "DIA-GLOBE-CITY-COUNT",
+   "name": "Globe grows out of a UI card, city lights pop with an expo-out city counter",
+   "time_range": "7.97-11.5",
+   "description": "A hash pill lifts out of the dashboard, then a night-earth globe scales up from the card centre. Orange city lights pop on the globe in sync with a big counter rolling to the total. An orange '+' pops after the number lands, then the globe spins slowly while mono IATA codes blur in.",
+   "sequence": [
+    "f237: hash pill lifts out of Versions row",
+    "f239-245: globe scales up from card centre, card dissolves",
+    "f243: 240, f247: 302, f253: 325, f261: 330",
+    "f265: orange '+'",
+    "f275+: spin + IATA labels"
+   ],
+   "duration_s": 0.7,
+   "easing": "counter expo-out (measured); globe scale ease-out (est.)",
+   "visual_requirements": "night-earth globe render with city-light point list, mono numeral, IATA label set",
+   "reproduction": "Remotion: interpolate(frame,[0,20],[170,330],{easing: Easing.out(Easing.exp)}); reveal city dots where index < count*dots/330; globe as rotating sphere (three.js / pre-rendered sequence)",
+   "measurements": {
+    "colors": [
+     "dots orange ~#E87828",
+     "globe navy"
+    ],
+    "position": "counter top-left ~0.42 H, globe 0.43-0.62 H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-ADDRESS-MERGE-BURST",
+   "name": "Identical value tags merge into one hero tag, then burst into hundreds of map pins",
+   "time_range": "42.07-45.5",
+   "description": "Three city tags on a satellite map all show the same IP. On 'anycast' they fly together with blur and scale into one large orange-outlined hero tag that pulses with a glow. The map pulls out to the world, and the tag bursts radially into hundreds of orange city pins while a 'N cities' counter counts up. One value = many places.",
+   "sequence": [
+    "f1260: three tags at their cities",
+    "f1262-1270: tags converge with blur",
+    "f1272-1278: hero tag scales up to ~2x, glow pulse",
+    "f1308-1320: map pull-out",
+    "f1324+: radial burst into pins, counter from 0"
+   ],
+   "duration_s": 0.55,
+   "easing": "merge ease-out (measured), pull-out ease-in-out (est.)",
+   "visual_requirements": "satellite map, white tag component with mono value in orange outline, pin dot sprite",
+   "reproduction": "Remotion: each tag interpolates x/y/scale to the centre over 16 f with Easing.out(Easing.cubic); crossfade to one hero tag; pins spawn from centre with spring and random stagger",
+   "measurements": {
+    "colors": [
+     "tag outline/text orange ~#E87828",
+     "tag fill white"
+    ],
+    "position": "hero tag centre ~0.40 H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "TXT-SPLIT-FLAP-BOARD",
+   "name": "UI token flies into an airport split-flap board that resolves code + city",
+   "time_range": "50.13-51.4",
+   "description": "A header row in a redrawn DevTools panel highlights and its suffix becomes an orange pill. A black split-flap board slides in from the left with heavy blur; the pill lifts out and flies into it. The flaps scramble per character and settle left to right into 'C D G', then the city and full airport name scramble longer before settling.",
+   "sequence": [
+    "f1504: row tint",
+    "f1509: '-CDG' pill",
+    "f1517-1522: board slides in",
+    "f1522-1529: pill flies into board",
+    "f1524-1535: big letters settle",
+    "f1535-1540+: sub-lines settle"
+   ],
+   "duration_s": 1.2,
+   "easing": "slide ease-out; flaps stepped",
+   "visual_requirements": "black board with rounded flap cells, white mono letters, split line across each cell",
+   "reproduction": "Remotion: each flap cell shows random glyph per frame until its settle frame (staggered 2 f), with a half-height flip transform; pill uses interpolate on a bezier path",
+   "measurements": {
+    "position": "board top-left of stage ~0.33-0.40 H, ~45% W"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-LAYER-STRIP-REPACK",
+   "name": "Duplicated layers strip off as streaks; bare items repack into a dense grid",
+   "time_range": "62.07-63.2",
+   "description": "Per-tenant VM cards each carry runtime/OS/kernel rows. When the new model lands, those rows detach and fly away diagonally as tilted, blurred streaks, leaving only tenant names. The names slide together into a tighter grid of small 'heap' cells, and queued tenants from a waiting row fly in to fill the freed space. Shows overhead being removed as a single visual move.",
+   "sequence": [
+    "f1862: rows start detaching",
+    "f1864-1878: streaks fly out at ~30 degrees with blur",
+    "f1880-1888: names translate into new grid",
+    "f1889-1896: queued chips fly in, cells gain 'heap' labels"
+   ],
+   "duration_s": 1.1,
+   "easing": "streaks ease-out, repack ease-in-out (measured frames, curve est.)",
+   "visual_requirements": "card components with separable row layers, mono labels",
+   "reproduction": "Remotion: rows get translate + rotate(-25deg) + blur proportional to velocity; names use layout interpolation between two grid positions; queued chips spring into empty slots",
+   "measurements": {
+    "colors": [
+     "our tenant orange outline",
+     "dark card #1A1A1A est."
+    ],
+    "position": "panel 0.33-0.55 H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-SANDBOX-PROBE-BLOCKED",
+   "name": "Probe line from a cell hits the sandbox wall; capability card shows 'blocked'",
+   "time_range": "76.83-78.2",
+   "description": "Hexagon tenant cells sit inside a light-blue process wall. A pink 'stranger' cell sends a thin pink line toward the wall; it stops at the wall with a small x. A capability card drops in below ('Files / 0 items, an empty filesystem'); a second probe to another wall adds 'Network: connect(): blocked'. A tag names the only allowed door.",
+   "sequence": [
+    "f2304: line starts",
+    "f2310: x at wall, Files card",
+    "f2330-2340: second line + Network card",
+    "f2344: 'one door: UNIX socket' tag"
+   ],
+   "duration_s": 0.3,
+   "easing": "line draw ease-out",
+   "visual_requirements": "hex cell grid, glowing wall stroke, small status cards with mono red status",
+   "reproduction": "Remotion: SVG line with strokeDashoffset over 6 f; x mark scale-pop; cards translateY 12px + opacity over 4 f",
+   "measurements": {
+    "colors": [
+     "wall light blue",
+     "probe pink/magenta",
+     "status red mono"
+    ],
+    "position": "panel 0.33-0.47 H, cards 0.49-0.55 H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-RATE-SAMPLE-SQUARE",
+   "name": "Graph-paper sample square with ringed events and a 'N in 10,000' countdown",
+   "time_range": "92.77-95.0",
+   "description": "After a whip smear, a graph-paper square is revealed by a diagonal wipe with an orange leading edge. Small dots stand for requests; ten get blue rings with a '10 in 10,000' counter. Rings turn orange and collapse one by one while the counter drops to 1. A footnote gives the before/after percentages.",
+   "sequence": [
+    "f2783-2787: horizontal smear",
+    "f2787-2792: diagonal wipe reveal",
+    "f2796: rings + '10 in 10,000'",
+    "f2804+: ring turns orange, collapses; counter 9, 8 ..."
+   ],
+   "duration_s": 2.2,
+   "easing": "wipe ease-out; countdown stepped",
+   "visual_requirements": "light grey square with fine grid, blue ring markers, bold counter with coloured lead number",
+   "reproduction": "Remotion: clipPath polygon animated along the diagonal; rings array with per-ring kill frames; counter = remaining rings",
+   "measurements": {
+    "colors": [
+     "ring blue ~#4A9FE0 est.",
+     "kill orange"
+    ],
+    "position": "square 0.33-0.52 H centred, counter below"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-FLOOD-STREAM-PILL",
+   "name": "Flood of streams converges on a target with a tilted magnitude pill and ratio counter",
+   "time_range": "116.73-122.6",
+   "description": "On a full-bleed night-earth map, hundreds of thin pink lines build up from everywhere toward one white target label. A huge crimson pill tilted along the bundle carries the magnitude (31.4 Tbps) with a small mono reference along it ('one server: 0.2 Tbps'); a ratio counter rolls to '157x wider than one server'. On the counter-move the pill collapses into the target and the view pulls out as the streams split to many cities.",
+   "sequence": [
+    "116.7: streams start",
+    "~119: pill lands tilted ~-30 degrees",
+    "f3628-3634: 122x -> 157x",
+    "f3668-3678: pill collapses, pull-out, streams retarget to orange city dots"
+   ],
+   "duration_s": 5.9,
+   "easing": "streams linear; counter expo-out; collapse ease-out",
+   "visual_requirements": "night-earth map, additive pink line renderer, crimson rounded pill with white bold numerals",
+   "reproduction": "Remotion: canvas lines from random edge points to target with additive blend, count grows with frame; pill rotate(-30deg); counter interpolate expo-out over 6 f",
+   "measurements": {
+    "colors": [
+     "pill #780838 / #B82858 (measured)",
+     "streams pink ~#F870B0",
+     "ratio text #C83868"
+    ],
+    "position": "map 0.33-0.50 H full width"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "TRN-RAIL-UNFOLD-TO-STACK",
+   "name": "Horizontal chapter rail unfolds into a vertical recap table",
+   "time_range": "133.43-134.6",
+   "description": "The last chapter content squashes up into the rail and clears, leaving the rail alone on an empty stage. The payload hash chip docks at the rail's right end. Then the chapter labels peel off one at a time and fall diagonally down-left to land as the headers of stacked rows, turning the navigation into the recap table that the rows then fill.",
+   "sequence": [
+    "f3999-4003: content squashes up and clears",
+    "f4012: hash chip on rail",
+    "f4022-4034+: labels cascade into row slots, row outlines draw"
+   ],
+   "duration_s": 0.6,
+   "easing": "ease-in-out (est.)",
+   "visual_requirements": "chapter rail component, row frame component sharing the same label typography",
+   "reproduction": "Remotion: each label interpolates from rail position to row header position with a 3 f stagger; row borders draw after the label lands",
+   "measurements": {
+    "position": "rail 0.28-0.31 H -> table 0.30-0.56 H"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "TRN-THEME-FLIP-CHAPTER",
+   "name": "Chapter theme flip (here with vertical blur push)",
+   "time_range": "1.87-2.0, 14.43-14.53, 35.3-35.43, 52.67-52.8, 146.3-146.43",
+   "description": "Confirms the existing pattern with a variant: the outgoing scene smears vertically (push) while the ground passes through grey; the incoming hero rises from below. 4-5 frames. Not every chapter flips: DATA->ATTACK stays dark.",
+   "sequence": [
+    "f0: scene starts moving with vertical blur",
+    "f1-2: ground light grey -> mid grey",
+    "f3-4: new ground, incoming object rises into place"
+   ],
+   "duration_s": 0.13,
+   "easing": "ease-in out, ease-out in",
+   "visual_requirements": "two theme token sets",
+   "reproduction": "Remotion: crossfade bg colour over 4 f while outgoing translateY + blur(8px) and incoming spring from +200 px",
+   "measurements": {
+    "colors": [
+     "dark #111111 (measured)",
+     "light #F9F9F9 (measured)"
+    ]
+   },
+   "basis": "measured"
+  }
+ ]
+}

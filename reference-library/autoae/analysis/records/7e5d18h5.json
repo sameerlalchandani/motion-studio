@@ -1,0 +1,85 @@
+{
+  "code": "7e5d18h5",
+  "title": "Clean Expanding Text Box for a Minimalist Title Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.73 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a thin outlined box grows from a vertical sliver to a wide frame, revealing a one-word title inside",
+    "purpose": "minimal title or logo-word reveal",
+    "audience": "brands, presentations, minimalist intros",
+    "genre": ["kinetic-typography", "logo-brand-ident"],
+    "use_case": ["title-card", "logo-reveal"],
+    "tone": ["minimal-editorial", "calm", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "box expands to fill ~95% of frame with small margins; word centred",
+    "palette_note": "pale lavender ground, hairline dark-slate outline, dark-slate semibold word",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "word > frame line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk semibold (Inter-like) (est.)",
+    "weights_scale": "semibold ~5% W",
+    "placement": "centred",
+    "line_breaks": "single word",
+    "kinetic": ["split-reveal"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A narrow vertical rectangle opens outward horizontally, its interior acting as a mask so the word appears as the box widens. The box keeps easing to the frame edges, then everything holds.",
+    "techniques": ["mask-reveal", "ease-out-entrance"],
+    "easing": "strong ease-out; motion flow decays from ~0.2 s to ~1.0 s on strip (est.)",
+    "timing": "box opens 0.0–1.0 s; word fully visible ~0.5 s; hold 1.0–7.8 s (diff residue until ~1.9 s suggests a slow fade) (estimated)",
+    "principles": "none beyond ease-out",
+    "relationships": "word is masked by the box interior"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one move, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal"],
+    "beats": [{"t": 0.5, "role": "reveal", "what": "word visible inside expanding box"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rectangle shape layer with size keyframes used as track matte for text",
+    "remotion_approach": "div with border, width interpolated with Easing.out(Easing.exp), overflow hidden over centred text",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Outlined box opens from a sliver and masks in the word",
+      "technique_tags": ["mask-reveal", "split-reveal"],
+      "t_start": 0.0, "t_end": 1.0,
+      "what": "A hairline rectangle widens from its centre, and the word is revealed only inside it.",
+      "why_it_works": "The frame and the text arrive as one gesture; very little to go wrong, very clean.",
+      "sequence": ["vertical sliver at centre", "box widens both ways", "word uncovered from the middle out", "box eases to margins"],
+      "timing_easing": "~1 s, expo ease-out (est.)",
+      "requirements": "one word, one rect",
+      "suitable_for": "brand words, chapter titles",
+      "unsuitable_for": "long lines",
+      "variations": "box opens vertically; box then shrinks to wrap the word tightly",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but extremely thin: one move and a 6.8 s static hold",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "0t8qj6v9",
+  "title": "Animated Character with 3 Fading Text Highlights",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a presenter stands in front of large grey words that fade in behind them; the presenter switches poses twice and then blurs out",
+    "purpose": "presenter-led title card with three words behind them",
+    "audience": "creators, coaches",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["title-card", "intro"],
+    "tone": ["calm", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter centred; three grey words behind at different positions and sizes, the last one largest and lower",
+    "palette_note": "near-black vignette; text in mid-grey, low contrast, as a backdrop",
+    "lighting": "soft vignette",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "presenter > large final word > small words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold sans, last word mixing italic (est.)",
+    "weights_scale": "small words ~5% H; final word ~10% H",
+    "placement": "behind the presenter, partly occluded",
+    "line_breaks": "three separate words",
+    "kinetic": ["blur-in"],
+    "readability": "low-medium by design; grey and occluded"
+  },
+  "motion": {
+    "summary": "Grey words fade up one at a time behind the presenter while a slow push-in runs. The presenter cuts between three poses (arms crossed, hands on hips, offering a handshake), each with a small pop, then blurs and vanishes.",
+    "techniques": ["ease-out-entrance", "other:pose-swap"],
+    "easing": "soft fades; pose changes are instant swaps with a small scale nudge (est.)",
+    "timing": "words 0.5, 0.8, 1.1 s; pose swaps ~2.3 s and ~3.4 s (diff spikes on strip); blur-out 3.7–4.0 s (flow peak); net zoom +6.5 (measured)",
+    "principles": "staging: words behind, person in front, depth through occlusion",
+    "relationships": "text and presenter are on separate depth planes; push-in makes them part slightly"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.75, "type": "blur-transition", "duration": 0.25, "basis": "estimated", "note": "presenter blurs out"}
+    ],
+    "rhythm": "slow build, two pose beats, quick exit"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "flat 2D",
+    "parallax": "slight, between words and presenter",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "ending"],
+    "beats": [
+      {"t": 1.1, "role": "setup", "what": "all three words visible"},
+      {"t": 2.4, "role": "emphasis", "what": "pose change"},
+      {"t": 3.5, "role": "cta", "what": "handshake pose"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) three still cut-outs swapped on cuts, text layers with opacity/blur, camera push via scale",
+    "remotion_approach": "Sequence per pose image; words fade in with blur; whole scene scale 1→1.06; final CSS blur on presenter",
+    "assets_needed": "three poses of the same presenter",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Pose swaps of a still presenter as story beats",
+      "technique_tags": ["other:pose-swap", "push-in"],
+      "t_start": 0.5, "t_end": 3.8,
+      "what": "A presenter still is replaced by different poses of the same person at key beats (confident, ready, offering a hand), over a backdrop of giant muted words.",
+      "why_it_works": "Pose changes are cheap animation that carry emotion; the final offering gesture works as an invitation.",
+      "sequence": ["muted words fade in behind", "pose 1 holds", "cut to pose 2", "cut to pose 3 (gesture toward camera)", "presenter blurs out"],
+      "timing_easing": "~1.1 s per pose; instant swaps (est.)",
+      "requirements": "2–4 cut-out poses of one person",
+      "suitable_for": "coach intros, sales outros, CTA cards",
+      "unsuitable_for": "pieces without a presenter",
+      "variations": "each pose triggers a word highlight; poses slide in from alternate sides",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "low-contrast text-as-backdrop is tasteful, but stock-photo poses swapped on cuts feel cheap",
+  "notable": false
+}

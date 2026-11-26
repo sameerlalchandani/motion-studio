@@ -1,0 +1,89 @@
+{
+  "code": "eg5c64uv",
+  "title": "Apple-Style Glass Animation 3-Part Puzzle for Tech Concept Breakdown",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three glossy blue jigsaw pieces that slide in one at a time and interlock, each tagged by a curly hand-drawn leader line and label",
+    "purpose": "break a concept into three parts that fit together",
+    "audience": "tech / business explainer viewers",
+    "genre": ["educational-explainer", "tech-ai-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "list-reveal", "feature-showcase"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; pieces assemble in a horizontal row that re-centres as it grows; labels alternate below-left, above-centre, below-right with loopy leader lines",
+    "palette_note": "near-white ground, glassy cyan-to-royal-blue gradient pieces with a pale rim, thin cyan leader lines and labels",
+    "lighting": "top-lit gradient on each piece, soft inner glow at edges",
+    "depth": "layered-2.5d",
+    "texture": "glass sheen",
+    "hierarchy": "pieces > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans light (est.)",
+    "weights_scale": "labels light ~2% W",
+    "placement": "end of each leader line",
+    "line_breaks": "1 short label per piece",
+    "kinetic": ["typewriter"],
+    "readability": "low-medium: thin light labels in pale cyan on white"
+  },
+  "motion": {
+    "summary": "The first piece rises from below with a rotation and settles; its label draws on via a curly leader line. The second piece slides in from the right and snaps into the first as the row shifts left to stay centred, and the third does the same.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "stagger-cascade"],
+    "easing": "ease-out slides with a small snap at contact; movement on twos (strip shows alternating flow spikes during every move)",
+    "timing": "piece 1 0.4–1.3 s; label 1 1.4–2.0 s; hold 1.3–1.97 s (measured); piece 2 2.1–3.1 s with re-centre; hold 3.1–4.0 s (measured); piece 3 4.0–4.9 s; label 3 ~5.4 s; hold 4.93–8.23 s (measured)",
+    "principles": "follow-through: row keeps re-centring briefly after each snap",
+    "relationships": "each new piece's arrival pushes the whole group sideways so the composition stays centred"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three even beats ~1.8 s apart, then a 3 s hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "glass-gradient fills with rim highlight"
+  },
+  "graphics": ["geometric-shapes", "arrows-callouts", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "part 1"},
+      {"t": 2.7, "role": "explanation", "what": "part 2 locks on"},
+      {"t": 4.8, "role": "payoff", "what": "puzzle complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) puzzle shape layers with gradient fill + inner glow, position keys, parent null re-centring, trim-path leader lines, Posterize Time",
+    "remotion_approach": "SVG puzzle paths with linearGradient + feGaussianBlur rim; group translateX = -(n-1)*w/2 springed; leader lines with dashoffset; frame quantised to twos",
+    "assets_needed": "none (vector)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Pieces interlock while the group re-centres",
+      "technique_tags": ["ease-out-entrance", "stagger-cascade"],
+      "t_start": 0.4, "t_end": 4.9,
+      "what": "Parts of a whole arrive one at a time and snap into the previous part; with each addition the assembled group slides so the whole stays centred.",
+      "why_it_works": "The snap makes the relationship literal (these fit together) and the re-centring keeps a balanced frame at every step.",
+      "sequence": ["piece 1 rises and settles centre", "label draws on", "piece 2 slides in, snaps; group shifts by half a piece", "label 2", "piece 3 repeats"],
+      "timing_easing": "~0.8 s per piece, ease-out with a contact snap (est.)",
+      "requirements": "interlocking shapes (puzzle, LEGO, gears)",
+      "suitable_for": "frameworks, 'how it fits together', integrations",
+      "unsuitable_for": "parts that are not complementary",
+      "variations": "2x2 grid puzzle; final piece glows; pieces carry icons",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "attractive glass material and tidy assembly logic; labels are too faint and the curly leaders feel decorative",
+  "notable": false
+}

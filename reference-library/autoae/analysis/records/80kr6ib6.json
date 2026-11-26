@@ -1,0 +1,90 @@
+{
+  "code": "80kr6ib6",
+  "title": "3D Rotating Section Transition",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a white curved 3D sheet tumbles in and rolls across a footage slot, turning a dark purple scene into a light purple one",
+    "purpose": "section transition between two footage or title slides",
+    "audience": "video editors",
+    "genre": ["2d-motion-graphics", "3d-motion-product-viz"],
+    "use_case": ["section-transition"],
+    "tone": ["playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; full-frame footage slot with centred label and a small logo badge bottom-centre; the curved sheet crosses diagonally",
+    "palette_note": "deep violet ground for scene A, light violet-to-white gradient for scene B; matte white-grey 3D sheet",
+    "lighting": "soft key on the sheet giving a gradient highlight",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "rolling sheet > slot content"
+  },
+  "typography": {
+    "present": true,
+    "faces": "placeholder bold sans in the slot (template filler)",
+    "weights_scale": "n/a",
+    "placement": "centred",
+    "line_breaks": "n/a",
+    "kinetic": ["blur-in"],
+    "readability": "n/a (slot)"
+  },
+  "motion": {
+    "summary": "Scene A holds, then blurs as a white curled sheet tumbles in from the right corner. The sheet unrolls into a cylinder that rolls diagonally across the frame, and the scene behind it changes from dark to light before the cylinder exits left.",
+    "techniques": ["reveal-by-shape-wipe", "orbit-rotation", "trail-motion-blur"],
+    "easing": "ease-in entry, steady roll, ease-out exit with a final speed burst (est.)",
+    "timing": "hold 0.0–1.77 s (measured); sheet enters 1.8–3.0 s (flow peak ~2.2 s); background swap ~3.0–4.3 s (diff plateau on strip); roll across 3.6–6.0 s with flow peak ~5.6 s; hold 6.63–9.07 s (measured)",
+    "principles": "follow-through: the cylinder keeps rotating as it travels; scene blur under the sheet adds depth",
+    "relationships": "the sheet acts as a physical wiper between A and B"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.8, "type": "rotate-3d-cube", "duration": 4.2, "basis": "estimated", "note": "3D curled sheet rolls across and swaps scene A for B"}
+    ],
+    "rhythm": "long holds either side of a slow, showy transition"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "perspective 3D object over flat slides",
+    "parallax": "none",
+    "lighting_materials": "matte white paper-like plastic"
+  },
+  "graphics": ["3d-object", "video-footage-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "scene A"},
+      {"t": 6.6, "role": "reveal", "what": "scene B settled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) bent 3D plane (Element 3D or CC Cylinder/Page Turn) with rotation keyframes, scene B revealed via track matte under the sheet",
+    "remotion_approach": "R3F cylinder segment mesh with rotation and translation; scene B clipped by a polygon following the cylinder's position; CSS blur on scene A",
+    "assets_needed": "two scenes",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Rolling curled sheet wipes between scenes",
+      "technique_tags": ["reveal-by-shape-wipe", "other:3d-roll-wipe"],
+      "t_start": 1.8, "t_end": 6.0,
+      "what": "A curved white 3D sheet tumbles in, curls into a cylinder and rolls diagonally across the frame; what it passes over changes to the next scene.",
+      "why_it_works": "A tangible object doing the wipe feels crafted and playful compared with a flat slide.",
+      "sequence": ["scene A blurs slightly", "curled sheet tumbles in from a corner", "sheet rolls diagonally, revealing B behind it", "sheet exits fast off the far edge"],
+      "timing_easing": "~4 s total here (long); ease-in-out with fast exit (est.)",
+      "requirements": "3D curved plane or cylinder; two scenes",
+      "suitable_for": "chapter breaks, slide decks, before/after",
+      "unsuitable_for": "fast-paced edits (too slow as is)",
+      "variations": "shorter 1 s roll; sheet carries scene B printed on it; vertical roll",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "novel object wipe but slow, blank-looking sheet and placeholder slides; feels unfinished",
+  "notable": false
+}

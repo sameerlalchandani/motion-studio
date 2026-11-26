@@ -1,0 +1,79 @@
+{
+  "code": "3lvr9l2d",
+  "title": "Dynamic Text with Golden Circles and Connection",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two labelled ring nodes joined by a dashed line",
+    "purpose": "show a simple link or relationship between two ideas",
+    "audience": "explainer viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["comparison", "process-steps"],
+    "tone": ["playful", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two rings on a horizontal line at left/right of centre, dashed connector between",
+    "palette_note": "near-black ground with vignette; golden-yellow rings and type; orange dashed connector; letters flicker yellow to orange",
+    "lighting": "faint glow on rings",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "two labels equal weight > connector"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (Bebas/Anton-like, est.)",
+    "weights_scale": "labels ~5% H inside ~13% H rings",
+    "placement": "centred inside each ring",
+    "line_breaks": "single short label each",
+    "kinetic": ["blur-in", "other:letter-colour-flicker"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Two rings draw on clockwise from the top while their labels fade up, then a dashed line links them. The whole layout breathes in slow scale cycles and random letters flicker orange.",
+    "techniques": ["path-draw-stroke", "continuous-loop", "glow-pulse"],
+    "easing": "ring draw ease-out; breathing is a slow sine (est.)",
+    "timing": "ring draw 0.1–0.8 s; connector ~0.6–0.8 s; breathing cycles ~2.4 s period (diff minima at ~2.5 and ~4.9 s on strip); end 6.0 s (est.)",
+    "principles": "none notable beyond overlap of ring draw and label fade",
+    "relationships": "both nodes mirror each other; the whole group scales as one"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick build then a long ambient breathing hold"},
+  "camera_3d": {"moves": ["push-in", "pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "rings draw with labels"},
+      {"t": 0.8, "role": "explanation", "what": "dashed link connects them"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse shapes with Trim Paths, dashed stroke, scale wiggle/loop expression, text animator random fill colour",
+    "remotion_approach": "SVG circles with stroke-dashoffset; dashed <line>; wrapper scale = 1 + 0.06*sin(frame/τ)",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Ring nodes draw on and link with a dashed line, then breathe",
+      "technique_tags": ["path-draw-stroke", "continuous-loop"],
+      "t_start": 0.1, "t_end": 6.0,
+      "what": "Two empty rings draw around their labels, a dashed connector appears between them, and the whole diagram slowly scales in and out to stay alive.",
+      "why_it_works": "Fast, clear setup; the breathing loop keeps a long hold from feeling frozen.",
+      "sequence": ["rings stroke on from 12 o'clock", "labels fade up inside", "dashed connector appears", "group breathes in slow scale cycles"],
+      "timing_easing": "build ~0.8 s; breathing ~2.4 s period (est.)",
+      "requirements": "two short labels",
+      "suitable_for": "A↔B relations, cause/effect, pairings",
+      "unsuitable_for": "complex diagrams",
+      "variations": "solid arrow connector; three nodes in a triangle",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean and legible but bland; random letter flicker is a cheap trick",
+  "notable": false
+}

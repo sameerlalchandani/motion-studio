@@ -1,0 +1,73 @@
+{
+  "code": "nxav988j",
+  "title": "Triangle Mockup Animation with 3 Key Points",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an extreme close-up of a soft glowing triangle's corners, visited one by one with a label each, then a pull-back that reveals the whole triangle with three labels around it",
+    "purpose": "present three key points as corners of one idea",
+    "audience": "explainers, business creators",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "in close-ups a single rounded corner rises from the bottom edge with its label above; final: small rounded triangle centred, labels set along each side",
+    "palette_note": "black ground with violet vertical light bands; triangle black with violet inner glow at its edges; white bold caps",
+    "lighting": "inner edge glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "active corner label > triangle > other labels"
+  },
+  "typography": {"present": true, "faces": "heavy sans caps (est.)", "weights_scale": "~5% W close, ~1.5% W wide", "placement": "above each corner, later rotated along the sides", "line_breaks": "one short label each", "kinetic": ["typewriter", "text-on-path"], "readability": "high close, medium wide"},
+  "motion": {
+    "summary": "The camera starts so close that one corner of the triangle looks like a hill rising from the bottom, with a label typing above it. The view then rolls and slides round to the next corner and the next, and finally pulls far back while rotating, revealing the small triangle with all three labels around it.",
+    "techniques": ["orbit-rotation", "ease-out-entrance", "glow-pulse"],
+    "easing": "moves between corners ease in/out with a roll; final pull-back ease-out into a settle (est.)",
+    "timing": "corner 1 rises 0.5–1.6 s; hold to ~2.0 s; roll to corner 2 2.0–3.2 s; hold 2.97–3.67 s (measured); roll to corner 3 4.0–5.6 s; pull-back and rotation 5.6–7.6 s; hold 7.63–12.03 s (measured)",
+    "principles": "anticipation: close-ups hide the shape so the pull-back is a reveal; follow-through rotation settles after the pull-back",
+    "relationships": "camera roll matches the 120° step between corners, so each label arrives upright"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.0, "type": "other:camera-roll", "duration": 1.2, "basis": "estimated", "note": "roll/slide from one corner to the next"}, {"t": 5.6, "type": "other:pull-back-reveal", "duration": 2.0, "basis": "estimated"}], "rhythm": "three equal corner beats, a reveal, a long hold"},
+  "camera_3d": {"moves": ["dutch-roll", "pull-out"], "perspective": "flat 2D with camera roll and zoom", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["geometric-shapes", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.6, "role": "setup", "what": "point 1"},
+      {"t": 3.2, "role": "explanation", "what": "point 2"},
+      {"t": 5.6, "role": "explanation", "what": "point 3"},
+      {"t": 7.6, "role": "payoff", "what": "whole triangle revealed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one triangle shape with labels parented at each vertex; a camera null with rotation and scale keys that steps 120° per point then scales out",
+    "remotion_approach": "wrapper div with transform: scale(s) rotate(r) around the active vertex; interpolate s from ~8 to 1 and r in 120° steps; labels counter-rotated or on textPath",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Macro corner tour by rolling camera, then pull-back reveal",
+      "technique_tags": ["dutch-roll", "pull-out"],
+      "t_start": 0.5, "t_end": 7.6,
+      "what": "The camera sits so close to a simple shape that each corner looks like a standalone hill. It rolls 120° to each next corner, labelling it, then zooms out to reveal they were all one triangle.",
+      "why_it_works": "Hiding the whole until the end turns a basic three-point diagram into a small reveal, and the roll keeps every label upright.",
+      "sequence": ["extreme close-up on corner 1, label types", "camera rolls and slides to corner 2", "same for corner 3", "long pull-back with rotation", "whole shape with three labels, hold"],
+      "timing_easing": "~1.5–2 s per corner; pull-back ~2 s ease-out (est.)",
+      "requirements": "one polygon, N labels",
+      "suitable_for": "three pillars, triads, 'three things' explainers",
+      "unsuitable_for": "complex diagrams",
+      "variations": "square with 4 points; centre fills with a logo at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clever use of scale to make a trivial shape feel like a journey; generic glow and a 4 s tail",
+  "notable": false
+}

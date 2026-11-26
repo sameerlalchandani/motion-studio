@@ -1,0 +1,175 @@
+{
+  "_meta": {
+    "fragment": "motion",
+    "docs": ["knowledge-base/motion-principles.md", "knowledge-base/transition-system.md"],
+    "units": "Frame counts are at 30 fps unless the key ends in 60. Convert with round(n30 * fps / 30); 1-frame text events stay 1 frame at any fps.",
+    "basis_legend": "measured = counted from frames/metrics in the digests; est. = judged by eye in the digests; derived = computed from measured stats; studio = our recommendation, not from references",
+    "excluded": "F6 (004, 005, 013) values appear only where tagged F6-overlay."
+  },
+
+  "easing": {
+    "enter": {"value": [0.16, 1, 0.3, 1], "type": "cubic-bezier", "remotion": "Easing.bezier(0.16,1,0.3,1)", "basis": "est.", "source_videos": ["001"], "note": "start 2 f before visible so frame 1 is mid-flight; no overshoot"},
+    "exit": {"value": "in-cubic", "remotion": "Easing.in(Easing.cubic)", "basis": "measured", "source_videos": ["001", "037", "038", "023", "034"]},
+    "move": {"value": [0.65, 0, 0.35, 1], "type": "cubic-bezier", "remotion": "Easing.bezier(0.65,0,0.35,1)", "use": "hero promote", "basis": "est.", "source_videos": ["001"]},
+    "dock": {"value": [0.45, 0, 0.2, 1], "type": "cubic-bezier", "remotion": "Easing.bezier(0.45,0,0.2,1)", "use": "dock to header/slot", "basis": "est.", "source_videos": ["001"]},
+    "dive": {"value": [0.5, 0, 0.2, 1], "type": "cubic-bezier", "remotion": "Easing.bezier(0.5,0,0.2,1)", "use": "camera zoom-dive, velocity peak ~0.73", "basis": "est.", "source_videos": ["001"]},
+    "inOut": {"value": "inOut-cubic", "remotion": "Easing.inOut(Easing.cubic)", "use": "flip, cube turn, crane/tilt, re-host, push-up", "basis": "measured", "source_videos": ["006", "012", "030", "024"]},
+    "pullOut": {"value": "out-cubic", "remotion": "Easing.out(Easing.cubic)", "basis": "measured", "source_videos": ["030", "033", "037"]},
+    "flashDecay": {"value": "attack 1 f, exponential decay", "remotion": "opacity = exp(-(f - hit) / 2)", "basis": "measured", "source_videos": ["022", "042", "006", "035"]},
+    "linear": {"value": "linear", "use": "signal travel, scan lines, opacity ramps in dissolves/flips, live-process counters, carousels", "basis": "measured", "source_videos": ["034", "019", "003", "024", "026", "020", "027"]},
+    "overshootAllowed": {"value": "only native-UI widgets (key preview, command chip, device rotation)", "basis": "measured", "source_videos": ["002", "007", "010", "024"], "note": "never on stage objects, data, labels or captions"}
+  },
+
+  "springs": {
+    "enterCritical": {"value": {"damping": 27, "stiffness": 260, "mass": 0.7}, "settle_frames30": 9, "basis": "est.", "source_videos": ["001"], "note": "critically damped; alternative to easing.enter"},
+    "f6PhrasePop": {"value": {"damping": 14, "stiffness": 300, "mass": 0.5}, "range": [0.88, 1.0], "settle_frames60": 7, "basis": "measured curve, spring fit est.", "source_videos": ["005"], "note": "F6-overlay only, not house"}
+  },
+
+  "counters": {
+    "fact": {"easing": "Easing.out(Easing.exp)", "frames30": [10, 51], "default_frames30": 16, "remainder_ratio_per_frame": "2^(-10/N)", "meaning": "a fact arriving (total, score, spec)", "basis": "measured", "source_videos": ["001", "016", "021", "035", "036", "043", "044", "006", "031", "015", "002"]},
+    "process": {"easing": "linear", "meaning": "live process at its true rate", "basis": "measured", "source_videos": ["001", "012", "024", "042", "036", "009", "032", "033"]},
+    "meter": {"easing": "Easing.inOut(Easing.quad)", "frames30": [16, 18], "frames60": 30, "meaning": "app UI progress meter", "basis": "measured", "source_videos": ["008", "010", "030", "006"]},
+    "escalation": {"easing": "accelerating / log", "meaning": "escalation, physics", "basis": "measured", "source_videos": ["006", "011", "043", "044"]},
+    "stepped": {"easing": "step", "frames30_per_step": [2, 4], "basis": "measured", "source_videos": ["006", "025", "026", "043"]},
+    "variants": {"value": [{"curve": "easeOutQuart", "frames30": 20, "video": "027"}, {"curve": "easeOutQuad", "frames30": 20, "video": "031"}], "basis": "measured", "source_videos": ["027", "031"]},
+    "digitBlur": {"value": "vertical blur on moving digits only; settled digits sharp; tabular-nums", "basis": "measured", "source_videos": ["019", "020", "027"]},
+    "drumRollDigitOrder": {"value": "left to right", "frames30": 10, "basis": "measured", "source_videos": ["019"]},
+    "startRule": {"value": "start on the spoken number's frame or land on its word; may lead up to 0.38 s", "basis": "measured", "source_videos": ["035", "006", "015", "043"]}
+  },
+
+  "durations": {
+    "captionWordBlurIn": {"frames30": 1, "frames30_range": [1, 2], "frames60_range": [1, 2], "basis": "measured", "source_videos": ["001", "002", "003", "006", "007", "010", "040"]},
+    "keywordBoxBuild": {"frames30": 4, "frames30_range": [3, 5], "frames60_range": [4, 8], "basis": "measured", "source_videos": ["001", "015", "016", "017", "019", "021", "028", "029", "030", "033", "036", "038", "003", "007", "010"]},
+    "keywordBoxLagAfterWord": {"frames30_range": [2, 6], "basis": "measured", "source_videos": ["012", "035", "037", "009"]},
+    "phraseClear": {"grey_frames30": 1, "blank_frames30": [1, 2], "blank_frames60": 4, "basis": "measured", "source_videos": ["001", "002", "003", "007", "014", "016", "028", "033", "038"]},
+    "labelBlurIn": {"frames30": 2, "blur_px": [4, 6], "basis": "measured", "source_videos": ["001", "012", "033", "037", "040", "041"]},
+    "leaderLineDraw": {"frames30": 3, "frames30_range": [2, 5], "basis": "measured", "source_videos": ["002", "023", "032", "035"]},
+    "ctaLineBlurIn": {"frames30_range": [3, 5], "basis": "measured", "source_videos": ["011", "020", "022", "023", "027"]},
+    "flyIn": {"frames30": 11, "frames30_range": [9, 13], "travel_px": 700, "start_tilt_deg": -8, "speed_px_per_frame": 150, "basis": "measured", "source_videos": ["001", "012", "015", "016"]},
+    "slideIn": {"frames30_range": [3, 7], "basis": "measured", "source_videos": ["019", "026", "031", "040"]},
+    "dropIn": {"frames30": 4, "frames30_range": [3, 6], "basis": "measured", "source_videos": ["016", "025", "035", "040", "041"]},
+    "pop": {"frames30": 3, "scale_from": 0.6, "basis": "timing measured, scale est.", "source_videos": ["001"]},
+    "stampSlam": {"frames30": 4, "scale_from": 2.6, "opacity_from": 0.4, "rotate_deg": [-12, -20], "ring": {"start_frame": 4, "end_frame": 8, "r_px": [70, 220], "stroke_px": 2, "opacity": [0.6, 0]}, "basis": "measured", "source_videos": ["001", "012", "006"]},
+    "discardTumble": {"frames30": 6, "rotate_deg": [15, 20], "fall_px": 260, "blur_px": 10, "basis": "measured (px est.)", "source_videos": ["001", "037"]},
+    "flickExit": {"frames30_range": [4, 12], "basis": "measured", "source_videos": ["038", "023", "034"]},
+    "flip": {"frames30": 7, "frames30_range": [7, 18], "basis": "measured", "source_videos": ["012", "022", "017"]},
+    "heroPromote": {"frames30": 11, "frames30_range": [11, 14], "scale_to": 1.95, "target_y_frac": 0.36, "bg_fade_frames": [4, 11], "basis": "measured", "source_videos": ["001", "016"]},
+    "extract": {"frames30_range": [6, 10], "basis": "measured", "source_videos": ["001", "021", "026", "029", "036", "044"]},
+    "dock": {"frames30": 15, "frames30_range": [5, 15], "scale_to": 0.62, "header_y_frac": 0.30, "basis": "measured", "source_videos": ["001", "018", "025", "026", "044"]},
+    "sheen": {"frames30": 6, "basis": "measured", "source_videos": ["001", "038", "044"]},
+    "focusDim": {"frames30_range": [3, 4], "others_opacity": 0.35, "deep_luma": 14, "basis": "measured", "source_videos": ["001", "016"]},
+    "contactBloom": {"attack_frames30": 1, "decay_frames30_range": [5, 8], "basis": "measured", "source_videos": ["022", "042", "006"]},
+    "barGrow": {"frames30": 11, "easing": "expo-out", "basis": "measured", "source_videos": ["012"]},
+    "pathDraw": {"frames30_range": [6, 14], "basis": "measured", "source_videos": ["014", "026", "029", "031"]},
+    "pixelResolve": {"frames30_range": [7, 11], "frames30_range_template": [9, 14], "basis": "measured", "source_videos": ["007", "008", "009", "010", "020", "027"]},
+    "medianMotionBurst_s": {"value": 0.38, "range": [0.159, 1.667], "by_format": {"F1": 0.38, "F2": 0.33, "F3": 0.45, "F4": 0.39, "F5": 0.40}, "basis": "measured (stats.json)", "source_videos": ["all"]}
+  },
+
+  "stagger": {
+    "dense": {"frames30": 1, "when": ">10 items: rows, bars, rings", "basis": "measured", "source_videos": ["002", "019", "029", "034", "043"]},
+    "siblings": {"frames30": 2, "when": "handful of pops, labels, tags, shards", "basis": "measured", "source_videos": ["001", "003", "014", "018", "019", "026", "044"]},
+    "containerItems": {"frames30_range": [3, 4], "when": "items rising from a container, seals, file chips, cards", "basis": "measured", "source_videos": ["008", "010", "011", "016", "024", "028", "030", "038"]},
+    "narrated": {"frames30": 6, "when": "each item read or spoken; or one per spoken word", "basis": "measured", "source_videos": ["016", "006", "015"]},
+    "maxWindow_frames30": {"value": 15, "basis": "derived", "source_videos": ["001"], "note": "001 stagger pop full set in 0.5 s; exceed only when narrated"},
+    "order": {"value": "reading order (L→R, top→bottom), outward from hero, or diagonal from top-left", "basis": "measured", "source_videos": ["001", "011", "019", "024"]}
+  },
+
+  "blur": {
+    "directionalFormula": {"value": "n_px = min(24, |velocity_px_per_frame| / 6)", "axis": "along travel", "basis": "est.", "source_videos": ["001"]},
+    "flyInPeakSpeed_px_per_s": {"value": 4304, "basis": "measured", "source_videos": ["001"]},
+    "captionWord_px": {"value": 6, "frames30": 1, "basis": "est.", "source_videos": ["001"]},
+    "label_px": {"value": [4, 6], "frames30": 2, "basis": "est.", "source_videos": ["001", "002", "003"]},
+    "blurDissolve": {"outgoing_px": [0, 20], "outgoing_scale": [1, 1.12], "incoming_px": [12, 0], "frames30": 4, "basis": "measured timing, px est.", "source_videos": ["001"]},
+    "themeFlipPush_px": {"value": 8, "basis": "est.", "source_videos": ["044"]},
+    "motionBlur3D": {"value": {"shutterAngle": 180, "samples": 8}, "component": "@remotion/motion-blur CameraMotionBlur", "basis": "est.", "source_videos": ["001"]},
+    "noBlurOnSlowCamera": {"value": "moves >= 0.5 s carry little or no blur", "basis": "measured", "source_videos": ["032"]},
+    "whipBlur_px": {"value": [16, 24], "basis": "studio", "source_videos": ["028", "037"], "note": "strength not measured in references"}
+  },
+
+  "camera": {
+    "zoomDive": {"frames30": 23, "frames30_range": [14, 23], "easing": "dive", "edge_vignette_opacity": [0, 0.85], "scale_example": [1, 2.5], "basis": "measured", "source_videos": ["001", "006", "011", "014", "033", "042"]},
+    "snapPush": {"frames30_range": [3, 6], "basis": "measured", "source_videos": ["023", "030", "035", "037", "018"]},
+    "pullOut": {"frames30_range": [7, 12], "frames30_max": 21, "basis": "measured", "source_videos": ["030", "033", "037", "003"]},
+    "craneTilt": {"frames30_range": [15, 36], "easing": "inOut", "basis": "measured", "source_videos": ["006", "033", "037", "041", "042"]},
+    "truckPan": {"frames30_range": [10, 24], "easing": "pullOut", "basis": "measured", "source_videos": ["003", "033", "032"]},
+    "orbit": {"frames30_range": [5, 26], "basis": "measured", "source_videos": ["002", "003", "014", "021"]},
+    "whip": {"frames30_range": [3, 7], "default_frames30": 6, "easing": "inOut", "basis": "measured", "source_videos": ["014", "028", "034", "037", "043"]},
+    "powersOfTen": {"total_frames30": 37, "level_swap_frames30": [4, 6], "crossfade_frames30": [2, 3], "basis": "measured", "source_videos": ["021", "035", "043"]},
+    "pullBackMultiply": {"frames30_range": [10, 45], "scale_interp": "log", "basis": "measured", "source_videos": ["011", "015"]},
+    "snapZoomSteps": {"step_scale": [1.4, 1.6], "step_every_frames30": 4, "basis": "measured", "source_videos": ["012", "040"]},
+    "followWire": {"frames30": 13, "basis": "measured", "source_videos": ["036", "041"]},
+    "ambientDrift": {"value": "continuous slow orbit or drift under holds", "rate": "0.5-2 %/s", "basis": "studio (behaviour from 029, 037)", "source_videos": ["029", "037", "032"]}
+  },
+
+  "transitions": {
+    "hardCut": {"frames30": 0, "max_per_reel_F1_F3": 3, "uses": ["showreel montage", "beat/slot grid", "into end card", "impact number", "after pause", "match cut", "insert in/out", "landing a camera move"], "basis": "measured", "source_videos": ["001", "006", "007", "008", "009", "010", "011", "016", "020", "022", "023", "025", "027", "028", "033", "035", "040", "041"]},
+    "blurDissolve": {"frames30": 4, "frames30_range": [2, 4], "slow_frames30_range": [8, 12], "frames60": 12, "easing": "linear", "basis": "measured", "source_videos": ["001", "002", "003", "012", "014", "015", "016", "021", "024", "025", "029", "031", "034", "035", "039", "041", "043"]},
+    "crossDissolve": {"frames30_range": [2, 8], "slow_frames30": 20, "easing": "linear", "basis": "measured", "source_videos": ["012", "017", "018", "022", "023", "034", "037", "038"]},
+    "heroPromote": {"frames30": 11, "frames30_range": [11, 14], "easing": "move", "basis": "measured", "source_videos": ["001", "012", "014", "015", "016", "024", "025", "026", "038", "041", "044"]},
+    "themeFlip": {"frames30": 4, "frames30_range": [3, 6], "easing": "linear", "dark": "#111111", "dark_alt": "#101010", "light": "#F9F9F9", "light_range": ["#F8F8F8", "#FAFAFA"], "ramp_measured": ["#111111", "#3A3A3A", "#8A8A8A", "#CFCFCF", "#F9F9F9"], "grid_px": 60, "lead_before_chapter_word_s": [0.1, 0.45], "caption_first_word_after_flip_frames30": 1, "basis": "measured", "source_videos": ["019", "024", "025", "026", "042", "043", "044"]},
+    "themeFlipRect": {"frames30": 3, "easing": "Easing.in(Easing.cubic)", "start_margin_px": 20, "basis": "measured timing, easing est.", "source_videos": ["019"]},
+    "pushUpStreak": {"frames30": 5, "frames30_range": [4, 5], "slow_frames30_range": [8, 15], "frames60_range": [8, 10], "easing": "inOut", "blur_axis": "vertical", "basis": "measured", "source_videos": ["002", "003", "006", "031", "040", "044"]},
+    "whipTilt": {"frames30": 6, "frames30_range": [4, 7], "basis": "measured", "source_videos": ["028", "037"]},
+    "whipInsertReturn": {"out": {"smear": 2, "empty": 2, "flyIn": 4}, "back": {"smear": 2, "cut": 1}, "basis": "measured", "source_videos": ["033"]},
+    "cardToFullscreen": {"frames30": 3, "frames30_range": [2, 3], "frames60_range": [4, 6], "easing": "inOut (010) or accelerating (007, 008)", "basis": "measured", "source_videos": ["007", "008", "009", "010", "015", "028"]},
+    "cardExpandPartial": {"frames30_range": [5, 6], "to_width_frac": [0.76, 0.79], "basis": "measured", "source_videos": ["020", "027"]},
+    "iris": {"frames30_range": [3, 5], "easing": "Easing.in(Easing.quad)", "rim": "#D36856", "rim_px": 1, "basis": "measured", "source_videos": ["017", "018"]},
+    "glassShatter": {"crack_frames30": 1, "hold_frames30": 16, "separate_frames30": 6, "fly_frames30": 5, "easing": "exit", "basis": "measured", "source_videos": ["017", "018"]},
+    "shatterIsolate": {"hairlines_frames30": 4, "fall_frames30": 14, "easing": "exit", "basis": "measured", "source_videos": ["012"]},
+    "cubeTurn": {"frames30_range": [9, 10], "perspective_px": 1600, "rotateY_deg": -90, "footnote_swap_frames30": 2, "lead_before_sentence_s": [0.1, 0.2], "basis": "measured", "source_videos": ["030"]},
+    "particleReform": {"frames30_range": [20, 40], "basis": "measured", "source_videos": ["024", "028", "043"]},
+    "morph": {"frames30_range": [3, 33], "basis": "measured", "source_videos": ["001", "014", "016", "021", "039", "040"]},
+    "objectToMapPin": {"frames30": 4, "basis": "measured", "source_videos": ["040"]},
+    "mythUndo": {"frames30": 4, "basis": "measured", "source_videos": ["042"]},
+    "deckSlideRecede": {"frames30": 7, "basis": "measured", "source_videos": ["026"]},
+    "flashWash": {"attack_frames30_range": [1, 3], "decay_frames30_range": [5, 12], "whiteout_hold_frames30": 7, "basis": "measured", "source_videos": ["017", "018", "035", "043"]},
+    "pullOutIntoUI": {"frames30_range": [4, 8], "basis": "measured", "source_videos": ["003", "015", "017", "018", "019", "028", "030", "039", "040", "041"]},
+    "zoomThroughDissolve": {"dive_frames30": 10, "dissolve_frames30": 4, "basis": "measured", "source_videos": ["039"]},
+    "sharedObjectMatch": {"mask_frames30_range": [2, 4], "basis": "measured", "source_videos": ["006", "033", "042"]},
+    "folderPushThrough": {"flap_frames30": 4, "push_frames30": 19, "basis": "measured", "source_videos": ["015"]},
+    "openerReplay": {"frames30": 15, "basis": "measured", "source_videos": ["016", "040"]},
+    "defaultByFormat": {"value": {"F1": "blurDissolve", "F2": "themeFlip", "F3": "camera", "F4": "cardToFullscreen | hardCut(montage)", "F5": "hardCut on beat/slot grid"}, "basis": "derived", "source_videos": ["all"]}
+  },
+
+  "sync": {
+    "wordsPerMinute": {"median": 202.3, "by_format": {"F1": [188.5, 225.6], "F2": [184.0, 214.2], "F3": [192.7, 206.2], "F4": [197.2, 214.7]}, "basis": "measured (stats.json)", "source_videos": ["all"]},
+    "visualLead_s": {"value": 0.1, "range": [0, 0.3], "basis": "measured", "source_videos": ["001", "016", "024", "026", "029", "040"]},
+    "captionWordOffset_frames30": {"range": [0, 2], "basis": "measured", "source_videos": ["001", "003", "037"]},
+    "sceneChangePause_s": {"range": [0.3, 0.6], "basis": "measured", "source_videos": ["001", "002", "006", "014", "019", "024", "025", "026", "030", "033", "036", "037", "041", "042", "043", "044"]},
+    "transitionLandsBeforeNextWord_s": {"range": [0.1, 0.45], "default": 0.2, "basis": "measured", "source_videos": ["024", "030", "042", "043", "044"]},
+    "captionLeadsCut_frames30": {"range": [1, 2], "basis": "measured", "source_videos": ["009", "010"]},
+    "silentPlayPause_s": {"min": 0.9, "basis": "measured", "source_videos": ["007", "009", "010"]},
+    "beatGrid": {"examples": [{"video": "011", "bpm": 124, "clip_beats": 2}, {"video": "022", "bpm": 102}, {"video": "023", "bpm": 102}], "event_after_transient_s": [0, 0.1], "basis": "measured (023 est.)", "source_videos": ["011", "022", "023"]},
+    "slotGrid_frames30": {"range": [130, 142], "beat_locked": false, "basis": "measured slots, lock est.", "source_videos": ["020", "027"]}
+  },
+
+  "editing": {
+    "shotLength_s": {
+      "F1": {"median_of_medians": 4.35, "mean_range": [2.27, 5.75], "p10": 1.65, "p90": 6.80, "shots_per_reel_median": 20},
+      "F2": {"median_of_medians": 4.74, "mean_range": [3.65, 8.90], "p10": 1.97, "p90": 9.38, "shots_per_reel_median": 25, "chapter_s": [6, 26]},
+      "F3": {"median_of_medians": 3.53, "mean_range": [2.92, 6.17], "p10": 1.67, "p90": 6.63, "shots_per_reel_median": 22},
+      "F4": {"median_of_medians": 1.81, "showreel_median_range": [1.15, 1.65], "montage_clip_s": [0.6, 1.4], "continuity_promo_median_range": [1.77, 3.68], "p10": 0.77, "p90": 4.07},
+      "F5": {"median_of_medians": 3.28, "p10": 0.96, "p90": 5.57},
+      "basis": "measured (stats.json per_video; p10/p90 pooled from shotlogs)",
+      "source_videos": ["all except 004, 005, 013"]
+    },
+    "confirmedCutsF1toF3": {"value": 13, "reels_with_zero": 16, "of_reels": 26, "basis": "measured (digests)", "source_videos": ["001", "006", "016", "025", "033", "034", "035", "040", "041"]},
+    "preVideoCtaAcceleration": {"value": "grid splits 0.33-0.37 s before the end card", "basis": "measured", "source_videos": ["007", "009"]}
+  },
+
+  "loop": {
+    "crossfade_frames30": 6,
+    "hold_frames30": 22,
+    "captionAtLoop": "off, or ending on the last word",
+    "frame0InMotion": {"value": true, "basis": "measured", "source_videos": ["001", "016", "019", "024", "027"]},
+    "basis": "measured",
+    "source_videos": ["015", "017", "018", "025", "028", "029", "030", "032", "033", "036", "043"]
+  },
+
+  "zones": {
+    "motionLanding_frac_H": {"value": [0.26, 0.78], "basis": "measured range in narrator-free reels; landing rule studio", "source_videos": ["015", "037", "038", "042", "043"]},
+    "staticMicroText_frac_H": {"value": [0.78, 0.86], "basis": "measured (footnotes 0.804-0.855 H; end-card caption 0.83-0.86 H)", "source_videos": ["007", "008", "009", "010", "030", "033", "041"]},
+    "nothingCritical_below_frac_H": {"value": 0.86, "basis": "studio", "source_videos": [], "note": "Instagram UI safe zone; not measured in references"},
+    "lowCaptionWhenHeadlineOnTop_frac_H": {"value": 0.74, "basis": "measured", "source_videos": ["006", "032"]}
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "code": "t3cug153",
+  "title": "Dynamic Ball Drop with Customizable Text Frames",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–29.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "balls drop onto a peaked divider and bounce into two labelled dashed bins, three on one side and one on the other",
+    "purpose": "show a split or sorting outcome (e.g. 3 of 4 go one way) physically",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["comparison", "stat-highlight", "chart-story"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "orange ^ divider centred upper-middle; red-dashed bin lower-left, green-dashed bin lower-right; label above each bin",
+    "palette_note": "near-black ground with soft vignette; red-orange bin and label (#772513 family), green bin and label (#427435 family), orange-yellow divider",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "bins with balls > divider > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans (est.)",
+    "weights_scale": "~1.5% W",
+    "placement": "above each bin",
+    "line_breaks": "single label",
+    "kinetic": ["static"],
+    "readability": "low-medium; labels small"
+  },
+  "motion": {
+    "summary": "Balls fall from the top, strike the peak of the divider and deflect left or right, bouncing into the bins and settling in a pile. The whole drop happens in about two seconds, then the scene holds for the remaining 28 s.",
+    "techniques": ["physics-drop", "elastic-bounce"],
+    "easing": "gravity falls and damped bounces (est.)",
+    "timing": "first balls 0–0.6 s; deflections and bin landings 0.4–1.5 s; settle ~2.0 s; hold 2.37–30.0 s with faint idle noise (holds measured: 0.73–1.53, 2.37–30.0 s)",
+    "principles": "follow-through: balls roll and nudge each other after landing",
+    "relationships": "balls interact with the divider and each other; final pile heights encode the split"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "two-second burst, then a very long hold (built as an editable background)"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "icons", "bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 0.37, "role": "setup", "what": "balls hit the divider"},
+      {"t": 1.97, "role": "comparison", "what": "3 vs 1 in the bins"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) physics simulation (Newton-style plugin) or hand-keyed bounces; dashed shape-layer bins",
+    "remotion_approach": "pre-baked 2D rigid-body sim (matter.js) exported per frame; bins and divider as static SVG bodies; balls as Img circles",
+    "assets_needed": "ball images (logos or icons)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Physical sorting: drops split by a divider into labelled bins",
+      "technique_tags": ["physics-drop", "elastic-bounce", "other:physics-sort-chart"],
+      "t_start": 0.0, "t_end": 2.0,
+      "what": "Items fall onto a peaked divider and bounce into one of two labelled containers; the piles show the split.",
+      "why_it_works": "A count turns into a physical event, so '3 out of 4' is felt rather than read. The divider makes the choice visible.",
+      "sequence": ["items fall from the top", "hit the divider peak", "deflect left or right", "bounce into bins", "settle into piles"],
+      "timing_easing": "~2 s total, gravity + damping (est.)",
+      "requirements": "physics sim or careful keyframes; 4–20 items",
+      "suitable_for": "survey splits, A/B results, sorting explanations",
+      "unsuitable_for": "precise percentages with many items",
+      "variations": "three bins; items are logos or faces; counters above bins tick up",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "memorable data idea, but small labels, dashed bins and a 28 s dead hold make it a raw template",
+  "notable": false
+}

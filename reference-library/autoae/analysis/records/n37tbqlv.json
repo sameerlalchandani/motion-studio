@@ -1,0 +1,151 @@
+{
+  "code": "n37tbqlv",
+  "title": "AutoAE SaaS Launch S2 Pt.6 · Preview to Download",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a line morphs into a Preview button inside radiating rings, the label swaps to Download and is tapped; cut to a dark scene where a progress ring completes and a check mark draws under 'Done'",
+    "purpose": "close an app flow: preview, download, done",
+    "audience": "SaaS prospects",
+    "genre": [
+      "saas-software-demo",
+      "ui-ux-walkthrough"
+    ],
+    "use_case": [
+      "app-demo",
+      "outro-cta"
+    ],
+    "tone": [
+      "techy-futuristic",
+      "playful"
+    ]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; part 1: button centred inside concentric thin rings on a violet radial glow; part 2: ring centred on a deep indigo gradient with 'Done' and a check",
+    "palette_note": "part 1: lilac-white edges into saturated violet centre, dark grey hairline rings, violet/indigo button; part 2: near-black to indigo gradient, bright violet progress stroke, white type",
+    "lighting": "radial glow in part 1; soft glass circle in part 2",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "button / Done > rings"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk (Inter-like) medium (est.)",
+    "weights_scale": "opening line ~3% W magenta; button labels ~1.5–2.5% W; Done ~4% W",
+    "placement": "centred",
+    "line_breaks": "one line each",
+    "kinetic": [
+      "swap-replace",
+      "blur-in",
+      "scale-pop"
+    ],
+    "readability": "medium; button labels small"
+  },
+  "motion": {
+    "summary": "A short line blurs and its box grows into a filled Preview button while concentric rings ripple outward. The view pulls back, the button shrinks, and its label swaps to Download; a tap circle presses it. A cut drops into a giant arc that pulls back into a ring filling like a progress bar, then 'Done' appears and a check mark draws through it before everything fades.",
+    "techniques": [
+      "shape-morph",
+      "cursor-click-sim",
+      "path-draw-stroke",
+      "other:ripple-rings"
+    ],
+    "easing": "pull-backs ease-in-out; progress stroke ease-in-out; check draws fast (est.)",
+    "timing": "line to button 0.6–1.4 s; pull-back 1.4–2.2 s (flow hump ~1.8 s); label swap ~2.4 s; tap 2.8–3.2 s; cut ~3.5 s (measured); progress ring + pull-back 3.6–4.7 s (peak ~3.6 s); Done + check 5.0–5.6 s; fade 5.9–6.6 s; hold 5.3–7.0 s (measured)",
+    "principles": "anticipation: tap circle approaches before pressing; follow-through: check overshoots the circle edge",
+    "relationships": "ring motif carries across the cut: radiating rings in part 1, progress ring in part 2"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {
+        "t": 3.5,
+        "type": "match-cut",
+        "duration": 0.0,
+        "basis": "estimated",
+        "note": "rings in part 1 rhyme with the progress ring in part 2"
+      }
+    ],
+    "rhythm": "three UI micro-beats then a satisfying completion beat"
+  },
+  "camera_3d": {
+    "moves": [
+      "pull-out"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "rings scale at different rates (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "ui-cards",
+    "progress-ring",
+    "other:cursor",
+    "icons"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "setup",
+      "cta",
+      "payoff"
+    ],
+    "beats": [
+      {
+        "t": 1.37,
+        "role": "setup",
+        "what": "Preview button"
+      },
+      {
+        "t": 3.03,
+        "role": "cta",
+        "what": "Download tapped"
+      },
+      {
+        "t": 5.57,
+        "role": "payoff",
+        "what": "Done with check"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer button with path/size keys, repeated ellipse strokes scaling, trim-path progress ring and check",
+    "remotion_approach": "button div width/height spring from text box; rings as SVG circles with radius = base + i*gap*progress; progress ring dashoffset; check path dashoffset",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Progress ring pull-back that resolves into a drawn check",
+      "technique_tags": [
+        "path-draw-stroke",
+        "other:ripple-rings"
+      ],
+      "t_start": 3.5,
+      "t_end": 5.6,
+      "what": "Opening tight on a big arc, the view pulls back as the arc completes into a circle like a download progress ring, then a check mark draws through the 'Done' label.",
+      "why_it_works": "Completion animations give closure, and starting tight makes the ring feel large and important.",
+      "sequence": [
+        "tight on a moving arc",
+        "pull back while arc sweeps round",
+        "ring completes",
+        "Done appears",
+        "check stroke draws, slightly overshooting"
+      ],
+      "timing_easing": "~1.1 s ring, ~0.4 s check (est.)",
+      "requirements": "circle stroke, check path",
+      "suitable_for": "downloads, task done, success states",
+      "unsuitable_for": "ongoing or ambiguous outcomes",
+      "variations": "ring fills solid; check morphs from the ring stroke itself",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "pleasing ring motif across both halves and a satisfying finish; button labels are small and the ripple rings are busy",
+  "notable": false
+}

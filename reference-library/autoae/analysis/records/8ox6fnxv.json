@@ -1,0 +1,83 @@
+{
+  "code": "8ox6fnxv",
+  "title": "Glowing Text Step-by-Step Reveal 2 Steps",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.23 s) + motion strip; no close-up (method seen in the 3-step version's strip)",
+  "content": {
+    "subject": "camera travels along a glowing cable from one ringed word node to a second, then pulls back to show both",
+    "purpose": "two-step reveal or A-to-B link",
+    "audience": "explainers, social creators",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "close-up node centred; final overview has nodes top-left and bottom-right joined by a wavy line",
+    "palette_note": "charcoal radial ground; yellow text and cable; orange ring glow; overview line thins to orange",
+    "lighting": "glow on all line work",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "node words > connector"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed caps (est.)",
+    "weights_scale": "~10% W close, ~2.5% W overview",
+    "placement": "inside rings",
+    "line_breaks": "one word",
+    "kinetic": ["static"],
+    "readability": "high in close-ups"
+  },
+  "motion": {
+    "summary": "Opens on a ringed word, then the camera rushes along the cable through curves to land on the second node. It then pulls back so both nodes and the winding connector sit in one frame.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur"],
+    "easing": "ease-in-out camera legs (est.)",
+    "timing": "node 1 to ~0.7 s; travel ~0.7–2.2 s; node 2 lands ~1.4–2.0 s; pull-back ~2.3–2.8 s (detected cut 2.23 s); hold 2.87–4.27 s (measured); content after ~4.3 s not on the sheet",
+    "principles": "anticipation at each node before departure",
+    "relationships": "cable is the camera path"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 0.73, "type": "whip-pan", "duration": 0.5, "basis": "estimated", "note": "camera departs along the cable"},
+      {"t": 2.23, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "pull-back to overview"}
+    ],
+    "rhythm": "short: stop, rush, stop, reveal"
+  },
+  "camera_3d": {"moves": ["follow", "pull-out"], "perspective": "2D plane with camera tracking", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; camera rushes likely carry whoosh effects"},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "first node"}, {"t": 1.67, "role": "setup", "what": "second node"}, {"t": 2.83, "role": "payoff", "what": "overview of both"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) large 2D node layout, camera or parent null keyframed along a stroked path",
+    "remotion_approach": "single SVG map; transform follows the path between stops via getPointAtLength(); zoom to full view at the end",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Two-stop connector ride with overview pull-back",
+      "technique_tags": ["path-draw-stroke", "trail-motion-blur"],
+      "t_start": 0.7, "t_end": 2.87,
+      "what": "Short form of the cable-ride: one leg of camera travel along a curved connector between two nodes, then a pull-back that shows both ends.",
+      "why_it_works": "Even with two items the travel gives the link a sense of distance, and the pull-back confirms the relation.",
+      "sequence": ["hold on node A", "rush along the curved connector", "land on node B", "pull back to frame A and B"],
+      "timing_easing": "leg ~1.5 s, pull-back ~0.5 s, ease-in-out (est.)",
+      "requirements": "two nodes on one canvas",
+      "suitable_for": "cause-effect, from-to, two-step how-tos",
+      "unsuitable_for": "static comparisons",
+      "variations": "connector draws ahead of the camera; reverse ride back to A",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "same strong camera idea as the 3-step version; generic glow look",
+  "notable": false
+}

@@ -1,0 +1,89 @@
+{
+  "code": "isnfluhi",
+  "title": "Yellow Ball Smashes Stick to Reveal Content",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing ball bounces around a thin horizontal bar, then smashes it to release a headline",
+    "purpose": "physics-gag title reveal",
+    "audience": "social and YouTube viewers",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred thin bar ~50% W at upper-middle; ball travels around it; headline lands centre-low",
+    "palette_note": "near-black ground with a soft central vignette; single saturated yellow (#F2D60A) for ball, bar and gradient display type",
+    "lighting": "ball has a soft glow halo; dim radial spotlight on the ground",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "ball (actor) > bar > headline payoff"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy display sans with yellow-to-orange vertical gradient (est.)",
+    "weights_scale": "one line, black weight, ~8% W",
+    "placement": "centred, lower-middle",
+    "line_breaks": "single line",
+    "kinetic": ["scale-pop"],
+    "readability": "high; holds 3 s+"
+  },
+  "motion": {
+    "summary": "A small glowing ball enters, arcs over and under a thin bar several times with squash-like motion-blur hits, building suspense. On the final strike the bar shatters into slivers that fly outward and the headline pops in where the bar was.",
+    "techniques": ["physics-drop", "elastic-bounce", "particle-burst", "trail-motion-blur"],
+    "easing": "gravity-like arcs with accelerating falls and decelerating rises; hits are sharp (est.)",
+    "timing": "ball enters ~0.6 s; repeated contacts ~3.5, 4.4, 5.6 s (diff spikes); smash 6.8–7.6 s; text settles ~7.8 s; hold 7.93–11.0 s (holds measured, events estimated from strip)",
+    "principles": "anticipation: several near-miss bounces before the smash; follow-through: bar fragments keep flying after the text lands",
+    "relationships": "ball is the only driver; bar and text react to it"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 6.8, "type": "element-carry-over", "duration": 0.8, "basis": "estimated", "note": "the bar breaks apart and its slot becomes the headline"}],
+    "rhythm": "slow teasing build, single loud payoff, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "reveal"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "ball enters beside the bar"},
+      {"t": 3.6, "role": "emphasis", "what": "ball bounces off the bar repeatedly"},
+      {"t": 6.9, "role": "reveal", "what": "bar shatters, headline pops"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) hand-keyed position with motion blur, shatter via sliced shape layers, glow effect on ball",
+    "remotion_approach": "ball path from a small physics sim or keyed bezier; bar split into 6–8 divs with randomised velocity on impact frame; spring scale-pop on text",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Near-miss bounces build up to a breaking strike",
+      "technique_tags": ["physics-drop", "anticipation", "particle-burst"],
+      "t_start": 0.6, "t_end": 7.8,
+      "what": "A single physical actor bumps a thin bar several times without breaking it, then the last hit shatters it and the payoff appears in its place.",
+      "why_it_works": "Repeated small hits set an expectation, so the break lands as a release rather than a random effect.",
+      "sequence": ["ball arrives", "2–3 bounces off the bar, each a little harder", "pause", "final strike: bar fragments fly outward", "headline pops into the bar's slot"],
+      "timing_easing": "~1 s between hits, smash burst ~0.8 s; gravity arcs (est.)",
+      "requirements": "one thin breakable shape, one actor",
+      "suitable_for": "playful title reveals, 'breaking' news gag, challenge intros",
+      "unsuitable_for": "calm or corporate pieces; anything under 4 s",
+      "variations": "actor is a cursor or a logo; breaking a frame edge instead of a bar",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the bounce build is a clear idea, but the middle drags and the shard burst and gradient type look stock",
+  "notable": false
+}

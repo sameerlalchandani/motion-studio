@@ -1,0 +1,73 @@
+{
+  "code": "g2fxov2o",
+  "title": "Sleek Slider Animation Highlighting Three Key Aspects",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three neon-outlined slots under a title and a slider bar; the camera visits each slot in turn as a number, icon and label pop in, and the slider handle advances",
+    "purpose": "walk through three points (platforms, features, steps) one at a time with a progress indicator",
+    "audience": "social-media and creator-economy explainers",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["list-reveal", "process-steps", "feature-showcase"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "title top-left with a thin slider line under it; three tall rounded slots in a row; close shots frame one or two slots",
+    "palette_note": "deep indigo-to-black gradient; slots outlined with soft glowing magenta, blue and green borders (noisy glow); white italic numbers and labels; red slider handle",
+    "lighting": "grainy neon glow around each slot",
+    "depth": "flat-2d",
+    "texture": "glow grain",
+    "hierarchy": "active slot icon > number > label > slider"
+  },
+  "typography": {"present": true, "faces": "heavy italic sans (est.)", "weights_scale": "title ~4% W; numbers ~6% W; labels ~2% W", "placement": "title top; number top-left inside each slot; label under the icon", "line_breaks": "one line each", "kinetic": ["typewriter", "scale-pop"], "readability": "high"},
+  "motion": {
+    "summary": "A title types on, the slider line draws and the three slots rise into a row. The camera then pushes in on slot 1 and its number, icon and label appear; it slides to slot 2 and then slot 3 doing the same, while the slider handle moves along to show progress.",
+    "techniques": ["ease-out-entrance", "scale-burst", "stagger-cascade", "glow-pulse"],
+    "easing": "camera moves ease in and out (bell-shaped flow on strip); icons pop with slight overshoot (est.)",
+    "timing": "title 0.8–2.0 s; slots rise 1.0–2.0 s; push to slot 1 ~3.5–4.7 s; slot 2 move ~6.2–7.7 s (cut flagged ~7.0 s); slot 3 move ~9.5–11.0 s (cut flagged ~10.3 s); holds 4.7–5.5, 7.33–8.3, 10.33–13.5 and 13.53–15.0 s (measured)",
+    "principles": "staging: one slot per beat; slider gives anticipation of how many remain",
+    "relationships": "slider handle position is tied to the active slot"
+  },
+  "editing": {"shot_count": 3, "transitions": [{"t": 6.5, "type": "push-slide", "duration": 1.2, "basis": "estimated", "note": "camera slide to the next slot"}, {"t": 9.7, "type": "push-slide", "duration": 1.2, "basis": "estimated"}], "rhythm": "even ~3 s per item, smooth moves between"},
+  "camera_3d": {"moves": ["push-in", "pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["ui-cards", "icons", "logo", "timeline"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "explanation"],
+    "beats": [
+      {"t": 3.1, "role": "setup", "what": "three empty slots under the title"},
+      {"t": 5.0, "role": "explanation", "what": "item 1 shown"},
+      {"t": 7.8, "role": "explanation", "what": "item 2 shown"},
+      {"t": 11.0, "role": "explanation", "what": "item 3 shown"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer slots with glow + noise, camera null moves per item, icon PNGs with scale keys, slider handle position keys",
+    "remotion_approach": "row of slot divs with box-shadow glow; container transform keyed per step; icon spring; slider handle left% interpolated per step",
+    "assets_needed": "three icons",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Slider progress synced to a camera tour of slots",
+      "technique_tags": ["pan", "stagger-cascade"],
+      "t_start": 3.1, "t_end": 11.0,
+      "what": "Empty slots in a row are visited one by one by the camera; each fills with its content when framed, and a small slider handle above advances to show which step you're on.",
+      "why_it_works": "Viewers always know how far through the list they are, and empty slots promise what's coming.",
+      "sequence": ["wide: title, slider, all slots empty", "push to slot 1, content pops in, handle at 1/3", "slide to slot 2, content pops, handle advances", "slide to slot 3, same"],
+      "timing_easing": "~3 s per item; moves ~1.2 s ease-in-out (est.)",
+      "requirements": "N slots, N contents",
+      "suitable_for": "3–5 point lists, feature tours, platform comparisons",
+      "unsuitable_for": "long lists",
+      "variations": "end on a wide with all filled; vertical layout for portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "well-paced tour with a useful progress cue; grainy neon glow is trendy but busy, and it never returns to a wide",
+  "notable": false
+}

@@ -1,0 +1,135 @@
+{
+  "code": "ugrzz2bd",
+  "title": "0X100x Style Trading App Interface Interaction",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "floating trading UI pieces (candlestick card, Buy, Sell, Stop Loss pills) swing in 3D into a flat layout; a cursor hovers Stop Loss; then the group swings out",
+    "purpose": "illustrate a trading action or risk-control idea",
+    "audience": "retail trading and finance content viewers",
+    "genre": [
+      "business-finance",
+      "ui-ux-walkthrough"
+    ],
+    "use_case": [
+      "app-demo",
+      "chart-story"
+    ],
+    "tone": [
+      "corporate-clean",
+      "techy-futuristic"
+    ]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; candlestick card top half, Buy/Sell pills side by side below, Stop Loss pill centred under them",
+    "palette_note": "icy white-to-sky-blue blurred ground; light grey card; violet-to-blue candlesticks with one tall saturated blue final candle; red Stop Loss label",
+    "lighting": "soft blue bokeh blobs behind; pills have faint gradient shading",
+    "depth": "layered-2.5d",
+    "texture": "blurred colour blobs",
+    "hierarchy": "candles > Stop Loss pill > Buy/Sell"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans regular (est.)",
+    "weights_scale": "pill labels ~4% W; Stop Loss in red",
+    "placement": "inside pills",
+    "line_breaks": "single words",
+    "kinetic": [
+      "static"
+    ],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "UI pieces start tilted in perspective and swing flat as the candlesticks grow in left to right, ending on a tall spike. A cursor rests on Stop Loss, then the whole group tilts and slides out right.",
+    "techniques": [
+      "stagger-cascade",
+      "cursor-click-sim",
+      "other:3d-tilt-settle"
+    ],
+    "easing": "3D swing ease-out; exit ease-in (est.)",
+    "timing": "swing-in 0–1.1 s (flow peak ~0.9 s); candles grow 0.3–1.2 s; settled 1.1–1.6 s; second tilt ~1.6–2.2 s; exit 2.2–2.9 s (estimated from strip)",
+    "principles": "overlap: candles grow while the card is still rotating",
+    "relationships": "all pieces share one 3D pivot, so they swing as a single panel"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {
+        "t": 2.3,
+        "type": "push-slide",
+        "duration": 0.6,
+        "basis": "estimated",
+        "note": "group tilts and slides off right"
+      }
+    ],
+    "rhythm": "continuous; no real hold"
+  },
+  "camera_3d": {
+    "moves": [
+      "orbit"
+    ],
+    "perspective": "perspective tilt of flat cards",
+    "parallax": "slight between card and pills",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "bar-chart",
+    "app-screen",
+    "ui-cards",
+    "other:cursor"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "explanation"
+    ],
+    "beats": [
+      {
+        "t": 1.17,
+        "role": "explanation",
+        "what": "chart complete, cursor on Stop Loss"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers parented to a null with Y/X rotation, candle shapes with scale-Y stagger, cursor PNG",
+    "remotion_approach": "container with CSS perspective + rotateY/rotateX spring; candles as divs with scaleY stagger; cursor overlay",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Tilted UI panel swings flat while its chart grows",
+      "technique_tags": [
+        "other:3d-tilt-settle",
+        "stagger-cascade"
+      ],
+      "t_start": 0.0,
+      "t_end": 1.2,
+      "what": "A group of UI cards enters rotated in perspective and swings flat to face camera, while candlesticks inside grow one by one to a final spike.",
+      "why_it_works": "The 3D settle adds energy to flat UI, and the chart finishes just as the panel lands, giving one clean resolve.",
+      "sequence": [
+        "panel tilted ~25° on Y",
+        "swings toward flat",
+        "candles stagger in left to right",
+        "final tall candle as panel settles"
+      ],
+      "timing_easing": "~1.1 s, ease-out (est.)",
+      "requirements": "flat UI components",
+      "suitable_for": "app features, fintech explainers",
+      "unsuitable_for": "readable detailed dashboards",
+      "variations": "panel swings out to reveal next screen",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "pleasant icy palette, but motion is busy with no hold and the UI is generic",
+  "notable": false
+}

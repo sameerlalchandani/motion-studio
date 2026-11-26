@@ -1,0 +1,88 @@
+{
+  "code": "irjvyi2q",
+  "title": "3D Spinning Logo Showcase Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a soft round mascot made of two spheres hugging a circular logo coin that slowly rotates in place while the mascot blinks",
+    "purpose": "cute idle loop to present a round logo or token",
+    "audience": "crypto/brand social audiences",
+    "genre": ["logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["logo-reveal", "social-post"],
+    "tone": ["playful", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred mascot: small sphere head over a large sphere body, two small dark hands gripping a round logo disc on the belly",
+    "palette_note": "pure black ground, deep violet-navy matte spheres with lavender rim light, white minimal face, metallic gold logo disc",
+    "lighting": "soft rim/fresnel light on spheres; coin has its own metallic sheen",
+    "depth": "true-3d",
+    "texture": "matte clay spheres, metal coin",
+    "hierarchy": "logo disc > face > body"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none (only text embossed in the sample logo)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The mascot slides up into centre in one quick move and settles; then the only motion is the logo disc rotating slowly in its plane and the face blinking and shifting expression.",
+    "techniques": ["ease-out-entrance", "continuous-loop"],
+    "easing": "fast ease-out entry; linear slow rotation of the disc (est.)",
+    "timing": "entry 0.3–0.9 s (single flow peak ~0.6 s on strip); idle 1.03–10.0 s with near-zero flow (p95 0.17); blinks visible ~2.6 s and later (est.)",
+    "principles": "secondary action: blinks and expression changes carry life while the hero object rotates",
+    "relationships": "hands stay fixed while the disc turns underneath them"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one entry beat, then a 9 s idle loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "front-on 3D render",
+    "parallax": "none",
+    "lighting_materials": "matte clay with rim light; metallic coin"
+  },
+  "graphics": ["3d-object", "coin-badge", "logo", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 0.6, "role": "reveal", "what": "mascot rises with the logo"},
+      {"t": 2.6, "role": "loop", "what": "blink + logo rotation idle"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-rendered or Element 3D spheres with a logo layer rotating in Z, face drawn as shape layers with blink keyframes",
+    "remotion_approach": "R3F: two spheres with MeshStandardMaterial + rim light; logo as a textured cylinder with rotation.z = frame * k; face as small planes toggled for blinks",
+    "assets_needed": "round logo image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Mascot hugs the logo while it turns in place",
+      "technique_tags": ["continuous-loop", "ease-out-entrance"],
+      "t_start": 0.3, "t_end": 10.0,
+      "what": "A minimal round character holds a logo disc against its body; the disc rotates slowly in plane while the character blinks, giving a gentle idle loop.",
+      "why_it_works": "Attaching the logo to a friendly character turns a static mark into something with personality, and secondary blinks keep attention without distracting from the logo.",
+      "sequence": ["character rises into centre", "settles", "disc rotates continuously", "occasional blinks / expression swaps"],
+      "timing_easing": "entry ~0.6 s ease-out; rotation linear, slow (est.)",
+      "requirements": "round logo, simple 3D or 2.5D character",
+      "suitable_for": "brand mascots, token/community idents, stream idle screens",
+      "unsuitable_for": "serious corporate brands; square logos",
+      "variations": "character bounces on beat; disc flips to show the back",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "charming material and secondary action, but nearly 9 s of almost nothing; the entry is the only real beat",
+  "notable": false
+}

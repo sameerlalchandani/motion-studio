@@ -1,0 +1,79 @@
+{
+  "code": "4qwifvv2",
+  "title": "Dynamic Venn Diagram with Golden Circles",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two labelled rings that slide together into an overlapping Venn",
+    "purpose": "show two ideas sharing common ground",
+    "audience": "explainer viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["comparison"],
+    "tone": ["playful", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two rings start apart; end overlapping at centre, each ~35% H",
+    "palette_note": "near-black ground; golden-yellow glowing rings and labels; rings gain a faint grey fill once merged",
+    "lighting": "outer glow on rings",
+    "depth": "flat-2d",
+    "texture": "subtle inner gradient fill",
+    "hierarchy": "two labels equal"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (est.)",
+    "weights_scale": "~7% H after grow",
+    "placement": "centred in each ring's exclusive area",
+    "line_breaks": "single labels",
+    "kinetic": ["blur-in", "other:wiggle-jitter"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Two rings draw on apart, then both grow and slide together into an overlap with blur. During the hold the labels skew and jitter slightly and the pair gently breathes.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "glow-pulse", "continuous-loop"],
+    "easing": "fast ease-in-out merge with blur (est.)",
+    "timing": "rings draw 0.1–0.8 s; merge 1.6–2.4 s (flow peak ~1.9 s on strip); wobble hold to 6.0 s (est.)",
+    "principles": "symmetry: mirrored moves",
+    "relationships": "rings move on a shared axis toward each other"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, one merge, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "two separate ideas"},
+      {"t": 2.2, "role": "reveal", "what": "they overlap"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse shapes with Trim Paths + glow, scale/position keyframes, wiggle on text skew",
+    "remotion_approach": "SVG circles with stroke-dashoffset then interpolate cx/r; feGaussianBlur glow; noise-based skew on labels",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Separate rings slide into a Venn overlap",
+      "technique_tags": ["path-draw-stroke", "shape-morph"],
+      "t_start": 1.6, "t_end": 2.4,
+      "what": "Two rings drawn apart grow and slide toward each other until they overlap, labels staying in each exclusive area.",
+      "why_it_works": "The physical merge makes 'common ground' feel like an event rather than a static chart.",
+      "sequence": ["rings draw apart", "both scale up ~1.5x", "slide inward until ~25% overlap", "faint fill appears"],
+      "timing_easing": "~0.8 s ease-in-out with blur (est.)",
+      "requirements": "two labels",
+      "suitable_for": "overlap/intersection explanations",
+      "unsuitable_for": "precise set sizes",
+      "variations": "highlight the intersection with a third label; three-ring Venn",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "readable but generic; glow and wiggle jitter feel stock",
+  "notable": false
+}

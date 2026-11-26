@@ -1,0 +1,88 @@
+{
+  "code": "wzjby7mv",
+  "title": "SaaS Launch Video Dynamic Multi-Asset Portfolio Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a ring of many coloured footage cards rotating around a wordmark, magnified where they pass the right side",
+    "purpose": "show a large portfolio or template library orbiting a brand, as a loopable hero",
+    "audience": "agencies, template sellers, portfolio sites",
+    "genre": ["saas-software-demo", "logo-brand-ident", "personal-intro-portfolio"],
+    "use_case": ["feature-showcase", "logo-reveal", "product-hero"],
+    "tone": ["corporate-clean", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; wordmark left of centre inside a circle of ~30 cards; cards on the right arc are large and overlapping, those on the left arc tiny",
+    "palette_note": "white ground; cards in a rainbow of muted and saturated fills (navy, brown, orange, green, pink, violet, sky); black wordmark",
+    "lighting": "flat with soft drop shadows on large cards",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "wordmark > magnified cards > small cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans medium (est.)",
+    "weights_scale": "wordmark ~5% H",
+    "placement": "inside the ring, left of centre",
+    "line_breaks": "one word",
+    "kinetic": ["blur-in"],
+    "readability": "high; holds throughout"
+  },
+  "motion": {
+    "summary": "Cards travel around a circle continuously, swelling to large overlapping tiles as they pass the right side and shrinking to dots on the left, like a dock magnification wrapped onto a wheel. The wordmark fades from grey to black early and then holds while the wheel keeps turning.",
+    "techniques": ["carousel-wheel", "continuous-loop", "other:positional-magnify"],
+    "easing": "constant-speed rotation; size is a smooth function of angle (est.)",
+    "timing": "motion is near-constant across the whole 10 s (CSV: no holds, flat flow); wordmark resolves 0.3–1.2 s; one card passes the magnified zone roughly every 0.3 s (est.)",
+    "principles": "none of the classic principles; the effect is purely positional",
+    "relationships": "card size and z-order depend on angle; the wordmark sits still as the pivot"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "single continuous loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2D with faux depth from scale",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "ui-cards", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 1.2, "role": "reveal", "what": "wordmark resolves"},
+      {"t": 9.9, "role": "loop", "what": "wheel continues, loop-ready"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cards on a radial repeater or expression-driven circle with scale linked to angle (e.g. sin of angle), continuous rotation",
+    "remotion_approach": "map cards to angle = base + frame*speed; x/y from cos/sin; scale = lerp(min,max, (cos(angle - focusAngle)+1)/2)^k; zIndex by scale",
+    "assets_needed": "20-40 thumbnails, wordmark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Wheel carousel with dock-style magnification on one side",
+      "technique_tags": ["carousel-wheel", "continuous-loop", "other:positional-magnify"],
+      "t_start": 0.0, "t_end": 10.0,
+      "what": "Many thumbnails orbit a central label on a circle; their size grows sharply as they approach a focus angle and shrinks to dots on the opposite side, overlapping where large.",
+      "why_it_works": "It shows volume (many items) and detail (a few large ones) at the same time, and it loops forever with no edit.",
+      "sequence": ["ring of cards around a label", "ring rotates at constant speed", "cards balloon through the focus zone", "shrink as they continue round"],
+      "timing_easing": "constant rotation, ~one full turn in several seconds; magnification is a smooth curve of angle (est.)",
+      "requirements": "20+ thumbnails",
+      "suitable_for": "portfolios, template libraries, client logos, product catalogues",
+      "unsuitable_for": "few items; content that needs reading",
+      "variations": "focus zone at the bottom; pause rotation when a card is in focus; vertical ellipse for portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smart loopable carousel and clear brand anchor; placeholder thumbnails and the cramped overlap on the right make it look busy",
+  "notable": true
+}

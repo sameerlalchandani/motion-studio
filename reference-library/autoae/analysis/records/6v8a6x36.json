@@ -1,0 +1,88 @@
+{
+  "code": "6v8a6x36",
+  "title": "3D Floating Paper Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip + 1 strip 0.5–1.7 s @20fps (19 frames)",
+  "content": {
+    "subject": "a footage sheet with curled corners floats up and settles while a second sheet flutters, tucks behind it and later curls away off frame",
+    "purpose": "present one clip or image as a physical, paper-like object",
+    "audience": "creators, editors",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["feature-showcase", "social-post"],
+    "tone": ["playful", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single sheet centred; companion sheet orbits behind it to the left and right",
+    "palette_note": "near-black to deep violet gradient (violet bottom-right); orange-striped placeholder sheet with dark curled-back corners",
+    "lighting": "subtle shading on curled areas, soft shadow behind the sheet",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "front sheet > fluttering sheet"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Two sheets rise from the bottom edge: the front one flattens out with two corners peeled back and settles at centre, while the second is rolled like a cone and flutters in behind it. Later the hidden sheet unrolls out to the right, twists, and flies off the top-right while the main sheet bobs gently.",
+    "techniques": ["ease-out-entrance", "follow-through-overlap", "continuous-loop", "other:paper-bend"],
+    "easing": "rise eases out and the front sheet is still by ~1.0 s; flutter decays by ~1.4 s (measured from strip)",
+    "timing": "both sheets enter 0.6–0.8 s (measured); front settles ~1.0 s (measured); rear sheet tucks behind 1.1–1.4 s (measured); rear sheet re-emerges and exits 1.9–3.6 s; float to 6.0 s (estimated)",
+    "principles": "follow-through: the rear sheet keeps curling after the front lands; overlap between the two sheets' motion",
+    "relationships": "the rear sheet orbits behind the hero sheet, using it as an occluder for depth"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "busy first 1.5 s, a second flourish ~2–3.5 s, calm float"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D deforming planes",
+    "parallax": "rear sheet behind front sheet",
+    "lighting_materials": "paper with shaded curls"
+  },
+  "graphics": ["video-footage-frames", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 1.0, "role": "reveal", "what": "front sheet settles"},
+      {"t": 3.0, "role": "emphasis", "what": "second sheet curls away"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) CC Page Turn / bend plug-in on 3D layers, position + rotation keys, wiggle for float",
+    "remotion_approach": "R3F plane with a vertex-shader bend (curl amount animated) and video texture; or CSS 3D with a peel mask for corners",
+    "assets_needed": "one clip/image",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Paper-curl companion that orbits behind the hero",
+      "technique_tags": ["other:paper-bend", "follow-through-overlap"],
+      "t_start": 0.6, "t_end": 3.6,
+      "what": "A hero sheet settles with curled corners while a second, rolled sheet flutters in, slips behind it, and later unrolls and flies away on the other side.",
+      "why_it_works": "Bending material feels physical and light; the occlusion trick gives depth with only two layers.",
+      "sequence": ["both sheets rise from bottom", "front flattens and settles centre", "rear sheet flutters as a cone and tucks behind", "pause", "rear sheet unrolls out the other side and exits upward"],
+      "timing_easing": "settle ~0.4 s ease-out; tuck ~0.3 s; exit ~1.5 s with flutter (mixed)",
+      "requirements": "a deformable plane (shader or plug-in)",
+      "suitable_for": "documents, tickets, flyers, footage cards",
+      "unsuitable_for": "rigid objects or devices",
+      "variations": "multiple sheets in a swirl; sheet unrolls to reveal content",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the paper deformation is convincing and lively; placeholder art and plain gradient hold it back",
+  "notable": false
+}

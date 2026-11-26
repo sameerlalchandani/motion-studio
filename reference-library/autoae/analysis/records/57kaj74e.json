@@ -1,0 +1,106 @@
+{
+  "code": "57kaj74e",
+  "title": "0X100x Style Minimalist Dark Mode Quote & Chart Animation",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.12–3.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "the camera pushes through a crowd of glossy faceless figures to one, as a red card rises behind them and a falling line chart draws with a dropping percentage",
+    "purpose": "motivational quote over a visual of decline ('most quit before the turn')",
+    "audience": "investors, founders, self-improvement viewers",
+    "genre": ["social-creator", "data-viz-infographic", "kinetic-typography"],
+    "use_case": ["testimonial-quote", "chart-story", "hook-opener"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one figure centred lower half; square red card directly behind its head in the middle third; caption top-centre",
+    "palette_note": "black ground, grey glossy figures with cool blue rim, a single blood-red vertical gradient card (black to red), white line and caption",
+    "lighting": "cool rim lights on the spheres; red card acts as a backlight",
+    "depth": "layered-2.5d",
+    "texture": "faint watermark mark inside the card (template branding)",
+    "hierarchy": "caption > red card with falling line > figure"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans medium (Inter-like) (est.)",
+    "weights_scale": "caption ~4% W; percentage label ~1.5% W",
+    "placement": "top-centre caption; % label tracks the line tip",
+    "line_breaks": "one short phrase per caption",
+    "kinetic": ["swap-replace", "counter-roll"],
+    "readability": "high for captions; % label small"
+  },
+  "motion": {
+    "summary": "The camera glides forward through a crowd of figures, passing the near ones out of frame until one is isolated in front of a rising red card. A white line then zigzags downward across the card while its percentage label counts down, and captions swap like spoken lines.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "parallax-layers"],
+    "easing": "ease-in-out push building to a peak at ~0.85 s then settling (est.)",
+    "timing": "push through crowd 0.0–1.1 s (flow peak ~0.85 s); card rises 0.4–1.0 s; line draws 1.3–2.7 s with counter 100%→~41%; captions at ~0.8, 2.0, 2.9, 3.4 s (estimated from sheet and strip)",
+    "principles": "parallax: near figures exit faster; staging isolates one figure from the crowd",
+    "relationships": "line tip carries the counter label"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.0, "type": "zoom-through", "duration": 1.0, "basis": "estimated", "note": "push through foreground figures into the hero composition"}
+    ],
+    "rhythm": "one dolly move, then caption-paced holds"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d"],
+    "perspective": "2.5D layered spheres",
+    "parallax": "strong at the start: crowd layers separate",
+    "lighting_materials": "glossy spheres with blue rim"
+  },
+  "graphics": ["illustration-character", "line-chart", "counter-number", "logo"],
+  "audio": {"present": false, "notes": "caption cadence implies voiceover"},
+  "story": {
+    "structure": ["hook", "problem", "payoff"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "first quote line"},
+      {"t": 1.6, "role": "problem", "what": "line falls, % drops"},
+      {"t": 3.4, "role": "payoff", "what": "closing quote line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers of sphere figures with camera dolly, trim-path line, slider-driven % text",
+    "remotion_approach": "layered divs with z-scale on a dolly progress (scale+translate per depth); SVG polyline dashoffset with label at getPointAtLength; Sequence captions",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Dolly through a crowd to isolate one figure",
+      "technique_tags": ["parallax-layers", "other:crowd-dolly-isolate"],
+      "t_start": 0.0, "t_end": 1.1,
+      "what": "The view moves forward through several layers of identical figures; near ones swing out past the edges until a single figure stands centred with a colour card rising behind it.",
+      "why_it_works": "Makes 'one of many' literal and gives a fast, dimensional opener with only simple shapes.",
+      "sequence": ["crowd fills frame", "camera pushes forward", "near figures exit at edges", "hero figure centred", "backdrop card rises behind"],
+      "timing_easing": "~1 s, ease-in-out (est.)",
+      "requirements": "repeating figure shape at 3+ depths",
+      "suitable_for": "'most people' hooks, audience segments, picking one from many",
+      "unsuitable_for": "landscape wide shots with no depth",
+      "variations": "pull back to reveal the crowd at the end; hero lights up in accent",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Falling line with a tip-mounted counter on a backlight card",
+      "technique_tags": ["path-draw-stroke", "counter-roll"],
+      "t_start": 1.3, "t_end": 2.7,
+      "what": "A thin line zigzags downward across a coloured card, carrying a percentage label at its tip that counts down as it goes.",
+      "why_it_works": "Value and shape change together, so the viewer reads the drop without axes.",
+      "sequence": ["label starts at 100% top-left", "line draws down in steps", "label rides the tip, decreasing", "settles at final value"],
+      "timing_easing": "~1.4 s, linear segments (est.)",
+      "requirements": "one path, one number",
+      "suitable_for": "drops, churn, decline stories",
+      "unsuitable_for": "multi-series data",
+      "variations": "rising version in green; line breaks out of the card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong opening dolly and confident red accent; figures are stock and chart labels small",
+  "notable": false
+}

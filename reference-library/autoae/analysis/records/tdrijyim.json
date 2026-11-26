@@ -1,0 +1,79 @@
+{
+  "code": "tdrijyim",
+  "title": "Character Promo Animation Photo Card and Reaction Stickers",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.60 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a seated presenter with a headline above; the scene pushes back and blurs as a photo card with sticker badges (question mark, exclamation, tag) drops in front",
+    "purpose": "talking-head promo where a sample card and reaction stickers take over the foreground",
+    "audience": "social viewers; creator-tool prospects",
+    "genre": ["social-creator", "product-ad"],
+    "use_case": ["hook-opener", "social-post", "feature-showcase"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; presenter centred low; headline upper-middle; after the move, a tilted photo card with stickers occupies the top half, headline and presenter shrink below and blur",
+    "palette_note": "pale grey sweep, black-clad presenter, purple brand word, saturated purple sticker tiles with white glyphs, warm photo card",
+    "lighting": "flat studio",
+    "depth": "layered-2.5d",
+    "texture": "heavy background blur after the push",
+    "hierarchy": "card + stickers > headline > presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans regular line + heavy rounded display brand word (est.)",
+    "weights_scale": "small line ~4% W; brand word ~13% W",
+    "placement": "centred above presenter",
+    "line_breaks": "2 lines",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high before the push; blurred after"
+  },
+  "motion": {
+    "summary": "The headline builds word by word over a seated presenter, then the whole scene scales down and defocuses while a tilted photo card swings in from the top with purple sticker badges popping onto its corners. Afterwards everything holds while the presenter footage continues.",
+    "techniques": ["scale-burst", "collage-pop", "spring-overshoot"],
+    "easing": "single ease-in-out push with sticker overshoot (one flow peak ~1.9 s on strip) (est.)",
+    "timing": "headline 0.1–1.2 s; push and card entry 1.4–2.3 s; stickers 2.0–2.9 s; hold 2.9–8.63 s (measured)",
+    "principles": "overlap: stickers pop while the card is still settling",
+    "relationships": "the background recedes (scale down + blur) as the card advances, a depth swap"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one move at ~2 s, then a long hold"},
+  "camera_3d": {"moves": ["pull-out", "rack-focus"], "perspective": "flat layers with focus change", "parallax": "foreground card vs blurred background", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "photo-frames", "icons", "social-ui"],
+  "audio": {"present": true, "notes": "not listened; talking-head footage suggests voice"},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.13, "role": "hook", "what": "headline with brand word"},
+      {"t": 2.87, "role": "reveal", "what": "card with reaction stickers in front"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) background precomp scaled and Gaussian-blurred; card and stickers with rotation/scale keyframes and overshoot",
+    "remotion_approach": "wrap background in a div with scale + filter blur interpolated; card spring from above with rotate; stickers spring scale with staggered delays",
+    "assets_needed": "keyed presenter footage, one photo, sticker icons",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Background recedes and blurs as a card takes the foreground",
+      "technique_tags": ["other:depth-of-field-blur", "scale-burst"],
+      "t_start": 1.4, "t_end": 2.9,
+      "what": "The whole existing scene shrinks and goes soft while a new card swings in large and sharp, decorated with sticker badges.",
+      "why_it_works": "A scale-and-blur depth swap redirects attention without a cut and keeps context visible behind.",
+      "sequence": ["scene scales down ~30% and blurs", "card swings in tilted from the top", "stickers pop on its corners"],
+      "timing_easing": "~0.9 s ease-in-out; stickers ~0.15 s apart with overshoot (est.)",
+      "requirements": "a foreground card asset",
+      "suitable_for": "showing an example mid-talk, social post callouts",
+      "unsuitable_for": "scenes where the background must stay readable",
+      "variations": "card returns and background refocuses; multiple cards cycle",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear depth swap, but sticker styling is generic and the clip holds static for most of its length",
+  "notable": false
+}

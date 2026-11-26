@@ -1,0 +1,91 @@
+{
+  "code": "jf2ft937",
+  "title": "3-Text Flash Transition with Animated Character Swipe",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two quick text cards replaced by a main line as a cut-out presenter swipes across and lands beside it",
+    "purpose": "creator intro beat where a presenter 'wipes in' the main statement",
+    "audience": "YouTube viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "text centred, then shifted left of centre; full-height presenter cut-out standing at the right edge, head replaced by a circular image slot",
+    "palette_note": "pure black ground; white condensed type; cut-out supplies the only colour",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "main line > presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed black grotesk, all caps (Impact-like, est.)",
+    "weights_scale": "~9% W single line",
+    "placement": "centred, later left-weighted beside the presenter",
+    "line_breaks": "single line",
+    "kinetic": ["swap-replace"],
+    "readability": "high; main line holds 3.5 s"
+  },
+  "motion": {
+    "summary": "Text 1 holds, a quick flash swaps it for text 2, then a cut-out figure streaks across from the left with heavy blur and its pass replaces the line with the main text. The figure stops at the right edge and everything holds.",
+    "techniques": ["trail-motion-blur", "reveal-by-shape-wipe"],
+    "easing": "very fast ease-out on the swipe (est.)",
+    "timing": "text 1 0–0.5 s; flash swap ~0.5 s; character swipe 0.7–1.0 s; hold 1.03–5.0 s (hold measured; strip peaks 0.5 and 0.7–1.0 s)",
+    "principles": "none beyond the swipe",
+    "relationships": "the figure's body acts as the wipe edge for the text change"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.5, "type": "flash-white", "duration": 0.07, "basis": "estimated", "note": "one-frame flash swap between text cards"},
+      {"t": 0.7, "type": "element-carry-over", "duration": 0.3, "basis": "estimated", "note": "presenter swipe wipes text 2 into the main line"}
+    ],
+    "rhythm": "two snaps, one swipe, very long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "first text card"},
+      {"t": 1.0, "role": "reveal", "what": "presenter lands beside main line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cut-out PNG with position keys and motion blur; text layers switched on frames; flash solid",
+    "remotion_approach": "Img cut-out with translateX spring and blur; text swap keyed to the figure's x via clip-path",
+    "assets_needed": "presenter cut-out PNG, head image",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Presenter swipe acts as the text wipe",
+      "technique_tags": ["element-carry-over", "trail-motion-blur"],
+      "t_start": 0.7, "t_end": 1.0,
+      "what": "A cut-out person dashes across the frame and the text behind them changes as they pass, then they stop beside the new line.",
+      "why_it_works": "The person becomes the transition, so the reveal feels authored by the host rather than by an effect.",
+      "sequence": ["old line holds", "figure enters from left with blur", "text switches under the figure's body", "figure brakes at the right edge"],
+      "timing_easing": "~0.3 s pass, hard ease-out (est.)",
+      "requirements": "full-body cut-out of the host",
+      "suitable_for": "creator intros, host-led reveals",
+      "unsuitable_for": "brand or product pieces without a person",
+      "variations": "mascot or product does the swipe; vertical drop-in",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the swipe-as-wipe is a fun idea, but most of the clip is a static hold and the styling is bare",
+  "notable": false
+}

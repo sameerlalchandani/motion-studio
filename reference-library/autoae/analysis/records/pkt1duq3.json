@@ -1,0 +1,107 @@
+{
+  "code": "pkt1duq3",
+  "title": "Social Media Engagement Showcase",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an app icon with a counting badge opens into a discussions card; avatars fly around it trailing thick neon light streaks, then line up as a row",
+    "purpose": "creator-economy / engagement promo with a payout headline",
+    "audience": "creators and community app users",
+    "genre": ["social-creator", "saas-software-demo"],
+    "use_case": ["feature-showcase", "social-post", "hook-opener"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; small centred icon, then a centred black card; headline above it; final row of four avatar circles centred",
+    "palette_note": "charcoal-to-grey gradient; black card with yellow and white text; neon green, yellow, red, blue, magenta trails; avatar rings in matching colours",
+    "lighting": "glowing trails",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline + trails > card > avatars"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (est.)",
+    "weights_scale": "headline ~4% H, last word in green",
+    "placement": "centred above the card",
+    "line_breaks": "one line",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A small app icon appears and its badge ticks up, then it expands into a discussions card with contacts. After a cut closer in, avatar heads zip around and across the card dragging long glowing colour trails, the headline builds word by word, and the avatars finally gather into a tidy horizontal row.",
+    "techniques": ["trail-motion-blur", "ribbon-flow", "stagger-cascade", "ease-out-entrance"],
+    "easing": "fast and swoopy on the trails, ease-out settle into the row (est.)",
+    "timing": "icon 0.7–1.3 s; card expands 1.3–2.0 s (spike ~1.4 s); cut 2.8 s (measured); trails 2.8–4.4 s with peaks ~3.4 and 3.9 s; headline 2.9–4.4 s; row 4.6–4.8 s (spike ~4.7 s); hold 4.7–6.0 s (measured)",
+    "principles": "follow-through: trails linger and fade after each avatar passes",
+    "relationships": "avatars orbit and cross the card on different paths, then converge"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 2.8, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut to a tighter card view"},
+      {"t": 4.6, "type": "element-carry-over", "duration": 0.3, "basis": "estimated", "note": "avatars leave the card and form the end row"}
+    ],
+    "rhythm": "slow build, frantic middle, static end"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "2D",
+    "parallax": "trails pass in front and behind the card",
+    "lighting_materials": "neon glow trails"
+  },
+  "graphics": ["social-ui", "notification", "illustration-character", "icons", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 1.2, "role": "setup", "what": "badge count rising"},
+      {"t": 3.5, "role": "emphasis", "what": "avatars swarm the card"},
+      {"t": 4.4, "role": "payoff", "what": "payout headline complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) avatar layers on motion paths with Echo or trail strokes (stroke following path with taper and glow), counter expression on badge",
+    "remotion_approach": "for each avatar, sample a bezier path; draw the last N positions as an SVG path with stroke-width taper and glow filter; avatar at the head; final positions interpolate into a row",
+    "assets_needed": "avatar set, chat app UI",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Avatar heads dragging thick neon trails",
+      "technique_tags": ["trail-motion-blur", "ribbon-flow"],
+      "t_start": 2.8, "t_end": 4.6,
+      "what": "Small round avatars swoop around and across a UI card, each leaving a long, fat, glowing trail in its own colour that fades from the tail.",
+      "why_it_works": "The trails turn 'people engaging' into visible energy and fill the frame with colour without clutter.",
+      "sequence": ["avatars enter from edges", "loop around the card", "trails taper and fade", "avatars converge"],
+      "timing_easing": "~1.8 s; fast arcs (est.)",
+      "requirements": "avatar set, path-based trails",
+      "suitable_for": "engagement, community, multiplayer, payments flowing in",
+      "unsuitable_for": "calm or minimal brands",
+      "variations": "trails in brand colour only; trails become a chart line",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "App icon with ticking badge expands into its screen",
+      "technique_tags": ["ease-out-entrance", "counter-roll"],
+      "t_start": 0.7, "t_end": 2.0,
+      "what": "An app icon appears small with a notification badge whose number increases, then the icon grows into the app's card view.",
+      "why_it_works": "The badge creates curiosity, and opening the app answers it, mirroring real phone behaviour.",
+      "sequence": ["icon pops", "badge increments", "icon scales into a card", "card content fades in"],
+      "timing_easing": "~1.3 s, ease-out (est.)",
+      "requirements": "icon, app card",
+      "suitable_for": "app teasers, notification hooks",
+      "unsuitable_for": "web-only products",
+      "variations": "badge explodes into the content",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "energetic trails and a fun payoff; the card UI is plain and the trails get messy at peak",
+  "notable": false
+}

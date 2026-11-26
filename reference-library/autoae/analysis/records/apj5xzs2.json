@@ -1,0 +1,102 @@
+{
+  "code": "apj5xzs2",
+  "title": "4-Image Grid with Sliding Text Overlay",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a 2x2 grid blurs behind an outlined text box, whips away, and a single card arrives with its pixel dimensions before scaling up",
+    "purpose": "vertical post: collage teaser, headline, then a featured 9:16 clip",
+    "audience": "editors and short-form creators",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["hook-opener", "feature-showcase"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; 2x2 grid full frame; text box centre; single card centre with dimension labels on its right and bottom",
+    "palette_note": "charcoal ground; teal / purple / maroon / green placeholder cards with white outlines; white + yellow headline; dark-brown featured card",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline > featured card > grid"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy geometric sans caps (est.)",
+    "weights_scale": "3 lines: 'YOUR' large white, middle small white, last large yellow ~8% H",
+    "placement": "inside a rounded outline box, centred",
+    "line_breaks": "3 lines, size contrast",
+    "kinetic": ["slide-in", "highlight-box"],
+    "readability": "high; holds ~1 s"
+  },
+  "motion": {
+    "summary": "The grid holds, then blurs as a rounded outline draws around a text box and the headline slides in. A fast horizontal whip with heavy blur clears the screen; one card slides in with '1080 / 1920' size labels, which fade before the card scales up to fill most of the frame.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "mask-reveal"],
+    "easing": "snappy ease-out; whip is very fast (est.)",
+    "timing": "grid hold 0–1.5 s; blur + box draw 1.5–2.6 s; headline 2.6–3.3 s; whip 3.4–3.6 s (cut ~3.5 s); card + dims 3.9–4.6 s; scale-up 5.9–6.7 s; hold to 10.0 s (from strip)",
+    "principles": "anticipation: the box outline draws before text fills it",
+    "relationships": "blurred grid becomes backdrop for the headline"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.6, "type": "blur-transition", "duration": 0.4, "basis": "estimated"},
+      {"t": 3.5, "type": "whip-pan", "duration": 0.3, "basis": "estimated"}
+    ],
+    "rhythm": "hold, build, whip, slow reveal, long hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "four-clip grid"},
+      {"t": 3.3, "role": "emphasis", "what": "headline in box"},
+      {"t": 6.73, "role": "reveal", "what": "featured clip full size"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) fast blur on grid precomp, trim-path rounded rect, text position keys, directional blur whip",
+    "remotion_approach": "CSS filter blur on grid; SVG rect stroke draw; whip = translateX + blur; dimension labels as small text siblings",
+    "assets_needed": "five clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Spec labels frame the format, then the media scales to fill",
+      "technique_tags": ["other:dimension-callout", "ease-out-entrance"],
+      "t_start": 3.9, "t_end": 6.7,
+      "what": "A media card arrives small with its pixel dimensions printed along its edges like a design spec, then the labels fade and the card grows to near full frame.",
+      "why_it_works": "Briefly showing the spec says 'this is a format', which suits editor and template audiences; the scale-up turns the spec into the content.",
+      "sequence": ["card slides in", "width label below, height label rotated on the right", "labels fade", "card scales up"],
+      "timing_easing": "~0.7 s entry, ~1.4 s label hold, ~0.8 s scale-up (est.)",
+      "requirements": "one media item",
+      "suitable_for": "format showcases, template promos, design tutorials",
+      "unsuitable_for": "general audiences who don't care about size",
+      "variations": "rulers and guides instead of numbers",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Background blurs as an outline box draws around the headline",
+      "technique_tags": ["blur-transition", "path-draw-stroke"],
+      "t_start": 1.5, "t_end": 3.3,
+      "what": "Busy content behind goes soft while a rounded outline draws itself and the headline slides into it.",
+      "why_it_works": "Blur pushes the collage back without hiding it; the drawn box gives the headline a container.",
+      "sequence": ["grid blurs", "outline strokes on clockwise", "line 1 slides in, then lines 2–3"],
+      "timing_easing": "~1.8 s total (est.)",
+      "requirements": "a busy background, short headline",
+      "suitable_for": "hooks over collages or footage",
+      "unsuitable_for": "clean, empty backgrounds",
+      "variations": "box fills solid instead of outline",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful moves, but placeholder-heavy, a long dead hold and generic styling",
+  "notable": false
+}

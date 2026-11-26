@@ -1,0 +1,65 @@
+{
+  "code": "5kod09qp",
+  "title": "Spinning Wheel with YouTube Logo Center",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–3.57 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a hub-and-spoke wheel: a platform icon at the centre with eight media circles on glowing spokes, rotating",
+    "purpose": "show many clips/creators/videos feeding one channel or platform",
+    "audience": "creator and social viewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "intro"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "radial: centre icon, eight equal circles on a ring, spokes between; starts overscaled and settles at ~55% H",
+    "palette_note": "near-black ground; red hub icon; spokes red-to-white with glow; circles from media",
+    "lighting": "spoke glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "hub > ring of media > spokes"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The wheel starts close and huge, pulls back to fit the frame and rotates continuously around the hub. Spoke glow pulses between red and white as it turns.",
+    "techniques": ["carousel-wheel", "orbit-rotation", "glow-pulse", "continuous-loop"],
+    "easing": "pull-back ease-out; constant rotation slowing slightly toward the end (est.)",
+    "timing": "pull-back 0–0.9 s (flow peak ~0.5 s); rotation 0.9–3.5 s, ~1/8 turn per ~0.8 s (est.); stop ~3.5 s",
+    "principles": "none beyond steady loop",
+    "relationships": "circles stay upright while the ring rotates (counter-rotated), so media stays readable (est.)"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one pull-back, then a steady spin; detector's cuts are false"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["network-graph", "logo", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation"], "beats": [{"t": 0.5, "role": "setup", "what": "wheel revealed by pull-back"}, {"t": 2.0, "role": "explanation", "what": "spinning hub of content"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) radial repeater of circles parented to a rotating null with counter-rotation, Glow on spokes, scale keyframe",
+    "remotion_approach": "map N items to angle = i*2π/N + frame*ω; position via cos/sin; inner content rotate(-angle); SVG lines from centre; wrapper scale 2.5 → 1",
+    "assets_needed": "hub icon, eight media items",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Rotating hub-and-spoke wheel revealed by a pull-back",
+      "technique_tags": ["carousel-wheel", "orbit-rotation", "pull-out"],
+      "t_start": 0.0, "t_end": 3.5,
+      "what": "A ring of media circles connected by glowing spokes to a central icon rotates steadily, after the view pulls back from an overscaled start.",
+      "why_it_works": "Radial layout says 'all of these feed this one'; rotation keeps a static diagram alive.",
+      "sequence": ["overscaled close start", "pull back to fit", "ring rotates around hub", "spoke glow pulses"],
+      "timing_easing": "pull ~0.9 s ease-out; rotation ~45°/0.8 s (est.)",
+      "requirements": "hub icon, 6–10 media items",
+      "suitable_for": "ecosystems, integrations, 'all your content in one place'",
+      "unsuitable_for": "sequential processes",
+      "variations": "spokes draw in one by one; items light up as they pass top",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear diagram; glowing spokes and constant spin feel generic",
+  "notable": false
+}

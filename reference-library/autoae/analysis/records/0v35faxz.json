@@ -1,0 +1,85 @@
+{
+  "code": "0v35faxz",
+  "title": "Atmospheric Glowing Text Reveal with 5 Words & Drawn Emphasis",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip + 1 strip 1.9–2.9 s @30fps (31 frames)",
+  "content": {
+    "subject": "five glowing words scattered at different angles on a dark grunge wall, with a hand-drawn ellipse ringing the key phrase",
+    "purpose": "moody short statement with one phrase emphasised",
+    "audience": "social creators, music and editorial reels",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card", "social-post"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; words in a loose diagonal cluster in the upper-middle, each rotated differently and sized by importance; key phrase lower with an ellipse round it",
+    "palette_note": "near-black scratched concrete/chalkboard texture, white type with soft white bloom, thin white chalk-like ellipse; monochrome",
+    "lighting": "text glow is the only light; dark vignette",
+    "depth": "flat-2d",
+    "texture": "grunge wall, scratches, dust",
+    "hierarchy": "circled key phrase > large verb > small connector words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans with single-storey 'a' (Comfortaa-like) (est.)",
+    "weights_scale": "regular; sizes vary per word, ~4–8% W",
+    "placement": "scattered cluster, each word rotated −30° to +15°",
+    "line_breaks": "one word per position, read in a zigzag",
+    "kinetic": ["word-by-word", "blur-in", "underline-draw"],
+    "readability": "medium-high; reading order is implied by size and position"
+  },
+  "motion": {
+    "summary": "Words fade and focus in one by one from a defocused glow, then a hand-drawn ellipse writes on around the key phrase. Afterwards the ellipse boils (redrawn slightly every few frames) and the whole frame periodically softens and refocuses, keeping the hold alive.",
+    "techniques": ["other:focus-pull-in", "stagger-cascade", "path-draw-stroke", "glow-pulse"],
+    "easing": "soft ease-out focus pulls per word (est.)",
+    "timing": "words 0.6–1.4 s, ~0.2 s apart; ellipse draws ~1.4–1.9 s; defocus pulse ~3.4–4.0 s; ellipse shape changes every ~2–6 frames in the 1.9–2.9 s strip (measured)",
+    "principles": "secondary motion: line boil and defocus pulses during the hold",
+    "relationships": "words appear in reading order; ellipse follows the last word"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quick build, textured hold with irregular jitter"
+  },
+  "camera_3d": {
+    "moves": ["rack-focus"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "glow/bloom on type"
+  },
+  "graphics": ["hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [{"t": 0.7, "role": "hook", "what": "first words glow in"}, {"t": 1.9, "role": "emphasis", "what": "key phrase circled"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) per-word blur/opacity keyframes, Glow effect, hand-drawn ellipse frame sequence or Wiggle Paths for boil, adjustment-layer blur pulse",
+    "remotion_approach": "absolute-positioned words with rotate and filter blur + text-shadow glow; SVG ellipse with dashoffset draw then path swap every 3 frames from 3 jittered variants",
+    "assets_needed": "grunge texture, rounded sans",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Scattered rotated words with a boiling hand-drawn ring on the key phrase",
+      "technique_tags": ["blur-in", "path-draw-stroke", "other:line-boil"],
+      "t_start": 0.6, "t_end": 6.0,
+      "what": "Words of one sentence land at different sizes and angles like graffiti, focusing in one by one; a thin hand-drawn loop writes on around the important phrase and keeps jittering.",
+      "why_it_works": "Scale and scatter set the reading order without lines; the boiling ring looks handmade and keeps the still frame alive.",
+      "sequence": ["first words focus in", "remaining words stagger in", "ellipse writes on around key phrase", "ring boils and frame breathes in focus"],
+      "timing_easing": "~0.2 s stagger, ~0.5 s ellipse draw, boil every 2–6 frames (mixed: boil measured, rest est.)",
+      "requirements": "3–3 jittered variants of one ellipse path, glow on type",
+      "suitable_for": "short statements, quotes, hooks",
+      "unsuitable_for": "long sentences, corporate clarity",
+      "variations": "underline or arrow instead of ellipse; colour accent on the circled phrase",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric and handmade-feeling, line boil is a good detail; grunge wall and glow are familiar stock moves",
+  "notable": false
+}

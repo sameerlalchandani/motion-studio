@@ -1,0 +1,93 @@
+{
+  "code": "42d1wdbj",
+  "title": "Vintage Card Flip Animation Single Text Reveal for Dramatic Highlight",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.07 s) + motion strip + 1 strip 2.3–3.1 s @30fps (25 frames)",
+  "content": {
+    "subject": "three face-down vintage cards are dealt into a row, the middle one flips to reveal a wild card, a cut punches in close, and a hand-drawn arrow points to a line of text",
+    "purpose": "dramatic 'the twist/the answer is…' reveal for vertical video",
+    "audience": "social viewers, storytellers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "stat-highlight", "announcement"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; three cards in a row at mid-height; close-up has the card filling the upper two-thirds with the text and arrow under it",
+    "palette_note": "warm grey linen tabletop with heavy vignette; sepia engraved card art; dark brown text and arrow",
+    "lighting": "top-down pool of light with dark edges",
+    "depth": "layered-2.5d",
+    "texture": "linen, aged card stock, engraving",
+    "hierarchy": "revealed card > text > arrow"
+  },
+  "typography": {"present": true, "faces": "rounded geometric sans (est.)", "weights_scale": "semibold ~7% W", "placement": "bottom-left under the card", "line_breaks": "one line", "kinetic": ["word-by-word", "blur-in"], "readability": "high"},
+  "motion": {
+    "summary": "Cards slide up from the bottom one by one and shuffle into a row, animated on twos. The centre card flips on its vertical axis in place to show its face, holds for a few frames, then a hard cut jumps to a tight close-up. A hand-drawn arrow draws from the card's corner down to the text, which fades in word by word.",
+    "techniques": ["card-flip", "stagger-cascade", "path-draw-stroke", "other:animated-on-twos"],
+    "easing": "stepped (on twos) ease-out for the deal; flip ~linear through edge-on (measured)",
+    "timing": "deal and shuffle 0.4–2.0 s; flip 2.37–2.6 s, edge-on ~2.5 s, face visible 2.6 s (measured on strip); cut to close-up 2.87 s (measured); arrow draws 3.8–4.7 s; text 4.6–5.2 s; hold 5.13–7.1 s (measured)",
+    "principles": "anticipation: a short hold on the revealed face before the punch-in; staging: neighbours stay face-down",
+    "relationships": "arrow links the card to the text"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.87, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "hard punch-in from the row to the card close-up"}
+    ],
+    "rhythm": "deal, flip, punch, slow annotation, hold"
+  },
+  "camera_3d": {"moves": ["zoom-snap"], "perspective": "top-down tabletop", "parallax": "none", "lighting_materials": "matte card stock, vignette"},
+  "graphics": ["hand-drawn-doodle", "arrows-callouts", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [
+      {"t": 2.0, "role": "setup", "what": "three hidden options"},
+      {"t": 2.6, "role": "reveal", "what": "centre card flips"},
+      {"t": 5.2, "role": "emphasis", "what": "arrow and line explain it"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layers with Y-rotation, Posterize Time for stepped motion, a second comp scaled up for the punch-in, hand-drawn arrow via trim paths",
+    "remotion_approach": "cards as two-sided divs with backface-visibility and rotateY; stepped frame wrapper; Sequence cut to a scaled view; SVG arrow with strokeDashoffset",
+    "assets_needed": "card back and face illustrations, linen texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Flip one of three, then punch in",
+      "technique_tags": ["card-flip", "zoom-snap"],
+      "t_start": 0.4, "t_end": 2.9,
+      "what": "Three identical face-down cards line up; only the centre one flips on its vertical axis, holds a beat, and the edit punch-cuts straight to its close-up.",
+      "why_it_works": "Three hidden options set up a choice; flipping only one plus a hard punch-in gives a mini reveal with no explanation.",
+      "sequence": ["cards dealt into a row", "short hold", "centre card turns edge-on then face-up", "~0.25 s hold", "hard cut to close-up"],
+      "timing_easing": "flip ~0.25 s; punch on a cut (measured)",
+      "requirements": "card back and face art",
+      "suitable_for": "reveals, 'the secret is…', quiz answers",
+      "unsuitable_for": "neutral corporate info",
+      "variations": "flip all three in sequence; zoom continuously instead of cutting",
+      "basis": "measured"
+    },
+    {
+      "family": "DIA",
+      "name": "Hand-drawn arrow ties the reveal to a caption",
+      "technique_tags": ["path-draw-stroke", "hand-drawn-doodle"],
+      "t_start": 3.8, "t_end": 5.2,
+      "what": "A loose hand-drawn curved arrow draws from the card's corner down to where the caption appears.",
+      "why_it_works": "Feels like a note scribbled on the table; directs the eye from image to text.",
+      "sequence": ["arrow tip-first stroke draws", "arrowhead lands", "caption fades in beside it"],
+      "timing_easing": "~0.8 s draw, ease-out (est.)",
+      "requirements": "an arrow path",
+      "suitable_for": "annotations, callouts in tactile styles",
+      "unsuitable_for": "slick UI demos",
+      "variations": "circle scribble around a detail",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "cohesive vintage look and a tidy flip; the long post-reveal hold and generic caption weaken the payoff",
+  "notable": false
+}

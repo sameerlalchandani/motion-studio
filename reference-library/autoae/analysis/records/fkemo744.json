@@ -1,0 +1,106 @@
+{
+  "code": "fkemo744",
+  "title": "3-Character Parallax Showcase Flowing Ribbon Animation",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three cut-out classical figures shown one after another on a sideways camera truck, each paired with a two-line title",
+    "purpose": "parallax showcase that walks past a row of hero figures and lands on the last one with a tagline",
+    "audience": "social viewers; history, culture or brand-story audiences",
+    "genre": ["history-documentary", "2d-motion-graphics"],
+    "use_case": ["intro", "title-card", "feature-showcase"],
+    "tone": ["dramatic-cinematic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; figure cut-outs in the left/centre third, two-line title top-right, blurred architecture across the lower half, a ribbon arcing across the lower third",
+    "palette_note": "black ground, stone greys and warm beige figures, one burnt-orange translucent ribbon as the only accent; title in warm grey",
+    "lighting": "flat cut-out lighting; background architecture defocused and lightly warm",
+    "depth": "layered-2.5d",
+    "texture": "none; stone texture comes from the photos",
+    "hierarchy": "figure > title > ribbon > blurred background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed grotesque sans, bold caps headline + small caps subline (est.)",
+    "weights_scale": "headline bold caps ~6% W; subline ~2% W",
+    "placement": "top-right, left-aligned block that travels with its figure's layer",
+    "line_breaks": "1-word headline over a short subline",
+    "kinetic": ["slide-in"],
+    "readability": "medium; titles slide past with the truck, last title holds ~1.3 s"
+  },
+  "motion": {
+    "summary": "A continuous sideways truck moves past columns, figures and blurred temples at different speeds, while a translucent orange ribbon undulates through the depth layers. A fast whip-speed push near 3.8 s jumps to the third figure, which then eases to a stop for the end hold.",
+    "techniques": ["parallax-layers", "ribbon-flow", "ease-out-entrance"],
+    "easing": "slow constant drift for the first two figures, sharp acceleration into the 3.8 s jump, long ease-out into the hold (est. from strip)",
+    "timing": "figure 1 0–1.4 s, figure 2 1.4–3.6 s, speed peak ~3.8 s, figure 3 settles by ~5.6 s, hold 5.6–6.9 s (holds measured; others estimated from sheet ticks)",
+    "principles": "follow-through: the ribbon keeps undulating after the camera stops; overlap: the next figure is entering while the previous title is still on screen",
+    "relationships": "foreground columns move fastest, figures mid speed, blurred temples slowest; titles ride on the figure layer"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 3.8, "type": "whip-pan", "duration": 0.5, "basis": "estimated", "note": "scene detector cut is a flow spike from a fast lateral move, not a hard cut"}
+    ],
+    "rhythm": "steady drift, one fast lurch, settled end hold"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "2.5D layer stack with depth blur on the far layer",
+    "parallax": "strong: 3–4 layers at distinct speeds; measured net pan about -244 px",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "brand title beside the first figure"},
+      {"t": 1.9, "role": "setup", "what": "second figure and a new title glide in"},
+      {"t": 4.6, "role": "payoff", "what": "final figure and tagline settle for the hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with a camera trucking on X, cut-out PNGs at varied Z, camera lens blur on the far layer, a masked/warped orange solid for the ribbon",
+    "remotion_approach": "one camera-x value from interpolate() with a bezier speed curve; each layer translateX = camX * depthFactor; CSS blur on the far layer; ribbon as an SVG path whose control points move with sin(frame)",
+    "assets_needed": "3 transparent figure cut-outs, 1–2 architecture plates, column cut-outs",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Sideways truck past a row of cut-out heroes",
+      "technique_tags": ["parallax-layers", "ease-out-entrance"],
+      "t_start": 0.0, "t_end": 6.9,
+      "what": "The camera slides laterally past several cut-out subjects, each framed by foreground props and a blurred backdrop. Each subject gets its own title block that rides on its layer.",
+      "why_it_works": "Depth comes for free from speed differences, so flat photos read as a physical place; one move links several subjects without cuts.",
+      "sequence": ["slow constant drift past subject 1", "subject 2 enters as subject 1 exits frame-left", "speed spike to jump the gap to the last subject", "long ease-out to a centred hold"],
+      "timing_easing": "~1.5–2 s per subject; last stop eases over ~1.5 s (est.)",
+      "requirements": "3+ transparent cut-outs, one wide backdrop, foreground props for the fastest layer",
+      "suitable_for": "team or character intros, product line-ups, history pieces",
+      "unsuitable_for": "data or UI content; scenes needing a static read",
+      "variations": "vertical crane past stacked items; speed-ramp at every subject; depth-of-field rack per subject",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Translucent ribbon threading through depth layers",
+      "technique_tags": ["ribbon-flow", "continuous-loop"],
+      "t_start": 0.0, "t_end": 6.9,
+      "what": "A semi-transparent accent ribbon arcs across the lower third and passes behind some layers and in front of others, slowly undulating.",
+      "why_it_works": "One brand colour ties several unrelated photos into one system, and the in-front/behind crossings reinforce depth.",
+      "sequence": ["ribbon visible from frame 1", "waves shift phase continuously", "z-order alternates with foreground props"],
+      "timing_easing": "continuous sine-like undulation, ~3–4 s period (est.)",
+      "requirements": "one accent colour; layer stack with defined z-order",
+      "suitable_for": "brand intros, chaptered showcases, title cards",
+      "unsuitable_for": "busy footage where a translucent overlay muddies the image",
+      "variations": "two counter-moving ribbons; ribbon that carries text on its path",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing parallax depth and a single disciplined accent; cut-out edges and the abrupt speed spike feel stock",
+  "notable": false
+}

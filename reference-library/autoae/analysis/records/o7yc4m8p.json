@@ -1,0 +1,89 @@
+{
+  "code": "o7yc4m8p",
+  "title": "4-Step Progress Animation Bouncing Ball Reaches the Goal",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a ball rolls along a floor while isometric platforms rise up into a staircase to a flag; the ball jumps onto the first step and the caption changes",
+    "purpose": "set up a 'path to the goal' scene, from start line to first step",
+    "audience": "motivational, education and explainer viewers",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "hook-opener"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; thin white floor line across the lower third; a flagged platform floats upper-centre; stair platforms appear diagonally below it; small caption top-centre",
+    "palette_note": "charcoal #141316 with radial vignette; magenta-to-white gradient isometric slabs; magenta flag and caption; white ball",
+    "lighting": "slabs lit with a gradient top face",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "ball > flag platform > stairs > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small sans in magenta (est.)",
+    "weights_scale": "~1.5% W",
+    "placement": "top-centre",
+    "line_breaks": "one line",
+    "kinetic": ["swap-replace"],
+    "readability": "low; caption is small"
+  },
+  "motion": {
+    "summary": "The ball rolls in from the left along the floor while the goal platform waits above. Platforms slide up from below the floor into a staircase, the ball leaps onto the first step with a motion-blur stretch, and the caption cross-swaps from line 1 to line 2.",
+    "techniques": ["stagger-cascade", "physics-drop", "squash-stretch", "ease-out-entrance"],
+    "easing": "platforms rise with ease-out; ball jump parabolic with stretch (est.)",
+    "timing": "roll 0.3–1.9 s; platforms rise 1.9–2.9 s (flow plateau ~2.0–2.6 s); jump ~2.8–3.6 s (flow spike ~3.0 s); caption swap ~3.9 s; hold 4.07–6.5 s (measured hold)",
+    "principles": "anticipation: stairs build before the ball commits; stretch on the jump",
+    "relationships": "platforms emerge from the floor line, so the path is built in response to the ball"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow roll, quick build and jump, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "isometric slabs on a flat stage",
+    "parallax": "none",
+    "lighting_materials": "gradient-lit slabs"
+  },
+  "graphics": ["geometric-shapes", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "ball rolls toward an out-of-reach goal"},
+      {"t": 2.6, "role": "explanation", "what": "steps appear"},
+      {"t": 3.9, "role": "emphasis", "what": "ball on step 1, caption changes"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) isometric slab precomps with position Y keyframes from below the floor matte, staggered; ball on a bezier jump path with motion blur",
+    "remotion_approach": "slabs translateY with spring and stagger, clipped below the floor line; ball parabola with scaleY stretch; caption crossfade",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Path builds itself up out of the floor ahead of the traveller",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 1.9, "t_end": 3.6,
+      "what": "A goal sits out of reach, and as the traveller approaches, step platforms rise out of the floor line one by one into a staircase leading to it.",
+      "why_it_works": "Building the route on demand dramatises 'here is how you get there' and sets up later steps.",
+      "sequence": ["goal visible, traveller rolling", "platform 1 rises from below the floor", "platforms 2–4 follow diagonally", "traveller jumps onto step 1"],
+      "timing_easing": "~0.25 s stagger, ease-out rise; jump ~0.6 s (est.)",
+      "requirements": "a goal glyph, 3–6 steps",
+      "suitable_for": "plans, onboarding steps, course outlines",
+      "unsuitable_for": "non-linear processes",
+      "variations": "each later step lights as the caption advances; camera follows the ball up",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the self-building staircase is a nice idea; gradient slabs and tiny caption feel stock, and the clip ends before the climb pays off",
+  "notable": false
+}

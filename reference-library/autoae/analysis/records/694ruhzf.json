@@ -1,0 +1,73 @@
+{
+  "code": "694ruhzf",
+  "title": "Triangle Level Animation with Text Labels",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three scattered dots that swirl together, link with dashed lines into a triangle, then light up with labels",
+    "purpose": "show three linked concepts (a triad) forming a whole",
+    "audience": "explainer viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "triangle centred ~35% H; labels outside each vertex",
+    "palette_note": "near-black ground with vignette; white dots that turn yellow; magenta dashed edges; white labels",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "labels > dots > edges"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded bold sans (est.)",
+    "weights_scale": "~3.5% H",
+    "placement": "outside each vertex",
+    "line_breaks": "single labels",
+    "kinetic": ["scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Three dots of different sizes drift and swirl around a shared centre while dashed lines draw between them one edge at a time, until they lock into a rotating triangle. The triangle scales up slightly, dots switch to yellow and labels pop out at each vertex.",
+    "techniques": ["orbit-rotation", "path-draw-stroke", "scale-burst"],
+    "easing": "swirl decelerates smoothly into place; label pops with small overshoot (est.)",
+    "timing": "swirl peak ~0.6 s (strip), decelerating to ~2.5 s; edges draw 0.6–1.9 s; small push ~2.5 s; dots recolour + labels 3.0–3.6 s; holds 1.87–2.73 and 3.77–5.0 s (measured)",
+    "principles": "follow-through: the triangle keeps rotating a little after the edges close",
+    "relationships": "edges are tied to the dots, stretching as they move"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one long decelerating swirl, then a labelling beat"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["network-graph", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal", "explanation"], "beats": [{"t": 0.1, "role": "setup", "what": "three loose dots"}, {"t": 1.9, "role": "reveal", "what": "triangle closes"}, {"t": 3.6, "role": "explanation", "what": "vertices labelled"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) three dot shapes on a rotating null with decaying rotation, dashed strokes linked by expressions to dot positions, fill colour keyframes",
+    "remotion_approach": "dot positions from polar coords with angle = θ0 + ω·(1-e^(-kt)) and radius easing to target; SVG dashed lines drawn per edge with dashoffset; spring label pop",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Loose nodes swirl into a linked triangle, then get labelled",
+      "technique_tags": ["orbit-rotation", "path-draw-stroke", "scale-burst"],
+      "t_start": 0.1, "t_end": 3.6,
+      "what": "Scattered nodes orbit a common centre while dashed edges draw between them one by one; the spin slows until the shape locks, then nodes recolour and labels pop at each corner.",
+      "why_it_works": "Shows the concepts 'coming together' before naming them; the decelerating spin is a natural settle cue.",
+      "sequence": ["three dots drift", "group swirls around centre", "edge 1 draws, then 2, then 3", "spin decelerates and locks", "dots recolour", "labels pop"],
+      "timing_easing": "swirl ~2.4 s decaying; labels ~0.6 s (est.)",
+      "requirements": "three short labels",
+      "suitable_for": "triads (people/process/tech), three pillars, iron triangle",
+      "unsuitable_for": "more than ~5 nodes",
+      "variations": "square for four; label at centre for the combined idea",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple shapes but the decelerating swirl-to-lock is satisfying and reusable",
+  "notable": false
+}

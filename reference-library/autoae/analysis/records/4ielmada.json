@@ -1,0 +1,95 @@
+{
+  "code": "4ielmada",
+  "title": "Money Explosion Animation with Dynamic Text Reveal",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a giant two-line headline punches in amid floating banknotes, zooms closer, then explodes into letters that orbit a small caption",
+    "purpose": "money-themed hook that hands off to a short caption",
+    "audience": "finance and hustle creators",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; headline fills the full width at mid-height; banknotes float at the corners; final caption small at centre",
+    "palette_note": "near-black ground; electric magenta type with a violet glow; banknotes desaturated to greyscale so the magenta owns colour; white glowing caption",
+    "lighting": "glow on type; soft vignette",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline (beat 1) > caption (beat 2) > notes"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy grotesk caps; rounded sans for the caption (est.)",
+    "weights_scale": "headline ~45% W per line, caption ~9% W",
+    "placement": "centred",
+    "line_breaks": "2 lines, one word each; caption one bracketed word",
+    "kinetic": ["scale-pop", "letter-stagger", "swap-replace"],
+    "readability": "high for the headline until 1.3 s; caption from ~2.1 s"
+  },
+  "motion": {
+    "summary": "The headline punches in from oversized with blur while notes flutter past. A hard zoom step makes it even bigger, then its letters fly apart and swirl outward in a spiral as the caption pops in at the centre; notes keep drifting.",
+    "techniques": ["scale-burst", "particle-burst", "orbit-rotation", "trail-motion-blur"],
+    "easing": "punch-in fast ease-out; letter burst ease-out with a spiral path (est.)",
+    "timing": "punch-in 0–0.4 s (peak ~0.2 s); hold 0.23–0.83 s (measured); zoom step ~1.0 s (detector cut); burst ~1.4–1.7 s (detector cut ~1.5 s); caption pop ~2.0 s; hold 2.3–3.03 s (measured)",
+    "principles": "anticipation: the zoom step at 1.0 s primes the burst",
+    "relationships": "scattered letters stay orbiting around the caption, framing it"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [{"t": 1.0, "type": "zoom-through", "duration": 0.1, "basis": "estimated", "note": "hard scale step, reads as a cut"}, {"t": 1.4, "type": "other:letter-burst", "duration": 0.6, "basis": "estimated"}],
+    "rhythm": "three hits in 1.5 s, then a short settle"
+  },
+  "camera_3d": {"moves": ["zoom-snap"], "perspective": "orthographic 2D", "parallax": "notes drift at different speeds (est.)", "lighting_materials": "n/a"},
+  "graphics": ["3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "reveal"],
+    "beats": [{"t": 0.3, "role": "hook", "what": "headline punches in"}, {"t": 1.0, "role": "emphasis", "what": "zoom step"}, {"t": 2.0, "role": "reveal", "what": "caption pops at the centre of the orbiting letters"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layer with scale keys and hold keyframe jump; per-character animator with rotation around centre and radius growth; banknote PNG sequence",
+    "remotion_approach": "scale interpolate with a step at the zoom frame; letters on polar coordinates (angle += k, radius grows with ease-out); greyscale notes drifting on sine paths",
+    "assets_needed": "banknote cut-outs",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Headline bursts into a letter halo around the next line",
+      "technique_tags": ["particle-burst", "orbit-rotation"],
+      "t_start": 1.4, "t_end": 2.3,
+      "what": "The big headline's letters spiral outward and stay circling small at the edges while a short caption pops in at the empty centre.",
+      "why_it_works": "The old message becomes the decoration for the new one, linking the two beats.",
+      "sequence": ["headline zoom-step", "letters spin outward on spiral paths", "they shrink and keep orbiting", "caption pops in centre"],
+      "timing_easing": "~0.6 s burst, ease-out; caption pop ~0.2 s (est.)",
+      "requirements": "per-letter polar animation",
+      "suitable_for": "hook → reveal handoffs",
+      "unsuitable_for": "long copy",
+      "variations": "letters orbit a logo; letters fall like the banknotes",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Desaturated props so one accent colour owns the frame",
+      "technique_tags": ["other:selective-colour"],
+      "t_start": 0.0, "t_end": 3.0,
+      "what": "Themed props (here banknotes) are made greyscale so the single saturated text colour remains dominant.",
+      "why_it_works": "Busy props become texture rather than competition.",
+      "sequence": ["props greyscale, drifting", "accent text on top"],
+      "timing_easing": "n/a",
+      "requirements": "prop cut-outs",
+      "suitable_for": "any busy prop background",
+      "unsuitable_for": "product shots that need true colour",
+      "variations": "tint props to a dark version of the accent",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the greyscale-props trick is smart; overall still loud stock with magenta glow",
+  "notable": false
+}

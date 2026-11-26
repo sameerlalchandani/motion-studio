@@ -1,0 +1,85 @@
+{
+  "code": "7trtf2va",
+  "title": "Calendar Date Zoom to Full-Screen Video Transition",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a phone rises showing a calendar widget whose highlighted date steps forward day by day, then the screen dissolves into a footage placeholder",
+    "purpose": "mark a date or countdown, then hand off to a clip on the phone screen",
+    "audience": "event promos, launches, social creators",
+    "genre": ["event-promo", "ui-ux-walkthrough"],
+    "use_case": ["countdown", "announcement", "app-demo"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; phone mockup centred, ~17% W; calendar widget across the upper third of its screen",
+    "palette_note": "charcoal ground with teal-cyan radial glow lower-left and faint swirl lines, black phone with violet wallpaper, translucent grey widget, hot-pink date dot",
+    "lighting": "flat; glossy wallpaper on phone",
+    "depth": "layered-2.5d",
+    "texture": "faint swirl lines in the glow",
+    "hierarchy": "phone > highlighted date > widget text"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk in widget (est.); placeholder footage carries its own type",
+    "weights_scale": "widget year medium, dates small (~1% W)",
+    "placement": "in the phone widget",
+    "line_breaks": "calendar rows",
+    "kinetic": ["swap-replace"],
+    "readability": "low; calendar text is tiny at this framing"
+  },
+  "motion": {
+    "summary": "The phone glides up from the bottom and settles while a pink highlight hops from date to date. The screen then pushes in slightly and dissolves into the footage, and the phone holds.",
+    "techniques": ["ease-out-entrance", "device-mockup-scroll"],
+    "easing": "long ease-out rise (strip hump 0.2–1.7 s); quick ease-in-out on the screen swap (est.)",
+    "timing": "rise 0.1–1.8 s; date hops ~2.3, 3.0, 3.7 s (one per ~0.7 s); swap 4.0–4.9 s (strip peak ~4.5 s); hold 5.0–10.0 s (estimated)",
+    "principles": "staging: dates step at an even beat before the swap",
+    "relationships": "widget content is locked to the phone"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 4.3, "type": "dissolve-crossfade", "duration": 0.6, "basis": "estimated", "note": "calendar screen cross-dissolves to footage with slight scale"}],
+    "rhythm": "rise, ticking dates, one swap, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "phone mockup render"
+  },
+  "graphics": ["phone-mockup", "app-screen", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 2.3, "role": "setup", "what": "dates start ticking"}, {"t": 4.9, "role": "reveal", "what": "footage fills the phone screen"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) phone mockup precomp, highlight dot position hold keyframes, opacity crossfade to footage",
+    "remotion_approach": "phone frame component with children; dot position stepped via Math.floor(frame/21); crossfade to OffthreadVideo inside screen",
+    "assets_needed": "phone mockup, footage",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Calendar highlight ticks forward, then the screen becomes the clip",
+      "technique_tags": ["swap-replace", "dissolve-crossfade"],
+      "t_start": 2.3, "t_end": 4.9,
+      "what": "A date highlight hops along a calendar row at an even beat, building toward a date, then the whole screen crossfades into video.",
+      "why_it_works": "Stepping days reads as time passing or a countdown; the swap delivers what that date is about.",
+      "sequence": ["highlight on day 1", "hop to day 2", "hop to day 3", "push and crossfade to footage"],
+      "timing_easing": "~0.7 s per hop, hard steps; ~0.6 s crossfade (est.)",
+      "requirements": "calendar UI, one footage clip",
+      "suitable_for": "launch dates, event countdowns, schedule reveals",
+      "unsuitable_for": "date-free stories",
+      "variations": "flip-clock digits; zoom into the date cell to go full-frame",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear idea but the phone is small, calendar illegible, and the promised zoom is only a crossfade",
+  "notable": false
+}

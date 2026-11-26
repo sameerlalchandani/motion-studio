@@ -1,0 +1,93 @@
+{
+  "code": "f10hha7o",
+  "title": "Top 4 Ranking Animation – Roman Pillar Case Showcase",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four classical columns of rising height, each topped with an item tile; camera tours them from lowest to highest, then returns to the wide",
+    "purpose": "top-N ranking or case-study showcase",
+    "audience": "agencies, reviewers, list-video creators",
+    "genre": ["data-viz-infographic", "personal-intro-portfolio", "3d-motion-product-viz"],
+    "use_case": ["list-reveal", "comparison", "feature-showcase"],
+    "tone": ["premium-luxury", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; four columns stepping up left to right like a bar chart, tiles sitting on the capitals; close-ups frame two or three columns diagonally",
+    "palette_note": "near-black ground with a warm amber glow from bottom-left, white marble columns, colourful item tiles",
+    "lighting": "warm side glow, soft top light on marble",
+    "depth": "layered-2.5d",
+    "texture": "marble photo texture",
+    "hierarchy": "tallest column/tile > other tiles"
+  },
+  "typography": {
+    "present": false,
+    "faces": "only inside placeholder tiles",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Columns rise from the floor one after another in rank order, each with its tile dropping onto the capital, forming a staircase. The camera cuts closer and tracks diagonally up the staircase, pausing on each item from lowest to highest, then cuts back to the wide shot and holds.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "parallax-layers"],
+    "easing": "ease-out rises; ease-in-out diagonal camera moves between stops (est.)",
+    "timing": "columns rise 0.8–2.6 s; cut 3.2 s; camera stops on items ~3.3, ~4.3, ~5.6, ~6.9, ~7.8 s with moves peaking ~4.0, 5.3, 6.6, 7.6 s (~1.3 s apart); cut 8.5 s; wide hold 8.97–13.0 s (cuts/holds measured)",
+    "principles": "anticipation: the wide staircase previews the tour; staging: one item centred per stop",
+    "relationships": "column height encodes rank; camera path follows the staircase diagonal"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 3.2, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "wide to tracking close-up"},
+      {"t": 8.5, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "back to wide"}
+    ],
+    "rhythm": "build, tour at ~1.3 s per item, long resolve"
+  },
+  "camera_3d": {
+    "moves": ["pan", "tilt", "push-in"],
+    "perspective": "2.5D cut-out columns",
+    "parallax": "nearer columns move faster during the tour",
+    "lighting_materials": "marble photo cut-outs"
+  },
+  "graphics": ["bar-chart", "photo-frames", "logo", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 2.0, "role": "setup", "what": "staircase of columns formed"},
+      {"t": 4.3, "role": "explanation", "what": "tour starts at the lowest rank"},
+      {"t": 7.8, "role": "payoff", "what": "number one on the tallest column"},
+      {"t": 9.5, "role": "ending", "what": "wide hold of the whole ranking"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) column PNGs with scale/position rises, tiles parented to capitals, camera/null tracking keyed per stop",
+    "remotion_approach": "columns as Img with heights mapped to rank; spring rise per index; wrapper transform interpolated through stop coordinates; reuse layout for wide",
+    "assets_needed": "column cut-out, 4 item tiles",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Physical-object bar chart toured bottom to top",
+      "technique_tags": ["stagger-cascade", "pan"],
+      "t_start": 0.8, "t_end": 8.5,
+      "what": "Real-world objects (columns, plinths) of rising height act as bars, each carrying an item; after the wide build, the camera travels up the staircase stopping on each item in rank order.",
+      "why_it_works": "The wide shot gives the overall ranking, and the tour turns it into a countdown with a climax at the top.",
+      "sequence": ["objects rise in rank order", "items land on top", "cut close on the lowest", "track diagonally to each next", "cut back wide"],
+      "timing_easing": "rises ~0.5 s each; ~1.3 s per tour stop (measured peaks)",
+      "requirements": "one object that can scale in height, 3–6 items",
+      "suitable_for": "top-N lists, awards, rankings, case studies",
+      "unsuitable_for": "precise numeric data",
+      "variations": "trophies, stacks of books, skyscrapers as bars; number labels on the bases",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear ranking metaphor with a good tour structure; marble-on-black is stock and tiles are placeholders",
+  "notable": false
+}

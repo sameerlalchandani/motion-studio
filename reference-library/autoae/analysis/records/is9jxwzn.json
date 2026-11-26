@@ -1,0 +1,99 @@
+{
+  "code": "is9jxwzn",
+  "title": "Growth Line Chart Animation Percentage Data Visual",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.43 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a soft-blue gradient card where a growth curve draws with a percentage pill riding its tip, then the card morphs into a circle carrying a three-step answer",
+    "purpose": "growth stat followed by a short 'the reason' reveal",
+    "audience": "SaaS and productivity audiences on social",
+    "genre": ["data-viz-infographic", "tech-ai-explainer"],
+    "use_case": ["stat-highlight", "chart-story", "hook-opener"],
+    "tone": ["minimal-editorial", "calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; caption top-centre; card centred at upper-middle; after the morph, a circle with stacked text centred",
+    "palette_note": "white ground; card filled with a drifting sky-blue mesh gradient; thin dark line; black pill label with white text; black, white and translucent-white type in the circle",
+    "lighting": "soft gradient light inside the card",
+    "depth": "flat-2d",
+    "texture": "mesh gradient",
+    "hierarchy": "pill value > curve > caption; then 'AI.' > question > answer line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), medium captions, black-weight big word (est.)",
+    "weights_scale": "captions ~2.5% W; circle question ~3% W caps; final word ~20% W",
+    "placement": "captions top-centre; stacked centred inside the circle",
+    "line_breaks": "question / answer / one-word payoff",
+    "kinetic": ["counter-roll", "letter-stagger", "swap-replace", "slide-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The card scales up gently while a curve draws from the left and a small pill label rides its tip, counting up as it climbs. Captions swap at the top, then the square card rounds its corners into a circle and the answer builds inside: a question, an answer line letter by letter, and a giant final word rising from below.",
+    "techniques": ["path-draw-stroke", "shape-morph", "ease-out-entrance", "stagger-cascade"],
+    "easing": "line draw ease-in-out; corner rounding ease-in-out; big word slides up with ease-out (est.)",
+    "timing": "curve draws 0.1–2.1 s while the pill counts up; holds 3.4–5.43 s (measured) with the morph at ~2.9–3.2 s just before; question 3.2 s; answer letters 4.2–5.0 s; final word 5.4–6.0 s; exit upward from ~6.3 s (est.)",
+    "principles": "follow-through: pill keeps sliding a moment after the curve stops",
+    "relationships": "the pill is attached to the line tip, so value and shape move as one"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.9, "type": "morph", "duration": 0.35, "basis": "estimated", "note": "square card rounds into a circle"}],
+    "rhythm": "steady stat build, a pivot, a punchy final word"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["line-chart", "counter-number", "kpi-card", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof", "reveal"],
+    "beats": [
+      {"t": 1.27, "role": "hook", "what": "caption claims editing got faster"},
+      {"t": 2.13, "role": "proof", "what": "curve peaks at the top value"},
+      {"t": 6.0, "role": "reveal", "what": "one-word reason"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer path with Trim Paths, pill parented to a null following the path end via expression; number via slider expression; rectangle roundness animated to a circle",
+    "remotion_approach": "SVG path with getPointAtLength for the pill position and progress-driven number; card div border-radius interpolate from 8% to 50%; mesh gradient via layered radial-gradients drifting",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Value pill rides the tip of a drawing curve",
+      "technique_tags": ["path-draw-stroke", "counter-roll"],
+      "t_start": 0.1, "t_end": 2.1,
+      "what": "As a line draws across a chart, a small rounded label stays attached to its leading point and counts the value up in real time.",
+      "why_it_works": "The eye has one point to follow, and number and shape agree at every frame.",
+      "sequence": ["empty card", "line starts drawing", "pill appears at the tip and counts", "line and count stop at the final value"],
+      "timing_easing": "~2 s, ease-in-out (est.)",
+      "requirements": "a single series",
+      "suitable_for": "growth, speed, retention stats",
+      "unsuitable_for": "multi-series comparisons",
+      "variations": "pill changes colour past a threshold; dot trail behind the tip",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Square card rounds into a circle to change topic",
+      "technique_tags": ["shape-morph"],
+      "t_start": 2.9, "t_end": 3.3,
+      "what": "The chart card loses its content and its corners round fully until it becomes a circle that hosts the next message.",
+      "why_it_works": "The container carries over, so the scene changes without a cut and the circle signals a new, softer section.",
+      "sequence": ["content fades", "corner radius increases", "card becomes a circle", "new text builds inside"],
+      "timing_easing": "~0.35 s ease-in-out (est.)",
+      "requirements": "a card-based layout",
+      "suitable_for": "stat-to-explanation pivots, Q&A beats",
+      "unsuitable_for": "photo-heavy cards",
+      "variations": "circle becomes a pill button CTA; morph to the logo shape",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, calm system with a nice tip-tracking label and container morph; chart has no axes and the gradient look is common",
+  "notable": false
+}

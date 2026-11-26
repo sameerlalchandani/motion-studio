@@ -1,0 +1,88 @@
+{
+  "code": "493mb012",
+  "title": "3 Circular Progress Animations Percentage Loading Rings",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three percentage rings in a row under a headline, each with its own accent colour and caption",
+    "purpose": "show three percentages side by side",
+    "audience": "business, survey and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "comparison"],
+    "tone": ["corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; headline top-centre; three equal rings across the middle; small caps captions under each",
+    "palette_note": "black to deep red diagonal gradient; ring accents red, sky blue, mustard with dim tinted tracks; white numbers",
+    "lighting": "corner glow only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "percent numbers > ring arcs > headline > captions"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans for numbers and headline; tiny caps for captions (est.)",
+    "weights_scale": "numbers ~3.5% W bold; headline ~3% W; captions ~1% W",
+    "placement": "numbers centred in rings; headline top; captions below",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "counter-roll"],
+    "readability": "high for numbers, low for captions"
+  },
+  "motion": {
+    "summary": "The headline types on while the three ring tracks draw themselves one after another. Then each coloured arc sweeps to its value with the number fading up inside, staggered left to right, and the group floats gently after.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "continuous-loop"],
+    "easing": "arcs ease-out into their value (est.)",
+    "timing": "tracks draw 0.3–1.8 s staggered ~0.4 s; arcs and numbers 2.4–3.9 s staggered ~0.4 s (flow peak ~2.9 s); float drift 4–10 s (estimated from sheet and strip)",
+    "principles": "overlap via stagger; no overshoot",
+    "relationships": "left to right cascade for both the track and the value passes"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "two cascades (structure, then values), then a long idle hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["progress-ring", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 1.5, "role": "setup", "what": "headline and empty rings in place"},
+      {"t": 3.9, "role": "proof", "what": "all three values shown"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse shape layers with trim paths; slider-driven number text; stagger by layer offset",
+    "remotion_approach": "SVG circle with dashoffset; two passes (track then value) with per-ring delay; number via interpolate and Math.round",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Two-pass ring build: track first, value second",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.3, "t_end": 3.9,
+      "what": "Empty ring outlines draw in one by one, and only after all are in place do the coloured value arcs sweep in, also one by one.",
+      "why_it_works": "Showing the empty scale first sets up what 100% looks like, so the value pass reads as a measurement.",
+      "sequence": ["ring tracks draw left to right", "short pause", "value arcs sweep left to right", "numbers fade up inside"],
+      "timing_easing": "~0.6 s per draw, ~0.4 s stagger, ease-out (est.)",
+      "requirements": "2–5 percentages",
+      "suitable_for": "survey results, skill levels, KPIs",
+      "unsuitable_for": "values that need precise comparison (use bars)",
+      "variations": "numbers count up with the arc; rings nested concentrically",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear and standard; red gradient fights the red ring, captions too small, long idle hold",
+  "notable": false
+}

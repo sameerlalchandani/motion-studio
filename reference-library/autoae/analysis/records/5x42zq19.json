@@ -1,0 +1,80 @@
+{
+  "code": "5x42zq19",
+  "title": "SaaS Launch Video UI Search Showcase",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a breathing app icon, then a question typed into a search pill with a ranked-answer panel under it, drifted by a slow 3D camera, ending on a metallic title in a red light beam",
+    "purpose": "pose a question and answer it with a list, then land the product name",
+    "audience": "creators, SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "comparison", "title-card"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; icon centred; then search pill above a results panel, framing tight and shifting; final title centre-left",
+    "palette_note": "charcoal ground; a diagonal blurred red-to-pink light beam from the top-right; coral icon disc; white UI hairlines and text; chrome-gradient title",
+    "lighting": "one diagonal coloured beam as a key light",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "question pill > ranked list > tabs"
+  },
+  "typography": {"present": true, "faces": "neo-grotesk sans (est.)", "weights_scale": "question ~2.5–3.5% W as the camera pushes; list ~1.3% W; title bold ~9% W", "placement": "pill top-left; list inside panel", "line_breaks": "one line + 3-item list", "kinetic": ["other:tracking-in", "typewriter", "blur-in"], "readability": "medium; list small"},
+  "motion": {
+    "summary": "An app icon pulses gently, then the edit cuts to a search pill where the question tracks in letter by letter over a results panel. A slow virtual camera pushes in, drifts and tilts the UI in shallow 3D across three moves, before the title fades in under the red beam with a left-to-right reveal.",
+    "techniques": ["glow-pulse", "ease-out-entrance", "parallax-layers", "light-sweep"],
+    "easing": "soft ease-in-out camera moves; tracking ease-out (est.)",
+    "timing": "icon breathe 0–1.83 s (hold measured); cut ~1.9 s; question tracks 2.0–2.9 s; camera moves peak ~4.1, ~5.4 and ~6.9 s; title 7.2–7.8 s; holds 2.87–3.4, 6.33–7.1, 8.5–9.0 s (measured)",
+    "principles": "overlap: camera drift starts while text is still resolving",
+    "relationships": "pill and panel move as one plane; beam stays fixed, so the UI slides through the light"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.9, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 7.2, "type": "blur-transition", "duration": 0.5, "basis": "estimated", "note": "UI drifts away and title resolves from blur"}
+    ],
+    "rhythm": "calm icon, slow cinematic UI drift, title hold"
+  },
+  "camera_3d": {"moves": ["push-in", "pan", "dolly-3d"], "perspective": "shallow perspective tilt on the UI plane", "parallax": "UI vs fixed light beam", "lighting_materials": "coloured beam as key light"},
+  "graphics": ["search-bar", "ui-cards", "icons", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "comparison", "reveal"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "brand icon"},
+      {"t": 2.9, "role": "setup", "what": "question asked"},
+      {"t": 4.2, "role": "comparison", "what": "ranked answer list"},
+      {"t": 7.8, "role": "reveal", "what": "product title"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D UI precomp under a 3D camera with slow keyframed moves, blurred red solid as the beam, text tracking animator",
+    "remotion_approach": "UI in a perspective wrapper with rotateX/Y and translate interpolated across three keyframes; fixed rotated blurred gradient div as the beam; letterSpacing tracking-in",
+    "assets_needed": "search/results UI mock, icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Slow 3D drift of a UI plane through a fixed coloured beam",
+      "technique_tags": ["dolly-3d", "parallax-layers", "light-sweep"],
+      "t_start": 2.9, "t_end": 7.2,
+      "what": "A flat UI panel is moved by a gentle virtual camera (push, pan, slight tilt) while a large blurred diagonal light beam stays put behind it.",
+      "why_it_works": "The static light makes the camera move legible and adds cinema to an otherwise static screen.",
+      "sequence": ["UI framed small", "push-in and tilt", "drift up-right", "drift and re-tilt", "settle"],
+      "timing_easing": "three ~1 s moves with ~0.5 s holds, ease-in-out (est.)",
+      "requirements": "one UI panel, one bold accent colour",
+      "suitable_for": "dark-mode SaaS demos",
+      "unsuitable_for": "light corporate decks",
+      "variations": "beam sweeps instead of staying fixed; multiple panels at different depths",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the red beam gives real atmosphere and the camera is restrained; UI is plain and the list text tiny",
+  "notable": false
+}

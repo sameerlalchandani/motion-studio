@@ -1,0 +1,89 @@
+{
+  "code": "x4lox86e",
+  "title": "Finance Platform Animation 5 Connected Institutions",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–8.71 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a central app tile with a moving sheen, five bank-building icons that pop in around it, joined by right-angle connector lines along which small green dots shuttle continuously",
+    "purpose": "show a platform connecting several financial institutions",
+    "audience": "fintech prospects, investors",
+    "genre": ["business-finance", "tech-ai-explainer", "data-viz-infographic"],
+    "use_case": ["feature-showcase", "process-steps"],
+    "tone": ["techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; tile centred mid-frame; five building icons at irregular positions around it; elbow connectors like circuit traces",
+    "palette_note": "pure black ground; white-and-mauve swirled glossy tile; chrome-grey building icons; thin dark-grey traces; pale mint flow dots",
+    "lighting": "moving specular sheen on the tile; chrome gradient on icons",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "tile > buildings > flow dots"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light sans inside the tile (placeholder wordmark) (est.)",
+    "weights_scale": "~4% W light, low contrast",
+    "placement": "inside the tile",
+    "line_breaks": "single word",
+    "kinetic": ["static"],
+    "readability": "low (grey on white sheen)"
+  },
+  "motion": {
+    "summary": "The tile shrinks from large to centre while buildings pop in one by one around it, each linked by a connector that draws in. Small dots then travel back and forth along the traces for the rest of the clip as a sheen keeps sliding across the tile.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "continuous-loop", "light-sweep"],
+    "easing": "ease-out pops; constant-speed dots (est.)",
+    "timing": "tile scale-down 0.1–0.6 s (flow peak ~0.5 s); buildings pop 0.5–1.8 s; dots flow ~1.7–8.5 s; fade of dots ~8.0–8.75 s (estimated)",
+    "principles": "secondary action: tile sheen and dot traffic keep a static network alive",
+    "relationships": "dots travel both to and from the hub on each trace"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quick build, long ambient loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "glossy tile, chrome icons"
+  },
+  "graphics": ["network-graph", "icons", "logo", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "loop"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "platform tile"},
+      {"t": 1.8, "role": "explanation", "what": "all institutions connected"},
+      {"t": 5.0, "role": "loop", "what": "continuous data traffic"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer traces with trim paths, dot layers animated along paths with loopOut, icon PNGs with scale pops, gradient sheen with track matte",
+    "remotion_approach": "SVG polyline traces; dots positioned by (frame*speed % length) on each path; icons spring scale with index delay; animated linear-gradient on tile",
+    "assets_needed": "institution icon, hub tile art",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Circuit-trace hub with two-way data dots",
+      "technique_tags": ["path-draw-stroke", "continuous-loop"],
+      "t_start": 0.5, "t_end": 8.5,
+      "what": "Nodes are linked to a hub by right-angle traces like a circuit board; small dots shuttle along each trace in both directions indefinitely.",
+      "why_it_works": "Elbow traces read as 'technical integration' rather than social network; two-way dots imply sync.",
+      "sequence": ["hub settles", "node pops", "its trace draws to the hub", "repeat for each node", "dots start moving both ways"],
+      "timing_easing": "~0.25 s stagger per node; dots constant speed (est.)",
+      "requirements": "hub, 3–6 nodes, elbow paths",
+      "suitable_for": "integrations, APIs, banking networks",
+      "unsuitable_for": "organic or social topics",
+      "variations": "dots change colour by direction; traces light up when used",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear concept and steady loop but dated chrome icons and a low-contrast hub label",
+  "notable": false
+}

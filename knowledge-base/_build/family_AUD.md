@@ -1,0 +1,5 @@
+| id | spec from | name | used in (videos) | duration_s | easing | description |
+|---|---|---|---|---|---|---|
+| AUD-BEAT-GRID-SYNC | 011 | Visual events locked to the music beat grid | 011,022,023 (8) | 0.0 | n/a | Music-driven reel at ~124 BPM (beat 0.484 s, from transients 21.39-29.13). Cuts, the pull-backs, the status wave and each CTA line start on or within ~0.1 s after a beat transient. The green wave lands on the drop (19.94 |
+| AUD-CUT-ON-PHRASE | 010 | Picture cut on the phrase's first word, caption 1-2 frames early | 010 (4) | 0.033 | n/a | Showreel cuts land on the onset of a phrase-initial word (or, You, With, make/many/your) within about +/-0.1 s. The new caption word starts blurring in 1-2 frames (60 fps) before the picture cut, so text leads image. |
+| AUD-SILENT-BEAT-REVEAL | 004 | Narration pause filled by a wordless visual build | 004,010 (3) | 2.12 | - | The voice stops for 2.12 s after '18 million views.' and the comparison is built in silence (flash, second card, VS, tabs, winner glow); speech resumes only once the layout is complete. |

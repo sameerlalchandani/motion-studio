@@ -1,0 +1,80 @@
+{
+  "code": "lauzlogv",
+  "title": "Smooth 6-Step Flowchart Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a camera rides a glowing circular path from node 1 to 6, labelling each, then pulls out to a six-step cycle with a centre title",
+    "purpose": "explain a six-step cycle or process",
+    "audience": "explainer, education, business viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; final layout is a ring with six numbered nodes evenly around it, labels outside the ring, title text centred inside",
+    "palette_note": "black ground with dark hexagon mesh; neon orange-red ring and node circles; white labels and centre title",
+    "lighting": "orange glow on ring and nodes; centre darker",
+    "depth": "flat-2d",
+    "texture": "hexagon mesh background",
+    "hierarchy": "centre title > ring > nodes > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk medium caps (est.)",
+    "weights_scale": "labels ~6% H when close, ~1.5% H in overview; centre title ~2.5% H",
+    "placement": "labels beside nodes; title centred in the ring",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "letter-stagger"],
+    "readability": "high during the tour, low in the overview (labels tiny)"
+  },
+  "motion": {
+    "summary": "Starting very close, the camera follows the ring as it draws itself, stopping briefly at each numbered node while its label types on. After node 6 it pulls back to show the whole ring, and the centre title types on.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "stagger-cascade"],
+    "easing": "camera moves ease-in-out between nodes; pull-out ease-out (est.)",
+    "timing": "nodes reached roughly every 0.5 s: 1 ~0.1, 2 ~0.5–1.0, 3 ~1.4, 4 ~1.7–1.9, 5 ~2.4–2.8, 6 ~3.0 s; pull-out ~3.0–3.5 s; title types 3.9–4.6 s; holds 5.13–6.0, 7.13–9.0, 9.33–10.0 s (measured). Detector's 5 shots are fast camera moves, not cuts (sheet shows one continuous ring)",
+    "principles": "none strong; brisk and even",
+    "relationships": "camera tangent follows the ring direction, so the tour feels like riding the path"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [{"t": 3.0, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "pull-out from node 6 to the overview"}],
+    "rhythm": "fast 3 s tour, one reveal, ~5 s hold"
+  },
+  "camera_3d": {"moves": ["follow", "pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "grid-background", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "payoff"],
+    "beats": [{"t": 0.1, "role": "explanation", "what": "step 1"}, {"t": 3.5, "role": "payoff", "what": "full cycle visible"}, {"t": 4.6, "role": "payoff", "what": "centre title"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) circle path trim-paths; camera/null keyed to each node position at high scale, then scale-down; text animators",
+    "remotion_approach": "SVG ring with strokeDashoffset tied to progress; wrapper transform centres on the point at the current arc length with scale 4 → 1 at the end; labels typewriter per node",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Ride the cycle path close-up, then reveal the full ring",
+      "technique_tags": ["path-draw-stroke", "other:camera-tour"],
+      "t_start": 0.0, "t_end": 3.5,
+      "what": "The camera starts zoomed in and travels along a circular path as it draws, pausing at each node to type its label; at the last node it pulls out to show all steps as one cycle.",
+      "why_it_works": "Viewers get one step at a time at readable size, then the overview confirms it's a loop.",
+      "sequence": ["close on node 1, label types", "follow the arc to node 2", "repeat to node N", "pull out to the full ring", "centre title"],
+      "timing_easing": "~0.5 s per node, ease-in-out; pull-out ~0.5 s (est.)",
+      "requirements": "circular path diagram larger than frame",
+      "suitable_for": "cycles, feedback loops, recurring processes",
+      "unsuitable_for": "branching flows",
+      "variations": "slower per node with icons; spiral path for growth",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear structure, but the tour is rushed, overview labels are tiny and the hex texture is dated",
+  "notable": false
+}

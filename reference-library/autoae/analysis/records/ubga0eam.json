@@ -1,0 +1,94 @@
+{
+  "code": "ubga0eam",
+  "title": "Agent Launch Video Minimal AI Interaction Interface",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a wordmark pill morphs into a prompt box, a prompt types and is sent with a cursor click, the box collapses into a status pill that cycles states, then a dot expands into a full-frame brand card",
+    "purpose": "launch video for an AI agent showing the prompt-to-result loop",
+    "audience": "AI tool users, founders, product marketers",
+    "genre": ["saas-software-demo", "tech-ai-explainer", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "logo-reveal", "announcement"],
+    "tone": ["minimal-editorial", "warm-friendly", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; one centred UI element at a time on an empty ground; ends on a centred inset card with a large mark",
+    "palette_note": "warm parchment off-white ground, white cards with hairline borders, coral-salmon send button and status pill, orange brand card with darker coral mark",
+    "lighting": "flat, faint drop shadows",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "single UI element at a time"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) for UI; serif small for the URL line (est.)",
+    "weights_scale": "wordmark ~4% W medium; prompt ~1.8% W regular; status ~1.8% W",
+    "placement": "centred inside UI containers",
+    "line_breaks": "prompt wraps to 3 lines",
+    "kinetic": ["typewriter", "swap-replace"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A small wordmark pill stretches into a full prompt box whose placeholder and then prompt text type in. A cursor clicks Send, the box squeezes down into a coral status pill with a spinning star whose label changes, it shrinks to a dot, and the dot bursts to fill the frame before pulling back into a brand card.",
+    "techniques": ["shape-morph", "cursor-click-sim", "scale-burst", "ease-out-entrance"],
+    "easing": "smooth ease-in-out container morphs, slight spring on the pill (est.)",
+    "timing": "wordmark hold 0.0–0.93 s (measured); morph to box ~1.0–1.8 s; typing 2.1–4.6 s; click ~4.6 s; collapse to pill 4.87–5.57 s; status swap ~6.5 s; shrink to dot ~7.4 s; dot fills frame ~8.1–8.2 s (shot cut at 8.2 s measured); pull-back to inset card 8.3–9.3 s; holds per data incl. 11.17–14.03 s (measured)",
+    "principles": "continuity: every state is the same container reshaped; secondary action in the spinning star icon",
+    "relationships": "one object throughout: pill → box → pill → dot → frame → card"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.0, "type": "morph", "duration": 0.8, "basis": "estimated", "note": "wordmark pill becomes prompt box"},
+      {"t": 4.9, "type": "morph", "duration": 0.7, "basis": "estimated", "note": "prompt box collapses to status pill"},
+      {"t": 8.0, "type": "iris-circle", "duration": 0.3, "basis": "estimated", "note": "dot expands to full frame"}
+    ],
+    "rhythm": "calm, with generous holds between each state; reads like a real product"
+  },
+  "camera_3d": {
+    "moves": ["static", "pull-out"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["search-bar", "ui-cards", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "reveal", "ending"],
+    "beats": [
+      {"t": 0.3, "role": "hook", "what": "wordmark"},
+      {"t": 3.7, "role": "explanation", "what": "prompt typed"},
+      {"t": 5.6, "role": "explanation", "what": "agent working status"},
+      {"t": 9.3, "role": "ending", "what": "brand card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one rounded-rectangle shape layer with size/roundness keyframes, text layers with typewriter, cursor layer, circle scale-up to fill",
+    "remotion_approach": "single div whose width/height/borderRadius interpolate between states with spring; typewriter via substring; cursor sprite with click scale; circle scale to cover",
+    "assets_needed": "icons, brand mark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "One container morphs through the whole agent loop",
+      "technique_tags": ["shape-morph", "cursor-click-sim"],
+      "t_start": 1.0, "t_end": 8.2,
+      "what": "A single rounded container changes shape for each step: logo pill, prompt box, working-status pill, small dot, then full frame. Content swaps inside it at each state.",
+      "why_it_works": "The viewer never loses the object, so a multi-step product flow reads as one fluid action and feels like real UI.",
+      "sequence": ["pill widens into input box", "placeholder then prompt type in", "cursor clicks send", "box contracts into status pill with spinner", "label swaps state", "pill shrinks to dot", "dot expands to fill frame"],
+      "timing_easing": "~0.7 s per morph, ease-in-out with gentle settle; holds 0.6–1.5 s (est.)",
+      "requirements": "one shape with animatable size and radius",
+      "suitable_for": "AI tools, chat agents, search products, onboarding flows",
+      "unsuitable_for": "multi-panel dashboards",
+      "variations": "dot becomes the logo; status pill shows progress bar",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "restrained warm palette, one-object continuity and real-UI timing make it reference-worthy; ending is slow",
+  "notable": true
+}

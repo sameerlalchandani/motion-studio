@@ -1,0 +1,80 @@
+{
+  "code": "ofh3ljfx",
+  "title": "Flying Ball Impact Text Shatter Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "short headline that types on while a glowing ball hovers above it, then the ball strikes and shatters the text",
+    "purpose": "playful text exit / impact moment for social edits",
+    "audience": "short-form creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred one-line headline, ball circling just above-left of the text",
+    "palette_note": "charcoal ground with a soft centre lift; saturated lemon-yellow type and a matching glowing yellow ball",
+    "lighting": "radial vignette; small glow halo on the ball",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headline > ball"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded display sans, caps (est.)",
+    "weights_scale": "single black weight, ~4.5% H cap height",
+    "placement": "centred",
+    "line_breaks": "one line, two words",
+    "kinetic": ["typewriter", "split-reveal"],
+    "readability": "high from 0.8 to ~2.8 s"
+  },
+  "motion": {
+    "summary": "Letters type on, then a glowing ball drifts in arcs above the line like it is circling a target. It drops onto the text and the letters break into angular shards that fly out and vanish.",
+    "techniques": ["orbit-rotation", "particle-burst", "physics-drop"],
+    "easing": "ball drifts on soft sine arcs; impact shards ease-out fast with gravity (est.)",
+    "timing": "type-on 0.1–0.8 s; ball hover 0.8–2.7 s; impact ~2.9 s; shards gone by ~3.4 s; empty hold 3.5–4.0 s (motion peak and hold measured from strip, rest estimated)",
+    "principles": "anticipation: the circling ball sets up the hit for ~2 s; follow-through: shards keep flying after the ball disappears",
+    "relationships": "ball and text share one colour, so the impact feels like a collision of the same material"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.9, "type": "other:shatter", "duration": 0.5, "basis": "estimated", "note": "text breaks into shards and clears the frame"}],
+    "rhythm": "calm type-on and idle, single violent beat, empty tail"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "ending"],
+    "beats": [{"t": 0.8, "role": "setup", "what": "ball starts circling the headline"}, {"t": 2.9, "role": "emphasis", "what": "ball strikes, text shatters"}, {"t": 3.5, "role": "ending", "what": "frame empty"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) CC Shatter or Shatter effect on the text layer triggered by the ball layer's impact; ball animated with position keyframes/expression wiggle",
+    "remotion_approach": "ball position from sin/cos of frame; at impact frame replace text with pre-cut polygon shards (clip-path) given random velocities + gravity",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Hovering object builds tension, then strikes and shatters the text",
+      "technique_tags": ["anticipation", "particle-burst"],
+      "t_start": 0.8, "t_end": 3.4,
+      "what": "A small object idles around the headline for a couple of seconds, then dives into it. On contact the text fractures into angular pieces that blow out and disappear.",
+      "why_it_works": "The idle phase is visible anticipation; the viewer predicts the hit, so the shatter pays off an expectation instead of surprising randomly.",
+      "sequence": ["text settles", "object drifts on slow arcs above the text", "object drops onto a letter", "text fractures, shards fly outward with gravity", "frame clears"],
+      "timing_easing": "~2 s idle, ~0.15 s dive, ~0.5 s shard scatter, ease-out (est.)",
+      "requirements": "shard generation (voronoi or pre-cut polygons)",
+      "suitable_for": "text exits, 'break the rules' hooks, game-style intros",
+      "unsuitable_for": "formal or long copy",
+      "variations": "object bounces off and the text wobbles instead; the object is a cursor or logo mark",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the set-up-and-hit structure is good storytelling, but flat yellow styling and a basic shatter look cheap",
+  "notable": false
+}

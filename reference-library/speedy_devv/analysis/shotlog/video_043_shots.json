@@ -1,0 +1,564 @@
+{
+  "video": "video_043",
+  "topic": "How a pile of sand becomes an AI chip (NVIDIA Blackwell): a five-step factory line from sand to data center",
+  "sampling": "6 contact sheets at 1 fps (117 frames) + 17 frame_strip close-ups (16 at 30 fps, 1 at 15 fps; 680 frames, about 22.5 s frame by frame): 0-1.3, 1.4-4.0 (15 fps), 7.0-8.3, 8.7-10.0, 9.9-11.2, 16.1-17.4, 21.3-22.6, 28.1-29.4, 33.0-34.3, 45.1-46.4, 56.9-58.2, 73.8-75.1, 79.2-80.5, 83.4-84.7, 100.6-101.9, 102.5-103.8, 111.1-112.4. measure_frame on f20, f245, f655, f700, f1380, f1734, f2500, f2523. Luma track from motion.csv for theme flips. Shots 4-5, 11-14, 16-17, 19, 21, 23-26, 28-29 and 31 internals come from the 1 fps sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 3.0,
+      "narration": "How does a pile of sand become an AI chip?",
+      "visual_concept": "Cold open on a photoreal sand cone with a thin grain stream pouring onto its tip. On 'chip' the whole process plays in 1 s: grains swirl up into a column, form a ring, flatten into a polished wafer, dies print onto it in rows, then the dies scatter and vortex together into the gold Blackwell package with a shockwave ring.",
+      "layout": "No narrator 0-~3.5 s. Stage image is full-bleed from the top of the frame to ~0.55 H; caption overlays the image at 0.189 H. Dark ground #101010.",
+      "elements": ["sand-pile-render", "grain-stream", "silicon-wafer", "die-grid", "gpu-package-render", "shockwave-ring", "spark-particles"],
+      "caption_style": "keyword-box (sand, AI)",
+      "animations": [
+        {"what": "sand pile slow push-in + grain stream", "type": "continuous scale-up", "from": "centre", "start": 0.0, "end": 1.4, "easing": "linear (est.)", "basis": "measured: frames 0-39 strip s01", "notes": "Sparkle twinkle across the pile on 'sand' f33-36."},
+        {"what": "sand -> wafer -> dies -> chip morph chain", "type": "particle reform chain", "from": "pile", "start": 1.4, "end": 2.47, "easing": "ease-in into each stage, snap at the chip (motion burst 1.4-3.27 peaks at 3.07)", "basis": "measured: strip s17 (15 fps) f42-f74", "notes": "pile to column f42-50, ring f52-54, wafer f56, dies print in rows under a lilac scan bar f58-64, dies explode outward and vortex into the package f66-72, ring shockwave f72-74."}
+      ],
+      "transition_out": {"type": "card blur-in over persistent chip; chip re-frames lower", "duration": 0.13, "basis": "measured: f90-f94"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PROCESS-PREVIEW-MORPH", "TRN-PARTICLE-REFORM", "CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 2, "start": 3.0, "end": 7.1,
+      "narration": "Every answer ChatGPT gives you is calculated on a chip like NVIDIA's Blackwell.",
+      "visual_concept": "Redrawn ChatGPT card ('How is an AI chip made?') floats above the chip; the answer types with a black dot cursor while hairline wires run from the card down into the chip and gold sparks travel along them. On 'NVIDIA's' the card blur-swaps into a redrawn nvidianews.nvidia.com headline card.",
+      "layout": "Card at ~0.27-0.37 H, chip under it ~0.38-0.55 H, narrator rises in from ~3.5 s.",
+      "elements": ["chat-ui-card", "dot-cursor", "hairline-wires", "spark-pulses", "news-headline-card", "gpu-package-render"],
+      "caption_style": "keyword-box (ChatGPT, Blackwell.)",
+      "animations": [
+        {"what": "chat card enters", "type": "blur-in + slight scale", "from": "in place", "start": 3.0, "end": 3.13, "easing": "ease-out", "basis": "measured: f90-f94", "notes": "Answer then types ~1 word per 2-3 frames with a dot cursor."},
+        {"what": "query pulses travel down the wires into the chip", "type": "particle stream", "from": "card", "start": 3.27, "end": 4.0, "easing": "linear (est.)", "basis": "measured: f96-f104 + sheet", "notes": ""}
+      ],
+      "transition_out": {"type": "none (card persists, grows a counter row)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "UI-PROMPT-TYPING", "FX-PARTICLE-STREAM", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 3, "start": 7.1, "end": 10.03,
+      "narration": "It holds 208 billion transistors,",
+      "visual_concept": "The news card grows a row and a big counter runs 0 -> 208 while the camera dives into the die, through the floorplan, down to a field of individual transistors. On 'billion' the number unfurls to 208,000,000,000 with scrambling trailing digits, and the quote line gets a green highlighter wipe on '208 billion transistors'.",
+      "layout": "Card pinned at top of stage (~0.27-0.36 H), dive fills the full-width stage below.",
+      "elements": ["news-headline-card", "big-counter", "serif-quote-line", "highlighter-wipe", "die-floorplan", "transistor-field"],
+      "caption_style": "keyword-box (208)",
+      "animations": [
+        {"what": "card grows to make room for the counter", "type": "height expand", "from": "bottom edge", "start": 7.13, "end": 7.2, "easing": "ease-out", "basis": "measured: f214-f216", "notes": ""},
+        {"what": "counter 0 -> 208", "type": "count-up", "from": "0", "start": 7.2, "end": 7.73, "easing": "expo-out: remaining fraction x~0.66 per frame (0, 38, 95, 133, 158, 175, 186, 193, 198, 202, 204 ...)", "basis": "measured: f216-f232", "notes": "Starts 0.38 s before the spoken '208' (7.58) and lands during it."},
+        {"what": "camera dive chip -> floorplan -> transistors", "type": "continuous push-in", "from": "package", "start": 7.17, "end": 9.73, "easing": "ease-out (burst peak at 7.23)", "basis": "measured: strips s04, s06", "notes": "Locked to the counter."},
+        {"what": "208 unfurls to 208,000,000,000", "type": "digit groups append, trailing digits scramble down to zeros", "from": "right", "start": 8.73, "end": 9.03, "easing": "shrinking magnitude per frame", "basis": "measured: f262-f271", "notes": "New digit groups arrive grey and soft, sharpen within 1-2 frames. Highlighter wipe f274-f280."}
+      ],
+      "transition_out": {"type": "card blur-out (2 f) then camera tilt", "duration": 0.07, "basis": "measured: f300-f301"},
+      "sfx_guess": "candidate 7.74 and 9.16 (transients 0.16-0.2 s from word starts; could be counter ticks)",
+      "pattern_ids": ["TXT-LIVE-COUNTER", "TXT-SCRAMBLE-SETTLE", "CAM-POWERS-OF-TEN-DIVE", "UI-PAPER-HIGHLIGHT", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 4, "start": 10.03, "end": 14.5,
+      "narration": "microscopic switches that flip on and off. It looks like magic,",
+      "visual_concept": "Top-down transistor field tilts to a low grazing perspective so it reads as an endless landscape; switches toggle bright/dark. Then a cooler wide shot with gold sparkles ('magic').",
+      "layout": "Full-width stage band ~0.26-0.74 H with feathered top/bottom edges.",
+      "elements": ["transistor-field", "toggle-glow", "sparkle-particles"],
+      "caption_style": "keyword-box (switches)",
+      "animations": [
+        {"what": "camera tilt top-down -> grazing", "type": "camera tilt", "from": "overhead", "start": 10.17, "end": 10.67, "easing": "ease-in-out", "basis": "measured: f305-f320", "notes": "events hard change 10.233 = this tilt, not a cut."}
+      ],
+      "transition_out": {"type": "blur dissolve to factory line (est.)", "duration": 0.15, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-CRANE-TILT", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 5, "start": 14.5, "end": 16.43,
+      "narration": "it's actually a factory line, with five steps.",
+      "visual_concept": "Isometric production line on a dark floor: five numbered white machines (01-05) linked by a conveyor and an overhead pipe, coloured accent lights per station. This set is the chapter map for the whole reel.",
+      "layout": "Iso set fills the stage band; caption above.",
+      "elements": ["iso-factory-line", "numbered-stations", "conveyor", "wafer-token"],
+      "caption_style": "keyword-box (factory, five)",
+      "animations": [
+        {"what": "stations light their accents", "type": "glow on", "from": "", "start": 15.5, "end": 16.0, "easing": "est.", "basis": "estimated: sheet", "notes": ""}
+      ],
+      "transition_out": {"type": "zoom-dive into station 01 + dark-to-light theme flip", "duration": 0.2, "basis": "measured: f493-f499"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-ISO-STATION-LINE-HUB"]
+    },
+    {
+      "id": 6, "start": 16.43, "end": 20.9,
+      "narration": "Step 1. Sand. Chips are made of silicon, and silicon is made from sand.",
+      "visual_concept": "Light chapter. Station 01 (furnace) isolated on #FAFAFA, then pulls back left while a sand stream pours into a pile; a chip and then a grey silicon slab float in above the pile as the chain chip <- silicon <- sand.",
+      "layout": "Light ground for the whole frame incl. narrator zone. Station left-of-centre, pile centre, floating items upper right.",
+      "elements": ["iso-station", "sand-pile", "gpu-die", "silicon-slab"],
+      "caption_style": "other: light-bg invert (dark active, grey prior, pale blue box) + keyword-box (silicon,)",
+      "animations": [
+        {"what": "zoom into station 01 with theme flip", "type": "zoom-dive + blur + full-frame grey crossfade", "from": "factory line", "start": 16.43, "end": 16.63, "easing": "ease-in then hard settle", "basis": "measured: f493-f499; luma 57 -> 220", "notes": "Lands 0.23 s before 'Step'. Narrator zone goes through grey too."},
+        {"what": "station shrinks left as sand pours", "type": "pull-back", "from": "centre", "start": 17.33, "end": 17.5, "easing": "ease-out", "basis": "measured: f520-f522", "notes": ""}
+      ],
+      "transition_out": {"type": "match-cut to furnace cross-section (est.)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-THEME-FLIP-CHAPTER", "CAM-ZOOM-DIVE", "CAP-LIGHT-BG-INVERT", "DIA-ISO-STATION-LINE-HUB"]
+    },
+    {
+      "id": 7, "start": 20.9, "end": 26.5,
+      "narration": "It's purified, melted, grown into one huge crystal cylinder,",
+      "visual_concept": "Front cut-away furnace: crucible of sand, a dial gauge and an amber 'Si PURITY' LCD. Impurity specks rise out and the readout gains nines (99.98% -> 99.9999999%). Side heater bars light orange bottom-up, the sand melts to glowing yellow, a seed rod lowers on a wire and pulls a silver ingot up.",
+      "layout": "Furnace centred ~0.29-0.56 H, gauge left, LCD right.",
+      "elements": ["furnace-cutaway", "dial-gauge", "lcd-readout", "impurity-specks", "heater-bars", "molten-glow", "seed-rod", "silicon-ingot"],
+      "caption_style": "other: light-bg invert + keyword-box (purified,)",
+      "animations": [
+        {"what": "purity readout appends nines", "type": "LCD digit append", "from": "", "start": 21.3, "end": 21.7, "easing": "steps", "basis": "measured: f639-f651", "notes": ""},
+        {"what": "heaters light, sand melts", "type": "colour ramp bottom-up", "from": "bottom", "start": 21.93, "end": 22.27, "easing": "ease-in", "basis": "measured: f658-f668", "notes": "Gauge needle swings with it."},
+        {"what": "seed rod lowers", "type": "linear drop on wire", "from": "top", "start": 22.3, "end": 22.6, "easing": "linear", "basis": "measured: f669-f678", "notes": ""}
+      ],
+      "transition_out": {"type": "match transition to ingot on rails (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-LCD-INSTRUMENT-READOUT", "FX-HEAT-SEAM-GLOW", "DIA-CROSS-SECTION-STACK"]
+    },
+    {
+      "id": 8, "start": 26.5, "end": 28.5,
+      "narration": "then sliced into thin discs, 30 centimeters across.",
+      "visual_concept": "Ingot on rails is sliced into a fanned stack of thin discs; one wafer stands in a caliper cradle on a black base with ruler and a '30.00 cm' LCD.",
+      "layout": "Centred object ~0.30-0.55 H.",
+      "elements": ["silicon-ingot", "wafer-slices", "caliper-stand", "lcd-readout"],
+      "caption_style": "other: light-bg invert + keyword-box (sliced, 30)",
+      "animations": [
+        {"what": "discs slice off and fan", "type": "stagger slide", "from": "ingot end", "start": 26.5, "end": 27.0, "easing": "ease-out (est.)", "basis": "estimated: sheet + bursts 26.5-28.03", "notes": ""}
+      ],
+      "transition_out": {"type": "zoom-dive into wafer surface + light-to-dark flip", "duration": 0.17, "basis": "measured: f855-f859"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-LCD-INSTRUMENT-READOUT", "DIA-DIMENSION-CALLOUT", "TRN-THEME-FLIP-CHAPTER"]
+    },
+    {
+      "id": 9, "start": 28.5, "end": 33.3,
+      "narration": "Why silicon? Because you can set it to let current flow, or to stop it.",
+      "visual_concept": "Macro of the silicon lattice floor in perspective; a bright vertical sheen bar sweeps across, a dome ripple rises. Then one switch on a gold grid: current flows as gold light along the traces ('flow'), then the gate shuts and traces go dark ('stop').",
+      "layout": "Grazing perspective floor fills the stage band; dark ground.",
+      "elements": ["lattice-floor", "sheen-bar", "single-switch", "gold-trace-grid", "current-glow"],
+      "caption_style": "keyword-box (silicon?, flow,, stop)",
+      "animations": [
+        {"what": "sheen bar sweeps the lattice", "type": "vertical light bar L->R", "from": "left", "start": 28.73, "end": 28.93, "easing": "linear", "basis": "measured: f862-f868", "notes": ""},
+        {"what": "current on/off", "type": "glow on / off along traces", "from": "gate", "start": 30.5, "end": 32.3, "easing": "est.", "basis": "estimated: sheet", "notes": "On 'flow' and 'stop'."}
+      ],
+      "transition_out": {"type": "continuous pull-back", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["FX-SHEEN-SWEEP", "TRN-THEME-FLIP-CHAPTER"]
+    },
+    {
+      "id": 10, "start": 33.3, "end": 34.13,
+      "narration": "That's all a switch has to do.",
+      "visual_concept": "Camera pulls back from the single switch to an endless field of identical switches.",
+      "layout": "Stage band, horizon near the top edge.",
+      "elements": ["gold-trace-grid", "switch-field"],
+      "caption_style": "keyword-box (switch) held while later words add",
+      "animations": [
+        {"what": "pull-back to field", "type": "pull-back multiply", "from": "one switch", "start": 33.3, "end": 33.9, "easing": "ease-in-out", "basis": "measured: f996-f1017", "notes": "events hard changes 33.33/33.43 = this move, not cuts."}
+      ],
+      "transition_out": {"type": "blur dissolve + zoom to station 02 (stays dark)", "duration": 0.13, "basis": "measured: f1023-f1027"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-PULLBACK-MULTIPLY", "TRN-BLUR-DISSOLVE"]
+    },
+    {
+      "id": 11, "start": 34.13, "end": 35.4,
+      "narration": "Step 2. Light.",
+      "visual_concept": "Close iso view of station 02 on the dark factory line; a wafer sits in its bay, purple screen accent.",
+      "layout": "Station fills the stage band.",
+      "elements": ["iso-station", "wafer-token"],
+      "caption_style": "keyword-box (light.)",
+      "animations": [],
+      "transition_out": {"type": "blur dissolve (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-ISO-STATION-LINE-HUB"]
+    },
+    {
+      "id": 12, "start": 35.4, "end": 38.9,
+      "narration": "The switches are way too small to put down one at a time, so they're printed.",
+      "visual_concept": "A white-gloved hand with tweezers tries to place a single switch on a lit wafer stage; it is far too coarse for the job. The hand withdraws on 'So'. This tweezers prop returns at 108-111 for the payoff.",
+      "layout": "Stage band, ring-lit platform centre.",
+      "elements": ["gloved-hand-tweezers", "ring-light-platform"],
+      "caption_style": "standard",
+      "animations": [],
+      "transition_out": {"type": "blur dissolve (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-SCALE-REFERENCE"]
+    },
+    {
+      "id": 13, "start": 38.9, "end": 45.3,
+      "narration": "The disc gets a coating that reacts to light, and a machine shines the circuit's pattern onto it. Only the lit parts of the coating change.",
+      "visual_concept": "Wafer on a chuck gets an amber coating from nozzles; a scanner column fires lilac light down through lenses onto it; cut to a flat top view of the coating where a pale circuit pattern appears.",
+      "layout": "Machine and wafer fill the stage band.",
+      "elements": ["wafer-chuck", "coating-nozzles", "litho-column", "light-beam", "circuit-pattern"],
+      "caption_style": "keyword-box (shines)",
+      "animations": [],
+      "transition_out": {"type": "pattern whip-slides out, step exposures begin", "duration": 0.07, "basis": "measured: f1357-f1360"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["FX-REVEAL-BAND"]
+    },
+    {
+      "id": 14, "start": 45.3, "end": 50.73,
+      "narration": "For the tiniest details, regular light is too blunt. It takes extreme ultraviolet.",
+      "visual_concept": "Step-and-repeat: the field slides one die over, a lit square flashes with beams from above and the pattern imprints, three times. Then a side section of the scanner: reticle stage, '365 nm' WAVELENGTH LCD; the 365 nm light blurs the fine lines (too blunt); readout swaps to 13.5 nm and sharp beams print fine lines.",
+      "layout": "Stage band; LCD top right of the set.",
+      "elements": ["exposure-field", "light-beams", "reticle-stage", "lcd-readout", "coating-cross-section"],
+      "caption_style": "keyword-box (tiniest, ultraviolet.)",
+      "animations": [
+        {"what": "step-and-repeat exposures", "type": "slide + flash + imprint", "from": "right", "start": 45.3, "end": 45.73, "easing": "step every 5 f; slide 2 f whip", "basis": "measured: f1359-f1372 (flashes f1361, f1366, f1371)", "notes": "events hard change 45.367 = first flash."},
+        {"what": "to side section", "type": "blur dissolve", "from": "", "start": 45.73, "end": 45.83, "easing": "linear", "basis": "measured: f1372-f1375", "notes": ""}
+      ],
+      "transition_out": {"type": "hard change to sun (unverified)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "candidate 46.85 (transient 0.17 s from word start)",
+      "pattern_ids": ["DIA-STEP-REPEAT-EXPOSE", "UI-LCD-INSTRUMENT-READOUT", "TRN-BLUR-DISSOLVE"]
+    },
+    {
+      "id": 15, "start": 50.73, "end": 54.0,
+      "narration": "In nature, that light exists in space. Down here, you have to create it.",
+      "visual_concept": "Violet sun with prominence loops fills the stage; camera tilts down from space past the horizon into the dark EUV source chamber.",
+      "layout": "Full stage band.",
+      "elements": ["sun-render", "horizon", "euv-chamber"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "tilt down from space to chamber", "type": "camera crane down", "from": "sky", "start": 51.6, "end": 53.2, "easing": "ease-in (burst peak at 92% of window)", "basis": "estimated: burst 51.6-53.2 + sheet", "notes": ""}
+      ],
+      "transition_out": {"type": "continuous (same set)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "candidate 51.19",
+      "pattern_ids": ["CAM-CRANE-TILT"]
+    },
+    {
+      "id": 16, "start": 54.0, "end": 59.8,
+      "narration": "A laser blasts drops of molten tin. 50,000 times every second.",
+      "visual_concept": "EUV source chamber: collector mirror left, tin nozzle top, intermediate focus right, DROP CAMERA monitor, amber DROPS HIT + TIME LCD. A red laser hits each falling drop, it flashes to a starburst and a violet cone of light converges to the focus. The counter counts single drops, then accelerates geometrically to exactly 50,000 at TIME 1.000000 s.",
+      "layout": "Chamber fills the stage band; LCD bottom right at ~0.66-0.73 H.",
+      "elements": ["collector-mirror", "tin-nozzle", "laser-beam", "plasma-flash", "light-cone", "drop-camera-monitor", "lcd-readout"],
+      "caption_style": "keyword-box (tin,, 50,000)",
+      "animations": [
+        {"what": "drop hits", "type": "flash + starburst", "from": "drop", "start": 55.5, "end": 57.5, "easing": "1-frame flash then decay", "basis": "measured: f1707-f1724 (bursts 55.5, 55.97, 56.47)", "notes": ""},
+        {"what": "DROPS HIT rate ramp", "type": "count 4,5,6,7,8,9 one per ~2 f, then x~2.6 per frame: 23, 61, 159, 415, 1,083, 2,823, 7,359, 19,182, 50,000", "from": "4", "start": 56.9, "end": 57.8, "easing": "geometric (exponential ease-in) then hard stop", "basis": "measured: f1707-f1734", "notes": "Lands on the ',000' of the spoken '50,000' (57.78)."}
+      ],
+      "transition_out": {"type": "zoom into station 03 + dark-to-light flip", "duration": 0.17, "basis": "measured: luma 59.73-59.87"},
+      "sfx_guess": "candidate 56.88 (drop hit; 0.18 s from word start)",
+      "pattern_ids": ["TXT-EVENT-RATE-RAMP", "UI-LCD-INSTRUMENT-READOUT", "FX-ALL-FLASH-DECAY"]
+    },
+    {
+      "id": 17, "start": 59.8, "end": 61.9,
+      "narration": "Step 3. Carving.",
+      "visual_concept": "Light chapter. Station 03 (etch chamber) on the white iso line, a magenta glow fills its chamber on 'carving'.",
+      "layout": "Iso station fills the stage; light ground.",
+      "elements": ["iso-station", "wafer-token", "chamber-glow"],
+      "caption_style": "other: light-bg invert + keyword-box (carving.)",
+      "animations": [],
+      "transition_out": {"type": "blur dissolve into cross-section (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-THEME-FLIP-CHAPTER", "DIA-ISO-STATION-LINE-HUB", "CAP-LIGHT-BG-INVERT"]
+    },
+    {
+      "id": 18, "start": 61.9, "end": 73.93,
+      "narration": "The coating the light touched is washed off, and the pattern shows up. Gases carve into the disc everywhere the coating is gone. Those grooves get filled with new materials, some that conduct current, some that block it. And that's one layer of the circuit.",
+      "visual_concept": "One persistent 3D cross-section of the wafer surface with amber zig-zag pattern: a nozzle rinses it and drops run off, magenta gas rains down and grooves cut into the grey substrate, then copper-orange and white fill grains settle into the grooves, conducting ones glow gold.",
+      "layout": "Full-width cross-section band ~0.27-0.60 H, light ground.",
+      "elements": ["wafer-cross-section", "rinse-nozzle", "gas-rain", "etched-grooves", "fill-particles", "conductor-glow"],
+      "caption_style": "other: light-bg invert + keyword-box (washed, pattern, Gases, conduct, block, one)",
+      "animations": [],
+      "transition_out": {"type": "pull-out blur dissolve to factory line + light-to-dark flip", "duration": 0.17, "basis": "measured: f2218-f2222"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-CROSS-SECTION-STACK", "OBJ-SCATTER-RAIN"]
+    },
+    {
+      "id": 19, "start": 73.93, "end": 75.4,
+      "narration": "Step 4. Repeat.",
+      "visual_concept": "Dark iso line, closer on stations 02-04: a wafer token loops between stations, changing tint at each (lilac, pink, teal), a light pulse runs along the overhead pipe, and the layer stack on station 04 grows a new cyan layer each lap.",
+      "layout": "Iso set in the stage band.",
+      "elements": ["iso-factory-line", "wafer-token", "pipe-pulse", "layer-stack"],
+      "caption_style": "keyword-box (repeat.)",
+      "animations": [
+        {"what": "wafer token laps the stations", "type": "path travel with tint change", "from": "station 02", "start": 74.3, "end": 75.1, "easing": "linear (est.)", "basis": "measured: f2228-f2253", "notes": ""}
+      ],
+      "transition_out": {"type": "hard change to layer close-up (unverified)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-ISO-STATION-LINE-HUB", "TRN-THEME-FLIP-CHAPTER"]
+    },
+    {
+      "id": 20, "start": 75.4, "end": 79.3,
+      "narration": "A chip isn't flat. It's a tower, up to 100 layers,",
+      "visual_concept": "Flat layer pattern seen top-down with a LAYER LCD at 1, camera tilts to side section, layers stack upward into a tower beside a 0-100 ruler while the LAYER counter rolls to 100.",
+      "layout": "Tower centred, ruler left, LCD bottom right of the stage.",
+      "elements": ["layer-pattern", "layer-tower", "side-ruler", "lcd-readout"],
+      "caption_style": "keyword-box (tower,, 100)",
+      "animations": [
+        {"what": "stack grows to 100 layers", "type": "layer stack + counter", "from": "bottom", "start": 76.0, "end": 78.0, "easing": "ease-in-out (burst 76.03-78.0)", "basis": "estimated: sheet + burst", "notes": ""}
+      ],
+      "transition_out": {"type": "continuous: camera dives with the signal", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-STACK-BUILD-COUNT", "UI-LCD-INSTRUMENT-READOUT"]
+    },
+    {
+      "id": 21, "start": 79.3, "end": 81.5,
+      "narration": "connected together, each with its own pattern,",
+      "visual_concept": "A bright comet enters the top of the tower and zig-zags down through the layers along vias; the camera rides down with it to the transistor base where it lands with an elliptical ring pulse, then pulls back as the tower explodes into separated floating layers.",
+      "layout": "Stage band; LAYER 100 LCD stays bottom right.",
+      "elements": ["layer-tower", "comet-signal", "impact-ring", "exploded-layers", "lcd-readout"],
+      "caption_style": "keyword-box (connected)",
+      "animations": [
+        {"what": "comet descends, camera follows", "type": "tracked path draw", "from": "tower top", "start": 79.33, "end": 79.9, "easing": "linear travel, camera ease-in", "basis": "measured: f2380-f2397", "notes": "events hard changes 79.5-79.8 = this follow move."},
+        {"what": "impact ring", "type": "ellipse grows + fades", "from": "via end", "start": 79.93, "end": 80.1, "easing": "ease-out", "basis": "measured: f2398-f2403", "notes": ""},
+        {"what": "pull back + explode layers", "type": "pull-back + vertical separation", "from": "base", "start": 80.13, "end": 80.5, "easing": "ease-out", "basis": "measured: f2404-f2415", "notes": ""}
+      ],
+      "transition_out": {"type": "blur dissolve (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "candidate 79.63",
+      "pattern_ids": ["CAM-FOLLOW-WIRE", "DIA-PATH-DRAW-COMET", "DIA-EXPLODED-LAYERS"]
+    },
+    {
+      "id": 22, "start": 81.5, "end": 83.53,
+      "narration": "aligned to a millionth of a millimeter.",
+      "visual_concept": "Circular alignment scope with crosshair: two copper box marks slide into register while an OVERLAY ERROR LCD counts 68 nm -> 1 nm (x 0.000001 mm).",
+      "layout": "Round scope centred, LCD under it.",
+      "elements": ["alignment-scope", "overlay-marks", "lcd-readout"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "overlay error counts down as marks align", "type": "count-down + slide", "from": "68", "start": 82.0, "end": 83.0, "easing": "ease-out (est.)", "basis": "estimated: sheet + f2502-f2505", "notes": ""}
+      ],
+      "transition_out": {"type": "blur dissolve", "duration": 0.07, "basis": "measured: f2506-f2507 (events 83.533)"},
+      "sfx_guess": "candidate 82.11",
+      "pattern_ids": ["UI-LCD-INSTRUMENT-READOUT", "FX-OBSERVE-RETICLE"]
+    },
+    {
+      "id": 23, "start": 83.53, "end": 86.3,
+      "narration": "That's hundreds of steps over more than three months,",
+      "visual_concept": "Wall calendar and a clipboard RUN CARD on a mustard ground. Red X's strike the days at speed, each finished month tears off and falls tilted onto a pile, the run card list scrolls with ticks and a STEP LCD rolls 0 -> 700 (July -> October).",
+      "layout": "Calendar left ~0.30-0.50 H, run card right, STEP LCD top right.",
+      "elements": ["wall-calendar", "red-x-marks", "torn-month-pile", "run-card-checklist", "lcd-readout"],
+      "caption_style": "keyword-box (3)",
+      "animations": [
+        {"what": "days X'd", "type": "stamp fill", "from": "first day", "start": 83.7, "end": 84.07, "easing": "linear ~2 days per frame", "basis": "measured: f2511-f2521", "notes": ""},
+        {"what": "month tears off", "type": "rotate + fall + land on pile", "from": "calendar", "start": 84.07, "end": 84.17, "easing": "ease-in fall", "basis": "measured: f2522-f2525, again f2537-f2539", "notes": "~0.5 s per month."},
+        {"what": "STEP counter", "type": "digit roll", "from": "0", "start": 83.6, "end": 86.0, "easing": "near linear ~1.7/frame early", "basis": "measured: f2508-f2541 (0 -> 52)", "notes": "Shows 612 then 700 on the sheets."}
+      ],
+      "transition_out": {"type": "blur dissolve (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "candidate 83.87",
+      "pattern_ids": ["DIA-CALENDAR-TEAROFF-TALLY", "UI-LCD-INSTRUMENT-READOUT", "UI-AGENT-TODO-ADVANCE"]
+    },
+    {
+      "id": 24, "start": 86.3, "end": 90.4,
+      "narration": "in a room with air 10,000 times cleaner than outside,",
+      "visual_concept": "Clean-room corridor in yellow light with suited workers and a wafer in the foreground; a PARTICLE COUNTER panel shows a ratio climbing 242:1 -> 10,000:1.",
+      "layout": "Corridor fills the stage; counter panel lower right.",
+      "elements": ["cleanroom-corridor", "wafer", "particle-counter", "lcd-readout"],
+      "caption_style": "keyword-box (10,000)",
+      "animations": [
+        {"what": "ratio counts up", "type": "count-up", "from": "242", "start": 86.4, "end": 87.2, "easing": "ease-out (est.)", "basis": "estimated: sheet", "notes": ""}
+      ],
+      "transition_out": {"type": "push-in to a dust speck (est.)", "duration": 0.3, "basis": "estimated"},
+      "sfx_guess": "candidate 87.57",
+      "pattern_ids": ["DIA-IN-WORLD-STAT", "UI-LCD-INSTRUMENT-READOUT"]
+    },
+    {
+      "id": 25, "start": 90.4, "end": 92.37,
+      "narration": "because a single speck of dust can ruin a chip.",
+      "visual_concept": "Macro of a grey dust speck drifting over copper lines, then landing on a die that gets a red frame and red tint.",
+      "layout": "Stage band.",
+      "elements": ["dust-speck", "die-macro", "red-alert-frame"],
+      "caption_style": "keyword-box (ruin)",
+      "animations": [],
+      "transition_out": {"type": "zoom into station 05 + dark-to-light flip", "duration": 0.2, "basis": "measured: luma 92.37-92.57"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["FX-ALARM-TINT"]
+    },
+    {
+      "id": 26, "start": 92.37, "end": 96.9,
+      "narration": "Step 5. Cutting. The disc carries dozens of copies of the same chip.",
+      "visual_concept": "Light chapter. Station 05 (dicing) on the white line, then top view of the finished wafer in a chrome ring frame on a riveted white plate, covered in dozens of dies.",
+      "layout": "Wafer centred, fills the stage width.",
+      "elements": ["iso-station", "wafer-frame", "die-grid"],
+      "caption_style": "other: light-bg invert + keyword-box (five,)",
+      "animations": [],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "candidate 95.07",
+      "pattern_ids": ["TRN-THEME-FLIP-CHAPTER", "DIA-ISO-STATION-LINE-HUB"]
+    },
+    {
+      "id": 27, "start": 96.9, "end": 100.6,
+      "narration": "A diamond saw cuts them apart. Everyone is tested.",
+      "visual_concept": "A diamond saw head tracks across the wafer cutting the streets; a probe camera visits each die, good ones stay, bad ones are marked.",
+      "layout": "Wafer centred.",
+      "elements": ["dicing-saw", "probe-head", "die-grid"],
+      "caption_style": "other: light-bg invert + keyword-box (saw)",
+      "animations": [],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-STAGGER-POP"]
+    },
+    {
+      "id": 28, "start": 100.6, "end": 102.5,
+      "narration": "The good ones are paired, two per Blackwell,",
+      "visual_concept": "A gripper drops into the wafer, lifts a die, and the camera whips right to an empty package socket where two dies are placed; memory stacks pop in around them, the gold frame lights and a sheen sweeps the finished Blackwell.",
+      "layout": "Package centred on the riveted white plate, neighbours cropped at the edges.",
+      "elements": ["pick-gripper", "die", "package-socket", "hbm-stacks", "gold-frame"],
+      "caption_style": "other: light-bg invert + keyword-box (paired,, two)",
+      "animations": [
+        {"what": "gripper descends", "type": "vertical drop", "from": "top", "start": 100.77, "end": 100.9, "easing": "ease-out", "basis": "measured: f3023-f3027", "notes": ""},
+        {"what": "whip pan with die", "type": "truck right + motion blur", "from": "wafer", "start": 100.93, "end": 101.03, "easing": "ease-in-out", "basis": "measured: f3028-f3030 (events 101.033)", "notes": ""},
+        {"what": "memory stacks pop", "type": "stagger pop ~1 per frame", "from": "around die", "start": 101.3, "end": 101.5, "easing": "ease-out", "basis": "measured: f3039-f3045", "notes": ""},
+        {"what": "sheen sweep", "type": "diagonal specular", "from": "top-left", "start": 101.77, "end": 101.9, "easing": "linear", "basis": "measured: f3053-f3057", "notes": ""}
+      ],
+      "transition_out": {"type": "dark stage panel blurs in over light ground (est.)", "duration": 0.1, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-GRIPPER-PICK-PLACE", "OBJ-STAGGER-POP", "FX-SHEEN-SWEEP", "CAM-TRUCK-PAN"]
+    },
+    {
+      "id": 29, "start": 102.5, "end": 106.5,
+      "narration": "and sent to a data center. Where, one day, one of them works out your answer.",
+      "visual_concept": "Packages on a board tilt away and slot into a server rack blade; camera pulls back into a symmetric dark data-hall aisle. Ground flips dark. Then a lit chip with gold traces, and a phone with the same ChatGPT chat beside it (answer typing).",
+      "layout": "Dark stage panel on the still-light ground until 103.57, then all dark.",
+      "elements": ["gpu-package-render", "server-rack", "data-hall-aisle", "phone-chat-ui"],
+      "caption_style": "keyword-box (data, answer.)",
+      "animations": [
+        {"what": "package slides into rack", "type": "tilt + slide", "from": "board", "start": 102.6, "end": 102.95, "easing": "ease-out", "basis": "measured: f3078-f3089", "notes": ""},
+        {"what": "pull back to aisle", "type": "pull-back", "from": "rack", "start": 103.0, "end": 103.3, "easing": "ease-out", "basis": "measured: f3090-f3099", "notes": ""},
+        {"what": "ground light -> dark", "type": "theme flip, stage persists", "from": "", "start": 103.57, "end": 103.67, "easing": "linear 4 f", "basis": "measured: f3107-f3110", "notes": "Caption also passes through a blank grey frame."}
+      ],
+      "transition_out": {"type": "push to chip (est.)", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "candidate 106.66 (strong, inside the 0.82 s pause after 'answer.')",
+      "pattern_ids": ["TRN-THEME-FLIP-CHAPTER", "OBJ-RACK-BLADE-PULL", "UI-REDRAWN-INTERFACE", "TRN-LOOP-BOOKEND"]
+    },
+    {
+      "id": 30, "start": 106.5, "end": 111.2,
+      "narration": "208 billion switches, and not one was placed by hand.",
+      "visual_concept": "Straight-on Blackwell with a '2 cm' scale bar and 'COUNT 208,000,000,000' mono footer; the die flashes white. Then the tweezers hand from 35-39 s returns over the lit platform and withdraws, struck down by 'not one'.",
+      "layout": "Chip centred, footer line under it ~0.55 H.",
+      "elements": ["gpu-package-render", "scale-bar", "mono-count-footer", "gloved-hand-tweezers", "ring-light-platform"],
+      "caption_style": "keyword-box (208, hand.)",
+      "animations": [],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-SCALE-REFERENCE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 31, "start": 111.2, "end": 113.5,
+      "narration": "They were printed with light onto sand.",
+      "visual_concept": "On 'printed' the platform takes a 1-frame white flash that decays into warm light pouring down; a bright line scans down the die grid, camera pulls back die -> wafer, and the wafer crumbles back into the sand pile from the opening.",
+      "layout": "Stage band; narrator zone untouched by the flash.",
+      "elements": ["ring-light-platform", "light-flash", "scan-line", "die-grid", "wafer", "sand-pile-render"],
+      "caption_style": "keyword-box (printed, sand.)",
+      "animations": [
+        {"what": "flash on 'printed'", "type": "stage-only white flash + decay", "from": "", "start": 111.4, "end": 111.6, "easing": "1 f peak, exponential decay ~5 f", "basis": "measured: f3342-f3347; luma 66 -> 143 -> 89", "notes": "Lands on the word start 111.44 (0 lead)."},
+        {"what": "die grid -> wafer -> sand", "type": "reverse morph chain", "from": "die grid", "start": 112.2, "end": 112.7, "easing": "ease-out pull-back, then crumble", "basis": "measured: f3366-f3372", "notes": "Mirror of shot 1."}
+      ],
+      "transition_out": {"type": "dissolve to chip in aisle (est.)", "duration": 0.15, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-FLASH-WASH", "FX-SCAN-LINE", "DIA-PROCESS-PREVIEW-MORPH", "TRN-LOOP-BOOKEND"]
+    },
+    {
+      "id": 32, "start": 113.5, "end": 116.75,
+      "narration": "Send this to someone who thinks AI is just software.",
+      "visual_concept": "The chip sits in the data-hall aisle under a glass dome; a redrawn Instagram share sheet rises over the lower stage, a contact gets selected, 'Send' turns to 'Sent'.",
+      "layout": "Chip top of stage, sheet card ~0.50-0.66 H.",
+      "elements": ["gpu-package-render", "data-hall-aisle", "share-sheet-ui", "cursor"],
+      "caption_style": "keyword-box (Send, software.)",
+      "animations": [
+        {"what": "share sheet rises, contact picked, Send -> Sent", "type": "UI demo", "from": "bottom", "start": 113.5, "end": 116.5, "easing": "ease-out (est.)", "basis": "estimated: sheet", "notes": ""}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-SHARE-SHEET-SEND"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "DIA-PROCESS-PREVIEW-MORPH",
+      "name": "Whole process previewed as a 1 s morph chain, reversed at the end",
+      "time_range": "1.40-2.47 and 112.20-112.70",
+      "description": "The hook compresses the whole pipeline into one continuous morph: raw material swirls into a column, rings into a wafer, dies print onto it, then scatter and vortex into the finished product. The payoff line plays the chain backwards (die grid -> wafer -> crumbles to sand), so the reel opens and closes on the same pile.",
+      "sequence": ["f42-50: pile grains lift into a twisting column", "f52-54: column hollows into a ring", "f56: ring flattens into a polished wafer with sheen", "f58-64: dies print in rows under a lilac scan bar", "f66-70: dies scatter and swirl", "f72: package assembled, shockwave ring", "f3366-3372: reverse, wafer crumbles to sand"],
+      "duration_s": 1.07,
+      "easing": "ease-in into each stage, snap on arrival (est.)",
+      "visual_requirements": "Particle system of grains/dies on dark #101010; 3D wafer and package renders sharing scale",
+      "reproduction": "Remotion: one <ProcessMorph stages={[pile, column, ring, wafer, dies, chip]}> driven by a single progress value; Three.js instanced particles lerp between per-stage target positions; play progress 1->0 for the bookend.",
+      "measurements": {"position": "centre, full-bleed top to ~0.55 H (no narrator)", "colors": ["#101010 bg", "sand beige", "lilac scan #C8B8F0 est."]},
+      "basis": "measured (15 fps strip + 30 fps at the end)"
+    },
+    {
+      "id": "DIA-ISO-STATION-LINE-HUB",
+      "name": "Isometric factory line with numbered stations as the chapter map",
+      "time_range": "14.5-16.6, 34.1-35.4, 59.8-61.9, 74.0-75.4, 92.4-93.9",
+      "description": "One isometric set of five white machines numbered 01-05 on a conveyor with an overhead pipe. Introduced on 'five steps'; at each 'Step N' the camera zooms to station N (or a close iso view of it) before diving into that step's detail scene. On 'Repeat' a wafer token laps stations 02-04, changing tint at each, while a pulse runs the pipe and a stack grows on 04.",
+      "sequence": ["intro: full line, dark", "Step N: zoom-dive into station N (with theme flip on odd steps)", "Step 4: token laps 02->03->04 ~0.8 s per lap"],
+      "duration_s": 1.5,
+      "easing": "zoom ease-in, 4-6 f blur dissolve",
+      "visual_requirements": "Iso render of 5 stations with big station numbers on the casings, both light (#FAFAFA floor) and dark (#101010) variants",
+      "reproduction": "Remotion: one <FactoryLine activeStation={n} theme={...}> SVG/3D set; camera = transform on a wrapper (scale 1 -> 2.5 toward station centre, blur during the last 3 frames).",
+      "measurements": {"position": "stage band 0.26-0.62 H", "colors": ["white casings", "per-station accent: purple 02, magenta 03, teal 04"]},
+      "basis": "measured (transitions f493-f499, f2218-f2253) + estimated (sheets)"
+    },
+    {
+      "id": "UI-LCD-INSTRUMENT-READOUT",
+      "name": "Amber seven-segment LCD readouts mounted on machines",
+      "time_range": "21.3-28.5, 45.8-50.7, 54-59.8, 75.4-83.5, 83.5-90.4",
+      "description": "Every machine carries a small dark LCD panel: tiny uppercase label (Si PURITY, WAVELENGTH, DROPS HIT/TIME, LAYER, OVERLAY ERROR, STEP, PARTICLE COUNTER) over amber segment digits with faint unlit '8' ghosts behind them. Values change in place to carry the number the narration needs (purity appends nines, 30.00 cm, 365 -> 13.5 nm, 1 -> 100 layers, 68 -> 1 nm, 0 -> 700 steps, 242:1 -> 10,000:1).",
+      "sequence": ["panel present with the set", "value ticks/rolls on the spoken number", "holds"],
+      "duration_s": 0.5,
+      "easing": "varies: steps, digit roll, expo-out",
+      "visual_requirements": "DSEG7-style font, amber digits on near-black, ghost 8s at ~10% opacity, 2-3 px bezel",
+      "reproduction": "Remotion: <LcdReadout label value ghost='88,888'/>; value from interpolate() per scene; render ghost layer behind with opacity 0.1.",
+      "measurements": {"colors": ["digit core #FFEDCE", "digit glow #E8B868", "panel #181818"], "size_px": "panel ~260x110 at 1080 W (est.)", "position": "bottom-right of the set, ~0.66-0.73 H"},
+      "basis": "measured (colours f1734) + estimated (sizes)"
+    },
+    {
+      "id": "TXT-EVENT-RATE-RAMP",
+      "name": "Event counter counts singles, then ramps geometrically to the real rate",
+      "time_range": "56.90-57.80",
+      "description": "A counter first ticks one event at a time in sync with visible events (drop hits), then each frame multiplies by ~2.6 until it lands exactly on the spoken rate while a TIME readout reaches 1.000000 s. Makes a per-second rate feel physical.",
+      "sequence": ["f1707-1724: 4,5,6,7,8,9 one per ~2-3 f, each on a visible hit", "f1726: 23", "f1727-1733: 61, 159, 415, 1,083, 2,823, 7,359, 19,182", "f1734: 50,000, TIME 1.000000 s, holds"],
+      "duration_s": 0.9,
+      "easing": "linear singles, then exponential (x2.6/frame), hard stop",
+      "visual_requirements": "LCD or mono counter with a TIME sub-readout",
+      "reproduction": "Remotion: if f < rampStart show hitCount(f); else value = min(target, 9 * 2.6 ** (f - rampStart)); time = f >= end ? 1 : small. Format with toLocaleString().",
+      "measurements": {"position": "bottom-right LCD, ~0.66-0.73 H", "colors": ["#FFEDCE digits"]},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-STEP-REPEAT-EXPOSE",
+      "name": "Step-and-repeat exposure: slide, flash, imprint",
+      "time_range": "45.30-45.73",
+      "description": "Top view of the coated wafer. The field whips one die-width sideways in 2 frames, a lit square with beams from above flashes on the next field, and the circuit pattern imprints there. Repeats every 5 frames, three times.",
+      "sequence": ["f1358-1360: pattern slides left out of frame", "f1361: lit square + beams, full white", "f1362-1364: square dims, pattern visible, slides", "f1366, f1371: next exposures"],
+      "duration_s": 0.43,
+      "easing": "2 f whip, 1 f flash, ~3 f decay",
+      "visual_requirements": "Tileable circuit pattern sprite, amber coating texture, lilac-white light square + beam lines",
+      "reproduction": "Remotion: loop i = floor(f/5); translateX by -i*fieldW with a 2-frame ease; flash opacity 1 -> 0 over 3 f at each i; stamp pattern into the i-th slot.",
+      "measurements": {"position": "full-width stage band", "colors": ["coating amber #C89858 est.", "light #F0E8FF est."]},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-CALENDAR-TEAROFF-TALLY",
+      "name": "Calendar days X'd at speed, months tear off onto a pile, step counter rolls",
+      "time_range": "83.53-86.30",
+      "description": "Long duration compressed into 3 s: a red-header wall calendar gets a red X on each day (~2 per frame), each finished month rotates and falls onto a growing pile of torn pages at the lower left, while a clipboard run card scrolls ticked operations and a STEP LCD rolls into the hundreds.",
+      "sequence": ["f2507: calendar + empty run card blur in", "f2511-2521: July days X'd", "f2522-2525: July tears off, falls tilted onto pile, August revealed", "f2537-2539: August tears off", "STEP 0 -> 52 by f2541, 700 by ~86 s"],
+      "duration_s": 2.8,
+      "easing": "linear tally, ease-in page fall (~3 f)",
+      "visual_requirements": "Month page sprites, red X glyph, cream run card with mono rows and ticks, mustard ground",
+      "reproduction": "Remotion: day index = floor(f*2); X opacity step per day; page tear = rotate(-25deg) + translate with ease-in over 4 f then park in pile; STEP via LcdReadout.",
+      "measurements": {"position": "calendar left ~0.30-0.50 H, run card right", "colors": ["red header #C8202A est.", "cream #F4EEDC est.", "mustard bg #B89838 est."]},
+      "basis": "measured"
+    },
+    {
+      "id": "OBJ-GRIPPER-PICK-PLACE",
+      "name": "Gripper picks a part and the camera whips with it to its socket",
+      "time_range": "100.77-101.90",
+      "description": "A two-eyed gripper on a rod drops into the source grid, lifts one die, the camera trucks sideways with motion blur carrying gripper and die to an empty package socket, the die drops in, then companion parts pop in around it and a sheen finishes the product.",
+      "sequence": ["f3023-3027: gripper descends", "f3028-3030: whip pan right with blur", "f3031-3038: die placed, second die lands", "f3039-3045: memory stacks pop ~1/frame", "f3053-3057: sheen"],
+      "duration_s": 1.13,
+      "easing": "ease-out drop, ease-in-out whip",
+      "visual_requirements": "Top-down renders of wafer, die, package socket and gripper on a riveted white plate",
+      "reproduction": "Remotion: world container translateX over 3 f with blur(8px) during the whip; gripper fixed to screen centre; parts spring({damping: 200}) pops with 1-frame stagger.",
+      "measurements": {"position": "centre of stage band", "colors": ["plate #E8E8EC est.", "gold frame #C8A048 est."]},
+      "basis": "measured"
+    },
+    {
+      "id": "TRN-THEME-FLIP-CHAPTER",
+      "name": "Chapter theme flip (reused, variant)",
+      "time_range": "16.43, 28.50, 59.73, 73.93, 92.37, 103.57",
+      "description": "Odd steps (1 Sand, 3 Carving, 5 Cutting) are light #FAFAFA chapters, the rest dark #101010. Unlike video_024 the stage usually swaps at the same time: the flip rides a zoom-dive/blur dissolve of 4-6 frames and the whole frame including the narrator zone passes through grey. Only the 103.57 flip keeps the stage persistent (pure ground fade, 4 f). Flips lead the chapter word by 0.2-0.45 s.",
+      "sequence": ["f493-499: luma 57 -> 104 -> 147 -> 220"],
+      "duration_s": 0.17,
+      "easing": "linear crossfade with zoom blur",
+      "visual_requirements": "Light and dark versions of caption palette",
+      "reproduction": "Remotion: ground colour interpolate over 4-6 f inside the same <Sequence> as the zoom transition.",
+      "measurements": {"colors": ["dark #101010", "light #FAFAFA"]},
+      "basis": "measured"
+    }
+  ]
+}

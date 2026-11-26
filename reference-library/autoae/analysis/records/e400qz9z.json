@@ -1,0 +1,107 @@
+{
+  "code": "e400qz9z",
+  "title": "Dynamic Text Reveal Animation Brand Logo Showcase",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.83 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing orb drags a small line of text across a dark violet frame, vertical stripe panels with rotated labels slide past, then a top-down sports car drifts with tyre marks under a big condensed brand word",
+    "purpose": "energetic brand/channel intro for an editor or automotive creator",
+    "audience": "social creators, car-content audiences",
+    "genre": ["logo-brand-ident", "kinetic-typography", "social-creator"],
+    "use_case": ["intro", "logo-reveal", "title-card"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; first act centred line with orb; middle act full-height vertical stripes with rotated words; final act big word top-right, car centre-left",
+    "palette_note": "black with a radial violet glow; hot-pink orb; electric violet and near-black stripe panels; final bright violet gradient with darker violet tyre arcs; white type",
+    "lighting": "orb glow, gradient light on final background",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "brand word > car > small text"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans small for the opener; tall condensed bold caps for the brand word + thin sans lowercase for the subword (est.)",
+    "weights_scale": "opener ~2% W; stripe words ~7% W rotated; brand word ~20% W bold condensed, subword ~10% W thin",
+    "placement": "opener mid-frame; brand word upper right with subword stacked above and offset",
+    "line_breaks": "brand word single line, subword above",
+    "kinetic": ["slide-in", "kinetic-stack", "scale-pop"],
+    "readability": "opener low (tiny), brand word high"
+  },
+  "motion": {
+    "summary": "A pink orb travels right, pulling a typed line along behind it like a tow. Then vertical violet and black panels carrying rotated labels sweep sideways in layers, and after a cut a car drifts into frame leaving curved tyre marks while a heavy brand word lands beside a thin subword.",
+    "techniques": ["light-sweep", "parallax-layers", "trail-motion-blur", "scale-burst"],
+    "easing": "ease-out on the car drift and word land; constant-speed panel slides (est.)",
+    "timing": "orb + line 0.2–1.8 s, holds 0.37–1.07 and 1.2–1.7 s (measured); panels sweep 2.2–3.5 s (diff peaks ~2.3 and ~2.8 s); cut 3.6 s (measured); car drift + brand word 3.6–4.3 s; hold 4.67–5.87 s (measured)",
+    "principles": "follow-through: tyre marks remain after the car settles; layered overlap of stripe panels",
+    "relationships": "text trails the orb; stripes move at different speeds per layer"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 2.2, "type": "split-panels", "duration": 1.3, "basis": "estimated", "note": "vertical panels with rotated labels sweep across"},
+      {"t": 3.6, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "slow tease, fast stripe burst, punchy land; likely cut to the audio track"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D, top-down car",
+    "parallax": "stripe layers",
+    "lighting_materials": "glossy car render"
+  },
+  "graphics": ["logo", "geometric-shapes", "3d-object"],
+  "audio": {"present": true, "notes": "not listened; cut on 3.6 s and stripe burst suggest beat sync"},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 1.2, "role": "hook", "what": "orb pulls the teaser line"},
+      {"t": 2.7, "role": "reveal", "what": "stripe burst"},
+      {"t": 4.2, "role": "ending", "what": "car + brand word"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) glow solid with position keyframes and text parented to it, stripe shape layers with offset position keyframes, car PNG on a curved motion path with trail stroke",
+    "remotion_approach": "orb div with box-shadow glow translating; text clip-path tied to orb x; panels as flex columns with per-layer translateX; car Img on path with rotate, SVG arcs for tyre marks",
+    "assets_needed": "top-down vehicle render",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Glowing orb tows the text line",
+      "technique_tags": ["light-sweep", "mask-reveal"],
+      "t_start": 0.2, "t_end": 1.8,
+      "what": "A small glowing orb moves across the frame and the text is revealed just behind it, so the light appears to pull the words into existence.",
+      "why_it_works": "Gives a tiny line a clear leader and a sense of journey; the glow draws the eye along the read direction.",
+      "sequence": ["orb appears at the left", "orb travels right", "text unmasks behind it", "orb pauses at line end, pulsing"],
+      "timing_easing": "~1.5 s, ease-in-out (est.)",
+      "requirements": "short line, glow element",
+      "suitable_for": "teaser lines, intros, journeys",
+      "unsuitable_for": "multi-line copy",
+      "variations": "orb leaves a fading trail; orb becomes the dot of an i",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Layered vertical stripe panels with rotated labels",
+      "technique_tags": ["parallax-layers", "split-panels"],
+      "t_start": 2.2, "t_end": 3.5,
+      "what": "Full-height panels in two alternating colours sweep sideways at different speeds, each carrying a word rotated 90°, forming a fast rhythmic transition.",
+      "why_it_works": "High-energy, typographic transition that can carry three keywords in a second.",
+      "sequence": ["first panel enters", "more panels follow at varied speeds", "rotated labels ride on them", "panels clear to reveal the next scene"],
+      "timing_easing": "~1.3 s, linear with layered offsets (est.)",
+      "requirements": "two colours, 3 short words",
+      "suitable_for": "intros, music-driven edits, chapter changes",
+      "unsuitable_for": "calm pieces",
+      "variations": "horizontal bands for landscape; panels carry footage",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "punchy colour and typographic stripe transition; tiny opener text and a generic car render",
+  "notable": false
+}

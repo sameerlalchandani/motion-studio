@@ -1,0 +1,73 @@
+{
+  "code": "km27szap",
+  "title": "Expanding Search Bar Animation from Icon Reveal",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.73 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a search icon bubble rises, stretches into a search pill, a query types in, the bar 'presses' and drops away",
+    "purpose": "frame a question or keyword as a search query before the main content",
+    "audience": "social creators, tutorial and listicle channels",
+    "genre": ["ui-ux-walkthrough", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card", "section-transition"],
+    "tone": ["minimal-editorial", "calm", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; single pill centred, ~20% W wide; lots of empty space",
+    "palette_note": "lilac-to-pale-pink diagonal gradient with faint swirl texture; translucent white pill; mauve icon; grey placeholder and dark-grey typed text",
+    "lighting": "soft, no shadow",
+    "depth": "flat-2d",
+    "texture": "faint curved streaks in the gradient",
+    "hierarchy": "query text > pill > icon"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral UI sans (SF/Roboto-like, est.)",
+    "weights_scale": "regular ~2% W (small)",
+    "placement": "left-aligned inside the pill after the icon",
+    "line_breaks": "one line",
+    "kinetic": ["word-by-word", "typewriter"],
+    "readability": "medium; text is small, holds ~2.5 s"
+  },
+  "motion": {
+    "summary": "A round icon bubble floats up from below and stops at centre, then stretches sideways into a search pill. The query appears word by word, the bar does a small scale pulse like a tap, then sinks and fades out.",
+    "techniques": ["ease-out-entrance", "shape-morph", "scale-burst"],
+    "easing": "ease-out on rise; stretch ease-in-out; exit ease-in (est.)",
+    "timing": "icon rise 0.3–1.0 s; stretch to pill 1.2–1.8 s; words 2.0–2.7 s; hold 1.83–4.57 s (measured); tap pulse ~4.6–5.1 s; drop + fade 5.2–5.6 s; empty hold 5.5–7.77 s (measured)",
+    "principles": "anticipation: the pulse before exit reads as a 'press enter' beat",
+    "relationships": "icon stays pinned to the pill's left edge as the pill grows rightward"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 5.2, "type": "dissolve-crossfade", "duration": 0.4, "basis": "estimated", "note": "bar drifts down and fades, leaving the gradient for the next scene"}], "rhythm": "four small beats (rise, stretch, type, press) then clean exit"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["search-bar", "icons", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup"], "beats": [{"t": 1.0, "role": "hook", "what": "search icon arrives"}, {"t": 2.3, "role": "setup", "what": "query typed"}, {"t": 4.7, "role": "emphasis", "what": "press pulse"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rectangle shape with animated size, text animator by word, scale keyframes for pulse",
+    "remotion_approach": "div with borderRadius 999 whose width interpolates from height to full; icon absolutely left; words revealed by index vs frame; spring scale 1→1.08→1 for the press",
+    "assets_needed": "search icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Icon bubble stretches into a search pill, then 'presses'",
+      "technique_tags": ["shape-morph", "ease-out-entrance", "scale-burst"],
+      "t_start": 0.3, "t_end": 5.6,
+      "what": "A circular icon rises into place and its container stretches horizontally into a pill; the query writes in, the pill does a short scale pulse and then sinks away.",
+      "why_it_works": "Every viewer knows the search gesture, so a hook framed as a query instantly reads as 'the thing people are asking'.",
+      "sequence": ["round icon floats up to centre", "container widens to pill, icon stays left", "query writes in word by word", "pill pulses ~8% as if tapped", "pill drops and fades"],
+      "timing_easing": "rise 0.7 s, stretch 0.6 s, type ~0.7 s, pulse 0.4 s, exit 0.4 s (est.)",
+      "requirements": "short query copy",
+      "suitable_for": "hook questions, topic intros, 'how to' listicles",
+      "unsuitable_for": "long sentences; brand-heavy openers",
+      "variations": "autocomplete suggestions drop below; results cards follow the press",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy and on-trend pastel UI, but tiny type and a long empty tail; nothing beyond the basic gesture",
+  "notable": false
+}

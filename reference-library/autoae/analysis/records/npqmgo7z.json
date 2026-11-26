@@ -1,0 +1,103 @@
+{
+  "code": "npqmgo7z",
+  "title": "Two Logos Sliding in Sync",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.43 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two circular logo/footage slots that rise in, drift together across frame and drop out",
+    "purpose": "short paired-logo sting, e.g. partner or collab mark",
+    "audience": "social and promo viewers",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two equal circles side by side, about 12% W each, travelling as a pair across the upper-middle",
+    "palette_note": "flat charcoal ground (#1F1F1F, 92%); the only colour is the green/white placeholder stripe inside the circles",
+    "lighting": "none, flat",
+    "depth": "flat-2d",
+    "texture": "very faint wavy tonal ripples in the ground",
+    "hierarchy": "the pair of circles only"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none (placeholder text is inside the image slot)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Two circles pop up from below the frame one after the other and then glide across the frame on a gentle wave, staying in lockstep with a slight vertical offset. They sink back below the bottom edge and the frame sits empty.",
+    "techniques": ["stagger-cascade", "follow-through-overlap", "ease-out-entrance"],
+    "easing": "soft ease in/out on the drift; entrance has slight motion blur (est.)",
+    "timing": "entrance 0.3–1.2 s; slow drift 1.2–2.9 s; exit down 2.9–3.3 s; empty hold 3.3–4.47 s (holds measured, phases estimated from strip)",
+    "principles": "overlap: the second circle trails the first by a few frames, so the pair reads as linked but alive",
+    "relationships": "shared vector, small phase lag between the two circles; vertical offsets alternate like a seesaw"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "fast in, calm glide, fast out, dead air at the end"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [
+      {"t": 0.6, "role": "reveal", "what": "first circle pops in, second follows"},
+      {"t": 2.9, "role": "ending", "what": "pair drops off the bottom"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two precomps with position keyframes, second offset by a few frames; motion strip shows alternating-frame spikes suggesting animation on twos",
+    "remotion_approach": "two circles sharing one interpolated path, second delayed via frame offset; optionally quantise frame to even numbers for an on-twos feel",
+    "assets_needed": "two square logo images masked to circles",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Paired marks travel on one path with a phase lag",
+      "technique_tags": ["stagger-cascade", "follow-through-overlap"],
+      "t_start": 0.3, "t_end": 3.3,
+      "what": "Two circular marks share a single motion path but the second runs a few frames behind, so their vertical positions seesaw as they glide. They enter and exit through the same edge.",
+      "why_it_works": "A shared path says 'these belong together'; the small lag keeps it from feeling mechanical.",
+      "sequence": ["circle A rises from below", "circle B follows a few frames later", "both glide sideways on a gentle wave", "both sink out through the bottom edge"],
+      "timing_easing": "~3 s total; entry and exit ~0.4 s each, ease-out/ease-in (est.)",
+      "requirements": "two marks of equal size",
+      "suitable_for": "collab or partner stings, A+B pairings",
+      "unsuitable_for": "more than three marks, text-heavy reveals",
+      "variations": "three marks in a chain; marks swap places mid-glide",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Stepped on-twos motion for a hand-made feel",
+      "technique_tags": ["other:on-twos-stepping"],
+      "t_start": 0.3, "t_end": 3.3,
+      "what": "The motion strip shows frame-diff spikes on alternating frames, so moving elements update every second frame.",
+      "why_it_works": "Halving the update rate gives a playful, cel-animated texture to an otherwise plain slide.",
+      "sequence": ["hold frame", "update position", "repeat at 15 fps on a 30 fps timeline"],
+      "timing_easing": "15 updates/s inferred from alternating diff spikes (measured from strip pattern)",
+      "requirements": "none",
+      "suitable_for": "playful, sticker-like or hand-drawn styles",
+      "unsuitable_for": "premium, smooth product motion",
+      "variations": "on-threes for a choppier stop-motion look",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and tidy, but it's one move with a long empty tail and no typographic payoff",
+  "notable": false
+}

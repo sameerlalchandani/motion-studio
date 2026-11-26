@@ -1,0 +1,106 @@
+{
+  "code": "ugz6dep9",
+  "title": "SaaS UI Animation Cursor Interaction & Text Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an outline cursor types a wordmark, the letters scatter, a 'find template' pill glows with moving colour, a sparkle bursts and a tagline appears",
+    "purpose": "short AI agent brand teaser driven by a cursor",
+    "audience": "AI and creative-tool audiences",
+    "genre": ["saas-software-demo", "logo-brand-ident", "tech-ai-explainer"],
+    "use_case": ["logo-reveal", "intro", "feature-showcase"],
+    "tone": ["techy-futuristic", "minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; everything centred on black; small elements in big negative space",
+    "palette_note": "pure black; white type and outline cursor; cursor recolours blue/orange; black pill with a drifting orange-lime-magenta glow; white sparkle",
+    "lighting": "coloured glow behind the pill only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "pill label > wordmark > tagline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "wordmark ~5% H regular, then shrinks; pill label ~3% H; tagline ~2% H",
+    "placement": "centred",
+    "line_breaks": "single lines",
+    "kinetic": ["typewriter", "scramble-decode", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "An outline arrow cursor moves beside the wordmark as it types with each new letter blurring in, then the wordmark shrinks and its letters scatter apart while the cursor flicks between colours. A pill types its label over a glow that drifts from orange to lime to magenta, a sparkle outline drifts in and suddenly balloons to fill the frame, and the tagline fades up from grey.",
+    "techniques": ["cursor-click-sim", "glow-pulse", "scale-burst", "stagger-cascade"],
+    "easing": "gentle ease-out on type, explosive ease-in on the sparkle (est.)",
+    "timing": "wordmark types 0.1–1.0 s; hold 1.0–1.6 s (measured); shrink and scatter 1.4–2.0 s; pill types 2.2–3.2 s with glow colour drift to ~3.6 s; sparkle drifts 4.1–4.7 s; burst 4.8–5.2 s (flow peak ~5.0 s); tagline 5.4–6.0 s; hold 5.43–7.0 s (measured)",
+    "principles": "anticipation: the sparkle drifts small before exploding",
+    "relationships": "cursor accompanies each text event"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.8, "type": "shape-wipe", "duration": 0.4, "basis": "estimated", "note": "sparkle scales up to cover the frame"}
+    ],
+    "rhythm": "slow and spacious with one sudden burst"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["other:cursor", "search-bar", "gradient-blob", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "reveal", "what": "wordmark typed"},
+      {"t": 3.2, "role": "explanation", "what": "pill shows the core action"},
+      {"t": 6.0, "role": "payoff", "what": "tagline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animators with blur per character, scatter via position randomness, fractal-noise colour glow behind pill, star shape scale",
+    "remotion_approach": "per-char blur-in; scatter by random offsets interpolated; glow as blurred radial gradients with hue animated; star SVG scale with steep ease-in",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Pill with a drifting multicolour glow",
+      "technique_tags": ["glow-pulse"],
+      "t_start": 2.2, "t_end": 3.6,
+      "what": "A black rounded pill types a short action label while a soft blurred glow behind it slides and shifts hue (orange to lime to magenta).",
+      "why_it_works": "The moving glow suggests AI 'thinking' or energy without any spinner, and colour change keeps a still element alive.",
+      "sequence": ["pill appears", "glow fades up in one hue", "label types", "glow drifts and changes hue", "glow fades"],
+      "timing_easing": "~1.4 s (est.)",
+      "requirements": "blurred gradient blobs",
+      "suitable_for": "AI actions, CTAs, prompt states",
+      "unsuitable_for": "light themes without contrast",
+      "variations": "glow follows the cursor",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Tiny sparkle balloons to fill the frame",
+      "technique_tags": ["scale-burst", "shape-wipe"],
+      "t_start": 4.1, "t_end": 5.2,
+      "what": "A small outline sparkle drifts in, fills white, then scales up violently until it covers the screen, clearing to the next line.",
+      "why_it_works": "A slow, small setup and a sudden huge scale gives a surprising beat from almost nothing.",
+      "sequence": ["outline sparkle drifts", "fills solid", "scales up fast", "covers frame", "reveal next scene"],
+      "timing_easing": "drift ~0.6 s, burst ~0.3 s steep ease-in (est.)",
+      "requirements": "a simple shape",
+      "suitable_for": "AI 'magic' moments, scene changes",
+      "unsuitable_for": "calm corporate pieces",
+      "variations": "burst into the brand colour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful black space and a lively glow pill; the scatter step is messy and the whole thing is sparse",
+  "notable": false
+}

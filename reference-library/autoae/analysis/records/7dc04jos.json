@@ -1,0 +1,109 @@
+{
+  "code": "7dc04jos",
+  "title": "Elon Musk An Animated Explainer with Company & Stats Infographics",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–15.97 s) + motion strip + 1 strip 4.2–7.6 s @6fps (21 frames)",
+  "content": {
+    "subject": "public figure intro, his companies placed on an arc dial one by one, a filling stat bar, closing line",
+    "purpose": "short biography explainer: who, what they run, one stat, takeaway",
+    "audience": "social explainer viewers, business/tech curious",
+    "genre": ["educational-explainer", "business-finance", "data-viz-infographic"],
+    "use_case": ["intro", "list-reveal", "stat-highlight"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; name title upper third, cut-out figure standing in a desaturated city below; later a semicircle arc in the middle with labels around it and a logo coin at its centre",
+    "palette_note": "cool light grey ground, charcoal type, greyscale photo; second half flips to charcoal ground with one green accent word",
+    "lighting": "flat; long soft cast shadow behind the figure",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "name > subtitle > figure; then logo coin > arc labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans (Rubik-like), bold title + light subtitle (est.)",
+    "weights_scale": "title ~11% W bold; subtitle ~5% W light; arc labels ~3% W regular",
+    "placement": "centred; labels sit just outside the arc",
+    "line_breaks": "2-line title block; single-word labels",
+    "kinetic": ["word-by-word", "blur-in", "typewriter"],
+    "readability": "high; title holds ~3 s, labels persist and accumulate"
+  },
+  "motion": {
+    "summary": "The name fades in word by word with a greyed-to-dark tint change, then the subtitle; a cut-out figure rises in front of a fading city skyline. A semicircular arc then collects company names around its rim while the centre coin flips to each new logo.",
+    "techniques": ["ease-out-entrance", "card-flip", "stagger-cascade", "path-draw-stroke"],
+    "easing": "soft ease-out on title and figure; coin flips are quick squash-in-X (measured ~0.17 s per flip)",
+    "timing": "name 0.13–1.03 s; figure rises 1.0–2.1 s (flow peak ~1.5 s); arc scene from ~4.5 s; label + coin flip at ~5.5–5.7, ~6.5–7.0, ~7.2–7.4 s (measured from strip); stat bar 9.3–12.8 s; end line ~14.2 s",
+    "principles": "overlap: each new label fades in just before the coin flips to match it; staging: one new item per beat",
+    "relationships": "labels march clockwise around the arc like a gauge needle, so the list reads as growth"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 4.45, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "figure scene to arc scene (flow spike, not flagged as shot)"},
+      {"t": 9.3, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "light to charcoal"}
+    ],
+    "rhythm": "measured, explainer-paced; one item per ~0.8 s on the arc; long holds"
+  },
+  "camera_3d": {
+    "moves": ["static", "push-in"],
+    "perspective": "flat 2D",
+    "parallax": "slight between figure and city (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "logo", "progress-ring", "bar-chart", "arrows-callouts"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["hook", "setup", "explanation", "proof", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "name and 'not just a' subtitle"},
+      {"t": 1.5, "role": "setup", "what": "figure in front of city"},
+      {"t": 4.5, "role": "explanation", "what": "companies collected on an arc"},
+      {"t": 12.6, "role": "proof", "what": "stat bar with percentage"},
+      {"t": 14.2, "role": "ending", "what": "'still growing' line with accent word"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path arc, text layers placed along the arc with opacity keys, coin precomp with scale-X flip at each switch",
+    "remotion_approach": "SVG arc; labels positioned by polar coords per index; coin = div with rotateY 0→90→0 swapping the inner logo at 90°; bar height via interpolate",
+    "assets_needed": "cut-out portrait, 4 logos, skyline image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Arc gauge that collects list items around a flipping centre coin",
+      "technique_tags": ["card-flip", "stagger-cascade"],
+      "t_start": 4.5, "t_end": 7.6,
+      "what": "A semicircular arc sits around a white coin. Each step adds a label at the next position clockwise on the rim and the coin flips edge-on to show that item's icon.",
+      "why_it_works": "The accumulating labels show progress like a dial filling, and the coin flip ties each name to its icon without moving the layout.",
+      "sequence": ["arc draws with first label at the left base", "next label fades in at the next angle", "coin squashes to edge in X, swaps icon, expands", "repeat to the right base"],
+      "timing_easing": "~0.8–1.0 s per item; flip ~0.17 s ease-in-out (measured)",
+      "requirements": "3–5 short labels with matching icons",
+      "suitable_for": "portfolios, product lines, milestones, skill lists",
+      "unsuitable_for": "more than ~6 items, long labels",
+      "variations": "full circle for a cycle; arc fills with colour as items add; numbers instead of icons",
+      "basis": "measured"
+    },
+    {
+      "family": "COMP",
+      "name": "Name title over a rising cut-out in a faded context scene",
+      "technique_tags": ["word-by-word", "ease-out-entrance"],
+      "t_start": 0.13, "t_end": 2.1,
+      "what": "A two-weight name title builds word by word, then a greyscale cut-out rises into the lower frame in front of a desaturated, bottom-faded backdrop that names the context.",
+      "why_it_works": "Identity first, then the face, then where they belong; the fade keeps the figure dominant.",
+      "sequence": ["first name fades in", "surname fades from light grey to charcoal", "subtitle types", "figure rises with backdrop fading up behind"],
+      "timing_easing": "~2 s total, ease-out (est.)",
+      "requirements": "cut-out photo, one context image",
+      "suitable_for": "biographies, speaker intros, case studies",
+      "unsuitable_for": "abstract topics with no person",
+      "variations": "backdrop is a product, a map or a logo wall",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, restrained editorial look and a smart arc-gauge list; photo comp is stock and the dark stat half feels thin",
+  "notable": false
+}

@@ -1,0 +1,163 @@
+{
+  "code": "glbmr217",
+  "title": "Retro Text Distortion Reveal 3-Line Spotlight Animation",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip + 1 strip 2.4–3.4 s @15fps (16 frames)",
+  "content": {
+    "subject": "a black CRT-shaped screen slides in; three lines of heavy type pop on with barrel distortion, the last in yellow, then every letter spirals apart and dims to dust",
+    "purpose": "punchy three-line statement for hooks or quotes with a retro TV feel",
+    "audience": "social creators",
+    "genre": [
+      "kinetic-typography",
+      "social-creator"
+    ],
+    "use_case": [
+      "hook-opener",
+      "title-card"
+    ],
+    "tone": [
+      "retro-nostalgic",
+      "bold-loud"
+    ]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; rounded-square screen ~65% W centred upper-middle; three centred lines fill it",
+    "palette_note": "flat mid-grey gradient ground; pure black screen; white display type with a yellow final line",
+    "lighting": "none; barrel warp implies CRT glass",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "yellow last line > white lines > screen"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded display sans, caps (est.)",
+    "weights_scale": "lines grow down the stack: ~8% W, ~9% W, yellow ~14% W",
+    "placement": "centred, warped to the screen's bulge",
+    "line_breaks": "3 lines, building to the key word",
+    "kinetic": [
+      "word-by-word",
+      "scale-pop",
+      "kinetic-stack"
+    ],
+    "readability": "high during the ~0.6 s full hold"
+  },
+  "motion": {
+    "summary": "The screen whips in from the right and squashes into place, then words pop on line by line with bounce, each line wobbling into alignment. After a brief hold the letters peel off line by line, spinning out into a loose spiral inside the screen, then shrink and fade to specks, leaving the empty screen.",
+    "techniques": [
+      "scale-burst",
+      "elastic-bounce",
+      "particle-burst",
+      "stagger-cascade"
+    ],
+    "easing": "elastic on screen entry and word pops; letters scatter with ease-out rotation then linear fade (est.)",
+    "timing": "screen enters 0.1–0.7 s; line 1 0.6–1.0 s; line 2 1.3–1.7 s; line 3 2.0–2.2 s; full hold ~2.2–2.6 s; line 1 breaks 2.67 s, line 2 ~2.80 s, line 3 ~2.93 s (measured ~4-frame stagger); letters dim 3.0–4.2 s; empty screen hold 4.17–5.0 s (strip measured for break-up, rest est.)",
+    "principles": "stagger on both entrance and exit; overshoot on every pop",
+    "relationships": "exit runs top-to-bottom in the same order as the entrance"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three punchy beats, a blink of a hold, quick disintegration"
+  },
+  "camera_3d": {
+    "moves": [
+      "static"
+    ],
+    "perspective": "flat 2D with barrel distortion",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "geometric-shapes"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "hook",
+      "emphasis",
+      "ending"
+    ],
+    "beats": [
+      {
+        "t": 0.6,
+        "role": "hook",
+        "what": "first line pops"
+      },
+      {
+        "t": 2.0,
+        "role": "emphasis",
+        "what": "yellow key word lands"
+      },
+      {
+        "t": 2.7,
+        "role": "ending",
+        "what": "letters spiral apart"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animators with position/scale/rotation randomisers per character for the break-up; Bulge or Optics Compensation on the precomp; rounded rect screen",
+    "remotion_approach": "per-character spans; exit = per-char rotate + translate along a spiral (angle from index) with stagger by line, opacity and scale to 0; barrel warp via SVG feDisplacementMap or a WebGL shader on the screen layer",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Line-staggered spiral disintegration exit",
+      "technique_tags": [
+        "particle-burst",
+        "letter-stagger"
+      ],
+      "t_start": 2.67,
+      "t_end": 4.2,
+      "what": "After the statement holds, each line in turn breaks into separate letters that spin outward into a loose swirl and dim away, top line first.",
+      "why_it_works": "Exiting in reading order replays the message one last time; the swirl gives energy without a hard cut.",
+      "sequence": [
+        "full statement holds",
+        "line 1 letters peel off and rotate",
+        "line 2 follows ~4 frames later",
+        "line 3 follows",
+        "all letters drift in a spiral and fade to specks"
+      ],
+      "timing_easing": "~0.13 s stagger per line (measured), ~1.3 s fade, ease-out spin (mixed)",
+      "requirements": "short multi-line statement",
+      "suitable_for": "hooks, quotes, transitions between statements",
+      "unsuitable_for": "text that must stay legible to the end",
+      "variations": "letters reassemble into the next line; spiral pulls into a drain at centre",
+      "basis": "mixed"
+    },
+    {
+      "family": "TXT",
+      "name": "Escalating stack inside a bulging CRT frame",
+      "technique_tags": [
+        "kinetic-stack",
+        "scale-pop"
+      ],
+      "t_start": 0.1,
+      "t_end": 2.2,
+      "what": "A black rounded-square 'screen' whips in, and three lines pop on with barrel distortion, each larger than the last, ending on a coloured key word.",
+      "why_it_works": "The distortion sells a retro TV object with one effect; the growing size puts weight on the final word.",
+      "sequence": [
+        "screen slides in and squashes",
+        "line 1 pops",
+        "line 2 pops",
+        "key word pops in accent colour"
+      ],
+      "timing_easing": "~0.7 s between lines, elastic (est.)",
+      "requirements": "3 short lines, one accent colour",
+      "suitable_for": "hooks, punchlines, retro-themed content",
+      "unsuitable_for": "long sentences",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "punchy and readable with a fun exit; flat grey ground and generic screen shape keep it from feeling premium",
+  "notable": false
+}

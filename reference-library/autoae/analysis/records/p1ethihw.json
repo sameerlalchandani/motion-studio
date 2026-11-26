@@ -1,0 +1,86 @@
+{
+  "code": "p1ethihw",
+  "title": "4 Text Cinematic Film Opener",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three stacked italic lines over a framed dark media card with invert flashes and an ink ribbon swoosh, then a cut to a silhouette figure with open arms on a white plinth under a large title",
+    "purpose": "fast cinematic opener for a story, talk or motivational piece",
+    "audience": "creators, motivational and storytelling viewers",
+    "genre": ["cinematic-narrative", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card", "intro"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; part 1: tilted media card centred within corner brackets, lines stacked left-shifting; part 2: plinth centred bottom, figure on top, title across the top third",
+    "palette_note": "warm light-grey ground inverting to charcoal; black ink ribbon; cream plinth and figure on near-black smoky ground; white light type",
+    "lighting": "soft top-light on plinth; smoky vignette",
+    "depth": "layered-2.5d",
+    "texture": "film-edge markings on both sides, faint smoke",
+    "hierarchy": "title > figure on plinth > film markings"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans light/regular italic (Poppins-like) (est.)",
+    "weights_scale": "part 1 lines ~6% W in mixed weights; final title light ~10% W",
+    "placement": "part 1 stacked over card; final centred top third",
+    "line_breaks": "3 lines then 1 line",
+    "kinetic": ["word-by-word", "blur-in", "other:baseline-settle"],
+    "readability": "part 1 low (fast, overlapped by ribbon); final high"
+  },
+  "motion": {
+    "summary": "Words settle onto a framed card while the image flashes into a colour-inverted frame and a thick black ribbon swoops across the stack. A cut lands on a figure atop a plinth; the camera pulls back and the closing title builds word by word above.",
+    "techniques": ["ribbon-flow", "other:invert-flash", "ease-out-entrance"],
+    "easing": "ribbon fast ease-in-out sweep; pull-out ease-out (est.)",
+    "timing": "line 1 0.1–0.5 s; invert flash ~0.75–0.85 s (flow spike, measured); ribbon 0.8–1.4 s; cut ~1.5 s (measured shot boundary); pull-out 1.57–2.0 s; title 2.0–2.8 s; hold to 4.0 s",
+    "principles": "overlap: lines keep arriving under the ribbon",
+    "relationships": "ribbon wipes across the text stack as a graphic punctuation before the cut"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.78, "type": "flash-white", "duration": 0.07, "basis": "measured", "note": "single-frame colour inversion"},
+      {"t": 1.5, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "dense 1.5 s burst, then a calm held hero frame"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "2.5D plinth with perspective", "parallax": "none", "lighting_materials": "matte plinth"},
+  "graphics": ["video-footage-frames", "illustration-character", "other:film-edge-markings"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.3, "role": "hook", "what": "three-line stack with ribbon"},
+      {"t": 2.73, "role": "reveal", "what": "title over figure on plinth"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) invert effect on single frames, shape ribbon with trim paths, plinth 3D render, text animators",
+    "remotion_approach": "filter: invert(1) on a 2-frame window; SVG thick bezier path with dashoffset for the ribbon; Img plinth with scale interpolate",
+    "assets_needed": "plinth/figure render, film-edge overlay",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Invert flash plus ink-ribbon swipe as punctuation",
+      "technique_tags": ["other:invert-flash", "ribbon-flow"],
+      "t_start": 0.75, "t_end": 1.4,
+      "what": "Mid-build, the frame inverts for a frame or two and a thick black ribbon swoops diagonally across the text before the cut.",
+      "why_it_works": "Two cheap but strong graphic hits give energy to a static stack and mark the transition.",
+      "sequence": ["text stack building", "1–2 frame invert", "ribbon draws across", "cut to next scene"],
+      "timing_easing": "invert ~2 frames (measured); ribbon ~0.5 s (est.)",
+      "requirements": "none",
+      "suitable_for": "openers, beat-synced hits",
+      "unsuitable_for": "calm or accessibility-sensitive pieces (flashes)",
+      "variations": "coloured ribbon; ribbon becomes a wipe to the next scene",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong hero frame (plinth + figure) and confident contrast; opening stack is cluttered and hard to read",
+  "notable": false
+}

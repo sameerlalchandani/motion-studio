@@ -1,0 +1,89 @@
+{
+  "code": "61oxwws0",
+  "title": "Drop Comparison Animation 2-Option Visual with Glowing Impact",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two labelled orbs, one grey and one magenta; a falling drop bounces off the grey one, a second drop lands on the magenta one and sets off a ring pulse",
+    "purpose": "two-option comparison that shows one choice 'absorbing' the input and the other rejecting it",
+    "audience": "explainer and social viewers",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["comparison"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; two orbs side by side at upper-middle with labels beneath; small mark centred below",
+    "palette_note": "charcoal ground with soft concentric halos around each orb; grey orb + white label vs magenta orb + magenta label; white drop",
+    "lighting": "orbs carry a subtle top highlight; faint halo discs behind each",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "magenta option > grey option > mark"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans, caps (est.)",
+    "weights_scale": "two short labels ~2.5% W",
+    "placement": "centred under each orb",
+    "line_breaks": "one word each",
+    "kinetic": ["static"],
+    "readability": "high; labels static the whole clip"
+  },
+  "motion": {
+    "summary": "A white drop falls onto the grey orb and ricochets off-screen to the upper left, leaving it unchanged. A second drop then falls onto the magenta orb, is absorbed, and two thin rings pulse outward from it.",
+    "techniques": ["physics-drop", "glow-pulse", "trail-motion-blur"],
+    "easing": "gravity ease-in on the fall with motion-blur stretch; ricochet ease-out; ring pulse ease-out with fade (est.)",
+    "timing": "first drop 0.9–1.8 s (flow peak ~1.0 s, ricochet to 1.6 s); hold 1.83–3.47 s; second drop 3.5–3.9 s, ring pulse ~3.9–4.3 s; hold 3.9–6.0 s (holds measured, rest est.)",
+    "principles": "squash/stretch suggested by the elongated drop; contrast between the two outcomes is the whole story",
+    "relationships": "identical inputs, opposite reactions"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "two short events separated by a long pause, mostly still"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "two options shown"},
+      {"t": 1.0, "role": "comparison", "what": "drop bounces off option one"},
+      {"t": 3.9, "role": "payoff", "what": "drop absorbed by option two with ring pulse"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) small shape layer with position keyframes and directional blur; ring stroke scale + opacity on impact",
+    "remotion_approach": "drop as a div with translateY via Easing.in(quad), scaleY stretch near impact; ricochet arc via interpolate on x/y; rings as bordered circles scaling 1→1.6 with opacity fade",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Same input, opposite reaction (bounce-off vs absorb)",
+      "technique_tags": ["physics-drop", "glow-pulse"],
+      "t_start": 0.9, "t_end": 4.3,
+      "what": "An identical object is dropped on each of two options in turn. One rejects it with a ricochet; the other absorbs it and emits a pulse.",
+      "why_it_works": "Running the same test on both sides makes the comparison fair and lets the reaction alone show which one 'works'.",
+      "sequence": ["drop falls on option A", "ricochets off-frame, A unchanged", "pause", "drop falls on option B", "absorbed, rings pulse out"],
+      "timing_easing": "falls ~0.3–0.4 s ease-in; ricochet ~0.5 s; ring pulse ~0.4 s ease-out (est.)",
+      "requirements": "two simple targets, one small projectile",
+      "suitable_for": "A vs B, right vs wrong approach, compatibility",
+      "unsuitable_for": "nuanced comparisons with more than two outcomes",
+      "variations": "projectile is a coin, a message, a click; B grows or fills instead of pulsing",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear concept with minimal means; events are tiny in frame, long dead holds, and the payoff pulse is too faint to land",
+  "notable": false
+}

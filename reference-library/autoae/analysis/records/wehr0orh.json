@@ -1,0 +1,73 @@
+{
+  "code": "wehr0orh",
+  "title": "Timeline Animation Compare 3 Products Styles with 3 Footage Slots",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a thick yellow line draws a stepped timeline; at each step a B&W cut-out (building) appears with a small label, alternating above and below the line",
+    "purpose": "compare three styles or eras along a simple timeline",
+    "audience": "history, architecture and product-evolution explainers",
+    "genre": ["maps-timelines-geo", "educational-explainer", "history-documentary"],
+    "use_case": ["timeline", "comparison", "process-steps"],
+    "tone": ["minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one horizontal baseline at mid-height with vertical ticks alternating up and down; each tick has a cut-out leaning on it and a label at its top/bottom end",
+    "palette_note": "flat charcoal ground; saturated golden-yellow line; B&W cut-outs; small white labels",
+    "lighting": "none (flat)",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "yellow line > cut-outs > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans (est.)",
+    "weights_scale": "labels ~1.5% W (small)",
+    "placement": "at the free end of each tick",
+    "line_breaks": "one short line each",
+    "kinetic": ["typewriter"],
+    "readability": "low; labels tiny"
+  },
+  "motion": {
+    "summary": "A yellow line grows from the left edge, turns up into a tick, and a cut-out rises beside it with its label typing on. The line continues, turns down for item two, then up for item three, while the view slides left to keep the drawing head in frame.",
+    "techniques": ["path-draw-stroke", "mask-reveal", "ease-out-entrance"],
+    "easing": "line grows with ease-in-out per segment; cut-outs rise with ease-out (est.)",
+    "timing": "line from 0.5 s; tick 1 ~1.8 s; cut-out 1 + label 1.8–2.4 s; item 2 tick 4.2 s, cut-out 4.5–4.9 s, label ~5.4 s; item 3 6.0–6.9 s; still by ~7.3 s (holds 0.5–1.63, 2.37–2.87, 2.97–3.83 s measured; late flow spikes are encoding noise on a flat frame)",
+    "principles": "anticipation: the line pauses at each corner before turning",
+    "relationships": "cut-outs are revealed by a mask on the tick side, as if they grow out of the line"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow and even: one item every ~2 s"},
+  "camera_3d": {"moves": ["pan"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["timeline", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "comparison"], "beats": [{"t": 2.4, "role": "setup", "what": "first item"}, {"t": 5.4, "role": "comparison", "what": "second item below"}, {"t": 6.9, "role": "comparison", "what": "third item"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) single stroked path with Trim Paths end animated; cut-outs revealed with masks keyed to the path progress; 2D pan via null",
+    "remotion_approach": "SVG polyline with dashoffset driven by a timeline of segment lengths; each item reveals when progress passes its corner index; outer group translateX follows the draw head",
+    "assets_needed": "3 transparent cut-outs",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Stepped line timeline with items alternating above/below",
+      "technique_tags": ["path-draw-stroke", "mask-reveal"],
+      "t_start": 0.5, "t_end": 7.3,
+      "what": "One thick line draws continuously along a baseline, turning up or down into a short tick at each milestone; an item and label are revealed on that tick before the line moves on.",
+      "why_it_works": "A single moving line gives the timeline momentum and a clear reading order, and alternating sides prevents crowding.",
+      "sequence": ["line enters from left", "turn up into tick 1, item rises, label types", "continue along baseline", "turn down into tick 2, item reveals", "turn up into tick 3", "view pans to keep the head in frame"],
+      "timing_easing": "~2 s per item, ease-in-out segments (est.)",
+      "requirements": "3–6 cut-outs or icons, short labels",
+      "suitable_for": "history of a product, style evolution, roadmaps",
+      "unsuitable_for": "dense data; long labels",
+      "variations": "years as large numbers on the baseline; footage boxes instead of cut-outs",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear single-line idea with good accent colour; tiny labels and sparse empty frame make it feel unfinished",
+  "notable": false
+}

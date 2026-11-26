@@ -1,0 +1,92 @@
+{
+  "code": "nez6s2ag",
+  "title": "Animated Character with Orange Arrow and Logo Highlight",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.57 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a presenter at the edge; a wavy orange arrow draws from them to a logo label, then the camera follows a chain of arrows to two more headlines",
+    "purpose": "walk the viewer through three points by following arrows",
+    "audience": "creators, explainers",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["energetic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter cropped at right edge; logo-label pill at left; later headlines centred, each reached by an arrow entering from the previous direction",
+    "palette_note": "near-black vignette; glowing orange arrows and headlines; red label box with white text",
+    "lighting": "orange glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "current headline > arrow > presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy caps for headlines; bold sans in the label (est.)",
+    "weights_scale": "headlines ~8% H; label ~3% H",
+    "placement": "label left; headlines centred",
+    "line_breaks": "one line each",
+    "kinetic": ["slide-in", "blur-in", "highlight-box"],
+    "readability": "high; each holds ~1 s"
+  },
+  "motion": {
+    "summary": "A logo-and-label pill whips in from the left with blur, then a wavy arrow draws from the presenter to it. The camera drifts left past the label, a new arrow curls upward and the frame cuts up to the second headline; the camera then slides to the right as a third arrow points to the last headline.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "glow-pulse"],
+    "easing": "quick ease-out on text; ease-in-out camera moves (est.)",
+    "timing": "label in ~0.7–0.9 s (flow spike ~0.7 s); arrow 1 draws 1.1–1.6 s; camera drift 1.6–2.7 s; arrow 2 + move up 2.7–3.1 s (flow peak ~3.0 s); headline 2 holds ~3.0–3.5 s; move to headline 3 3.6–4.0 s; arrow 3 4.0–4.3 s; hold to 4.6 s (estimated)",
+    "principles": "lead/follow: each arrow leads the camera to the next point",
+    "relationships": "the arrow's exit direction dictates the camera's next move (left, up, right)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.9, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "camera moves up along the arrow"},
+      {"t": 3.7, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "camera moves right to headline 3"}
+    ],
+    "rhythm": "three beats of roughly 1–1.5 s, each started by an arrow"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pan", "tilt"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["arrows-callouts", "logo", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "emphasis"],
+    "beats": [
+      {"t": 1.5, "role": "setup", "what": "presenter linked to logo label"},
+      {"t": 3.1, "role": "explanation", "what": "second headline"},
+      {"t": 4.2, "role": "emphasis", "what": "third headline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one large canvas with arrows and text; camera null moves between points; trim-path strokes with glow",
+    "remotion_approach": "large world div; per-beat camera transform interpolate; SVG wavy paths revealed by dashoffset before each camera move",
+    "assets_needed": "presenter cut-out, logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Arrow chain: each arrow leads the camera to the next point",
+      "technique_tags": ["path-draw-stroke", "follow"],
+      "t_start": 1.1, "t_end": 4.3,
+      "what": "On a large canvas, each point is reached by a hand-drawn arrow; as the arrow draws toward the frame edge, the camera follows it to discover the next headline, changing direction each time.",
+      "why_it_works": "The arrow is both a pointer and a camera motivation, so moves feel purposeful and the sequence reads as a path of thought.",
+      "sequence": ["point A visible", "arrow draws out of frame", "camera follows in that direction", "point B lands at the arrow tip", "repeat in a new direction"],
+      "timing_easing": "~1–1.5 s per point; camera moves ~0.3–0.5 s ease-in-out (est.)",
+      "requirements": "3–5 short points on a shared canvas",
+      "suitable_for": "lists, reasoning chains, process explainers",
+      "unsuitable_for": "dense comparisons that need everything on screen at once",
+      "variations": "pull back at the end to show the whole chain; arrows in different colours per step",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "arrow-motivated camera is a strong structural idea; orange glow type is stock",
+  "notable": false
+}

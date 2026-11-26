@@ -1,0 +1,92 @@
+{
+  "code": "5j19c4gy",
+  "title": "Apple Style Launch Video Kinetic Typography Intro with Slogan Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "launch slogan delivered word by word in gradient type over a drifting magenta blob, logo disc, then a footage card that grows and keels into a skewed perspective",
+    "purpose": "short landscape launch/slogan intro ending on product footage",
+    "audience": "startup / SaaS / brand audiences",
+    "genre": ["kinetic-typography", "product-ad"],
+    "use_case": ["intro", "announcement", "title-card"],
+    "tone": ["premium-luxury", "techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; words centred to right-of-centre on one horizontal track; blob lower-left; logo disc centred; footage card centred, growing and rotating to a skewed angle",
+    "palette_note": "graphite ground, violet corner glow, hot magenta blurred blob, pink-to-violet gradient type, deep violet logo and card",
+    "lighting": "blob as coloured light; violet vignette top-right",
+    "depth": "layered-2.5d",
+    "texture": "heavy blur on blob",
+    "hierarchy": "current word > blob > logo > footage"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (est.)",
+    "weights_scale": "first word ~9% W; later words ~4–5% W",
+    "placement": "centre, single horizontal track",
+    "line_breaks": "one word or phrase per beat",
+    "kinetic": ["word-by-word", "slide-in", "blur-in", "swap-replace"],
+    "readability": "high; later words fairly small for landscape"
+  },
+  "motion": {
+    "summary": "Same language as the portrait launch template in this batch: gradient words slide along one track with blur while a magenta blob sweeps behind. After a logo pop, the footage card scales up and rotates in 3D, ending deliberately skewed rather than flat.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur", "liquid-blob", "card-flip"],
+    "easing": "strong ease-out word slides; card rotation ease-out (est.)",
+    "timing": "hold 0.0–1.2 s (measured); word 1 0.5–1.6 s; phrase 2 2.0–2.9 s; word 3 2.9–3.8 s; brand word 3.97–4.7 s hold (measured); logo ~5.2 s; cut ~5.7 s (detector); card grows 6.3–7.0 s (flow peak ~6.8 s); hold 7.07–8.0 s (measured)",
+    "principles": "overlap: outgoing word still moving as the next arrives",
+    "relationships": "words and blob move in the same direction at different speeds (parallax-like)"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 5.7, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "logo to footage card"}
+    ],
+    "rhythm": "even word beats, quick logo, short product beat"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "2D type; 3D card",
+    "parallax": "blob vs type",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["gradient-blob", "logo", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "verb word"},
+      {"t": 4.2, "role": "reveal", "what": "brand word"},
+      {"t": 5.3, "role": "reveal", "what": "logo"},
+      {"t": 6.9, "role": "payoff", "what": "footage card fills the frame at an angle"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) gradient-filled text with motion blur and X position keys, blurred blob solid, 3D footage layer rotated on X/Y/Z",
+    "remotion_approach": "as for the sibling launch intro: background-clip text spans with translateX + blur; blob div; card with perspective rotate3d interpolate ending on a non-zero angle",
+    "assets_needed": "logo, product footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Footage card lands on a deliberate skew instead of flat",
+      "technique_tags": ["card-flip", "ease-out-entrance"],
+      "t_start": 6.3, "t_end": 7.1,
+      "what": "The footage card scales up and rotates in 3D, but its rest pose is tilted and keystoned, leaving dynamic diagonal edges in the final frame.",
+      "why_it_works": "A skewed rest pose keeps energy in the hold and reads as a poster-like composition, avoiding the dead feel of a flat full-screen frame.",
+      "sequence": ["card appears flat, small", "rotates on X/Y while scaling", "settles at ~10° Z tilt with perspective", "hold"],
+      "timing_easing": "~0.7 s, ease-out (est.)",
+      "requirements": "screen/footage asset",
+      "suitable_for": "launch endings, product teasers",
+      "unsuitable_for": "readable UI demos (skew hurts legibility)",
+      "variations": "slow continued drift during the hold; second card behind",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "same polished blob + gradient type as its portrait sibling; later words are small and the logo cut is abrupt",
+  "notable": false
+}

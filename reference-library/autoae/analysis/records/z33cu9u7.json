@@ -1,0 +1,84 @@
+{
+  "code": "z33cu9u7",
+  "title": "Dual Logo Animation with Red Underlined Text",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two circular logo badges over a caption, then a two-line headline with a red underline",
+    "purpose": "collab/partnership intro: two marks, then a statement",
+    "audience": "creator and social viewers",
+    "genre": ["logo-brand-ident", "social-creator"],
+    "use_case": ["logo-reveal", "title-card"],
+    "tone": ["playful", "retro-nostalgic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "act 1: two circle badges side by side upper-middle, caption below; act 2: centred two-line stack",
+    "palette_note": "dark charcoal with a faint grid and dust specks; saturated yellow type with dark drop shadow; red underline bar; badge colour comes from the logo",
+    "lighting": "hard offset drop shadows; soft yellow glow on the act-2 headline",
+    "depth": "layered-2.5d",
+    "texture": "film dust, faint grid paper",
+    "hierarchy": "logos > caption; then headline > subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy grotesk all caps (Bebas/Anton-like, est.) and a wide heavy caps for the caption",
+    "weights_scale": "caption ~7% H; headline ~11% H, subline ~6% H",
+    "placement": "centred",
+    "line_breaks": "caption one line; headline 2 lines, big over small",
+    "kinetic": ["letter-stagger", "scale-pop", "underline-draw"],
+    "readability": "medium in act 1 (busy), high in act 2"
+  },
+  "motion": {
+    "summary": "Badges pop in one after the other and the caption builds letter by letter with jerky, stop-motion stepping. Everything slides up and out, then the headline letters drop in individually and a red bar underlines the subline.",
+    "techniques": ["scale-burst", "stagger-cascade", "other:stop-motion-stepping"],
+    "easing": "stepped (low effective frame rate) pops with overshoot (est.)",
+    "timing": "badge 1 at 0.3 s, badge 2 0.6 s, caption 0.7–1.1 s; hold to 2.6 s; exit up 2.6–2.8 s (cut at 2.67 s); headline letters 2.9–3.6 s; subline + underline 3.6–4.0 s; hold to 6.0 s (est.)",
+    "principles": "overlap between badges and caption; small overshoot on each pop",
+    "relationships": "act 1 exits upward while act 2 letters scatter in, so the swap feels continuous"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.67, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "badge layout slides up out of frame"}],
+    "rhythm": "two short acts; jittery stepped motion gives a hand-made beat"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "two logos pop in"},
+      {"t": 3.2, "role": "reveal", "what": "headline lands"},
+      {"t": 3.9, "role": "emphasis", "what": "red underline strikes"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Posterize Time on scale/position keyframes for a stepped feel, per-character position/rotation animators, grain overlay",
+    "remotion_approach": "quantise frame (Math.floor(frame/2)*2) before spring(); per-letter random start offset; underline as a div scaleX from left",
+    "assets_needed": "two logo images, dust overlay",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Stepped-frame letter scatter with underline strike",
+      "technique_tags": ["letter-stagger", "underline-draw", "other:stop-motion-stepping"],
+      "t_start": 2.9, "t_end": 4.0,
+      "what": "Letters arrive one at a time from slightly offset positions, animated on twos so they jitter like cut-paper, then a coloured bar draws under the subline.",
+      "why_it_works": "Stepped timing reads hand-made and punchy; the underline gives a clear 'done' beat.",
+      "sequence": ["first letter drops in with a tilt", "remaining letters land in quick random order", "subline types on", "underline scales in from left"],
+      "timing_easing": "~1.1 s total, animated on twos (est.)",
+      "requirements": "posterised time, one display face",
+      "suitable_for": "playful hooks, collab titles, retro pieces",
+      "unsuitable_for": "premium or calm tones",
+      "variations": "underline becomes a highlight box; words instead of letters",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "lively stepped feel and good contrast; dated drop-shadow/glow and cluttered first act",
+  "notable": false
+}

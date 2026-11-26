@@ -1,0 +1,76 @@
+{
+  "code": "dom19hcl",
+  "title": "Neon Glow Spinning Logo Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo lockup swings up from edge-on as a neon outline, then fills to solid colour",
+    "purpose": "logo sting with a neon-sign feel",
+    "audience": "brands, creators",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "outro-cta"],
+    "tone": ["techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; horizontal lockup (mark + wordmark) centred",
+    "palette_note": "dark charcoal ground; dual-tone neon outline (magenta and cyan) during the swing; final solid violet mark and white wordmark",
+    "lighting": "neon bloom during the outline phase; small sheen on the mark at the end",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "mark > wordmark"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans semibold wordmark (est.)",
+    "weights_scale": "~10% H",
+    "placement": "right of the mark",
+    "line_breaks": "one line",
+    "kinetic": ["3d-extrude-flip", "outline-to-fill"],
+    "readability": "high from ~3.7 s"
+  },
+  "motion": {
+    "summary": "The lockup starts nearly edge-on, like lying flat, and rotates up to face the viewer while drawn as glowing two-colour outlines. Once upright, the outline fades into solid fills sweeping left to right and the lockup holds.",
+    "techniques": ["orbit-rotation", "glow-pulse", "path-draw-stroke", "light-sweep"],
+    "easing": "rotation ease-out with no overshoot; fill sweep linear-ish (est.)",
+    "timing": "edge-on 0–1.1 s (hold 0–1.1 measured); swing up 1.1–1.8 s (flow peak ~1.2 s on strip); neon hold ~2.0–2.6 s; outline-to-fill 2.6–3.7 s; static hold 1.8–8.0 s by flow, 4.0–8.0 s visually",
+    "principles": "none strong; slow and smooth",
+    "relationships": "fill sweeps the same direction as reading (left to right)"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow build, long 4 s hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "3D layer rotation around the X axis", "parallax": "none", "lighting_materials": "neon tube look then flat fill"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 1.6, "role": "reveal", "what": "lockup faces camera in neon"}, {"t": 3.7, "role": "ending", "what": "solid lockup holds"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer X-rotation from ~85° to 0°; stroke effect with two coloured glows; linear wipe from outline to fill",
+    "remotion_approach": "perspective container with rotateX interpolate; SVG stroke-only with two drop-shadows; fill revealed by an animated mask-image linear gradient",
+    "assets_needed": "logo + wordmark SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Edge-on swing-up, outline first, fill second",
+      "technique_tags": ["orbit-rotation", "path-draw-stroke"],
+      "t_start": 1.1, "t_end": 3.7,
+      "what": "The lockup rotates up from almost flat to face the camera as a glowing outline, then its fills sweep in left to right.",
+      "why_it_works": "Two clear stages (form, then substance) give a simple mark a reveal arc without extra elements.",
+      "sequence": ["lockup edge-on, barely visible", "rotates up to frontal", "neon outline holds briefly", "fill wipes in left to right"],
+      "timing_easing": "swing ~0.7 s ease-out; fill ~1 s (est.)",
+      "requirements": "outline + fill versions of the logo",
+      "suitable_for": "logo outros, idents",
+      "unsuitable_for": "complex raster logos",
+      "variations": "rotate around Y; fill with a gradient sweep",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but slow; neon outline is a common stock look and the 4 s hold is padding",
+  "notable": false
+}

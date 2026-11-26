@@ -1,0 +1,68 @@
+{
+  "code": "zkomloq1",
+  "title": "Animated Character Waving with Replaceable Background",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.73 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a waving cut-out presenter in front of a replaceable image panel",
+    "purpose": "friendly hello / goodbye over a background image",
+    "audience": "creators",
+    "genre": ["social-creator"],
+    "use_case": ["intro", "outro-cta"],
+    "tone": ["warm-friendly", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter left-centre from the chest up, waving hand raised; rounded panel fills ~80% of the frame behind",
+    "palette_note": "deep indigo ground; panel with soft glow; orb logo head; grey suit",
+    "lighting": "soft panel glow",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "presenter > panel"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The presenter swings up from the lower-left with blur, the panel pops up behind, and the waving hand then keeps rocking side to side on a loop.",
+    "techniques": ["ease-out-entrance", "continuous-loop", "hand-gesture-prop"],
+    "easing": "ease-out entries; wave is a small rotation loop (est.)",
+    "timing": "presenter 0.1–0.4 s; panel 0.4–0.6 s (cut detected 0.57 s); wave loop to 4.77 s",
+    "principles": "secondary action: the wave keeps the hold alive",
+    "relationships": "panel frames the presenter"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "entry burst then a looping hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["illustration-character", "video-footage-frames", "grid-background"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB)"},
+  "story": {
+    "structure": ["hook"],
+    "beats": [{"t": 0.6, "role": "hook", "what": "presenter waves over image"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cut-out with the hand split onto its own layer and a rotation wiggle; panel precomp scale pop",
+    "remotion_approach": "hand as a separate Img with rotate = sin(frame) * 8°; panel spring scale",
+    "assets_needed": "presenter cut-out with separable hand",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Split-limb loop keeps a still cut-out alive",
+      "technique_tags": ["continuous-loop", "hand-gesture-prop"],
+      "t_start": 0.6, "t_end": 4.7,
+      "what": "Only the raised hand of a photo cut-out rotates back and forth around the wrist, so a still photo reads as waving.",
+      "why_it_works": "One small loop is enough to stop a long hold from feeling frozen.",
+      "sequence": ["presenter enters", "hand layer rotates ±8–10° on a loop", "loop continues to the end"],
+      "timing_easing": "~0.5 s per swing, sinusoidal (est.)",
+      "requirements": "cut-out with the hand separated and a pivot at the wrist",
+      "suitable_for": "hellos, goodbyes, mascot idles",
+      "unsuitable_for": "photoreal premium edits (the puppet look shows)",
+      "variations": "head nod loop; pointing finger tap",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "basic puppet loop on a stock cut-out",
+  "notable": false
+}

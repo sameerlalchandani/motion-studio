@@ -1,0 +1,73 @@
+{
+  "code": "p1z39c0p",
+  "title": "Liquid Reveal Social Profile CTA",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a frosted-glass profile chip (avatar, handle, Follow button) wobbles into place over a glowing fantasy still and holds",
+    "purpose": "follow / subscribe call-to-action overlay",
+    "audience": "social creators",
+    "genre": ["social-creator"],
+    "use_case": ["outro-cta", "social-post", "lower-third"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; pill ~80% W at upper-middle height, overlapping the cap of a large mushroom; avatar left, handle top-centre, button below it",
+    "palette_note": "warm pink-magenta fantasy forest still with light shafts; translucent white glass chip with bright rim; navy avatar; saturated blue Follow button; white handle",
+    "lighting": "god-rays and bokeh in the backdrop; glass rim highlight",
+    "depth": "layered-2.5d",
+    "texture": "glass blur",
+    "hierarchy": "Follow button > handle > avatar > backdrop"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral UI sans, medium (est.)",
+    "weights_scale": "handle ~5% W; button label ~4.5% W",
+    "placement": "centred inside the chip",
+    "line_breaks": "handle above button",
+    "kinetic": ["blur-in"],
+    "readability": "high; holds ~9 s"
+  },
+  "motion": {
+    "summary": "An empty glass pill appears low and distorted, refracting the background like a liquid lens, then snaps up into position as the avatar, handle and button resolve inside it. After ~0.8 s everything holds with only faint background shimmer.",
+    "techniques": ["liquid-blob", "ease-out-entrance"],
+    "easing": "snappy ease-out, settles with a small secondary wobble (strip shows a second, smaller peak ~0.4 s)",
+    "timing": "pill wobble + rise 0.0–0.5 s; content sharp by ~0.6 s; hold 0.83–10.0 s (measured)",
+    "principles": "follow-through: a small second wobble after the main rise",
+    "relationships": "content is masked inside the glass and moves with it"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "half-second entrance, then a static CTA hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with glass depth", "parallax": "none", "lighting_materials": "frosted glass with refractive distortion on entry"},
+  "graphics": ["social-ui", "photo-frames", "geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; snap-in likely carries a pop/whoosh"},
+  "story": {"structure": ["cta"], "beats": [{"t": 0.6, "role": "cta", "what": "profile chip with Follow button settles"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rect glass with backdrop blur adjustment + displacement/wave-warp on entry, position keyframes with overshoot",
+    "remotion_approach": "div with backdropFilter blur + rgba fill + rim border; SVG feTurbulence/feDisplacementMap on entry with scale animating 30→0; spring translateY with low damping for the wobble",
+    "assets_needed": "avatar image, background",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Liquid-lens glass chip settles into a follow CTA",
+      "technique_tags": ["liquid-blob", "ease-out-entrance", "blur-in"],
+      "t_start": 0.0, "t_end": 0.8,
+      "what": "A frosted pill enters with a short refractive wobble, as if it were a drop of liquid glass, then firms up and its avatar, handle and button come into focus.",
+      "why_it_works": "The liquid wobble gives a static CTA one moment of physical delight, and the glass keeps the background visible so the overlay doesn't feel pasted on.",
+      "sequence": ["distorted empty glass pill appears", "rises and wobbles once", "displacement settles to zero", "content de-blurs", "hold"],
+      "timing_easing": "~0.6 s, spring-like with one small secondary wobble (est. from strip)",
+      "requirements": "detailed or colourful background, avatar + handle",
+      "suitable_for": "follow cards, end-screens, handle reveals",
+      "unsuitable_for": "plain backgrounds; serious corporate tone",
+      "variations": "chip expands from a dot; button gets a tap pulse",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "glass look is pleasant and the wobble is a nice touch, but the clip is mostly a 9 s static hold",
+  "notable": false
+}

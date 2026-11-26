@@ -1,0 +1,109 @@
+{
+  "code": "ut8ed48z",
+  "title": "Dynamic Shape Transition Logo Opener",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–6.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "round logo token rolls along a curved ramp, falls through a rain of lines, then the mark's own shape wipes to a text card",
+    "purpose": "logo opener that ends on a one-line title",
+    "audience": "brands needing a vertical social intro",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro", "title-card"],
+    "tone": ["bold-loud", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; a large quarter-pipe curve sweeps from top-right to left edge; token rides its edge in the upper half; later centred",
+    "palette_note": "black-to-crimson gradient world, one teal alternate shot for contrast, end card pale blush with black type",
+    "lighting": "glossy sphere highlight on the token; soft vignette",
+    "depth": "layered-2.5d",
+    "texture": "thin vertical streak lines in the fall scene",
+    "hierarchy": "logo token > ramp shape > end title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans, semibold (est.)",
+    "weights_scale": "single line ~6% W",
+    "placement": "centred",
+    "line_breaks": "1 line",
+    "kinetic": ["word-by-word", "slide-in"],
+    "readability": "medium; title settles only in the last ~0.5 s"
+  },
+  "motion": {
+    "summary": "A glossy logo token rolls up a curved ramp across several cuts that swap colourways, then drops through a field of falling streaks into centre. The logo's chevron shape scales up past camera and becomes the wipe into a blush title card whose words fall into line.",
+    "techniques": ["orbit-rotation", "physics-drop", "reveal-by-shape-wipe", "stagger-cascade"],
+    "easing": "steady roll along the curve; aggressive ease-in scale on the final wipe (est.)",
+    "timing": "roll 0.6–4.1 s across cuts at 1.46 and 2.29 s; fall scene 4.17–6.0 s; logo-shape wipe ~5.9–6.3 s (largest flow peak); words settle 6.5–6.96 s (measured cuts, rest est.)",
+    "principles": "anticipation: long calm roll before a single violent wipe; overlap: words land at slightly different times",
+    "relationships": "the token keeps its screen position across colour cuts, so cuts read as one continuous move"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 1.46, "type": "match-cut", "duration": 0.0, "basis": "measured", "note": "same framing, colourway flips to teal"},
+      {"t": 2.29, "type": "match-cut", "duration": 0.0, "basis": "measured", "note": "flips back to crimson"},
+      {"t": 4.17, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 5.95, "type": "zoom-through", "duration": 0.35, "basis": "estimated", "note": "logo chevron scales past camera into the title card"}
+    ],
+    "rhythm": "slow build with colour-flip accents, one big release at the end"
+  },
+  "camera_3d": {
+    "moves": ["static", "zoom-snap"],
+    "perspective": "flat 2D with shaded sphere",
+    "parallax": "none",
+    "lighting_materials": "glossy sphere shading on the token"
+  },
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "token rolls onto the ramp"},
+      {"t": 4.6, "role": "reveal", "what": "token lands centre in the streak field"},
+      {"t": 6.5, "role": "payoff", "what": "title words assemble"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer curve, token on a motion path with auto-orient, colour-swapped duplicate comps, logo shape layer scaled 3000% as a matte",
+    "remotion_approach": "SVG path + getPointAtLength for the token; Sequence per colourway; final wipe = logo SVG scaled with interpolate and used as clipPath",
+    "assets_needed": "logo as vector shape",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Logo glyph scales past camera as the wipe",
+      "technique_tags": ["reveal-by-shape-wipe", "zoom-through"],
+      "t_start": 5.9, "t_end": 6.4,
+      "what": "The mark's own angular shape grows from centre until its edges sweep across the frame and its negative space becomes the next scene.",
+      "why_it_works": "The brand shape does the transition, so the cut also signs the piece.",
+      "sequence": ["logo centred, holds", "shape scales exponentially, edges cross frame", "inner negative space fills to the new colour", "title words drop in"],
+      "timing_easing": "~0.35 s, strong ease-in (est.)",
+      "requirements": "a logo with a bold geometric silhouette",
+      "suitable_for": "logo-to-title handoffs, chapter breaks",
+      "unsuitable_for": "intricate or text-only logos",
+      "variations": "reverse it to close; use an icon from the topic instead of a logo",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Colourway flip cuts on a continuous move",
+      "technique_tags": ["match-cut"],
+      "t_start": 1.46, "t_end": 2.29,
+      "what": "Mid-motion, the whole scene swaps to a complementary palette for under a second, then flips back, while the object keeps moving.",
+      "why_it_works": "Adds a beat-like accent without breaking spatial continuity.",
+      "sequence": ["object travelling", "hard cut to inverse palette, same layout", "hard cut back"],
+      "timing_easing": "flip held ~0.8 s (measured cuts)",
+      "requirements": "scene built with palette variables",
+      "suitable_for": "music-led openers, rhythm accents",
+      "unsuitable_for": "calm, editorial pieces",
+      "variations": "flip on every beat; flip to the brand's secondary colour",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "shape wipe is a good idea, but the ramp roll is slow and generic and the end type is weak",
+  "notable": false
+}

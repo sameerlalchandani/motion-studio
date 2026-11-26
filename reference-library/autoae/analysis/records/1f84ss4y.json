@@ -1,0 +1,103 @@
+{
+  "code": "1f84ss4y",
+  "title": "Minimalist Animated Highlighted Text Hook",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two-line hook built word by word, then line 2 gets a yellow highlighter box",
+    "purpose": "minimal text hook with one highlighted benefit line",
+    "audience": "creator / SaaS social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "small centred two-line block; short line 1 above a longer line 2",
+    "palette_note": "near-black ground, white type, mustard-yellow highlight box with dark type on top",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "highlighted line 2 > line 1"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (est.)",
+    "weights_scale": "bold, ~2.5% H; incoming words start small, light grey and widely tracked",
+    "placement": "centred",
+    "line_breaks": "2 lines: short context / benefit",
+    "kinetic": ["word-by-word", "highlight-box", "blur-in"],
+    "readability": "medium; type is small in frame"
+  },
+  "motion": {
+    "summary": "Each word fades in grey, small and widely letter-spaced off to the right, then tightens and brightens into place as the next one appears. Once line 2 is complete a yellow box wipes left to right behind it, flipping the type to dark.",
+    "techniques": ["stagger-cascade", "reveal-by-shape-wipe", "ease-out-entrance"],
+    "easing": "tracking and position ease-out per word; highlight wipe ease-in-out (est.)",
+    "timing": "word reveals 0.5–2.6 s (~0.3 s apart); highlight wipe 2.5–3.2 s; holds measured 0–1.5 s (sparse) and 3.2–4.0 s",
+    "principles": "overlap: each word is still settling when the next appears",
+    "relationships": "incoming words trail to the right of the line and slide in toward it"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow word build, single highlight accent, short hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "context words build"},
+      {"t": 3.2, "role": "emphasis", "what": "benefit line fully highlighted"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator by word with tracking, opacity and position offsets; rectangle with scale X behind line 2; fill colour swap via matte",
+    "remotion_approach": "per-word spans with interpolated letterSpacing, opacity, translateX; highlight div scaleX from left; text colour via clip-path duplicate layer",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Words tighten in from wide tracking",
+      "technique_tags": ["word-by-word", "other:tracking-collapse"],
+      "t_start": 0.5, "t_end": 2.6,
+      "what": "Each new word appears off to the right, dim and widely letter-spaced, then slides left while its tracking closes and it brightens to white.",
+      "why_it_works": "The tracking change gives a subtle 'focus' effect without blur; very calm and legible.",
+      "sequence": ["word appears grey, small, tracked ~+40%", "slides into line position", "tracking to 0, colour to white", "next word starts"],
+      "timing_easing": "~0.3 s per word, ease-out (est.)",
+      "requirements": "one sans family",
+      "suitable_for": "minimal hooks, captions",
+      "unsuitable_for": "fast beat-synced edits",
+      "variations": "letters tighten from both sides; vertical tracking for stacked words",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Highlighter wipe that inverts the text colour",
+      "technique_tags": ["highlight-box", "reveal-by-shape-wipe"],
+      "t_start": 2.5, "t_end": 3.2,
+      "what": "A full-height colour box wipes behind a line left to right; letters under the box switch from white to dark exactly at the wipe edge.",
+      "why_it_works": "The colour flip keeps contrast correct throughout and makes the wipe edge read as a marker pen.",
+      "sequence": ["line complete in white", "box grows from left", "text behind the edge turns dark", "box covers line"],
+      "timing_easing": "~0.7 s, ease-in-out (est.)",
+      "requirements": "one line, accent colour",
+      "suitable_for": "benefit lines, key claims",
+      "unsuitable_for": "multi-line paragraphs",
+      "variations": "box from right; box wipes off revealing new text",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "restrained and clean, nice colour-inverting wipe; type is small and the hook is slow",
+  "notable": false
+}

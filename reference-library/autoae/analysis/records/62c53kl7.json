@@ -1,0 +1,88 @@
+{
+  "code": "62c53kl7",
+  "title": "Animated Character with 4-Line Text",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–3.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a shrugging presenter cut-out; a white flash blurs them into the background and four lines of yellow text pop over, the last underlined by a red scribble",
+    "purpose": "punchline or list card over a host reaction",
+    "audience": "YouTube viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "list-reveal"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter centred mid-body shot; text block centred over the presenter's chest in 3 rows (1 / 2 side by side / 1)",
+    "palette_note": "near-black ground; presenter in dark suit and maroon tie; saturated yellow text with warm glow; red hand-drawn underline",
+    "lighting": "white flash, then a dim defocused background",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "text block > blurred presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans with yellow glow and dark outline (est.)",
+    "weights_scale": "~5–6% W per line",
+    "placement": "centred block, middle row split into two words",
+    "line_breaks": "4 short lines in a 1-2-1 arrangement",
+    "kinetic": ["scale-pop", "underline-draw"],
+    "readability": "high; holds ~2.5 s"
+  },
+  "motion": {
+    "summary": "The presenter shrugs on screen, a white flash hits, and the presenter is suddenly blurred and dimmed behind a block of yellow text that settles in. A red scribble then draws under the bottom line.",
+    "techniques": ["scale-burst", "path-draw-stroke"],
+    "easing": "text settles with ease-out from slightly larger (est.)",
+    "timing": "presenter 0–0.33 s; flash 0.33–0.5 s (cut at 0.33 s measured); text settles 0.6–1.0 s; underline draws 1.5–1.8 s; hold 0.97–2.3 s (measured) and static to 3.9 s",
+    "principles": "none beyond focus shift",
+    "relationships": "background blur pushes the presenter back so the text owns the front plane"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 0.33, "type": "flash-white", "duration": 0.2, "basis": "mixed", "note": "flash covers the switch to the blurred state"}],
+    "rhythm": "beat, flash, text, scribble, hold"
+  },
+  "camera_3d": {
+    "moves": ["rack-focus"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "host shrugs"},
+      {"t": 1.53, "role": "emphasis", "what": "red scribble under the key line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) flash solid; gaussian blur + darken on the presenter layer after the flash; text scale keys; hand-drawn stroke with trim paths",
+    "remotion_approach": "flash div opacity spike; filter blur(10px) brightness(0.5) on presenter after frame 10; text spring scale; SVG scribble path draw",
+    "assets_needed": "presenter cut-out",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Flash-to-defocus: host drops back, text takes the front",
+      "technique_tags": ["flash-white", "rack-focus", "underline-draw"],
+      "t_start": 0.33, "t_end": 1.8,
+      "what": "A white flash hides the switch from a sharp host shot to a blurred, dimmed host with a text block on top; a scribble underline then marks the key line.",
+      "why_it_works": "Blurring the host keeps their presence while making the text legible, and the flash makes the switch feel like a beat rather than an edit.",
+      "sequence": ["sharp host beat", "white flash", "host now blurred and dark", "text block settles", "scribble draws under last line"],
+      "timing_easing": "flash ~0.2 s, text ~0.4 s, scribble ~0.3 s (est.)",
+      "requirements": "host shot or cut-out",
+      "suitable_for": "reaction punchlines, lists over talking heads",
+      "unsuitable_for": "brand-polished pieces",
+      "variations": "zoom-in on the host during the blur; scribble circles a word instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful focus-shift idea; meme-style yellow glow type and stock presenter are cheap",
+  "notable": false
+}

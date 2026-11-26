@@ -1,0 +1,88 @@
+{
+  "code": "05ttdx1b",
+  "title": "Retro Collage Animation with Fast-Cut Scene Transition",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a headline on cream grid paper framed by fanned banknote cut-outs from opposite corners, then a lantern cut-out swings in to open a second scene with leaf shadows and a subline",
+    "purpose": "two-beat collage title sequence linking a topic (money) to a mood/occasion (lantern)",
+    "audience": "social creators, festive or finance promos",
+    "genre": ["2d-motion-graphics", "kinetic-typography"],
+    "use_case": ["title-card", "section-transition", "hook-opener"],
+    "tone": ["retro-nostalgic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; scene 1: centred headline, cut-outs in top-right and bottom-left corners, thin diagonal guide lines crossing; scene 2: lantern left third, subline right, leaf shadow and arc stroke across",
+    "palette_note": "cream paper with fine grid; sepia-toned cut-outs; near-black type; warm glow in the lantern; soft grey botanical shadow",
+    "lighting": "soft drop shadows on cut-outs; window/leaf gobo shadow in scene 2",
+    "depth": "layered-2.5d",
+    "texture": "paper grid, sepia print look",
+    "hierarchy": "headline > corner cut-outs > lines; then lantern > subline > shadows"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric/grotesk sans, semibold (est.)",
+    "weights_scale": "headline ~11% W; subline ~10% W",
+    "placement": "centre, then right of the lantern",
+    "line_breaks": "one word each",
+    "kinetic": ["blur-in", "scale-pop"],
+    "readability": "high; each holds ~2.5–3.5 s"
+  },
+  "motion": {
+    "summary": "The headline blurs in and slightly scales down while two fans of cut-outs slide in from opposite corners on a shared diagonal, trailed by thin construction lines. At ~3 s a lantern swings in from the left, sweeping the first scene away, and the subline blurs in beside it under drifting leaf shadows.",
+    "techniques": ["collage-pop", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "strong ease-out on cut-outs (peak ~0.5 s, long decay); swing-in of the lantern accelerates then eases (est.)",
+    "timing": "headline 0.1–0.5 s; corner fans 0.3–1.4 s with slow drift to ~2.8 s; lantern swing 2.8–3.3 s (flow peak ~3.0 s); subline 3.2–3.6 s; slow drift to end 7.08 s (est. from strip)",
+    "principles": "follow-through: cut-outs keep drifting after their entry; overlap: lantern arrives while scene 1 is still drifting",
+    "relationships": "opposite-corner fans move on one diagonal axis, framing the headline symmetrically"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.9, "type": "element-carry-over", "duration": 0.4, "basis": "estimated", "note": "lantern cut-out swings across and the scene changes behind it"}], "rhythm": "two even beats (~3 s and ~4 s) joined by one fast swing"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "flat collage with slow scale drift", "parallax": "cut-outs vs grid background", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "grid-background", "other:cutout-collage"],
+  "audio": {"present": true, "notes": "not listened; the swing at ~3 s likely lands on a musical hit"},
+  "story": {"structure": ["hook", "reveal"], "beats": [{"t": 0.5, "role": "hook", "what": "headline framed by cut-outs"}, {"t": 3.3, "role": "reveal", "what": "lantern scene and subline"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) PNG cut-outs with position/rotation keyframes and drop shadows; shape-layer lines with trim paths; leaf shadow as a blurred multiply layer",
+    "remotion_approach": "AbsoluteFill on a grid-paper background; cut-outs as Img with spring() from corner offsets; SVG lines with dashoffset; scene 2 behind a swinging Img whose rotate/translate sweeps across",
+    "assets_needed": "2–3 cut-out objects matching the topic, paper texture, leaf shadow PNG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Opposite-corner cut-outs frame a centred word",
+      "technique_tags": ["collage-pop", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 2.8,
+      "what": "A single centred word is framed by two clusters of cut-outs that slide in from diagonally opposite corners on a shared axis, with thin lines crossing behind like a layout grid.",
+      "why_it_works": "Symmetric diagonal framing focuses the eye on the word while the cut-outs supply the topic visually, with no extra copy.",
+      "sequence": ["word blurs in centre", "cluster A from top-right", "cluster B from bottom-left (slight delay)", "construction lines draw across", "slow drift hold"],
+      "timing_easing": "~1 s entries, strong ease-out, long drift (est.)",
+      "requirements": "a topical cut-out object (fanned or stacked), paper ground",
+      "suitable_for": "topic titles, editorial social posts",
+      "unsuitable_for": "dark/techy brands",
+      "variations": "four corners; cut-outs rotate in; lines become arrows",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Swinging cut-out wipes in the next scene",
+      "technique_tags": ["element-carry-over", "trail-motion-blur"],
+      "t_start": 2.8, "t_end": 3.3,
+      "what": "A hanging object (lantern) swings in from the edge in an arc and its pass hides the change of scene; it settles at the left third with the new line beside it.",
+      "why_it_works": "The swing is a natural motivated motion for that object, so the transition feels like part of the world instead of an effect.",
+      "sequence": ["scene 1 drifting", "object enters from edge on an arc", "scene 2 revealed behind it", "object settles with a small sway", "subline blurs in"],
+      "timing_easing": "~0.5 s, ease-in then ease-out with small overshoot (est.)",
+      "requirements": "a cut-out object with a pivot (lantern, sign, ornament)",
+      "suitable_for": "festive promos, chapter changes",
+      "unsuitable_for": "objects with no natural pivot",
+      "variations": "a falling leaf, a swinging sign, a pendulum clock",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful paper-and-sepia palette and motivated object transition; the two scenes feel unrelated and copy is single words",
+  "notable": false
+}

@@ -1,0 +1,95 @@
+{
+  "code": "mg49zzr4",
+  "title": "Letter Burst Transition to 3 Mobile Frames",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a headline over a blurring web-page background bursts into tumbling letters as three portrait footage cards fly in and line up",
+    "purpose": "turn a title into a three-clip showcase in one move",
+    "audience": "social creators, product marketers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["section-transition", "feature-showcase"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; centred one-line headline, then three portrait cards in an evenly spaced row across the middle",
+    "palette_note": "pale lavender-white blurred web page behind; extruded yellow letters; cards in teal, olive and magenta (one hue each)",
+    "lighting": "flat; small drop shadows on letters and cards",
+    "depth": "layered-2.5d",
+    "texture": "heavy gaussian blur on the backdrop",
+    "hierarchy": "headline (beat 1), card row (beat 2)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded display caps with a thick extruded side (est.)",
+    "weights_scale": "single black weight, ~7% H",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "3d-extrude-flip"],
+    "readability": "high during the 1.6–2.2 s hold"
+  },
+  "motion": {
+    "summary": "Letters type on while the web page behind gradually blurs out. The letters then pop apart and tumble in 3D while three cards spin in from below and left, settle into a row, and the stray letters fly off frame.",
+    "techniques": ["particle-burst", "card-flip", "stagger-cascade", "ease-out-entrance"],
+    "easing": "burst fast ease-out; cards land with ease-out and slight settle (est.)",
+    "timing": "type-on 0.1–1.6 s; backdrop blur ramps 0.1–1.0 s; burst ~2.3 s; cards arrive ~2.7–3.4 s staggered; hold 3.43–6.0 s (hold measured, rest from sheet; strip peak 2.7–3.2 s)",
+    "principles": "overlap: cards enter while letters are still in the air; stagger between the three cards ~0.2 s (est.)",
+    "relationships": "letters scatter outward while cards converge, so the two layers cross paths"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.3, "type": "other:letter-burst", "duration": 1.1, "basis": "estimated", "note": "headline scatters as cards converge"}],
+    "rhythm": "slow type-on, one busy burst, long hold on the card row"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "2D with 3D-rotating layers", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 1.6, "role": "hook", "what": "headline complete"}, {"t": 3.4, "role": "reveal", "what": "three clips side by side"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) per-character 3D text animator with random rotation/position after the burst; 3D card layers with rotation keyframes; fast box blur ramp on the background screenshot",
+    "remotion_approach": "letter spans with seeded rotateX/Y + translate after burst frame; three Video cards with staggered springs; background Img with filter: blur ramp",
+    "assets_needed": "background screenshot, three portrait clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Headline letters scatter while content cards converge",
+      "technique_tags": ["particle-burst", "stagger-cascade"],
+      "t_start": 2.3, "t_end": 3.6,
+      "what": "The title breaks into tumbling letters that fly outward at the same moment as a set of cards spins in toward a row. The two motions cross in the middle of the frame.",
+      "why_it_works": "Outward and inward motion in the same beat makes the swap feel like one event; the title literally makes room for the content.",
+      "sequence": ["title holds", "letters pop with random 3D spin", "card 1 spins in, cards 2–3 staggered", "cards settle in a row", "letters exit frame"],
+      "timing_easing": "~1.1 s total; cards ~0.6 s each, ~0.2 s stagger (est.)",
+      "requirements": "per-letter control, 2–4 cards",
+      "suitable_for": "title into gallery, 'three examples' reveals",
+      "unsuitable_for": "calm or premium tones",
+      "variations": "letters become confetti; cards fan from a deck",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Progressive backdrop blur to lift foreground type",
+      "technique_tags": ["blur-in", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 1.0,
+      "what": "A sharp screenshot behind the title blurs out over the first second as the text arrives, keeping context but killing competition.",
+      "why_it_works": "Viewers glimpse where they are, then the blur pushes the page back like a depth-of-field rack.",
+      "sequence": ["sharp backdrop", "blur ramps up while text types on", "stays blurred"],
+      "timing_easing": "~0.9 s ease-in-out (est.)",
+      "requirements": "a screenshot or footage background",
+      "suitable_for": "website or app context behind titles",
+      "unsuitable_for": "plain backgrounds",
+      "variations": "blur plus darken; blur reverses at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the converge/scatter swap is lively; extruded yellow caps and the skull placeholder cards look cheap",
+  "notable": false
+}

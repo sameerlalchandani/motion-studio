@@ -1,0 +1,85 @@
+{
+  "code": "e6yhd5gj",
+  "title": "Dynamic 6-Card Fan Out for Portfolio or List Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.73 s) + motion strip; no close-up",
+  "content": {
+    "subject": "six portrait media cards pop up one by one from behind a large curved horizon and fan around it like a hand of cards, then the fan rotates and the camera pushes in",
+    "purpose": "present six works, products or list items at once",
+    "audience": "portfolios, creators, product lineups",
+    "genre": ["personal-intro-portfolio", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; huge lilac circle as a horizon across the lower third; cards stand radially on its rim, fanning left to right",
+    "palette_note": "pale lilac radial ground, saturated lavender horizon disc, cards in deep violet, navy, teal and plum placeholders",
+    "lighting": "soft drop shadows under cards; inner glow on the disc edge",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "fan of cards > horizon disc"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none designed (placeholder text lives inside the media slots)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Cards rise up from behind the curved horizon one after another, each popping up with a slight tilt so the set fans around the disc. Once all six are out the whole fan rotates around the disc's centre and the camera pushes in, then it holds.",
+    "techniques": ["stagger-cascade", "orbit-rotation", "carousel-wheel", "spring-overshoot"],
+    "easing": "quick pop-ups with small overshoot (est.); fan rotation ease-in-out (strip second hump ~4.0–5.0 s)",
+    "timing": "cards rise 0.5–3.1 s (~0.4–0.5 s apart); fan rotates and push-in 3.6–5.0 s; hold 5.0–7.8 s (estimated from sheet and strip)",
+    "principles": "overlap: each card starts before the previous settles; follow-through on the rotation",
+    "relationships": "all cards are parented to the disc centre, so the rotation moves them as a wheel"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "ticking build, one swing, hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 1.0, "role": "setup", "what": "first card rises"}, {"t": 3.1, "role": "reveal", "what": "all six fanned"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cards parented to a null at the disc centre, each with position/rotation keyframes offset by index; disc as a large shape layer mask",
+    "remotion_approach": "wrapper rotated about the circle centre; each card rotate(angle_i) translateY(-R) with spring entry from below the horizon; disc div clips the bottoms",
+    "assets_needed": "six portrait media",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Cards rise from behind a curved horizon and fan into a wheel",
+      "technique_tags": ["stagger-cascade", "carousel-wheel", "spring-overshoot"],
+      "t_start": 0.5, "t_end": 5.0,
+      "what": "Portrait cards pop up one at a time from behind a large curved shape, each at a different angle, forming a fan; the fan then turns around the circle's centre.",
+      "why_it_works": "The horizon hides the entry so cards seem to sprout, and radial angles make six items feel like one arranged set rather than a grid.",
+      "sequence": ["card 1 rises centre-right", "cards 2–6 rise leftward, each tilted more", "full fan visible", "fan rotates, camera pushes in"],
+      "timing_easing": "~0.45 s stagger, pop with slight overshoot; ~1.4 s rotation ease-in-out (est.)",
+      "requirements": "large circle shape, 4–8 portrait cards",
+      "suitable_for": "portfolios, product ranges, book or album covers",
+      "unsuitable_for": "items needing equal emphasis and labels",
+      "variations": "fan keeps rotating as a carousel to feature each card; cards drop back down to exit",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "lively and well-structured, but the saturated lilac palette and placeholders feel templatey",
+  "notable": false
+}

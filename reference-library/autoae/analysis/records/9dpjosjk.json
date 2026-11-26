@@ -1,0 +1,76 @@
+{
+  "code": "9dpjosjk",
+  "title": "Neon Glow & Water Reflection Logo with Text",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo flickers on from a glitchy pixel spark with a reflection beneath, then a name line focuses in under it",
+    "purpose": "logo sting / channel ident",
+    "audience": "brands, creators",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; logo centred upper-middle with a flipped reflection below; later a one-line name under the logo",
+    "palette_note": "dark olive-charcoal ground; hot red/white pixel sparks during the flicker; final violet logo; white name",
+    "lighting": "bloom halo while forming; flat after",
+    "depth": "flat-2d",
+    "texture": "pixel/mosaic glitch during the build",
+    "hierarchy": "logo > name"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk semibold (est.)",
+    "weights_scale": "~5% H",
+    "placement": "centred under the logo",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "high from ~4.3 s"
+  },
+  "motion": {
+    "summary": "After an empty second, a small red spark grows into the logo through pixelated, colour-fringed flicker with a glowing halo and a mirrored reflection under it. The glow dies to a clean violet mark, the reflection fades, and the name rack-focuses in below.",
+    "techniques": ["glow-pulse", "scale-burst", "other:pixel-flicker-build"],
+    "easing": "build is noisy and stepped; name blur-in ease-out (est.)",
+    "timing": "empty 0–1.1 s (hold 0–1.3 measured); flicker build 1.2–2.4 s; clean logo by ~2.8 s; hold 2.43–3.77 s (measured); name blur-in 3.8–4.3 s (flow peak ~4.0 s); hold 4.3–6.0 s (measured)",
+    "principles": "anticipation: empty frame then a tiny spark before the build",
+    "relationships": "reflection mirrors every flicker, then fades once the logo is stable"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "wait, crackle in, settle, name, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D with a fake floor reflection", "parallax": "none", "lighting_materials": "glossy floor implied by the reflection"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 2.4, "role": "reveal", "what": "logo resolved"}, {"t": 4.3, "role": "ending", "what": "name in focus"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) mosaic + RGB split effects keyed down over the build; glow; duplicated flipped layer with gradient mask for the reflection; fast box blur on the name",
+    "remotion_approach": "canvas pixelation (draw at low res, upscale with imageSmoothingEnabled=false) ramping resolution up; CSS drop-shadow glow decay; scaleY(-1) copy with mask-image gradient",
+    "assets_needed": "logo SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Pixel-resolution build: logo resolves from coarse blocks to crisp",
+      "technique_tags": ["other:pixel-flicker-build", "glow-pulse"],
+      "t_start": 1.2, "t_end": 2.8,
+      "what": "The mark starts as a tiny hot spark, grows while rendered as coarse, colour-fringed pixel blocks, and resolves to a clean vector as the glow fades.",
+      "why_it_works": "Resolution increasing over time reads like a signal locking in, which suits tech and gaming brands.",
+      "sequence": ["empty frame", "small spark", "logo grows as chunky pixels with colour fringing", "pixels refine, glow dims", "clean logo"],
+      "timing_easing": "~1.2 s, stepped (est.)",
+      "requirements": "logo raster at runtime",
+      "suitable_for": "tech, gaming, streaming idents",
+      "unsuitable_for": "organic or luxury brands",
+      "variations": "with a reflection; pixel build on a headline",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the pixel build is a decent idea, but the long empty open and cheap reflection weaken it",
+  "notable": false
+}

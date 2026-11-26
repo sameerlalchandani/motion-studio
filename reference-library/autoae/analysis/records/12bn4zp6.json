@@ -1,0 +1,85 @@
+{
+  "code": "12bn4zp6",
+  "title": "2-Point Mobile UI Breakdown Animation Connect User Feedback to 2 Key Concepts",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–8.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a user-post card rises into frame, then a camera move reveals two numbered labels connected to it by bracket lines",
+    "purpose": "tie one piece of user feedback or UI to two key concepts",
+    "audience": "product, UX and SaaS explainers",
+    "genre": ["ui-ux-walkthrough", "saas-software-demo"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; card centred lower-middle; two pill labels flank it above, joined by stepped connector lines",
+    "palette_note": "near-black charcoal ground, single electric violet accent with violet-to-dark gradient media area, white small UI type",
+    "lighting": "flat, no shadows; gradient fill gives the only depth",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "card > numbered labels > connector lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk UI sans (Inter-like), large outlined numerals inside pills (est.)",
+    "weights_scale": "regular ~3% W label text in final wide shot, larger in close-up; numerals ~1.5x label height",
+    "placement": "pills top-left and top-right of the card",
+    "line_breaks": "single line per pill",
+    "kinetic": ["slide-in"],
+    "readability": "medium; final labels are small in portrait"
+  },
+  "motion": {
+    "summary": "A UI card glides up from the bottom while the camera tracks it, a connector line starts drawing from its top, and the frame pushes in on the card edge to meet the second label. A cut to a wide shot then holds the finished diagram.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke"],
+    "easing": "long ease-out on the card rise and camera track (strip shows a smooth hump 0.4–3.0 s) (est.)",
+    "timing": "card rise 0.1–2.0 s; connector draws ~2.1 s; push-in to label 2 ~2.5–3.7 s; cut to wide ~3.7 s; settle by ~4.2 s, hold to 8.1 s (estimated from strip)",
+    "principles": "overlap: line starts drawing before the card settles",
+    "relationships": "camera follows the card, so the card stays near centre while the world moves"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.67, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "PySceneDetect cut from close-up to wide diagram"}],
+    "rhythm": "slow glide in, quick reframe, long read hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "flow-diagram", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [{"t": 0.4, "role": "setup", "what": "post card enters"}, {"t": 3.7, "role": "explanation", "what": "both concept labels visible, joined to card"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer card and stroke connectors with Trim Paths, 2D camera null tracking the card",
+    "remotion_approach": "camera wrapper div with interpolated translate/scale; SVG paths with strokeDashoffset for connectors; pill components with spring entries",
+    "assets_needed": "none beyond UI shapes; optional avatar/media",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Camera rides a UI card, then cuts wide to reveal its labelled callouts",
+      "technique_tags": ["path-draw-stroke", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 4.2,
+      "what": "The camera stays close on a rising card and starts a connector line, briefly glimpsing one label, then a hard cut shows the full diagram with two labels bracketed to the card.",
+      "why_it_works": "The close tracking builds curiosity about where the line leads; the wide cut pays it off in one frame.",
+      "sequence": ["card rises, camera follows", "connector stub draws from card top", "push toward one label", "hard cut to wide, both labels + brackets"],
+      "timing_easing": "~3.5 s close build, then cut; ease-out glide (est.)",
+      "requirements": "one card element, two pill labels, stepped SVG connectors",
+      "suitable_for": "UI feature callouts, feedback-to-insight mapping",
+      "unsuitable_for": "more than ~4 labels in portrait",
+      "variations": "three labels in an arc; zoom-out instead of a cut",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tidy single-accent UI and sensible close-to-wide reveal; final layout is small and sparse, labels hard to read on mobile",
+  "notable": false
+}

@@ -1,0 +1,72 @@
+{
+  "code": "nqqyas9n",
+  "title": "Pentagon Video Flowchart with Glowing Highlights & Text Links",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dashed pentagon traced edge by edge by a glowing node, which stamps a labelled badge at each vertex, ending with a big logo in the centre",
+    "purpose": "cyclical 4–5 step process or ecosystem diagram",
+    "audience": "business and explainer creators",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "pentagon centred; badges at four vertices with labels outside; large logo orb in the middle at the end",
+    "palette_note": "near-black ground with a soft grey centre glow; dashed grey guide outline; traced edges in an orange-to-yellow gradient; violet orb badges; orange labels",
+    "lighting": "glow on badges",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "centre logo > active node > labels > edges"
+  },
+  "typography": {"present": true, "faces": "bold sans (est.)", "weights_scale": "~2% W close, ~1% W wide", "placement": "outside each vertex", "line_breaks": "one short label each", "kinetic": ["typewriter"], "readability": "high in close-ups, low in the final wide"},
+  "motion": {
+    "summary": "A faint dashed pentagon shows the route. A glowing badge travels along each edge, turning the dashes into a solid gradient line behind it, while the camera follows closely and a label types at each corner. After the last edge the camera pulls back to the whole shape and a big logo pops into the centre.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "scale-burst"],
+    "easing": "node travel eases in and out per edge; camera moves are smooth bells on the strip (est.)",
+    "timing": "first edge 0.1–1.4 s; edges roughly every 1.4–1.8 s (strip bells ~2.3, ~4.0, ~5.6 s); pull-back 6.2–7.1 s; logo pops ~7.3–7.5 s; holds 6.73–7.47 and 8.37–10.7 s (measured)",
+    "principles": "anticipation: dashed guide shows the path before it's traced; staging: camera close on the active corner",
+    "relationships": "camera is tied to the travelling node; each badge stays where it was stamped"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "regular step beats, one pull-back, one final pop"},
+  "camera_3d": {"moves": ["follow", "pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["flow-diagram", "logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.4, "role": "setup", "what": "first step labelled"},
+      {"t": 5.0, "role": "explanation", "what": "third step labelled"},
+      {"t": 7.4, "role": "payoff", "what": "full shape with centre logo"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) dashed guide shape + solid gradient stroke with Trim Paths, badge on the trim end, camera null following, final scale-out",
+    "remotion_approach": "SVG polygon dashed guide; solid path dashoffset per edge; badge via getPointAtLength; container transform following the badge then interpolating to fit",
+    "assets_needed": "logo/icon per node",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Node traces a dashed polygon with a following camera, then pull-back",
+      "technique_tags": ["path-draw-stroke", "follow", "pull-out"],
+      "t_start": 0.1, "t_end": 7.5,
+      "what": "A dashed polygon outlines the route; a node travels each edge turning it solid and stamps a labelled badge at each corner while the camera follows it closely. At the end the camera pulls back to show the closed shape and a central mark.",
+      "why_it_works": "Close following gives each step its own moment, and the final pull-back reveals the system as a whole, so the viewer gets detail then overview.",
+      "sequence": ["dashed guide polygon", "node runs edge 1, line turns solid behind", "badge and label at vertex", "repeat per edge with camera follow", "pull back to wide", "central mark pops"],
+      "timing_easing": "~1.5 s per edge, ease-in-out; pull-back ~0.9 s (est.)",
+      "requirements": "polygon path, N labels",
+      "suitable_for": "cycles, ecosystems, 3–6 step processes",
+      "unsuitable_for": "branching or linear-only flows",
+      "variations": "triangle/square/hexagon; centre shows a number; edges colour-coded",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the follow-then-reveal structure is solid and reusable; final labels are too small and the orbs are generic",
+  "notable": false
+}

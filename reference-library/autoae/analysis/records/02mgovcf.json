@@ -1,0 +1,107 @@
+{
+  "code": "02mgovcf",
+  "title": "Viral Reels Sleek Professional Intro",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.23 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a line grows into a bar then a card holding a logo-headed figure, headline stacks, a column of labelled footage cards, and a profile with a progress ring that swaps a social icon for a brand mark",
+    "purpose": "professional personal-brand intro reel",
+    "audience": "personal brands, consultants, creators",
+    "genre": ["personal-intro-portfolio", "social-creator"],
+    "use_case": ["intro", "team-intro", "feature-showcase"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; card centred, headline above; footage cards stacked right with rotated labels on their left; final figure top-centre with ring and logo below",
+    "palette_note": "pure white; dark charcoal card; violet logo orb; steel-blue footage cards; sky-blue swoosh underline and ring; black type",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headline > figure card > footage cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), bold italic for the final name (est.)",
+    "weights_scale": "headline ~9% W medium; kicker ~4% W; rotated labels ~2% W",
+    "placement": "top, centred or left-aligned; labels rotated 90°",
+    "line_breaks": "kicker over larger line",
+    "kinetic": ["slide-in", "underline-draw", "blur-in", "kinetic-stack"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A thin line extends across white, thickens into a bar and unfolds into a card with a logo-headed figure, which pushes in. The headline whips in with motion blur, a blue swoosh underlines the next line, footage cards slide up one by one with rotated side labels, and a progress ring draws around an icon that swaps to the brand mark.",
+    "techniques": ["shape-morph", "path-draw-stroke", "stagger-cascade", "trail-motion-blur"],
+    "easing": "ease-out on morphs; fast whip with blur (est.)",
+    "timing": "line to bar to card 0.0–1.0 s (peaks ~0.3, 0.7 s); card push 1.6–2.4 s (peak ~2.3 s); headline whip 3.0–3.4 s (peak ~3.3 s); underline + footage cards 4.0–7.3 s; profile + ring draw 8.1–9.8 s (peak ~8.9 s); hold 9.97–12.27 s (measured)",
+    "principles": "follow-through: card keeps scaling after the morph",
+    "relationships": "each element grows out of the previous shape early on"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.3, "type": "morph", "duration": 0.7, "basis": "estimated", "note": "line becomes bar becomes card"},
+      {"t": 3.0, "type": "whip-pan", "duration": 0.4, "basis": "estimated"}
+    ],
+    "rhythm": "quick start, steady middle, long hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pan"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "progress-ring", "logo", "icons", "other:person-cutout"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "proof", "ending"],
+    "beats": [
+      {"t": 1.6, "role": "hook", "what": "figure card with headline"},
+      {"t": 7.3, "role": "proof", "what": "three work samples"},
+      {"t": 9.8, "role": "ending", "what": "profile with brand ring"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one shape layer animated line→rect→rounded card, trim-path underline and ring, rotated text labels, icon swap at ring completion",
+    "remotion_approach": "div with interpolated height/width/radius; SVG underline + circle with dashoffset; footage cards with staggered translateY; icon src swap when ring progress = 1",
+    "assets_needed": "figure photo, logo, footage thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Line grows into a bar, then a content card",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 0.0, "t_end": 1.0,
+      "what": "A hairline draws across the frame, thickens into a solid bar, then expands vertically into a rounded card with an image inside.",
+      "why_it_works": "Starting from a single line feels designed and intentional; the card seems to be built in front of you.",
+      "sequence": ["hairline draws", "thickens to a bar", "bar grows into a card", "image fades in and pushes in"],
+      "timing_easing": "~1 s, ease-out (est.)",
+      "requirements": "one rect element",
+      "suitable_for": "intros, profile reveals",
+      "unsuitable_for": "busy openers",
+      "variations": "card splits into two cards",
+      "basis": "estimated"
+    },
+    {
+      "family": "LOGO",
+      "name": "Progress ring completes and swaps the icon",
+      "technique_tags": ["path-draw-stroke", "swap-replace"],
+      "t_start": 8.1, "t_end": 9.8,
+      "what": "A thick ring draws around a platform icon, and as it closes the icon swaps to the brand mark.",
+      "why_it_works": "Completion triggers the change, so the brand reads as the result.",
+      "sequence": ["faint icon", "ring draws clockwise", "icon swaps at completion", "hold"],
+      "timing_easing": "~1.5 s, ease-in-out (est.)",
+      "requirements": "two icons, ring stroke",
+      "suitable_for": "'find me on', platform-to-brand handoffs",
+      "unsuitable_for": "multi-logo scenes",
+      "variations": "ring fills in segments per platform",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean layout and nice line-to-card start; the middle is generic, and logo-headed stock figure plus a real social icon as sample content",
+  "notable": false
+}

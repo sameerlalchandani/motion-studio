@@ -1,0 +1,87 @@
+{
+  "code": "z3dovp2p",
+  "title": "Corrra Launch Video Pt.3 · Prompt to Footage",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip + 1 strip 3.4–4.8 s @10fps (15 frames)",
+  "content": {
+    "subject": "full-frame footage pushed aside by a peach panel with a prompt box; a prompt types, the cursor hits send, and a halftone dot field resolves into new footage on a rounded card",
+    "purpose": "show 'type a prompt, get a video' as one continuous move",
+    "audience": "creators and marketers; AI-tool prospects",
+    "genre": ["tech-ai-explainer", "ui-ux-walkthrough", "saas-software-demo"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["minimal-editorial", "warm-friendly", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; prompt box centred with a small logo+label above; footage card centred with an even margin",
+    "palette_note": "pale peach panel, white prompt box, orange send button and orange halftone dots, muted green footage",
+    "lighting": "flat UI, slight card shadow",
+    "depth": "flat-2d",
+    "texture": "halftone dot grid during the transition",
+    "hierarchy": "prompt text > send button > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "serif label (est.) + UI sans in the prompt",
+    "weights_scale": "label ~2% W; prompt UI ~1% W",
+    "placement": "centred",
+    "line_breaks": "single prompt line",
+    "kinetic": ["typewriter"],
+    "readability": "low-medium; prompt text is small"
+  },
+  "motion": {
+    "summary": "The peach panel slides in from the left and shoves the footage out to the right while the prompt box grows and the prompt types. The cursor clicks send, orange dots scatter outward and fill a dense halftone grid that cross-fades into the next footage, which settles as a rounded card.",
+    "techniques": ["cursor-click-sim", "particle-burst", "reveal-by-shape-wipe", "ease-out-entrance"],
+    "easing": "panel push ease-in-out; dots ramp quickly from sparse to dense, then fade linearly (strip measured)",
+    "timing": "hold 0.07–1.1 s; push 1.1–2.2 s; typing 1.6–2.9 s; click ~3.3 s; dots scatter 3.5–3.7 s, dense grid 3.8–4.1 s, footage shows through 4.2–4.5 s, card settled ~4.6 s (strip measured)",
+    "principles": "anticipation: cursor rests on send before the click; follow-through: dots linger over the new footage",
+    "relationships": "the dots originate around the send button, making the click the cause of the transition"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.1, "type": "push-slide", "duration": 1.0, "basis": "estimated", "note": "UI panel pushes the footage off"},
+      {"t": 3.5, "type": "pixel-tile", "duration": 1.1, "basis": "measured", "note": "halftone dot field resolves into new footage"}
+    ],
+    "rhythm": "one input, one output; ~2 s each"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["search-bar", "video-footage-frames", "app-screen"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.63, "role": "setup", "what": "prompt box appears"},
+      {"t": 3.3, "role": "explanation", "what": "send clicked"},
+      {"t": 4.63, "role": "payoff", "what": "generated footage card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) panel with position keyframes and footage precomp pushed; Typewriter; CC Ball Action or a halftone/dot pattern with opacity ramp as the transition",
+    "remotion_approach": "flex container translateX for the push; prompt string slice; canvas dot grid where each dot's opacity = clamp(progress*2 - noise(i)) and radius shrinks as the next video fades in",
+    "assets_needed": "two footage clips, prompt UI component",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Halftone dot bloom as 'generating' transition",
+      "technique_tags": ["pixel-tile", "particle-burst"],
+      "t_start": 3.5, "t_end": 4.6,
+      "what": "After a send click, accent-coloured dots appear sparsely, fill into a dense halftone grid covering the UI, and then thin out to reveal the generated result.",
+      "why_it_works": "Reads as computation or rendering, gives the result a moment of suspense, and stays on brand with one colour.",
+      "sequence": ["click on send", "sparse dots scatter", "dense dot grid covers the frame", "result fades in under the dots", "dots fade, card settles"],
+      "timing_easing": "~1.1 s; fast fill (~0.5 s), slower reveal (~0.5 s) (measured)",
+      "requirements": "one accent colour",
+      "suitable_for": "AI generation, upload/processing, before/after reveals",
+      "unsuitable_for": "dark, cinematic pieces",
+      "variations": "dots sized by the next image's luminance (true halftone); dots spread radially from the click point",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear cause-and-effect demo with a fresh dot transition; UI is tiny and the warm palette is pleasant but generic",
+  "notable": false
+}

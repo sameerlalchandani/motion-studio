@@ -1,0 +1,85 @@
+{
+  "code": "ey5quod0",
+  "title": "Dynamic 3-Point Donut Chart Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": "275jdgw4",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a donut chart sweeps in, rotates its segments into place, then three leader-line labels draw out to the left",
+    "purpose": "show a three-part split with labelled segments",
+    "audience": "explainer, business and education content",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["chart-story", "comparison"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; heading and paragraph centred top; donut right-of-centre at mid-height; labels stacked to its left on leader lines",
+    "palette_note": "off-white grid paper with heavy grey vignette, red / steel-blue / grey segments, dark grey type and hairline leaders",
+    "lighting": "centre-bright vignette",
+    "depth": "flat-2d",
+    "texture": "graph-paper grid",
+    "hierarchy": "donut > heading > labels > body"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk medium heading, small regular labels (est.)",
+    "weights_scale": "heading ~4% W; labels ~2% W; body ~1% W",
+    "placement": "heading centred top; labels left on leader lines",
+    "line_breaks": "heading 1 line; body 3 lines",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "medium; labels small"
+  },
+  "motion": {
+    "summary": "A red arc sweeps around into a full ring while sliding inward, then blue and grey segments push in and the ring rotates to its final split. Thin leader lines then draw from each segment out to the left, with labels typing at their ends.",
+    "techniques": ["path-draw-stroke", "orbit-rotation", "stagger-cascade"],
+    "easing": "ease-in-out sweep with motion peak ~1.5–2.2 s; leaders draw linearly (est.)",
+    "timing": "heading 0.6–1.4 s; ring sweep 1.3–2.7 s; segments settle 2.7–4.0 s; leaders + labels 4.5–7.4 s (~0.8 s apart); hold to 10.1 s (estimated)",
+    "principles": "follow-through: ring keeps rotating briefly after segments arrive",
+    "relationships": "each leader starts from its own segment"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one fast sweep, then a slow label build and long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "arrows-callouts", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [{"t": 1.4, "role": "setup", "what": "heading in, ring sweeping"}, {"t": 7.4, "role": "explanation", "what": "all three segments labelled"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) stroked ellipse segments with Trim Paths and rotation, leader lines with Trim Paths, typewriter labels",
+    "remotion_approach": "SVG circles per segment with dasharray/dashoffset and a rotating group; polyline leaders by dashoffset with stagger",
+    "assets_needed": "grid texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Donut sweeps in, then leader lines draw out to labels",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.3, "t_end": 7.4,
+      "what": "A ring draws around as a single colour, splits into segments that rotate into position, then elbowed hairlines extend from each segment to text labels.",
+      "why_it_works": "The ring arrives as one shape for impact, and leaders tie each label to its slice without a legend.",
+      "sequence": ["single-colour arc sweeps 360°", "other segments push in and ring rotates", "leader 1 draws to label", "leaders 2 and 3 follow"],
+      "timing_easing": "sweep ~1.4 s ease-in-out; ~0.8 s between leaders (est.)",
+      "requirements": "donut with 2–5 segments, label slots",
+      "suitable_for": "budget splits, survey results",
+      "unsuitable_for": "precise small differences",
+      "variations": "centre total counts up; labels on alternating sides",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "competent chart build; leaders cross the ring awkwardly and text is tiny for portrait",
+  "notable": false
+}

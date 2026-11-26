@@ -1,0 +1,85 @@
+{
+  "code": "rprnsxt5",
+  "title": "Data Growth Trend Animation with 1 Title Reveal Transition",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip + 1 strip 2.9–4.0 s @30fps (34 frames)",
+  "content": {
+    "subject": "a white growth line draws on a dark card, then the camera dives into the rising stroke until its white fills the frame and becomes the title card",
+    "purpose": "growth-themed transition that lands on a title",
+    "audience": "business, finance and creator-growth content",
+    "genre": ["business-finance", "data-viz-infographic"],
+    "use_case": ["section-transition", "title-card", "stat-highlight"],
+    "tone": ["premium-luxury", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; rounded card centred upper-middle, line chart across its lower half; title centred on white after the dive",
+    "palette_note": "black frame, card in deep brown with copper-orange top glow, dark soft dome shapes below; pure white line; then white field with light-grey thin title",
+    "lighting": "copper top glow on the card; soft arcs suggest a lit stage",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "growth line > card > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans light (Poppins Light-like) (est.)",
+    "weights_scale": "light ~8% W, tight tracking",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["blur-in"],
+    "readability": "medium; light grey on white is low contrast at first, darkens by ~4.8 s"
+  },
+  "motion": {
+    "summary": "The card settles out of a zoom while a thin white line draws a jagged rise left to right. The camera then accelerates into the line's steep final segment with a slight roll; the stroke thickens until white swallows the frame, and the title fades in on the white.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "other:zoom-into-stroke"],
+    "easing": "card settles with ease-out; dive is a strong ease-in that accelerates into the white (measured in strip: small scale change 2.9–3.1 s, large 3.3–3.7 s)",
+    "timing": "card settle 0.1–1.2 s; line draws 1.1–2.4 s; dive 2.9–3.73 s, frame fully white at 3.73 s; title fades in 3.8–4.8 s; hold to 6.0 s (dive and white measured from strip, rest estimated)",
+    "principles": "anticipation: line thickens slowly before the rush; exaggeration: stroke becomes the whole frame",
+    "relationships": "camera aims along the line's final up-stroke, so the growth direction carries the transition"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.9, "type": "zoom-through", "duration": 0.83, "basis": "measured", "note": "camera dives into the white stroke until it fills the frame"}],
+    "rhythm": "calm chart build, one accelerating dive, quiet title"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "dutch-roll"],
+    "perspective": "2D with slight 3D card tilt during the dive",
+    "parallax": "none",
+    "lighting_materials": "glowing card"
+  },
+  "graphics": ["line-chart", "kpi-card"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 2.4, "role": "setup", "what": "growth line complete"}, {"t": 4.8, "role": "reveal", "what": "title on white"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer line with Trim Paths, camera/scale keyframes on a precomp targeting the line end, stroke width ramped as scale grows",
+    "remotion_approach": "SVG chart in a wrapper with transform-origin at the line's final segment; scale interpolated 1→40 with Easing.in(Easing.cubic) plus small rotate; white AbsoluteFill underneath for title",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Dive into the chart line until its stroke becomes the next frame",
+      "technique_tags": ["zoom-through", "element-carry-over"],
+      "t_start": 2.9, "t_end": 3.73,
+      "what": "After a growth line is drawn, the view rushes into its last rising segment, the white stroke grows to cover everything, and the new scene starts on that white.",
+      "why_it_works": "The data line literally becomes the stage for the message, so the transition reads as 'growth leads to this'. The accelerating ease gives it punch.",
+      "sequence": ["line complete, slight push", "roll a few degrees toward the stroke angle", "accelerating zoom into the up-stroke", "white fills frame", "title fades in"],
+      "timing_easing": "~0.83 s, strong ease-in, white at the final frame (measured)",
+      "requirements": "a bold-colour stroke, scale origin set to a point on the stroke",
+      "suitable_for": "growth stories, KPI-to-headline handoffs, chapter breaks",
+      "unsuitable_for": "falling trends (meaning reverses), busy charts",
+      "variations": "dive into a bar or a coloured slice; stroke colour becomes the brand background",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "the stroke-into-white transition is a clever, reusable idea with good acceleration; title styling is weak and low-contrast",
+  "notable": true
+}

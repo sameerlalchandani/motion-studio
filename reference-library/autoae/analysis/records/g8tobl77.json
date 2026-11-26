@@ -1,0 +1,91 @@
+{
+  "code": "g8tobl77",
+  "title": "0X100x Style 3D Bitcoin Growth Line Chart",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–7.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dark chart card that swings from a steep 3D tilt to face-on while a price line draws and a value counts up",
+    "purpose": "show an asset's price climb as a single dramatic chart moment",
+    "audience": "crypto and trading content viewers",
+    "genre": ["business-finance", "data-viz-infographic"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one rounded chart card centred at mid-height, coin badge top-right, value bottom-right, dashed axes",
+    "palette_note": "black ground, charcoal card with faint grid, thin blue rim light on one edge; line starts grey then turns deep red as it spikes",
+    "lighting": "blue edge glow on the card rim, soft vertical gradient on the card face",
+    "depth": "true-3d",
+    "texture": "faint grid on card",
+    "hierarchy": "price line > value counter > coin badge"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small UI sans for ticker and value (est.); condensed bold sans for end line",
+    "weights_scale": "ticker and value ~2% W, very small; end line ~6% W",
+    "placement": "ticker top-right of card, value bottom-right",
+    "line_breaks": "single tokens",
+    "kinetic": ["counter-roll"],
+    "readability": "low on the card (tiny labels); end line high"
+  },
+  "motion": {
+    "summary": "A chart card hangs at a steep perspective angle while its axes draw, then snaps flat to face camera and the price line climbs with a counter rolling up. Once the line spikes the card whips off left with heavy motion blur.",
+    "techniques": ["path-draw-stroke", "card-flip", "trail-motion-blur"],
+    "easing": "near-instant rotate to face-on around 2.0 s; slow linear line draw; fast ease-in whip-out (est.)",
+    "timing": "tilted axes draw 0.1–1.9 s; flatten at ~2.0 s (single flow spike on strip); line climbs 2.1–5.3 s with holds 2.54–3.29 and 3.38–5.5 s (measured); whip out ~5.6–6.3 s (flow peak ~5.9 s); end hold 6.38–8.0 s (measured)",
+    "principles": "anticipation is absent; colour change of the line acts as emphasis at the spike",
+    "relationships": "counter value tied to the line's progress"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 5.6, "type": "whip-pan", "duration": 0.7, "basis": "estimated", "note": "card exits left with motion blur, end line revealed"}
+    ],
+    "rhythm": "slow build, single sharp exit, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "card in perspective 3D, camera fixed",
+    "parallax": "none",
+    "lighting_materials": "matte dark plastic card with blue rim light"
+  },
+  "graphics": ["line-chart", "counter-number", "coin-badge", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "cta"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "tilted empty chart"},
+      {"t": 4.2, "role": "reveal", "what": "line spikes and turns red"},
+      {"t": 6.4, "role": "cta", "what": "end line holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer card with Y/X rotation keyframes, trim-path line, slider-driven number text, directional blur on exit",
+    "remotion_approach": "CSS 3D transform on the card div (rotateX/Y interpolate); SVG path dashoffset; interpolate number with Intl formatting; exit translateX with CSS blur",
+    "assets_needed": "coin icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Chart card snaps from steep tilt to face-on before the line runs",
+      "technique_tags": ["card-flip", "path-draw-stroke"],
+      "t_start": 0.1, "t_end": 5.3,
+      "what": "The empty chart starts at a steep 3D angle while only its axes draw, then rotates flat to face the viewer, and the data line climbs with the value counter.",
+      "why_it_works": "The tilt builds suspense and depth; snapping flat says 'now look', handing attention to the line.",
+      "sequence": ["card tilted ~40°, axes draw", "card rotates to face-on", "line draws left to right", "counter rolls up with it", "line turns accent colour at the spike"],
+      "timing_easing": "tilt hold ~2 s, flatten <0.3 s, line ~3 s linear (est.)",
+      "requirements": "one card, one path, one number",
+      "suitable_for": "price moves, growth metrics, single KPI story",
+      "unsuitable_for": "multi-series comparisons",
+      "variations": "flatten on a beat; card tilts back as line peaks; colour flips green/red with direction",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice rim-lit card but labels are unreadably small, long empty tilt and a branded end card",
+  "notable": false
+}

@@ -1,0 +1,95 @@
+{
+  "code": "7ttpxiq2",
+  "title": "Investigative Manuscript Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "top-down camera glides across a dark desk of case-file props, stopping on a clipboard, a manila folder and a toolbox, each carrying a text slot",
+    "purpose": "crime / investigation story opener that walks the viewer through evidence",
+    "audience": "true-crime, mystery and documentary creators",
+    "genre": ["history-documentary", "cinematic-narrative"],
+    "use_case": ["hook-opener", "intro", "title-card"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait, overhead flat-lay; props placed at angles; each 'stop' frames one prop large with text written on it; final frame defocuses to put an overlaid headline on top",
+    "palette_note": "near-black textured desk; kraft-brown clipboard and folder; red-tinted photos and red marker crosses; yellow ruler accent; white overlay type at the end",
+    "lighting": "soft top-light, real cast shadows under props, vignette",
+    "depth": "layered-2.5d",
+    "texture": "paper, kraft, grid sheet, film grain",
+    "hierarchy": "text on current prop > prop > surrounding props"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans printed onto props, rotated with them; clean sans for final overlay (est.)",
+    "weights_scale": "line 1 regular ~8% W; 'TEXT 3' bold caps ~18% W; final overlay ~7% W",
+    "placement": "on the prop surface, matching its rotation",
+    "line_breaks": "one line per prop",
+    "kinetic": ["blur-in", "scale-pop", "static"],
+    "readability": "medium-high; each stop holds 2–3 s"
+  },
+  "motion": {
+    "summary": "A clipboard slides up into frame, the camera settles on it and its text fades in, then the camera glides and rotates to a manila folder where crossed-out text and a bold line appear. A last glide down lands on a toolbox as a marker arrow draws, then the frame blurs and an overlay headline appears.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "collage-pop"],
+    "easing": "slow ease-in-out camera glides (est.)",
+    "timing": "clipboard enters 0.5–2.9 s; stop 1 ~2.9–5.4 s; glide 5.5–6.6 s (cut detected ~5.87 s); stop 2 + 'TEXT 3' scale-in 6.6–10.4 s; glide 10.5–11.5 s; arrow draw ~11–12 s; defocus + overlay 12.3–14.2 s; hold 13.37–14.23 s (measured)",
+    "principles": "anticipation: each glide eases out of a hold; overlap: arrow draws while the camera is still settling",
+    "relationships": "text is printed on props and rotates with them, so the camera move reveals copy as part of the world"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 5.6, "type": "whip-pan", "duration": 0.9, "basis": "estimated", "note": "fast overhead glide to the folder (detected as a cut ~5.87 s)"},
+      {"t": 12.3, "type": "blur-transition", "duration": 0.8, "basis": "estimated", "note": "scene defocuses for the overlay headline"}
+    ],
+    "rhythm": "three stops of ~3 s linked by ~1 s glides; slow and deliberate"
+  },
+  "camera_3d": {"moves": ["pan", "dutch-roll", "rack-focus"], "perspective": "overhead 2D flat-lay", "parallax": "minimal; props are flat images", "lighting_materials": "photographic props with soft shadows"},
+  "graphics": ["photo-frames", "hand-drawn-doodle", "other:flat-lay-props"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup", "reveal"], "beats": [{"t": 2.9, "role": "hook", "what": "first clue on clipboard"}, {"t": 8.5, "role": "emphasis", "what": "bold line on case folder"}, {"t": 13.5, "role": "reveal", "what": "overlay headline over blurred desk"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) large 2D desk precomp with prop PNGs; 2D camera via null position/rotation keyframes with easy-ease; text layers parented to props; final Camera Lens Blur",
+    "remotion_approach": "one big desk canvas (e.g. 3000x5000) inside a transform container; keyframe list of {x,y,rotate,scale} stops interpolated with Easing.inOut; props as Img with box-shadow; filter blur on the last stop",
+    "assets_needed": "6–10 cut-out props on transparent backgrounds, desk texture",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Overhead flat-lay tour with copy printed on props",
+      "technique_tags": ["other:flat-lay-camera-tour", "ease-out-entrance"],
+      "t_start": 0.5, "t_end": 12.3,
+      "what": "A virtual overhead camera glides and rolls across a large desk layout, pausing on one object at a time; the text for each beat sits on that object, rotated with it.",
+      "why_it_works": "The viewer feels they are examining evidence rather than reading slides, and each glide becomes a natural chapter break.",
+      "sequence": ["first prop slides into frame", "camera settles, text appears on prop", "glide + roll to next prop", "text appears with a mark-up (crossed out, stamped)", "final glide, then defocus for an overlay"],
+      "timing_easing": "~3 s stops, ~1 s ease-in-out glides with 10–25° roll (est.)",
+      "requirements": "a designed flat-lay with 3+ hero props and room between them",
+      "suitable_for": "mystery hooks, case studies, 'what's in the box' reveals, recipe or tool flat-lays",
+      "unsuitable_for": "fast-paced edits; text-heavy content",
+      "variations": "push-in instead of glide; handheld drift; real footage flat-lay",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Strike-through then bold replacement",
+      "technique_tags": ["scale-pop", "other:strike-through-mark"],
+      "t_start": 6.6, "t_end": 9.5,
+      "what": "A line of text on a folder gets red marker crosses over it, then a much bolder line scales in beneath it as the 'real' answer.",
+      "why_it_works": "Showing the rejected version first gives the new line contrast and a sense of discovery.",
+      "sequence": ["first line on folder", "red X marks draw over it", "bold caps line scales in underneath"],
+      "timing_easing": "crosses ~0.3 s, bold line ~0.5 s ease-out (est.)",
+      "requirements": "two lines of copy, marker brush",
+      "suitable_for": "myth vs fact, correction reveals, plot twists",
+      "unsuitable_for": "positive-only messaging",
+      "variations": "strike-through line instead of X; stamp 'FALSE'",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric, well-lit flat-lay and a genuinely cinematic camera tour; long holds and prop clichés (gun, magnifier) keep it stock",
+  "notable": false
+}

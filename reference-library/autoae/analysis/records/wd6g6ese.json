@@ -1,0 +1,85 @@
+{
+  "code": "wd6g6ese",
+  "title": "Infinity Loop Animation Dual Concept Reveal for Continuous Process with 2 Text Slots",
+  "folder": "autoae-templates-04",
+  "variant_of": "12bn4zp6",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–8.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a gradient stroke draws a figure-eight loop linking two labelled endpoints",
+    "purpose": "show two concepts feeding each other in a continuous cycle",
+    "audience": "business, product and process explainers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; infinity loop centred, label inside each lobe beside a dot at the lobe's outer end",
+    "palette_note": "charcoal ground, magenta-to-violet-to-blue gradient stroke, magenta and blue endpoint dots, soft grey track behind the stroke",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "gradient loop > endpoint dots > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans (est.)",
+    "weights_scale": "medium, small (~3% W in final framing)",
+    "placement": "inside each loop lobe, next to its dot",
+    "line_breaks": "single line",
+    "kinetic": ["blur-in"],
+    "readability": "medium; text small once the camera pulls out"
+  },
+  "motion": {
+    "summary": "A magenta dot appears beside label 1, then a stroke shoots out of it and traces a long S while the camera chases its head to the second label, where it turns blue. The camera then pulls back as the stroke closes the figure-eight over a faint grey track.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance"],
+    "easing": "ease-in-out stroke draw with fast middle (strip peaks ~1.9 s and ~5.0 s); slow camera settle (est.)",
+    "timing": "dot + label 1 0.1–0.6 s; stroke draw and chase 1.0–2.7 s; label 2 ~2.2–2.7 s; loop closes and camera pulls out 3.2–6.4 s; hold 6.7–8.1 s (estimated from sheet and strip)",
+    "principles": "follow-through: camera lags the stroke head; overlap: second label resolves while the stroke is still drawing",
+    "relationships": "camera tracks the stroke head, then releases into a wide framing"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quiet start, fast chase, slow reveal, held loop"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "loop"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "first concept appears"}, {"t": 2.6, "role": "explanation", "what": "second concept reached by the stroke"}, {"t": 6.4, "role": "loop", "what": "closed infinity shape holds"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer lemniscate with Trim Paths and gradient stroke, 2D camera null following the stroke end",
+    "remotion_approach": "SVG lemniscate path, linearGradient stroke, strokeDashoffset interpolated; getPointAtLength drives a camera transform for the chase",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Camera chases a drawing stroke from one concept to the other, then pulls back to the closed loop",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 1.0, "t_end": 6.4,
+      "what": "A gradient line grows from concept A and the frame follows its tip to concept B, then the view widens as the line closes into an infinity symbol over a faint guide track.",
+      "why_it_works": "Following the tip turns a static diagram into a journey; the pull-back reveals the cycle as a payoff.",
+      "sequence": ["dot + label A", "stroke shoots out, camera follows tip", "tip arrives at B, colour shifts to B's hue", "camera pulls out while stroke completes the loop"],
+      "timing_easing": "~1.7 s chase, ~3 s pull-out, ease-in-out (est.)",
+      "requirements": "SVG path, gradient stroke, two labels",
+      "suitable_for": "feedback loops, build-measure-learn, two-sided cycles",
+      "unsuitable_for": "linear processes; more than two nodes",
+      "variations": "circle with three nodes; dot travels the loop continuously after closing",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean gradient line and a good chase-then-reveal camera; small labels and a generic gradient keep it stock",
+  "notable": false
+}

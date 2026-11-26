@@ -1,0 +1,73 @@
+{
+  "code": "0a0meqps",
+  "title": "Newspaper-Style Chart Animation 3 Data Points",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a three-bar horizontal chart on textured paper; title, paragraph, axis ticks, values and bar labels all type on in sequence",
+    "purpose": "present three percentages in a print/editorial style",
+    "audience": "news, business and explainer creators",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["minimal-editorial", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; chart block left-aligned in the upper half: title, small paragraph, three cornflower-blue bars, % values at the right edge, axis ticks below",
+    "palette_note": "warm off-white paper with faint grid and grey vignette; one cornflower-blue bar colour; black title, grey small text",
+    "lighting": "central light falloff (vignette)",
+    "depth": "flat-2d",
+    "texture": "paper with grid, subtle frame-by-frame flicker/boil",
+    "hierarchy": "bars > title > values > small copy"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans (est.)",
+    "weights_scale": "title medium ~3% W; body, labels and ticks ~1% W",
+    "placement": "left-aligned block",
+    "line_breaks": "title one line; paragraph 3 lines",
+    "kinetic": ["typewriter"],
+    "readability": "low; most text is tiny for 720p"
+  },
+  "motion": {
+    "summary": "The bars are already present from the first frame; the title, paragraph, axis tick labels, percentage values and bar labels each type on one after another. A constant paper flicker runs throughout.",
+    "techniques": ["other:texture-boil"],
+    "easing": "linear character reveals (est.)",
+    "timing": "title types 0.5–1.3 s; values and axis ticks 1.3–3.6 s; paragraph 1.8–3.6 s; bar labels 4.2–6.6 s; static from ~6.6 s apart from flicker (hold 1.13–9.1 s by flow measure, flicker dominates diff)",
+    "principles": "none: no anticipation, overshoot or overlap of note",
+    "relationships": "strictly sequential reveals; bars never animate"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow, linear typing; long static end"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["bar-chart", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "proof"], "beats": [{"t": 1.2, "role": "setup", "what": "chart title"}, {"t": 6.6, "role": "proof", "what": "all three bars labelled"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer bars, typewriter text presets, paper texture with posterize-time wiggle for boil",
+    "remotion_approach": "SVG bars; text slices by Math.floor(frame*charsPerFrame); paper texture background offset by random(frame step 3) for boil",
+    "assets_needed": "paper texture",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Print-style chart annotated by typed labels",
+      "technique_tags": ["typewriter", "other:texture-boil"],
+      "t_start": 0.5, "t_end": 6.6,
+      "what": "A minimal horizontal bar chart on paper texture where the motion lives entirely in the labels: title, values, ticks and bar names type on in sequence while the paper boils.",
+      "why_it_works": "The texture boil keeps a static chart feeling alive and editorial; typed labels pace the reading. (Weak here because the bars themselves never move.)",
+      "sequence": ["paper + bars present", "title types", "values and axis ticks type", "description types", "bar labels type one by one"],
+      "timing_easing": "~6 s total, linear (est.)",
+      "requirements": "chart data, paper texture",
+      "suitable_for": "print/newspaper themed explainers",
+      "unsuitable_for": "punchy social hooks; small screens (text too small)",
+      "variations": "grow the bars with ease-out as each label types; ink-bleed reveal on bars",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 1,
+  "craft_note": "static bars, microscopic type and slow linear typing; only the paper boil adds anything",
+  "notable": false
+}

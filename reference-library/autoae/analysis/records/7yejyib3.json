@@ -1,0 +1,90 @@
+{
+  "code": "7yejyib3",
+  "title": "0X100x Style Cinematic News Audience Mockup",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–3.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dark crowd of faceless 3D mannequin heads seen from behind, watching an old antenna TV whose screen cycles through footage slots",
+    "purpose": "frame news or viral clips as 'what everyone is watching' for a hook",
+    "audience": "news, commentary and finance creators",
+    "genre": ["3d-motion-product-viz", "social-creator", "cinematic-narrative"],
+    "use_case": ["hook-opener", "feature-showcase"],
+    "tone": ["dramatic-cinematic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; TV in the upper third, centred; rows of silhouette heads fill the lower two-thirds as a foreground frame; one head in the middle row lit blue",
+    "palette_note": "near-black ground with a faint navy top glow; black matte mannequins; screen content indigo/violet; a small red news tag; one cobalt highlight on the lit head",
+    "lighting": "screen acts as the key light; rim highlight on one head; heavy falloff",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "screen content > lit head > crowd silhouettes"
+  },
+  "typography": {
+    "present": true,
+    "faces": "placeholder serif bold inside the screen slot (template filler); tiny sans lower-third tag (est.)",
+    "weights_scale": "slot text is placeholder only",
+    "placement": "inside the TV screen",
+    "line_breaks": "n/a",
+    "kinetic": ["swap-replace"],
+    "readability": "n/a (footage slot)"
+  },
+  "motion": {
+    "summary": "The camera eases in over the crowd while the TV screen swaps between footage slots and one viewer's head lights up blue. After ~1 s the frame is nearly still, holding on the scene as a loop.",
+    "techniques": ["ease-out-entrance", "glow-pulse"],
+    "easing": "soft ease-out push settling by ~0.8 s (est.)",
+    "timing": "push and head light-up 0.1–0.8 s (flow peak ~0.4 s); screen slot swaps ~0.3 s and ~1.1 s; holds 0.83–2.43 and 2.5–3.43 s (measured)",
+    "principles": "staging: crowd silhouettes frame the screen; minimal motion keeps focus on the footage",
+    "relationships": "lit head and screen change together, implying the viewer reacts"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.3, "type": "hard-cut", "duration": 0.0, "basis": "estimated", "note": "screen content swaps inside the TV, not a full-frame cut"}
+    ],
+    "rhythm": "quick settle, then a long static hold for the footage"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "perspective 3D, over-the-shoulder from behind the crowd",
+    "parallax": "slight between head rows during the push",
+    "lighting_materials": "matte black figures, emissive screen, one blue rim light"
+  },
+  "graphics": ["3d-object", "video-footage-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "crowd watching a screen"},
+      {"t": 1.1, "role": "setup", "what": "final footage slot holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-rendered 3D crowd plate with footage corner-pinned into the screen, light layer on one head",
+    "remotion_approach": "static rendered background PNG/video, OffthreadVideo in a CSS-transformed screen rect, slight scale push via interpolate",
+    "assets_needed": "3D crowd + TV render, user footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Silhouette audience frames a screen-in-scene",
+      "technique_tags": ["other:screen-in-scene", "glow-pulse"],
+      "t_start": 0.1, "t_end": 3.4,
+      "what": "Rows of dark faceless heads in the foreground look at a screen placed in the upper frame; the user's clip plays inside it, and one head picks up a coloured rim light.",
+      "why_it_works": "The audience tells the viewer 'this is what people are watching', adding social proof and scale to any clip with no copy.",
+      "sequence": ["slight push-in over the crowd", "screen shows the clip", "one head lights in the accent colour", "hold"],
+      "timing_easing": "~0.8 s settle then static (est.)",
+      "requirements": "pre-rendered crowd plate or simple silhouette shapes; a footage slot",
+      "suitable_for": "news hooks, reaction setups, 'everyone is talking about' openers",
+      "unsuitable_for": "bright or playful brands",
+      "variations": "screen flickers between clips on beat; more heads light up as the claim grows",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "moody, readable composition with a strong idea; very little motion after the first second",
+  "notable": false
+}

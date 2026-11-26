@@ -1,0 +1,92 @@
+{
+  "code": "i9wf9y6z",
+  "title": "Dynamic Character Animation with Bold Newspaper-Style Text & Logo Reveal",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a character poster with one huge word repeated above and below, a name card slams on, text lines stack over it, and a final line closes",
+    "purpose": "punchy vertical personal-brand or creator intro",
+    "audience": "short-form creators, personal brands",
+    "genre": ["kinetic-typography", "personal-intro-portfolio"],
+    "use_case": ["intro", "title-card", "logo-reveal"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; character centred inside a double white frame; giant word top (behind) and bottom (in front); later a tilted instant-photo card centred with text stacked above",
+    "palette_note": "dark violet-grey ground with faint grid/crack texture; white and bright yellow display words; white double-rule frame; cream instant-photo card with violet logo",
+    "lighting": "frame glow, text glow",
+    "depth": "layered-2.5d",
+    "texture": "faint cracked/grid overlay",
+    "hierarchy": "giant word > character > name card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy grotesque caps for the poster word; bold sans for stacked lines (est.)",
+    "weights_scale": "poster word ~45% W; stacked lines ~8% W",
+    "placement": "poster word top and bottom; lines stacked above the card",
+    "line_breaks": "one word twice; then 1–3 short lines",
+    "kinetic": ["kinetic-stack", "blur-in", "swap-replace"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The poster brightens in steps, the repeated word flashing from grey to white and yellow, with the frame lighting up. A name card slams over it, the view switches to the card where lines stack and replace each other above it, then a whip lands on a single closing line.",
+    "techniques": ["glow-pulse", "physics-drop", "stagger-cascade"],
+    "easing": "poster brightening ease-out; slam and whip are sharp spikes (~1.5 s and ~3.9–4.1 s) (est.)",
+    "timing": "poster flash 0.1–1.0 s; card slam 1.3–1.7 s; card scene 2.0–3.7 s with line stacks ~2.3, 3.0, 3.3, 3.6 s; whip 3.9–4.1 s (cut 4.0 s); closing line 4.1–4.5 s; hold 4.5–5.03 s (measured cut/hold, rest estimated)",
+    "principles": "overlap: new lines push old ones up while fading",
+    "relationships": "the same word above and below the character sandwiches him, poster-style"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.9, "type": "zoom-through", "duration": 0.2, "basis": "estimated", "note": "from poster to close card"},
+      {"t": 4.0, "type": "blur-transition", "duration": 0.2, "basis": "measured"}
+    ],
+    "rhythm": "three fast acts in 5 s"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap"],
+    "perspective": "flat 2D",
+    "parallax": "word behind vs in front of the character",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "photo-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 0.7, "role": "hook", "what": "poster word fully lit"},
+      {"t": 1.7, "role": "reveal", "what": "name card slams on"},
+      {"t": 4.3, "role": "ending", "what": "closing line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers above and below a cut-out (one behind, one in front), brightness keys, card with position/rotation slam",
+    "remotion_approach": "z-ordered layers: word, character Img, word; opacity/brightness steps; card spring from above; stacked lines with translateY",
+    "assets_needed": "character cut-out, logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Repeated poster word sandwiching a portrait",
+      "technique_tags": ["glow-pulse", "other:depth-sandwich"],
+      "t_start": 0.1, "t_end": 1.0,
+      "what": "One huge word appears twice, behind the subject at the top and in front at the bottom, and both copies brighten from dull to full colour.",
+      "why_it_works": "The behind/in-front layering gives depth to a flat cut-out and the repetition reads like a bold sports poster.",
+      "sequence": ["dim word top and bottom", "frame and words brighten in steps", "bottom copy reaches full accent colour"],
+      "timing_easing": "~0.9 s, stepped brightening (est.)",
+      "requirements": "a cut-out subject and a 3–5 letter word",
+      "suitable_for": "athlete/creator intros, motivational hooks",
+      "unsuitable_for": "long words",
+      "variations": "word scrolls horizontally behind; different words top and bottom",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "bold poster layering; generic AI-style character and rushed second half",
+  "notable": false
+}

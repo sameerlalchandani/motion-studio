@@ -1,0 +1,80 @@
+{
+  "code": "73f4t586",
+  "title": "Pop-Up Character with Animated Text",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–4.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a presenter in a suit (face slot as a circle) pops up gesturing, with a big wobbling headline arcing in above",
+    "purpose": "reaction or announcement frame: person presents a bold headline",
+    "audience": "social creators, meme-style edits",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "announcement"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter waist-up at lower centre; headline wide across the top third",
+    "palette_note": "near-black ground; dark suit with red tie; neon yellow headline with yellow glow; green placeholder face disc",
+    "lighting": "glow on headline",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline > presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed italic caps (est.)",
+    "weights_scale": "~9% W",
+    "placement": "top third, centred",
+    "line_breaks": "one line, two words",
+    "kinetic": ["stretch-squash", "slide-in"],
+    "readability": "high; letters wobble but stay legible"
+  },
+  "motion": {
+    "summary": "The presenter pops up from below as the headline swoops in on an arc from the lower left and lands above. Letters keep a jelly wobble for the whole hold, then everything whips out down-left with blur.",
+    "techniques": ["elastic-bounce", "trail-motion-blur", "continuous-loop"],
+    "easing": "springy arrival; continuous sinusoidal wobble during the hold (est.)",
+    "timing": "presenter and headline 0.0–0.8 s (detected cut ~0.27 s); wobble hold ~0.8–3.4 s; exit swoop ~3.4–3.8 s (detected cut ~3.75 s); empty ~3.9–4.2 s",
+    "principles": "follow-through: letters keep wobbling after landing",
+    "relationships": "headline enters and exits on the same arc"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [{"t": 3.7, "type": "whip-pan", "duration": 0.3, "basis": "estimated", "note": "headline and presenter swoop out"}],
+    "rhythm": "pop, long wobbling hold, swoop out"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [{"t": 0.4, "role": "hook", "what": "presenter and headline arrive"}, {"t": 3.7, "role": "emphasis", "what": "exit"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) keyed presenter footage; text on path or warp with wiggle expression; motion blur",
+    "remotion_approach": "presenter video/PNG translateY spring; headline per-letter rotate/translate with sin(frame) offsets; arc entry via path interpolation",
+    "assets_needed": "presenter cut-out or keyed footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Jelly-wobble headline above a presenter",
+      "technique_tags": ["stretch-squash", "continuous-loop"],
+      "t_start": 0.0, "t_end": 3.8,
+      "what": "A big headline swoops in on an arc and then never fully settles: each letter keeps a gentle out-of-phase wobble while a presenter gestures beneath it.",
+      "why_it_works": "The constant wobble keeps a long hold lively and feels comedic, matching a 'look at this' gesture.",
+      "sequence": ["presenter pops up", "headline arcs in from a corner", "letters wobble out of phase", "everything swoops out on the same arc"],
+      "timing_easing": "arrival ~0.5 s spring; wobble ~1–2 Hz (est.)",
+      "requirements": "presenter footage or cut-out, short bold headline",
+      "suitable_for": "reaction hooks, meme formats, announcements",
+      "unsuitable_for": "serious or premium content",
+      "variations": "wobble amplitude driven by audio level",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun energy, but neon yellow italic and stock presenter are cheap",
+  "notable": false
+}

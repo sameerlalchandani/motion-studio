@@ -1,0 +1,68 @@
+{
+  "code": "q98f49w6",
+  "title": "Rising Bar Chart 2 Logo Reveal",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two extruded bars with logo tiles on top jostle in height, then one bar rockets up out of frame in a burst of dust",
+    "purpose": "playful A vs B race where one brand wins",
+    "audience": "social, brand comparisons, creator rivalries",
+    "genre": ["data-viz-infographic", "logo-brand-ident"],
+    "use_case": ["comparison", "chart-story", "logo-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two bars left and right in the lower half; logos sit on the bar tops; later the winning bar fills the left third vertically",
+    "palette_note": "dark violet ground with faint grid; olive-yellow bar and violet bar, both with a lit top face and darker side",
+    "lighting": "flat shading on the extrusion faces",
+    "depth": "layered-2.5d",
+    "texture": "dust/smoke particles on the burst",
+    "hierarchy": "bar heights > logos"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "The two bars bob up and down in a slow tug of war with the right bar ahead. Then the left bar surges upward, the view tilts up with it so the loser sinks low in frame, and dust and debris kick off the rising bar before everything settles.",
+    "techniques": ["physics-drop", "particle-burst", "follow-through-overlap"],
+    "easing": "slow sine-like bobbing; explosive ease-out surge (est.)",
+    "timing": "bobbing 0.0–5.5 s with small holds (measured holds 1.2–3.3, 3.33–3.83, 4.27–5.3 s); surge ~5.7–6.8 s (strip spike from ~6.4 s); debris and shake ~6.8–8.5 s; settles ~9 s (estimated)",
+    "principles": "anticipation: long jostle before the surge; follow-through: debris after the bar stops",
+    "relationships": "bars move in counter-phase during the jostle; the camera rides the winning bar"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "long tension, one explosive move, decay"},
+  "camera_3d": {"moves": ["tilt", "shake"], "perspective": "2.5D extruded bars, front view", "parallax": "none", "lighting_materials": "flat shaded faces"},
+  "graphics": ["bar-chart", "logo", "3d-object"],
+  "audio": {"present": true, "notes": "not listened; the surge likely carries a whoosh/impact"},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [{"t": 0.63, "role": "setup", "what": "two contenders"}, {"t": 3.3, "role": "comparison", "what": "heights trade back and forth"}, {"t": 6.83, "role": "payoff", "what": "winner surges out of frame"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer bars with faux extrusion, scale-Y keyframes, camera/null tilt, particle or stock smoke for debris",
+    "remotion_approach": "two bar components (front + top + side faces); height driven by noise() then a spring to a huge value; container translateY to follow; small canvas particle burst",
+    "assets_needed": "two logos; optional smoke sprite",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Tug-of-war bars, then a runaway winner",
+      "technique_tags": ["physics-drop", "particle-burst"],
+      "t_start": 0.0, "t_end": 8.5,
+      "what": "Two bars with logos on top rise and fall against each other for a while, then one shoots up past the frame top with dust, and the camera follows it so the other is left small at the bottom.",
+      "why_it_works": "The jostle builds suspense, and the runaway surge turns a dry comparison into a punchline.",
+      "sequence": ["two bars bob in counter-phase", "lead switches once or twice", "one bar surges upward", "camera tilts with it, loser drops low", "dust settles"],
+      "timing_easing": "~5.5 s tension, ~1 s surge with strong ease-out (est.)",
+      "requirements": "two items to compare",
+      "suitable_for": "brand rivalries, before/after growth, poll results",
+      "unsuitable_for": "precise data",
+      "variations": "three bars; loser bar crumbles; counter numbers on the bars",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "good comedic structure; the tension phase is too long and the bars look cheap",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "6s5npcxh",
+  "title": "Apple Map Path Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.80 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dark city map in an app window; the map goes dark except for a location dot's heading cone that sweeps around searching, then the view zooms in as the cone locks on a goal icon above a 'find path' button",
+    "purpose": "metaphor for searching for the right direction (e.g. a path to money/success), styled as a maps UI",
+    "audience": "business / self-improvement / tech viewers",
+    "genre": ["ui-ux-walkthrough", "maps-timelines-geo", "social-creator"],
+    "use_case": ["hook-opener", "app-demo", "map-route"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; rounded app window centred on a deep violet ground; blue location dot at centre; after the zoom the window fills the frame and the cone points straight up to an icon, button below the dot",
+    "palette_note": "near-black map with violet/magenta/cyan street lines and POI dots, system-blue location dot and pill button, deep violet surround",
+    "lighting": "everything outside the cone is black, like a torch beam",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "cone + dot > goal icon > button > map"
+  },
+  "typography": {
+    "present": true,
+    "faces": "system sans (SF-like, est.)",
+    "weights_scale": "button label ~2.5% W",
+    "placement": "pill button under the dot",
+    "line_breaks": "1 line",
+    "kinetic": ["scale-pop"],
+    "readability": "medium; button text small"
+  },
+  "motion": {
+    "summary": "The full map shows briefly, then darkens so only a wedge-shaped heading cone from the location dot reveals it; the cone swings around the dot several times as if searching. The window then zooms to full frame and the cone settles pointing up at a goal icon while a button pops in below.",
+    "techniques": ["mask-reveal", "orbit-rotation", "ease-out-entrance", "scale-burst"],
+    "easing": "cone swings ease in and out of each direction; zoom is a smooth ease-in-out (est.)",
+    "timing": "full map 0.1–0.6 s; darken + cone sweeps ~0.7–4.2 s (low steady flow on strip); button appears ~4.2 s; zoom-in 4.3–5.0 s (flow peak ~4.6 s); hold 5.2–6.83 s (measured)",
+    "principles": "anticipation: the searching sweeps build tension before the lock-on",
+    "relationships": "the cone is both a mask and a pointer: it decides what map is visible and where to look"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.3, "type": "zoom-through", "duration": 0.7, "basis": "estimated", "note": "window scales to fill the frame"}
+    ],
+    "rhythm": "slow searching, one zoom, short hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["map", "app-screen", "browser-window", "icons"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["hook", "problem", "payoff"],
+    "beats": [
+      {"t": 0.3, "role": "hook", "what": "map with location dot"},
+      {"t": 1.5, "role": "problem", "what": "cone searches in the dark"},
+      {"t": 4.8, "role": "payoff", "what": "cone locks onto the goal"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) map artwork with a wedge-shaped mask whose rotation is keyframed, black solid over the rest, window precomp scaled for the zoom",
+    "remotion_approach": "map Img under a CSS mask-image: conic-gradient wedge rotated by interpolate; wrapper scale for zoom; button spring pop",
+    "assets_needed": "stylised map image, goal icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Heading-cone torch reveal that searches, then locks on",
+      "technique_tags": ["mask-reveal", "orbit-rotation"],
+      "t_start": 0.7, "t_end": 5.0,
+      "what": "A map goes dark except for the wedge of a location dot's heading cone, which sweeps around like a torch, revealing fragments of the map, then settles on a target.",
+      "why_it_works": "Borrowing the familiar maps-app heading cone turns 'looking for direction' into a literal, tense visual; the lock-on is a clear resolution.",
+      "sequence": ["full map visible", "map darkens outside the cone", "cone sweeps in several directions", "cone stops on a target icon", "camera zooms in; CTA button pops"],
+      "timing_easing": "sweeps ~0.5–0.8 s each, ease-in-out; zoom ~0.7 s (est.)",
+      "requirements": "a map texture, a dot, a wedge mask",
+      "suitable_for": "'finding your path', search features, direction/goal metaphors",
+      "unsuitable_for": "real routing data or precise geography",
+      "variations": "cone reveals multiple candidate goals; cone widens on lock-on; route line draws to the goal",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clever use of a familiar UI metaphor and a nice torch-mask; emoji goal icon and small button cheapen the payoff",
+  "notable": true
+}

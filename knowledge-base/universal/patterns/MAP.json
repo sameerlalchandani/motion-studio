@@ -1,0 +1,869 @@
+[
+ {
+  "id": "U-MAP-CURVED-MAP-PIN-FLIGHT",
+  "name": "Camera flies a curved map, pinning a photo at each stop",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "139w28ov",
+    "t": [
+     0.1,
+     12.5
+    ],
+    "craft": 3,
+    "note": "antique parchment map bent into a globe-like curve; the camera glides between continents and at each a torn-edge photo drops with a shadow and a red pin"
+   }
+  ],
+  "genres": [
+   "maps-timelines-geo",
+   "history-documentary",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "map-route",
+   "timeline",
+   "feature-showcase"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "dolly-3d",
+   "physics-drop"
+  ],
+  "communicates": "This story spans places; these people belong to these places.",
+  "why_it_works": "Bending a flat map sells travel across the world without building a full globe, and pinned photos tie people to locations like an investigator's board.",
+  "visual_elements": "Large map texture with curvature; torn-edge photos with drop shadows; pin graphic; vignette.",
+  "layout": "Stop region slightly below centre with the photo landing beside its label. Portrait works well because the curve fills the tall frame; landscape needs a wider map.",
+  "sequence": [
+   "Camera glides over the curved map",
+   "Descends toward region A",
+   "Photo drops in from above with a growing shadow; pin lands",
+   "Short push closer, then ease out",
+   "Fly to region B and repeat",
+   "Optional final pull-out showing all pins"
+  ],
+  "timing": {
+   "duration_s": "flights ~2; drops ~0.4; ~4 per stop",
+   "pacing": "Documentary or character-roster intro; 2-4 stops"
+  },
+  "easing": "Flights on C.heavy (slow push-off, decisive arrival); photo drop on withBounce(LIB['in.cubic'], 0.4) with a tiny settle; pin on spring({response:0.3, damping:0.7}); push-in on C.drift.",
+  "motion_character": "Weighty, cinematic camera; the photo drop is the one physical, slightly bouncy moment.",
+  "typography": "Map labels are part of the texture; optional date or name captions on the photos.",
+  "camera_3d": "True 3D: map texture on a large sphere segment or a plane bent in a vertex shader; perspective camera dollies between targets. A 2.5D fallback uses a barrel-distorted plane and scale moves.",
+  "audio": "Low airy whoosh for each flight; a paper thud and a pin click on each drop. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Documentary intros, travel stories, character or office rosters, global expansion stories.",
+  "unsuitable_for": "Precise geographic data (curvature distorts); flat UI explainers.",
+  "complexity": 4,
+  "requirements": "A large map texture (original or public-domain), one photo per stop, a pin graphic.",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "CurvedMapFlight",
+   "props": {
+    "map": "texture url",
+    "stops": "{lat, lon, photo, label}[]",
+    "flightFrames": "number",
+    "dwellFrames": "number"
+   },
+   "build": [
+    "In a Studio canvas, map the texture onto a sphere segment of large radius (gentle curve)",
+    "Convert each stop to a camera target on the sphere; camera position per frame = slerp between targets with progress on C.heavy",
+    "Photo plane per stop: y from +h to 0 with withBounce, shadow opacity and blur tied to height",
+    "Pin scale with springTo; optional dotted route drawn between stops"
+   ]
+  },
+  "variations": [
+   "Dotted route draws between pins",
+   "Date labels on photos",
+   "Final pull-out showing all pins"
+  ],
+  "combines_with": [
+   "U-MAP-LEADER-DOT-LINKS-REGIONS",
+   "U-MAP-SLOPED-STRING-THEN-LATER"
+  ],
+  "aliases": [
+   "139w28ov#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps story-family devices about withheld wides and pull-backs to the whole.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-MAP-LEADER-DOT-LINKS-REGIONS",
+  "name": "A travelling dot links regions along a route",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "gjqqyuw7",
+    "t": [
+     0.6,
+     5.4
+    ],
+    "craft": 2,
+    "note": "a bright dot with a soft comet trail follows a winding river across a labelled map, touching each region in order"
+   },
+   {
+    "code": "1d99q2xx",
+    "t": [
+     1.3,
+     3.6
+    ],
+    "craft": 2,
+    "note": "a dotted arc rises from one region, peaks over a water gap and lands on another with an impact burst"
+   }
+  ],
+  "genres": [
+   "maps-timelines-geo",
+   "educational-explainer",
+   "history-documentary",
+   "business-finance"
+  ],
+  "use_cases": [
+   "map-route",
+   "process-steps",
+   "list-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "calm",
+   "dramatic-cinematic",
+   "urgent"
+  ],
+  "tags": [
+   "other:path-follow-orb",
+   "trail-motion-blur",
+   "path-draw-stroke",
+   "particle-burst"
+  ],
+  "communicates": "Order and connection between places (a route through many), or cause and direction (a strike or flow from A to B).",
+  "why_it_works": "One moving light ties many labels into a sequence without arrows; the eye has a single target. An arc's height builds tension before the landing, so a payoff at arrival reads as a consequence.",
+  "visual_elements": "Map or region shapes; one glowing dot with a trail or a dotted trail behind it; optional region highlight or impact burst at arrival.",
+  "layout": "Route spans the frame diagonally or along its long axis. Portrait: vertical meander; landscape: horizontal arcs.",
+  "sequence": [
+   "Regions framed",
+   "Dot leaves the origin, drawing a trail",
+   "Follows a channel through each region (or rises in an arc)",
+   "Regions light up as it passes, or the dot lands on the target",
+   "Arrival payoff: highlight, pulse or impact burst"
+  ],
+  "timing": {
+   "duration_s": "single arc ~1 + burst ~0.8; full meander ~4.8 at near-constant speed",
+   "pacing": "Route overviews, trade or attack flows, process-on-a-map"
+  },
+  "easing": "Meander: near-constant speed (C.linear on arc length) so it reads as travel; single arc: LIB['inOut.sine'] so it hangs at the peak. Trail fades on out.sine; burst scale on LIB['out.expo'].",
+  "motion_character": "Smooth, continuous; the arc version adds a hang at the peak and a sharp hit on landing.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Soft continuous whoosh for the meander; a rising whistle and an impact for the strike version. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Supply chains, migrations, historical routes, money or goods flows, conflict explainers.",
+  "unsuitable_for": "Routes where exact geography matters but the path is schematic; very many simultaneous flows (use a network view).",
+  "complexity": 2,
+  "requirements": "Region shapes or a map; one path per route (SVG); optional impact effect.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RouteDot",
+   "props": {
+    "path": "SVG path d",
+    "regions": "{id, at:0..1}[]",
+    "mode": "'meander'|'arc'",
+    "arrival": "'highlight'|'burst'|'none'"
+   },
+   "build": [
+    "Precompute a length lookup for the path (SVGPathElement.getPointAtLength at build time or @remotion/paths)",
+    "progress: linear for meander, LIB['inOut.sine'] for arc; dot at the sampled point",
+    "Trail: draw the path with strokeDashoffset trailing 10-20 % behind the dot and a gradient fade; dotted variant uses strokeDasharray",
+    "Region i lights up when progress >= regions[i].at; burst at arrival via seeded particles (rand)"
+   ]
+  },
+  "variations": [
+   "Regions light up as the dot passes",
+   "Dot pauses at each region",
+   "Money or goods instead of a strike",
+   "Multiple arcs from one hub"
+  ],
+  "combines_with": [
+   "U-MAP-CURVED-MAP-PIN-FLIGHT",
+   "U-MAP-RING-NETWORK-BADGES"
+  ],
+  "aliases": [
+   "gjqqyuw7#0",
+   "1d99q2xx#0"
+  ],
+  "basis": "estimated",
+  "notes": "Same leader-dot idea as a story-family pattern where a dot draws a path through abstract steps; here it is tied to geography.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-MAP-YEAR-TICKER-REWIND",
+  "name": "Year ticker rewinds and eases onto the era",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "3xt8vpun",
+    "t": [
+     0.8,
+     4.5
+    ],
+    "craft": 3,
+    "note": "a row of years separated by dashes slides so earlier years keep entering, decelerating onto the target year while the camera pulls out of an archive newspaper image"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "maps-timelines-geo"
+  ],
+  "use_cases": [
+   "intro",
+   "timeline",
+   "title-card"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "counter-roll",
+   "other:year-ticker"
+  ],
+  "communicates": "We are going back in time to this year.",
+  "why_it_works": "Older years entering from one side plus a long deceleration feels like rewinding to a date, setting a history segment without voiceover.",
+  "visual_elements": "Archive imagery (newspapers, photos) with a dark overlay; a single row of years; centred title.",
+  "layout": "Year row in the upper band, title centred. Landscape native; portrait uses a vertical year drum.",
+  "sequence": [
+   "Tight on an archive image",
+   "Pull back and rotate slightly",
+   "Year row starts sliding toward older years",
+   "Row decelerates",
+   "Settles with the target year left of centre; title holds centre"
+  ],
+  "timing": {
+   "duration_s": "~3.6 ticker, long ease-out",
+   "pacing": "History intro or chapter opener"
+  },
+  "easing": "Ticker offset on LIB['out.expo'] or LIB['ramp.slowDown'] (fast start, long settle); pull-back on C.heavy; title TextFx MaskRise after the ticker mostly settles.",
+  "motion_character": "Fast spin that slows like a dial; no overshoot.",
+  "typography": "Mid-weight sans years with dashes; landing year can be highlighted; title larger, centred.",
+  "camera_3d": null,
+  "audio": "Mechanical ticking that slows with the row; a soft thud on the landing. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "History segments, 'back in year X' openers, anniversaries.",
+  "unsuitable_for": "Forward-looking pieces (unless reversed); many dates at once.",
+  "complexity": 1,
+  "requirements": "A sequence of years; an archive-style backdrop (original or licensed).",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "YearTicker",
+   "props": {
+    "from": "number",
+    "to": "number",
+    "frames": "number",
+    "landingX": "screen x of the target year"
+   },
+   "build": [
+    "Lay years in a row with fixed spacing; offsetX = mix(startOffset, landingOffset, progress(frame, s, frames, LIB['out.expo']))",
+    "Optional per-item opacity falloff toward the edges",
+    "Background group pulls back with Camera on C.heavy",
+    "Highlight the landing year colour at settle"
+   ]
+  },
+  "variations": [
+   "Forward scroll for 'the future'",
+   "Highlight the landing year",
+   "Vertical year drum"
+  ],
+  "combines_with": [
+   "U-MAP-SLOPED-STRING-THEN-LATER"
+  ],
+  "aliases": [
+   "3xt8vpun#0"
+  ],
+  "basis": "estimated",
+  "notes": "Partly a timeline device; it sits in the map family because the source is a geography/history clip.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-MAP-HEADING-CONE-SEARCH",
+  "name": "Heading-cone torch searches a dark map, then locks on",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "6s5npcxh",
+    "t": [
+     0.7,
+     5.0
+    ],
+    "craft": 3,
+    "note": "a city map in an app window goes dark except for a location dot's heading cone, which sweeps like a torch, then locks onto a goal icon as the camera zooms in and a button pops"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "maps-timelines-geo",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "app-demo",
+   "map-route"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "mask-reveal",
+   "orbit-rotation"
+  ],
+  "communicates": "Looking for the right direction, then finding it.",
+  "why_it_works": "The familiar maps-app heading cone turns 'searching' into a literal, tense visual; only fragments are visible, and the lock-on is a clear resolution.",
+  "visual_elements": "Map texture, a location dot, a wedge-shaped reveal mask, a target icon, a CTA button.",
+  "layout": "Dot centred; the cone sweeps around it; on lock-on the camera centres dot and target. Works in both aspects.",
+  "sequence": [
+   "Full map visible",
+   "Map darkens outside the cone",
+   "Cone sweeps in several directions",
+   "Cone stops on a target icon",
+   "Camera zooms in; CTA button pops"
+  ],
+  "timing": {
+   "duration_s": "sweeps ~0.5-0.8 each; zoom ~0.7",
+   "pacing": "App demo or hook; 3-5 sweeps"
+  },
+  "easing": "Each sweep on LIB['inOut.sine'] with tiny holds; lock-on on C.whip; zoom on C.heavy; button spring({response:0.35, damping:0.75}).",
+  "motion_character": "Searching, hesitant sweeps, then one decisive snap.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Soft sonar-like tones per sweep; a confirm chime on lock-on. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Navigation or discovery apps, 'find your path' hooks, goal-setting stories.",
+  "unsuitable_for": "Content where hiding most of the frame loses needed context.",
+  "complexity": 2,
+  "requirements": "A map texture, a dot, a wedge mask, a target icon.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HeadingConeSearch",
+   "props": {
+    "map": "ReactNode",
+    "angles": "number[] sweep sequence (deg)",
+    "target": "{x,y}"
+   },
+   "build": [
+    "Mask: SVG path for a wedge (dot at apex, 40-60deg spread, soft edge via blur) used as mask over the map; a dark layer outside",
+    "angle per frame = tween between angles[i] on LIB['inOut.sine']",
+    "Lock-on: final tween to the target bearing on C.whip; then Camera zoom on C.heavy",
+    "Button pops with springTo"
+   ]
+  },
+  "variations": [
+   "Cone reveals several candidate goals",
+   "Cone widens on lock-on",
+   "Route line draws to the goal"
+  ],
+  "combines_with": [
+   "U-MAP-SEARCH-PILL-PULL-OUT",
+   "U-MAP-LEADER-DOT-LINKS-REGIONS"
+  ],
+  "aliases": [
+   "6s5npcxh#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps a story-family point-of-view search mask (binocular twin circles); same search-then-find structure.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-MAP-SEARCH-PILL-PULL-OUT",
+  "name": "Map pulls out while a search pill fills in",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "07sujx2r",
+    "t": [
+     5.63,
+     7.6
+    ],
+    "craft": 3,
+    "note": "a dark stylised map pulls out from a washed-out close-up while a translucent pill in the centre fills with a status dot and a query"
+   }
+  ],
+  "genres": [
+   "product-ad",
+   "saas-software-demo",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "product-hero",
+   "feature-showcase",
+   "app-demo"
+  ],
+  "tones": [
+   "premium-luxury",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "pull-out",
+   "search-bar"
+  ],
+  "communicates": "Searching across a whole area: scope plus a concrete UI action.",
+  "why_it_works": "Zooming out implies scope (a whole city), and the pill anchors the feature in recognisable UI.",
+  "visual_elements": "Stylised dark map; translucent search pill; status dot; query text.",
+  "layout": "Pill centred over the map. Portrait native; landscape keeps the pill at centre with more map visible.",
+  "sequence": [
+   "Map close and washed out",
+   "Pulls out and darkens",
+   "Pill fades in",
+   "Status dot and query text appear"
+  ],
+  "timing": {
+   "duration_s": "~2",
+   "pacing": "Feature showcase beat inside a product piece"
+  },
+  "easing": "Pull-out on LIB['out.cubic'] (ease-out); darken on out.sine; pill on C.land; text TextFx TypeOn.",
+  "motion_character": "Smooth, premium, single move.",
+  "typography": "Small status line and the query in the pill.",
+  "camera_3d": null,
+  "audio": "Low swell on the pull-out; a soft UI tick when the query appears. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Location or search features, delivery and booking apps.",
+  "unsuitable_for": "Non-geographic features.",
+  "complexity": 1,
+  "requirements": "Map image, pill UI.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SearchPillPullOut",
+   "props": {
+    "map": "ReactNode",
+    "status": "string",
+    "query": "string"
+   },
+   "build": [
+    "Map group scale 2.2 -> 1 on LIB['out.cubic']; brightness 1.4 -> 0.7",
+    "Pill opacity and blur in on C.land at ~60 % of the pull-out",
+    "Status dot pulse; query TypeOn"
+   ]
+  },
+  "variations": [
+   "Pins drop after the search",
+   "Results list rises from the pill"
+  ],
+  "combines_with": [
+   "U-MAP-HEADING-CONE-SEARCH",
+   "U-MAP-WHIP-THROUGH-PINS-CLEARS-STAGE"
+  ],
+  "aliases": [
+   "07sujx2r#1"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-MAP-WHIP-THROUGH-PINS-CLEARS-STAGE",
+  "name": "Map whips through collecting pins, then clears the stage for the title",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "ps56v3zr",
+    "t": [
+     0.0,
+     3.6
+    ],
+    "craft": 2,
+    "note": "a world map whips in with blur, pans sideways while location markers pop on, then whips away leaving an empty frame where the title types"
+   }
+  ],
+  "genres": [
+   "maps-timelines-geo",
+   "business-finance"
+  ],
+  "use_cases": [
+   "map-route",
+   "title-card",
+   "intro"
+  ],
+  "tones": [
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "whip-pan",
+   "trail-motion-blur",
+   "collage-pop"
+  ],
+  "communicates": "Global reach or many locations, said in two seconds, before the real topic.",
+  "why_it_works": "The map gives context fast, and its exit doubles as the transition so the title gets a clean stage.",
+  "visual_elements": "Wide world map; pin or badge icons; motion blur on the whips; title.",
+  "layout": "Map wider than frame, panning on the long axis. Portrait: pan vertically or use a cropped band.",
+  "sequence": [
+   "Blurred whip-in",
+   "Slow pan while pins pop",
+   "Blurred whip-out",
+   "Brief empty beat",
+   "Title types"
+  ],
+  "timing": {
+   "duration_s": "whips ~0.4-0.5; pan ~1.3",
+   "pacing": "Intro or title card"
+  },
+  "easing": "Whips on C.whip with directional blur proportional to velocity; pan on C.linear; pins spring({response:0.3, damping:0.65}) at react(i).",
+  "motion_character": "Fast-slow-fast; the slow pan is the readable middle.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Two whooshes framing a light pop per pin. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Company intros, global network claims, office lists.",
+  "unsuitable_for": "When locations must be read precisely.",
+  "complexity": 2,
+  "requirements": "Wide map asset, pin/badge icons.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MapWhipPins",
+   "props": {
+    "map": "ReactNode",
+    "pins": "{x,y,icon}[]",
+    "title": "string"
+   },
+   "build": [
+    "x(frame) piecewise: whip-in on C.whip, linear pan, whip-out on C.whip",
+    "Motion blur: CSS blur or stacked offset copies scaled by |dx/dt|",
+    "Pins pop with springTo when they enter the visible band",
+    "Title TypeOn after a 6-8 frame empty beat"
+   ]
+  },
+  "variations": [
+   "Pins drop with stems",
+   "Map zooms into one city instead of exiting"
+  ],
+  "combines_with": [
+   "U-MAP-SEARCH-PILL-PULL-OUT"
+  ],
+  "aliases": [
+   "ps56v3zr#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-MAP-FIXED-SPOT-AXIS-WHIP",
+  "name": "Axis whips between stops so each photo lands in the same spot",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "xt3a5lig",
+    "t": [
+     0.1,
+     1.8
+    ],
+    "craft": 2,
+    "note": "a photo pin pops above a dot on a dashed axis, then the axis whips sideways so the next stop's pin lands in the same screen spot"
+   }
+  ],
+  "genres": [
+   "maps-timelines-geo",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "timeline",
+   "comparison"
+  ],
+  "tones": [
+   "energetic",
+   "playful"
+  ],
+  "tags": [
+   "scale-burst",
+   "trail-motion-blur"
+  ],
+  "communicates": "Then versus now; time passed between these two.",
+  "why_it_works": "A fixed focal spot lets the viewer compare images without searching; the whip says time passed.",
+  "visual_elements": "Dashed axis with dots; photo pins on stems; optional dates.",
+  "layout": "Focal spot centred; axis along the long dimension. Landscape native; portrait can run vertical.",
+  "sequence": [
+   "Pin scales up from small with overshoot",
+   "Short hold",
+   "Axis slides one stop with motion blur",
+   "Next pin rests at centre"
+  ],
+  "timing": {
+   "duration_s": "pop ~0.3; slide ~0.6",
+   "pacing": "Before/after or timeline comparisons"
+  },
+  "easing": "Pop spring({response:0.3, damping:0.6}); slide on C.whip with velocity blur.",
+  "motion_character": "Bouncy pops, snappy slides.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Pop per pin; whoosh per slide. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Before/after, timelines, growth stories.",
+  "unsuitable_for": "Many stops where viewers need the overview (add a final zoom-out).",
+  "complexity": 1,
+  "requirements": "One image per stop.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "AxisWhip",
+   "props": {
+    "stops": "{img, label}[]",
+    "spacing": "px between stops",
+    "stopFrames": "number"
+   },
+   "build": [
+    "Axis translateX = -i * spacing, tween between stops on C.whip",
+    "Pin at the active stop: scale springTo 0 -> 1 after the slide",
+    "Optional blur proportional to slide velocity"
+   ]
+  },
+  "variations": [
+   "Vertical axis",
+   "Zoom-out at the end to show all stops"
+  ],
+  "combines_with": [
+   "U-MAP-SLOPED-STRING-THEN-LATER",
+   "U-MAP-YEAR-TICKER-REWIND"
+  ],
+  "aliases": [
+   "xt3a5lig#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps a story-family timeline that scrolls each stop to a fixed read point.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-MAP-RING-NETWORK-BADGES",
+  "name": "Badges on a ring around a region, linked as the ring draws",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "y04nlj5w",
+    "t": [
+     1.1,
+     2.4
+    ],
+    "craft": 2,
+    "note": "location badges sit evenly on a ring around a region outline; the ring stroke draws clockwise from one badge to the next as each pops"
+   }
+  ],
+  "genres": [
+   "maps-timelines-geo",
+   "business-finance",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "map-route",
+   "feature-showcase"
+  ],
+  "tones": [
+   "corporate-clean",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade"
+  ],
+  "communicates": "A clean network of locations around one place.",
+  "why_it_works": "Abstracting locations onto a symmetric ring reads instantly and avoids cluttered pin placement.",
+  "visual_elements": "Region outline; circular ring; 3-6 badges evenly spaced.",
+  "layout": "Region centred; ring around it. Portrait and landscape both fine (ring stays a circle).",
+  "sequence": [
+   "Region shape visible",
+   "Badge 1 pops at the top",
+   "Ring draws clockwise to badge 2, which pops",
+   "Continues to the last badge",
+   "Ring closes"
+  ],
+  "timing": {
+   "duration_s": "~0.3 per quarter",
+   "pacing": "Feature or coverage slide"
+  },
+  "easing": "Ring segments strokeDashoffset on C.land; badges spring({response:0.3, damping:0.7}).",
+  "motion_character": "Tidy, rhythmic, clockwise.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Tick per badge, rising in pitch. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Coverage maps, branch networks, partner lists.",
+  "unsuitable_for": "When true positions matter (add leader lines).",
+  "complexity": 1,
+  "requirements": "Region outline, 3-6 badges.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RingNetwork",
+   "props": {
+    "region": "SVG path",
+    "badges": "ReactNode[]",
+    "radius": "number"
+   },
+   "build": [
+    "Badge angle = -90deg + i * 360/n",
+    "Ring circle with strokeDasharray = circumference; offset tweened per segment",
+    "Badge i pops when segment i-1 finishes"
+   ]
+  },
+  "variations": [
+   "Leader lines from badges to true locations",
+   "Ring rotates slowly"
+  ],
+  "combines_with": [
+   "U-MAP-LEADER-DOT-LINKS-REGIONS"
+  ],
+  "aliases": [
+   "y04nlj5w#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-MAP-SLOPED-STRING-THEN-LATER",
+  "name": "A sloped string joins two pinned photos as then and later",
+  "family": "MAP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "zpkn8vvg",
+    "t": [
+     0.3,
+     1.7
+    ],
+    "craft": 3,
+    "note": "a pan reveals a larger pinned photo; a string runs down-right to a smaller photo pinned at its end"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "maps-timelines-geo"
+  ],
+  "use_cases": [
+   "timeline",
+   "comparison"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "other:pushpin-string"
+  ],
+  "communicates": "This came first, that came later.",
+  "why_it_works": "Size and height difference plus the string's direction create order without dates or arrows.",
+  "visual_elements": "Two pinned photos at different heights and sizes; a string; textured board.",
+  "layout": "First photo upper-left and larger; second lower-right and smaller. Landscape native.",
+  "sequence": [
+   "Pan reveals the larger photo",
+   "String runs down-right",
+   "Smaller photo pinned at its end"
+  ],
+  "timing": {
+   "duration_s": "~1.4 ease-out",
+   "pacing": "History or comparison beat"
+  },
+  "easing": "Pan and string on LIB['out.cubic']; pin pop spring({response:0.3, damping:0.75}).",
+  "motion_character": "Calm, documentary.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Paper rustle; pin click. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "History, before/after, cause and effect.",
+  "unsuitable_for": "More than 3-4 items (becomes a board).",
+  "complexity": 1,
+  "requirements": "Two images.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "StringPair",
+   "props": {
+    "a": "img",
+    "b": "img"
+   },
+   "build": [
+    "Camera pan on LIB['out.cubic']",
+    "String: line with slight sag (quadratic curve), strokeDashoffset",
+    "Second photo and pin pop at the string end"
+   ]
+  },
+  "variations": [
+   "More photos along a sagging string"
+  ],
+  "combines_with": [
+   "U-MAP-CURVED-MAP-PIN-FLIGHT",
+   "U-MAP-FIXED-SPOT-AXIS-WHIP"
+  ],
+  "aliases": [
+   "zpkn8vvg#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ }
+]

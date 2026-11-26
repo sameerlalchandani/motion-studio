@@ -1,0 +1,80 @@
+{
+  "code": "4363ot4u",
+  "title": "Dynamic 3-Image Carousel Perfect Showcases",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three image cards in a small fanned stack that rotate front card to back twice, under a fixed headline",
+    "purpose": "show three images under one title",
+    "audience": "creators, portfolio and product showcases",
+    "genre": ["slideshow-photo-montage", "social-creator"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "headline top-centre; one card centre-front, two smaller cards peeking out left and right behind",
+    "palette_note": "dark violet-grey ground with faint grid; white glowing condensed headline; violet/indigo placeholder cards",
+    "lighting": "white glow on headline; card drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "front card > headline > back cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed caps sans (Bebas-like) (est.)",
+    "weights_scale": "~7% H",
+    "placement": "top, centred",
+    "line_breaks": "single line",
+    "kinetic": ["static"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Three cards sit in a fanned stack; twice, the front card slides aside and back while the next card moves to the front, like shuffling a hand of cards.",
+    "techniques": ["carousel-wheel", "ease-out-entrance"],
+    "easing": "ease-in-out shuffle (est.)",
+    "timing": "holds 0–1.37, 2.03–3.37, 4.0–5.0 s measured; shuffles ~1.4–2.0 s and ~3.4–4.0 s",
+    "principles": "overlap: outgoing and incoming cards cross mid-move",
+    "relationships": "cards orbit a shared centre; z-order swaps mid-move"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.4, "type": "other:card-shuffle", "duration": 0.6, "basis": "measured", "note": "from hold boundaries"}, {"t": 3.4, "type": "other:card-shuffle", "duration": 0.6, "basis": "measured"}], "rhythm": "even ~1.4 s hold, ~0.6 s shuffle cycle"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with scale for depth", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB)"},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "headline + card 1"},
+      {"t": 2.0, "role": "explanation", "what": "card 2 front"},
+      {"t": 4.0, "role": "explanation", "what": "card 3 front"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) three precomps with position/scale keyframes and z-order switches mid-move",
+    "remotion_approach": "index-based carousel: each card's slot = (i - active) mod 3; interpolate x/scale per slot; swap zIndex at midpoint",
+    "assets_needed": "three images",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Three-card fanned stack that shuffles to the next card",
+      "technique_tags": ["carousel-wheel", "other:card-shuffle"],
+      "t_start": 1.4, "t_end": 4.0,
+      "what": "Three cards overlap in a fan; on each step the front card moves out to the side and back, and the next card takes the front slot.",
+      "why_it_works": "Viewers always see that more items exist (peeking cards) while one is in focus.",
+      "sequence": ["hold with front card", "front card slides out and shrinks", "next card slides in and grows", "z-order swaps mid-move", "hold"],
+      "timing_easing": "~0.6 s per shuffle, ease-in-out; ~1.4 s holds (measured from holds)",
+      "requirements": "3–5 equal-aspect images",
+      "suitable_for": "portfolio pieces, product variants, screenshots",
+      "unsuitable_for": "single hero images",
+      "variations": "3D Y-rotation for the fan; auto-advance on beat",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional carousel; small cards and generic glow headline",
+  "notable": false
+}

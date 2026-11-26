@@ -1,0 +1,79 @@
+{
+  "code": "3a0b9ldt",
+  "title": "3D Text-to-Image Transition",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 8 frames (0.10–2.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an audience icon group with a label, then a footage panel that tilts up from the floor to fill the frame",
+    "purpose": "bridge from a concept graphic into supporting footage",
+    "audience": "creators / educational explainers",
+    "genre": ["educational-explainer", "social-creator"],
+    "use_case": ["section-transition"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "icons and label in the upper third; footage plane rises from the bottom edge in perspective and grows to full frame",
+    "palette_note": "black ground with faint grid; yellow bracket and label; white person icons; placeholder footage",
+    "lighting": "none",
+    "depth": "true-3d",
+    "texture": "faint grid",
+    "hierarchy": "label + icons, then footage"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed sans, uppercase (est.)",
+    "weights_scale": "medium, ~4% H",
+    "placement": "above the icon row",
+    "line_breaks": "single short label",
+    "kinetic": ["typewriter"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A short label types on above a row of person icons tied together by a curly bracket. A footage plane then rises from below on a tilted floor angle, tips upright and fills the screen.",
+    "techniques": ["other:plane-tilt-up", "ease-out-entrance"],
+    "easing": "plane rotation and scale ease-out (est.)",
+    "timing": "label types 0.1–0.8 s; plane rises 0.6–1.8 s; final push 1.8–2.2 s (shot cuts at 0.73 and 1.83 s are detector hits on the plane motion)",
+    "principles": "overlap: plane starts before the label finishes",
+    "relationships": "the plane pushes the icon group up and out of frame"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.6, "type": "other:plane-tilt-up", "duration": 1.4, "basis": "estimated", "note": "footage card rotates from floor to upright and scales to full frame"}], "rhythm": "one quick idea beat, then a single long transition"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "3D perspective: plane rotates on X axis toward camera", "parallax": "plane vs icon layer", "lighting_materials": "none"},
+  "graphics": ["icons", "arrows-callouts", "video-footage-frames", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "concept label + audience icons"},
+      {"t": 1.9, "role": "proof", "what": "footage fills the frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D footage layer with X rotation and position keyframes, typewriter text animator, shape icons",
+    "remotion_approach": "perspective container; footage div rotateX 75°→0 with translateY/scale; typewriter via substring by frame",
+    "assets_needed": "icon set, one clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Footage plane tilts up from the floor to become the frame",
+      "technique_tags": ["other:plane-tilt-up", "ease-out-entrance"],
+      "t_start": 0.6, "t_end": 2.2,
+      "what": "A clip lies on a tilted floor plane below the graphic, then rotates upright and scales until it fills the frame.",
+      "why_it_works": "The 3D rotation gives a sense of 'standing up' evidence; the graphic above is pushed away naturally.",
+      "sequence": ["plane enters bottom, ~70° tilted", "rises and rotates toward 0°", "pushes past frame edges", "settles as full-frame footage"],
+      "timing_easing": "~1.4 s, ease-out (est.)",
+      "requirements": "3D-capable layer, one clip",
+      "suitable_for": "concept-to-example transitions, B-roll entries",
+      "unsuitable_for": "very short beats (<1 s)",
+      "variations": "plane drops from the ceiling; multiple planes rise as a stack",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful transition idea; the graphic layer is generic clip-art icons and the plane edge looks raw",
+  "notable": false
+}

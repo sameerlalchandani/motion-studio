@@ -1,0 +1,65 @@
+{
+  "code": "tsgh7er1",
+  "title": "Rotating Footage Showcase Pt.8 · 8 Card Circular Board",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one card splits into a fanned stack that expands into a flat circular wreath of cards, rotates, contracts, then re-expands tighter",
+    "purpose": "gallery bloom that turns one image into a ring of many",
+    "audience": "creators and studios",
+    "genre": ["slideshow-photo-montage", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "intro"],
+    "tone": ["calm", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; single centred card, then a wreath of 8 cards ~45% H radius around an empty centre",
+    "palette_note": "grainy off-white with pastel blue/coral swirl; footage colour only",
+    "lighting": "flat with faint drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "grain",
+    "hierarchy": "ring shape > individual cards"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A lone card sits, then a stack fans out of it and blooms into a wreath that rotates as it expands. Around 7 s the wreath folds back into a tight cluster and re-blooms smaller, ending on a compact ring.",
+    "techniques": ["stagger-cascade", "orbit-rotation", "scale-burst"],
+    "easing": "smooth ease-in to bloom (~2–3.5 s flow peak), long ease-out (measured strip)",
+    "timing": "hold 0–1.27 s (measured); fan-out 1.3–2.4 s; wreath rotation 2.4–7.0 s; contract ~7.2–8.0 s; re-expand 8.0–10.8 s; hold 10.77–12.0 s (measured hold)",
+    "principles": "anticipation: single card holds before the bloom; follow-through: wreath keeps turning while expanding",
+    "relationships": "cards share a radial layout around one centre; radius and rotation animate together"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "hold, bloom, fold, smaller bloom, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D, top-down", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal", "loop"], "beats": [{"t": 0.1, "role": "setup", "what": "one card alone"}, {"t": 3.2, "role": "reveal", "what": "full wreath"}, {"t": 7.97, "role": "emphasis", "what": "fold into cluster"}, {"t": 11.0, "role": "ending", "what": "compact wreath holds"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) layers parented to a null with radius-driven position expression (sin/cos by index) and rotation",
+    "remotion_approach": "cards absolutely positioned at (r*cos(a_i+rot), r*sin(a_i+rot)); animate r and rot with interpolate + bezier; zIndex by index",
+    "assets_needed": "8 images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "One card blooms into a rotating wreath",
+      "technique_tags": ["stagger-cascade", "orbit-rotation", "scale-burst"],
+      "t_start": 1.3, "t_end": 10.8,
+      "what": "A single card fans into a stack, then the stack spreads into a ring that rotates while its radius grows; later it folds and re-blooms at a smaller radius.",
+      "why_it_works": "Radius plus rotation is one simple parameter pair that produces an organic flower-like bloom; the empty centre can hold a logo or title.",
+      "sequence": ["single card holds", "stack fans out", "ring radius grows while rotating", "radius collapses", "re-blooms tighter"],
+      "timing_easing": "bloom ~2 s, fold ~0.8 s, re-bloom ~2.5 s; ease-in-out (est.)",
+      "requirements": "6–12 images",
+      "suitable_for": "gallery intros, team photo wreaths, logo surrounded by work",
+      "unsuitable_for": "landscape footage that needs to be large",
+      "variations": "logo appears in the centre at full bloom; cards rotate to stay upright",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "pleasant radial choreography with an empty centre ready for content; flat look and slow pacing",
+  "notable": false
+}

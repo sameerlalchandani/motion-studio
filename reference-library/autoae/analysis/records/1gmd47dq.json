@@ -1,0 +1,100 @@
+{
+  "code": "1gmd47dq",
+  "title": "Dynamic Breaking News Animation with 2 Footage & 1 Headline Reveals",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–15.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a handheld-feeling camera roams a printed newspaper page: masthead and banner headline, a defocus jump to two footage slots, a highlighter swipe on a subheading",
+    "purpose": "news-style announcement with two clips and a headline",
+    "audience": "creators, event promos, commentary channels",
+    "genre": ["social-creator", "event-promo"],
+    "use_case": ["announcement", "hook-opener"],
+    "tone": ["urgent", "retro-nostalgic", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; page fills frame at a tilt; framing moves between masthead area and the lower story block with two indigo footage slots",
+    "palette_note": "light grey newsprint with heavy vignette and grain, black display headline with yellow underline, deep indigo footage placeholders, mustard highlighter",
+    "lighting": "vignette, soft page shading",
+    "depth": "layered-2.5d",
+    "texture": "newsprint grain, film flicker",
+    "hierarchy": "banner headline > footage slots > highlighted subheading > body filler"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed geometric sans display for masthead and banner; light sans subheading (est.)",
+    "weights_scale": "banner ~12% W when close; subheading ~4% W",
+    "placement": "printed on the page",
+    "line_breaks": "single-line headlines",
+    "kinetic": ["highlight-box", "static"],
+    "readability": "high on held framings"
+  },
+  "motion": {
+    "summary": "The camera drifts and rotates slowly over the masthead, then blurs out and lands on the story block below with two footage slots. A yellow marker swipes under the subheading, and the frame keeps drifting before settling on a wide of the story. Everything has a stepped, low-frame-rate shimmer.",
+    "techniques": ["mask-reveal", "other:stepped-frame-rate"],
+    "easing": "slow ease-in-out drifts with a fast defocus jump; sawtooth diff across the whole strip suggests on-twos timing plus flicker (est.)",
+    "timing": "masthead drift 0.0–2.6 s; defocus jump 3.0–3.7 s (cut measured ~3.3 s); story block drift 3.7–6.4 s; highlighter 7.0–7.6 s; reframe 9.0–10.6 s; hold 11.0–16.0 s (estimated)",
+    "principles": "secondary motion: constant handheld drift",
+    "relationships": "page moves as one object; only the highlighter animates on it"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.3, "type": "blur-transition", "duration": 0.6, "basis": "mixed", "note": "defocus jump from masthead to story block; cut time measured"}],
+    "rhythm": "slow, documentary-paced drifts"
+  },
+  "camera_3d": {
+    "moves": ["pan", "rack-focus", "dutch-roll"],
+    "perspective": "2D page with slight tilt",
+    "parallax": "none",
+    "lighting_materials": "newsprint"
+  },
+  "graphics": ["video-footage-frames", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "emphasis"],
+    "beats": [{"t": 0.1, "role": "hook", "what": "breaking-news banner"}, {"t": 3.9, "role": "explanation", "what": "footage slots on the page"}, {"t": 7.4, "role": "emphasis", "what": "subheading highlighted"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) newspaper precomp with footage slots, 2D camera drift, Camera Lens Blur for the jump, Posterize Time, highlighter as masked stroke",
+    "remotion_approach": "page component with OffthreadVideo slots; transform keyframes with blur filter at the jump; frame quantised to half rate; highlighter scaleX",
+    "assets_needed": "newspaper layout, two clips, grain overlay",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Defocus jump between regions of one printed page",
+      "technique_tags": ["rack-focus", "blur-transition"],
+      "t_start": 3.0, "t_end": 3.7,
+      "what": "From the headline area, the image blurs heavily and the framing jumps to another block of the same page, which sharpens into focus.",
+      "why_it_works": "The blur hides the reframe so it feels like a camera operator refocusing, which suits a found-document look.",
+      "sequence": ["drift on headline", "rapid defocus", "reframe during blur", "focus returns on new block"],
+      "timing_easing": "~0.6 s blur in/out (est.)",
+      "requirements": "large layout, blur filter",
+      "suitable_for": "newspapers, documents, boards",
+      "unsuitable_for": "clean UI pieces",
+      "variations": "whip instead of blur; focus pull without reframing",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Marker swipe under a printed subheading",
+      "technique_tags": ["highlight-box"],
+      "t_start": 7.0, "t_end": 7.6,
+      "what": "A rough yellow marker band wipes in behind a subheading already printed on the page.",
+      "why_it_works": "Picks out the key line on a busy page as if a reader marked it.",
+      "sequence": ["page holds", "marker band wipes left to right"],
+      "timing_easing": "~0.5 s ease-out (est.)",
+      "requirements": "brush-edge band",
+      "suitable_for": "document callouts",
+      "unsuitable_for": "minimal designs",
+      "variations": "red circle; underline",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "newsprint texture works but the long 16 s runtime is mostly drift, and placeholders dominate",
+  "notable": false
+}

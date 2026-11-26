@@ -1,0 +1,72 @@
+{
+  "code": "oq9u0uyf",
+  "title": "Futuristic Timeline Animation with Text Highlight",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.60 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a folder icon is clicked and releases a bar that becomes a colourful editing-timeline graphic above a typed title",
+    "purpose": "intro beat for editing/workflow topics: 'open the project' leads to a timeline and a title",
+    "audience": "video editors, creator-tool tutorials",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["title-card", "intro"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred vertical stack: timeline bars top, title middle, folder icon bottom",
+    "palette_note": "near-black ground with a violet corner glow, later a soft grey radial spotlight; violet folder; timeline clips in peach, violet, cyan, blue and pink; title in bright blue italic",
+    "lighting": "radial background spotlight grows in behind the stack",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title > timeline graphic > folder"
+  },
+  "typography": {"present": true, "faces": "bold italic sans (est.)", "weights_scale": "~5% W", "placement": "centre", "line_breaks": "one line", "kinetic": ["typewriter", "scale-pop"], "readability": "high"},
+  "motion": {
+    "summary": "A folder rises into the centre and a cursor clicks it twice with a squash. The folder drops to the bottom and a single bar pops out spinning, while the title types on with a caret; the bar then splits into rows of coloured clip segments.",
+    "techniques": ["cursor-click-sim", "squash-stretch", "shape-morph", "stagger-cascade"],
+    "easing": "folder click squash and bounce; bar spins with overshoot; segments snap in (est.)",
+    "timing": "folder in 0.4–0.9 s; clicks ~1.3 and ~2.0 s; folder drops and bar appears 2.6–3.0 s; bar tumbles 3.0–3.9 s; typing 3.3–4.0 s; segments build 4.0–4.9 s; background lightens ~4.8 s; hold 5.2–6.63 s (measured)",
+    "principles": "squash on clicks; anticipation: folder dips before the bar ejects",
+    "relationships": "the bar is born from the folder and becomes the timeline; the title sits between source and result"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 3.9, "type": "morph", "duration": 0.9, "basis": "estimated", "note": "single bar breaks into multiple timeline segments"}], "rhythm": "slow click setup, then a fast build"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["icons", "timeline", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "cursor clicks the folder"},
+      {"t": 3.0, "role": "reveal", "what": "bar pops out of the folder"},
+      {"t": 4.8, "role": "reveal", "what": "full timeline graphic and title"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers for folder and bars with scale/rotation keys, text typewriter animator, cursor PNG with position keys",
+    "remotion_approach": "SVG folder with spring scale; cursor div path; bar div rotate interpolate; segments as flex rows with staggered scaleX from left",
+    "assets_needed": "folder icon, cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Clicked container ejects a shape that builds the next graphic",
+      "technique_tags": ["cursor-click-sim", "shape-morph", "stagger-cascade"],
+      "t_start": 1.3, "t_end": 4.9,
+      "what": "A cursor clicks a container icon, a single bar pops out of it tumbling, and that bar splits into a set of coloured segments that form a timeline.",
+      "why_it_works": "Cause and effect: the click 'opens' the content, so the title graphic feels like it came out of the thing on screen.",
+      "sequence": ["icon centred, cursor clicks with squash", "icon drops lower, a bar pops out", "bar tumbles and levels", "bar becomes segment rows that snap in", "title types in between"],
+      "timing_easing": "~3.5 s total; pops with overshoot (est.)",
+      "requirements": "container icon, cursor, simple bars",
+      "suitable_for": "tool intros, 'open the file' explainer openers",
+      "unsuitable_for": "non-digital topics",
+      "variations": "envelope ejects a card; box ejects chart bars",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun logic, but the assembly is loose and the palette random; nothing reference-worthy",
+  "notable": false
+}

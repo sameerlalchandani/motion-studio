@@ -1,0 +1,89 @@
+{
+  "code": "5n8nkyzh",
+  "title": "Animated Character Text Reveal Animation 4 Lines of Text",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a black silhouette figure wrapped in chains rises into frame among fluttering butterflies while four short lines build above, with one phrase set in a dark highlight box",
+    "purpose": "freedom/liberation metaphor for a tool tagline",
+    "audience": "creators and editors",
+    "genre": ["kinetic-typography", "2d-motion-graphics", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["minimal-editorial", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; text block in the upper third, centred; figure full-height in the lower two-thirds, centred; two butterflies flank it",
+    "palette_note": "pale grey ground, solid black silhouette and butterflies, light-grey to black type, charcoal highlight boxes with white text",
+    "lighting": "flat; slight grey edge offset on the silhouette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headline lines > silhouette > butterflies"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light neutral grotesk (Inter Light-like) (est.)",
+    "weights_scale": "~4% W light; highlight box text same size, white on charcoal",
+    "placement": "centred upper third",
+    "line_breaks": "two lines per card, swapped twice",
+    "kinetic": ["word-by-word", "highlight-box", "swap-replace"],
+    "readability": "high; ~1.5 s per card"
+  },
+  "motion": {
+    "summary": "Butterflies flutter in place as a chained silhouette rises from the bottom edge and settles. Words fade from light grey to black one by one, a dark box grows behind a key phrase, then the lines swap for a second pair built the same way.",
+    "techniques": ["ease-out-entrance", "continuous-loop", "mask-reveal"],
+    "easing": "strong ease-out rise, settling softly by ~1.8 s (est.)",
+    "timing": "figure rises 0.5–1.8 s (flow peak ~0.7 s); line 1 words 0.6–1.4 s; cursor/box grows ~1.4–2.1 s; card swap ~2.6–3.1 s; card 2 words 3.4–4.2 s; hold 3.4–5.23 s (measured)",
+    "principles": "secondary action: butterflies keep fluttering throughout; overlap of text build with the rise",
+    "relationships": "text and figure arrive together but on separate tracks"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one entrance, two text beats, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "line 1 with chained figure"},
+      {"t": 2.1, "role": "emphasis", "what": "highlight box on key phrase"},
+      {"t": 4.1, "role": "payoff", "what": "second card resolves"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) silhouette PNG with position keyframe, butterfly sprite loop, text animator fill-colour range per word, shape box with scale-X",
+    "remotion_approach": "Img with translateY spring; butterfly sprite frames or SVG scaleX flap loop; spans with colour interpolate per word; box div scaleX from left",
+    "assets_needed": "silhouette figure, butterfly sprite",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Grey-to-black word fill with a growing highlight box",
+      "technique_tags": ["word-by-word", "highlight-box"],
+      "t_start": 0.6, "t_end": 2.1,
+      "what": "Words appear pale grey and darken to black one at a time; then a dark box grows from left behind the key phrase, flipping it to white text.",
+      "why_it_works": "Quiet build that still lands emphasis precisely on the phrase that matters.",
+      "sequence": ["line 1 words fade grey → black", "line 2 starts", "box wipes in from left behind key phrase", "phrase turns white"],
+      "timing_easing": "~0.15 s per word, box ~0.4 s ease-out (est.)",
+      "requirements": "one light sans, one dark accent",
+      "suitable_for": "taglines, claims, captions with a brand name",
+      "unsuitable_for": "dark-ground layouts (invert colours)",
+      "variations": "box in brand colour; box wipes off to swap card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "graphic black-on-grey look is striking and minimal; static after the rise and the chained metaphor is heavy-handed",
+  "notable": false
+}

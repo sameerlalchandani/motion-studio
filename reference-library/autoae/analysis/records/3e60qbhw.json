@@ -1,0 +1,104 @@
+{
+  "code": "3e60qbhw",
+  "title": "Line Chart Animation with Highlighted Data Point Trend Visualization",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.97 s) + motion strip + 1 strip 2.9–3.9 s @15fps (16 frames)",
+  "content": {
+    "subject": "a line chart whose points start flat on the baseline and pop up to their values one by one while a close camera rides along the line, ending wide on a labelled high point",
+    "purpose": "dramatise a trend and land on one highlighted data point",
+    "audience": "business, finance and creator explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; tight framing on 3–5 points while travelling, final wide frame shows 7 points left to right rising to the top-right label",
+    "palette_note": "deep red diagonal gradient whose brightness pulses as the camera moves; white line, dots, dashed baseline and dashed y-axis",
+    "lighting": "gradient hotspot shifts with the camera",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "last point + label > line > baseline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans caps (est.)",
+    "weights_scale": "one label ~3% W in the wide frame, larger during the close-up",
+    "placement": "just above-left of the final point",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "high once the camera settles"
+  },
+  "motion": {
+    "summary": "Every point sits on the baseline, then they spring up to their values in sequence as the camera trucks right and tilts with the newest point. Near the end the camera swoops to the last, highest point as its label fades in, then pulls back to reveal the whole chart and holds.",
+    "techniques": ["stagger-cascade", "spring-overshoot", "ease-out-entrance"],
+    "easing": "each point rises in ~0.2 s with ease-out (measured ~6 frames for the 4th point, 3.30–3.50 s); camera moves are smooth with whip-like accelerations (est.)",
+    "timing": "first rises 0.2–1.2 s; camera travel 1.5–4.9 s; label fades ~4.9–5.4 s; pull-out ~6.1–6.5 s; hold 6.67–9.0 s (holds measured; strip shows continuous motion, the 5 detected 'cuts' at 3.07–6.4 s are false positives from fast moves and gradient shifts)",
+    "principles": "overlap between the point rises and the camera chase; follow-through in the final pull-back",
+    "relationships": "camera chases the newest point; background brightness follows the camera"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "restless travelling middle, punch to the label, calm wide hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pan", "pull-out"],
+    "perspective": "flat 2D under a moving 2D camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "all points flat on the baseline"},
+      {"t": 2.2, "role": "explanation", "what": "camera rides the rising line"},
+      {"t": 5.4, "role": "emphasis", "what": "label appears on the final high point"},
+      {"t": 6.5, "role": "payoff", "what": "wide view of the full trend"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer line with vertex points linked to nulls, each null keyed from baseline to value; 2D camera or parent null moving/scaling to track",
+    "remotion_approach": "SVG polyline whose point y values interpolate from baseline with staggered spring(); wrapper transform (translate + scale) keyframed to follow the active index, eased with Easing.bezier",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Points rise from a flat baseline while the camera chases the newest one",
+      "technique_tags": ["stagger-cascade", "other:camera-follow-data"],
+      "t_start": 0.2, "t_end": 4.9,
+      "what": "A line chart begins with every point at zero. Each point springs up to its value in turn while a zoomed-in frame travels along with it, so the viewer rides the line.",
+      "why_it_works": "Starting from flat makes every rise feel like an event; the close moving frame turns a static chart into a journey with suspense about the next point.",
+      "sequence": ["all points flat", "first rises, camera close", "next point rises as camera trucks right", "repeat, camera tilts with the trend", "arrive at the final point"],
+      "timing_easing": "~0.2 s per rise ease-out (measured on one point); camera ~0.5–0.8 s per move (est.)",
+      "requirements": "5–10 data points",
+      "suitable_for": "trend stories, growth after a dip, volatility",
+      "unsuitable_for": "precise value reading during the move",
+      "variations": "points drop instead of rise; value counter rides above the leading point",
+      "basis": "mixed"
+    },
+    {
+      "family": "CAM",
+      "name": "Punch to the key point, then pull back to the whole chart",
+      "technique_tags": ["other:pull-back-reveal", "blur-in"],
+      "t_start": 4.9, "t_end": 6.6,
+      "what": "The camera lands tight on the final data point as its label fades in, then pulls back so the label sits at the high end of the complete trend line.",
+      "why_it_works": "The close-up names the point that matters; the pull-back gives context, so the label is read twice.",
+      "sequence": ["camera swoops to final point", "label fades in", "short hold", "pull out to full chart", "hold"],
+      "timing_easing": "~0.5 s swoop, ~0.4 s pull-out, ease-in-out (est.)",
+      "requirements": "one highlight point with a short label",
+      "suitable_for": "stat highlights, 'and then this happened' moments",
+      "unsuitable_for": "charts with several equal highlights",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the riding camera gives a plain chart real energy; the pulsing red gradient is heavy and the final layout is plain",
+  "notable": false
+}

@@ -1,0 +1,65 @@
+{
+  "code": "ze2800ud",
+  "title": "Sticky Note Mockup with Wind-Blown Text Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two pinned, curling notes (one text, one image) on a board that drifts in perspective while their corners flutter",
+    "purpose": "note-plus-image card with a gentle physical idle",
+    "audience": "educators, productivity and explainer creators",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["feature-showcase", "title-card"],
+    "tone": ["calm", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "two square panels side by side, each with a pinned note; left note holds text lines, right holds an image",
+    "palette_note": "pale blue-grey wall; slate-grey backing panels; white paper and orange image note; red push-pins",
+    "lighting": "curl shadows under the lifted corners",
+    "depth": "layered-2.5d",
+    "texture": "paper",
+    "hierarchy": "image note > text note"
+  },
+  "typography": {"present": true, "faces": "small handwritten-style sans (est.)", "weights_scale": "~1% W", "placement": "top-left of the paper note", "line_breaks": "two short lines", "kinetic": ["typewriter"], "readability": "low; tiny text"},
+  "motion": {
+    "summary": "Both pinned notes flutter continuously as if in a breeze, their peeled corners lifting and dropping, while the panels slowly skew into perspective and drift. Two short text lines type on to the paper note.",
+    "techniques": ["continuous-loop", "other:cloth-flutter"],
+    "easing": "flutter is a noisy oscillation; panel drift slow and smooth (est.)",
+    "timing": "flutter 0–12.0 s with no holds (measured: no holds); stronger burst ~1.3–2.3 s as panels tilt; line 1 types 0.6–1.6 s; line 2 ~3.0–4.0 s",
+    "principles": "secondary motion: corners lag the panel move",
+    "relationships": "both notes share one wind direction; panels move as one group"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "ambient loop, no beats"},
+  "camera_3d": {"moves": ["orbit"], "perspective": "slight 3D skew on the board", "parallax": "notes vs backing panels (est.)", "lighting_materials": "paper curl shading"},
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup"], "beats": [{"t": 1.6, "role": "setup", "what": "first note line typed"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) CC Page Turn with wiggle on fold position for the flutter, 3D layer board with slow rotation keys",
+    "remotion_approach": "SVG/canvas page-curl approximation: corner triangle with a gradient whose size follows noise(frame); board rotateX/rotateY slow interpolate",
+    "assets_needed": "paper and pin textures, one image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Pinned notes fluttering in a breeze as an idle loop",
+      "technique_tags": ["continuous-loop", "other:cloth-flutter"],
+      "t_start": 0.0, "t_end": 12.0,
+      "what": "Notes pinned at one corner keep lifting and dropping their free corners in an irregular rhythm, as if a fan were blowing on them.",
+      "why_it_works": "Constant, organic micro-motion keeps a static layout watchable for a long hold without distracting from the content.",
+      "sequence": ["notes pinned at top-left", "free corner curls up on a gust", "settles partially", "next gust, slightly different amplitude"],
+      "timing_easing": "irregular, ~0.5–1 s gusts (est.)",
+      "requirements": "page-curl effect, noise driver",
+      "suitable_for": "long holds, background cards, reminders",
+      "unsuitable_for": "precise reading of small text",
+      "variations": "one note blows away at the end; stronger gust on a beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the flutter idle is a useful idea, but the text is unreadable and nothing happens for 12 s",
+  "notable": false
+}

@@ -1,0 +1,89 @@
+{
+  "code": "hxx8q666",
+  "title": "3D Rolling Tube Animation With Dynamic Text Reveal",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a suited cut-out figure rises and a ring of curved footage panels spins around his torso, with a dashed orbit line leading to a label",
+    "purpose": "present a person surrounded by their work or several clips in one wraparound",
+    "audience": "creators, agencies, personal brands",
+    "genre": ["social-creator", "personal-intro-portfolio"],
+    "use_case": ["team-intro", "feature-showcase"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "figure centred bottom half; panel ring at chest height; dashed loop from the head around the right side; label left of head",
+    "palette_note": "near-black ground with a warm maroon-violet glow behind the figure; orange-striped placeholder panels; white dashed line; orange bold label",
+    "lighting": "soft back glow, shading on the curved panels",
+    "depth": "true-3d",
+    "texture": "photo cut-out",
+    "hierarchy": "panel ring > head disc > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic sans caps (est.)",
+    "weights_scale": "~4% W, grows ~30% during reveal",
+    "placement": "left of the head at the dashed line's end",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in", "scale-pop"],
+    "readability": "high after ~5 s"
+  },
+  "motion": {
+    "summary": "A figure rises into frame, then a cylinder of curved panels appears around his torso and keeps rotating like a carousel. A dashed path draws from the head around one side, and a label blurs in at its end and grows.",
+    "techniques": ["carousel-wheel", "continuous-loop", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "rise ease-out; carousel at a constant speed (regular strip peaks from ~1.5 s onward) (est.)",
+    "timing": "figure 0.6–1.1 s; ring forms 1.2–1.6 s; constant rotation 1.6–6.0 s; dashed path 2.3–3.6 s; label 3.5–5.6 s (estimated from sheet ticks)",
+    "principles": "continuous motion holds attention while the static figure anchors",
+    "relationships": "panels pass in front of and behind the body, giving occlusion depth"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "build in the first 3.5 s, constant rotation to the end"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D cylinder around a 2D cut-out",
+    "parallax": "front panels vs back panels",
+    "lighting_materials": "flat panels with curvature shading"
+  },
+  "graphics": ["illustration-character", "video-footage-frames", "arrows-callouts", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "figure appears"},
+      {"t": 1.6, "role": "reveal", "what": "panel ring spins around him"},
+      {"t": 5.6, "role": "emphasis", "what": "label settles"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage on a cylinder via CC Cylinder or 3D layer ring, split front/back around the figure; Trim Paths on dashed stroke",
+    "remotion_approach": "R3F open cylinder with video texture rotating on Y, figure plane in between front and back halves (two render orders); SVG dashed path",
+    "assets_needed": "figure cut-out, 2–4 clips",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Footage band orbiting a figure's body",
+      "technique_tags": ["carousel-wheel", "continuous-loop"],
+      "t_start": 1.2, "t_end": 6.0,
+      "what": "A curved band of video panels wraps around a person like a belt and spins continuously, passing in front of and behind them.",
+      "why_it_works": "Occlusion by the body sells real 3D cheaply, and the wraparound literally says 'surrounded by work'.",
+      "sequence": ["figure settles", "band scales on around the torso", "band rotates at constant speed", "panels slip behind the body and return"],
+      "timing_easing": "form ~0.4 s ease-out, then linear rotation ~1 panel per second (est.)",
+      "requirements": "figure cut-out, curved video band with front/back layering",
+      "suitable_for": "creator intros, portfolios, skill rings",
+      "unsuitable_for": "scenes without a central subject",
+      "variations": "ring around a product; tilted ring like a planet",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the occluded ring is a good 3D trick; cut-out figure and placeholder stripes feel cheap",
+  "notable": false
+}

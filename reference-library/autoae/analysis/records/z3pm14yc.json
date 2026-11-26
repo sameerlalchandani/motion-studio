@@ -1,0 +1,90 @@
+{
+  "code": "z3pm14yc",
+  "title": "Dynamic Growth Chart Animation",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing dot draws an S-curve growth line on a dark card, first seen in a tilted close-up chasing the dot, then from a wide flat view with start and end values marked",
+    "purpose": "show growth from one value to another as a single elegant curve",
+    "audience": "finance, fitness or creator-growth content viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; single rounded card centred; curve from bottom-left to top-right; dashed verticals mark start and end values; label bar below",
+    "palette_note": "black ground, near-black card with a diagonal indigo light ray, thin white curve, saturated electric-blue dot, small white numbers",
+    "lighting": "soft diagonal light ray across the card",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "curve + dot > start/end values > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans; italic for the label (est.)",
+    "weights_scale": "values ~2% W (large in close-up ~5% W); label ~1.5% W",
+    "placement": "values at the dashed markers; label centred under the card",
+    "line_breaks": "single tokens",
+    "kinetic": ["blur-in"],
+    "readability": "medium (small values in the wide)"
+  },
+  "motion": {
+    "summary": "The camera hugs the card at a steep angle and accelerates alongside the dot as it starts the curve. After a cut to the wide, the dot finishes its S-curve to the top-right, dashed value markers drop in at start and end, and a label bar slides out under the card.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance"],
+    "easing": "accelerating camera in the close-up (ease-in); S-curve itself encodes ease-in-out growth (est.)",
+    "timing": "tilted close-up 0.0–1.4 s with flow rising to a peak at the cut (measured cut 1.4 s); wide view curve completes 1.5–2.8 s; end marker 2.3–2.8 s; label bar 1.6–2.3 s; hold 4.9–6.0 s (measured)",
+    "principles": "anticipation: close tilted view builds tension before the full shape is revealed",
+    "relationships": "camera tracks the dot, then releases to show the whole curve"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.4, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "from tilted close-up to flat wide"}
+    ],
+    "rhythm": "tension build, cut, calm resolution"
+  },
+  "camera_3d": {
+    "moves": ["follow", "dolly-3d"],
+    "perspective": "perspective 3D close-up, then flat",
+    "parallax": "card plane in perspective",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "counter-number", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "start value close-up"},
+      {"t": 2.4, "role": "reveal", "what": "end value marked"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card with camera close and tilted, trim-path curve with a null-tracked dot, dashed lines with trim paths",
+    "remotion_approach": "SVG cubic path dashoffset + getPointAtLength dot; first Sequence with CSS perspective rotateX/Y and scale following the dot; second Sequence flat",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Tilted close chase on the line tip, then cut to the wide",
+      "technique_tags": ["path-draw-stroke", "other:chase-then-reveal"],
+      "t_start": 0.0, "t_end": 2.8,
+      "what": "The line chart begins seen from a steep, close angle as the camera races alongside the drawing dot; a cut then shows the full flat chart as the curve completes.",
+      "why_it_works": "The close chase hides the outcome and builds momentum; the wide cut delivers the full shape as a payoff.",
+      "sequence": ["close tilted view on start value", "camera accelerates with the dot", "hard cut on peak motion", "flat wide: curve finishes", "end marker drops"],
+      "timing_easing": "~1.4 s chase ease-in; ~1.3 s finish ease-out (est.)",
+      "requirements": "one path, a dot, two values",
+      "suitable_for": "growth stories, before/after numbers",
+      "unsuitable_for": "multi-series charts",
+      "variations": "chase in reverse for decline; whip-pan instead of cut",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "elegant restrained curve and a smart chase-then-reveal; values too small and long idle hold",
+  "notable": false
+}

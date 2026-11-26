@@ -1,0 +1,89 @@
+{
+  "code": "fr848vjt",
+  "title": "Modern Racing Bars Comparison Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.80 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two labelled progress bars in a card: one shoots to full, the other crawls",
+    "purpose": "fast-vs-slow comparison gag, e.g. 'with us' vs 'without us'",
+    "audience": "SaaS, productivity and meme-style social posts",
+    "genre": ["data-viz-infographic", "saas-software-demo", "social-creator"],
+    "use_case": ["comparison", "stat-highlight"],
+    "tone": ["playful", "techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; small rounded card (~75% W, ~20% H) centred; two label+bar rows",
+    "palette_note": "pure black ground, card with violet glowing edges fading to black on the right, yellow fast bar with white tip, green slow bar on grey tracks",
+    "lighting": "violet edge glow on card",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "fast bar > slow bar > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans, regular (est.)",
+    "weights_scale": "labels ~4% W",
+    "placement": "left-aligned above each bar",
+    "line_breaks": "1 word/phrase per label",
+    "kinetic": ["static"],
+    "readability": "medium; small labels"
+  },
+  "motion": {
+    "summary": "Both bars sit empty for over a second, then the top bar rockets to full in about half a second with a white flash at its tip. The bottom bar inches forward in tiny steps for the remaining four seconds.",
+    "techniques": ["ease-out-entrance", "other:speed-contrast"],
+    "easing": "top bar strong ease-in-out; bottom bar near-linear micro steps (est.)",
+    "timing": "idle 0.0–1.4 s; top bar fills ~1.45–2.0 s (flow peak ~1.8 s); bottom bar creeps from ~2.2 s to ~20% by 5.8 s in small pulses at ~2.7, 3.7, 4.7, 5.6 s (est. from strip)",
+    "principles": "timing contrast is the whole joke; anticipation via idle bars",
+    "relationships": "two bars share a start line; difference in speed is the message"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "wait, burst, then slow crawl"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "two empty bars"},
+      {"t": 1.8, "role": "comparison", "what": "top bar finishes instantly"},
+      {"t": 4.0, "role": "payoff", "what": "bottom bar still crawling"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer bars with trim/scale X keyframes; inner glow on card",
+    "remotion_approach": "two divs with width interpolate: one easeInOut over 15 frames, one stepped over the rest",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Speed-contrast race bars",
+      "technique_tags": ["other:speed-contrast"],
+      "t_start": 1.4, "t_end": 5.83,
+      "what": "Two progress bars start together; one completes in a fraction of a second, the other keeps crawling in small steps until the clip ends.",
+      "why_it_works": "Viewers feel the speed gap physically; the long crawl lets the joke sink in.",
+      "sequence": ["both bars idle", "bar A fills in ~0.5 s with tip flash", "bar B steps forward slowly", "hold on the gap"],
+      "timing_easing": "A ~0.5 s ease-in-out; B ~4 s stepped linear (est.)",
+      "requirements": "two short labels",
+      "suitable_for": "tool vs tool, before/after speed, 'us vs them'",
+      "unsuitable_for": "precise numeric comparisons",
+      "variations": "percentage counters beside bars; bar B gives up and resets",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the idea works, but the card is tiny in a vast black frame and the styling is generic",
+  "notable": false
+}

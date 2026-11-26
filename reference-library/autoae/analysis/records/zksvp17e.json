@@ -1,0 +1,107 @@
+{
+  "code": "zksvp17e",
+  "title": "0X100x Style Three-Point Business Feature Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.12–5.71 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three faceless figures with props (a podium with a scales icon, a shield, a candlestick screen) introduced by a sideways camera truck, each with its benefit line",
+    "purpose": "list three product benefits as characters in one continuous world",
+    "audience": "business and creator-tool prospects",
+    "genre": ["saas-software-demo", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["corporate-clean", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; caption upper third, left or centred; one hero figure at a time centred, previous ones shrink to the background right",
+    "palette_note": "near-white ground; royal-to-navy blue gradients on podium, shield and figures; soft sky-blue glow; black and grey caption words; one dark chart screen",
+    "lighting": "soft radial glows on figure heads; gradient shading on props",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "caption > hero figure + prop > background figures"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like) (est.)",
+    "weights_scale": "~3–4% W; each word starts smaller and grey then grows to black",
+    "placement": "upper third, alternates left-aligned and centred",
+    "line_breaks": "one line per benefit",
+    "kinetic": ["word-by-word", "scale-pop"],
+    "readability": "high; each benefit holds ~1 s"
+  },
+  "motion": {
+    "summary": "A podium figure fades into focus while its line builds word by word. The camera then trucks sideways past a big blurred foreground figure that slides into place as the next hero, repeats once more, leaving earlier figures small in the background.",
+    "techniques": ["parallax-layers", "stagger-cascade"],
+    "easing": "ease-in-out trucks with a quick middle (est.)",
+    "timing": "podium focus-in 0.1–0.8 s (flow peak ~0.6 s); benefit 1 words 0.1–1.2 s; truck 1 at ~1.5–2.3 s; benefit 2 ~2.0–2.9 s; truck 2 at ~3.3–4.2 s; benefit 3 ~4.2–4.9 s; hold to 5.75 s (estimated from sheet and strip)",
+    "principles": "overlap: the next figure is already entering while the caption of the previous one fades; depth-of-field blur on foreground",
+    "relationships": "older heroes recede to the right and shrink; new hero arrives from foreground left"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.5, "type": "push-slide", "duration": 0.8, "basis": "estimated", "note": "camera truck past a blurred foreground figure"},
+      {"t": 3.3, "type": "push-slide", "duration": 0.9, "basis": "estimated", "note": "second truck to the third figure"}
+    ],
+    "rhythm": "three evenly spaced beats ~1.8 s apart"
+  },
+  "camera_3d": {
+    "moves": ["pan", "rack-focus"],
+    "perspective": "2.5D depth layers",
+    "parallax": "strong: foreground figure passes large and blurred",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "icons", "app-screen", "bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "benefit 1 with podium"},
+      {"t": 2.3, "role": "explanation", "what": "benefit 2 with shield"},
+      {"t": 4.5, "role": "payoff", "what": "benefit 3 with growth screen"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with camera truck and depth-of-field, text animator with scale+tracking per word",
+    "remotion_approach": "row of character groups on a translateX track with per-layer scale/blur by z; spring between stops; words as spans with scale and colour interpolation",
+    "assets_needed": "three prop illustrations",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Sideways truck past a blurred foreground figure to the next point",
+      "technique_tags": ["parallax-layers", "other:depth-blur-truck"],
+      "t_start": 1.5, "t_end": 4.2,
+      "what": "Between list items, the camera slides sideways: the next figure passes huge and blurred in the foreground, then pulls back into focus as the new hero, while the previous hero shrinks into the background.",
+      "why_it_works": "Each list item gets a fresh hero shot while all items live in one continuous space, so the list feels like a tour.",
+      "sequence": ["hero A in focus", "large blurred shape enters foreground", "camera trucks; shape resolves into hero B", "hero A recedes small to the side", "caption B builds"],
+      "timing_easing": "~0.8 s per truck, ease-in-out (est.)",
+      "requirements": "3 subjects placed along a depth path, blur by depth",
+      "suitable_for": "feature lists, team intros, three-point reveals",
+      "unsuitable_for": "data that needs side-by-side comparison",
+      "variations": "vertical truck for portrait; heroes all line up at the end",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Words grow from small grey to full black",
+      "technique_tags": ["word-by-word", "scale-pop"],
+      "t_start": 0.1, "t_end": 1.2,
+      "what": "Each word arrives smaller and lighter than its final state, then grows and darkens into place, so the line looks like it is coming into focus word by word.",
+      "why_it_works": "Readable at speech pace with a subtle sense of arrival, without heavy bounce.",
+      "sequence": ["word 1 appears small/grey", "grows to full size/black", "next word follows ~0.15 s later"],
+      "timing_easing": "~0.3 s per word, ease-out (est.)",
+      "requirements": "one sans family",
+      "suitable_for": "benefit lines, captions",
+      "unsuitable_for": "long paragraphs",
+      "variations": "key word ends in accent colour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "depth-blur trucks give a premium feel on a clean light palette; figures and props are generic",
+  "notable": false
+}

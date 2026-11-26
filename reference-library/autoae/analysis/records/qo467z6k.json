@@ -1,0 +1,108 @@
+{
+  "code": "qo467z6k",
+  "title": "Node-Based AI Agent Workflow Motion Selection & Idea Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–10.33 s) + motion strip; no close-up",
+  "content": {
+    "subject": "footage nodes in a node-graph editor wire into a Run button, which triggers a gradient bloom and a line that leads to one word",
+    "purpose": "explain an AI workflow (many inputs, one run, one result) with a node-editor metaphor",
+    "audience": "AI tool and SaaS audiences",
+    "genre": ["tech-ai-explainer", "saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["process-steps", "feature-showcase", "app-demo"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; first a 2x2 grid of footage nodes with small port dots; then nodes off-left with wires curving to a pill button centre-right; then a single word centred with a lead line from the left",
+    "palette_note": "warm light grey ground; nodes in pale blue, teal and royal blue; black pill button; pink-to-blue gradient bloom",
+    "lighting": "flat; the bloom is the only light event",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "active node > Run button > result word"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold slab-serif in node thumbnails; small sans UI labels; light geometric sans for the result word (est.)",
+    "weights_scale": "result word ~4% H regular; UI labels tiny",
+    "placement": "result word centred",
+    "line_breaks": "single word",
+    "kinetic": ["slide-in"],
+    "readability": "UI labels are unreadable at this size by design; result word high"
+  },
+  "motion": {
+    "summary": "Footage nodes pop in one by one and the camera pans across a node graph; their wires draw into a black Run button. A soft gradient bloom flashes behind the button, the button grows, then a line extends from the left and the camera follows it to a single result word.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "glow-pulse", "cursor-click-sim"],
+    "easing": "smooth ease-in-out camera pans; nodes ease-out (est.)",
+    "timing": "nodes appear 0.6–2.2 s (diff spikes ~1.2 and 1.8 s); pan to grid ~2.2–2.8 s; wires draw and pan to Run 3.0–4.1 s (flow peak ~3.4 s); cut to bloom 4.4 s (measured); bloom 4.4–5.0 s; Run scale-up to 5.5 s; line draws to word ~6.0–7.4 s; hold 7.7–10.37 s (measured peaks/holds from strip, beats estimated)",
+    "principles": "staging: one stage per beat; follow-through on the bloom fade",
+    "relationships": "wires carry the eye from inputs to the button; the lead line carries it from the button scene to the word"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 4.4, "type": "other:gradient-bloom", "duration": 0.6, "basis": "measured", "note": "detected as a cut: colour bloom floods behind the button as it 'runs'"},
+      {"t": 6.0, "type": "element-carry-over", "duration": 0.3, "basis": "estimated", "note": "button gives way to a line leading to the result word"}
+    ],
+    "rhythm": "busy build, one colour flash, then a long quiet result"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "orthographic 2D canvas",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "ui-cards", "video-footage-frames", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "first input node"},
+      {"t": 3.4, "role": "explanation", "what": "nodes wire into Run"},
+      {"t": 4.5, "role": "emphasis", "what": "run bloom"},
+      {"t": 7.4, "role": "payoff", "what": "single result word"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) node cards as precomps, bezier wires with trim paths, camera null for pans, radial gradient solid for the bloom",
+    "remotion_approach": "canvas div translated for camera; SVG bezier paths with strokeDashoffset; radial-gradient div with scale/opacity for bloom; node cards with spring stagger",
+    "assets_needed": "footage thumbnails",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Inputs wire into one action node, which blooms",
+      "technique_tags": ["path-draw-stroke", "gradient-blob", "pan"],
+      "t_start": 2.2, "t_end": 5.5,
+      "what": "Several input cards on a canvas send bezier wires that draw into a single pill button; the button triggers a soft colour bloom behind it and grows.",
+      "why_it_works": "The node-graph metaphor explains 'many inputs, one action' at a glance, and the bloom marks the moment of processing without showing a spinner.",
+      "sequence": ["input cards in a grid", "camera pans right", "wires draw from each card to the button", "button pressed, radial gradient blooms and fades", "button scales up"],
+      "timing_easing": "wires ~0.8 s, bloom ~0.6 s, ease-out (est.)",
+      "requirements": "card UI, a button, bezier paths",
+      "suitable_for": "AI pipelines, automation, integrations",
+      "unsuitable_for": "linear stories with one input",
+      "variations": "pulses travel along wires; output nodes fan out after the run",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Lead line carries the eye to the result word",
+      "technique_tags": ["path-draw-stroke", "pan"],
+      "t_start": 6.2, "t_end": 7.4,
+      "what": "A thin horizontal line extends from the left edge and the camera follows it until it ends at a single word, then the line retracts.",
+      "why_it_works": "The line is a pointer: the viewer knows where to look before the word lands, and it echoes the wires from the previous scene.",
+      "sequence": ["line draws from left", "camera tracks with it", "word appears at its tip", "line retracts or fades"],
+      "timing_easing": "~1.2 s, ease-in-out (est.)",
+      "requirements": "one stroke and one word",
+      "suitable_for": "results, punchlines, chapter titles",
+      "unsuitable_for": "multi-line copy",
+      "variations": "line ends in a dot that becomes a letter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear, modern node-editor metaphor and good restraint; UI is tiny and placeholder-heavy, and the ending lingers",
+  "notable": false
+}

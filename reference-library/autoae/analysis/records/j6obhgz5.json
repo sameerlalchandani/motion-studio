@@ -1,0 +1,89 @@
+{
+  "code": "j6obhgz5",
+  "title": "Bold Yellow-to-Red Transition Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-colour bar where the yellow share and the red share push against each other back and forth until yellow takes the whole bar",
+    "purpose": "tug-of-war between two options, ending with a winner",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["data-viz-infographic", "2d-motion-graphics"],
+    "use_case": ["comparison", "stat-highlight", "chart-story"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "full-width rounded bar ~90% W at mid-height; tiny labels under each end",
+    "palette_note": "near-black ground with soft vignette; neon yellow (#F4F80A) vs red-orange (#DA4408) segments, both glowing",
+    "lighting": "glow on both segments",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "boundary between colours > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans (est.)",
+    "weights_scale": "~1.2% W labels",
+    "placement": "under the left and right ends",
+    "line_breaks": "single tokens",
+    "kinetic": ["static"],
+    "readability": "low; labels are very small"
+  },
+  "motion": {
+    "summary": "Both segments grow from points into a full bar with red dominant. The yellow segment then pushes right, gets pushed back, pushes again, and finally surges to fill the whole bar while red is squeezed out.",
+    "techniques": ["ease-out-entrance", "elastic-bounce"],
+    "easing": "boundary moves ease in/out with small settle; final surge accelerates then eases (est.)",
+    "timing": "bar builds 0–0.9 s; yellow push ~1.0–1.4 s; hold 1.43–2.23 (measured); pushed back ~2.4–2.8 s; push ~2.9–3.3 s; holds 3.37–4.33 (measured); final surge 4.6–5.4 s; hold 5.37–7.0 s (measured)",
+    "principles": "anticipation: two smaller pushes before the decisive surge",
+    "relationships": "the two segments share one boundary; one grows exactly as the other shrinks"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "build, push, push-back, push, surge, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "progress-ring"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "red dominant"},
+      {"t": 2.77, "role": "comparison", "what": "boundary swings back"},
+      {"t": 5.57, "role": "payoff", "what": "yellow fills the bar"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two rounded rectangles sharing a boundary keyed in X; glow effect",
+    "remotion_approach": "one boundary value interpolated through keyframes; left width = b, right width = 1 - b; spring for settles",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Tug-of-war boundary that swings before a decisive win",
+      "technique_tags": ["other:tug-of-war-bar", "anticipation"],
+      "t_start": 0.9, "t_end": 5.4,
+      "what": "Two colours share one bar; their boundary swings back and forth a couple of times before one side surges to fill the whole bar.",
+      "why_it_works": "The back-and-forth creates suspense around a simple share chart, so the final takeover reads as a win.",
+      "sequence": ["bar split with B dominant", "A pushes", "B pushes back", "A pushes again", "A surges to 100%"],
+      "timing_easing": "swings ~0.4 s with ~0.8 s holds; surge ~0.8 s (mixed: holds measured)",
+      "requirements": "two named sides",
+      "suitable_for": "market-share battles, A vs B debates, poll results",
+      "unsuitable_for": "precise data where intermediate values would mislead",
+      "variations": "percent counters at each end; ends in a stalemate split",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the swing-then-win idea is good; labels are unreadably small and the neon glow is generic",
+  "notable": false
+}

@@ -1,0 +1,80 @@
+{
+  "code": "4i2xdju1",
+  "title": "3-Text Reveal with Blur-to-Clear and Bounce Effect",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three words drop into a row pixelated, then sharpen one by one",
+    "purpose": "tease three key words before revealing them in order",
+    "audience": "social / YouTube viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["list-reveal", "hook-opener"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "three words in a single centred row; the row re-centres as words are added",
+    "palette_note": "charcoal ground with a soft radial lift; white type only",
+    "lighting": "soft centre vignette",
+    "depth": "flat-2d",
+    "texture": "pixel mosaic on unrevealed words",
+    "hierarchy": "sharp words > pixelated pending words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (est.)",
+    "weights_scale": "bold, ~7% H",
+    "placement": "centred row",
+    "line_breaks": "one line of three words",
+    "kinetic": ["slide-in", "other:pixelate-to-sharp", "scale-pop"],
+    "readability": "low until sharpened, then high"
+  },
+  "motion": {
+    "summary": "Three pixelated word blocks drop in from above one after another with a small bounce, sliding the row to stay centred. Then each word snaps from mosaic to sharp in turn with a quick scale bump.",
+    "techniques": ["elastic-bounce", "stagger-cascade"],
+    "easing": "drop-ins ease-out with a small bounce; sharpen moments are near-instant with a tiny scale pop (est.)",
+    "timing": "drops ~0–0.4, ~0.6–1.0, ~1.2–1.6 s; sharpen ~2.2, ~3.0, ~4.2 s (estimated from sheet and strip peaks); hold 2.37–3.03 s measured",
+    "principles": "overshoot on drops; staggered second act gives anticipation",
+    "relationships": "row re-centres as each new word joins (shared container)"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three quick drops, pause, three spaced reveals"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB)"},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 1.6, "role": "setup", "what": "three censored words in place"},
+      {"t": 2.2, "role": "reveal", "what": "first word sharpens"},
+      {"t": 4.2, "role": "reveal", "what": "last word sharpens"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) mosaic effect per word with hold keyframes, position bounce expression, parent null for re-centring",
+    "remotion_approach": "flex row with layout transition; per-word spring drop; pixelation via scaled canvas or CSS image-rendering trick, toggled per word",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Placeholders first, reveals second (two-pass word reveal)",
+      "technique_tags": ["stagger-cascade", "other:pixelate-to-sharp"],
+      "t_start": 0.0, "t_end": 4.3,
+      "what": "Words arrive as unreadable mosaic blocks to set the layout, then a second pass sharpens them one at a time.",
+      "why_it_works": "The first pass shows how much is coming; the second pass gives each word its own moment, which builds suspense.",
+      "sequence": ["pixelated blocks drop in with bounce, row re-centres", "brief pause with all blocks in place", "word 1 sharpens with scale bump", "word 2", "word 3"],
+      "timing_easing": "drops ~0.4 s each, reveals spaced ~0.8–1.2 s (est.)",
+      "requirements": "short words",
+      "suitable_for": "three-word hooks, 'the secret is...' reveals",
+      "unsuitable_for": "information that must read instantly",
+      "variations": "blur instead of mosaic; redacted bars; reveal in non-reading order for a twist",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple suspense device; plain type and generic mosaic, little finesse",
+  "notable": false
+}

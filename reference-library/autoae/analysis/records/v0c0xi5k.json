@@ -1,0 +1,104 @@
+{
+  "code": "v0c0xi5k",
+  "title": "Interactive Icon Click Comparison & 4-Text Conclusion Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–13.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a hand cursor taps two app-style icons that each perform a tiny action, then a large glossy 3D icon rises with two callout labels on curved leader lines",
+    "purpose": "explain two features by interaction, then land on a hero concept with two supporting points",
+    "audience": "SaaS/fintech prospects",
+    "genre": ["saas-software-demo", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "comparison", "product-hero"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; icon tiles in a centred row with labels below; later one large icon centred with labels upper-left and lower-right",
+    "palette_note": "near-black to deep violet gradient ground; glossy icons in cyan, violet, magenta and gold; white labels",
+    "lighting": "glossy highlights on 3D icons, soft violet floor glow",
+    "depth": "layered-2.5d",
+    "texture": "glossy plastic icon renders",
+    "hierarchy": "hero icon > callout labels; earlier icon tiles > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (est.)",
+    "weights_scale": "regular ~1.6% W",
+    "placement": "under icons; then at the ends of leader lines",
+    "line_breaks": "one short label each",
+    "kinetic": ["blur-in", "static"],
+    "readability": "medium; labels small"
+  },
+  "motion": {
+    "summary": "After a footage card, an icon tile pops in and a white hand cursor taps it; a second icon appears and, when tapped, a printer prints a tiny chart. The row pushes up and away as a large 3D icon rises from below, then curved hairlines draw out to two labels on opposite sides before the background drops to black and the icon holds.",
+    "techniques": ["cursor-click-sim", "path-draw-stroke", "ease-out-entrance", "spring-overshoot"],
+    "easing": "pop-ins with slight overshoot; the push-up and rise are a fast ease-in-out (est.)",
+    "timing": "footage card 0–0.73 s; cut 0.75 s; icon 1 + tap ~1.5–2.8 s; icon 2 ~3.3–4.6 s; print action ~5.5 s; push-up/rise 5.6–6.4 s (strip peak ~6.2 s); leader lines + labels 6.3–8.3 s; hold; cut to black ground 12.03 s (cuts measured; rest estimated)",
+    "principles": "anticipation: cursor arrives before each tap; overlap: hero icon rises while the row is still leaving",
+    "relationships": "leader lines grow out from the hero icon to each label, tying points to the object"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.75, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 5.6, "type": "push-slide", "duration": 0.7, "basis": "estimated", "note": "icon row pushes up as the hero icon rises from below"},
+      {"t": 12.03, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "labels gone, background drops to black"}
+    ],
+    "rhythm": "slow tap-by-tap first half, one fast vertical push, long calm hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat with pre-rendered 3D icons", "parallax": "none", "lighting_materials": "glossy plastic renders"},
+  "graphics": ["icons", "3d-object", "arrows-callouts", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "comparison", "payoff"],
+    "beats": [
+      {"t": 1.8, "role": "explanation", "what": "first icon tapped"},
+      {"t": 4.6, "role": "comparison", "what": "second icon and action"},
+      {"t": 6.4, "role": "payoff", "what": "hero icon rises"},
+      {"t": 8.3, "role": "emphasis", "what": "two callouts complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) icon PNG/3D renders with scale keys, hand-cursor PNG with position keys, trim-path curved strokes for leaders, text fade animators",
+    "remotion_approach": "icons as Img with spring scale; cursor along a keyed path with a press scale dip; SVG quadratic paths with strokeDashoffset for leaders; labels fade at path end",
+    "assets_needed": "3 glossy icon renders, hand cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Curved leader lines draw from a hero object to side labels",
+      "technique_tags": ["path-draw-stroke", "ease-out-entrance"],
+      "t_start": 6.3, "t_end": 8.3,
+      "what": "Thin curved hairlines grow out of the hero icon's edges in opposite directions, and a label fades in where each line ends.",
+      "why_it_works": "The lines visually attach each point to the object, so it reads as 'this thing gives you X and Y' without bullets.",
+      "sequence": ["hero icon lands", "line 1 draws to the upper-left", "label 1 fades in", "line 2 draws to the lower-right", "label 2 fades in"],
+      "timing_easing": "~0.5 s per line, ease-out; ~0.8 s between sides (est.)",
+      "requirements": "one hero object, two short labels",
+      "suitable_for": "feature callouts, product anatomy, benefits",
+      "unsuitable_for": "more than four labels",
+      "variations": "four lines in a cross; dots at line ends that pulse",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Tap-triggered micro-action on an app icon",
+      "technique_tags": ["cursor-click-sim", "spring-overshoot"],
+      "t_start": 1.5, "t_end": 5.6,
+      "what": "A hand cursor taps an icon and the icon itself does something small and literal (a printer prints a chart sheet).",
+      "why_it_works": "The icon's own reaction explains the feature faster than a label.",
+      "sequence": ["icon pops in with label", "hand cursor glides over", "press", "icon performs a 0.5 s micro-animation"],
+      "timing_easing": "pop ~0.3 s with overshoot; action ~0.5 s (est.)",
+      "requirements": "icons that can animate a part",
+      "suitable_for": "feature lists, integrations",
+      "unsuitable_for": "abstract concepts",
+      "variations": "icon opens like a lid; icon emits a notification badge",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "glossy icons and leader lines are tidy, but pacing is slow, labels are tiny and the final cut to black is unmotivated",
+  "notable": false
+}

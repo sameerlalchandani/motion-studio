@@ -1,0 +1,104 @@
+{
+  "code": "mi84eckv",
+  "title": "Dynamic Character & Triple Curve Animation",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a pointing presenter cut-out sends three curved arrows to three numbered list items that start pixelated and un-blur one by one",
+    "purpose": "host teases a three-item list and reveals each item in turn",
+    "audience": "YouTube viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["list-reveal", "hook-opener"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter right edge, pointing left; three stacked numbered items on the left; three orange curved arrows arc from presenter to items",
+    "palette_note": "near-black ground; item colours cyan (#15C7D8), yellow (#D3D20E), red (#A2160C), each glowing; orange-red arrows",
+    "lighting": "glow on items and arrows",
+    "depth": "layered-2.5d",
+    "texture": "mosaic pixelation on hidden items",
+    "hierarchy": "revealed item > hidden items > presenter"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans with glow (est.)",
+    "weights_scale": "~6% W per item",
+    "placement": "left-aligned stack",
+    "line_breaks": "one item per line, number prefix",
+    "kinetic": ["other:pixelate-reveal"],
+    "readability": "high once revealed"
+  },
+  "motion": {
+    "summary": "The presenter points while the view pushes in and slides so they move to the right edge. Three arrows sweep out and three pixelated blocks appear; the blocks then de-pixelate one by one into readable lines, top to bottom.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "other:pixelate-reveal"],
+    "easing": "camera push ease-in-out; arrows draw fast; de-pixelation steps (est.)",
+    "timing": "presenter hold 0–0.6 s; push/slide + arrows 0.6–1.3 s (strip peaks ~0.9, ~1.3 s); item 1 resolves ~2.2–2.6 s; item 2 ~3.3–3.9 s; item 3 ~4.4–4.8 s; hold to 6.57 s (estimated)",
+    "principles": "anticipation: pixelated placeholders tease the content before each reveal",
+    "relationships": "arrows tie each item to the presenter's gesture"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one move, then an even ~1.1 s reveal beat"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pan"],
+    "perspective": "orthographic 2D with 2D camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.3, "role": "hook", "what": "three hidden items"},
+      {"t": 2.6, "role": "reveal", "what": "item 1 unblurs"},
+      {"t": 4.77, "role": "reveal", "what": "item 3 unblurs"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Mosaic effect with block size keyed down per text layer; arrows as stroked paths with trim paths and arrowheads; camera null",
+    "remotion_approach": "render each line to canvas and downsample/upsample with decreasing block size, or CSS image-rendering: pixelated on a scaled-down snapshot; SVG arrow draws",
+    "assets_needed": "presenter cut-out",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Pixelated placeholders resolve one by one",
+      "technique_tags": ["other:pixelate-reveal", "stagger-cascade"],
+      "t_start": 1.3, "t_end": 4.8,
+      "what": "List items appear as coloured mosaic blocks first, then sharpen into readable text one at a time.",
+      "why_it_works": "Censored-looking blocks create curiosity ('what are the three?') and the colour of each block hints at its item before it's readable.",
+      "sequence": ["three mosaic blocks appear", "block 1 steps down in pixel size to sharp text", "pause", "block 2 resolves", "block 3 resolves"],
+      "timing_easing": "~0.4–0.6 s per resolve, ~1.1 s apart, stepped (est.)",
+      "requirements": "short items, distinct colours",
+      "suitable_for": "top-3 lists, secrets, spoilers, answers",
+      "unsuitable_for": "premium or minimal tones",
+      "variations": "blur-to-sharp instead of mosaic; resolve on a voice cue",
+      "basis": "estimated"
+    },
+    {
+      "family": "DIA",
+      "name": "Host gesture fans into curved arrows",
+      "technique_tags": ["path-draw-stroke"],
+      "t_start": 0.6, "t_end": 1.3,
+      "what": "Curved arrows sweep from the host's pointing hand to each list slot.",
+      "why_it_works": "Connects the person to the content so the list reads as theirs.",
+      "sequence": ["host points", "arrows draw outward in a fan", "arrowheads land at each slot"],
+      "timing_easing": "~0.5 s, fast ease-out (est.)",
+      "requirements": "host cut-out",
+      "suitable_for": "creator lists, recommendations",
+      "unsuitable_for": "brand pieces without a host",
+      "variations": "single arrow that splits into three",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "pixel-reveal is a nice curiosity device; meme styling and the stock presenter keep it cheap",
+  "notable": false
+}

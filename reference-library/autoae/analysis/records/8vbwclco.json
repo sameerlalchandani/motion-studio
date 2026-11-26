@@ -1,0 +1,86 @@
+{
+  "code": "8vbwclco",
+  "title": "Rotating Logo Reveal with 3-Step Mosaic Clarity",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo tile spins and multiplies into a pinwheel of copies, then three pixelated mini logos pop in beneath it",
+    "purpose": "logo ident that teases three hidden items (shown pixelated) for a later reveal",
+    "audience": "brands, channels teasing a list",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "hook-opener"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "pinwheel cluster top-centre; row of three small circles below",
+    "palette_note": "charcoal grain ground; violet-to-indigo gradient tiles with white logo; pixelated violet circles",
+    "lighting": "inner glow on tiles",
+    "depth": "flat-2d",
+    "texture": "background grain; mosaic pixels",
+    "hierarchy": "pinwheel logo > three teased items"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A single logo tile grows and starts spinning, shedding rotated copies that fan out into a pinwheel flower. The flower shrinks up to the top while three pixelated logo dots pop in one after another below.",
+    "techniques": ["orbit-rotation", "stagger-cascade", "scale-burst"],
+    "easing": "spin accelerates then settles; shrink ease-out; dots pop with overshoot (est.)",
+    "timing": "tile pops 0.1–0.4 s; spin and fan 0.8–2.4 s (broad strip bump ~1.5–2.0 s); shrink 2.5–3.0 s (peak ~2.75 s); dots pop ~2.7, ~3.3, ~3.5 s; hold 4.0–6.17 s (measured)",
+    "principles": "follow-through: copies trail the lead tile's rotation",
+    "relationships": "copies are rotated offsets of one tile; the dots echo the logo but stay unreadable"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one long spin build, a shrink, three pops"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "setup"],
+    "beats": [
+      {"t": 2.2, "role": "reveal", "what": "pinwheel logo formed"},
+      {"t": 3.5, "role": "setup", "what": "three hidden items teased"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) logo tile with Echo/repeater-style duplicates offset in rotation, mosaic effect on the small logos",
+    "remotion_approach": "map N copies with rotate(i*360/N * progress); pixelation via drawing to a small canvas and upscaling with image-rendering: pixelated",
+    "assets_needed": "logo, three item images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Spinning tile sheds copies into a pinwheel",
+      "technique_tags": ["orbit-rotation", "stagger-cascade"],
+      "t_start": 0.8, "t_end": 2.4,
+      "what": "One logo tile spins and leaves rotated copies behind as it turns, fanning into a flower-like pinwheel of the same mark.",
+      "why_it_works": "Repeating the mark builds a richer emblem out of a plain logo without new artwork.",
+      "sequence": ["single tile grows", "tile rotates", "copies peel off at fixed angle steps", "pinwheel completes and holds"],
+      "timing_easing": "~1.6 s, ease-in-out (est.)",
+      "requirements": "square or rounded logo tile",
+      "suitable_for": "idents, loading states, emblem builds",
+      "unsuitable_for": "detailed logos",
+      "variations": "copies in a colour ramp; pinwheel collapses back to one",
+      "basis": "estimated"
+    },
+    {
+      "family": "STORY",
+      "name": "Pixelated placeholders tease items for later",
+      "technique_tags": ["scale-burst", "other:mosaic-tease"],
+      "t_start": 2.7, "t_end": 3.6,
+      "what": "Three small items pop in below the logo but stay heavily pixelated, signalling that they will be revealed later.",
+      "why_it_works": "Mosaic is a universal 'censored/hidden' cue that creates curiosity for the next beat.",
+      "sequence": ["first mosaic dot pops", "two more follow", "all hold unreadable"],
+      "timing_easing": "pops ~0.2 s with overshoot, ~0.3 s apart (est.)",
+      "requirements": "item images, pixelate effect",
+      "suitable_for": "top-3 teasers, 'guess the brand'",
+      "unsuitable_for": "content without a reveal",
+      "variations": "blur instead of mosaic; silhouettes",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "decent emblem trick and a useful tease; glossy gradient tiles look generic",
+  "notable": false
+}

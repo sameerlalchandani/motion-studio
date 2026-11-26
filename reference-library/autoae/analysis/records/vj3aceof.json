@@ -1,0 +1,88 @@
+{
+  "code": "vj3aceof",
+  "title": "YouTube Subscribe Animation with Logo + Avatar Clean Channel CTA",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a play-button badge that unrolls a white channel bar with avatar, name, subscriber line and a subscribe pill",
+    "purpose": "channel subscribe call to action for video intros or end screens",
+    "audience": "video creators and their viewers",
+    "genre": ["social-creator", "logo-brand-ident"],
+    "use_case": ["outro-cta", "lower-third"],
+    "tone": ["corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one horizontal capsule in the centre: square red badge on the left, white bar extending right",
+    "palette_note": "deep red to black diagonal gradient ground; saturated red badge and button; white bar; dark text; a purple avatar placeholder",
+    "lighting": "corner glow from the gradient only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "red badge > channel name > subscribe pill > subscriber count"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral bold sans for the name, regular sans for the count (est.)",
+    "weights_scale": "tiny: name ~1.5% W, count ~1% W; legibility relies on scaling the whole unit",
+    "placement": "inside the bar, left aligned after the avatar",
+    "line_breaks": "2 lines: name, subscriber count",
+    "kinetic": ["typewriter", "slide-in"],
+    "readability": "low at full frame; the unit is meant to be scaled up or used as an overlay"
+  },
+  "motion": {
+    "summary": "A red play badge pops in, then a white bar unrolls out from behind it to the right, and the avatar, name, count and button appear inside in turn. The whole capsule then floats and drifts gently for the rest of the clip.",
+    "techniques": ["scale-burst", "mask-reveal", "stagger-cascade", "continuous-loop"],
+    "easing": "badge pop with slight overshoot; bar extends with ease-out (est.)",
+    "timing": "badge 0.8–1.0 s; bar extends 1.2–1.9 s; contents 1.9–3.9 s; idle drift 4–15 s (estimated from sheet ticks; strip shows continuous low-level motion)",
+    "principles": "overlap between bar growth and text; no anticipation",
+    "relationships": "bar grows from behind the badge, so the badge reads as the origin of everything"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "4 s build, 11 s idle hold for overlay use"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "logo", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "cta"],
+    "beats": [
+      {"t": 0.9, "role": "reveal", "what": "badge pops in"},
+      {"t": 3.0, "role": "cta", "what": "subscribe button appears"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers; rectangle path or mask extending from the badge; text with typewriter animator; wiggle expression on a parent null for the drift",
+    "remotion_approach": "badge spring scale; bar width interpolate with overflow hidden; staggered children; slow sin-based drift on the group",
+    "assets_needed": "avatar or channel logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Badge-origin bar unroll for a compact CTA chip",
+      "technique_tags": ["mask-reveal", "scale-burst"],
+      "t_start": 0.8, "t_end": 3.9,
+      "what": "A small icon badge pops in first, then a bar slides out from behind it carrying the label and a button. Each piece of content appears only once the bar has room for it.",
+      "why_it_works": "The badge gives a single point of origin, so the chip reads as one object growing rather than parts assembling.",
+      "sequence": ["badge scales in with slight overshoot", "bar width grows from behind the badge", "avatar, name, count fill left to right", "button fades in last"],
+      "timing_easing": "badge ~0.2 s, bar ~0.7 s ease-out, contents over ~2 s (est.)",
+      "requirements": "an icon, a label and an action",
+      "suitable_for": "subscribe/follow CTAs, lower thirds, notification chips",
+      "unsuitable_for": "long copy; full-screen statements",
+      "variations": "bar unrolls vertically; button click and state change after reveal",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy and usable but generic; text is tiny, the long idle drift is filler and the red gradient is stock",
+  "notable": false
+}

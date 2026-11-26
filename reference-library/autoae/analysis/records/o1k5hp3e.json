@@ -1,0 +1,80 @@
+{
+  "code": "o1k5hp3e",
+  "title": "Locked Footage Reveal Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a framed clip spins in, glitches apart, then a chained padlock slams onto it above a caption",
+    "purpose": "'secret / forbidden / locked' teaser for social content",
+    "audience": "story-time and mystery creators",
+    "genre": ["social-creator"],
+    "use_case": ["hook-opener", "announcement"],
+    "tone": ["dramatic-cinematic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; square white-bordered photo frame in the upper-middle; padlock over its centre; one-line bracketed caption below",
+    "palette_note": "pure black ground; white photo border; deep violet placeholder; grey metal padlock and chains; white caption",
+    "lighting": "flat; the padlock render has its own baked shading",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "padlock > framed clip > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "semi-condensed bold sans (est.)",
+    "weights_scale": "single bold weight, ~6% W",
+    "placement": "centred under the frame",
+    "line_breaks": "one line in square brackets",
+    "kinetic": ["letter-stagger", "blur-in"],
+    "readability": "high from ~2.9 s"
+  },
+  "motion": {
+    "summary": "A small tilted frame spins and scales up to size, then splits horizontally into two blurred halves that slide apart and back. A padlock with crossing chains drops onto the frame and the caption letters fall into place underneath.",
+    "techniques": ["scale-burst", "physics-drop", "stagger-cascade", "trail-motion-blur"],
+    "easing": "spin-in ease-out; split is a fast snap; padlock drop with a small bounce (est.)",
+    "timing": "spin-in 0–0.5 s; split glitch ~1.0–1.3 s (detector cuts at ~1.1 and ~1.4 s); padlock 1.7–2.2 s; caption 2.4–2.9 s; hold to 5.5 s (estimated from sheet and strip)",
+    "principles": "anticipation: the split glitch hints something is wrong before the lock lands; small rotation wobble after landing (follow-through)",
+    "relationships": "chains cross the frame diagonally, binding it visually"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [{"t": 1.1, "type": "split-panels", "duration": 0.3, "basis": "estimated", "note": "frame splits into two blurred halves and snaps back; detector counts it as two cuts"}],
+    "rhythm": "spin, glitch, slam, hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "2D with a rendered 3D prop", "parallax": "none", "lighting_materials": "dull metal padlock render"},
+  "graphics": ["photo-frames", "3d-object", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "problem", "reveal"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "framed clip arrives"}, {"t": 1.1, "role": "problem", "what": "frame glitches apart"}, {"t": 2.0, "role": "reveal", "what": "padlock locks the clip"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage precomp in a white solid frame with rotation/scale keys; two duplicated halves masked and offset for the split; padlock PNG/3D with drop keyframes",
+    "remotion_approach": "frame div with spring scale+rotate; two clip-path halves translating in opposite x with blur; padlock Img with spring drop (low damping); letter-stagger caption",
+    "assets_needed": "padlock-and-chain cut-out, one clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Padlock slam over content as a 'locked' metaphor",
+      "technique_tags": ["physics-drop", "follow-through-overlap"],
+      "t_start": 1.7, "t_end": 2.9,
+      "what": "A padlock with chains drops onto a framed clip and settles with a small bounce; a caption falls in letter by letter underneath.",
+      "why_it_works": "One universally understood prop says 'secret' or 'exclusive' without copy, and the chains crossing the frame hide just enough to tease.",
+      "sequence": ["clip is visible", "padlock + chains drop in from above", "small bounce and settle", "caption letters drop in"],
+      "timing_easing": "drop ~0.4 s ease-in, bounce ~0.2 s (est.)",
+      "requirements": "padlock/chain cut-out",
+      "suitable_for": "paywalls, exclusive drops, 'banned' or secret stories",
+      "unsuitable_for": "positive or open messages",
+      "variations": "lock opens at the end to reveal the clip; tape or censor bar instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear metaphor, but the glitch split is unmotivated and the padlock render looks cheap",
+  "notable": false
+}

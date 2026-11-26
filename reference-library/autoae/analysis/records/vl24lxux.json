@@ -1,0 +1,79 @@
+{
+  "code": "vl24lxux",
+  "title": "3D Spin Effect Video Inspired by Vox",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a camera that rotates and drifts across a laid-out vintage newspaper page",
+    "purpose": "documentary-style archival texture shot to open or bridge a story",
+    "audience": "explainer and documentary viewers",
+    "genre": ["history-documentary", "educational-explainer"],
+    "use_case": ["section-transition", "hook-opener"],
+    "tone": ["retro-nostalgic", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "page fills the frame edge to edge; columns of body text, headline banner and engraved illustration cropped at varied angles",
+    "palette_note": "warm sepia paper, dark brown ink, faint mottled stains",
+    "lighting": "flat; paper tone only",
+    "depth": "layered-2.5d",
+    "texture": "aged paper with stains",
+    "hierarchy": "headline banner and drop cap > illustration > body columns"
+  },
+  "typography": {
+    "present": true,
+    "faces": "slab serif headline + serif body, newspaper style (est.)",
+    "weights_scale": "headline bold ~7% H; body tiny",
+    "placement": "printed on the page; read via camera framing",
+    "line_breaks": "multi-column body",
+    "kinetic": ["static"],
+    "readability": "headline partial; body is texture"
+  },
+  "motion": {
+    "summary": "The camera turns and slides over a printed page in three eased moves, stopping on a different crop each time. It feels like a documentary rostrum camera rather than an animation.",
+    "techniques": ["other:rostrum-camera"],
+    "easing": "smooth ease-in-out on each camera move, near-stop between (strip shows three bell-shaped peaks)",
+    "timing": "moves peak ~1.4 s, ~3.3 s, ~4.6 s (strip); end hold 4.73–5.5 s measured; net zoom +21 (push-in)",
+    "principles": "slow in / slow out on every move",
+    "relationships": "page is one rigid plane; only the camera moves"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three gentle camera moves, then a hold"},
+  "camera_3d": {"moves": ["dutch-roll", "push-in", "pan"], "perspective": "flat plane under a rotating 2D/3D camera", "parallax": "none (single plane)", "lighting_materials": "paper texture only"},
+  "graphics": ["other:newspaper-collage", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "headline banner visible"},
+      {"t": 3.3, "role": "setup", "what": "camera rotates onto body columns and illustration"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one large newspaper precomp under a camera/null with rotation, position and scale keyframes, easy-ease",
+    "remotion_approach": "one oversized page div; container transform with rotate/translate/scale interpolated through keyframe stops using bezier ease-in-out",
+    "assets_needed": "high-res newspaper layout or scan",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Rostrum camera: eased rotate-and-slide stops over a printed document",
+      "technique_tags": ["other:rostrum-camera", "dutch-roll"],
+      "t_start": 0.0, "t_end": 5.5,
+      "what": "A single large document is explored by a camera that rotates a few degrees and slides to a new crop, easing to near-stop each time.",
+      "why_it_works": "Archival material feels handled and alive; the slight roll adds energy without cuts.",
+      "sequence": ["start on a headline crop", "eased rotate + slide to body text", "eased push toward illustration", "settle and hold"],
+      "timing_easing": "~1.2–1.5 s per move, ease-in-out (est.)",
+      "requirements": "one high-res document image",
+      "suitable_for": "history, journalism, research explainers, background under captions",
+      "unsuitable_for": "UI demos, data-heavy scenes",
+      "variations": "add highlight box on a key line at a stop; stack multiple clippings at different depths for parallax",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful archival look and smooth easing; it's a single texture move with no payoff element",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "clgxgnxj",
+  "title": "5-Step Animated Line",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.93 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing node draws a winding neon path while the camera follows its head, then pulls back to show the whole five-node line under a title",
+    "purpose": "five-step process intro or roadmap title",
+    "audience": "educators, course creators",
+    "genre": ["educational-explainer", "kinetic-typography"],
+    "use_case": ["process-steps", "title-card", "timeline"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "close tracking crops early; final wide shows an S-shaped path across the frame with the title centred",
+    "palette_note": "black textured ground; neon path gradient magenta to red to blue-violet; magenta diamond nodes; white heavy italic title with glow",
+    "lighting": "neon bloom along the path",
+    "depth": "layered-2.5d",
+    "texture": "fine fabric texture",
+    "hierarchy": "title > path > nodes"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic sans caps (est.)",
+    "weights_scale": "title ~10% W at the wide, much larger in close-ups; subline ~7% W",
+    "placement": "centred over the path",
+    "line_breaks": "title then subline overlapping it",
+    "kinetic": ["slide-in", "blur-in"],
+    "readability": "medium: the subline overlaps the title"
+  },
+  "motion": {
+    "summary": "A dot grows into a diamond node and starts drawing a glowing curve; the camera chases the line's tip through tight framings while the title slides past in the background. Finally the camera pulls out to reveal the entire looping path with five nodes and the title, and a subline blurs in.",
+    "techniques": ["path-draw-stroke", "glow-pulse", "trail-motion-blur"],
+    "easing": "camera moves ease-in-out with blur (strip bursts 1.6–2.6 s and 4.2–4.8 s) (est.)",
+    "timing": "dot 0.1–0.9 s; draw + follow 0.9–4.2 s (detected cuts 1.93, 2.23, 2.5, 4.23 s are camera snaps); pull-back 4.2–4.8 s; subline 5.0–6.3 s; drift to 7.97 s (measured cuts, rest estimated)",
+    "principles": "anticipation: the dot pulses before drawing; follow-through on the pull-back",
+    "relationships": "the camera is slaved to the stroke's tip, so the line leads the viewer"
+  },
+  "editing": {
+    "shot_count": 6,
+    "transitions": [
+      {"t": 1.93, "type": "whip-pan", "duration": 0.3, "basis": "measured", "note": "camera snaps to follow the line"},
+      {"t": 4.23, "type": "zoom-through", "duration": 0.5, "basis": "measured", "note": "pull-back to the full path"}
+    ],
+    "rhythm": "chase-chase-reveal"
+  },
+  "camera_3d": {
+    "moves": ["follow", "pull-out"],
+    "perspective": "2D layout with a moving camera",
+    "parallax": "title layer moves slower than the path in close-ups",
+    "lighting_materials": "emissive strokes"
+  },
+  "graphics": ["timeline", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "first node starts drawing"},
+      {"t": 4.8, "role": "reveal", "what": "full five-node path + title"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Trim Paths on a gradient stroke with node shapes on path; camera null tracking the stroke end; glow",
+    "remotion_approach": "SVG path with dashoffset; getPointAtLength for the tip and node placement; container transform follows the tip, then interpolates to identity",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Chase the drawing tip, then pull back to the whole path",
+      "technique_tags": ["path-draw-stroke", "follow", "pull-out"],
+      "t_start": 0.9, "t_end": 4.8,
+      "what": "The camera stays close on the end of a line as it draws and drops nodes, then pulls out to reveal the complete winding route.",
+      "why_it_works": "Withholding the overview makes the final shape a reveal; the chase gives momentum to what is otherwise a static diagram.",
+      "sequence": ["dot pulses", "line starts drawing", "camera follows the tip through curves", "nodes drop at intervals", "camera pulls back to the full path"],
+      "timing_easing": "~3.3 s chase, ~0.6 s pull-back ease-out (est.)",
+      "requirements": "a path with 3–7 nodes",
+      "suitable_for": "process steps, roadmaps, journeys, timelines",
+      "unsuitable_for": "dense labels on every node",
+      "variations": "labels pop at each node during the chase; path forms a word or logo shape",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the chase-and-reveal structure is strong; neon gradient and overlapping text feel stock",
+  "notable": false
+}

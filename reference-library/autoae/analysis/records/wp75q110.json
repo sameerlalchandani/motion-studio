@@ -1,0 +1,73 @@
+{
+  "code": "wp75q110",
+  "title": "Paris Olympic Style Gradient Text Effect",
+  "folder": "autoae-templates-11",
+  "variant_of": "n6ps31au",
+  "variant_note": "structurally different",
+  "sampling": "sheet 15 frames (0.10–5.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-word title builds letter by letter from offset positions while a violet gradient sweeps through the letters, with a thin underline",
+    "purpose": "short title card with a gradient-sweep text effect",
+    "audience": "editors and social creators",
+    "genre": ["kinetic-typography"],
+    "use_case": ["title-card", "lower-third"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; small centred title ~22% W with a thin rule under it",
+    "palette_note": "pure black, white letters with a moving lavender-to-violet gradient band",
+    "lighting": "none; gradient implies a light sweep",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title only"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans semibold (Poppins-like) (est.)",
+    "weights_scale": "~3% W; small for the frame",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["letter-stagger", "highlight-box", "underline-draw"],
+    "readability": "medium; small but held ~2 s"
+  },
+  "motion": {
+    "summary": "Letters pop in one by one from slightly below and to the right, already tinted violet, then go white as the next arrives, so a colour wave travels with the typing. A violet gradient then sweeps across the finished word a couple of times before it all cuts away.",
+    "techniques": ["stagger-cascade", "light-sweep", "ease-out-entrance"],
+    "easing": "snappy per-letter pops (strip spikes ~0.7–1.5 s); smooth linear sweep (est.)",
+    "timing": "nothing 0–0.6 s (hold measured 0–0.7); letters 0.67–1.7 s; gradient sweeps 1.7–4.4 s; clears ~4.5 s; hold to 5.18 s (measured holds 1.4–4.53, 4.57–5.17)",
+    "principles": "overlap: colour wave trails the letter entry",
+    "relationships": "gradient position tied to the newest letter during the build"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 4.53, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "title cuts to black"}], "rhythm": "quick type-on, long gentle hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; letter pops may be synced to a sound effect"},
+  "story": {"structure": ["reveal"], "beats": [{"t": 1.27, "role": "reveal", "what": "title building"}, {"t": 3.07, "role": "emphasis", "what": "gradient sweep across title"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) per-character text animator with position offset and fill colour range selector, gradient ramp with animated offset as fill",
+    "remotion_approach": "split letters; each letter spring in at i*2 frames; colour = interpolate(frame - start_i) violet to white; later background-clip:text with moving linear-gradient",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Typing colour wave: newest letters tinted, settling to white",
+      "technique_tags": ["letter-stagger", "light-sweep"],
+      "t_start": 0.67, "t_end": 4.4,
+      "what": "Each new letter arrives in an accent colour and fades to white as later letters land, so a colour wave rides along the typing; a gradient sweep then repeats over the finished word.",
+      "why_it_works": "Adds a sense of energy and direction to a plain type-on with no extra elements.",
+      "sequence": ["letter pops in violet", "previous letters cool to white", "word completes", "gradient band sweeps across"],
+      "timing_easing": "~0.08 s per letter; sweep ~1 s (est.)",
+      "requirements": "short title, one accent colour",
+      "suitable_for": "titles, lower-thirds, chapter cards",
+      "unsuitable_for": "long sentences",
+      "variations": "multi-stop brand gradient; wave reverses on exit",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "neat type effect but tiny on a big black frame and very slight",
+  "notable": false
+}

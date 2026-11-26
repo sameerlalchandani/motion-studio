@@ -1,0 +1,87 @@
+{
+  "code": "ji5ir68i",
+  "title": "SaaS Launch Search Interaction Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a slanted search bar builds, a query types in, a hand cursor clicks search and four result tiles burst out of the button into a cluster",
+    "purpose": "show search-to-results in a SaaS launch",
+    "audience": "SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; search bar centred-right; result tiles cluster over its left side",
+    "palette_note": "deep navy-to-steel-blue mottled ground; black slanted bar with white text; white slanted search button; tiles in violet, indigo, teal and green",
+    "lighting": "soft mottled blue glow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "search bar > result tiles"
+  },
+  "typography": {"present": true, "faces": "geometric sans (Poppins-like) (est.)", "weights_scale": "~1.5% W in the bar", "placement": "inside the bar", "line_breaks": "one line", "kinetic": ["typewriter"], "readability": "medium"},
+  "motion": {
+    "summary": "A blurred smear resolves into a slanted black bar, and a white slanted button slides in at its end. The query types with a blinking caret, a hand cursor taps the button, and four square tiles fly out of the button at different scales and overlap into a 2x2 cluster.",
+    "techniques": ["trail-motion-blur", "cursor-click-sim", "scale-burst", "stagger-cascade"],
+    "easing": "fast ease-out for the bar and tiles; tile burst slightly springy (est.)",
+    "timing": "bar smear 0.1–0.4 s; button 0.4–0.8 s; typing 0.9–1.6 s; cursor arrives ~1.8 s, taps ~2.8–3.0 s; tiles burst 3.3–4.2 s (strip peak ~3.9 s); hold 4.37–6.0 s (measured)",
+    "principles": "cause and effect: tiles visibly come from the clicked button; overlap between tile arrivals",
+    "relationships": "tiles originate at the button and spread up-left over the bar"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, pause for the click, one burst, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["search-bar", "logo", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.6, "role": "setup", "what": "query typed"},
+      {"t": 2.9, "role": "explanation", "what": "search clicked"},
+      {"t": 4.2, "role": "payoff", "what": "results cluster"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) skewed shape layers with directional blur on entry, typewriter animator, hand-cursor PNG, tile precomps scaling from the button anchor",
+    "remotion_approach": "bar as skewX div with a blur filter decaying; text slice by frame; cursor path; tiles with transform-origin at the button and staggered springs",
+    "assets_needed": "hand cursor, 4 result images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Results burst out of the clicked search button",
+      "technique_tags": ["scale-burst", "cursor-click-sim", "stagger-cascade"],
+      "t_start": 2.8, "t_end": 4.2,
+      "what": "After the click, result cards scale up from the search button itself and fan out into an overlapping cluster.",
+      "why_it_works": "Results appear to come from the action, making cause and effect instant.",
+      "sequence": ["cursor taps button", "first small card pops near the button", "three more grow outward at staggered times", "settle overlapping"],
+      "timing_easing": "~0.9 s total; ~0.15 s stagger; springy ease-out (est.)",
+      "requirements": "search bar, 3–6 result cards",
+      "suitable_for": "search, AI generation, discovery features",
+      "unsuitable_for": "detailed result lists",
+      "variations": "cards fan in an arc; cards land in a tidy grid",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Slanted search bar resolves from a motion smear",
+      "technique_tags": ["trail-motion-blur", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 1.6,
+      "what": "A skewed black bar arrives as a heavily blurred streak and snaps sharp, then its white button slides in and a query types.",
+      "why_it_works": "The skew adds speed and attitude to a generic UI element.",
+      "sequence": ["streak", "bar sharpens", "button slides from right", "caret types query"],
+      "timing_easing": "~0.7 s build; ease-out (est.)",
+      "requirements": "a bar and button",
+      "suitable_for": "energetic SaaS intros",
+      "unsuitable_for": "calm or premium tones",
+      "variations": "unskew on the click",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear cause-effect beat, but placeholder tiles and plain hand cursor feel stock",
+  "notable": false
+}

@@ -1,0 +1,106 @@
+{
+  "code": "jivcmhgz",
+  "title": "2-Line Contrast Reveal on TV Mockup Dramatic Shift Animation for Key Messaging",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a staggered 'X is like' phrase with a retro TV whose screen carries the answer, then a second card with subline + headline over a keyboard cut-out",
+    "purpose": "metaphor statement ('A is like B') followed by the key message",
+    "audience": "creator / educational short-form viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["retro-nostalgic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; scene 1 diagonal text stack top-left to right (big word, tiny connector, big word) with a TV cut-out below; scene 2 centred subline + headline top, keyboard cut-out entering from the lower right corner on a diagonal",
+    "palette_note": "warm beige paper ground, near-black serif type, monochrome halftone props, one periwinkle-blue accent for the TV-screen text",
+    "lighting": "TV screen glows white; soft drop shadows under props",
+    "depth": "layered-2.5d",
+    "texture": "paper grain + halftone dots on props",
+    "hierarchy": "big words > TV screen phrase > connector word"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bookish serif italic (Merriweather-like) for display; same serif small for the subline (est.)",
+    "weights_scale": "display ~14% W; connector ~5% W; subline ~4% W",
+    "placement": "scene 1 diagonal stair-step stack; scene 2 centred top",
+    "line_breaks": "one word per line with a small connector tucked between",
+    "kinetic": ["word-by-word", "blur-in", "typewriter"],
+    "readability": "high; each scene holds ~1–1.5 s"
+  },
+  "motion": {
+    "summary": "Words blur in one at a time on a stair-step diagonal while a halftone TV swings up from below, straightens and its screen flares white to reveal the answer line. The whole scene then slides off upward and a second card types its subline while a keyboard glides in diagonally from the corner.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "glow-pulse", "parallax-layers"],
+    "easing": "soft ease-out on the TV swing; fast ease-in-out on the scene push (est.)",
+    "timing": "words 0.1–0.9 s; TV enters 0.6–1.3 s with screen flare ~1.0–1.6 s; scene push 2.1–2.6 s (flow peak ~2.4 s on strip); subline types 2.5–3.3 s; keyboard + headline 3.0–3.9 s; hold 3.77–5.0 s (measured)",
+    "principles": "anticipation: TV tilted before it straightens; overlap: keyboard moves while text still building",
+    "relationships": "text and TV push out together on the same upward vector, the keyboard enters on a counter-diagonal"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.1, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "scene 1 pushes up and out; scene 2 builds on the same paper ground"}
+    ],
+    "rhythm": "two quick beats of ~2 s each with a fast push between"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D with rotated cut-outs",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "emphasis"],
+    "beats": [
+      {"t": 0.3, "role": "hook", "what": "'A is like' phrase builds"},
+      {"t": 1.2, "role": "reveal", "what": "TV screen flares with the comparison"},
+      {"t": 3.6, "role": "emphasis", "what": "key message headline lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) halftone effect on PNG props, text with blur animators, screen layer with glow, null-parented scene pushed on Y",
+    "remotion_approach": "scene wrapper translated with interpolate; SVG halftone filter or pre-halftoned PNGs; screen text with CSS blur→0 and a white radial glow opacity bump",
+    "assets_needed": "retro TV and keyboard cut-outs (halftoned), paper texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Stair-step metaphor stack with a tiny connector word",
+      "technique_tags": ["word-by-word", "blur-in"],
+      "t_start": 0.1, "t_end": 0.9,
+      "what": "A three-part phrase is set as a diagonal stair: big word, small connector, big word, each blurring in on its own beat.",
+      "why_it_works": "Scale contrast tells the eye which words carry meaning and the diagonal leads straight down into the prop that completes the thought.",
+      "sequence": ["first big word blurs in top-left", "connector appears small, right-aligned", "second big word lands offset right", "prop answers below"],
+      "timing_easing": "~0.25 s per word, ease-out blur (est.)",
+      "requirements": "a display serif, 3 short words",
+      "suitable_for": "metaphors, 'X is like Y', 'X vs Y' hooks",
+      "unsuitable_for": "long sentences",
+      "variations": "reverse diagonal; connector in accent colour; stair upward",
+      "basis": "estimated"
+    },
+    {
+      "family": "OBJ",
+      "name": "Retro screen prop flares to reveal its own line",
+      "technique_tags": ["glow-pulse", "ease-out-entrance"],
+      "t_start": 0.6, "t_end": 1.6,
+      "what": "A tilted halftone TV swings up into place and its screen blooms white, with the answer text resolving out of the glow.",
+      "why_it_works": "The screen flare acts as a micro-reveal inside the prop, giving the second half of the phrase its own moment.",
+      "sequence": ["TV enters rotated from below", "straightens with ease-out", "screen brightens to white bloom", "accent-colour text sharpens on screen"],
+      "timing_easing": "~1 s, ease-out (est.)",
+      "requirements": "a device/frame prop with a flat screen area",
+      "suitable_for": "punchlines, answers, 'the truth is' reveals",
+      "unsuitable_for": "clean corporate looks",
+      "variations": "phone, monitor, billboard; CRT scanline on the reveal",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "cohesive paper + halftone art direction and a good scale-contrast type stack; props are stock and the second scene is thin",
+  "notable": false
+}

@@ -1,0 +1,103 @@
+{
+  "code": "ranxk7fw",
+  "title": "3D Cube Reveal with View Count & Circular Text Emphasis",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip + 1 strip 0.0–0.8 s @30fps (25 frames)",
+  "content": {
+    "subject": "a soft embossed tile spins in from nothing showing an eye icon and a view number, then slides left as a round badge rolls in",
+    "purpose": "highlight a view/reach stat with a secondary label",
+    "audience": "creators, social marketers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["stat-highlight", "social-post"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "tile centred, then tile left third + circle badge right third on the same centre line",
+    "palette_note": "monochrome: mid-grey vignette around a white centre glow; pale grey soft-plastic tile and disc; black line icon and small black italic text",
+    "lighting": "top-left key, soft long drop shadows, bevelled edges",
+    "depth": "layered-2.5d",
+    "texture": "faint paper grain",
+    "hierarchy": "icon > number > small labels > badge"
+  },
+  "typography": {
+    "present": true,
+    "faces": "regular + italic grotesque, small (est.)",
+    "weights_scale": "labels ~1.5% W; badge text ~2.5% W italic",
+    "placement": "top-left labels, centred number under icon; badge text centred in disc",
+    "line_breaks": "two label lines + number",
+    "kinetic": ["static"],
+    "readability": "low-medium: text is small; icon carries the meaning"
+  },
+  "motion": {
+    "summary": "A tile spins into existence through about one and a half 3D flips, growing from a sliver while decelerating, and lands flat with a tiny wobble. It then slides left and shrinks slightly while a disc rolls in from the right edge.",
+    "techniques": ["card-flip", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "strong ease-out spin: big rotation in the first 0.2 s, flat by 0.5 s, wobble settled ~0.6 s (measured from strip)",
+    "timing": "spin-in 0.03–0.5 s, settle 0.5–0.6 s (measured); slide + disc roll 1.1–2.0 s; hold 1.83–4.0 s (measured hold, rest estimated)",
+    "principles": "follow-through: slight wobble after the flip lands; overlap between tile slide and disc roll",
+    "relationships": "tile and disc move toward opposite thirds, balancing the frame"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "half-second spin hit, one-second rearrange, two-second hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D card flip in a flat scene",
+    "parallax": "none",
+    "lighting_materials": "soft plastic / clay bevel"
+  },
+  "graphics": ["icons", "counter-number", "ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "reveal", "what": "stat tile lands"},
+      {"t": 2.0, "role": "emphasis", "what": "badge joins"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer with X/Y rotation keys and scale from 0, bevel and drop shadow layer styles",
+    "remotion_approach": "CSS 3D rotateX/rotateY from ~540° to 0 with easeOutExpo plus scale 0→1; backface shows mirrored content; box-shadow stack for the clay look",
+    "assets_needed": "line icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Spin-from-sliver card entrance",
+      "technique_tags": ["card-flip", "ease-out-entrance"],
+      "t_start": 0.0, "t_end": 0.6,
+      "what": "A card appears as a thin twisted sliver and flips through about one and a half turns in 3D while scaling up, decelerating hard so it lands flat and readable within half a second.",
+      "why_it_works": "Almost all the rotation happens in the first few frames, so it reads as a snappy toss rather than a slow spin, and the content is legible immediately.",
+      "sequence": ["f1: thin twisted sliver at ~15% scale", "f4–6: back face visible, mirrored", "f7–8: edge-on again", "f12: nearly flat", "f15: flat; small wobble settles by f18"],
+      "timing_easing": "0.5 s exponential ease-out, ~540° total rotation, 0.1 s wobble (measured)",
+      "requirements": "one card-like object",
+      "suitable_for": "stat reveals, icon cards, badges",
+      "unsuitable_for": "large text-heavy panels",
+      "variations": "flip on Y only; cards flip in sequence across a row",
+      "basis": "measured"
+    },
+    {
+      "family": "COMP",
+      "name": "Hero slides aside for a rolling companion badge",
+      "technique_tags": ["ease-out-entrance", "follow-through-overlap"],
+      "t_start": 1.1, "t_end": 2.0,
+      "what": "The centred hero object shifts to the left third while a round badge rolls in from the right edge, both settling on one horizontal line.",
+      "why_it_works": "Counter-directional motion makes room without a cut and pairs the two items as a unit.",
+      "sequence": ["hero eases left and shrinks ~15%", "disc rolls in from right edge rotating", "both settle level"],
+      "timing_easing": "~0.8 s ease-out (est.)",
+      "requirements": "hero object, round secondary element",
+      "suitable_for": "stat + label, product + price",
+      "unsuitable_for": "more than two items",
+      "variations": "badge drops from above; badge spins its text on a path",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the spin entrance is genuinely snappy and the clay monochrome is tasteful; tiny text and placeholder icon keep it stock",
+  "notable": false
+}

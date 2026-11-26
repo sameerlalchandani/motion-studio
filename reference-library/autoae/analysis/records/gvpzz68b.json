@@ -1,0 +1,89 @@
+{
+  "code": "gvpzz68b",
+  "title": "Dashed Line Connects Dual Logos with Twist",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a chain of logo → image card → logo joined by thick gradient connectors, ending with a dashed line that loops back from the last logo to the first",
+    "purpose": "show a pipeline or flow from a source to a result, then close the loop",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "feature-showcase"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "horizontal chain at mid-height; circle logo left, image card centre, square logo right; dashed return line runs underneath",
+    "palette_note": "near-black ground with soft vignette; yellow-to-orange connector on the left, orange-to-red connector on the right; dashed return line yellow-to-red",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "image card > logos > connectors"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The camera starts close: a circle logo and an image card slide in linked by a thick connector. It then pans right to reveal the second connector and logo, pulls back to show the whole chain, and a dashed line draws underneath from the first logo round to the last.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "slide-in and pan ease-in-out with blur; dashed draw smooth (est.)",
+    "timing": "first pair slides in 0.3–1.1 s; hold 1.1–4.13 s (measured); pan right 4.2–4.9 s; hold 4.87–5.6 s (measured); pull-back 5.6–6.2 s; dashed loop draws 7.0–8.6 s; hold to 10.0 s (estimated)",
+    "principles": "none beyond staged reveal",
+    "relationships": "connectors visually carry colour from yellow (source) to red (result), so the gradient shows direction"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow, three moves with long holds; built for narration"
+  },
+  "camera_3d": {
+    "moves": ["pan", "pull-out"],
+    "perspective": "orthographic 2D with a 2D camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "logo", "photo-frames", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "source linked to image"},
+      {"t": 5.0, "role": "explanation", "what": "image linked to result"},
+      {"t": 8.63, "role": "payoff", "what": "dashed loop closes the cycle"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer connectors with gradient strokes; 2D camera null for pan and scale; dashed path with trim paths",
+    "remotion_approach": "flex chain in a world div; translate/scale world for pan and pull-back; SVG path with dasharray drawn by dashoffset; linear-gradient strokes",
+    "assets_needed": "two logos, one image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Pan-reveal a pipeline, then draw the feedback loop",
+      "technique_tags": ["path-draw-stroke", "other:camera-pan-reveal"],
+      "t_start": 0.3, "t_end": 8.6,
+      "what": "A pipeline is revealed in segments as the camera pans along it, then pulls back to show the whole chain while a dashed line draws back from the end to the start.",
+      "why_it_works": "Revealing piece by piece matches narration, the pull-back gives the overview, and the dashed return line says 'and it repeats' without words.",
+      "sequence": ["source + first node slide in, close framing", "pan right to next connector and node", "pull back to show the chain", "dashed line drops from the first node, runs underneath, rises into the last"],
+      "timing_easing": "moves ~0.6 s ease-in-out; loop draw ~1.6 s (est.)",
+      "requirements": "3+ nodes in a line",
+      "suitable_for": "workflows, input→output stories, feedback cycles",
+      "unsuitable_for": "branching or non-linear processes",
+      "variations": "a dot travels the loop repeatedly; connector colours encode stages",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "logical staging for explainers; long holds and plain styling",
+  "notable": false
+}

@@ -1,0 +1,65 @@
+{
+  "code": "1g0d2v0b",
+  "title": "Rotating Footage Showcase Pt.2 · 10 Card Ring",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "ten footage cards tumbling around a vertical ring, each card tilted at a different angle",
+    "purpose": "looping background or gallery beat for a set of clips",
+    "audience": "creators and studios",
+    "genre": ["slideshow-photo-montage", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase"],
+    "tone": ["calm", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; cards orbit a centred column ~40% W, overlapping in depth",
+    "palette_note": "grainy off-white with pastel blue swirl; colour from footage only",
+    "lighting": "flat",
+    "depth": "true-3d",
+    "texture": "film grain",
+    "hierarchy": "nearest card > rest of the cloud"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Cards circle a central axis like a loose tornado, each spinning on its own axis as it passes, so edges flash thin as they turn sideways. Motion is constant until ~8 s, when it drops abruptly to a slow drift.",
+    "techniques": ["orbit-rotation", "continuous-loop", "card-flip"],
+    "easing": "near-linear constant spin, abrupt slowdown at ~8.0 s (measured drop on strip; no hold detected)",
+    "timing": "orbit 0–8.0 s; slow drift 8.0–12.0 s (measured from flow)",
+    "principles": "secondary action: per-card self-rotation on top of the orbit",
+    "relationships": "shared orbit plus individual spin creates a swarm feel"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "steady swirl then a sudden slow drift"},
+  "camera_3d": {"moves": ["static"], "perspective": "perspective, camera level with the ring", "parallax": "strong between near and far cards", "lighting_materials": "unlit planes"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "loop"], "beats": [{"t": 0.1, "role": "setup", "what": "card swarm already in motion"}, {"t": 8.0, "role": "ending", "what": "swarm drops to a slow drift"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers on a rotating null with per-layer rotation expressions (wiggle/time*)",
+    "remotion_approach": "R3F: planes around a Y-axis ring with offset y; group rotation.y = t*speed; each plane rotation.x/z = sin(t+phase)",
+    "assets_needed": "10 clips or images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Tumbling card swarm on a shared orbit",
+      "technique_tags": ["orbit-rotation", "card-flip", "continuous-loop"],
+      "t_start": 0.0, "t_end": 8.0,
+      "what": "Cards orbit one axis while each tumbles on its own axis, giving a loose cyclone of media.",
+      "why_it_works": "Two layered rotations look organic and busy with very little setup; it works as a living backdrop.",
+      "sequence": ["cards placed on a ring with random tilt", "ring rotates constantly", "each card spins slowly on its own axes"],
+      "timing_easing": "linear, ~1 revolution per ~4 s (est.)",
+      "requirements": "8–12 images, perspective camera",
+      "suitable_for": "loop backgrounds, 'everything we make' beats",
+      "unsuitable_for": "showcasing a single hero item",
+      "variations": "ring rises as it spins (helix); swarm collapses into a grid",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "lively swarm but chaotic overlap, nothing to focus on, abrupt speed drop",
+  "notable": false
+}

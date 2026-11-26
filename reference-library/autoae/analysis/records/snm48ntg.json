@@ -1,0 +1,88 @@
+{
+  "code": "snm48ntg",
+  "title": "Video Editor Intro Pt.2 · Door Reveal Statement",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.47 s) + motion strip + 1 strip 1.8–3.4 s @10fps (17 frames)",
+  "content": {
+    "subject": "a row of dark doors rises in a dim corridor; one door opens and spills a wedge of warm light across the floor, with the brand word cast in shadow inside the light",
+    "purpose": "metaphorical 'new opportunity' reveal for a name or statement",
+    "audience": "editors, studios, brands wanting a cinematic intro",
+    "genre": ["logo-brand-ident", "2d-motion-graphics", "cinematic-narrative"],
+    "use_case": ["logo-reveal", "title-card", "intro"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; horizon line at ~40% H; doors as a row of slots; final door centred with a light trapezoid fanning to the bottom edge, word lying in perspective on it",
+    "palette_note": "slate navy wall and floor, bright white door opening, saturated orange door leaf, warm peach light on the floor, dark text inside the light",
+    "lighting": "single motivated light from the open door, hard-edged wedge with soft glow",
+    "depth": "layered-2.5d",
+    "texture": "subtle vignette",
+    "hierarchy": "light wedge + word > open door > other doors"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded/compressed sans, distorted onto the floor plane (est.)",
+    "weights_scale": "~15% W at the front edge, foreshortened",
+    "placement": "on the floor in the light wedge",
+    "line_breaks": "one word",
+    "kinetic": ["static"],
+    "readability": "medium; foreshortened by design"
+  },
+  "motion": {
+    "summary": "Door silhouettes grow up out of the floor line in a staggered row, then the row slides left as the camera trucks. One door cracks open: a thin sliver of light shoots across the floor and widens into a full wedge as the door swings, revealing the word cast within it, while the other doors fade into the dark.",
+    "techniques": ["stagger-cascade", "light-sweep", "mask-reveal", "ease-out-entrance"],
+    "easing": "doors rise with ease-out; door swing ease-in-out, light widens in step (measured strip)",
+    "timing": "doors rise 0.3–1.1 s; row slides 1.2–2.3 s; door cracks 2.2 s; light sliver 2.3–2.5 s; wedge full 2.9 s; other doors gone ~3.2 s; hold 3.2–5.5 s (measured)",
+    "principles": "anticipation: the row of identical doors primes 'which one?'; follow-through: light reaches full width slightly after the door stops",
+    "relationships": "light wedge geometry is driven by the door angle"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow build, one decisive reveal, long hold"},
+  "camera_3d": {"moves": ["pan"], "perspective": "flat 2D with drawn perspective for light and text", "parallax": "none", "lighting_materials": "projected light wedge, text as cast shadow"},
+  "graphics": ["geometric-shapes", "logo"],
+  "audio": {"present": true, "notes": "not listened; the door-crack moment ~2.2 s likely carries a sound cue"},
+  "story": {"structure": ["setup", "reveal", "ending"], "beats": [{"t": 1.07, "role": "setup", "what": "row of closed doors"}, {"t": 2.3, "role": "reveal", "what": "door opens, light spills"}, {"t": 3.27, "role": "payoff", "what": "word in the light"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer doors with stagger, door leaf via skew/scale, light wedge as a shape with points linked to the door angle, text corner-pinned onto the floor and set as a matte inside the wedge",
+    "remotion_approach": "SVG: doors as rects; open door leaf as polygon from hinge angle; light as polygon with points computed from the door opening; text on floor via CSS perspective rotateX, clipped by the light polygon",
+    "assets_needed": "one word or logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Door opens and casts the name in its light",
+      "technique_tags": ["light-sweep", "mask-reveal"],
+      "t_start": 2.2, "t_end": 3.2,
+      "what": "A door in a dark wall opens; the wedge of light it throws across the floor widens with the door angle, and the name appears inside the light, only visible where it is lit.",
+      "why_it_works": "A strong metaphor (opportunity, entrance) plus a motivated light source; revealing text through light feels cinematic and earned.",
+      "sequence": ["closed door in dark", "crack: thin light line across floor", "door swings, wedge widens", "word visible inside the wedge", "surroundings darken"],
+      "timing_easing": "~0.7 s from crack to full wedge, ease-in-out (measured)",
+      "requirements": "short word, dark scene",
+      "suitable_for": "intros, 'welcome' moments, launches, chapter openers",
+      "unsuitable_for": "light or busy brands",
+      "variations": "text is in the door frame instead; multiple doors open in sequence for a list",
+      "basis": "measured"
+    },
+    {
+      "family": "COMP",
+      "name": "Row of identical options, then one is chosen",
+      "technique_tags": ["stagger-cascade", "other:choose-one"],
+      "t_start": 0.3, "t_end": 3.2,
+      "what": "A staggered row of identical shapes builds and slides, then one of them activates while the rest fade away.",
+      "why_it_works": "Sets up choice and scarcity before the reveal, so the chosen element gets weight.",
+      "sequence": ["shapes rise in a stagger", "row slides as camera trucks", "one activates", "others fade"],
+      "timing_easing": "rise ~0.8 s stagger, slide ~1 s ease-in-out (est.)",
+      "requirements": "repeatable simple shape",
+      "suitable_for": "positioning ('the one'), product picks, decision moments",
+      "unsuitable_for": "lists where all items matter",
+      "variations": "lockers, boxes, cards instead of doors",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "simple shapes, strong metaphor and genuinely cinematic light reveal; text distortion is a bit heavy",
+  "notable": true
+}

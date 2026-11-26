@@ -1,0 +1,83 @@
+{
+  "code": "lqdoabju",
+  "title": "1-to-3 Connection Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a title pill sprouts three curved connectors, each ending in a glowing footage card",
+    "purpose": "one topic linked to three clips",
+    "audience": "YouTubers, short-form editors",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["list-reveal", "feature-showcase"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "pill bottom-centre; three cards in a row above, each joined by a curved line",
+    "palette_note": "black ground with a soft grey centre glow; violet-outlined black pill with yellow text; cyan glowing cards; mustard connectors",
+    "lighting": "outer glows on pill and cards",
+    "depth": "flat-2d",
+    "texture": "subtle cloth texture in the centre glow",
+    "hierarchy": "cards > title pill"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic sans (est.)",
+    "weights_scale": "bold ~5% H",
+    "placement": "inside pill",
+    "line_breaks": "one line",
+    "kinetic": ["scramble-decode", "slide-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A pill slides in and its text resolves from blurred glyphs. The camera drifts as connectors grow upward and cards pop in one by one at their ends, right, left, then centre.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "glow-pulse"],
+    "easing": "snappy ease-out pops (est.)",
+    "timing": "pill 0.4–1.9 s; card 1 ~2.6 s; card 2 ~3.6 s; card 3 ~4.2 s; settle to 5.67 s (from strip)",
+    "principles": "anticipation: each line draws before its card pops",
+    "relationships": "whole group drifts so the frame stays balanced as cards are added"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.0, "type": "none", "duration": 0, "basis": "estimated", "note": "detected cut is a card pop + camera drift, not a cut"}],
+    "rhythm": "one item per ~0.6–1 s"
+  },
+  "camera_3d": {"moves": ["pan"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "video-footage-frames", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.87, "role": "setup", "what": "title readable"},
+      {"t": 4.5, "role": "explanation", "what": "all three cards connected"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path connectors, scale pops on footage precomps, glow effects, 2D camera null",
+    "remotion_approach": "SVG cubic paths with dashoffset draw; card spring scale at path end; parent group translate to rebalance",
+    "assets_needed": "three clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Rebalancing frame as branches are added",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 2.3, "t_end": 4.6,
+      "what": "Each new branch draws from the root and pops a card at its tip, and the whole group shifts so the growing diagram stays centred.",
+      "why_it_works": "The drift keeps the newest item near the eye and the final layout centred without a separate reframe.",
+      "sequence": ["root centred", "branch 1 draws to the right, group shifts left", "branch 2 to the left, group re-centres", "branch 3 in the middle"],
+      "timing_easing": "~0.4 s draw + ~0.3 s pop per branch (est.)",
+      "requirements": "one root, 2–4 children",
+      "suitable_for": "1-to-many explainers, topic maps",
+      "unsuitable_for": "deep trees",
+      "variations": "radial branches; children are icons instead of clips",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear structure; neon glows and glossy cyan cards look dated",
+  "notable": false
+}

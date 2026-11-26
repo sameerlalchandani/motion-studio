@@ -1,0 +1,88 @@
+{
+  "code": "8v1d0hfu",
+  "title": "4-Part Donut Chart Animation with Labels Circular Breakdown Visual",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a four-segment donut that fills segment by segment, each segment drawing an elbow leader line out to its label",
+    "purpose": "show a four-part breakdown with named parts",
+    "audience": "business and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["corporate-clean", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; donut centred with a two-line label in the hole; leader lines exit at the four diagonals to labels in the corners around it",
+    "palette_note": "black to red diagonal gradient; segments crimson, violet, azure, amber; each label and leader line in its segment colour",
+    "lighting": "corner glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "donut > centre label > segment labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold caps sans in the centre; lowercase sans labels (est.)",
+    "weights_scale": "centre ~2% W bold; labels ~1.2% W",
+    "placement": "centre text in the hole; labels at leader-line ends",
+    "line_breaks": "centre 2 lines; labels one line",
+    "kinetic": ["typewriter"],
+    "readability": "medium; colour-coded labels are small"
+  },
+  "motion": {
+    "summary": "A grey ring appears with the centre label, then segments sweep in one at a time clockwise from the bottom, each replacing grey with colour. As a segment completes, a thin leader line draws out with an elbow and its label types on in the matching colour.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "continuous-loop"],
+    "easing": "ease-in-out segment sweeps (est.)",
+    "timing": "segments at ~0.5, 1.6, 2.5, 4.0 s, each ~0.8 s; leader + label ~0.5 s after each; complete by ~5.5 s; slow drift after (estimated from sheet; strip shows constant low-level motion)",
+    "principles": "overlap: leader line starts before the next segment begins",
+    "relationships": "each leader line exits from the middle of its segment's arc"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "four even beats, then a long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "empty ring and centre label"},
+      {"t": 5.5, "role": "explanation", "what": "all four parts labelled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) four trim-path arcs with sequential start/end keyframes; leader lines as trim-path strokes; text typewriter",
+    "remotion_approach": "SVG arcs via strokeDasharray per segment with cumulative offsets; polyline leaders with dashoffset; labels fade after leaders",
+    "assets_needed": "four values and labels",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Segment-then-callout donut build",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.5, "t_end": 5.5,
+      "what": "Each donut segment sweeps in on its own, and only once it is complete does an elbow leader line draw out to its colour-matched label.",
+      "why_it_works": "Pairing each slice with its label in time makes the legend unnecessary.",
+      "sequence": ["grey ring with centre title", "segment 1 sweeps", "leader 1 draws, label types", "repeat for segments 2–4"],
+      "timing_easing": "~0.8 s per segment, ~0.5 s per callout, ease-in-out (est.)",
+      "requirements": "2–6 parts that sum to a whole",
+      "suitable_for": "budget splits, market share, time allocation",
+      "unsuitable_for": "many small slices",
+      "variations": "percent counter in the centre that updates per slice; active slice pops outward",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear colour-coding; segments are equal (placeholder) and the red gradient clashes with the crimson slice",
+  "notable": false
+}

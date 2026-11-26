@@ -1,0 +1,79 @@
+{
+  "code": "l7g8xtog",
+  "title": "1 Media Hand-painted Desktop Mockup",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an old wooden desk with a vintage monitor in a sepia painted room; the view pushes in until the monitor's media slot dominates",
+    "purpose": "vintage, documentary-style frame for one video or image",
+    "audience": "history, documentary and storytelling channels",
+    "genre": ["history-documentary", "cinematic-narrative"],
+    "use_case": ["intro", "feature-showcase"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; desk and monitor centred, monitor screen upper-middle; floor ellipse shadows early",
+    "palette_note": "sepia / olive-tan monochrome throughout; warm cream highlights, umber shadows",
+    "lighting": "raking window-blind light beams across the wall, blown-out flash at the start",
+    "depth": "layered-2.5d",
+    "texture": "paper/paint grain, dust specks, painted wood",
+    "hierarchy": "media slot on screen > desk > room"
+  },
+  "typography": {
+    "present": true,
+    "faces": "slab-serif bold placeholder inside the media slot (est.)",
+    "weights_scale": "placeholder only",
+    "placement": "inside monitor screen",
+    "line_breaks": "placeholder",
+    "kinetic": ["static"],
+    "readability": "n/a (placeholder)"
+  },
+  "motion": {
+    "summary": "After a bright light flash, the painted desk scene pushes in from a wide room view to a medium on the monitor. The image jitters frame to frame like a hand-painted boil, strongly at first and fading out as the push settles.",
+    "techniques": ["other:paint-boil-jitter", "ease-out-entrance"],
+    "easing": "push-in strong ease-out (est.)",
+    "timing": "flash 0–0.3 s; push-in 0.3–2.0 s; jitter oscillates every 2 frames, strongest 0.2–1.2 s and decaying to ~3.5 s (measured from strip sawtooth); static hold to 6.0 s",
+    "principles": "follow-through: the push decelerates long after the flash",
+    "relationships": "whole scene moves as one painted plate"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.1, "type": "flash-white", "duration": 0.3, "basis": "estimated", "note": "light flare opening"}], "rhythm": "fast in, long hold for the media"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "painted 3D-looking plate", "parallax": "none visible", "lighting_materials": "painted light beams"},
+  "graphics": ["laptop-mockup", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "room and desk"},
+      {"t": 2.0, "role": "reveal", "what": "monitor media fills the frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) painted or filtered 3D render, scale keyframe with ease, posterize-time / turbulent displace on twos for the boil",
+    "remotion_approach": "Img plate with scale interpolate; SVG feTurbulence displacement with seed changed every 2 frames, amplitude decaying",
+    "assets_needed": "painted desk/monitor plate",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Decaying hand-painted boil on a push-in",
+      "technique_tags": ["other:paint-boil-jitter", "ease-out-entrance"],
+      "t_start": 0.2, "t_end": 3.5,
+      "what": "A painted scene trembles on every other frame as it pushes in; the tremor is strong during the move and fades as it settles.",
+      "why_it_works": "The boil makes a still plate feel hand-made and alive, and decaying it lets the hold read clearly.",
+      "sequence": ["flash in", "push-in starts with heavy jitter", "jitter amplitude falls with speed", "still hold"],
+      "timing_easing": "jitter on twos, amplitude decays over ~3 s (measured sawtooth on strip; amplitude est.)",
+      "requirements": "textured still plate",
+      "suitable_for": "vintage, documentary, storybook pieces",
+      "unsuitable_for": "clean UI or corporate",
+      "variations": "constant low boil; boil only on edges",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "consistent sepia painted look with a nice boil; the desk mockup itself is generic",
+  "notable": false
+}

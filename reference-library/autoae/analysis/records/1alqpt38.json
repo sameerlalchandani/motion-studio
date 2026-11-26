@@ -1,0 +1,99 @@
+{
+  "code": "1alqpt38",
+  "title": "Dynamic Line Graph Animation with Highlight",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a flat baseline draws across, a title gets a marker highlight, body copy types in, then the line bends into a jagged trend",
+    "purpose": "simple explainer card pairing a headline with an abstract trend line",
+    "audience": "social/educational viewers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["minimal-editorial", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; left-aligned title + small body block in the middle band, chart line underneath spanning nearly full width",
+    "palette_note": "warm off-white graph-paper ground with a grey vignette; cornflower-blue chart line; yellow marker highlight behind dark title text",
+    "lighting": "centre-lit vignette like a lamp on paper",
+    "depth": "flat-2d",
+    "texture": "graph-paper grid, slightly soft",
+    "hierarchy": "highlighted title > chart line > body copy"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (est.)",
+    "weights_scale": "title medium ~4% W; body ~1.5% W grey",
+    "placement": "left-aligned, upper-middle",
+    "line_breaks": "title 1 line; body 3 lines",
+    "kinetic": ["word-by-word", "highlight-box", "typewriter"],
+    "readability": "title high; body too small to read on a phone"
+  },
+  "motion": {
+    "summary": "A blue line draws left to right as a flat baseline while the title fades in word by word and a yellow marker swipe paints behind it. Body copy types in, then the whole layout slides up and the flat line's points pull into a zig-zag trend in one smooth ease-out.",
+    "techniques": ["path-draw-stroke", "shape-morph", "ease-out-entrance"],
+    "easing": "line draw linear-ish; vertex morph strong ease-out, long tail (strip decays over ~1.2 s)",
+    "timing": "baseline draws 0.1–1.3 s; title + marker 0.6–1.3 s; body types 2.0–2.7 s; layout shift + morph ~3.0–4.3 s (strip peak ~3.4 s); hold 4.3–10.1 s (holds measured; others estimated)",
+    "principles": "follow-through: the morph decelerates gently into place; staging: text first, then data",
+    "relationships": "text block and chart move up together as one group during the morph"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quick build, one big move, very long hold for reading or voiceover"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["line-chart", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "reveal"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "highlighted title"},
+      {"t": 2.7, "role": "explanation", "what": "body copy"},
+      {"t": 3.4, "role": "reveal", "what": "flat line becomes a trend"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer path with trim paths for the draw, path keyframes for the morph, solid rectangle highlight with scale-x, typewriter animator",
+    "remotion_approach": "SVG polyline; strokeDashoffset for the draw; interpolate each vertex y from baseline to target with Easing.out(cubic); highlight as a div with scaleX from left",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Flat baseline that bends into the trend",
+      "technique_tags": ["path-draw-stroke", "shape-morph"],
+      "t_start": 0.1, "t_end": 4.3,
+      "what": "The chart line first draws as a dead-flat line, sits there while text loads, then every vertex pulls up or down to its value at once.",
+      "why_it_works": "The flat line is a 'before' state that makes the shape of the data feel like a reveal rather than a drawing.",
+      "sequence": ["flat line draws left to right", "holds while copy appears", "all vertices ease to their values together"],
+      "timing_easing": "draw ~1.2 s; morph ~1.2 s, strong ease-out (est.)",
+      "requirements": "a polyline with 6–10 points",
+      "suitable_for": "trend reveals, before/after metrics, volatility stories",
+      "unsuitable_for": "precise data with axes and labels",
+      "variations": "vertices stagger left to right; area fill grows with the morph",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Marker-swipe highlight behind a title",
+      "technique_tags": ["highlight-box", "word-by-word"],
+      "t_start": 0.6, "t_end": 1.3,
+      "what": "A yellow brush-edged band wipes left to right behind the title as its words fade in.",
+      "why_it_works": "Feels hand-marked and editorial, signalling the key line without extra graphics.",
+      "sequence": ["title words fade in", "marker band scales from the left", "band ends slightly past the last word"],
+      "timing_easing": "~0.6 s, ease-out (est.)",
+      "requirements": "one accent colour",
+      "suitable_for": "explainers, notes-style posts",
+      "unsuitable_for": "luxury or dark cinematic tones",
+      "variations": "highlight only one word; underline instead of band",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the flat-to-trend morph is a nice idea, but the body copy is unreadably small and the hold is overlong",
+  "notable": false
+}

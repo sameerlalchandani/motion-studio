@@ -1,0 +1,108 @@
+{
+  "code": "bxm98q37",
+  "title": "Iphone Evolution Storytelling with Inspirational Quote Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "top-down phone on concrete under window-light shadows, annotated with callouts, rotating backward through older models, then a typed quote in a terminal window",
+    "purpose": "'it didn't start perfect' evolution story ending on an inspirational line",
+    "audience": "tech and motivational creators",
+    "genre": ["product-ad", "social-creator", "history-documentary"],
+    "use_case": ["timeline", "product-hero", "testimonial-quote"],
+    "tone": ["minimal-editorial", "premium-luxury", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; flat-lay phone centred inside a thin HUD frame with tick rulers; callout labels around it; later a small terminal window centred over a blurred phone",
+    "palette_note": "desaturated mid-grey concrete with dark window-frame shadows; phone colours (violet, pink, black, rose gold) are the only colour",
+    "lighting": "hard window-gobo shadows across the surface, soft fill",
+    "depth": "layered-2.5d",
+    "texture": "concrete, shadow gobo, depth-of-field blur at the end",
+    "hierarchy": "phone > callouts > HUD frame > quote"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans for callouts; small mono/sans in terminal window (est.)",
+    "weights_scale": "callouts ~3–5% W; stacked side caption ~6% W; terminal text ~3% W",
+    "placement": "callouts radiate around the device; quote centred",
+    "line_breaks": "callouts 1–2 words; side caption stacked 1 word per line; quote 1 line rewritten",
+    "kinetic": ["typewriter", "word-by-word", "swap-replace"],
+    "readability": "medium; callouts small, quote clear"
+  },
+  "motion": {
+    "summary": "A phone fades up on concrete inside a HUD frame, with callout arrows and a stacked caption. The phone rotates in steps and at each turn becomes an older model, the frame turning with it, before the camera defocuses and a terminal window types the closing line.",
+    "techniques": ["orbit-rotation", "shape-morph", "stagger-cascade", "other:hud-callouts"],
+    "easing": "smooth ease-in-out rotations (est.)",
+    "timing": "fade-up 0–0.6 s; colour swap ~1.0 s; rotations ~1.4–2.0, ~2.8–4.0 (flow peak ~3.9 s), ~4.4–4.8 s; terminal appears ~5.3 s; quote types 5.9–7.8 s; hold 7.4–9.0 s (est. from sheet and strip)",
+    "principles": "overlap: callouts fade as the next rotation starts",
+    "relationships": "HUD frame and labels are parented to the phone and rotate with it; the shadow gobo stays fixed, selling a real surface"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.9, "type": "morph", "duration": 0.4, "basis": "estimated", "note": "model swaps mid-rotation"},
+      {"t": 5.3, "type": "blur-transition", "duration": 0.5, "basis": "estimated", "note": "background defocuses behind the quote window"}
+    ],
+    "rhythm": "even steps per model, then a slow typed close"
+  },
+  "camera_3d": {
+    "moves": ["static", "rack-focus"],
+    "perspective": "top-down flat lay",
+    "parallax": "none",
+    "lighting_materials": "photo-real phone renders with soft shadows; window gobo"
+  },
+  "graphics": ["phone-mockup", "arrows-callouts", "browser-window", "timeline"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["hook", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.6, "role": "hook", "what": "annotated latest phone"},
+      {"t": 1.8, "role": "explanation", "what": "'it didn't start perfect' caption, rotation back in time"},
+      {"t": 4.8, "role": "explanation", "what": "older models in turn"},
+      {"t": 7.8, "role": "payoff", "what": "quote completes in terminal window"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) product PNGs swapped at rotation midpoints, shape-layer HUD with tick rulers, shadow gobo overlay in multiply, camera blur for the end",
+    "remotion_approach": "concrete bg + gobo PNG multiply; device group with rotate interpolate and Img swap at mid-turn; SVG HUD; CSS blur on bg for the quote; substring typing",
+    "assets_needed": "top-down device renders per generation, concrete texture, window-shadow overlay",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Rotate-to-swap generational flat lay",
+      "technique_tags": ["orbit-rotation", "shape-morph"],
+      "t_start": 1.4, "t_end": 4.8,
+      "what": "A top-down product spins in place on a textured surface and, at each rotation, swaps to an earlier version, with its annotation frame rotating along.",
+      "why_it_works": "Rotation hides the swap and keeps one 'object' on screen, so evolution reads as one thing changing over time.",
+      "sequence": ["product + callouts hold", "rotate ~30–60°", "swap model mid-turn", "settle; next turn"],
+      "timing_easing": "~0.6–1 s per turn, ease-in-out (est.)",
+      "requirements": "consistent top-down renders of each version",
+      "suitable_for": "product evolution, before/after, version histories",
+      "unsuitable_for": "products without visual change",
+      "variations": "rotate forward in time; add a year label per turn",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Window-gobo shadows on a flat lay",
+      "technique_tags": ["other:shadow-gobo"],
+      "t_start": 0.0, "t_end": 9.0,
+      "what": "Hard window-frame shadows lie across the surface, fixed while the product moves.",
+      "why_it_works": "Instantly makes a flat render feel photographed and premium; the fixed shadows anchor motion.",
+      "sequence": ["textured surface", "shadow overlay in multiply", "product moves underneath"],
+      "timing_easing": "static",
+      "requirements": "a shadow overlay image",
+      "suitable_for": "product showcases, editorial reels",
+      "unsuitable_for": "neon or dark tech looks",
+      "variations": "slow-drifting shadows like moving clouds; leaf gobo",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful surface and lighting with a good rotate-swap idea; callouts are tiny and the terminal quote feels bolted on",
+  "notable": false
+}

@@ -1,0 +1,78 @@
+{
+  "code": "84c8v7gg",
+  "title": "Sequential Speech Bubble Animation 2 Points & Speaker Reveal (3 Texts)",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a giant black dome at the bottom grows a speech-bubble point toward lines that swing in, then morphs into a head-and-shoulders silhouette under a coloured line",
+    "purpose": "deliver two spoken points, then reveal who said them",
+    "audience": "social viewers, quote/testimonial content",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["testimonial-quote", "list-reveal"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; huge black dome filling the bottom third; one line of text centred above its peak",
+    "palette_note": "warm parchment ground, pure black shape, black type for points, vivid green type for the final line",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "text line > black shape"
+  },
+  "typography": {"present": true, "faces": "wide extended sans (est.)", "weights_scale": "regular ~6% W, final line ~8% W in green", "placement": "centred above the shape", "line_breaks": "one line each", "kinetic": ["slide-in", "other:swing-rotate-in", "blur-in"], "readability": "high"},
+  "motion": {
+    "summary": "A black dome rests at the bottom; a sharp spike grows from it as a speech-bubble tail while the first line swings in rotated from the right and settles above it. The line swings out left, the spike slides to point at the next line, and finally the dome reshapes into shoulders as a separate head ellipse pops above, turning the bubble into the speaker.",
+    "techniques": ["shape-morph", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "swinging ease-out with slight motion blur on text arcs; morph ease-in-out (est.)",
+    "timing": "dome hold 0–0.6 s (measured); tail + line 1 0.7–1.3 s; line 1 out / line 2 in 1.9–3.0 s; line 2 out 3.4–3.7 s; morph to speaker 3.8–4.5 s (strip peak ~4.4 s); final hold 4.5–6.43 s (measured)",
+    "principles": "follow-through: tail leads and the text follows its swing; anticipation: tail slides toward where the next line will land",
+    "relationships": "tail always points at the active line; text arcs on a large invisible circle centred below frame"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.8, "type": "morph", "duration": 0.7, "basis": "estimated", "note": "speech-bubble dome becomes a person silhouette"}
+    ],
+    "rhythm": "two equal point beats, then the reveal holds"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["chat-bubbles", "illustration-character", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "reveal"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "point 1 spoken"},
+      {"t": 3.0, "role": "emphasis", "what": "point 2"},
+      {"t": 4.5, "role": "reveal", "what": "speaker silhouette and name line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer path keyframes for the dome/tail morph, text rotated around an offset anchor, separate ellipse for the head",
+    "remotion_approach": "SVG path interpolated between dome, dome+tail and shoulders (flubber or matched point counts); text in a wrapper rotated around a pivot below frame; ellipse head spring-scaled",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Speech bubble that turns out to be the speaker",
+      "technique_tags": ["shape-morph", "other:swing-rotate-in"],
+      "t_start": 0.7, "t_end": 4.5,
+      "what": "A giant black bubble shape at the frame bottom points its tail at each line that swings into view, then reshapes into shoulders as a head pops up, revealing it was a person all along.",
+      "why_it_works": "A visual twist with just one shape: the viewer reads quotes, then discovers the speaker, which gives the ending a payoff.",
+      "sequence": ["dome at bottom", "tail spike grows up", "line 1 swings in on an arc", "line swaps; tail follows", "dome reshapes to shoulders; head ellipse pops; name line in accent colour"],
+      "timing_easing": "~0.6 s per line swing; ~0.7 s morph; ease-out (est.)",
+      "requirements": "2–3 short lines, one accent colour",
+      "suitable_for": "quotes, testimonials, 'who said it' hooks",
+      "unsuitable_for": "long quotes",
+      "variations": "bubble becomes a product silhouette; two bubbles for a dialogue",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "one-shape storytelling with a genuine reveal, bold minimal palette and well-judged arcs; the green accent is a bit arbitrary",
+  "notable": true
+}

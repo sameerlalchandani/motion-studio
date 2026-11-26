@@ -1,0 +1,88 @@
+{
+  "code": "m4n7003g",
+  "title": "Reversing Glowing Text Animation",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a full-width glowing greeting line that gets a quick zoom punch, then a tilted CTA sticker slaps over its middle",
+    "purpose": "greeting/title card that ends on a follow-style CTA",
+    "audience": "creator social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["outro-cta", "title-card"],
+    "tone": ["bold-loud", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one line spanning nearly full width at mid-height; sticker centred over it, rotated ~-10°",
+    "palette_note": "black ground, saturated yellow type with warm glow; orange-red rounded sticker with white type and orange glow",
+    "lighting": "glow on type and sticker",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "CTA sticker > title line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold humanist sans for the title, rounded bold sans for the sticker (est.)",
+    "weights_scale": "title ~6% H across ~95% W; sticker text ~5% H",
+    "placement": "centred",
+    "line_breaks": "1 line + sticker",
+    "kinetic": ["scale-pop", "static"],
+    "readability": "high for the sticker; title partly covered once the sticker lands"
+  },
+  "motion": {
+    "summary": "The title holds still, then makes one fast zoom-in with motion blur and snaps back. On the return a tilted CTA sticker stamps onto the centre and stays for the rest of the clip.",
+    "techniques": ["scale-burst", "trail-motion-blur", "spring-overshoot"],
+    "easing": "out-and-back punch with blur (~0.25 s), sticker lands with a small overshoot (est.)",
+    "timing": "hold 0–1.57 s (measured); punch 1.57–1.8 s; sticker lands ~1.8–2.0 s; hold 1.8–4.03 s (measured)",
+    "principles": "anticipation: the long still hold makes the punch land; overshoot on the sticker",
+    "relationships": "sticker overlays and partly hides the title, shifting focus to the CTA"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "still, one punch, still"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "cta"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "greeting line"},
+      {"t": 2.0, "role": "cta", "what": "sticker slapped on"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) scale keyframes with motion blur, sticker precomp with rotation and scale bounce, Glow",
+    "remotion_approach": "interpolate scale 1→1.4→1 over 7 frames with CSS blur on peak; sticker spring scale from 1.3 to 1 with fixed rotation",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Zoom punch that drops a CTA sticker on return",
+      "technique_tags": ["scale-pop", "zoom-snap"],
+      "t_start": 1.57, "t_end": 2.0,
+      "what": "A static title does one fast blurred zoom in and back; as it lands, a tilted rounded sticker stamps over its centre.",
+      "why_it_works": "The punch acts as a beat that hands attention to the sticker, so the CTA feels like a reaction to the motion.",
+      "sequence": ["title holds", "fast zoom-in ~140% with blur", "snap back", "sticker stamps in with slight overshoot"],
+      "timing_easing": "~0.4 s total (measured window)",
+      "requirements": "a title line, short CTA",
+      "suitable_for": "follow/subscribe end cards, 'new' badges",
+      "unsuitable_for": "text that must stay fully readable",
+      "variations": "sticker peels in; multiple stickers; screen shake at landing",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear beat but the sticker covers the title and the glow treatment is cheap",
+  "notable": false
+}

@@ -1,0 +1,100 @@
+{
+  "code": "h3fqrj8y",
+  "title": "Calendar Schedule & Agenda Planner Animation - 2 Text",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "clipboard calendars on a dark table; the camera travels to one and its day cells flip to red and charcoal blocks in sequence beside a two-line heading",
+    "purpose": "show a schedule, streak or booked days",
+    "audience": "planning, fitness, productivity and event content",
+    "genre": ["2d-motion-graphics", "data-viz-infographic"],
+    "use_case": ["timeline", "stat-highlight", "announcement"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one tilted clipboard fills right-centre, other clipboards cropped at edges; heading top-left of the sheet",
+    "palette_note": "black wood table with faint red ornamental pattern, white paper calendar, tan clipboard, crimson and charcoal filled day cells, black and crimson heading",
+    "lighting": "hard spotlight pool on the main clipboard, dark falloff; drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "dark wood grain, paper",
+    "hierarchy": "filled day blocks > heading > plain grid"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk bold heading, condensed numerals in cells (est.)",
+    "weights_scale": "heading bold ~2.5% W, two colours (black, crimson)",
+    "placement": "top-left of the calendar sheet",
+    "line_breaks": "2 lines",
+    "kinetic": ["blur-in"],
+    "readability": "medium; heading small, blocks read instantly"
+  },
+  "motion": {
+    "summary": "The camera glides over scattered clipboards and settles on one, rotating slightly as it pushes in. Day cells then fill one by one, alternating crimson and charcoal, in a wave across the first rows.",
+    "techniques": ["grid-tile-cascade", "ease-out-entrance"],
+    "easing": "ease-in-out camera drift with two pushes (strip humps ~1.0 s, ~2.0 s, ~3.3 s); cells fade-fill quickly (est.)",
+    "timing": "drift 0.3–1.5 s; push 1.8–2.3 s; cells fill 2.0–4.4 s, ~0.15–0.2 s apart; final push peaks ~3.3 s; hold 3.8–5.1 s (estimated)",
+    "principles": "overlap: cells keep filling while the camera rotates in",
+    "relationships": "camera rotation matches the clipboard tilt so the grid stays readable"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "drifting approach, ticking fill, short hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "dutch-roll", "pan"],
+    "perspective": "top-down 2.5D",
+    "parallax": "slight between edge clipboards and main one (est.)",
+    "lighting_materials": "paper, wood, spotlight"
+  },
+  "graphics": ["table", "timeline", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [{"t": 1.5, "role": "setup", "what": "calendar in focus"}, {"t": 4.4, "role": "emphasis", "what": "filled days complete"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D/3D camera over a layered table comp, grid cells as shape layers with opacity/colour keyframes offset by index",
+    "remotion_approach": "CSS grid of cells with per-index delay fill; camera wrapper with rotate/scale/translate; radial-gradient spotlight overlay",
+    "assets_needed": "clipboard PNG, wood texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Calendar cells fill in sequence as two-colour blocks",
+      "technique_tags": ["grid-tile-cascade", "stagger-cascade"],
+      "t_start": 2.0, "t_end": 4.4,
+      "what": "Days on a printed month grid turn into solid blocks one after another, using two colours to separate kinds of day.",
+      "why_it_works": "Turning numbers into solid blocks makes a pattern of days (streaks, bookings, rest) readable at a glance.",
+      "sequence": ["first cell tints", "cell goes solid", "next cell starts before previous finishes", "pattern completes across rows"],
+      "timing_easing": "~0.15–0.2 s per cell, quick fade-fill (est.)",
+      "requirements": "month grid component, two state colours",
+      "suitable_for": "habit streaks, training plans, schedules, deadlines",
+      "unsuitable_for": "precise multi-event agendas",
+      "variations": "checkmarks instead of fills; a single date pulses at the end",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Spotlit tabletop drift onto one object",
+      "technique_tags": ["push-in", "other:tabletop-camera"],
+      "t_start": 0.3, "t_end": 2.3,
+      "what": "Camera drifts over a dark table scattered with copies of the object and settles on one under a hard spotlight, rotating with its tilt.",
+      "why_it_works": "Duplicates in the dark set a setting; the spotlight says which one matters.",
+      "sequence": ["dark table with patterns", "objects slide through frame", "push and roll to the lit object"],
+      "timing_easing": "~2 s, ease-in-out (est.)",
+      "requirements": "tabletop comp, spotlight overlay",
+      "suitable_for": "documents, cards, notes, planners",
+      "unsuitable_for": "UI-heavy scenes",
+      "variations": "camera lifts away at the end to reveal all objects",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "moody spotlight and confident red/black palette; small heading and busy background pattern",
+  "notable": false
+}

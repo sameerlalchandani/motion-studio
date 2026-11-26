@@ -1,0 +1,73 @@
+{
+  "code": "s6gzadxv",
+  "title": "SaaS Numeric Highlight Card Showcase Single Metric Display",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.12–2.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a monochrome stack of 3D UI blocks (profile card, bar columns, list column, logo badge) where a pie wedge sweeps around the badge as a number counts up",
+    "purpose": "highlight one metric with a stylised product/profile visual",
+    "audience": "SaaS marketers, creators announcing a number",
+    "genre": ["saas-software-demo", "data-viz-infographic"],
+    "use_case": ["stat-highlight", "social-post"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; vertical totem of blocks centred, logo badge on top, counter above it; gradient bars left, striped list right",
+    "palette_note": "black ground, white-to-grey chrome gradients, one small blue avatar accent in the photo",
+    "lighting": "hard gradients and reflections on floor, chrome feel",
+    "depth": "layered-2.5d",
+    "texture": "glossy reflection below blocks",
+    "hierarchy": "counter number > pie badge > profile card > decorative bars"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans; light-weight numerals for counter (est.)",
+    "weights_scale": "counter ~8% W light; card labels ~3% W bold",
+    "placement": "counter top centre above the badge",
+    "line_breaks": "single",
+    "kinetic": ["counter-roll", "blur-in"],
+    "readability": "medium; counter only readable from ~2.5 s"
+  },
+  "motion": {
+    "summary": "The block stack whips in from lower left with a big push and settles as the camera slowly pulls back. A glint passes over the card, then a pie wedge sweeps around the logo badge while a number counts up above it.",
+    "techniques": ["ease-out-entrance", "light-sweep", "trail-motion-blur"],
+    "easing": "very fast entry decaying sharply (flow peak ~0.2 s), slow drift after; counter roughly linear (est.)",
+    "timing": "entry 0–0.6 s; glint ~1.2 s; pie + counter 1.6–3.0 s, number rising ~30→157 (est. from sheet)",
+    "principles": "follow-through: stack keeps drifting after the whip entry",
+    "relationships": "pie fill and counter are driven together"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "whip in, beat, count-up to end"},
+  "camera_3d": {"moves": ["pull-out", "pan"], "perspective": "slight perspective on extruded blocks", "parallax": "between blocks", "lighting_materials": "chrome gradients with floor reflection"},
+  "graphics": ["counter-number", "pie-donut", "kpi-card", "logo", "bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "proof"], "beats": [{"t": 0.4, "role": "setup", "what": "block stack lands"}, {"t": 2.9, "role": "proof", "what": "counter climbing with pie"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with gradient fills, CC Light Sweep, radial wipe on badge + Slider Control expression for the counter",
+    "remotion_approach": "CSS 3D-transformed divs with linear-gradient fills; conic-gradient pie driven by progress; Math.round(interpolate) counter; gloss via moving linear-gradient mask",
+    "assets_needed": "profile photo, logo, metric value",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Pie wedge around a badge synced to a counter",
+      "technique_tags": ["counter-roll", "other:radial-wipe-sync"],
+      "t_start": 1.6, "t_end": 3.0,
+      "what": "A wedge sweeps clockwise around a round badge while the number above it counts up at the same rate.",
+      "why_it_works": "Two encodings of one value reinforce each other; the badge stays the anchor.",
+      "sequence": ["badge sits clean", "wedge starts at 12 o'clock", "counter ticks up as wedge grows"],
+      "timing_easing": "~1.4 s, near-linear (est.)",
+      "requirements": "one metric, one round badge",
+      "suitable_for": "followers, users, percentage milestones",
+      "unsuitable_for": "multi-metric comparisons",
+      "variations": "ease-out so the last digits slow down; wedge fills with brand colour on completion",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "interesting chrome block totem, but cluttered, small counter appears late, cut-out stock photo cheapens it",
+  "notable": false
+}

@@ -1,0 +1,81 @@
+{
+  "code": "lds8nxu4",
+  "title": "3D Envelope Reveal Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.37 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an envelope rises toward camera, its flap opens, a card slides up with a typed message, then everything reverses and the envelope recedes",
+    "purpose": "invitation, announcement or 'you've got a message' reveal",
+    "audience": "event hosts, newsletters, brands",
+    "genre": ["2d-motion-graphics", "event-promo"],
+    "use_case": ["announcement", "title-card"],
+    "tone": ["warm-friendly", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "envelope centred, later large and slightly tilted in lower half; card rises above the flap",
+    "palette_note": "black ground with soft grey spotlight; light-grey envelope; lilac card with deep-purple top gradient; white text",
+    "lighting": "soft spotlight behind; card has a slight sheen",
+    "depth": "true-3d",
+    "texture": "paper-like flat shading",
+    "hierarchy": "card message > envelope"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic sans headline + small italic subline (est.)",
+    "weights_scale": "headline ~4% H, subline ~2.5% H",
+    "placement": "top-left of the card",
+    "line_breaks": "headline + 2-line subline",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "medium; text is small on the card"
+  },
+  "motion": {
+    "summary": "An envelope comes up from below and grows toward the camera with a 3D tilt; the flap folds open and a card slides up out of it. Text types onto the card, it holds, then the card sinks back, the flap closes and the envelope shrinks away to black.",
+    "techniques": ["card-flip", "ease-out-entrance", "mask-reveal"],
+    "easing": "ease-out rise; flap opens with ease-in-out; mirrored ease-in exit (est.)",
+    "timing": "rise 0.4–1.4 s; flap 1.4–2.0 s; card out 2.0–2.6 s; text 3.0–4.4 s; hold 4.4–7.0 s; reverse 7.0–8.5 s (from strip)",
+    "principles": "follow-through: card keeps rising slightly after the flap settles (est.)",
+    "relationships": "card masked by the envelope front; exit mirrors entry"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "build, long read hold, mirrored close"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "3D perspective; envelope tilted", "parallax": "card between envelope back and front layers", "lighting_materials": "matte paper"},
+  "graphics": ["3d-object", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "envelope appears"},
+      {"t": 2.47, "role": "reveal", "what": "card emerges"},
+      {"t": 4.37, "role": "payoff", "what": "message complete"},
+      {"t": 8.5, "role": "ending", "what": "envelope gone"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers: envelope back, card, front pocket; flap as a 3D layer rotating on X; type-on animator",
+    "remotion_approach": "CSS 3D: flap div with transform-origin top rotating rotateX 0→180; card translateY between back and front panes; whole group translateZ/scale",
+    "assets_needed": "none (shapes) or envelope textures",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Envelope opens and the message card slides up out of the pocket",
+      "technique_tags": ["card-flip", "mask-reveal"],
+      "t_start": 0.4, "t_end": 2.6,
+      "what": "An envelope approaches, its flap folds back in 3D, and a card rises from inside, staying clipped by the front pocket until it clears.",
+      "why_it_works": "A real-world opening ritual builds anticipation, and the reveal reads as a personal message.",
+      "sequence": ["envelope rises and scales toward camera", "flap rotates open", "card translates up behind the front pocket", "text types on the card"],
+      "timing_easing": "~2.2 s total; flap ~0.6 s ease-in-out (est.)",
+      "requirements": "envelope built from 3 layers (back, front pocket, flap)",
+      "suitable_for": "invitations, newsletters, offers, 'new message' moments",
+      "unsuitable_for": "fast-paced edits",
+      "variations": "card flips to show a QR; reverse as the outro (as here)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good metaphor and clean mirrored structure; flat grey envelope lacks material detail, card text is small",
+  "notable": false
+}

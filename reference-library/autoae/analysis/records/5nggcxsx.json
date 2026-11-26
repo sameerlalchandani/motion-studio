@@ -1,0 +1,79 @@
+{
+  "code": "5nggcxsx",
+  "title": "Line Chart Logo Bounce Animation Live Price Counter Tag",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a round logo badge riding the head of a thin curve that drops and rebounds, with a live counter tag, dashed crosshair guides, a caption swapping word groups and a bold final word",
+    "purpose": "'it dipped and bounced back' stat for views, price or followers",
+    "audience": "creators, crypto/finance and growth audiences",
+    "genre": ["data-viz-infographic", "business-finance", "social-creator"],
+    "use_case": ["stat-highlight", "chart-story"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; badge kept near the frame centre by a following camera; crosshair dashed lines through the badge; caption top-centre; final word right of the badge",
+    "palette_note": "black ground, thin white curve and grey dashed guides, white badge with violet gradient mark, small orange counter tag, white condensed final word",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "badge + final word > counter tag > caption > guides"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans for caption; condensed bold caps for the final word (est.)",
+    "weights_scale": "caption ~3% W; final word ~10% W",
+    "placement": "caption top-centre; final word beside the badge",
+    "line_breaks": "caption swaps in short groups",
+    "kinetic": ["swap-replace", "counter-roll", "blur-in"],
+    "readability": "medium; tag numbers are tiny"
+  },
+  "motion": {
+    "summary": "The badge drops along a falling curve, bounces slightly at the bottom, then climbs a rising curve while the camera follows it so the line scrolls past. A counter tag beside the badge tracks the value, crosshair guides move with it, and the final word fades in next to the badge before a quick exit.",
+    "techniques": ["path-draw-stroke", "elastic-bounce", "ease-out-entrance"],
+    "easing": "drop with gravity feel and a small rebound; climb eases out to the top (est.)",
+    "timing": "drop 0.2–1.0 s; bottom bounce ~1.0–1.3 s; caption swaps ~0.4, ~1.1, ~1.6 s; climb 2.0–3.3 s; final word 2.7–3.0 s; exit 3.8–4.17 s (flow spike) (est.)",
+    "principles": "squash/elastic: the bottom bounce reads as recovery; follow-through: badge drifts after the climb",
+    "relationships": "camera follows the badge, so the chart moves and the subject stays centred"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "drop, beat, climb, punch word"},
+  "camera_3d": {"moves": ["follow"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["line-chart", "logo", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["problem", "payoff"],
+    "beats": [
+      {"t": 0.8, "role": "problem", "what": "value drops"},
+      {"t": 3.3, "role": "payoff", "what": "value climbs, final word lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) path with Trim Paths; badge on the path end via expression; comp camera or parent null offset to keep the badge centred; slider-driven counter",
+    "remotion_approach": "SVG path, getPointAtLength for the badge; wrapper translate = -badgePos + centre (follow cam); counter from interpolate; spring for the bottom bounce",
+    "assets_needed": "logo mark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Follow-cam on a chart's leading point",
+      "technique_tags": ["path-draw-stroke", "other:follow-cam"],
+      "t_start": 0.2, "t_end": 3.8,
+      "what": "The camera keeps a badge at the head of a line chart centred, so the line streams past behind it and crosshair guides travel with it, like tracking a live price.",
+      "why_it_works": "Turns a chart into a character journey; the viewer follows one object rather than reading axes.",
+      "sequence": ["badge at the start of the line", "line draws as the badge falls; camera follows", "small bounce at the low point", "climb to a new high", "punch word beside the badge"],
+      "timing_easing": "~3.5 s; gravity-like drop, ease-out climb (est.)",
+      "requirements": "a logo or avatar badge; a dip-and-recover story",
+      "suitable_for": "comebacks, price moves, follower growth",
+      "unsuitable_for": "multi-series or precise data",
+      "variations": "multiple badges racing; zoom out at the end to reveal the whole curve",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, readable data-as-character idea with a crisp final word; tiny counter text and very short",
+  "notable": false
+}

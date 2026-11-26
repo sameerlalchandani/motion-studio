@@ -1,0 +1,92 @@
+{
+  "code": "ny99l5tc",
+  "title": "YouTube Channel Profile with Slider Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "full-frame footage behind a tilted profile card with subscribe button, then a slide to a single video card with title",
+    "purpose": "promote a channel and then one featured video",
+    "audience": "creators and their viewers",
+    "genre": ["social-creator"],
+    "use_case": ["outro-cta", "social-post"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "scene 1: footage full-bleed, white rounded card tilted a few degrees at centre; scene 2: white page with a large video card upper-left and bold title below",
+    "palette_note": "white UI surfaces, black pill button; placeholder footage stripes carry colour",
+    "lighting": "flat, faint card shadow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "profile card > subscribe pill; then video card > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric/grotesk sans UI-style (est.)",
+    "weights_scale": "channel name bold ~3% H; video title bold ~3.5% H; grey meta below",
+    "placement": "inside card; title left-aligned under the video card",
+    "line_breaks": "single lines",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "high once settled"
+  },
+  "motion": {
+    "summary": "A tilted profile card fades and scales up over footage, sits, then the whole scene whips upward and a white page slides in with a video card. A second smaller push nudges the card into its final zoomed framing with motion blur.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur"],
+    "easing": "soft scale-in on the card; fast ease-in-out on the vertical whip (est.)",
+    "timing": "card in ~0.4–0.9 s; whip 1.7–2.2 s (flow peak ~2.0 s on strip); second push ~2.5–2.8 s; hold to 4.0 s (estimated from sheet)",
+    "principles": "anticipation weak; follow-through: the second push reads as a settle after the whip",
+    "relationships": "whole frame moves together on the whip; card and title move as one group"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.8, "type": "whip-pan", "duration": 0.4, "basis": "estimated", "note": "vertical whip with blur; detector splits it into 3 cuts"},
+      {"t": 2.5, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "reframing push to a tighter crop"}
+    ],
+    "rhythm": "hold, whip, nudge, hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "ui-cards", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "cta"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "profile card with subscribe button"},
+      {"t": 2.2, "role": "reveal", "what": "featured video card"},
+      {"t": 3.0, "role": "cta", "what": "title holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomps on a moving null; position keyframes with motion blur; slight rotation on the card",
+    "remotion_approach": "Sequence per scene; whip as translateY with CSS blur in the middle frames; card as React component with rotate(-3deg)",
+    "assets_needed": "background footage, avatar, thumbnail",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Vertical whip into the next UI page, then a small settling push",
+      "technique_tags": ["whip-pan", "push-slide"],
+      "t_start": 1.7, "t_end": 2.8,
+      "what": "The scene whips upward with heavy blur into a new page, and a second, smaller push re-frames the new content tighter a beat later.",
+      "why_it_works": "The second push acts like a camera operator correcting the frame, adding life after the big move.",
+      "sequence": ["profile card holds", "vertical whip with blur", "new page lands", "~0.3 s later a short push tightens the crop"],
+      "timing_easing": "whip ~0.4 s ease-in-out, push ~0.3 s ease-out (est.)",
+      "requirements": "two stacked layouts",
+      "suitable_for": "UI walkthroughs, social plugs, list steps",
+      "unsuitable_for": "calm or premium pieces",
+      "variations": "horizontal whip; push overshoots slightly",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional, readable UI mock; motion is a generic whip with no distinctive detail",
+  "notable": false
+}

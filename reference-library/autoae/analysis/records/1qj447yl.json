@@ -1,0 +1,65 @@
+{
+  "code": "1qj447yl",
+  "title": "Image Slide-In with Nine-Segment Split",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a full-frame image that slides up, cracks into a grid of tiles, and the tiles scatter out of frame",
+    "purpose": "transition out of an image / shatter-style exit",
+    "audience": "creator and social viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["section-transition"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "image enters full-bleed then shrinks to ~75% W; tiles spread across frame during exit",
+    "palette_note": "charcoal ground; colour from the image",
+    "lighting": "none",
+    "depth": "layered-2.5d",
+    "texture": "thin dark gaps between tiles",
+    "hierarchy": "image only"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "An image slides up from below to fill the frame, then shrinks and cracks along a grid; tiles shift and tilt slightly apart. The tiles then fly outward in different directions and the frame empties.",
+    "techniques": ["grid-tile-cascade", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "fast ease-out slide-in; slow creep apart; accelerating scatter (est.)",
+    "timing": "slide-in 0.1–0.4 s (flow peak); shrink + crack 0.6–1.6 s; scatter 1.6–2.4 s (flow peak ~2.1 s); empty 2.47–3.0 s (measured hold) (est.)",
+    "principles": "anticipation: tiles drift apart slightly before the scatter",
+    "relationships": "each tile exits on its own vector, roughly away from centre"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.7, "type": "split-panels", "duration": 0.7, "basis": "estimated", "note": "grid tiles scatter to empty frame; detector logs false cuts"}], "rhythm": "in fast, brief hold, out"},
+  "camera_3d": {"moves": ["static"], "perspective": "2.5D tiles with small rotations", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "ending"], "beats": [{"t": 0.4, "role": "setup", "what": "image fills frame"}, {"t": 2.0, "role": "ending", "what": "image shatters out"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) image duplicated into masked tiles, each with position/rotation keyframes (or Card Wipe/Shatter)",
+    "remotion_approach": "N divs each showing the same image with background-position offset; per-tile translate/rotate from a seeded random vector, interpolated with Easing.in",
+    "assets_needed": "one image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Image cracks into a grid, creeps apart, then scatters",
+      "technique_tags": ["grid-tile-cascade", "split-panels"],
+      "t_start": 0.6, "t_end": 2.4,
+      "what": "A whole image splits into a grid of tiles separated by thin gaps; tiles drift and tilt slightly, then fly away on individual vectors.",
+      "why_it_works": "The creep reads as 'about to break', so the scatter feels earned.",
+      "sequence": ["image shrinks a little", "grid gaps open, tiles tilt a few degrees", "short hold", "tiles accelerate outward with blur"],
+      "timing_easing": "crack ~1 s slow; scatter ~0.7 s ease-in (est.)",
+      "requirements": "one image; tile grid (3x3 or similar)",
+      "suitable_for": "exits, 'breaking' news beats, destruction metaphors",
+      "unsuitable_for": "calm transitions",
+      "variations": "tiles reassemble into the next image; vertical strips",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "workable transition; tile moves feel random and unshaded",
+  "notable": false
+}

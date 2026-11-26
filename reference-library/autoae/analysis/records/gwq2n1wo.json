@@ -1,0 +1,142 @@
+{
+ "code": "gwq2n1wo",
+ "title": "Fast-Paced News Flash Animation with 1 Text Highlight",
+ "folder": "autoae-templates-04",
+ "variant_of": null,
+ "variant_note": null,
+ "sampling": "sheet 14 frames (0.10–3.70 s) + motion strip + shot list from data json; no close-up; re-checked 26 Nov against the full-length sheet (18 frames to 5.30 s): metronomic cuts and anchored keyword confirmed",
+ "content": {
+  "subject": "rapid cuts through different newspaper front pages, each with the same highlighted keyword in the same screen spot",
+  "purpose": "make one keyword feel like it is 'all over the news'",
+  "audience": "news, commentary and finance creators",
+  "genre": [
+   "kinetic-typography",
+   "history-documentary"
+  ],
+  "use_case": [
+   "hook-opener",
+   "title-card",
+   "announcement"
+  ],
+  "tone": [
+   "urgent",
+   "energetic",
+   "retro-nostalgic"
+  ]
+ },
+ "visual": {
+  "theme": "mid",
+  "composition": "landscape; each page fills frame, cropped tight on a headline; the highlighted keyword always sits centre-right at about the same position",
+  "palette_note": "desaturated grey newsprint, black/red headline type, navy rule bars; one yellow marker highlight is the only saturated element",
+  "lighting": "heavy vignette and edge defocus (tilt-shift look), slight grain",
+  "depth": "flat-2d",
+  "texture": "newsprint, grain, vignette",
+  "hierarchy": "highlighted keyword > big headline fragments > body copy texture"
+ },
+ "typography": {
+  "present": true,
+  "faces": "mixed per page: slab serif headlines, condensed sans, italic sans; keyword changes face each cut (est.)",
+  "weights_scale": "keyword ~10% W; headline fragments larger and cropped",
+  "placement": "keyword centre-right on a marker swipe",
+  "line_breaks": "single keyword",
+  "kinetic": [
+   "highlight-box",
+   "swap-replace"
+  ],
+  "readability": "keyword high (fixed position), everything else intentionally unreadable"
+ },
+ "motion": {
+  "summary": "Newspaper pages hard-cut every 13 frames; within each page there is a small drift or scale and the yellow marker sweeps behind the keyword. Because the keyword stays in place while its font and page change, it reads as one persistent word.",
+  "techniques": [
+   "mask-reveal",
+   "trail-motion-blur"
+  ],
+  "easing": "linear micro-drift within shots (est.)",
+  "timing": "cuts at 0.5, 0.93, 1.37 … 5.23 s: a constant 0.433 s (13 frames) interval (measured from shot list); first 0.5 s has extra jitter (strip)",
+  "principles": "none of the classic ones; rhythm carries it",
+  "relationships": "keyword position locked across cuts while backgrounds change"
+ },
+ "editing": {
+  "shot_count": 13,
+  "transitions": [
+   {
+    "t": 0.5,
+    "type": "match-cut",
+    "duration": 0.0,
+    "basis": "measured",
+    "note": "hard cuts every 13 frames with the keyword held at the same screen position"
+   }
+  ],
+  "rhythm": "metronomic 0.433 s cuts (~138 BPM feel), no hold"
+ },
+ "camera_3d": {
+  "moves": [
+   "pan",
+   "push-in"
+  ],
+  "perspective": "flat page, slight drift",
+  "parallax": "none",
+  "lighting_materials": "vignette + defocused edges"
+ },
+ "graphics": [
+  "other:newspaper-pages"
+ ],
+ "audio": {
+  "present": false,
+  "notes": ""
+ },
+ "story": {
+  "structure": [
+   "hook",
+   "emphasis"
+  ],
+  "beats": [
+   {
+    "t": 0.1,
+    "role": "hook",
+    "what": "first page with keyword"
+   },
+   {
+    "t": 2.7,
+    "role": "emphasis",
+    "what": "keyword repeats across ever-changing pages"
+   }
+  ]
+ },
+ "production": {
+  "likely_ae_technique": "(inferred) sequence-layers of page precomps at 13-frame intervals; keyword text layer per page; marker as shape with trim/scale; adjustment layer with vignette, lens blur and grain",
+  "remotion_approach": "Series of 13 Sequence blocks (durationInFrames 13); each renders a page background + keyword in a different font at a fixed anchor; marker div scaleX 0→1 over 4 frames; global vignette overlay + CSS blur mask on edges",
+  "assets_needed": "6–8 newspaper page layouts (made, not scanned)",
+  "complexity": 2
+ },
+ "patterns": [
+  {
+   "family": "TXT",
+   "name": "Anchored keyword across rapid page cuts",
+   "technique_tags": [
+    "match-cut",
+    "highlight-box",
+    "swap-replace"
+   ],
+   "t_start": 0.0,
+   "t_end": 5.33,
+   "what": "Backgrounds hard-cut on a fixed short interval, but one highlighted word stays locked to the same screen spot, restyled each time in the new page's typeface.",
+   "why_it_works": "The eye parks on the fixed word, so very fast cuts stay readable and the changing context says 'everyone is talking about this'.",
+   "sequence": [
+    "page A, keyword on marker swipe",
+    "hard cut on the interval",
+    "page B, same word same spot, new font",
+    "repeat 10–12 times"
+   ],
+   "timing_easing": "0.433 s per shot, metronomic (measured)",
+   "requirements": "several background layouts sharing a keyword anchor",
+   "suitable_for": "news hooks, buzzword intros, 'trending' topics",
+   "unsuitable_for": "calm or premium tone; multi-word messages",
+   "variations": "anchor a logo or face instead of a word; accelerate the cut interval toward a reveal",
+   "basis": "measured"
+  }
+ ],
+ "craft_score": 3,
+ "craft_note": "strong rhythmic idea and good restraint with one accent colour; newsprint assets and lorem filler look stock",
+ "notable": false
+}

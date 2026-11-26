@@ -1,0 +1,89 @@
+{
+  "code": "58nw93hu",
+  "title": "Dual Segment Ring Chart Animation 2-Part Data Breakdown",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a ring chart draws two coloured arcs while a title and a two-row legend with percentages slide in beside it",
+    "purpose": "two-part data breakdown slide",
+    "audience": "business and explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["corporate-clean", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; ring right of centre (~25% W), legend left with large percentages, title centred top",
+    "palette_note": "diagonal gradient from deep red (bottom-left) to near-black; dark maroon ring track; blue and pink-red arcs; white type",
+    "lighting": "gradient ground only",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "title > ring > percentages > legend sublines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans for title and numbers; small regular sans for legend (est.)",
+    "weights_scale": "title bold ~5% W; percentages ~2.5% W; legend labels ~1% W (too small)",
+    "placement": "title top-centre; legend left-aligned rows; centre label inside ring",
+    "line_breaks": "legend: small caps label + one subline per row",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "title high; legend sublines low at 720p"
+  },
+  "motion": {
+    "summary": "The empty ring grows from a dot into a track, then the blue arc sweeps clockwise while the title fades in with a blur. The red arc draws counter-direction from the bottom and the two legend rows slide in from the left, after which everything holds.",
+    "techniques": ["path-draw-stroke", "scale-burst", "ease-out-entrance", "stagger-cascade"],
+    "easing": "ease-out on arc sweeps and legend slides (est.)",
+    "timing": "ring track scales in 0.1–0.7 s; blue arc + title 0.9–2.0 s; legend row 1 ~2.3 s; red arc + row 2 ~2.6–3.3 s; static from ~1.6 s at low motion, fully held after ~3.5 s (hold 1.57–10.0 measured is near-still)",
+    "principles": "overlap between arc sweep and legend entry",
+    "relationships": "each arc enters with its legend row; colour links row to arc"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "fast 3 s build, then a 6 s read hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "progress-ring", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "ring track appears"},
+      {"t": 1.2, "role": "explanation", "what": "first segment and title"},
+      {"t": 3.0, "role": "explanation", "what": "second segment and legend row"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer ellipses with Trim Paths for each segment; text layers with position/blur keyframes",
+    "remotion_approach": "SVG circle with strokeDasharray/strokeDashoffset driven by interpolate; legend rows translateX + opacity with stagger",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Ring segments enter paired with their legend rows",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.9, "t_end": 3.3,
+      "what": "Each arc of a ring chart sweeps in at the same moment its matching legend row slides in, so colour and number arrive together.",
+      "why_it_works": "Pairing the arc with its label in time removes the hunt between legend and chart.",
+      "sequence": ["empty track scales in", "segment A sweeps, row A slides in", "segment B sweeps from the opposite end, row B slides in", "hold"],
+      "timing_easing": "~0.7 s per segment, ease-out, ~0.4 s offset (est.)",
+      "requirements": "2–4 segments with distinct colours",
+      "suitable_for": "share splits, survey results, budget breakdowns",
+      "unsuitable_for": "many small segments",
+      "variations": "percentages count up with the sweep; centre label swaps per segment",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional and tidy timing; legend text is unreadably small, values don't match arc lengths (38% + 69%), heavy red gradient feels dated",
+  "notable": false
+}

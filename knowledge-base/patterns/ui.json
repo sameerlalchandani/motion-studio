@@ -1,0 +1,3675 @@
+[
+  {
+    "id": "UI-REDRAWN-INTERFACE",
+    "name": "Real interface redrawn cleanly as a vector panel (settings page, search, spec sheet, app screen)",
+    "family": "UI",
+    "aliases": [
+      "UI-CAMERA-VIEWFINDER"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 34,
+      "uses": 128
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "8.9–11.0, 33.9–35.0, 63.1–65.7, 75.2–79.0, 89.5–98.4",
+        "note": "Real interface redrawn cleanly (Google search, Settings)"
+      },
+      {
+        "video": "017",
+        "time_range": "22.70–24.63",
+        "note": "Camera app with dashed self silhouette [UI-CAMERA-VIEWFINDER]"
+      },
+      {
+        "video": "002",
+        "time_range": "3.53–5.97",
+        "note": "usage log, shot 2"
+      },
+      {
+        "video": "003",
+        "time_range": "12.55–16.20",
+        "note": "usage log, shot 3"
+      },
+      {
+        "video": "005",
+        "time_range": "26.95–28.00",
+        "note": "usage log, shot 9"
+      },
+      {
+        "video": "006",
+        "time_range": "70.10–72.60",
+        "note": "usage log, shot 17"
+      },
+      {
+        "video": "007",
+        "time_range": "18.07–19.97",
+        "note": "usage log, shot 12"
+      },
+      {
+        "video": "008",
+        "time_range": "0.00–4.43",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "009",
+        "time_range": "0.00–3.62",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "010",
+        "time_range": "0.00–3.20",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "011",
+        "time_range": "0.00–8.30",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "012",
+        "time_range": "50.90–52.20",
+        "note": "usage log, shot 16"
+      }
+    ],
+    "description": "A real UI the story depends on (OS settings page, Google result, spec sheet, BIOS, phone app, camera app) is rebuilt as a crisp vector component with the real values kept, darkened/tinted to sit on the reel's ground, and usually footnoted ('redrawn'). The panel itself barely animates: motion comes from wrapper moves (enter, zoom to the row, focus-dim, extract the value) and from state swaps keyed to words. It is the house substitute for screen recordings: legible at phone size, on-palette and editable per frame. The camera-app variant (video mode, dashed head-and-shoulders silhouette, REC badge) shows 'being on camera' without a person.",
+    "when_to_use": "Any time the narration references something that lives in a real interface (a setting, a spec value, a search result, an app screen) and the viewer should trust it is real. Default to this over screenshots or screen recordings.",
+    "animation_sequence": [
+      "panel enters (blur-dissolve 2-6 f, or fly-in / phone rises 6 f ease-out)",
+      "wrapper zooms or pans to the relevant row; other rows dim",
+      "on the spoken value: row highlights, value is extracted or changes state",
+      "optional source footnote ('redrawn', 'colour added') fades in",
+      "panel exits or docks as the next scene arrives"
+    ],
+    "duration_s": "1.0–10.0 per appearance (3.0 typical); state swaps instant",
+    "easing": "n/a for the panel; wrappers ease-out (enter) and ease-in-out (zoom/pan)",
+    "visual_requirements": "Dark-mode rebuild in HTML/SVG with system-like fonts (SF/Segoe/Inter), real values, real labels. Tint to the reel palette (e.g. spec cards light cyan #BFE9F5 est. on black in 001). Phone mocks use full 1080x1920 when the app IS the stage (007-010, 020, 027). Camera variant: phone mock, viewfinder corners, dashed SVG silhouette, REC pill ~#E5383B.",
+    "reproduction": "Build each UI as a static React component whose values are props (<SettingsAbout cpu ram/>, <GoogleResult/>). Never animate inside it except state props; animate the wrapper: enter = blur interpolate(f,[0,4],[12,0]) + opacity, zoom = scale/translate with Easing.inOut(Easing.cubic) over 12-20 f, focus-dim = sibling opacity 1->0.35. Keep a footnote slot at the panel bottom (~22 px grey). Camera variant: SVG ellipse+shoulder arc with strokeDasharray '10 8', corners as 4 L-paths, REC pill pops (spring damping 14) on the spoken word.",
+    "parameters": {
+      "ui": "component",
+      "values": "object (real data)",
+      "focusRow": "string|null",
+      "enter": "blurDissolve|flyIn|rise",
+      "footnote": "string|null",
+      "tint": "token"
+    },
+    "measurements": {
+      "summary": {
+        "uses_logged": "126 shots across 34 reels (most-used UI pattern)",
+        "camera_viewfinder": "phone rises f681-687, corners f689, REC f691 (017, measured)"
+      },
+      "per_reel": {
+        "video_017 · UI-CAMERA-VIEWFINDER": {
+          "colors": [
+            "REC #E5383B (est.)"
+          ],
+          "position": "phone centred, top ~0.24 H"
+        }
+      }
+    },
+    "variants": [
+      "Settings / spec page with row focus (001, 042)",
+      "Search result + source card (001)",
+      "Full-screen phone app as the stage (007-010, 020, 027)",
+      "Camera app with dashed self silhouette + REC (017, 018) — was UI-CAMERA-VIEWFINDER",
+      "Light card on dark ground for web pages (016, 031)"
+    ],
+    "basis": "mixed",
+    "notes": "Many other UI patterns (typing, cursor walkthrough, strike-out, karaoke mirror) are moves performed ON a redrawn interface; this pattern is the base layer."
+  },
+  {
+    "id": "UI-PROMPT-TYPING",
+    "name": "Prompt typed into a composer/field, character by character, in sync with the voice",
+    "family": "UI",
+    "aliases": [
+      "UI-COMPOSER-VO-MIRROR",
+      "UI-NOTEBOOK-CELL-TYPE",
+      "UI-SEARCH-TYPE-RESULT"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 22,
+      "uses": 39
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "005",
+        "time_range": "28.13–30.0",
+        "note": "Prompt typing (CLI variant with paste chip)"
+      },
+      {
+        "video": "007",
+        "time_range": "0.00–3.98",
+        "note": "Prompt typed into a chat composer with slash-command autocomplete"
+      },
+      {
+        "video": "008",
+        "time_range": "0.00–4.43",
+        "note": "Redrawn app with the prompt typed live on an on-screen keyboard"
+      },
+      {
+        "video": "009",
+        "time_range": "0.00–3.62",
+        "note": "Chat composer types the prompt in sync with the voiceover"
+      },
+      {
+        "video": "017",
+        "time_range": "0.00–10.90, 24.63–26.33",
+        "note": "Persistent prompt composer that types the narration [UI-COMPOSER-VO-MIRROR]"
+      },
+      {
+        "video": "029",
+        "time_range": "72.8–75.3",
+        "note": "Jupyter cell typed with hesitation [UI-NOTEBOOK-CELL-TYPE]"
+      },
+      {
+        "video": "028",
+        "time_range": "24.40–24.83",
+        "note": "Search bar types the next subject's handle [UI-SEARCH-TYPE-RESULT]"
+      },
+      {
+        "video": "010",
+        "time_range": "0.00–3.20",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "011",
+        "time_range": "0.00–8.30",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "013",
+        "time_range": "16.00–19.17",
+        "note": "usage log, shot 7"
+      },
+      {
+        "video": "015",
+        "time_range": "19.27–20.97",
+        "note": "usage log, shot 13"
+      },
+      {
+        "video": "018",
+        "time_range": "5.40–7.03",
+        "note": "usage log, shot 4 [UI-COMPOSER-VO-MIRROR]"
+      }
+    ],
+    "description": "A redrawn input (chat composer, CLI prompt, Jupyter cell, search bar) receives text one character at a time while the narrator says the same words. The send button wakes (turns brand orange) on the first character; typing '/' opens a one-row slash-command suggestion and the command token turns orange. The input is the hook: the reel shows what you type, not the output. Variants: the composer can float persistently over changing scenes (it survives bloom/iris/montage transitions at a fixed position and resets between questions); a human hesitation hold can be added after a dot; a search bar can type a handle then reveal and tap a result row as a chapter transition; a CLI variant shows a collapsed '[Pasted text #1 +4 lines]' chip before typing.",
+    "when_to_use": "Whenever the reel's story is 'you type this' (tool promos, prompt demos), when the VO asks a question the product answers, or as a chapter transition that searches for the next subject.",
+    "animation_sequence": [
+      "f0: input idle with placeholder, send button grey",
+      "f1: first char; send button turns orange (#D36856–#D97757)",
+      "'/' typed: suggestion row mounts on the next frame (icon + command + grey description); matched prefix in orange",
+      "chars advance from the word timestamps (~0.7 char/f VO-locked) or at a fixed 1 char/f in music-only cuts",
+      "optional hold: 14 f pause with blinking caret after a '.' (human beat)",
+      "complete: hand off to UI-CHAT-SEND-FLIGHT, a result row blur-in (search), or output line (notebook)"
+    ],
+    "duration_s": "0.43–4.43 (typical 2–4)",
+    "easing": "linear typing (slight jitter allowed); ~20–24 chars/s VO-locked, 1 char/f in music templates; CLI 24 chars/s; caret blinks only when idle",
+    "visual_requirements": "Redrawn composer (Claude-style: card #252520, 1 px stroke #33332E, radius ~24, text #F4F6F1 ~44 px, square send 78x78 r12) or terminal input (mono ~32 px, block cursor, bg #06050A) or notebook cell (mono ~20 px, purple keywords). Optional iOS keyboard (see UI-KEY-PREVIEW-POPUP). App bg #1B1B16, accent #D97757/#D77351.",
+    "reproduction": "typed = text.slice(0, charsAt(frame)). VO-locked: build charsAt by linear interpolation of char index between word start times from the transcript; music-only: charsAt = frame - start (1 char/f) or Math.floor((frame-start)/1.5). Hesitation: piecewise table with a flat 14 f segment. Slash palette: mount when typed.startsWith('/'); split label into matched (orange) / unmatched spans. Send button colour = typed.length>0 ? accent : '#494743'. Persistent composer: render it in an overlay layer above the scene <Series> so scene transitions run underneath; reset typed to '' between questions. Search variant: result row opacity+blur(6->0) over 2 f when typing finishes, highlight fill at +4 f.",
+    "parameters": {
+      "text": "string",
+      "timing": "voLocked|fixedRate",
+      "charsPerFrame": 1,
+      "holdAfter": "{index, frames}|null",
+      "slashCommand": "string|null",
+      "accent": "#D97757",
+      "persistent": false,
+      "surface": "chatComposer|cli|notebook|searchBar"
+    },
+    "measurements": {
+      "summary": {
+        "vo_locked_rate": "~0.7 char/f @30 (017); 1 char per 2-4 f (009); ~20 chars/s (008)",
+        "fixed_rate": "1 char/f (020, 027, 028 search)",
+        "cli_rate": "24 chars/s (005)",
+        "hesitation_hold": "14 f after '.' (029)",
+        "composer_card": "798x182 px at x 140-938, y 868-1050 (017)"
+      },
+      "per_reel": {
+        "video_005 · UI-PROMPT-TYPING": {
+          "size_px": "mono ~32 px, line pitch ~42 px (est.)",
+          "colors": [
+            "#DCDBE0 text",
+            "#06050A bg"
+          ],
+          "position": "input line ~0.27 H"
+        },
+        "video_007 · UI-PROMPT-TYPING": {
+          "size_px": "phone UI = full 1080x1920",
+          "colors": [
+            "orange send button ~#D97757 (est.)"
+          ],
+          "position": "composer ~0.53-0.62 H before send"
+        },
+        "video_008 · UI-PROMPT-TYPING": {
+          "bg": "#1B1B16 (measured)",
+          "accent": "#D77351 (measured on the end-card asterisk)",
+          "caption_centre": "0.188 H (measured)"
+        },
+        "video_009 · UI-PROMPT-TYPING": {
+          "colors": [
+            "#1B1B16 bg",
+            "#D97757-ish orange",
+            "#A0A09D grey"
+          ],
+          "position": "composer ~0.47-0.52 H, keyboard bottom ~0.55-0.98 H"
+        },
+        "video_017 · UI-COMPOSER-VO-MIRROR": {
+          "size_px": "card x 140-938 (798 w, 74% W), y 868-1050 (182 h), radius ~24; prompt text ~44 px, cap ~34 px; send 78x78 radius ~12",
+          "colors": [
+            "card #252520",
+            "stroke ~#33332E 1 px",
+            "text #F4F6F1",
+            "send active #D36856",
+            "send idle #494743",
+            "caret orange"
+          ],
+          "position": "centre x 0.50 W, y 0.50 H"
+        },
+        "video_029 · UI-NOTEBOOK-CELL-TYPE": {
+          "size_px": "code ~20 px mono (est.)",
+          "colors": [
+            "purple keywords",
+            "white code"
+          ],
+          "position": "input ~0.58 H"
+        },
+        "video_028 · UI-SEARCH-TYPE-RESULT": {
+          "position": "0.30 H"
+        }
+      }
+    },
+    "variants": [
+      "Chat composer with iOS keyboard + slash autocomplete (007, 008, 009, 020, 027)",
+      "CLI input with paste chip + block cursor (005, 011, 019)",
+      "Persistent composer mirroring VO over changing scenes (017, 018, 030, 039) — was UI-COMPOSER-VO-MIRROR",
+      "Notebook cell with hesitation hold (029) — was UI-NOTEBOOK-CELL-TYPE",
+      "Search bar types a handle, result row blurs in and is tapped, used as chapter transition (028) — was UI-SEARCH-TYPE-RESULT"
+    ],
+    "basis": "mixed",
+    "notes": "Pair with UI-KEY-PREVIEW-POPUP on mobile, UI-CHAT-SEND-FLIGHT on send, and UI-PROMPT-RESULT-LOOP when the whole reel is repeated prompt cycles."
+  },
+  {
+    "id": "UI-FOLLOW-ENDCARD",
+    "name": "Social end card: profile pill/header blurs in and the action button flips state on the spoken CTA",
+    "family": "UI",
+    "aliases": [
+      "UI-REEL-CHROME-WRAP",
+      "UI-BOOKMARK-SAVE-TOGGLE",
+      "UI-PROFILE-HEADER-ENDCARD"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 17,
+      "uses": 17
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "006",
+        "time_range": "144.4–146.07",
+        "note": "Profile pill with Follow to Following state change"
+      },
+      {
+        "video": "035",
+        "time_range": "84.57–85.13",
+        "note": "Hero diagram becomes a reel post [UI-REEL-CHROME-WRAP]"
+      },
+      {
+        "video": "029",
+        "time_range": "77.27–77.57",
+        "note": "Bookmark icon fills on 'Save' [UI-BOOKMARK-SAVE-TOGGLE]"
+      },
+      {
+        "video": "030",
+        "time_range": "34.23–36.4",
+        "note": "Profile header end card with top reels [UI-PROFILE-HEADER-ENDCARD]"
+      },
+      {
+        "video": "012",
+        "time_range": "61.50–62.74",
+        "note": "usage log, shot 21"
+      },
+      {
+        "video": "014",
+        "time_range": "69.50–73.58",
+        "note": "usage log, shot 15"
+      },
+      {
+        "video": "016",
+        "time_range": "59.80–65.34",
+        "note": "usage log, shot 16"
+      },
+      {
+        "video": "019",
+        "time_range": "121.20–125.94",
+        "note": "usage log, shot 25"
+      },
+      {
+        "video": "021",
+        "time_range": "117.10–120.35",
+        "note": "usage log, shot 27"
+      },
+      {
+        "video": "026",
+        "time_range": "144.47–148.67",
+        "note": "usage log, shot 23"
+      },
+      {
+        "video": "031",
+        "time_range": "32.33–34.04",
+        "note": "usage log, shot 15"
+      },
+      {
+        "video": "037",
+        "time_range": "79.40–84.75",
+        "note": "usage log, shot 19"
+      }
+    ],
+    "description": "End-of-reel CTA built from redrawn social UI. Base: the last scene shrinks into a vignette, a profile pill (avatar, handle, white Follow button) blurs in, and ~0.2 s later the button cross-fades to grey 'Following' as the caption says 'Follow'. Variants: Instagram reel chrome (avatar + handle + Follow, heart/comment/send) fades over the final diagram so it reads as this reel, then a cursor/finger taps Follow; a full profile header (avatar, verified handle, posts/followers/following, bio, link) with the top three reels and view pills; a bookmark glyph inside the diagram flips outline -> solid on 'Save'.",
+    "when_to_use": "The last 2-4 s of nearly every reel; whenever the VO says follow / save / check my profile.",
+    "animation_sequence": [
+      "previous scene shrinks/vignettes or stays as background",
+      "pill/header/chrome blurs in (blur 8->0 + opacity, 4-5 f)",
+      "+~0.2-0.4 s on the CTA word: button cross-fades Follow -> Following (4 f) / icon fills (2 f)",
+      "optional: top-reels row with view pills appears on 'profile'",
+      "hold to end or hand to UI-SHARE-SHEET-SEND"
+    ],
+    "duration_s": "0.15–0.56 in; state flip 0.07–0.13",
+    "easing": "blur-in ease-out; state cross-fade linear; icon fill step",
+    "visual_requirements": "Avatar circle, handle, Follow button white -> grey 'Following'; Instagram chrome icons; profile stats real; bookmark SVG ~24 px white.",
+    "reproduction": "<ProfilePill state={frame>=flip?'following':'follow'}/>: wrapper filter blur(interpolate(f,[0,4],[8,0])px) + opacity; button bg/label cross-fade over 4 f. Chrome wrap: overlay opacity 0->1 over 5 f. Bookmark: two SVG states, fill at word timestamp + ~5 f.",
+    "parameters": {
+      "variant": "pill|chrome|profileHeader|bookmark",
+      "handle": "string",
+      "flipFrame": "number",
+      "topReels": "[{thumb, views}]|null"
+    },
+    "measurements": {
+      "summary": {
+        "pill": "blur-in f8672, flip f8684-8688 (006)",
+        "chrome": "fade f2537-2542, Follow->Following f2551-2554 (035)",
+        "bookmark": "outline f2318-2325, fill f2326-2327 (029)",
+        "profile_header": "blur-in f1027-1031 (030)"
+      },
+      "per_reel": {
+        "video_035 · UI-REEL-CHROME-WRAP": {
+          "position": "handle row ~0.34 H left, icons right ~0.3-0.35 H"
+        },
+        "video_029 · UI-BOOKMARK-SAVE-TOGGLE": {
+          "size_px": "~24 px (est.)",
+          "colors": [
+            "#FFFFFF"
+          ],
+          "position": "right of legend pill ~0.31 H, 0.87 W"
+        }
+      }
+    },
+    "variants": [
+      "Profile pill + Follow flip (006 and 14 more reels)",
+      "Reel chrome wraps the hero diagram (035, 041) — was UI-REEL-CHROME-WRAP",
+      "Profile header with top reels (030, 037, 039, 044) — was UI-PROFILE-HEADER-ENDCARD",
+      "Bookmark fills on 'Save' inside the diagram (029) — was UI-BOOKMARK-SAVE-TOGGLE"
+    ],
+    "basis": "mixed",
+    "notes": "Usually chained with UI-TAP-DEMO and UI-SHARE-SHEET-SEND."
+  },
+  {
+    "id": "UI-SHARE-SHEET-SEND",
+    "name": "Share-sheet CTA: sheet slides up, contact picked, sent (optionally whips to the recipient)",
+    "family": "UI",
+    "aliases": [
+      "UI-SHARE-RECIPIENT-PAYOFF"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 16,
+      "uses": 16
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "014",
+        "time_range": "70.53–73.58",
+        "note": "Share sheet CTA after Follow"
+      },
+      {
+        "video": "038",
+        "time_range": "82.07–85.77",
+        "note": "Share CTA whips to the recipient doing the behaviour [UI-SHARE-RECIPIENT-PAYOFF]"
+      },
+      {
+        "video": "019",
+        "time_range": "121.20–125.94",
+        "note": "usage log, shot 25"
+      },
+      {
+        "video": "021",
+        "time_range": "117.10–120.35",
+        "note": "usage log, shot 27"
+      },
+      {
+        "video": "024",
+        "time_range": "117.70–119.60",
+        "note": "usage log, shot 30"
+      },
+      {
+        "video": "026",
+        "time_range": "144.47–148.67",
+        "note": "usage log, shot 23"
+      },
+      {
+        "video": "031",
+        "time_range": "30.87–32.33",
+        "note": "usage log, shot 14"
+      },
+      {
+        "video": "034",
+        "time_range": "98.17–101.68",
+        "note": "usage log, shot 31"
+      },
+      {
+        "video": "035",
+        "time_range": "84.53–88.53",
+        "note": "usage log, shot 25"
+      },
+      {
+        "video": "036",
+        "time_range": "93.70–96.92",
+        "note": "usage log, shot 25"
+      },
+      {
+        "video": "037",
+        "time_range": "79.40–84.75",
+        "note": "usage log, shot 19"
+      },
+      {
+        "video": "040",
+        "time_range": "84.27–88.67",
+        "note": "usage log, shot 21"
+      }
+    ],
+    "description": "After the Follow tap, the redrawn app's share sheet slides up over a dimmed screen with contact avatars, a contact is tapped and a DM keyboard/Sent bubble follows, all on the same (often tilted 3D) phone driven by the rendered fingertip, synced to 'send this to someone'. Payoff variant: tapping the contact whip-pans sideways to the friend's phone (their avatar chip pinned at left) where the behaviour the reel is about plays out, so the CTA ends by showing who the reel is for.",
+    "when_to_use": "Share CTA after Follow; the 'send this to someone who...' line.",
+    "animation_sequence": [
+      "screen dims (backdrop 0 -> 0.5)",
+      "sheet translateY 100% -> 0 (~6 f spring)",
+      "finger hovers contacts, taps one",
+      "DM keyboard or 'Sent' state",
+      "payoff variant: horizontal whip with heavy blur (~7 f) to a second phone"
+    ],
+    "duration_s": "0.2 sheet; chain 2–4 s",
+    "easing": "sheet ease-out (spring damping 200); whip ease-in-out",
+    "visual_requirements": "Redrawn share sheet with real-looking avatar row (occupies bottom ~45% of the phone screen), DM compose, second phone for payoff.",
+    "reproduction": "sheet translateY = interpolate(spring({damping:200}),[0,1],[100,0])%; backdrop opacity 0->0.5. Whip: translateX across two adjacent phones over 7 f Easing.inOut(Easing.cubic) with horizontal blur ∝ velocity (see UI-SCROLL-BLUR).",
+    "parameters": {
+      "contacts": "[{avatar, name}]",
+      "pickIndex": 0,
+      "payoff": "none|recipientWhip"
+    },
+    "measurements": {
+      "summary": {
+        "sheet": "dim f2116, sheet up f2122 (014)",
+        "whip": "f2493-2500 (038)"
+      },
+      "per_reel": {
+        "video_014 · UI-SHARE-SHEET-SEND": {
+          "position": "sheet occupies bottom ~45% of the phone screen"
+        },
+        "video_038 · UI-SHARE-RECIPIENT-PAYOFF": {
+          "position": "avatar chip x 0.03-0.1 W, y ~0.32 H"
+        }
+      }
+    },
+    "variants": [
+      "Standard share sheet (014 and 15 more reels)",
+      "Whip to the recipient doing the behaviour (038) — was UI-SHARE-RECIPIENT-PAYOFF"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-PAPER-HIGHLIGHT",
+    "name": "Primary source document shown and highlighted",
+    "family": "UI",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 11,
+      "uses": 20
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "002",
+        "time_range": "60.13–61.23",
+        "note": "Primary source document shown and colour-highlighted"
+      },
+      {
+        "video": "006",
+        "time_range": "121.7–122.3",
+        "note": "Source paper slides up and gets a highlighter swipe"
+      },
+      {
+        "video": "014",
+        "time_range": "41.40–48.50",
+        "note": "usage log, shot 10"
+      },
+      {
+        "video": "016",
+        "time_range": "41.70–46.65",
+        "note": "usage log, shot 12"
+      },
+      {
+        "video": "024",
+        "time_range": "52.20–57.90",
+        "note": "usage log, shot 16"
+      },
+      {
+        "video": "028",
+        "time_range": "8.55–12.37",
+        "note": "usage log, shot 4"
+      },
+      {
+        "video": "030",
+        "time_range": "6.30–10.10",
+        "note": "usage log, shot 2"
+      },
+      {
+        "video": "036",
+        "time_range": "48.10–52.30",
+        "note": "usage log, shot 13"
+      },
+      {
+        "video": "038",
+        "time_range": "50.30–51.63",
+        "note": "usage log, shot 14"
+      },
+      {
+        "video": "043",
+        "time_range": "7.10–10.03",
+        "note": "usage log, shot 3"
+      },
+      {
+        "video": "044",
+        "time_range": "28.90–35.30",
+        "note": "usage log, shot 7"
+      }
+    ],
+    "description": "The real (or faithfully redrawn) source (paper, patent figure, filing, article) slides up as a white page card, scrolls to the relevant part, and the key text/regions are highlighted: a highlighter rect swipes the author's name, or figure regions fill in a stagger with the scene's legend colour. A footnote says 'redrawn' or 'colour added'. Credibility beat.",
+    "when_to_use": "Any claim backed by a primary source: names, dates, patent figures, quotes from filings.",
+    "animation_sequence": [
+      "page slides up from the bottom, full width (~18 f ease-out)",
+      "scroll to the figure/line (ease-out)",
+      "highlight: linear wipe 6-10 f, or staggered fills ~2 f apart",
+      "footnote fades in"
+    ],
+    "duration_s": "0.6–0.8",
+    "easing": "ease-out slide/scroll; linear wipe; ~2-frame fill stagger",
+    "visual_requirements": "High-res scan or redraw on white; highlighter magenta (006) or legend colour; fills with mix-blend multiply.",
+    "reproduction": "<Img> in overflow-hidden card, translateY spring({damping:200}); highlight = absolute rect scaleX 0->1, transformOrigin left, mix-blend-mode multiply; fills staggered 2 f.",
+    "parameters": {
+      "source": "image",
+      "scrollTo": "px",
+      "highlights": "[{rect, colour, frame}]",
+      "footnote": "string"
+    },
+    "measurements": {
+      "summary": {
+        "002": "scroll f1806-1812, fills f1821-1830",
+        "006": "enter f7302, settled f7320, wipe f7328-7338"
+      }
+    },
+    "variants": [
+      "Highlighter swipe on a name (006)",
+      "Staggered region fills on a patent figure (002)"
+    ],
+    "basis": "measured",
+    "notes": "11 reels, 20 shots."
+  },
+  {
+    "id": "UI-TAP-DEMO",
+    "name": "Rendered fingertip prop taps the UI (typing, Follow, share, send)",
+    "family": "UI",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 10,
+      "uses": 22
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "002",
+        "time_range": "throughout (0.37, 3.8, 6.1, 16.6, 28.3, 38.2, 62.7, 74.8); CTA 74.33–78.53",
+        "note": "Rendered finger/thumb prop taps UI (typing and CTA)"
+      },
+      {
+        "video": "003",
+        "time_range": "79.85–84.5",
+        "note": "Fingertip demonstrates CTA taps"
+      },
+      {
+        "video": "014",
+        "time_range": "69.50–73.58",
+        "note": "usage log, shot 15"
+      },
+      {
+        "video": "019",
+        "time_range": "121.20–125.94",
+        "note": "usage log, shot 25"
+      },
+      {
+        "video": "026",
+        "time_range": "144.47–148.67",
+        "note": "usage log, shot 23"
+      },
+      {
+        "video": "034",
+        "time_range": "98.17–101.68",
+        "note": "usage log, shot 31"
+      },
+      {
+        "video": "036",
+        "time_range": "74.20–80.90",
+        "note": "usage log, shot 21"
+      },
+      {
+        "video": "038",
+        "time_range": "10.73–14.63",
+        "note": "usage log, shot 3"
+      },
+      {
+        "video": "039",
+        "time_range": "58.20–59.40",
+        "note": "usage log, shot 19"
+      },
+      {
+        "video": "041",
+        "time_range": "78.47–82.93",
+        "note": "usage log, shot 17"
+      }
+    ],
+    "description": "A clean 3D-rendered thumb pad or index fingertip (no hand, no arm: a prop, not a character) enters diagonally from a bottom corner with motion blur, presses (slight scale-down + contact shadow), leaves a ring at the contact point, and lifts away with blur. Each tap flips a UI state on the same frame (Follow -> Following, sheet up, Send -> Sent). Drives most end-of-reel CTAs.",
+    "when_to_use": "Any spoken action on a phone UI: the CTA sequence (follow, share, send), demonstrating a gesture, pressing a key.",
+    "animation_sequence": [
+      "approach 2-3 f from a bottom corner with blur (ease-in)",
+      "press 1-2 f: scale 1 -> 0.96, contact shadow, glow/crosshair ring",
+      "state swap on the press frame",
+      "lift 2-3 f with blur (ease-out)",
+      "travel to the next target with ease-in-out"
+    ],
+    "duration_s": "0.2 per tap; CTA chains 3–5 s",
+    "easing": "ease-in on approach, ease-out on lift; between targets ease-in-out",
+    "visual_requirements": "Transparent PNG renders of a thumb pad and an index finger at 2 angles, soft drop shadow; often on a tilted 3D phone.",
+    "reproduction": "<Img> with keyframed translate/rotate between target points; scale 1->0.96 on press; CSS blur(px) proportional to velocity (|dx/df|*0.15, cap 12). Ring = UI-TOUCH-RING at the contact point. Fire state props at pressFrame.",
+    "parameters": {
+      "targets": "[{x, y, frame, onPress}]",
+      "finger": "thumb|index",
+      "approachFrom": "bottomLeft|bottomRight"
+    },
+    "measurements": {
+      "summary": {
+        "approach": "f115-117 with blur (002)",
+        "follow_flip": "finger f4790, Following at f4800 (003)"
+      }
+    },
+    "variants": [
+      "Typing on a keyboard (002)",
+      "CTA chain Follow -> share -> contact -> Send (002, 003, 014, 019, 026, 036, 038, 041)",
+      "Controller presses (034)"
+    ],
+    "basis": "mixed",
+    "notes": "Never extend into a visible hand/arm or character."
+  },
+  {
+    "id": "UI-STAT-PILL-COUNTUP",
+    "name": "Stat widget counts up to the spoken number (views pill, stopwatch, balance ticker)",
+    "family": "UI",
+    "aliases": [
+      "UI-STOPWATCH-COUNT",
+      "UI-BALANCE-DRAIN-TICKER"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 9,
+      "uses": 20
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "015",
+        "time_range": "0.43–2.17; 18.23–19.0",
+        "note": "Stat pill (icon + number) drum-rolls to its target and lands with a flash"
+      },
+      {
+        "video": "027",
+        "time_range": "2.97–3.60",
+        "note": "Views pill count-up"
+      },
+      {
+        "video": "004",
+        "time_range": "13.40–17.10",
+        "note": "Stopwatch widget with eased count and gag swap [UI-STOPWATCH-COUNT]"
+      },
+      {
+        "video": "025",
+        "time_range": "19.0–22.0",
+        "note": "Outflow HUD with scrambling balance and per-chain rows [UI-BALANCE-DRAIN-TICKER]"
+      },
+      {
+        "video": "020",
+        "time_range": "0.00–4.33",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "024",
+        "time_range": "50.37–52.20",
+        "note": "usage log, shot 15"
+      },
+      {
+        "video": "028",
+        "time_range": "18.50–24.30",
+        "note": "usage log, shot 6"
+      },
+      {
+        "video": "039",
+        "time_range": "0.00–1.20",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "044",
+        "time_range": "14.43–28.90",
+        "note": "usage log, shot 6 [UI-STOPWATCH-COUNT]"
+      }
+    ],
+    "description": "A compact dark widget with an icon and large tabular digits counts from 0 (or ~27% of target) to the spoken number and lands on it, sometimes with a flash. Chrome is a parameter: views/comments pill with a play or bubble icon (9M version has a gold stroke, warm bloom and sparkles on landing); stopwatch widget with a red progress ring that sweeps from the same progress value (and can flip 25:00 -> 00:25 for a punchline); balance HUD whose low digits scramble with blur while climbing and resolve left to right, with per-chain outflow rows, docking to a corner after.",
+    "when_to_use": "Any spoken number that matters in a UI context: views, comments, time, money moved.",
+    "animation_sequence": [
+      "widget pops/blurs in showing 0 or a partial value",
+      "on the spoken number: count runs 14-50 f",
+      "digits whose value changed this frame get vertical blur",
+      "land: flash/bloom or sub-label swap",
+      "hold, optional dock or gag swap"
+    ],
+    "duration_s": "0.4–1.0",
+    "easing": "expo-out (015, 020) / easeOutQuart 20 f (027, measured exact) / easeInOutCubic 50 f (004 stopwatch) / linear climb + scramble resolve (025)",
+    "visual_requirements": "Dark rounded pill/widget (#181818), tabular bold digits (#FFFFFF or warm #F8E4A4), grey unit ('views'); stopwatch ring/label #F85868; balance HUD mono with coin icons.",
+    "reproduction": "p = interpolate(f,[s,s+N],[0,1],{easing}); value = from + (to-from)*p; format with Intl.NumberFormat or mm:ss. Per-digit vertical blur when digit changed (2-4 px). Landing flash: glow opacity 1->0 over 10 f + small particle burst (gold variant). Ring: strokeDashoffset = C*(1-p). Scramble: unresolved low digits = random(seed=frame), resolve left->right over the last 6 f.",
+    "parameters": {
+      "from": 0,
+      "to": "number",
+      "frames": 20,
+      "easing": "expoOut|outQuart|inOutCubic|linearScramble",
+      "chrome": "viewsPill|commentPill|stopwatch|balanceHud",
+      "format": "{n} views",
+      "flash": false
+    },
+    "measurements": {
+      "summary": {
+        "views_pill_curve": "f89 0.185 ... f104 0.998 of target over 20 f, easeOutQuart (027)",
+        "stopwatch": "00:00->25:00 in 50 f easeInOutCubic; digits 92 px tall, 322 px wide (004)",
+        "balance": "f627 $6,25x blurred -> f658 $6,360,000,000 (025)",
+        "9M_pill": "586 px wide (54% W) at 0.70 H (015)"
+      },
+      "per_reel": {
+        "video_015 · UI-STAT-PILL-COUNTUP": {
+          "size_px": "9M pill 586 px wide (54% W)",
+          "position": "9M pill centre y 0.70 H; comment pill ~0.31 H",
+          "colors": [
+            "#F8E4A4 digits (median)"
+          ]
+        },
+        "video_027 · UI-STAT-PILL-COUNTUP": {
+          "size_px": "pill ~260x50 px (est.)",
+          "colors": [
+            "#FFFFFF numerals",
+            "grey 'views'"
+          ],
+          "position": "bottom of card, ~0.65 H"
+        },
+        "video_004 · UI-STOPWATCH-COUNT": {
+          "size_px": "digit height 92 px (~128 px font, est.); digits 322 px wide",
+          "colors": [
+            "#181818 widget",
+            "#F85868 ring and label",
+            "#FCFCFC digits"
+          ],
+          "position": "top-left, digits x 259-581, centre y 0.215 H"
+        },
+        "video_025 · UI-BALANCE-DRAIN-TICKER": {
+          "position": "top-left 0.02-0.45 W, 0.26-0.30 H"
+        }
+      }
+    },
+    "variants": [
+      "Views/comment pill (015, 020, 024, 027, 028, 039)",
+      "Stopwatch with ring + punchline flip (004, 025, 039, 044) — was UI-STOPWATCH-COUNT",
+      "Scrambling balance HUD (025) — was UI-BALANCE-DRAIN-TICKER"
+    ],
+    "basis": "measured",
+    "notes": "Overlaps TXT counter patterns (the TXT family's counter-roll is the free-type version). Conflicting curves are kept as variants, not averaged."
+  },
+  {
+    "id": "UI-EMBEDDED-REEL-CARD",
+    "name": "Glowing 9:16 card playing a reel inside the reel",
+    "family": "UI",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 9,
+      "uses": 18
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "004",
+        "time_range": "0–21.0, 21.0–35.7, 40.3–46.0",
+        "note": "Glowing 9:16 card playing a reel inside the reel"
+      },
+      {
+        "video": "013",
+        "time_range": "7.50–11.33",
+        "note": "usage log, shot 4"
+      },
+      {
+        "video": "015",
+        "time_range": "16.90–17.50",
+        "note": "usage log, shot 11"
+      },
+      {
+        "video": "020",
+        "time_range": "0.00–4.33",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "022",
+        "time_range": "19.57–23.68",
+        "note": "usage log, shot 8"
+      },
+      {
+        "video": "024",
+        "time_range": "24.10–27.00",
+        "note": "usage log, shot 10"
+      },
+      {
+        "video": "027",
+        "time_range": "0.00–4.73",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "028",
+        "time_range": "0.00–4.37",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "030",
+        "time_range": "20.20–25.53",
+        "note": "usage log, shot 6"
+      }
+    ],
+    "description": "Other reels (previous, competing or generated ones) appear as playing 9:16 cards with a ~5 px coloured stroke and soft outer glow, colour-coded by meaning (red = bad approach, green = good). Optional pill tag on the bottom edge, tab on the top edge, and a white '▶ 18M views' pill. Inner footage keeps playing through cuts.",
+    "when_to_use": "Showing example outputs, before/after comparisons of videos, proof of results, 'this one got 18M views'.",
+    "animation_sequence": [
+      "f0: card ghost at ~20% opacity",
+      "f6: fully opaque (linear fade)",
+      "+26-30 f: views pill fades in (4 f)",
+      "inner video plays continuously"
+    ],
+    "duration_s": "0.1–0.2 in",
+    "easing": "linear fade",
+    "visual_requirements": "Card fill #080808 (red variant) / #0A2014 (green); stroke #F85865 red or #4EDE9E green; tag fill #310A15 stroke #D46E75; ~450x806 (41.7% W) in 004.",
+    "reproduction": "<div style={{aspectRatio:'9/16', border:`5px solid ${tone}`, boxShadow:`0 0 40px ${tone}80`, borderRadius:24}}><OffthreadVideo startFrom/></div>; tags absolutely positioned straddling the border; views pill = UI-STAT-PILL-COUNTUP.",
+    "parameters": {
+      "src": "video",
+      "tone": "red|green|neutral",
+      "tag": "string|null",
+      "views": "number|null"
+    },
+    "measurements": {
+      "summary": {
+        "size": "450x806 at x 556-1006, y 320-1126 (004)"
+      },
+      "per_reel": {
+        "video_004 · UI-EMBEDDED-REEL-CARD": {
+          "size_px": "450 x 806 at f60 (41.7% W)",
+          "colors": [
+            "#F85865 red stroke",
+            "#310A15 tag fill / #D46E75 tag stroke",
+            "#4EDE9E green stroke"
+          ],
+          "position": "x 556-1006, y 320-1126 (shot 1)"
+        }
+      }
+    },
+    "variants": [
+      "Colour-coded comparison (004, 013)",
+      "Generated result card (015, 020, 022, 027, 028)",
+      "Source/example reel (024, 030)"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-CHAPTER-RAIL-STAT",
+    "name": "Persistent chapter rail with a live stat readout",
+    "family": "UI",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 3,
+      "uses": 23
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "019",
+        "time_range": "3.07–125.94",
+        "note": "Persistent chapter rail with running stat"
+      },
+      {
+        "video": "026",
+        "time_range": "9.0–148.67",
+        "note": "Persistent chapter rail with live stat"
+      },
+      {
+        "video": "044",
+        "time_range": "11.97–14.43",
+        "note": "usage log, shot 5"
+      }
+    ],
+    "description": "A thin horizontal rail under the caption, drawn once and kept across all scenes: brand icon at the left, 5-8 chapter nodes with tiny tracked uppercase mono labels (done = filled dot, active = ring, upcoming = grey ring) and a right-aligned mono stat that swaps or counts per beat ('5 copies', '700 TB into Kafka / day'). On a chapter word a head travels to the next node. Big on-stage numbers can shrink and dock into the stat slot; in recaps it can turn vertical and become the list spine. House grammar of chapter-flip explainers.",
+    "when_to_use": "Any reel with 4+ chapters (system tours, 'how X works' in stages); gives orientation and a running payload number.",
+    "animation_sequence": [
+      "intro: rail draws in from the left (labels may add one per named threat)",
+      "chapter word: head travels ~14 f, node rings",
+      "stat swaps with a blur (or counts) on its spoken number",
+      "special: dots recolour (e.g. red) for a danger chapter; tokens stream along the rail"
+    ],
+    "duration_s": "0.17–0.47 per transition; persistent for the whole reel",
+    "easing": "ease-out (019 est.) / ease-in-out head travel (026 est.)",
+    "visual_requirements": "Rail bbox x 50-1000, y 535-602 (0.28-0.31 H); labels 10-12 px mono tracked grey #686868-#989898 / #737277; accent green (019) or purple #6848F8 (026).",
+    "reproduction": "One <ChapterRail chapters activeIndex stat tone/> in a top overlay layer above the scene <Series>; activeIndex/stat from a timeline table keyed to words; head x = interpolate(spring) between node xs over ~14 f; stat swap = blur 6->0 + opacity over 4 f.",
+    "parameters": {
+      "chapters": "[label]",
+      "activeIndex": "from timeline",
+      "stat": "string|number",
+      "tone": "token",
+      "icon": "brand glyph"
+    },
+    "measurements": {
+      "summary": {
+        "position": "y 0.279-0.313 H (019, 026 measured)"
+      },
+      "per_reel": {
+        "video_019 · UI-CHAPTER-RAIL-STAT": {
+          "position": "y 536-602 px (0.28-0.31 H), x 50-1000",
+          "colors": [
+            "green dots",
+            "grey #686868-#989898 labels"
+          ]
+        },
+        "video_026 · UI-CHAPTER-RAIL-STAT": {
+          "size_px": "bbox x 50-998, y 535-601; label row 11 px high",
+          "colors": [
+            "#6848F8 purple (est. Stripe blurple)",
+            "#737277 grey labels"
+          ],
+          "position": "y 0.279-0.313 H"
+        }
+      }
+    },
+    "variants": [
+      "GitHub tour, green (019)",
+      "Stripe tour, purple, docking numbers, vertical recap spine (026)",
+      "044"
+    ],
+    "basis": "mixed",
+    "notes": "23 shots in 3 reels; core because it is the F2 house navigation device."
+  },
+  {
+    "id": "UI-KEY-PREVIEW-POPUP",
+    "name": "iOS key-preview balloon pops above each pressed key",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 7,
+      "uses": 13
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "002",
+        "time_range": "0.53, 3.9–5.7, 65.57, 71.4",
+        "note": "iOS key-preview balloon pops above the pressed key"
+      },
+      {
+        "video": "018",
+        "time_range": "12.40–14.57",
+        "note": "usage log, shot 7"
+      },
+      {
+        "video": "020",
+        "time_range": "0.00–4.33",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "024",
+        "time_range": "119.60–122.88",
+        "note": "usage log, shot 31"
+      },
+      {
+        "video": "027",
+        "time_range": "0.00–4.73",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "031",
+        "time_range": "26.73–30.87",
+        "note": "usage log, shot 13"
+      },
+      {
+        "video": "039",
+        "time_range": "59.40–61.65",
+        "note": "usage log, shot 20"
+      }
+    ],
+    "description": "While text types on a redrawn iOS keyboard, the pressed key's grey balloon with a large glyph rises out of the key with a tiny overshoot and retracts two frames later. A 4-frame micro-move that sells 'someone is really typing' without showing a hand.",
+    "when_to_use": "Every typed character on an on-screen mobile keyboard; also as the subject itself when explaining keyboards (002).",
+    "animation_sequence": [
+      "f1: balloon faint and small at key origin",
+      "f2: full size",
+      "f3: a touch high (overshoot)",
+      "f4: settled",
+      "retract over 2 f when the next key fires"
+    ],
+    "duration_s": "0.1 (4 f in, 2 f out @30)",
+    "easing": "back-out, small overshoot",
+    "visual_requirements": "Balloon matching iOS key shape, grey ~#6B6B6B with white glyph (dark keyboard); keyboard occupies ~0.55-0.98 H on full-phone stages.",
+    "reproduction": "For the key of the current char: spring({frame: frame-pressFrame, fps, config:{damping:12, stiffness:300}}) driving translateY (0 -> -keyH*1.1) and scale (0.6 -> 1) with transformOrigin at the key's bottom centre; unmount 2 f after the next press. Key highlight darkens for the same frames.",
+    "parameters": {
+      "char": "string",
+      "pressFrame": "number",
+      "damping": 12,
+      "stiffness": 300
+    },
+    "measurements": {
+      "summary": {
+        "timing": "f1967 faint -> f1970 settled (002, measured)"
+      }
+    },
+    "variants": [
+      "Typing accessory (007-010, 018, 020, 024, 027, 031, 039)",
+      "Subject of the explainer, enlarged (002)"
+    ],
+    "basis": "measured",
+    "notes": "Kept separate from UI-PROMPT-TYPING because it is a reusable spring micro-move with its own config."
+  },
+  {
+    "id": "UI-COMMENT-CTA-SHEET",
+    "name": "Comment composer CTA with the keyword typed in",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 7,
+      "uses": 7
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "005",
+        "time_range": "72.4–75.23",
+        "note": "Comment composer CTA with typed keyword"
+      },
+      {
+        "video": "013",
+        "time_range": "54.43–56.47",
+        "note": "usage log, shot 20"
+      },
+      {
+        "video": "024",
+        "time_range": "119.60–122.88",
+        "note": "usage log, shot 31"
+      },
+      {
+        "video": "025",
+        "time_range": "133.80–136.97",
+        "note": "usage log, shot 32"
+      },
+      {
+        "video": "028",
+        "time_range": "34.10–37.15",
+        "note": "usage log, shot 10"
+      },
+      {
+        "video": "031",
+        "time_range": "26.73–30.87",
+        "note": "usage log, shot 13"
+      },
+      {
+        "video": "039",
+        "time_range": "59.40–61.65",
+        "note": "usage log, shot 20"
+      }
+    ],
+    "description": "A dark rounded social comment composer ('Comment' title, avatar, outlined input pill, blue Post) blurs in near the top; the CTA keyword types in uppercase right after it is spoken while the caption shows the same keyword in a pill. Posting usually triggers UI-DM-LINK-DELIVERY.",
+    "when_to_use": "'Comment X and I'll send you...' CTAs.",
+    "animation_sequence": [
+      "f0-6: blur 20->0 + fade in",
+      "+~20 f: first letter typed on the spoken keyword; Post turns blue",
+      "every ~3 f: next letter",
+      "hold / Post tapped"
+    ],
+    "duration_s": "0.7 (6 f in + typing ~20 chars/s)",
+    "easing": "ease-out fade; linear typing",
+    "visual_requirements": "Sheet #261D17, 870x144 px at x 100-970, y 250-394 (0.13-0.21 H), radius ~24, typed text ~70 px bold white, Post blue ~#1D9BF0 (est.).",
+    "reproduction": "filter blur(interpolate(f,[0,6],[20,0]))px + opacity; typed = KEYWORD.slice(0, Math.floor((f-typeStart)/3)).",
+    "parameters": {
+      "keyword": "string",
+      "typeStart": "word frame",
+      "framesPerChar": 3
+    },
+    "measurements": {
+      "summary": {
+        "in": "f4345-4351, first letter f4371 (005)"
+      },
+      "per_reel": {
+        "video_005 · UI-COMMENT-CTA-SHEET": {
+          "size_px": "870 x 144 px (x 100-970, y 250-394), radius ~24, typed text ~70 px bold",
+          "colors": [
+            "#261D17 sheet",
+            "#FFFFFF typed text",
+            "Post blue ~#1D9BF0 (est.)"
+          ],
+          "position": "0.13-0.21 H, centred-left"
+        }
+      }
+    },
+    "variants": [
+      "Top-of-frame composer (005, 013, 024, 025, 028, 031, 039)"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-CHAT-THREAD-STACK",
+    "name": "Messenger thread: bubbles pop from the tail and push the stack up",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 6,
+      "uses": 20
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "007",
+        "time_range": "11.57–18.43",
+        "note": "Messenger thread re-enactment with bubble pop and stack push"
+      },
+      {
+        "video": "008",
+        "time_range": "11.80–18.27",
+        "note": "Messaging thread overlay: bubbles pop from the tail and push the stack up"
+      },
+      {
+        "video": "009",
+        "time_range": "11.60–18.37",
+        "note": "Messenger bubbles persist over cutting b-roll"
+      },
+      {
+        "video": "002",
+        "time_range": "17.43–22.90",
+        "note": "usage log, shot 6"
+      },
+      {
+        "video": "010",
+        "time_range": "11.03–11.65",
+        "note": "usage log, shot 8"
+      },
+      {
+        "video": "024",
+        "time_range": "119.60–122.88",
+        "note": "usage log, shot 31"
+      }
+    ],
+    "description": "A dialogue is acted out as WhatsApp-dark message bubbles. Each new bubble scales up from its tail corner (outgoing from bottom-right, incoming from bottom-left) in a fixed bottom slot while older bubbles slide up by its height. The stack is a screen-space overlay that survives hard cuts of the B-roll underneath; at a later cut the thread collapses to only the punchline bubble, which then fades. Tells an anecdote or objection without a character on screen.",
+    "when_to_use": "A remembered conversation, an objection, a client request, any 'they said / I said' beat. Also the DM punchline at the end of share CTAs.",
+    "animation_sequence": [
+      "f0: new bubble at ~0.3-0.6 scale, faint, origin at its tail",
+      "f1-f4: grows to 1.0; earlier bubbles translate up by (new height + gap), ~80/60/32/20 px per frame",
+      "f5: settled (no overshoot in 007/008; slight in 009)",
+      "next beat: repeat; on a later cut keep only the newest bubble; fade it ~1 s later"
+    ],
+    "duration_s": "0.1–0.17 per bubble (4-5 f @30, 6-9 f @60)",
+    "easing": "ease-out, no overshoot (measured 008); slight overshoot variant (009 est.)",
+    "visual_requirements": "Outgoing #005B4A/#005C4A right, incoming #1E2A32/#1F2A32 left, white text ~44-60 px, grey time #9AA0A6 ('9:41'), blue double tick ~#53BDEB; bubble width ~69% W (750 px); outgoing x 230-980, incoming x 22-831; stack 0.30-0.70 H.",
+    "reproduction": "messages = [{side, text, frame}]. Per bubble: s = spring({frame: f-m.frame, fps, config:{damping:200}, durationInFrames:5}); scale = interpolate(s,[0,1],[0.4,1]); transformOrigin = side==='out' ? '100% 100%' : '0% 100%'; opacity in 3 f. Stack: flex-column-reverse anchored at the entry slot, or translateY = -(sum of newer heights+gaps) driven by the same spring. Render in an overlay <Sequence> above the clip <Series>. Overshoot variant: spring({damping:18, stiffness:300}) from 0.6.",
+    "parameters": {
+      "messages": "[{side:'in'|'out', text, frame, time}]",
+      "entrySlotY": "0.65 H",
+      "damping": 200,
+      "collapseAtFrame": "number|null"
+    },
+    "measurements": {
+      "summary": {
+        "bubble_sizes": "1-line 768x158, 2-line 750x254, 3-line 809x350 (007)",
+        "stack_push": "193 px for a 2-line bubble (007)"
+      },
+      "per_reel": {
+        "video_007 · UI-CHAT-THREAD-STACK": {
+          "size_px": "outgoing 2-line 750x254; incoming 3-line 809x350; 1-line 768x158",
+          "colors": [
+            "#005B4A outgoing",
+            "#1E2A32 incoming",
+            "#FFFFFF text"
+          ],
+          "position": "outgoing x 230-980, incoming x 22-831; stack 0.30-0.70 H"
+        },
+        "video_008 · UI-CHAT-THREAD-STACK": {
+          "bubble_w": "750 px = 69% W (measured)",
+          "green": "#005B4A (measured)",
+          "entry_slot": "~0.65 H (est.)"
+        },
+        "video_009 · UI-CHAT-THREAD-STACK": {
+          "size_px": "outgoing ~720 x 250 (2 lines), incoming ~735 x 360 (3 lines)",
+          "colors": [
+            "#005C4A",
+            "#1F2A32",
+            "#FFFFFF",
+            "#9AA0A6 time",
+            "#53BDEB ticks (est.)"
+          ],
+          "position": "stack centre ~0.55-0.65 H"
+        }
+      }
+    },
+    "variants": [
+      "Over cutting B-roll, collapses to punchline (007, 008, 009, 010)",
+      "Explainer anecdote (002, 024)",
+      "DM punchline after share CTA (002, 003)"
+    ],
+    "basis": "measured",
+    "notes": "Usage logged in 6 reels, 20 shots."
+  },
+  {
+    "id": "UI-CHAT-SEND-FLIGHT",
+    "name": "Shared-element flight into a chat UI (send: text flies into a bubble; drop: object shrinks into a chip)",
+    "family": "UI",
+    "aliases": [
+      "UI-FOLDER-DROP-ATTACH"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 6,
+      "uses": 10
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "009",
+        "time_range": "3.617–3.717",
+        "note": "Send: composer text flies into a sent bubble, keyboard drops"
+      },
+      {
+        "video": "015",
+        "time_range": "15.97–16.17",
+        "note": "Folder shrinks into a chat composer as a path chip [UI-FOLDER-DROP-ATTACH]"
+      },
+      {
+        "video": "010",
+        "time_range": "3.20–3.65",
+        "note": "usage log, shot 2"
+      },
+      {
+        "video": "020",
+        "time_range": "0.00–4.33",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "027",
+        "time_range": "0.00–4.73",
+        "note": "usage log, shot 1"
+      },
+      {
+        "video": "039",
+        "time_range": "18.10–21.20",
+        "note": "usage log, shot 7 [UI-FOLDER-DROP-ATTACH]"
+      }
+    ],
+    "description": "An element tweens from its rect into a smaller rect inside a chat interface. On send, the composer text travels up and right, shrinking into a right-aligned sent bubble while the keyboard and palette slide down together and a status line with the brand mark appears ('Animating with /full-visual..'). In the drop variant, a 3D object that has been the story's container (a folder) scales down and drops into the agent's input field, crossfading into a small path chip ('keyframes/'); tool-call lines then read it. Continuity of the object is the point.",
+    "when_to_use": "The moment of handing something to the AI: sending a prompt, attaching a folder/file, dropping the story's container into the tool.",
+    "animation_sequence": [
+      "f0: send tapped (button orange) / object above the composer",
+      "f1: send button greys",
+      "f2-f6: element translates + scales from source rect to target rect; keyboard translateY 0->100%",
+      "f6-f7: status line + placeholder result card appear / object crossfades into the chip"
+    ],
+    "duration_s": "0.1–0.2 (6 f @60 for send; ~6 f @30 for drop)",
+    "easing": "send: ease-out cubic; drop: ease-in (est.)",
+    "visual_requirements": "Same UI redraw as the typing step; bubble right-aligned at ~0.31-0.33 H; chip = rounded mono label with folder glyph.",
+    "reproduction": "FLIP-style: measure fromRect and toRect; p = interpolate(frame,[s,s+6],[0,1],{easing:Easing.out(Easing.cubic)}); translate = lerp(from.xy,to.xy,p), scale = lerp(1,to.w/from.w,p). Keyboard: translateY = p*100%. Drop variant: Easing.in(Easing.cubic) and crossfade art->chip over the last 2 f.",
+    "parameters": {
+      "fromRect": "rect",
+      "toRect": "rect",
+      "frames": 6,
+      "easing": "outCubic|inCubic",
+      "dropKeyboard": true,
+      "statusLine": "string|null"
+    },
+    "measurements": {
+      "summary": {
+        "send": "f217 tap, f219-222 flight, f223-224 status (009 @60)",
+        "drop": "f479 folder over terminal -> f485 chip (015)"
+      },
+      "per_reel": {
+        "video_009 · UI-CHAT-SEND-FLIGHT": {
+          "position": "bubble lands top-right ~0.31-0.33 H"
+        }
+      }
+    },
+    "variants": [
+      "Send flight with keyboard drop (009, 010, 020, 027)",
+      "Object drops into composer as a chip (015, 039) — was UI-FOLDER-DROP-ATTACH"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-AGENT-TODO-ADVANCE",
+    "name": "Task progress list advances done/active/pending in sync with speech",
+    "family": "UI",
+    "aliases": [
+      "UI-PIPELINE-STEPPER"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 6,
+      "uses": 10
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "005",
+        "time_range": "34.53–42.38",
+        "note": "Agent todo list ticking in sync with speech"
+      },
+      {
+        "video": "011",
+        "time_range": "10.23–21.73",
+        "note": "Phase stepper with done / active / pending states [UI-PIPELINE-STEPPER]"
+      },
+      {
+        "video": "019",
+        "time_range": "51.30–58.40",
+        "note": "usage log, shot 14"
+      },
+      {
+        "video": "024",
+        "time_range": "87.90–91.73",
+        "note": "usage log, shot 25"
+      },
+      {
+        "video": "039",
+        "time_range": "21.20–24.30",
+        "note": "usage log, shot 8"
+      },
+      {
+        "video": "043",
+        "time_range": "83.53–86.30",
+        "note": "usage log, shot 23"
+      }
+    ],
+    "description": "An agent-style checklist (vertical todo) or a one-line phase stepper ('SCRIPT ✓ → ANIMATE ✓ → CHECK ● → RENDER') whose item states are derived from the word timestamps: each spoken step ticks the previous item (green check + grey strikethrough / sage with check) and makes the next active (orange-bold with filled square / salmon with dot). A spinner header shows the active step, elapsed seconds and live token count; a render block with a frame counter and progress bar can run under the active step. A status line summarises the phase.",
+    "when_to_use": "Explaining a multi-step process the tool performs ('it finds the facts, writes the script, gives it a voice...').",
+    "animation_sequence": [
+      "list fades in with all pending",
+      "on each step word (±0.1 s): previous -> done, current -> active",
+      "counters (tokens, seconds) run linearly the whole time",
+      "optional new item appends to set up the next line"
+    ],
+    "duration_s": "7.85 (five items) / 11.5 stepper",
+    "easing": "instant state swaps; counters linear",
+    "visual_requirements": "Redrawn Claude Code todo UI: mono ~32 px; active #D96A43, tick #309754, struck #848388, normal #DCDBE0, bar track #0F111F; list at 0.22-0.34 H. Stepper: mono uppercase 14 px cap tracked, done #8CA091, active #DFCEC6 + dot, pending #6C6C6C at 0.25-0.27 H.",
+    "reproduction": "items.map(it => status = frame >= it.doneAt ? 'done' : frame >= it.activeAt ? 'active' : 'pending') with times from word.start - 0..3 f; tokens = base + 4*frame; strikethrough via text-decoration on done.",
+    "parameters": {
+      "items": "[{label, word}]",
+      "layout": "vertical|stepper",
+      "tokensPerFrame": 4,
+      "statusLine": "string|null"
+    },
+    "measurements": {
+      "summary": {
+        "first_tick": "34.667 s (005, measured)",
+        "later_ticks": "±0.17 s (005, est.)"
+      },
+      "per_reel": {
+        "video_005 · UI-AGENT-TODO-ADVANCE": {
+          "size_px": "list text ~32 px mono",
+          "colors": [
+            "#D96A43 active orange / bar fill",
+            "#309754 tick green",
+            "#848388 struck grey",
+            "#DCDBE0 normal text",
+            "#0F111F bar track"
+          ],
+          "position": "0.22-0.34 H of frame"
+        },
+        "video_011 · UI-PIPELINE-STEPPER": {
+          "size_px": "stepper cap 14 px at y 482-495; status line 18 px at y 508-525",
+          "colors": [
+            "#8CA091 done",
+            "#DFCEC6 active",
+            "grey pending"
+          ],
+          "position": "25-27% H, left-aligned at x 61"
+        }
+      }
+    },
+    "variants": [
+      "Vertical todo with strikethrough (005, 011, 019, 024, 039, 043)",
+      "Horizontal phase stepper HUD (011) — was UI-PIPELINE-STEPPER"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-CARD-CAROUSEL-FAN",
+    "name": "Card carousel: cards laid out by slot around a float 'active' index (stepped 3D fan or linear drift)",
+    "family": "UI",
+    "aliases": [
+      "UI-REEL-CAROUSEL-MARQUEE"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 6,
+      "uses": 9
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "015",
+        "time_range": "7.93–15.10",
+        "note": "Card stack fans into a 3D carousel that rotates one slot per keyword"
+      },
+      {
+        "video": "020",
+        "time_range": "13.33–17.17",
+        "note": "Drifting reel-card carousel under a CTA [UI-REEL-CAROUSEL-MARQUEE]"
+      },
+      {
+        "video": "022",
+        "time_range": "19.57–23.68",
+        "note": "usage log, shot 8 [UI-REEL-CAROUSEL-MARQUEE]"
+      },
+      {
+        "video": "023",
+        "time_range": "19.57–23.63",
+        "note": "usage log, shot 9 [UI-REEL-CAROUSEL-MARQUEE]"
+      },
+      {
+        "video": "027",
+        "time_range": "13.50–17.03",
+        "note": "usage log, shot 4 [UI-REEL-CAROUSEL-MARQUEE]"
+      },
+      {
+        "video": "039",
+        "time_range": "0.00–1.20",
+        "note": "usage log, shot 1"
+      }
+    ],
+    "description": "A row of identical cards whose position, rotation, scale and brightness are a function of distance from a moving 'active' index. Stepped mode: a stack fans out into a centre card plus rotated-back neighbours cropped at the frame edges, and on each new keyword the carousel turns one slot with horizontal motion blur so the matching card lands centre. Drift mode: a single row of playing reel cards with views pills drifts slowly right-to-left under a CTA headline, bleeding off both edges, with scale/brightness falling off from the centre (coverflow without rotation).",
+    "when_to_use": "Stepped: a list of rules/options named one by one. Drift: a 'look how many' showcase under a CTA or end headline.",
+    "animation_sequence": [
+      "stepped: fan-out 8 f from a stack",
+      "per keyword: active += 1 over ~6 f, blur peaks mid-swap",
+      "drift: cards pixel-resolve in place (~17 f), then active increases linearly"
+    ],
+    "duration_s": "0.2 per step; drift 3–4 s",
+    "easing": "stepped: ease-in-out / spring({damping:30, stiffness:200}); drift: linear (~0.13 W/s est.)",
+    "visual_requirements": "3+ identical cards; stepped centre card 824x960 (76% W) at y 0.28-0.78 H; drift centre card ~0.16 W at 0.50-0.66 H with views pills.",
+    "reproduction": "For slot s, d = s - active: x = W/2 + d*620 px; rotateY = -d*35deg; translateZ = -|d|*200 (stepped) or 0 (drift); scale = interpolate(|d|,[0,2],[1,0.8]); brightness likewise; blur ∝ |d active/df|. Stepped: active = sum of springs fired at each keyword. Drift: active = (frame-start)*0.03 (≈4.5 px/f).",
+    "parameters": {
+      "cards": "[node]",
+      "mode": "stepped|drift",
+      "slotSpacingPx": 620,
+      "rotateYPerSlot": 35,
+      "keywords": "[frame]"
+    },
+    "measurements": {
+      "summary": {
+        "stepped": "fan-out f238-246, swaps f294-300, f337-343, f401-406 (015)",
+        "drift": "resolve f400-417, drift f417-515 (020)"
+      },
+      "per_reel": {
+        "video_015 · UI-CARD-CAROUSEL-FAN": {
+          "size_px": "centre card 824x960 (76% W)",
+          "position": "x 128-952, y 536-1496 (0.28-0.78 H)"
+        },
+        "video_020 · UI-REEL-CAROUSEL-MARQUEE": {
+          "row": "~0.50-0.66 H",
+          "centre_card_width": "~0.16 W (est.)",
+          "pills": "13.3M, 9.9M, 358K, 115K, 1.4M"
+        }
+      }
+    },
+    "variants": [
+      "3D stepped fan per keyword (015, 039)",
+      "Linear drifting reel marquee under a CTA (020, 022, 023, 027) — was UI-REEL-CAROUSEL-MARQUEE"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-CHECKLIST-CHIP",
+    "name": "Status chips stamp items one per beat (✓ step done, SOURCE ✓, CUT · NO SOURCE)",
+    "family": "UI",
+    "aliases": [
+      "UI-SOURCE-CHECKLIST"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 7
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "004",
+        "time_range": "31.72, 32.57",
+        "note": "Green check chips stacking on a card"
+      },
+      {
+        "video": "013",
+        "time_range": "24.70–26.87",
+        "note": "Every claim earns a source chip; unsourced claim is cut [UI-SOURCE-CHECKLIST]"
+      },
+      {
+        "video": "019",
+        "time_range": "22.80–30.90",
+        "note": "usage log, shot 8"
+      },
+      {
+        "video": "025",
+        "time_range": "45.90–51.90",
+        "note": "usage log, shot 15"
+      },
+      {
+        "video": "030",
+        "time_range": "6.30–10.10",
+        "note": "usage log, shot 2 [UI-SOURCE-CHECKLIST]"
+      }
+    ],
+    "description": "Each named item earns a small status chip as it is spoken. Card variant: green check chips (check in circle + bold uppercase green text on dark-green fill with green stroke) stack downward at a card's top-left. Claim-row variant: rows (white bold claim, tiny grey domain) arrive ~0.6 s apart each with a green 'SOURCE ✓' chip a frame later; an unsourced row arrives grey and struck through and gets a tilted red 'CUT · NO SOURCE' stamp; a primary source gets a neutral chip.",
+    "when_to_use": "Showing rigour or completion: steps done, facts verified, claims sourced or rejected.",
+    "animation_sequence": [
+      "row/chip opacity 0.3 -> 0.9 -> 1 over 3-4 f with ~4% overshoot (or row translateX 12 -> 0 over 4 f)",
+      "chip 1 f after its row",
+      "rejected row: grey + strikethrough, stamp slams 2-3 f"
+    ],
+    "duration_s": "0.07–0.13 per chip; rows ~0.6 s apart",
+    "easing": "ease-out with ~4% overshoot",
+    "visual_requirements": "Chip green #4EDE9E/#4ADE80 text+stroke on dark green, ~165x60 px two-line; stamp red ~#E5484D on white, rotate -5deg; struck text ~#6B6B6B.",
+    "reproduction": "chip: opacity interpolate over 3 f + scale spring({damping:14, stiffness:300}) 0.96->1; stack flex-column gap 8 px. rows: opacity 0.4->1 + translateX 12->0 over 4 f; stamp = OBJ stamp-slam at rotate(-5deg).",
+    "parameters": {
+      "items": "[{label, sub, status:'ok'|'cut'|'neutral', frame}]",
+      "layout": "chipStack|rows"
+    },
+    "measurements": {
+      "summary": {
+        "chip": "f1954 30%, f1956 90%, f1957 1.04 scale, f1958 1.0 (004)",
+        "rows": "f741, f759, struck f768, stamp f772-774 (013)"
+      },
+      "per_reel": {
+        "video_004 · UI-CHECKLIST-CHIP": {
+          "size_px": "two-line chip ~165 x 60 px at 1080 W (est.)",
+          "colors": [
+            "#4EDE9E text/stroke (est. same token)",
+            "dark green fill"
+          ],
+          "position": "card top-left inset"
+        },
+        "video_013 · UI-SOURCE-CHECKLIST": {
+          "colors": [
+            "chip text #4ADE80-ish on dark green (est.)",
+            "stamp text red ~#E5484D on #FFFFFF (est.)",
+            "struck text ~#6B6B6B (est.)"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Chip stack on a card (004, 013, 019, 025)",
+      "Sourced claim rows with a CUT stamp (013, 030) — was UI-SOURCE-CHECKLIST"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-COMMAND-CHIP",
+    "name": "Branded command chip pops in over footage",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 5
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "007",
+        "time_range": "10.75–11.50",
+        "note": "Branded command chip pops in over footage"
+      },
+      {
+        "video": "009",
+        "time_range": "10.75–11.50",
+        "note": "Branded command chip scales in over footage"
+      },
+      {
+        "video": "010",
+        "time_range": "10.25–11.02",
+        "note": "Command chip pops with overshoot"
+      },
+      {
+        "video": "008",
+        "time_range": "10.57–11.80",
+        "note": "usage log, shot 6"
+      },
+      {
+        "video": "036",
+        "time_range": "93.70–96.92",
+        "note": "usage log, shot 25"
+      }
+    ],
+    "description": "A dark rounded pill with a pixel-art mascot and the command ('/full-visual') in brand orange scales up from ~0.3x with a quick blur and small overshoot, idles with a 2-pose sprite flicker, then shrinks or drifts down and fades just before the cut. Names the tool as the hero of the shot.",
+    "when_to_use": "When the VO names the command/skill/product during a showcase clip ('you just need an /x').",
+    "animation_sequence": [
+      "f0: ~0.3-0.35x, blurred, faint",
+      "f2-f6 @60: ~50% -> 85%",
+      "f10: peak ~105-110%",
+      "f12: settled 1.0",
+      "hold; mascot sprite flickers every ~9 f",
+      "exit 4-6 f: shrink + fade or drift down 20 px + fade, ending on the cut"
+    ],
+    "duration_s": "0.2–0.35 in; exit 0.07–0.1",
+    "easing": "back-out spring (5-10% overshoot) or ease-out quint (009)",
+    "visual_requirements": "Pill #181818 ~85% opacity (or #1A1A15) with thin light border, orange #D87858/#D97757 text + sprite; ~430-690 px wide; centred x 0.5 W, y ~0.62-0.64 H.",
+    "reproduction": "scale = interpolate(spring({frame, fps, config:{damping:12, stiffness:180-200}}),[0,1],[0.3,1]); blur = interpolate(frame,[0,4],[8,0]); opacity 0->1 over 3-4 f. Sprite pose = Math.floor(frame/9)%2. Exit: scale 1->0.8 + opacity over 4 f ending 1 f before the cut.",
+    "parameters": {
+      "command": "/full-visual",
+      "icon": "sprite",
+      "damping": 12,
+      "stiffness": 190,
+      "exit": "shrink|drift"
+    },
+    "measurements": {
+      "summary": {
+        "peak_scale": "~1.05 (007) to ~1.08-1.10 (010), est.",
+        "size": "~470x90 (007) / ~690x160 (009) / ~430 w (010)"
+      },
+      "per_reel": {
+        "video_007 · UI-COMMAND-CHIP": {
+          "size_px": "pill ~470x90 (est.)",
+          "colors": [
+            "#D87858",
+            "#181818"
+          ],
+          "position": "x 0.06-0.55 W, y ~0.62 H"
+        },
+        "video_009 · UI-COMMAND-CHIP": {
+          "size_px": "~690 x 160",
+          "colors": [
+            "#1A1A15 fill",
+            "#D97757-ish orange text/icon"
+          ],
+          "position": "centre x 0.5, y ~0.64 H"
+        },
+        "video_010 · UI-COMMAND-CHIP": {
+          "position": "centre ~0.50 W, 0.62 H",
+          "size_px": "~430 px wide (est.)"
+        }
+      }
+    },
+    "variants": [
+      "Spring with overshoot (007, 010)",
+      "Quint ease-out, no overshoot, drift-down exit (009)"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-DM-LINK-DELIVERY",
+    "name": "Comment answered by a DM: notification drops in and delivers the links",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 5
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "024",
+        "time_range": "120.8–122.88",
+        "note": "Comment CTA answered with a DM of links"
+      },
+      {
+        "video": "028",
+        "time_range": "36.43–37.0",
+        "note": "DM notification banner delivers the CTA link"
+      },
+      {
+        "video": "025",
+        "time_range": "133.80–136.97",
+        "note": "usage log, shot 32"
+      },
+      {
+        "video": "031",
+        "time_range": "26.73–30.87",
+        "note": "usage log, shot 13"
+      },
+      {
+        "video": "039",
+        "time_range": "59.40–61.65",
+        "note": "usage log, shot 20"
+      }
+    ],
+    "description": "After the viewer's keyword comment posts, an iOS-style notification banner from the creator drops from the top (blurred for 1-2 f), and either the link inside highlights on the spoken 'link' or the banner opens a DM thread with link cards (avatar, repo, star count, URL).",
+    "when_to_use": "Second half of a comment-keyword CTA: show the promise being fulfilled.",
+    "animation_sequence": [
+      "f0: comment posted",
+      "f2-f4: banner translateY -100% -> 0 with blur",
+      "f8-12: link highlight width grows / 3-frame crossfade into DM thread with link cards"
+    ],
+    "duration_s": "0.07 banner; up to 2.0 with thread",
+    "easing": "ease-out slide; 3-frame crossfade",
+    "visual_requirements": "Redrawn banner (avatar, handle, 'now', message) at ~0.21-0.26 H; Instagram DM thread with link cards.",
+    "reproduction": "banner translateY interpolate(f,[0,2],[-100,0])% + blur 6->0; highlight rect width interpolate over 4 f; thread = crossfade 3 f.",
+    "parameters": {
+      "message": "string",
+      "links": "[{title, url, meta}]",
+      "mode": "bannerHighlight|openThread"
+    },
+    "measurements": {
+      "summary": {
+        "banner": "f1093 blurred, f1095 settled, highlight f1101-1105 (028)",
+        "thread": "banner f3626-3631, thread f3642-3645 (024)"
+      },
+      "per_reel": {
+        "video_028 · UI-DM-LINK-DELIVERY": {
+          "position": "0.21-0.26 H"
+        }
+      }
+    },
+    "variants": [
+      "Banner with highlighted link (028)",
+      "Banner opens DM thread with link cards (024, 025, 031, 039)"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-RENDER-PROGRESS",
+    "name": "Process sweep: a counter/playhead/scan line runs and marks each item as it passes",
+    "family": "UI",
+    "aliases": [
+      "UI-QA-FRAME-GRID",
+      "UI-GRID-SCAN-WINNERS",
+      "UI-WORD-ALIGN-SCRUB"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 4,
+      "uses": 7
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "013",
+        "time_range": "41.10–44.70",
+        "note": "Render panel: frame counter, filmstrip, live preview"
+      },
+      {
+        "video": "015",
+        "time_range": "13.53–14.57",
+        "note": "QA frame grid with checks, flags and a frames-checked counter [UI-QA-FRAME-GRID]"
+      },
+      {
+        "video": "039",
+        "time_range": "24.5–25.1",
+        "note": "Scan line flags the winners in a reel grid [UI-GRID-SCAN-WINNERS]"
+      },
+      {
+        "video": "030",
+        "time_range": "14.83–15.83",
+        "note": "Playhead scrub that boxes and labels every word [UI-WORD-ALIGN-SCRUB]"
+      }
+    ],
+    "description": "One progress value p(t) drives both a readout and per-item state: every item whose position/index is below p gets marked. Render: big counter '/ 4,714 frames', slots fill with thumbnails under a playhead box, a preview flips through frames. QA: thumbnail grid stamped with green checks and red flags while 'frames checked N / total' runs, ending in an error pill flipping to a green pass. Scan: a gold line sweeps down a grid of reels and outlines the winners with big 'VIEWS 9M' labels. Align: a playhead sweeps a waveform, boxing and labelling each word, ending '395 of 395 words aligned'. Makes invisible machine work watchable.",
+    "when_to_use": "Rendering, checking, scanning, aligning, analysing: any automated pass over many items.",
+    "animation_sequence": [
+      "panel in with counter at 0 (hold a beat)",
+      "p runs over 0.6-1.5 s",
+      "items with index/total < p (or y < scanY) get their mark (thumbnail, check/flag, outline+label, box+label blur-in 2 f)",
+      "at p = 1: final status flips (green pass pill / status line)"
+    ],
+    "duration_s": "0.6–1.53",
+    "easing": "render: easeInOutCubic (013, est. fit); QA counter ease-in then fast (est.); scan and align: linear",
+    "visual_requirements": "Panel #141316, spec label ('RENDERING · 1080 × 1920 · 60 FPS'), counter ~100 px bold white with grey suffix ~#9A9A9A; reel's own frames as thumbnails; scan/labels gold #C8A868; waveform blue #4F86F0 (est.), pass green #38E848.",
+    "reproduction": "p = interpolate(f,[s,s+N],[0,1],{easing}); n = Math.round(total*p); item i marked if i/count < p (grid/slots), or if scanY > item.y (scan), or if playheadX > word.x (align); marks enter with opacity/blur 2 f; final status swaps colour at the cue frame.",
+    "parameters": {
+      "items": "[...]",
+      "total": "number",
+      "frames": "number",
+      "easing": "inOutCubic|linear",
+      "mark": "thumbnail|checkFlag|outlineLabel|wordBox",
+      "finalStatus": "string"
+    },
+    "measurements": {
+      "summary": {
+        "render": "0 hold f1233, 612 f1308, 2,504 f1317, 4,714 f1341 (013)",
+        "qa": "0 f416, 4,714/4,714 f435, pill green f437 (015)",
+        "align": "a word every 3-4 f, status f474 (030)"
+      },
+      "per_reel": {
+        "video_013 · UI-RENDER-PROGRESS": {
+          "size_px": "digit cap height ~72 px (font ~100 px)",
+          "position": "digits at x 110-328, y 449-520",
+          "colors": [
+            "#FFFFFF digits",
+            "grey suffix ~#9A9A9A (est.)",
+            "panel #141316"
+          ]
+        },
+        "video_039 · UI-GRID-SCAN-WINNERS": {
+          "colors": [
+            "#C8A868"
+          ]
+        },
+        "video_030 · UI-WORD-ALIGN-SCRUB": {
+          "colors": [
+            "#4F86F0 waveform (est.)",
+            "#38E848 check"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Render panel with filmstrip (013, 030)",
+      "QA frame grid with checks/flags (015, 030) — was UI-QA-FRAME-GRID",
+      "Gold scan line flags winners in a reel grid (039) — was UI-GRID-SCAN-WINNERS",
+      "Waveform word-alignment scrub (030, 039) — was UI-WORD-ALIGN-SCRUB"
+    ],
+    "basis": "measured",
+    "notes": "Merged because all four share one parameter shape (progress -> per-item threshold -> final status); easing differs by variant and is kept."
+  },
+  {
+    "id": "UI-ERROR-DIALOG-CASCADE",
+    "name": "UI failure state: the interface itself breaks to show the pain (dialog cascade, Not Responding washout, 404 rows)",
+    "family": "UI",
+    "aliases": [
+      "UI-FROZEN-WASHOUT",
+      "UI-DEAD-LINK-404"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 4,
+      "uses": 4
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "017",
+        "time_range": "21.13–21.77",
+        "note": "Error dialogs pile up on an editor"
+      },
+      {
+        "video": "016",
+        "time_range": "40.33–41.17",
+        "note": "Promoted app window freezes: Not Responding washout and spinner [UI-FROZEN-WASHOUT]"
+      },
+      {
+        "video": "024",
+        "time_range": "78.6–79.4",
+        "note": "URL rows stamped 404 [UI-DEAD-LINK-404]"
+      },
+      {
+        "video": "018",
+        "time_range": "1.70–3.30",
+        "note": "usage log, shot 2"
+      }
+    ],
+    "description": "Pain is shown as UI breaking rather than told. Cascade: on a redrawn editor, OS dialogs pile up down-right, one per beat (Exporting, Export failed, Missing file, Save changes?) and an error badge turns red. Freeze: a card lifts into a full app window whose title gains '(Not Responding)', the content washes out to pale grey in 3 frames and a busy spinner keeps spinning, with a leader callout. Takedown: URL rows get a red '404' and a grey 'not the page you're looking for' line.",
+    "when_to_use": "Describing a problem, a failure or a loss: crashes, slow apps, deleted repos, broken workflows.",
+    "animation_sequence": [
+      "failure surface is shown (editor, window, link list)",
+      "per beat: a failure marker lands (dialog pop 3 f / title swap + washout 3 f / red 404)",
+      "spinner keeps rotating or badge stays red",
+      "optional callout label + leader"
+    ],
+    "duration_s": "0.4–0.83",
+    "easing": "ease-out pops ~3 f; washout linear; promote ease-out",
+    "visual_requirements": "Redrawn OS dialogs with blue/red/yellow icons (red ~#E5484D, blue ~#2F80ED, yellow ~#F2C94C est.); Windows Chrome frame + spinner ~#2D9CDB; light URL row cards with mono URL.",
+    "reproduction": "Cascade: dialogs[i] offset (i*22, i*22) px, enter opacity + scale 0.96->1 over 3 f at word times. Washout: white overlay opacity 0->0.6 over 3 f; spinner rotate = frame*12deg. 404: status cell text swap to red at its frame.",
+    "parameters": {
+      "mode": "dialogCascade|notResponding|deadLinks",
+      "beats": "[{frame, label}]"
+    },
+    "measurements": {
+      "summary": {
+        "cascade": "f635, f645, f649, f653 (017)",
+        "washout": "promote f1210-1216, washout f1217-1219, spinner f1220 (016)"
+      },
+      "per_reel": {
+        "video_017 · UI-ERROR-DIALOG-CASCADE": {
+          "colors": [
+            "error red ~#E5484D (est.)",
+            "info blue ~#2F80ED (est.)",
+            "warning yellow ~#F2C94C (est.)"
+          ],
+          "position": "inside window ~0.30-0.50 H"
+        },
+        "video_016 · UI-FROZEN-WASHOUT": {
+          "size_px": "window ~70% W",
+          "colors": [
+            "spinner #2D9CDB (est.)"
+          ],
+          "position": "0.36-0.55 H"
+        }
+      }
+    },
+    "variants": [
+      "Dialog cascade on an editor (017, 018)",
+      "Not Responding washout + spinner (016) — was UI-FROZEN-WASHOUT",
+      "URL rows stamped 404 (024) — was UI-DEAD-LINK-404"
+    ],
+    "basis": "mixed",
+    "notes": "Grouped as one generalised 'failure state' set; each mode is a small state overlay keyed to words."
+  },
+  {
+    "id": "UI-REEL-ASSEMBLY-LAYERS",
+    "name": "Build-up on spoken words: each named part is added to a UI or preview as it is said",
+    "family": "UI",
+    "aliases": [
+      "UI-TOGGLE-LAYER-ON-WORD",
+      "UI-TIMELINE-TRACK-BUILD"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 4,
+      "uses": 4
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "017",
+        "time_range": "13.07–16.00",
+        "note": "Post assembles feature by feature on spoken words"
+      },
+      {
+        "video": "030",
+        "time_range": "25.8–27.6",
+        "note": "Layer toggles flip on spoken words and relight the preview [UI-TOGGLE-LAYER-ON-WORD]"
+      },
+      {
+        "video": "039",
+        "time_range": "25.4–28.2",
+        "note": "Empty timeline fills one track per spoken verb [UI-TIMELINE-TRACK-BUILD]"
+      },
+      {
+        "video": "018",
+        "time_range": "21.03–24.80",
+        "note": "usage log, shot 11"
+      }
+    ],
+    "description": "An empty or bare UI gains one layer per spoken noun/verb, on the word. Phone variant: a reel mock gains voice waveform, captions, a Post pill that flips orange -> green 'Posted', then a view counter. Toggle variant: the preview rewinds to a flat grey render and each toggle (Key light, Shadows, Details) flips on its word while the preview gains that render pass with a sheen. Timeline variant: dashed empty tracks fill one per verb (WORDS type in, VOICE waveform draws, FRAMES pop with glow, review strip).",
+    "when_to_use": "Listing what a tool produces or how a result is built up ('it writes, records, animates, checks').",
+    "animation_sequence": [
+      "bare state shown",
+      "word 1: layer 1 blur-in / switch on (2 f) + relight (~5 f)",
+      "word n: layer n",
+      "final: status flip and/or counter"
+    ],
+    "duration_s": "2.8–2.9 for 4 layers; per layer 0.07–0.2",
+    "easing": "switch instant; layer reveals linear or ease-out pops; counter expo-out",
+    "visual_requirements": "Phone mock with reels UI, waveform orange ~#E07B3C, Post #D36856 -> Posted ~#2DBE5C (est.); separable render passes for the toggle variant; timeline component.",
+    "reproduction": "layers = [{word, node}]; each layer opacity/blur driven by its word frame (blur 6->0 over 2 f); toggle knob instant; render-pass image opacity interpolate over 5 f Easing.out; waveform draws via clipPath width linear.",
+    "parameters": {
+      "layers": "[{word, kind, node}]",
+      "surface": "phone|preview|timeline"
+    },
+    "measurements": {
+      "summary": {
+        "phone": "f420 voice, f438 captions, f458 Post, f468 Posted, f470-478 counter (017)",
+        "toggle": "rewind 8 f, switch 2 f, relight ~5 f (030)"
+      },
+      "per_reel": {
+        "video_017 · UI-REEL-ASSEMBLY-LAYERS": {
+          "colors": [
+            "waveform orange ~#E07B3C (est.)",
+            "Post #D36856 (est.)",
+            "Posted green ~#2DBE5C (est.)"
+          ],
+          "position": "phone centre ~0.63 H"
+        }
+      }
+    },
+    "variants": [
+      "Reel post assembles (017, 018)",
+      "Render-layer toggles relight the preview (030) — was UI-TOGGLE-LAYER-ON-WORD",
+      "Empty timeline fills one track per verb (039) — was UI-TIMELINE-TRACK-BUILD"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-LCD-INSTRUMENT-READOUT",
+    "name": "Instrument readout mounted in the scene (LCD, thermal spot meter, oscilloscope) carries the narrated number",
+    "family": "UI",
+    "aliases": [
+      "UI-THERMAL-CAM-READOUT",
+      "UI-SCOPE-FREQ-READOUT"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 11
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "043",
+        "time_range": "21.3–28.5, 45.8–50.7, 54–59.8, 75.4–83.5, 83.5–90.4",
+        "note": "Amber seven-segment LCD readouts mounted on machines"
+      },
+      {
+        "video": "042",
+        "time_range": "39.93–41.0",
+        "note": "Thermal camera with live spot temperature [UI-THERMAL-CAM-READOUT]"
+      },
+      {
+        "video": "041",
+        "time_range": "13.93–15.97",
+        "note": "Oscilloscope panel with rate counter [UI-SCOPE-FREQ-READOUT]"
+      }
+    ],
+    "description": "A physical/scientific instrument readout lives on or beside the object and changes in place to carry the number the narration needs. LCD: small dark panel with tiny uppercase label over amber seven-segment digits with faint unlit '8' ghosts. Thermal: false-colour image with a crosshair spot temperature that climbs linearly while the palette brightens in sync, holding at a threshold tick on a vertical scale. Scope: a dark CH1 panel slides up with a yellow sine trace that compresses into a dense block while a side card counts to the rate.",
+    "when_to_use": "Physical/science explainers where numbers belong to machines (purity, wavelength, temperature, frequency).",
+    "animation_sequence": [
+      "instrument present with the set (or panel slides up ~6 f)",
+      "on the spoken number: value steps / rolls / climbs",
+      "coupled visual changes in sync (palette, trace density)",
+      "holds at the target or threshold"
+    ],
+    "duration_s": "0.5–2.0",
+    "easing": "LCD: steps, digit roll or expo-out; thermal: linear ~0.47 °C/f; scope: panel spring ease-out, counter expo-out (est.)",
+    "visual_requirements": "LCD: DSEG7-style font, digit core #FFEDCE, glow #E8B868, panel #181818, ghost 8s at ~10%, ~260x110 px. Thermal: palette #87110C -> #A74D14 -> #FCEF8D, scale bar right edge. Scope: ~1080x250 band at 0.58-0.70 H, trace #EBD793.",
+    "reproduction": "<LcdReadout label value ghost='88,888'/> with value from interpolate per scene. Thermal: temp = interpolate(f,[0,26],[22.7,35]); palette via LUT/CSS filter keyed to temp. Scope: panel translateY spring({damping:200}); SVG sine with cycles interpolate 1->40; counter Math.round(interpolate(f,[0,40],[0,100000],{easing:Easing.out(Easing.exp)})).",
+    "parameters": {
+      "kind": "lcd|thermal|scope",
+      "label": "string",
+      "from": "number",
+      "to": "number",
+      "frames": "number",
+      "unit": "string"
+    },
+    "measurements": {
+      "summary": {
+        "lcd": "values 365->13.5 nm, 1->100 layers, 0->700 steps (043)",
+        "thermal": "22.7 °C f1198 -> 35.0 °C f1224 (042)",
+        "scope": "panel f418-424, 100,000 at f477 (041)"
+      },
+      "per_reel": {
+        "video_043 · UI-LCD-INSTRUMENT-READOUT": {
+          "colors": [
+            "digit core #FFEDCE",
+            "digit glow #E8B868",
+            "panel #181818"
+          ],
+          "size_px": "panel ~260x110 at 1080 W (est.)",
+          "position": "bottom-right of the set, ~0.66-0.73 H"
+        },
+        "video_042 · UI-THERMAL-CAM-READOUT": {
+          "colors": [
+            "#87110C",
+            "#A74D14",
+            "#FCEF8D"
+          ],
+          "position": "readout ~0.58 W, 0.33 H; scale bar at right edge"
+        },
+        "video_041 · UI-SCOPE-FREQ-READOUT": {
+          "size_px": "panel ~1080 x 250 band at 0.58-0.70 H",
+          "colors": [
+            "#EBD793 trace"
+          ],
+          "position": "under the section"
+        }
+      }
+    },
+    "variants": [
+      "Amber LCD on machines (043) ",
+      "Thermal spot readout (042) — was UI-THERMAL-CAM-READOUT",
+      "Oscilloscope + rate card (041) — was UI-SCOPE-FREQ-READOUT"
+    ],
+    "basis": "mixed",
+    "notes": "High value for hardware/science reels; mechanics are a counter plus one coupled visual."
+  },
+  {
+    "id": "UI-CODE-RENDER-SPLIT",
+    "name": "Making-of split: rendered scene on top, its live source code below",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 11
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "022",
+        "time_range": "0.00–19.57",
+        "note": "Render preview over live code editor"
+      },
+      {
+        "video": "023",
+        "time_range": "0.00–19.57",
+        "note": "Making-of split: render on top, its source code below"
+      },
+      {
+        "video": "030",
+        "time_range": "16.13–20.20",
+        "note": "usage log, shot 5"
+      }
+    ],
+    "description": "The body of the reel is a fixed horizontal split: top ~57-59% plays the finished animation, bottom ~41-43% is a dark mac-style editor showing the scene file that produces it. On each render scene change the editor clears to a cursor on line 1 and re-streams the new file (~20-35 chars/frame); a maroon active-line band with a pink block cursor then walks down one line every 4-6 f, auto-scrolling, acting as a code playhead. cue('word') strings in the code carry the script, so the code doubles as the caption.",
+    "when_to_use": "Music-only 'made with code' demos; any proof that a visual is generated by code.",
+    "animation_sequence": [
+      "file switch (synced to render scene change, may lag ≤9 f): editor blank + cursor",
+      "+1 f: first line",
+      "+20 f: ~12-14 lines",
+      "then line-walk 1 line / 4-6 f, keep active line 3-5 rows from top"
+    ],
+    "duration_s": "whole reel (19.57 s)",
+    "easing": "typing constant; scroll smooth (spring); highlight steps instantly",
+    "visual_requirements": "Editor bg #0F141A, title bar #12151B with traffic lights (~17 px dots at y 1168) and grey path #686D6F; code #CCCFD6 JetBrains-Mono-like 22-26 px, line pitch 37.6-37.7 px; pink keywords, yellow strings, grey comments; pink block cursor ~#E0386A, maroon band ~#21121B-#3A1424.",
+    "reproduction": "Two stacked <AbsoluteFill>s: render <Sequence> in top 1104-1140 px; <CodePane file text start/> fed from the same scene table. chars = Math.floor((frame-start)*25); activeLine = base + Math.floor((frame-walkStart)/5); translateY = -(activeLine-4)*37.6 (springed).",
+    "parameters": {
+      "scenes": "[{clip, file, source}]",
+      "splitY": 1140,
+      "charsPerFrame": 25,
+      "framesPerLine": 5
+    },
+    "measurements": {
+      "summary": {
+        "split": "y 1104 / 57.5% (022) vs y 1140 / 59.4% (023)",
+        "line_pitch": "37.6-37.7 px"
+      },
+      "per_reel": {
+        "video_022 · UI-CODE-RENDER-SPLIT": {
+          "split_y_px": 1104,
+          "render_panel": "0-57.5% H",
+          "editor_bg": "#0F141A",
+          "title_bar_y": "1159-1179 (path grey #686D6F)",
+          "line_pitch_px": 37.7,
+          "glyph_height_px": "22-25 (~24-26 px mono)",
+          "highlight_bg": "~#21121B-#27101E maroon",
+          "typing_rate": "~25-35 chars/frame"
+        },
+        "video_023 · UI-CODE-RENDER-SPLIT": {
+          "size_px": "render 1080x1140 (0-0.594 H), editor 1080x780 (0.594-1.0 H); editor title bar dots ~17 px at y 1168, x 26-77; line pitch 37.6 px (measured f300), text rows ~24 px",
+          "colors": [
+            "#0F141A editor bg",
+            "#12151B title bar",
+            "#CCCFD6 code text",
+            "#26292D render floor at the seam",
+            "pink block cursor ~#E0386A (est.)",
+            "maroon line band ~#3A1424 (est.)"
+          ],
+          "position": "full width, seam at y 1140"
+        }
+      }
+    },
+    "variants": [
+      "022",
+      "023",
+      "030 (code + waveform card)"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-TOUCH-RING",
+    "name": "Touch-point rings mark where a device registers contact",
+    "family": "UI",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 9
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "003",
+        "time_range": "44.3, 48, 49.4–51, 64.8–65.3, 79.5",
+        "note": "Touch-point rings on contact"
+      },
+      {
+        "video": "002",
+        "time_range": "5.97–12.87",
+        "note": "usage log, shot 3"
+      },
+      {
+        "video": "037",
+        "time_range": "33.00–38.80",
+        "note": "usage log, shot 8"
+      }
+    ],
+    "description": "Thin circular rings pop where a screen detects a touch: green on a detected cluster, white under pinch fingertips, faint ghosts under raindrops. Makes the invisible sensing layer visible.",
+    "when_to_use": "Explaining how touch input is sensed (touch zones, palm rejection, water), or as the contact marker under UI-TAP-DEMO.",
+    "animation_sequence": [
+      "ring pops at contact (scale 0.6 -> 1, opacity 0 -> 1)",
+      "holds while contact persists",
+      "fades on lift"
+    ],
+    "duration_s": "0.2 pop",
+    "easing": "ease-out pop / spring",
+    "visual_requirements": "2 px stroke circles; green for detected, white for fingertips, ~20% opacity ghosts for false contacts.",
+    "reproduction": "circle r ~36 px, strokeWidth 2; scale = interpolate(spring({damping:14, stiffness:220}),[0,1],[0.6,1]); opacity 0->1 over 3 f; colour by state.",
+    "parameters": {
+      "points": "[{x, y, frame, state:'detected'|'finger'|'ghost'}]"
+    },
+    "measurements": {},
+    "variants": [
+      "Detected cluster (green)",
+      "Pinch fingertips (white)",
+      "Raindrop ghosts (faint)"
+    ],
+    "basis": "estimated",
+    "notes": "Basis is estimated."
+  },
+  {
+    "id": "UI-RULE-FILE-CARD",
+    "name": "Cream markdown file card as a container (rule + demo window, A/B result, rising script sheet)",
+    "family": "UI",
+    "aliases": [
+      "UI-AB-VARIANT-CARD",
+      "UI-DOC-SHEET-RISE"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 6
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "015",
+        "time_range": "7.6–15.1",
+        "note": "Rule card: tab label, mono filename, bold rule, demo window"
+      },
+      {
+        "video": "028",
+        "time_range": "32.27–33.67",
+        "note": "A/B test result card [UI-AB-VARIANT-CARD]"
+      },
+      {
+        "video": "030",
+        "time_range": "11.77–12.6",
+        "note": "Cream document sheet rises over a card, prefilled [UI-DOC-SHEET-RISE]"
+      }
+    ],
+    "description": "A cream paper card styled as a markdown/text file carries one unit of the method: tab label, mono filename, bold rule sentence, grey mono note, and a dark rounded media window that demonstrates it live. Variants: an A/B card with two clip windows where the loser gets 'not posted' and the winner's views roll up; a cream script.txt sheet that slides up from the card's bottom edge in 4 frames, already holding the picked text, then types the rest with a red block cursor.",
+    "when_to_use": "Teaching a method as files/rules (skill folders, playbooks), showing an experiment result, or turning a choice into a written document.",
+    "animation_sequence": [
+      "card lifts from a stack/folder and scales up (~8 f ease-out) or is present",
+      "media window plays / counter rolls on the winner",
+      "sheet variant: top edge enters, covers card in 4 f (expo-out), then type-on 5-8 chars/f",
+      "returns to the fanned stack"
+    ],
+    "duration_s": "0.13 (sheet) – 1.4 (A/B)",
+    "easing": "ease-out lift; strong expo-out sheet; linear type-on",
+    "visual_requirements": "Card #ECE6CF-#F4F1E2 (#EEE9D6 A/B, #F3EEE2 sheet est.), rule title ~40-44 px bold black, filename ~20 px mono (orange on sheet), media window ~#111 rounded; A/B card 814x935 at full promote.",
+    "reproduction": "<RuleCard tab filename rule note>{demo}</RuleCard> where demo is any <Sequence>. A/B: two <OffthreadVideo> tiles + UI-STAT-PILL-COUNTUP under B. Sheet: translateY interpolate(f,[0,4],[cardH,0],{easing:Easing.out(Easing.exp)}), text.slice by frame with red block cursor.",
+    "parameters": {
+      "tab": "string",
+      "filename": "string",
+      "rule": "string",
+      "note": "string",
+      "demo": "node",
+      "mode": "rule|abTest|sheetRise"
+    },
+    "measurements": {
+      "summary": {
+        "ab": "lift f968-976, B roll f992-1000, back f1002-1010 (028)",
+        "sheet": "enter f353, cover f357, type f357-366 (030)"
+      },
+      "per_reel": {
+        "video_015 · UI-RULE-FILE-CARD": {
+          "colors": [
+            "card #ECE6CF-#F4F1E2",
+            "window ~#111"
+          ],
+          "size_px": "rule title ~40-44 px bold (est.), filename ~20 px mono (est.)"
+        },
+        "video_028 · UI-AB-VARIANT-CARD": {
+          "size_px": "814x935 at full promote (measured f990)",
+          "colors": [
+            "#EEE9D6 card"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Rule card with live demo window (015, 028)",
+      "A/B result card (028) — was UI-AB-VARIANT-CARD",
+      "Prefilled script sheet rises and types (030) — was UI-DOC-SHEET-RISE"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-SCROLL-BLUR",
+    "name": "Whip scroll/scrub with directional motion blur (page jump, timeline rewind, fast-forward to 'now')",
+    "family": "UI",
+    "aliases": [
+      "UI-TIMELINE-REWIND-SCRUB",
+      "UI-SELF-TIMELINE-NOW"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 6
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "016",
+        "time_range": "51.07–51.40",
+        "note": "Whip scroll with heavy vertical blur"
+      },
+      {
+        "video": "039",
+        "time_range": "12.73–12.93, 34.2–34.4, 5.17–5.37",
+        "note": "Timeline whip-scrub to a time (rewind / fast-forward) [UI-TIMELINE-REWIND-SCRUB]"
+      },
+      {
+        "video": "039",
+        "time_range": "33.6–34.6",
+        "note": "The reel's own timeline, scrubbed to right now [UI-SELF-TIMELINE-NOW]"
+      },
+      {
+        "video": "026",
+        "time_range": "90.56–100.30",
+        "note": "usage log, shot 17"
+      }
+    ],
+    "description": "Instead of cutting, scrollable content whips to a far position in ~6-10 frames with streaked motion blur along the scroll axis. Page variant: a redrawn web page jumps from the hero to a deep section. Timeline variant: on a cue word the timeline whips horizontally while the timecode races (6.36 -> 0.00) and lands on frame 0, then resumes. Self-reference variant: the editor shows this very reel 'FROM 0:00', then fast-forwards to 'THIS VIDEO, RIGHT NOW' with a timecode matching real playback.",
+    "when_to_use": "Jumping to a far part of a page/document/timeline; rewind or 'right now' meta beats; switching projects.",
+    "animation_sequence": [
+      "f0: content at rest",
+      "f1-f5: position eases across, blur peaks mid-move, readout races",
+      "f6+: lands, target outlined or label shown, playback resumes"
+    ],
+    "duration_s": "0.23–1.0",
+    "easing": "ease-in-out (cubic)",
+    "visual_requirements": "Full-length page capture or timeline component; gold labels #D8B868 for 'RIGHT NOW'.",
+    "reproduction": "pos = interpolate(f,[s,s+N],[from,to],{easing:Easing.inOut(Easing.cubic)}); directional blur via SVG feGaussianBlur stdDeviation '0 k' (vertical) or 'k 0' (horizontal) with k ∝ |dpos/df| (cap ~24); timecode = pos/pxPerSec. Self variant: feed the composition's own thumbnails; timecode = frame/fps.",
+    "parameters": {
+      "axis": "x|y",
+      "from": "number",
+      "to": "number",
+      "frames": "6-30",
+      "showTimecode": false
+    },
+    "measurements": {
+      "summary": {
+        "page": "blur starts f1532, lands ~f1545 (016)",
+        "timeline": "6-7 f whips (039)"
+      },
+      "per_reel": {
+        "video_016 · UI-SCROLL-BLUR": {
+          "size_px": "",
+          "colors": [],
+          "position": "0.36-0.60 H"
+        },
+        "video_039 · UI-TIMELINE-REWIND-SCRUB": {
+          "position": "full width"
+        },
+        "video_039 · UI-SELF-TIMELINE-NOW": {
+          "colors": [
+            "#D8B868"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Web page whip scroll (016, 026)",
+      "Timeline rewind/fast-forward scrub (039) — was UI-TIMELINE-REWIND-SCRUB",
+      "'This video, right now' self-scrub (039) — was UI-SELF-TIMELINE-NOW"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-DIEGETIC-SCREEN-INSERT",
+    "name": "In-world screen mirrors the UI insert (state switches before the cut)",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 8
+    },
+    "formats": [
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "005",
+        "time_range": "5.2–42.4",
+        "note": "In-world screen mirrors the UI insert"
+      },
+      {
+        "video": "037",
+        "time_range": "64.80–69.40",
+        "note": "usage log, shot 16"
+      }
+    ],
+    "description": "A device in the 3D scene always shows the current state of the process (terminal, website, checklist, render log). Before cutting to a full-frame POV insert of that screen, the in-world screen switches first (~0.25 s earlier), so the insert feels motivated and continuity holds when cutting back.",
+    "when_to_use": "Reels mixing a 3D/photoreal set with full-frame UI inserts.",
+    "animation_sequence": [
+      "wide: screen shows state N",
+      "screen swaps to N+1",
+      "~0.25 s later: hard cut to the full-frame insert",
+      "cut back: screen still shows the same state"
+    ],
+    "duration_s": "0.25 lead",
+    "easing": "instant swaps",
+    "visual_requirements": "UI rendered as a texture on the in-scene screen and as a flat full-frame component; insert spans full width at y ~225-870 px.",
+    "reproduction": "One UI component driven by one state timeline, rendered twice: as a perspective texture in wides and full-frame in inserts. Switch state ≥7 f before the cut.",
+    "parameters": {
+      "stateTimeline": "[{frame, state}]",
+      "leadFrames": 7
+    },
+    "measurements": {
+      "summary": {
+        "lead": "switch 26.70 -> cut 26.95 (005)"
+      },
+      "per_reel": {
+        "video_005 · UI-DIEGETIC-SCREEN-INSERT": {
+          "size_px": "insert: screen spans full width, y ~225-870 px",
+          "colors": [
+            "#06050A terminal bg",
+            "#130F17 title bar"
+          ],
+          "position": "screen 0.12-0.45 H, keyboard below, caption on trackpad 0.68 H"
+        }
+      }
+    },
+    "variants": [
+      "Laptop in set (005)",
+      "037"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-PROMPT-RESULT-LOOP",
+    "name": "Prompt -> generate -> result card -> views, repeated in fixed slots",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 6
+    },
+    "formats": [
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "020",
+        "time_range": "0.00–13.00",
+        "note": "Prompt -> generate -> result card loop in fixed slots"
+      },
+      {
+        "video": "027",
+        "time_range": "0.00–13.50",
+        "note": "Prompt -> generate -> result card -> views, repeated in fixed slots"
+      }
+    ],
+    "description": "The whole reel is one redrawn chat app replaying the same state machine 3 times in near-identical ~130-frame slots: type prompt with slash command -> send flight -> header n/3 ticks -> 'Animating with /skill...' status -> preview pixel-resolves while the generated reel already plays -> card expands to ~76-79% W -> bold title blurs in -> views pill counts up -> hold -> hard cut to the next empty composer. Repetition is the argument: it works every time.",
+    "when_to_use": "Music-only template/product demos where proof is volume: N prompts, N finished results.",
+    "animation_sequence": [
+      "slot f0: cut on empty composer, keyboard up (cycle 1 may cold-open mid-typing)",
+      "f+5: '/' typed; f+6 skill chip",
+      "typing 1 char/f",
+      "send flight ~6 f; header n/3 rolls",
+      "dot-matrix preview resolves ~14 f (f53-63)",
+      "card expands ~5 f (f69-75)",
+      "title blur-in 2 f (~13 f later)",
+      "views count-up 14-20 f",
+      "hold ~30 f",
+      "hard cut at slot end"
+    ],
+    "duration_s": "4.33–4.73 per slot (130–142 f @30)",
+    "easing": "linear typing; ease-out expand; counter expo-out (020) / easeOutQuart 20 f (027)",
+    "visual_requirements": "Redrawn Claude mobile chat (bg #1B1B16, coral #CE6C52), iOS keyboard, three finished clips to embed, real view numbers.",
+    "reproduction": "<Series> of <Series.Sequence durationInFrames={131}> each rendering <PromptCycle prompt clip title views/>; every sub-step is an offset in one shared timing table so all cycles match. Expanded card x 128-980 (79% W), centre ~0.37 H.",
+    "parameters": {
+      "cycles": "[{prompt, clip, title, views}]",
+      "slotFrames": 131,
+      "timingTable": "object"
+    },
+    "measurements": {
+      "summary": {
+        "slots": "130/130/130 (020); 142/131/132 (027)",
+        "expanded_card": "76% W (020) / 79% W (027)"
+      },
+      "per_reel": {
+        "video_020 · UI-PROMPT-RESULT-LOOP": {
+          "slot_frames": 130,
+          "bg": "#1B1B16",
+          "accent": "#CE6C52",
+          "expanded_card": "x 129-950 (76% W), y ~140-1500",
+          "top_bar": "y 60-86 px"
+        },
+        "video_027 · UI-PROMPT-RESULT-LOOP": {
+          "size_px": "expanded card 853 px wide (79% W), x 128-980",
+          "colors": [
+            "#1B1B16 bg",
+            "#CE6C52 coral"
+          ],
+          "position": "card centre ~0.37 H"
+        }
+      }
+    },
+    "variants": [
+      "020 (cold open at f0)",
+      "027 (cold-opened mid-typing)"
+    ],
+    "basis": "measured",
+    "notes": "Composite of UI-PROMPT-TYPING, UI-CHAT-SEND-FLIGHT, UI-FILE-QUICKLOOK-CYCLE-style expand and UI-STAT-PILL-COUNTUP, sequenced; reuse those components."
+  },
+  {
+    "id": "UI-LIVE-COUNTDOWN-TIMER",
+    "name": "Clock UI conveys time: real-time participatory countdown, or stepped time-lapse clock",
+    "family": "UI",
+    "aliases": [
+      "UI-MENUBAR-CLOCK-SKIP"
+    ],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 6
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "032",
+        "time_range": "8.73–39.23",
+        "note": "Real-time participatory countdown pill"
+      },
+      {
+        "video": "042",
+        "time_range": "64.4–64.8",
+        "note": "In-world menubar clock time-lapse [UI-MENUBAR-CLOCK-SKIP]"
+      }
+    ],
+    "description": "A clock string drives the beat. Countdown: on the instruction verb a small dark pill appears top-right with '00:30', a '30 sec' sublabel and an orange-ringed pause icon, and counts down in real time at 1 Hz as a screen-space HUD across every camera move, so the reel itself is the 30 s hold; the VO counts the last three ticks; at 00:00 it becomes an iOS 'Timer' alert. Time-lapse: an in-world menubar clock jumps ~1 hour per frame while the battery stays at 100%, showing 'all day'.",
+    "when_to_use": "Countdown: an exercise/hold the viewer does along with the reel. Time-lapse: 'all day', 'hours later', endurance claims.",
+    "animation_sequence": [
+      "countdown: pill blurs in 2-3 f with full time",
+      "first tick ~0.8 s after appearing, then 1 Hz",
+      "00:00 on the cue word; digits fade (4 f); alert label + button fade in",
+      "time-lapse: clock text steps every frame for ~12 f"
+    ],
+    "duration_s": "countdown 30.5; time-lapse 0.4",
+    "easing": "step ticks; 3-5 f fades",
+    "visual_requirements": "Dark translucent pill ~420x110, digits ~160x70 #F7F6F6, orange ring #E8A838 at x 0.60-0.98 W, y 0.315 H. Menubar redrawn at legible size.",
+    "reproduction": "secondsLeft = 30 - Math.floor((frame-start-24)/fps); render outside the camera transform. Time-lapse: label = format(startTime + Math.floor(frame-start)*3600 s), battery fixed.",
+    "parameters": {
+      "mode": "countdown|timelapse",
+      "seconds": 30,
+      "stepPerFrame": "1h"
+    },
+    "measurements": {
+      "summary": {
+        "countdown": "in f262-264, first tick f286, 00:00 f1156, alert f1175-1177 (032)",
+        "timelapse": "8:42 PM f1932 -> 10:42 f1934 -> 11:42 f1936 (042)"
+      },
+      "per_reel": {
+        "video_032 · UI-LIVE-COUNTDOWN-TIMER": {
+          "size_px": "digits ~160x70 px (x704-863, y570-639), ring ~70 px (x908-978); pill ~420x110 px",
+          "colors": [
+            "#F7F6F6",
+            "#E8A838",
+            "#E88808"
+          ],
+          "position": "x 0.60-0.98 W, centre y 0.315 H"
+        }
+      }
+    },
+    "variants": [
+      "Participatory 1 Hz countdown HUD (032)",
+      "Menubar clock time-lapse (042) — was UI-MENUBAR-CLOCK-SKIP"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-OPTION-PICKER",
+    "name": "N options fill a panel, then one is picked",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 3
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "013",
+        "time_range": "21.00–22.73, 52.77–53.97",
+        "note": "N options fill, then one is picked"
+      },
+      {
+        "video": "030",
+        "time_range": "10.10–12.83",
+        "note": "usage log, shot 3"
+      }
+    ],
+    "description": "A dark panel with a small uppercase title and N empty slots; options fade in left to right on a 3-frame stagger, a '→ YOU PICK' label appears, then the pick gets a white outline (or blue radio tick) and the others dim. In a recap the picked card expands to full screen.",
+    "when_to_use": "The tool proposes options and the human chooses (hooks, thumbnails, scripts).",
+    "animation_sequence": [
+      "tiles fill, 3-f stagger (opacity + blur 6->0)",
+      "+10 f: '→ YOU PICK'",
+      "+25 f: outline on the pick, others to ~45% opacity"
+    ],
+    "duration_s": "0.5",
+    "easing": "ease-out per tile (est.)",
+    "visual_requirements": "Panel #141316 at ~0.07-0.94 W, 0.16-0.36 H; outline #FFFFFF 2 px r10; radio #3B82F6 (est.).",
+    "reproduction": "tiles.map((t,i)=> delay i*3: opacity + blur(6->0)); selected: border 2px #fff radius 10; others opacity 0.45.",
+    "parameters": {
+      "options": "[node]",
+      "pickIndex": "number",
+      "label": "→ YOU PICK"
+    },
+    "measurements": {
+      "summary": {
+        "timing": "f631-645 fill, f655 label, f680 pick (013)"
+      },
+      "per_reel": {
+        "video_013 · UI-OPTION-PICKER": {
+          "position": "panel ~0.07-0.94 W, 0.16-0.36 H",
+          "colors": [
+            "panel #141316",
+            "outline #FFFFFF",
+            "radio #3B82F6 (est.)"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Outline pick (013)",
+      "Radio tick pick, then UI-RULE-FILE-CARD sheet rises (030)"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-TEXT-DRAG-SELECT",
+    "name": "Selection/range wipe across a text run or span",
+    "family": "UI",
+    "aliases": [
+      "UI-TIMELINE-RANGE-BRACKET"
+    ],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 3
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "005",
+        "time_range": "27.18–27.93",
+        "note": "Text drag-select highlight"
+      },
+      {
+        "video": "039",
+        "time_range": "13.73–13.90, 42.3",
+        "note": "Gold range bracket marks a span [UI-TIMELINE-RANGE-BRACKET]"
+      }
+    ],
+    "description": "A translucent highlight rect grows left to right over a span. Text variant: a blue selection highlight sweeps a webpage headline and body copy line by line ('copy this site') without a cursor close-up. Range variant: a translucent gold box with a thin gold border widens over a time span across the tracks with an uppercase mono label above ('FIRST SECOND').",
+    "when_to_use": "Selecting/copying content; marking a span of time or a region that the VO names.",
+    "animation_sequence": [
+      "label fades in (range)",
+      "rect width grows L->R (per line for text, ~5 f for range)",
+      "holds while discussed"
+    ],
+    "duration_s": "0.2–0.75",
+    "easing": "near-linear (cursor-paced) for text; ease-out for range",
+    "visual_requirements": "Selection blue ~#2F55C8 (est.); gold #C8A868 at ~18% fill with 2 px stroke.",
+    "reproduction": "Text: per-line rects whose widths are interpolated linearly across the total selected character count. Range: width = interpolate(f,[0,5],[0,spanPx],{easing:Easing.out(Easing.cubic)}).",
+    "parameters": {
+      "mode": "textSelect|rangeBracket",
+      "lines|span": "rects",
+      "label": "string|null",
+      "colour": "token"
+    },
+    "measurements": {
+      "summary": {
+        "text": "f1631 start, full at 27.93 s (005)",
+        "range": "label f0, box f1-5 (039)"
+      },
+      "per_reel": {
+        "video_005 · UI-TEXT-DRAG-SELECT": {
+          "size_px": "n/a",
+          "colors": [
+            "selection blue ~#2F55C8 (est.)"
+          ],
+          "position": "hero copy block upper-left of the screen"
+        },
+        "video_039 · UI-TIMELINE-RANGE-BRACKET": {
+          "colors": [
+            "#C8A868"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Webpage drag-select (005)",
+      "Timeline range bracket (039) — was UI-TIMELINE-RANGE-BRACKET"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-LOCKSCREEN-NOTIF-STACK",
+    "name": "Notification stack: system cards slide in one per spoken phrase",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 2
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "013",
+        "time_range": "0.00–3.10",
+        "note": "Lock-screen notification stack states the problem"
+      },
+      {
+        "video": "044",
+        "time_range": "113.70–133.43",
+        "note": "usage log, shot 15"
+      }
+    ],
+    "description": "A lock screen (big clock) collects dark translucent notification cards ('Your last video · 6 views', 'The one before · 13 views'...). Each card slides in from the right with motion blur and stacks below the last, one per spoken phrase; the whole stack blur-fades out before the cut. States a problem as evidence the viewer recognises from their own phone.",
+    "when_to_use": "Hooks that state a pain through accumulating evidence (low views, missed calls, alerts).",
+    "animation_sequence": [
+      "f0: clock + card 1 present",
+      "per phrase: card ghost from the right (+120 px, blur 8)",
+      "+3-4 f: settled below the previous card",
+      "end: stack blur-fades out over ~3 f before the cut"
+    ],
+    "duration_s": "0.13 per card",
+    "easing": "ease-out, no overshoot",
+    "visual_requirements": "SF-Pro-like bold clock ~0.10 H; cards ~#1C1C1E at ~80% with thumbnail, small grey label over large bold number; cards 0.13-0.27 H, centred ~0.45 W.",
+    "reproduction": "per card: translateX interpolate(f,[s,s+4],[120,0],{easing:Easing.out(Easing.cubic)}) + blur 8->0 px + opacity; y = index*(cardH+12).",
+    "parameters": {
+      "cards": "[{label, value, thumb, frame}]",
+      "clock": "9:41"
+    },
+    "measurements": {
+      "summary": {
+        "card2": "ghost f33, settled f36 (013)"
+      },
+      "per_reel": {
+        "video_013 · UI-LOCKSCREEN-NOTIF-STACK": {
+          "position": "clock ~0.10 H, cards 0.13-0.27 H, centred ~0.45 W",
+          "colors": [
+            "#FFFFFF",
+            "card ~#1C1C1E 80% (est.)"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "Lock-screen notifications (013, 044)"
+    ],
+    "basis": "mixed",
+    "notes": "See UI-ERROR-DIALOG-CASCADE for the desktop failure cousin (dialogs stack down-right)."
+  },
+  {
+    "id": "UI-AGENT-FANOUT-LOG",
+    "name": "Parallel agent fan-out log with a rolling window",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 2
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "011",
+        "time_range": "4.70–8.30",
+        "note": "Parallel agent fan-out log with rolling window"
+      },
+      {
+        "video": "026",
+        "time_range": "139.97–144.47",
+        "note": "usage log, shot 22"
+      }
+    ],
+    "description": "Terminal log under 'Running N agents… (ctrl+o to expand)'. Agents append one every ~3 frames as 2-line rows (spinner + 'agent 0NN · script: <topic> · X.Xk tokens', then a highlighted model chip and the current tool call). Past ~8 rows the oldest collapse into a '+N more agents' line so the block keeps a fixed height; token counts tick every frame. Scale shown as speed.",
+    "when_to_use": "'It runs 100 agents in parallel' type claims; any scale-of-work beat in a CLI context.",
+    "animation_sequence": [
+      "f0: Running 1 agent",
+      "+2 f: 2",
+      "+8 f: 4",
+      "+14 f: 7 and first '+1 more' row",
+      "+24 f: 11, '+5 more'",
+      "~8 s: ~94 more"
+    ],
+    "duration_s": "3.6",
+    "easing": "step, one new agent every ~3 frames",
+    "visual_requirements": "Mono ~26 px line height, body #FBF8EF, coral spinner/bullet #E45B76, blue chip ~#5A6FD0 (est.), model highlight #2A1D16; block at 34-60% H.",
+    "reproduction": "agents = Math.min(100, Math.floor((frame-start)/3)); render the last 8 rows, prepend '+{agents-8} more agents'; tokens per row = base + (frame-rowStart)*rate.",
+    "parameters": {
+      "total": 100,
+      "framesPerAgent": 3,
+      "windowRows": 8
+    },
+    "measurements": {
+      "summary": {
+        "cadence": "f141 1, f143 2, f149 4, f155 7, f165 11 (011)"
+      },
+      "per_reel": {
+        "video_011 · UI-AGENT-FANOUT-LOG": {
+          "size_px": "body text row height 26 px (cap ~19 px)",
+          "colors": [
+            "#FBF8EF body text",
+            "#E45B76 spinner/bullet",
+            "blue chip ~#5A6FD0 (est.)",
+            "#2A1D16 model highlight"
+          ],
+          "position": "34-60% H"
+        }
+      }
+    },
+    "variants": [
+      "011",
+      "026"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-QA-CIRCLE-FIX",
+    "name": "Red ring flags a flaw, then the frame swaps to its fixed version",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 2
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "013",
+        "time_range": "39.80–40.57",
+        "note": "Red ring flags a flaw, the frame swaps to the fixed version"
+      },
+      {
+        "video": "039",
+        "time_range": "28.20–29.90",
+        "note": "usage log, shot 11"
+      }
+    ],
+    "description": "A panel of before-frames, each captioned with its flaw; a thin red ring draws around each problem area, then each thumbnail crossfades to the corrected frame and a green 'FIXED ✓' chip appears. Items run ~4 frames apart.",
+    "when_to_use": "Showing self-correction, QA, before/after on specific defects.",
+    "animation_sequence": [
+      "ring A starts drawing; ring B +4 f",
+      "rings closed after ~12 f",
+      "A crossfades to fixed + chip (3 f); B +4 f"
+    ],
+    "duration_s": "0.77",
+    "easing": "ring draw ease-in-out (est.); swap linear crossfade",
+    "visual_requirements": "Before/after frame pairs, ring red ~#E5484D (est.), FIXED chip as UI-CHECKLIST-CHIP green.",
+    "reproduction": "SVG circle strokeDashoffset 1->0 (pathLength=1) over 12 f Easing.inOut(Easing.cubic); image crossfade 3-4 f; chip opacity 3 f.",
+    "parameters": {
+      "pairs": "[{before, after, flaw, ring:{x,y,r}}]",
+      "stagger": 4
+    },
+    "measurements": {
+      "summary": {
+        "timing": "f1195 ring, f1207 closed, f1209-1217 swaps (013)"
+      },
+      "per_reel": {
+        "video_013 · UI-QA-CIRCLE-FIX": {
+          "colors": [
+            "ring red ~#E5484D (est.)",
+            "FIXED chip green (as SOURCE chip)"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "013",
+      "039"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-STEP-WINDOW-COUNTER",
+    "name": "Persistent step window with NN / total counter and ghost numeral",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 9
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "030",
+        "time_range": "0–38",
+        "note": "Pipeline step window with counter and ghost numeral"
+      }
+    ],
+    "description": "One macOS-style dark card (traffic lights, uppercase tracked step title like RESEARCH, right-aligned blue 'NN / 09' counter, huge near-black ghost step numeral bottom-right) carries every step of a process; only the body, title, counter and ghost numeral change per step (often on a cube turn).",
+    "when_to_use": "A numbered pipeline of 5-10 steps where each step needs its own mini-scene but the frame should stay constant.",
+    "animation_sequence": [
+      "card persistent",
+      "per step: title, counter and ghost numeral swap with the body transition"
+    ],
+    "duration_s": "persistent (0-38 s in 030)",
+    "easing": "n/a (swaps ride the body transition)",
+    "visual_requirements": "Ground #101010, card #191A1F, inner panels #282838, header hairline, blue counter; card ~0.10-0.90 W, 0.27-0.73 H (est.).",
+    "reproduction": "StepCard({index,total,title,children}); ghost numeral = 300 px bold at 6-8% white, clipped by the card overflow.",
+    "parameters": {
+      "index": "number",
+      "total": "number",
+      "title": "string",
+      "body": "node"
+    },
+    "measurements": {
+      "per_reel": {
+        "video_030 · UI-STEP-WINDOW-COUNTER": {
+          "position": "card ~0.10-0.90 W, ~0.27-0.73 H (est.)",
+          "colors": [
+            "#101010 ground",
+            "#191A1F card",
+            "#282838 panels"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "030 (9 steps)"
+    ],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "UI-CURSOR-WALKTHROUGH",
+    "name": "Cursor-driven walkthrough of a redrawn settings page",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 4
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "042",
+        "time_range": "74.4–84.7",
+        "note": "Cursor-driven settings walkthrough"
+      }
+    ],
+    "description": "On a redrawn OS/OEM settings panel, a real pointer sprite glides to the control named in the VO and clicks; a sheet springs out of the click point, sliders move and toggles flip on their spoken words. A how-to without a screen recording.",
+    "when_to_use": "Step-by-step instructions inside software ('open Battery, set the limit to 80%, turn on Optimised charging').",
+    "animation_sequence": [
+      "pointer springs between waypoints, arriving just before the control's word",
+      "click: 1-2 f press (scale 0.9)",
+      "sheet scales 0.9->1 + fades in from the click point over ~5 f",
+      "slider value interpolates / toggle flips on its word"
+    ],
+    "duration_s": "0.17 per sheet; walkthrough 4–10 s",
+    "easing": "cursor spring between waypoints; sheet ease-out ~5 f",
+    "visual_requirements": "macOS/Windows pointer sprite at true scale (~40 px tall at 1080 W, est.), redrawn panels (UI-REDRAWN-INTERFACE).",
+    "reproduction": "cursor xy = spring-interpolated waypoints (config {damping:20, stiffness:120}) with each move starting ~8 f before its word; sheet transformOrigin at click point, scale interpolate 0.9->1 + opacity over 5 f Easing.out(Easing.cubic); toggle knob translateX over 3 f.",
+    "parameters": {
+      "waypoints": "[{target, frame, action:'click'|'drag'|'hover'}]",
+      "pointer": "mac|windows"
+    },
+    "measurements": {
+      "summary": {
+        "sheet": "75.37-75.53 scale-out (042)",
+        "slider": "to 80% ~78 s",
+        "toggle": "On at 84.57 (042)"
+      }
+    },
+    "variants": [
+      "Settings walkthrough (042)",
+      "Finder double-click to open a folder (030, see UI-FILE-QUICKLOOK-CYCLE)",
+      "Cursor taps Follow on reel chrome (035)"
+    ],
+    "basis": "measured",
+    "notes": "Desktop counterpart of UI-TAP-DEMO."
+  },
+  {
+    "id": "UI-NLE-TIMELINE-STAGE",
+    "name": "Edit timeline as the persistent stage",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 4
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "039",
+        "time_range": "4.9–35.3, 50.5–56.6",
+        "note": "Edit timeline as the persistent stage"
+      }
+    ],
+    "description": "A redrawn multi-track editor (FRAMES thumbnails, gold VOICE waveform, WORDS with per-word timestamps) is the reel's main set. A fixed centre playhead capped by the brand mark; content scrolls under it in real time; the active clip is gold-outlined and the active word bold white with gold timestamp; a gold mono readout shows 'x.xx s · frame N'. Every later beat (rewind, range brackets, tallies, track build) is staged on it.",
+    "when_to_use": "Reels about editing, timing, retention or 'how this video was made'.",
+    "animation_sequence": [
+      "dissolve in from a reel's screen",
+      "plays at real time",
+      "reused per beat with scrubs/brackets"
+    ],
+    "duration_s": "up to 30 s persistent",
+    "easing": "linear playback; scrubs ease-in-out",
+    "visual_requirements": "bg #0A1219, gold waveform/outline #C8A868, pill gold #D8B868, labels #F6FAFE; tracks 0.30-0.70 H, playhead x 0.5 W.",
+    "reproduction": "<Timeline clips waveform words/>: translateX = -(frame/fps)*pxPerSec; activeWord = words.find(w => t>=w.start && t<w.end).",
+    "parameters": {
+      "clips": "[thumb]",
+      "waveform": "number[]",
+      "words": "[{text,start,end}]",
+      "pxPerSec": "number"
+    },
+    "measurements": {
+      "summary": {
+        "labels": "FRAMES label 41 px left, ~42 px block (039, f420)"
+      },
+      "per_reel": {
+        "video_039 · UI-NLE-TIMELINE-STAGE": {
+          "colors": [
+            "gold waveform/outline #C8A868",
+            "pill gold #D8B868",
+            "labels #F6FAFE",
+            "bg #0A1219"
+          ],
+          "position": "tracks 0.30-0.70 H, playhead x 0.5 W; FRAMES label 41 px left, ~42 px tall block (measured f420)"
+        }
+      }
+    },
+    "variants": [
+      "039"
+    ],
+    "basis": "measured",
+    "notes": "Companion moves: UI-SCROLL-BLUR (rewind scrub), UI-TEXT-DRAG-SELECT (range bracket), UI-REEL-ASSEMBLY-LAYERS (track build)."
+  },
+  {
+    "id": "UI-QUOTE-CARD-COLLAPSE-PILL",
+    "name": "Quote card collapses into a docked source pill",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 3
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "021",
+        "time_range": "4.57–4.70, 86.6–86.7",
+        "note": "Quote card collapses into a source pill"
+      }
+    ],
+    "description": "After a quote is read, the card body crops upward into its header row, which shrinks into a small cream pill ('Sam Altman, Cheeky Pint') that stays docked above the next visual as its citation. Keeps attribution on screen without a second card.",
+    "when_to_use": "Transitioning out of any quote, letter or source card into the visual it supports.",
+    "animation_sequence": [
+      "f0: card full",
+      "f1-3: body height collapses (crop), next scene visible behind",
+      "f4: pill docked at the top of the new visual"
+    ],
+    "duration_s": "0.17 (5 f)",
+    "easing": "ease-in-out (est.)",
+    "visual_requirements": "Card whose header row can stand alone as a pill; cream pill docks at ~0.26 H above the hero.",
+    "reproduction": "Animate height to headerH and width to pillW over 5 f with overflow hidden (crop, not scale), then translate to dock position.",
+    "parameters": {
+      "header": "string",
+      "dockRect": "rect"
+    },
+    "measurements": {
+      "summary": {
+        "timing": "f137 full, f138-140 collapse, f141 docked (021)"
+      },
+      "per_reel": {
+        "video_021 · UI-QUOTE-CARD-COLLAPSE-PILL": {
+          "position": "pill docks just above the hero at ~0.26 H"
+        }
+      }
+    },
+    "variants": [
+      "Podcast quote (021)",
+      "Letter of intent (021)"
+    ],
+    "basis": "measured",
+    "notes": "Crop/mask mechanics, so kept separate from UI-CHAT-SEND-FLIGHT (scale flight)."
+  },
+  {
+    "id": "UI-FILE-QUICKLOOK-CYCLE",
+    "name": "Card/file expands from its slot to a centred full preview, then returns",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "030",
+        "time_range": "30.67–33.33",
+        "note": "Delivered files preview one by one in Quick Look"
+      }
+    ],
+    "description": "Items sitting in a grid or folder are promoted one at a time: each scales and translates from its slot rect to a large centred preview on its spoken word (video plays, image, text card), then shrinks back to its slot as a live thumbnail, often gaining a green check. The general 'card expand to fullscreen' move; the Quick Look variant opens a Finder folder with a cursor double-click and ends on 'Ready to post'.",
+    "when_to_use": "Revealing deliverables one by one, expanding a picked option or generated result to full size, inspecting one item from a set.",
+    "animation_sequence": [
+      "container opens (cursor double-click on folder, ~9 f)",
+      "items pop into slots",
+      "on item word: FLIP slot rect -> centre rect over ~4 f",
+      "preview plays ~0.6 s",
+      "returns to slot (~4 f), check mark pops",
+      "end status line ('Ready to post')"
+    ],
+    "duration_s": "~0.6 per item; 2.7 for three items",
+    "easing": "~4-frame scale ease-out (both directions)",
+    "visual_requirements": "Redrawn Finder (or grid), real deliverable thumbnails, green check chip.",
+    "reproduction": "rect = lerpRect(slotRect, centreRect, p) with p from interpolate(f,[w,w+4],[0,1],Easing.out(Easing.cubic)) and back 4 f before the next word; content <OffthreadVideo> keeps playing in both states.",
+    "parameters": {
+      "items": "[{thumb, media, word}]",
+      "centreRect": "rect (~76-79% W)",
+      "returnToSlot": true
+    },
+    "measurements": {
+      "summary": {
+        "folder_open": "f920-929; previews ~0.6 s each (030 @15 fps sampling)"
+      }
+    },
+    "variants": [
+      "Finder Quick Look cycle (030)",
+      "Generated result card expands to 76-79% W (020, 027 in UI-PROMPT-RESULT-LOOP)",
+      "Picked option expands to full screen in recap (013, UI-OPTION-PICKER)",
+      "Card promoted into a full app window (016, UI-ERROR-DIALOG-CASCADE)"
+    ],
+    "basis": "measured",
+    "notes": "Only one reel uses the full cycle, but the expand step recurs inside other patterns; build it as one reusable FLIP component."
+  },
+  {
+    "id": "UI-INLINE-KARAOKE-MIRROR",
+    "name": "UI text lights word by word in sync with the caption",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "040",
+        "time_range": "77.10–78.50",
+        "note": "Real UI line lights word by word with the caption"
+      }
+    ],
+    "description": "When the VO quotes text that exists inside a redrawn UI ('iPhone Findable After Power Off'), those words inside the UI turn bold white one at a time on the same frame the caption word appears; the rest of the line stays grey. Ties the narration to the exact on-screen label.",
+    "when_to_use": "Whenever the narrator reads a UI label, setting name or button text verbatim.",
+    "animation_sequence": [
+      "per word: span weight 700 + #FFF at word.start",
+      "remaining words stay grey"
+    ],
+    "duration_s": "1.4 for five words",
+    "easing": "instant swap per word",
+    "visual_requirements": "Redrawn UI text split into word spans; active #FFFFFF, inactive ~#9AA0B4 (est.).",
+    "reproduction": "Share the caption word-timing array; span style = frame >= wordStart ? {fontWeight:700, color:'#fff'} : inactive.",
+    "parameters": {
+      "words": "[{text, start}]"
+    },
+    "measurements": {
+      "summary": {
+        "timing": "f2313, f2328, f2346, f2355, ~f2360 (040)"
+      },
+      "per_reel": {
+        "video_040 · UI-INLINE-KARAOKE-MIRROR": {
+          "colors": [
+            "active #FFFFFF",
+            "inactive grey ~#9AA0B4 (est.)"
+          ],
+          "position": "line under the slider ~0.37 H"
+        }
+      }
+    },
+    "variants": [
+      "040"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "UI-STRIKE-CROSS-OUT",
+    "name": "Red strike + circled X negates a value in a UI",
+    "family": "UI",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "031",
+        "time_range": "20.47–21.80",
+        "note": "Red strike + circled X on a UI value"
+      }
+    ],
+    "description": "On the spoken noun, a red line draws left to right through a value in a redrawn UI (IP address, port-forward row), the text drops to grey, a red circled X pops beside it and related toggles flip off. One per item = 'you no longer need this'.",
+    "when_to_use": "Removing steps, settings or requirements ('no more port forwarding').",
+    "animation_sequence": [
+      "f0: strike starts",
+      "f4: full strike, text grey",
+      "f8-10: circled X pops",
+      "repeat per item; toggles flip off"
+    ],
+    "duration_s": "0.33",
+    "easing": "linear wipe 4 f; X pop ease-out 2 f",
+    "visual_requirements": "Works on light cards (#FCFCFD); red ~#D84848 (est.); X ~44 px.",
+    "reproduction": "line scaleX 0->1 over 4 f, transformOrigin left; text colour -> grey; X scale 1.3->1 + opacity over 2 f.",
+    "parameters": {
+      "targets": "[{rect, frame}]"
+    },
+    "measurements": {
+      "summary": {
+        "timing": "f614 start, f618 full, f622-624 X (031)"
+      },
+      "per_reel": {
+        "video_031 · UI-STRIKE-CROSS-OUT": {
+          "size_px": "X ~44 px (est.)",
+          "colors": [
+            "red ~#D84848 (est.)",
+            "card #FCFCFD"
+          ],
+          "position": "router card 0.31-0.40 H"
+        }
+      }
+    },
+    "variants": [
+      "031"
+    ],
+    "basis": "measured",
+    "notes": "Related DIA negation strike crosses whole rows without the X."
+  },
+  {
+    "id": "UI-PHONE-CONTROLLER-DOCK",
+    "name": "Hand-held phone app docked as a HUD over a 3D scene",
+    "family": "UI",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 4
+    },
+    "formats": [
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "034",
+        "time_range": "0–4.3, 36.5–38.4, 67–77.2",
+        "note": "Hand-held controller phone docked over the 3D scene"
+      }
+    ],
+    "description": "A phone running a redrawn controller app (live camera feed, d-pad, log) sits in the lower-left of the stage layered over the 3D world; presses update the app; it slides down and out with slight rotation whenever the camera dives or the scene moves on.",
+    "when_to_use": "Remote-control or companion-app stories set in a 3D world.",
+    "animation_sequence": [
+      "phone at rest bottom-left",
+      "press: app state updates",
+      "exit: slides down with slight rotation over 8-12 f"
+    ],
+    "duration_s": "0.3 exit",
+    "easing": "ease-in exit (cubic)",
+    "visual_requirements": "Phone render held by hands (product prop, no character), redrawn dark app UI; x 0-0.4 W, y 0.5-1.0 H.",
+    "reproduction": "Absolutely positioned layer outside the camera transform; exit translateY interpolate with Easing.in(Easing.cubic) + rotate 0->6deg over 10 f.",
+    "parameters": {
+      "app": "node",
+      "exitFrames": 10
+    },
+    "measurements": {
+      "per_reel": {
+        "video_034 · UI-PHONE-CONTROLLER-DOCK": {
+          "position": "x 0-0.4 W, y 0.5-1.0 H"
+        }
+      }
+    },
+    "variants": [
+      "034"
+    ],
+    "basis": "measured",
+    "notes": "Source shows hands holding the phone; for our builds use the phone alone or cropped hands, never a character."
+  },
+  {
+    "id": "UI-ASM-TRACE-PANEL",
+    "name": "Disassembly/log panel with a stepping row cursor",
+    "family": "UI",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 2
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "024",
+        "time_range": "15.0–27.0",
+        "note": "Disassembly panel with stepping cursor"
+      }
+    ],
+    "description": "A dark mono panel docked under the device lists instruction rows ('main+0x...'); a white triangle cursor steps row by row, the current row turns white, and a failing row turns red with a grey source footnote.",
+    "when_to_use": "Low-level debugging/exploit explanations where execution order matters.",
+    "animation_sequence": [
+      "rows dim grey",
+      "cursor steps one row per beat",
+      "error row turns red + footnote"
+    ],
+    "duration_s": "per step instant (stepped)",
+    "easing": "stepped",
+    "visual_requirements": "Mono font, dark card at 0.70-0.74 H, full width minus 24 px; red error text.",
+    "reproduction": "List with activeIndex = stepTable(frame); cursor translateY = activeIndex*rowH (instant or 2 f ease-out).",
+    "parameters": {
+      "rows": "[string]",
+      "steps": "[{frame, index}]",
+      "errorIndex": "number|null"
+    },
+    "measurements": {
+      "per_reel": {
+        "video_024 · UI-ASM-TRACE-PANEL": {
+          "position": "0.70-0.74 H, full width minus 24 px",
+          "colors": [
+            "red error text"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "024"
+    ],
+    "basis": "estimated",
+    "notes": "One reel; estimated basis. The code editor line-walk in UI-CODE-RENDER-SPLIT is the closest cousin."
+  },
+  {
+    "id": "UI-CUE-TOKEN-PIN",
+    "name": "Code cue tokens lock to pins on the voice waveform",
+    "family": "UI",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "030",
+        "time_range": "18.17–18.57",
+        "note": "Code cue tokens lock to waveform pins"
+      }
+    ],
+    "description": "On 'locked', each cue('word') string in the editor gets a gold outline pill, top to bottom, and a gold pin with the same word pops onto the voice waveform at that word's time (2-frame stagger per pair). Then a playhead and frame counter start. Shows code synced to voice.",
+    "when_to_use": "Explaining that animation is timed to the voiceover.",
+    "animation_sequence": [
+      "pair i (token outline + pin) pops at +2i f",
+      "playhead + frame counter start on 'frame by frame'"
+    ],
+    "duration_s": "0.4",
+    "easing": "pop",
+    "visual_requirements": "Code editor and waveform strip in one card; gold ~#E8B040 (est.).",
+    "reproduction": "Shared stagger index for token outline and pin; pin = vertical gold line + dot + label, scale pop 2 f.",
+    "parameters": {
+      "cues": "[{word, line, time}]",
+      "stagger": 2
+    },
+    "measurements": {
+      "per_reel": {
+        "video_030 · UI-CUE-TOKEN-PIN": {
+          "colors": [
+            "gold ~#E8B040 (est.)"
+          ]
+        }
+      }
+    },
+    "variants": [
+      "030"
+    ],
+    "basis": "measured",
+    "notes": "Narrow; keep for meta/making-of reels."
+  },
+  {
+    "id": "UI-FILE-WRITE-REFUTE",
+    "name": "Hypothetical UI action shown, then refuted by a source",
+    "family": "UI",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "036",
+        "time_range": "5.9–8.0",
+        "note": "Hypothetical file write, then refuted"
+      }
+    ],
+    "description": "To voice the viewer's fear, a mono file row appears ('kitchen_2026-10-23.wav - writing to flash') with a size counter ticking +1 KB per frame; it switches to 'deleting' and is replaced by a sourced quote that refutes it.",
+    "when_to_use": "Myth-busting: show the feared behaviour literally, then disprove it.",
+    "animation_sequence": [
+      "row blurs in (3 f)",
+      "counter ticks +1 KB/f",
+      "status -> 'deleting'",
+      "crossfade to quote + footnote"
+    ],
+    "duration_s": "2.1",
+    "easing": "linear counter",
+    "visual_requirements": "Flash chip icon, mono font, left-aligned ~0.53 H; quote card with source.",
+    "reproduction": "Row with KB = startKB + (frame-start); status string swap at frame; crossfade 4 f to quote.",
+    "parameters": {
+      "filename": "string",
+      "kbPerFrame": 1,
+      "refuteAt": "frame",
+      "quote": "string"
+    },
+    "measurements": {
+      "summary": {
+        "counter": "2 -> 13 KB over f180-186 (036)"
+      },
+      "per_reel": {
+        "video_036 · UI-FILE-WRITE-REFUTE": {
+          "position": "left-aligned ~0.53 H"
+        }
+      }
+    },
+    "variants": [
+      "036"
+    ],
+    "basis": "mixed",
+    "notes": "Narrow narrative device; one reel."
+  }
+]

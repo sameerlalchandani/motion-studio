@@ -1,0 +1,478 @@
+{
+  "video": "video_029",
+  "topic": "How PCA squeezes 512-dimension photo embeddings into 2D, and why max variance can erase the cats/dogs split",
+  "sampling": "5 contact sheets at 1 fps (81 frames) + 14 frame_strip close-ups at 30 fps (560 frames, ~18.7 s frame by frame: 0-1.3, 3.9-5.2, 12.6-13.9, 17.9-19.2, 21.0-22.3, 37.3-38.6, 43.5-44.8, 46.4-47.7, 51.4-52.7, 58.9-60.2, 62.1-63.4, 67.9-69.2, 72.8-74.1, 76.6-77.9) + measure_frame on 9 frames. Shot boundaries outside the close-ups are from the 1 fps sheets (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 3.9,
+      "narration": "How does PCA squeeze 512 dimensions into just two?",
+      "visual_concept": "Hook: a 3D cloud of ~10,000 tiny photo thumbnails (an embedding space) assembles, slowly orbits, then the camera swings to top-down so it becomes a flat 2D PC1/PC2 scatter: the whole story in 4 s.",
+      "layout": "No narrator for 0-3.9 s. Cloud fills ~0.27-0.70 H, 3D box floor with faint 'dim 1/dim 2' axis labels; caption band at 0.19 H.",
+      "elements": ["photo-thumbnail-point-cloud", "3d-axis-box", "2d-scatter-axes"],
+      "caption_style": "keyword-box (PCA, 512)",
+      "animations": [
+        {"what": "thumbnail cloud assembles", "type": "swarm converge", "from": "scattered over full frame", "start": 0.0, "end": 0.4, "easing": "ease-out", "basis": "measured: frames 0-12, flow burst 0.03-0.57 peak 0.17", "notes": "Stragglers outside the cluster pull inward; near-camera tiles larger and soft."},
+        {"what": "camera orbits cloud to top-down", "type": "orbit into orthographic 2D", "from": "3/4 perspective", "start": 1.13, "end": 3.9, "easing": "ease-in (slow start)", "basis": "estimated: flow burst 1.13-3.63 peaks at 3.1 (0.79), sheets 1-4 s", "notes": "Ends as 2D scatter with PC 1 / PC 2 axes and ticks (4.0 s)."}
+      ],
+      "transition_out": {"type": "morph (axes fade, element extracted)", "duration": 0.2, "basis": "measured: f120-126"},
+      "sfx_guess": "unverifiable (candidates 1.58, 2.11 sit 0.14-0.21 s from word starts)",
+      "pattern_ids": ["OBJ-THUMB-SWARM-ASSEMBLE", "CAM-ORBIT-REVEAL", "CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "CAP-PHRASE-CLEAR"]
+    },
+    {
+      "id": 2, "start": 3.9, "end": 9.3,
+      "narration": "An AI turns each photo into a list of 512 numbers.",
+      "visual_concept": "One dot is plucked out of the cloud and becomes a framed cat photo; it feeds a 'CLIP ViT-B/32' network panel (patch tiles stream in, layers glow), which outputs a mono number column counting to '512 numbers'. Then the photo shrinks back into a dot: '1 photo = 1 dot'.",
+      "layout": "Photo card left ~0.06-0.16 W at ~0.33 H, model panel centre-left, number column right; cloud sinks to lower stage (0.50-0.68 H). Narrator from 4.0 s bottom-right.",
+      "elements": ["framed-photo-card", "nn-model-panel", "patch-tiles", "mono-vector-column", "count-label", "dot-callout-label"],
+      "caption_style": "keyword-box (512)",
+      "animations": [
+        {"what": "plot axes fade, model panel fades in", "type": "opacity crossfade", "from": "-", "start": 4.03, "end": 4.2, "easing": "linear", "basis": "measured: f121-126", "notes": "Panel arrives as a dim translucent rect, then gains contrast."},
+        {"what": "one thumbnail plucked into a photo card", "type": "extract + scale + translate", "from": "inside cloud (centre)", "start": 4.13, "end": 4.43, "easing": "ease-out", "basis": "measured: f124-133", "notes": "Grows ~10x while moving up-left; white 3 px frame; rest of the cloud stays."},
+        {"what": "patch tiles stream into model input", "type": "particle stream, stagger", "from": "photo card", "start": 4.67, "end": 4.97, "easing": "ease-out", "basis": "measured: f140-149", "notes": "Small orange/pink tiles fly in and stack as the input column."},
+        {"what": "layers light up", "type": "glow sweep left to right", "from": "input layer", "start": 4.87, "end": 5.2, "easing": "linear", "basis": "measured: f146-156", "notes": "Each node column becomes a white glowing ellipse; '1 photo' / 'AI model' labels fade in at f154."},
+        {"what": "vector column + counter", "type": "rows type in + live count", "from": "-", "start": 5.5, "end": 7.3, "easing": "est. linear", "basis": "estimated: sheets 5-7 s show '454 numbers' then '512 numbers'", "notes": "Mono rows 'index  value', last row bold white."},
+        {"what": "photo returns to dot", "type": "shrink into point + callout", "from": "card", "start": 8.0, "end": 9.0, "easing": "est. ease-in-out", "basis": "estimated: sheets 8-9 s", "notes": "Cloud fades to grey dots, white ring on one dot with '1 photo = 1 dot' pill."}
+      ],
+      "transition_out": {"type": "morph (cloud fades, rays grow from origin)", "duration": 0.5, "basis": "estimated"},
+      "sfx_guess": "unverifiable (4.60 candidate 0.14 s from a word)",
+      "pattern_ids": ["OBJ-POINT-PLUCK-CARD", "DIA-NN-FORWARD-PASS", "TXT-LIVE-COUNTER", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 3, "start": 9.3, "end": 12.6,
+      "narration": "So every photo is a dot in a space with 512 dimensions, and nobody can picture that.",
+      "visual_concept": "Dimensions as rays: axes are added from one origin as a white starburst while '2 -> 371 -> 512 dimensions' counts up; on 'nobody can picture that' it resets to 3 labelled axes.",
+      "layout": "Starburst centred ~0.43 H, ~60% W; counter bottom-left of stage ~0.68 H.",
+      "elements": ["axis-starburst", "dimensions-counter", "axis-labels"],
+      "caption_style": "keyword-box (512, nobody)",
+      "animations": [
+        {"what": "rays accumulate", "type": "line stagger + counter", "from": "origin", "start": 9.4, "end": 11.0, "easing": "est. ease-in (count accelerates)", "basis": "estimated: sheets 9-11 s (2, 371, 512)", "notes": "Thin white rays, longer ones brighter; dim 1/2/3 labels stay."},
+        {"what": "starburst collapses to 3 axes", "type": "fade/collapse", "from": "-", "start": 11.6, "end": 12.5, "easing": "ease-in", "basis": "estimated: flow burst 11.57-12.5 peak 12.3"}
+      ],
+      "transition_out": {"type": "camera push into 3D grid box", "duration": 0.37, "basis": "measured: f390-401"},
+      "sfx_guess": "candidate at 10.84 (0.40 s from nearest word start); unverifiable",
+      "pattern_ids": ["DIA-AXIS-STARBURST", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 4, "start": 12.6, "end": 17.9,
+      "narration": "PCA, Principal Component Analysis, flattens it while losing as little as possible.",
+      "visual_concept": "Stage header 'PCA' expands word by word to 'PCA = Principal Component Analysis' (bold initials). Camera pushes from 3 axes into a gridded 3D box; a white dot cloud appears and squashes flat onto a plane tagged 'flat: 2 dimensions'.",
+      "layout": "Header centred at 0.30 H (measured), 61% W wide; 3D box 0.33-0.70 H.",
+      "elements": ["acronym-header", "3d-grid-box", "white-dot-cloud", "projection-plane", "tag-pill"],
+      "caption_style": "keyword-box (PCA, principal, little)",
+      "animations": [
+        {"what": "header 'PCA' appears", "type": "cut-in", "from": "-", "start": 12.73, "end": 12.77, "easing": "-", "basis": "measured: f382 (leads spoken 'PCA' 12.98 by 0.25 s)"},
+        {"what": "header expands", "type": "word-by-word append, synced to VO", "from": "-", "start": 13.6, "end": 15.0, "easing": "-", "basis": "measured: '= Principal' at f408; rest from sheets", "notes": "Initial letters P, C, A bold white; other letters regular grey."},
+        {"what": "camera push into grid box", "type": "dolly-in, axes slide off right", "from": "-", "start": 13.0, "end": 13.37, "easing": "ease-in", "basis": "measured: f390-401"},
+        {"what": "dot cloud flattens onto plane", "type": "vertical squash onto plane", "from": "3D", "start": 15.3, "end": 17.0, "easing": "est. ease-in-out", "basis": "estimated: sheets 15-17 s"}
+      ],
+      "transition_out": {"type": "swarm assemble (dots replaced by photos)", "duration": 0.9, "basis": "measured: f538-565"},
+      "sfx_guess": "candidate at 12.76 (0.22 s from word), coincides with header cut-in; unverifiable",
+      "pattern_ids": ["TXT-ACRONYM-EXPAND-HEADER", "CAM-ZOOM-DIVE", "DIA-PROJECT-ONTO-PLANE"]
+    },
+    {
+      "id": 5, "start": 17.9, "end": 20.1,
+      "narration": "Take 10,000 photos as a cloud of dots.",
+      "visual_concept": "Thousands of photo thumbnails fly in from in front of the camera (large, soft, overscaled) and settle into the 3D box as a structured cloud; footnote '1 square = 1 photo · all 10,000 shown'.",
+      "layout": "Swarm fills full stage width for ~0.5 s, then cloud 0.36-0.66 H; footnote bottom-left ~0.70 H.",
+      "elements": ["photo-thumbnail-point-cloud", "3d-grid-box", "scale-footnote"],
+      "caption_style": "keyword-box (10,000, cloud)",
+      "animations": [
+        {"what": "thumbnail swarm flies in", "type": "depth swarm, z toward set", "from": "camera / all edges", "start": 17.93, "end": 18.5, "easing": "ease-out", "basis": "measured: f538-555; events lists 6 'hard changes' 18.07-18.47 inside this move", "notes": "White dots dissolve under the incoming tiles."},
+        {"what": "swarm settles into cluster", "type": "converge", "from": "-", "start": 18.5, "end": 18.85, "easing": "ease-out (expo-like)", "basis": "measured: f555-566"}
+      ],
+      "transition_out": {"type": "continuous (direction arrow and drop-lines grow)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable (17.98 transient sits 0.18 s after 'Take')",
+      "pattern_ids": ["OBJ-THUMB-SWARM-ASSEMBLE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 6, "start": 20.1, "end": 24.6,
+      "narration": "PCA looks for the direction where the dots are the most spread out. That's your first principal component.",
+      "visual_concept": "A blue direction arrow under the cloud; every photo drops a hairline to it and a histogram of projections builds on the arrow. The cloud rotates so the projection widens while a pill reads '5.7% -> 13.3% -> 13.4% of the variance'; then the arrow lifts into the cloud as 'PC 1 · 13.4% of the variance'.",
+      "layout": "Arrow + histogram along ~0.62 H, pill centred under it; cloud above.",
+      "elements": ["direction-arrow", "drop-lines", "projection-histogram", "variance-pill", "pc-vector-label"],
+      "caption_style": "keyword-box (spread)",
+      "animations": [
+        {"what": "candidate direction sweeps", "type": "cloud rotation + histogram re-forms", "from": "-", "start": 21.0, "end": 22.3, "easing": "ease-in-out", "basis": "measured: f630-669; flow burst 21.17-22.0", "notes": "Histogram goes from one narrow hump to two wide humps; lines stay vertical."},
+        {"what": "variance % climbs", "type": "live counter", "from": "5.7%", "start": 21.0, "end": 23.0, "easing": "est. ease-out", "basis": "estimated: sheets 21-23 s"},
+        {"what": "arrow promoted into cloud as PC 1 vector", "type": "lift + rotate", "from": "floor", "start": 23.3, "end": 23.67, "easing": "ease-in-out", "basis": "estimated: flow burst 23.3-23.67 peak 2020 px/s"}
+      ],
+      "transition_out": {"type": "orbit (cloud rotates so PC1 is vertical)", "duration": 1.2, "basis": "estimated: flow burst 24.07-25.3"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PROJECTION-HISTOGRAM-SWEEP", "TXT-LIVE-COUNTER", "CAM-ORBIT-REVEAL"]
+    },
+    {
+      "id": 7, "start": 24.6, "end": 29.6,
+      "narration": "Then, it looks for a second direction, at a right angle to the first, that catches the most spread that's left.",
+      "visual_concept": "Same projection device repeated in orange at a right angle: orange dashed arrow and histogram, '5.7% -> 6.9%' tag, becomes 'PC 2 · 6.9%'. PC1 pill stays top-left as persistent legend.",
+      "layout": "PC1 pill docked ~0.36 H left; orange axis on floor ~0.62 H.",
+      "elements": ["pc1-pill", "orange-direction-arrow", "projection-histogram", "pc2-pill"],
+      "caption_style": "keyword-box (second, right, spread)",
+      "animations": [
+        {"what": "orange arrow draws", "type": "dashed line draw-on", "from": "right", "start": 25.8, "end": 26.3, "easing": "est. ease-out", "basis": "estimated: sheets 26-27 s"},
+        {"what": "PC2 arrow promoted into cloud", "type": "lift + rotate", "from": "floor", "start": 29.27, "end": 29.57, "easing": "ease-out", "basis": "estimated: flow burst 29.27-29.57"}
+      ],
+      "transition_out": {"type": "camera pull-back into 3D box", "duration": 1.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable (28.05 candidate 0.13 s from word)",
+      "pattern_ids": ["DIA-PROJECTION-HISTOGRAM-SWEEP", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 8, "start": 29.6, "end": 33.7,
+      "narration": "It could keep going one direction for each of the 512 dimensions.",
+      "visual_concept": "Pull back into the 3D box: green 'PC 3 · 5.5%' vector joins; a grey pill counts 'PC 4 ... PC 4 -> PC 250 -> PC 512'.",
+      "layout": "Three vectors from cloud centre, label pills stacked top-left; counter pill right edge ~0.52 H.",
+      "elements": ["pc-vectors-rgb", "pc-label-pills", "range-counter-pill", "3d-grid-box"],
+      "caption_style": "keyword-box (512)",
+      "animations": [
+        {"what": "PC range counter", "type": "live counter", "from": "PC 4", "start": 30.6, "end": 33.0, "easing": "est. ease-in", "basis": "estimated: sheets 31-33 s"}
+      ],
+      "transition_out": {"type": "continuous (PC3+ fade, plane appears)", "duration": 0.5, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-LIVE-COUNTER", "FX-FOCUS-DIM"]
+    },
+    {
+      "id": 9, "start": 33.7, "end": 39.0,
+      "narration": "But for a 2D picture, you keep just the first two, and every dot drops flat onto them.",
+      "visual_concept": "PC3 and the range pill fade; a translucent plane spans PC1 and PC2; every photo hangs on a hairline to the plane and on 'drops' slides down onto it.",
+      "layout": "Plane in 3/4 view across 0.45-0.70 H; PC pills ride the arrow tips.",
+      "elements": ["projection-plane", "drop-lines", "pc-vector-label"],
+      "caption_style": "keyword-box (2D, drops)",
+      "animations": [
+        {"what": "points fall onto plane", "type": "projection drop", "from": "above plane", "start": 37.3, "end": 37.87, "easing": "ease-in (gravity-like)", "basis": "measured: f1119-1136; flow burst 37.37-37.83 peak at 0.86", "notes": "Hairlines shorten with the points; the highest tiles travel furthest; no bounce."}
+      ],
+      "transition_out": {"type": "orbit (plane turns to face camera)", "duration": 1.5, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PROJECT-ONTO-PLANE", "FX-FOCUS-DIM"]
+    },
+    {
+      "id": 10, "start": 39.0, "end": 43.5,
+      "narration": "Out of every flat view, that's the one that keeps the most spread, and that spread is called variance.",
+      "visual_concept": "The flattened plane rotates to face camera and becomes a plain 2D scatter with axes; a callout reads 'this flat view keeps 15.3% -> 20.0% -> 20.3% of the spread', then 'spread' swaps to 'variance' on the spoken word.",
+      "layout": "Scatter 0.30-0.62 H; callout pill under it at ~0.66 H.",
+      "elements": ["2d-scatter-axes", "pc-vector-label", "stat-callout-pill"],
+      "caption_style": "keyword-box (most, variance)",
+      "animations": [
+        {"what": "plane orbits to front", "type": "3D rotate to orthographic", "from": "3/4", "start": 39.4, "end": 41.3, "easing": "ease-in-out", "basis": "estimated: bursts 39.43-40.17, 40.5-41.33"},
+        {"what": "spread counter", "type": "live counter", "from": "15.3%", "start": 39.8, "end": 41.4, "easing": "est. ease-out", "basis": "estimated: sheets 39-41 s"},
+        {"what": "term swap spread -> variance", "type": "word swap in label", "from": "-", "start": 42.0, "end": 43.0, "easing": "-", "basis": "estimated: sheets 42-43 s"}
+      ],
+      "transition_out": {"type": "morph scatter -> 3D scree bars", "duration": 1.0, "basis": "measured: f1306-1336"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-ORBIT-REVEAL", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 11, "start": 43.5, "end": 46.9,
+      "narration": "And that's exactly the trap. More variance doesn't mean more important.",
+      "visual_concept": "The scatter tilts into a 3D floor and becomes a scree chart: blue PC1, orange PC2, green PC3 then a long grey tail to PC 512 (log scale). 'more variance' tag on PC1. An inset window zooms on PC 97-102 where one red bar is the 'cats/dogs gap direction · 0.14% of the variance'.",
+      "layout": "Chart 0.32-0.66 H, y-label '% of the variance', x-label 'direction: PC 1 to PC 512 (log scale)'; inset top-right.",
+      "elements": ["scree-bar-chart", "pc-label-pills", "tag-pill", "inset-zoom-window", "red-highlight-bar"],
+      "caption_style": "keyword-box (important)",
+      "animations": [
+        {"what": "scatter -> scree morph", "type": "tilt + bars rise with stagger + points dissolve", "from": "-", "start": 43.53, "end": 44.47, "easing": "ease-out", "basis": "measured: f1306-1334", "notes": "Axes fade f1306-09; plane tilts f1309-16; bars rise left to right f1315-24; PC pills ride down to their bars f1321-28; axis labels fade in f1331."},
+        {"what": "inset zoom window opens", "type": "rect grows from a point with leader", "from": "tail region", "start": 45.9, "end": 46.3, "easing": "est. ease-out", "basis": "estimated: sheet 46 s shows dark rect; populated at 46.4 (f1392)"}
+      ],
+      "transition_out": {"type": "swarm wipe (thumbnails rain through)", "duration": 0.5, "basis": "measured: f1407-1422"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-SCATTER-TO-SCREE", "DIA-INSET-ZOOM-WINDOW"]
+    },
+    {
+      "id": 12, "start": 46.9, "end": 51.9,
+      "narration": "Take two groups, the cats and the dogs. In the full 512 dimensions, they're completely apart.",
+      "visual_concept": "A cascade of thumbnails falls through the chart and gathers as a new 3D cloud of 2,000 cats and dogs; each tile gets a legend-coloured frame (orange cats, blue dogs) and they separate into two stacked groups. Legend pill 'cats / dogs' top; header 'In the full 512 dimensions: apart'.",
+      "layout": "Legend pill ~0.31 H centre; cloud 0.34-0.66 H with 3D axis ticks right.",
+      "elements": ["photo-thumbnail-point-cloud", "class-colour-frames", "legend-pill", "stage-header-line"],
+      "caption_style": "keyword-box (512)",
+      "animations": [
+        {"what": "thumbnail rain wipe", "type": "swarm falls from top, replaces chart", "from": "top", "start": 46.9, "end": 47.37, "easing": "ease-out", "basis": "measured: f1407-1421", "notes": "Chart fades under the falling tiles within 3 frames."},
+        {"what": "cloud settles", "type": "converge", "from": "-", "start": 47.37, "end": 47.7, "easing": "ease-out", "basis": "measured: f1421-1431"},
+        {"what": "class frames + split", "type": "recolour + separate", "from": "-", "start": 48.3, "end": 50.5, "easing": "est. ease-in-out", "basis": "estimated: sheets 48-50 s"}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable (50.07 candidate 0.19 s from word)",
+      "pattern_ids": ["TRN-SWARM-WIPE", "DIA-CLASS-SPLIT-CUT", "CAP-KEYWORD-LEGEND-COLOUR"]
+    },
+    {
+      "id": 13, "start": 51.9, "end": 55.6,
+      "narration": "One cut splits every cat from every dog,",
+      "visual_concept": "A white hairline draws left to right between the two groups; legend gains '— one cut: 2,000 of 2,000 right'.",
+      "layout": "Line at ~0.47 H across the cloud width.",
+      "elements": ["separator-line", "accuracy-legend-row"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "cut line draws", "type": "line draw-on L->R", "from": "left", "start": 52.07, "end": 52.5, "easing": "ease-out", "basis": "measured: f1562-1575 (13 frames), starts on 'cut' 52.12"}
+      ],
+      "transition_out": {"type": "camera dive into the gap", "duration": 0.8, "basis": "estimated: flow burst 54.8-56.3"},
+      "sfx_guess": "unverifiable (52.81 candidate 0.13 s from word)",
+      "pattern_ids": ["DIA-CLASS-SPLIT-CUT"]
+    },
+    {
+      "id": 14, "start": 55.6, "end": 59.4,
+      "narration": "but that gap runs along a direction with very little variance. So PCA drops it,",
+      "visual_concept": "Camera dives into the gap: tiles fill the frame, a red band marks 'the gap direction · 0.14% of the variance', PC1 label at bottom; on 'drops' the band label is struck 'dropped'.",
+      "layout": "Full-stage close-up of tiles; red band horizontal ~0.48 H.",
+      "elements": ["red-gap-band", "strike-label", "pc-vector-label"],
+      "caption_style": "keyword-box (drops)",
+      "animations": [
+        {"what": "dive into gap", "type": "push-in", "from": "-", "start": 55.6, "end": 56.3, "easing": "est. ease-in-out", "basis": "estimated: burst 54.8-56.3 peak 55.63"},
+        {"what": "band label struck", "type": "strike + label swap", "from": "-", "start": 58.3, "end": 58.5, "easing": "-", "basis": "estimated: sheet 58-59 s"}
+      ],
+      "transition_out": {"type": "pull-out + class merge (continuous)", "duration": 0.85, "basis": "measured: f1775-1800"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 15, "start": 59.4, "end": 62.2,
+      "narration": "and on your 2D map, the cats and the dogs pile up into one blob.",
+      "visual_concept": "Camera pulls out while the two coloured groups collapse into one mixed blob on a 2D PC plot; header 'On your 2D map: one blob'; best cut line drawn diagonally: '665 of 2,000 wrong'.",
+      "layout": "Blob 0.33-0.66 H, PC 1 / PC 2 axes; legend pill top.",
+      "elements": ["photo-thumbnail-point-cloud", "class-colour-frames", "best-cut-line", "accuracy-legend-row"],
+      "caption_style": "keyword-box (one)",
+      "animations": [
+        {"what": "classes merge into blob", "type": "pull-out + converge + flatten", "from": "-", "start": 59.17, "end": 60.0, "easing": "ease-in-out", "basis": "measured: f1775-1800; events 'hard change' 59.433 is inside this move, not a cut", "notes": "Header 'On your 2D map' cuts in at f1793."},
+        {"what": "best cut line", "type": "line draw-on", "from": "-", "start": 61.6, "end": 62.0, "easing": "est.", "basis": "estimated: sheet 62 s"}
+      ],
+      "transition_out": {"type": "panel rise (table slides up over the plot)", "duration": 0.3, "basis": "measured: f1869-1878"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-CLASS-MERGE-BLOB", "DIA-CLASS-SPLIT-CUT"]
+    },
+    {
+      "id": 16, "start": 62.2, "end": 67.9,
+      "narration": "PCA doesn't care about your classes, your clusters, or what your data means. It only keeps variance.",
+      "visual_concept": "A dark dataframe panel rises; a few thumbnails fly into its row slots; code 'PCA(n_components=2).fit_transform(X, y=None)' types on. The label column is peeled out and discarded ('y : ignored'); then 512 feature columns collapse to two: PC 1 / PC 2 with '13.4%' and '6.9% of the variance' pills.",
+      "layout": "Panel ~0.30-0.62 H, 80% W; mono rows; caption above.",
+      "elements": ["dataframe-panel", "code-line", "row-thumbnails", "label-column", "pc-column-headers", "variance-pills"],
+      "caption_style": "keyword-box (classes, clusters, means)",
+      "animations": [
+        {"what": "table panel rises", "type": "slide up + tilt-to-flat", "from": "bottom, tilted back", "start": 62.3, "end": 62.73, "easing": "ease-out", "basis": "measured: f1869-1882"},
+        {"what": "thumbnails fly into row slots", "type": "fly + shrink", "from": "scatter", "start": 62.4, "end": 62.67, "easing": "ease-out", "basis": "measured: f1872-1880"},
+        {"what": "code typed", "type": "typewriter ~2-3 chars/frame", "from": "-", "start": 62.3, "end": 62.87, "easing": "linear", "basis": "measured: f1870-1886"},
+        {"what": "label column discarded", "type": "column slides out, cells tumble", "from": "-", "start": 64.2, "end": 65.2, "easing": "ease-in", "basis": "estimated: sheet 64-65 s, bursts 64.27-65.17"},
+        {"what": "512 columns -> 2", "type": "column collapse", "from": "-", "start": 66.7, "end": 67.0, "easing": "est. ease-in-out", "basis": "estimated: burst 66.73-67.0, sheets 66-67 s"}
+      ],
+      "transition_out": {"type": "morph table -> scatter (headers become axes)", "duration": 0.55, "basis": "measured: f2038-2054"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-TABLE-SCATTER-MORPH", "OBJ-DISCARD-TUMBLE", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 17, "start": 67.9, "end": 72.8,
+      "narration": "So before trusting a 2D map, check how much variance it actually kept. In Scikit-learn, that's one line.",
+      "visual_concept": "Table rows dissolve top-down into white dots that land in a scatter; the PC 1 / PC 2 headers rotate and slide into axis labels; the code line rewrites to 'pca = PCA(n_components=2).fit(X)' and Jupyter notebook chrome fades in around it.",
+      "layout": "Notebook panel 0.28-0.70 H; toolbar, cells [1] [2], plot output.",
+      "elements": ["jupyter-notebook", "code-cells", "white-dot-scatter", "axis-labels-coloured"],
+      "caption_style": "keyword-box (trusting, actually, scikit-learn)",
+      "animations": [
+        {"what": "rows -> dots, headers -> axes", "type": "cascade dissolve + label migrate/rotate", "from": "table", "start": 67.93, "end": 68.47, "easing": "ease-out", "basis": "measured: f2038-2054; flow peak 68.27", "notes": "Rows clear ~1 per frame from the top; 'PC 2' rotates 90 deg onto the y-axis."},
+        {"what": "notebook chrome fades in", "type": "opacity", "from": "-", "start": 68.3, "end": 68.43, "easing": "linear", "basis": "measured: f2050-2053"}
+      ],
+      "transition_out": {"type": "scroll (camera tilts down the notebook)", "duration": 0.4, "basis": "measured: f2184-2196"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-TABLE-SCATTER-MORPH", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 18, "start": 72.8, "end": 75.3,
+      "narration": "Explained variance ratio.",
+      "visual_concept": "View scrolls down to a fresh cell and a grey 512-stripe bar 'all the variance · 512 directions'; 'pca.explained_variance_ratio_' is typed with a hesitation after 'pca.', then the output 'array([0.13351895, 0.06920798])' appears.",
+      "layout": "Plot top, input cell ~0.58 H, stripe bar ~0.68 H full width.",
+      "elements": ["jupyter-notebook", "code-cell-input", "output-array", "variance-stripe-bar"],
+      "caption_style": "keyword-box (ratio)",
+      "animations": [
+        {"what": "notebook scroll", "type": "vertical scroll with slight perspective", "from": "-", "start": 72.8, "end": 73.2, "easing": "ease-in-out", "basis": "measured: f2184-2196"},
+        {"what": "typing", "type": "typewriter ~1 char / 1-2 frames, 14-frame pause after 'pca.'", "from": "-", "start": 73.03, "end": 74.6, "easing": "linear with hold", "basis": "measured: f2191-2223"}
+      ],
+      "transition_out": {"type": "continuous (photos re-skin the dots)", "duration": 0.5, "basis": "estimated"},
+      "sfx_guess": "candidate keystroke at 73.79 (0.31 s from any word start, during typing)",
+      "pattern_ids": ["UI-NOTEBOOK-CELL-TYPE", "DIA-VARIANCE-STRIPE-BAR"]
+    },
+    {
+      "id": 19, "start": 75.3, "end": 77.1,
+      "narration": "On these photos, it's just 20%.",
+      "visual_concept": "Dots re-skin as photo thumbnails; the stripe bar's first two stripes fill blue/orange: '20.3% of the variance kept · 79.7% dropped'.",
+      "layout": "Same notebook layout; bar label bottom-left 0.70 H.",
+      "elements": ["photo-thumbnail-point-cloud", "variance-stripe-bar", "kept-dropped-label"],
+      "caption_style": "keyword-box (20%)",
+      "animations": [
+        {"what": "kept share fills", "type": "bar fill + label", "from": "left", "start": 76.6, "end": 77.0, "easing": "est. ease-out", "basis": "estimated: sheet 77 s; spoken '20%' 76.66"}
+      ],
+      "transition_out": {"type": "blur dissolve (tiles blow away left, blob fades in)", "duration": 0.27, "basis": "measured: f2310-2318"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-VARIANCE-STRIPE-BAR", "TRN-BLUR-DISSOLVE"]
+    },
+    {
+      "id": 20, "start": 77.1, "end": 81.01,
+      "narration": "Save this for the next time two groups look identical on a plot.",
+      "visual_concept": "Callback to the cats/dogs blob on the 2D map; a bookmark icon next to the legend fills on 'Save'; finally the plot tilts into 3D to reveal a third axis labelled 'the gap direction'.",
+      "layout": "Legend pill + bookmark at ~0.31 H; blob 0.34-0.66 H.",
+      "elements": ["photo-thumbnail-point-cloud", "class-colour-frames", "legend-pill", "bookmark-icon"],
+      "caption_style": "keyword-box (Save, identical)",
+      "animations": [
+        {"what": "legend + bookmark fade in", "type": "opacity", "from": "-", "start": 77.27, "end": 77.5, "easing": "linear", "basis": "measured: f2318-2325"},
+        {"what": "bookmark fills", "type": "outline -> solid white", "from": "-", "start": 77.53, "end": 77.57, "easing": "step (2 frames)", "basis": "measured: f2326-2327, 0.19 s after 'Save'"},
+        {"what": "tilt to reveal gap axis", "type": "3D orbit", "from": "front", "start": 79.27, "end": 80.2, "easing": "ease-in-out", "basis": "estimated: burst 79.27-80.2, sheet 80 s"}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "candidate click at 77.62 (0.16 s from word, strongest rms in reel, 2 frames after bookmark fill)",
+      "pattern_ids": ["UI-BOOKMARK-SAVE-TOGGLE", "CAM-ORBIT-REVEAL", "TRN-LOOP-BOOKEND"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "OBJ-THUMB-SWARM-ASSEMBLE", "name": "Thumbnail swarm assembles into a data cloud", "time_range": "0.00-0.40, 17.93-18.85",
+      "description": "Thousands of tiny photo tiles fly in (some from in front of the lens, large and soft) and converge into a structured 3D point cloud where every point is a real image.",
+      "sequence": ["f538: first oversize tiles appear at frame edges", "f541-554: frame full of tiles at mixed depth, old dots dissolve", "f555-566: tiles converge into the cluster", "f566: settled, slow orbit continues"],
+      "duration_s": 0.9, "easing": "ease-out, expo-like settle, no overshoot",
+      "visual_requirements": "Sprite atlas of ~10k thumbnails, 3D positions (embedding coordinates), depth-of-field blur on near tiles",
+      "reproduction": "Remotion + three.js InstancedMesh: per-instance start position at random z near camera, interpolate to target with easeOutExpo and a per-instance delay 0-6 frames; blur via size-dependent opacity",
+      "measurements": {"size_px": "settled tiles ~6-10 px; cloud ~560 px wide", "colors": ["photo content", "bg #121212-#222123"], "position": "cloud centre ~0.48 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "OBJ-POINT-PLUCK-CARD", "name": "One data point plucked into a framed card", "time_range": "4.13-4.43",
+      "description": "A single tile in a dense cloud grows ~10x and travels out to become a framed photo card that then feeds the next diagram; the cloud stays behind as context.",
+      "sequence": ["f124: chosen tile brightens in place", "f125-130: scales up, white frame appears", "f131-133: lands at card position"],
+      "duration_s": 0.3, "easing": "ease-out",
+      "visual_requirements": "The same image as the tile, white 3 px frame",
+      "reproduction": "Interpolate translate + scale from tile rect to card rect with spring({damping: 200}); frame stroke opacity 0->1 over the first 4 frames",
+      "measurements": {"size_px": "card ~150 px square (est.)", "colors": ["#FFFFFF frame"], "position": "card ~0.12 W, 0.36 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-NN-FORWARD-PASS", "name": "Neural network forward pass panel", "time_range": "4.03-7.3",
+      "description": "A labelled model panel ('CLIP ViT-B/32') of node columns; input patch tiles stream in from the photo, each layer column glows white in turn, and an output column of mono numbers counts to the vector length.",
+      "sequence": ["f123-126: panel fades in", "f140-149: patch tiles stream into input column", "f146-156: layer glow sweeps left to right", "5.5-7.3 s: output rows + 'N numbers' count"],
+      "duration_s": 3.3, "easing": "linear sweep, ease-out stream",
+      "visual_requirements": "Dark rounded panel, outline node ellipses, small coloured patch squares, mono font",
+      "reproduction": "SVG panel; patches with staggered translate; glow = per-column opacity keyed to frame; counter via interpolate",
+      "measurements": {"size_px": "panel ~210x280 px (est.)", "colors": ["#FFFFFF glow", "grey outlines"], "position": "centre-left, 0.30-0.45 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-AXIS-STARBURST", "name": "Dimension starburst with counter", "time_range": "9.4-12.5",
+      "description": "Extra dimensions drawn as more and more rays from one origin while a 'N dimensions' counter climbs to 512; then it collapses back to three labelled axes.",
+      "sequence": ["9.4: 2-3 axes", "10.0: dense starburst, counter 371", "11.0: 512", "12.3: collapse to dim 1/2/3"],
+      "duration_s": 3.1, "easing": "est. accelerating count",
+      "visual_requirements": "Thin white lines, random 3D directions, mono counter",
+      "reproduction": "Generate N rays with random unit vectors; visible count = interpolate(frame) easeIn; rays fade in over 2 frames",
+      "measurements": {"size_px": "~640 px diameter (est.)", "colors": ["#FFFFFF rays at varied opacity"], "position": "centre 0.43 H"},
+      "basis": "estimated"
+    },
+    {
+      "id": "TXT-ACRONYM-EXPAND-HEADER", "name": "Acronym header expands word by word", "time_range": "12.73-15.0",
+      "description": "Stage header shows the bare acronym, then '= Principal Component Analysis' is appended word by word as each is spoken; the initial letters are bold white, the rest regular grey, so the acronym stays readable.",
+      "sequence": ["f382: 'PCA' bold white appears (leads speech 0.25 s)", "f408: '= Principal' appended", "later words appended on speech"],
+      "duration_s": 2.3, "easing": "instant per word",
+      "visual_requirements": "Sans header ~32 px, white bold initials, grey regular rest",
+      "reproduction": "Map word timestamps to visibility; render each word as <b>P</b>rincipal etc.; whole line re-centres each time",
+      "measurements": {"size_px": "line 655 px wide, 34 px ascender-descender (measured f600)", "colors": ["#E8E8E8 bold", "~#888888 regular"], "position": "centre 0.300 H (measured)"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-PROJECTION-HISTOGRAM-SWEEP", "name": "Projection histogram sweep to find max spread", "time_range": "20.1-24.6, 24.6-29.6",
+      "description": "A coloured direction arrow lies under the cloud; every point drops a hairline to it and the projections pile into a histogram. The cloud rotates so the histogram widens while a pill counts the variance %; at the max the arrow is promoted into the cloud as a labelled PC vector. Repeated in orange for PC2.",
+      "sequence": ["f630: narrow hump, '5.7%'", "f640-660: cloud rotates, histogram splits into two wide humps", "23.0: '13.4% of the variance'", "23.3-23.7: arrow lifts into cloud with pill"],
+      "duration_s": 3.5, "easing": "ease-in-out rotation, ease-out counter",
+      "visual_requirements": "Point cloud, thin vertical hairlines, histogram bars tinted by point colour, blue/orange arrow and pill",
+      "reproduction": "Project positions onto direction d(t); bin to histogram each frame; rotate d with easeInOut; % = variance along d / total",
+      "measurements": {"size_px": "arrow ~600 px", "colors": ["PC1 blue ~#3898D0", "PC2 orange #E87818"], "position": "floor ~0.62 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-PROJECT-ONTO-PLANE", "name": "Points drop flat onto a projection plane", "time_range": "15.3-17.0, 37.3-37.87",
+      "description": "A translucent plane spans the kept axes; each point hangs on a hairline and all slide down onto the plane together, so dimensionality reduction is shown as a physical drop.",
+      "sequence": ["f1119: points above plane on hairlines", "f1125-1132: accelerating fall, hairlines shorten", "f1136: all on plane, slight motion blur gone"],
+      "duration_s": 0.57, "easing": "ease-in (gravity-like), no bounce",
+      "visual_requirements": "Plane with thin light border, ~10% white fill",
+      "reproduction": "z(t) = z0 * (1 - easeInQuad(t)); hairline from point to its plane foot",
+      "measurements": {"size_px": "plane ~700 px wide in 3/4 view", "colors": ["plane border ~#FFFFFF 40%"], "position": "0.45-0.70 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-SCATTER-TO-SCREE", "name": "Scatter morphs into a 3D scree chart", "time_range": "43.53-44.47",
+      "description": "2D scatter axes fade, the plot tilts into a 3D floor, points dissolve and variance bars rise left to right; the PC label pills slide down onto their own bars, keeping the legend continuous.",
+      "sequence": ["f1306-1309: axes fade", "f1309-1316: plane tilts", "f1315-1324: bars rise with ~1-frame stagger, points dissolve", "f1321-1328: pills migrate to bars", "f1331: axis labels fade in"],
+      "duration_s": 0.94, "easing": "ease-out",
+      "visual_requirements": "Blue/orange/green first bars, grey tail, log-scale x",
+      "reproduction": "Camera rotateX interpolate; bar scaleY spring with index delay; pills interpolate from vector tip to bar top",
+      "measurements": {"size_px": "chart 871x820 bbox (measured f1335)", "colors": ["#3898C8 blue", "#E87818 orange", "green", "#888888 grey tail"], "position": "0.32-0.66 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-INSET-ZOOM-WINDOW", "name": "Rectangular inset zoom on a tiny chart region", "time_range": "45.9-46.9",
+      "description": "A dark rectangle with leader lines from the x-axis opens over the chart and shows a few magnified bars, one highlighted red with a red-bordered label ('cats/dogs gap direction 0.14% of the variance').",
+      "sequence": ["45.9: empty dark rect", "46.4: populated with bars and red label"],
+      "duration_s": 0.5, "easing": "est. ease-out",
+      "visual_requirements": "Dark panel, grey bars, one red bar, red-outline pill",
+      "reproduction": "Scale rect from 0 at the axis anchor; draw leader lines; bars render as second chart with own y scale",
+      "measurements": {"size_px": "~230x200 px (est.)", "colors": ["red ~#E03040 (est.)"], "position": "top-right of chart ~0.38 H"},
+      "basis": "estimated"
+    },
+    {
+      "id": "TRN-SWARM-WIPE", "name": "Thumbnail rain wipe", "time_range": "46.90-47.37",
+      "description": "A cascade of photo tiles falls from the top through the current chart, which fades beneath it within 3 frames; the falling tiles then gather into the next scene's cloud.",
+      "sequence": ["f1407: tiles enter top", "f1408-1410: chart fades under them", "f1411-1421: tiles fill the stage and converge", "f1428: settled"],
+      "duration_s": 0.47, "easing": "ease-out",
+      "visual_requirements": "Same tile atlas as the clouds",
+      "reproduction": "Per-tile translateY from -H with stagger by x, target = new cloud positions; outgoing scene opacity 1->0 over 3 frames",
+      "measurements": {"size_px": "tiles ~12-20 px while falling", "colors": ["photo content"], "position": "full stage"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-CLASS-SPLIT-CUT", "name": "Class colour frames + separating cut line", "time_range": "48.3-52.5",
+      "description": "Thumbnails get legend-coloured frames per class (orange cats, blue dogs) under a legend pill; a white hairline draws between groups and the legend gains an accuracy row ('one cut: 2,000 of 2,000 right').",
+      "sequence": ["48.3-50.5: frames recolour, groups separate", "f1562-1575: line draws left to right", "then accuracy row"],
+      "duration_s": 0.43, "easing": "ease-out line draw",
+      "visual_requirements": "Coloured 2 px frame per tile, legend pill, white 2 px line",
+      "reproduction": "strokeDashoffset or scaleX on the line from the left; tile border colour from class",
+      "measurements": {"size_px": "line ~560 px", "colors": ["cats orange ~#E87818", "dogs blue ~#3898D0", "#FFFFFF line"], "position": "line ~0.47 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-CLASS-MERGE-BLOB", "name": "Separated classes collapse into one mixed blob", "time_range": "59.17-62.0",
+      "description": "From a close-up the camera pulls out while both coloured groups converge and flatten into a single overlapping blob on the 2D map; header 'On your 2D map: one blob' and a best-cut line with an error count prove the loss.",
+      "sequence": ["f1775: close-up tiles", "f1780-1790: pull-out, tiles converge", "f1793: header cuts in", "f1800: blob settled", "61.6-62.0: best cut + '665 of 2,000 wrong'"],
+      "duration_s": 0.85, "easing": "ease-in-out",
+      "visual_requirements": "Same class-framed tiles; 2D axes",
+      "reproduction": "Interpolate each tile from its 3D position to its PCA 2D position while camera scale eases out",
+      "measurements": {"size_px": "blob ~480 px wide", "colors": ["orange/blue frames"], "position": "0.33-0.66 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-TABLE-SCATTER-MORPH", "name": "Dataframe <-> scatter morph", "time_range": "62.3-62.87, 67.93-68.47",
+      "description": "Forward: a dataframe panel rises tilted from below, tiles fly from the plot into the row thumbnail slots, code types on. Reverse: rows dissolve top-down into dots that land in a scatter, and the PC column headers rotate/slide to become the axis labels.",
+      "sequence": ["f1869-1882: panel rises and flattens", "f1872-1880: tiles fly into rows", "f2038-2048: rows clear ~1 per frame, dots fly", "f2045-2054: headers become axes, notebook chrome fades in"],
+      "duration_s": 0.55, "easing": "ease-out",
+      "visual_requirements": "Dark panel #1E1F22-ish, mono numbers, coloured header labels (PC 1 blue, PC 2 orange)",
+      "reproduction": "Shared-element interpolation: header DOM rect -> axis label rect with rotate 0->-90 deg; row index stagger 1 frame",
+      "measurements": {"size_px": "panel ~860 px wide", "colors": ["PC1 blue", "PC2 orange", "mono white/grey"], "position": "0.30-0.62 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-NOTEBOOK-CELL-TYPE", "name": "Jupyter cell typed with hesitation", "time_range": "72.8-75.3",
+      "description": "Redrawn dark Jupyter notebook scrolls to a new empty cell; an attribute is typed at ~1 char per 1-2 frames with a 14-frame pause after the dot (a human beat), then the output line appears.",
+      "sequence": ["f2184-2196: scroll down", "f2191-2196: 'pca.'", "f2196-2210: hold with cursor", "f2211-2223+: 'explained_va...'", "output array line"],
+      "duration_s": 2.0, "easing": "linear typing with hold",
+      "visual_requirements": "Notebook chrome (toolbar, [n]: prompts), mono code, purple/blue syntax",
+      "reproduction": "Typed string = text.slice(0, charsAt(frame)) using a keyframe table with a hold; blinking bar cursor",
+      "measurements": {"size_px": "code ~20 px mono (est.)", "colors": ["purple keywords", "white code"], "position": "input ~0.58 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-VARIANCE-STRIPE-BAR", "name": "Variance stripe bar: kept vs dropped", "time_range": "73.2-77.0",
+      "description": "A full-width bar of 512 thin grey stripes labelled 'all the variance · 512 directions'; on the result, the first stripes fill blue/orange and a label reads '20.3% of the variance kept · 79.7% dropped'.",
+      "sequence": ["73.2: grey stripe bar fades in", "76.6: kept share fills colour on '20%'"],
+      "duration_s": 0.4, "easing": "est. ease-out",
+      "visual_requirements": "Stripe widths proportional to each direction's variance",
+      "reproduction": "Flex row of 512 divs width ~ variance_i; fill colour for i<2",
+      "measurements": {"size_px": "925 x 58 px bar (measured f2305)", "colors": ["#DFE0E6 stripes", "#7C7D82 label"], "position": "centre 0.698 H (measured)"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-BOOKMARK-SAVE-TOGGLE", "name": "Bookmark icon fills on 'Save'", "time_range": "77.27-77.57",
+      "description": "An outline bookmark glyph fades in beside the legend and flips to solid white on the spoken 'Save', a soft CTA built into the diagram.",
+      "sequence": ["f2318-2325: outline fades in", "f2326-2327: fills white"],
+      "duration_s": 0.3, "easing": "step fill",
+      "visual_requirements": "Bookmark SVG glyph",
+      "reproduction": "Two-state icon; fill at the word timestamp + ~5 frames",
+      "measurements": {"size_px": "~24 px (est.)", "colors": ["#FFFFFF"], "position": "right of legend pill ~0.31 H, 0.87 W"},
+      "basis": "measured"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "code": "copsi20q",
+  "title": "3D Slide Transition with Logos Reveal",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.23 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one card shrinks as a second card slides out beside it; the first then slides off, the second centres, and three round logos pop up along its bottom edge",
+    "purpose": "move from one image to another and sign off with partner or platform logos",
+    "audience": "brands, creators listing platforms or sponsors",
+    "genre": ["social-creator", "logo-brand-ident"],
+    "use_case": ["logo-reveal", "section-transition", "outro-cta"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two cards side by side in perspective, then one centred card with three overlapping round badges across its bottom edge",
+    "palette_note": "charcoal vignette; images and logos carry colour",
+    "lighting": "soft drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "logos > card"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A full card scales back while a twin slides out from behind it to the right, both angled like an open book. The left card slides off the frame, the right card glides to centre, and three badges rise from below one after another, bouncing into a row on the card's lower edge as the card softly blurs.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "spring-overshoot"],
+    "easing": "ease-out on the split; ease-in-out on the slide; overshoot on badges (est.)",
+    "timing": "split 0.1–0.7 s (flow peak ~0.4 s); hold 1.43–2.13 s (measured); left card exits and right centres 2.4–3.3 s; badges rise 4.1–4.9 s, ~0.15 s stagger (estimated)",
+    "principles": "overshoot on badges; rack focus: card blurs as logos land",
+    "relationships": "the second card is born from behind the first; logos attach to the surviving card"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.5, "type": "push-slide", "duration": 0.8, "basis": "estimated", "note": "left card exits, right card takes centre"}
+    ],
+    "rhythm": "three calm beats"
+  },
+  "camera_3d": {
+    "moves": ["pan", "rack-focus"],
+    "perspective": "cards angled in 3D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "two cards side by side"},
+      {"t": 3.3, "role": "reveal", "what": "single card centred"},
+      {"t": 4.9, "role": "ending", "what": "logos settled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with camera pan; logo layers with bounce expression; DoF on the card",
+    "remotion_approach": "CSS 3D cards; group translateX to re-centre; badges spring from y+100 with index delay; CSS blur on the card during badge entry",
+    "assets_needed": "two images, three round logos",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Badges rise and bounce onto the lower edge of the hero card while it defocuses",
+      "technique_tags": ["spring-overshoot", "stagger-cascade", "rack-focus"],
+      "t_start": 4.1, "t_end": 4.9,
+      "what": "Round logo badges pop up from below one at a time and lock into a row that overlaps the bottom edge of the main image, while the image softens so the logos read.",
+      "why_it_works": "Overlapping the edge ties the logos to the content, and the background blur gives them contrast without a panel.",
+      "sequence": ["card centred and sharp", "badge 1 springs up", "badges 2 and 3 follow", "card blurs slightly"],
+      "timing_easing": "~0.15 s stagger, spring with overshoot; blur ~0.4 s (est.)",
+      "requirements": "one hero image, 2–5 round logos",
+      "suitable_for": "'available on', sponsors, tool stacks",
+      "unsuitable_for": "many logos (row gets cramped)",
+      "variations": "badges drop from above; row slides in as one",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy and practical; generic cards and a slow middle section",
+  "notable": false
+}

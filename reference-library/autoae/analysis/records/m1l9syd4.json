@@ -1,0 +1,85 @@
+{
+  "code": "m1l9syd4",
+  "title": "Dot Matrix Semi-Circle Animation (3 Segments) Abstract Comparative Graphic",
+  "folder": "autoae-templates-04",
+  "variant_of": "275jdgw4",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a semicircle built from a grid of small dots fills in three coloured segments, each with a leader-line label",
+    "purpose": "show a three-way split like a parliament or seat chart",
+    "audience": "politics, survey and business explainers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["chart-story", "comparison"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; yellow pill heading and paragraph top-centre; dot semicircle centred below; labels at the arc's outer edge",
+    "palette_note": "off-white grid paper with heavy grey vignette, sky-blue / charcoal / crimson dot segments, mustard pill heading",
+    "lighting": "centre-bright vignette",
+    "depth": "flat-2d",
+    "texture": "graph-paper grid; dot matrix",
+    "hierarchy": "dot arc > heading > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (est.)",
+    "weights_scale": "heading semibold ~3% W on pill; labels ~1.5% W",
+    "placement": "heading top-centre; labels at segment ends",
+    "line_breaks": "heading 1 line; body 3 lines",
+    "kinetic": ["highlight-box", "typewriter"],
+    "readability": "medium-low; labels small"
+  },
+  "motion": {
+    "summary": "A highlighter pill draws behind the heading, then dots fill the semicircle segment by segment in a sweeping wave from the left end round to the right, each segment's label drawing out on a leader line as it completes.",
+    "techniques": ["grid-tile-cascade", "stagger-cascade", "path-draw-stroke"],
+    "easing": "dots appear in rapid radial bands, flickery on the strip 2.0–5.5 s (est.)",
+    "timing": "heading 0.6–1.4 s; blue segment 2.0–3.0 s; charcoal 3.0–3.6 s; crimson 3.8–4.8 s; labels 2.7–6.0 s; hold to 10.1 s (estimated)",
+    "principles": "overlap: next segment starts as the previous one finishes",
+    "relationships": "fill front sweeps clockwise along the arc"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow heading, steady fill, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["pie-donut", "arrows-callouts", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [{"t": 1.4, "role": "setup", "what": "heading highlighted"}, {"t": 6.0, "role": "comparison", "what": "three segments labelled"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) dot grid masked by a radial wipe per segment, or repeater dots with opacity offset by angle",
+    "remotion_approach": "precompute dot positions in polar bands; each dot's opacity keyed to its angle vs an animated sweep angle; colour by segment",
+    "assets_needed": "grid texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Dot-matrix semicircle fills by angular sweep",
+      "technique_tags": ["grid-tile-cascade", "other:dot-matrix-chart"],
+      "t_start": 2.0, "t_end": 4.8,
+      "what": "A half-ring made of many small dots fills from one end to the other, dots switching on as an invisible sweep passes, coloured by segment.",
+      "why_it_works": "Dots read as countable units (seats, people), which makes shares feel tangible.",
+      "sequence": ["sweep starts at left base", "first segment's dots fill", "second segment continues", "third segment completes at right base", "labels draw out"],
+      "timing_easing": "~2.8 s total sweep, near-linear (est.)",
+      "requirements": "dot layout in polar rows",
+      "suitable_for": "seat counts, votes, population shares",
+      "unsuitable_for": "continuous or time-series data",
+      "variations": "dots pop with scale; full circle; dots fall in from above",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "dot-matrix arc is a nice, recognisable chart form; vignette and tiny labels drag it down",
+  "notable": false
+}

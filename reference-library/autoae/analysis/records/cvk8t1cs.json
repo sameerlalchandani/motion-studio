@@ -1,0 +1,80 @@
+{
+  "code": "cvk8t1cs",
+  "title": "Circle Reveal Text with Telescope Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–3.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two coloured circles act as windows onto a word pair, sliding together until the full phrase reads, then collapsing",
+    "purpose": "short two-word title reveal",
+    "audience": "YouTubers, general creators",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two circles side by side at centre; text spans both",
+    "palette_note": "near-black ground with dust specks; olive-mustard and mid-grey circles; orange type with dark drop shadow",
+    "lighting": "flat; drop shadow on type",
+    "depth": "flat-2d",
+    "texture": "dust specks",
+    "hierarchy": "phrase > circles"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded grotesk caps (est.)",
+    "weights_scale": "~6% H",
+    "placement": "centred across both circles",
+    "line_breaks": "one line, two words",
+    "kinetic": ["split-reveal"],
+    "readability": "high once circles overlap (~1.8–2.6 s)"
+  },
+  "motion": {
+    "summary": "Two circles pop open apart from each other, each showing only part of the phrase through it like a lens. They slide toward each other until they overlap and the full phrase is visible, hold, then shrink away to nothing.",
+    "techniques": ["mask-reveal", "scale-burst", "elastic-bounce"],
+    "easing": "springy pops; ease-in-out slide together (est.)",
+    "timing": "pop 0.4–1.0 s; slide together 1.4–2.0 s; hold 2.0–2.6 s; collapse 2.8–3.1 s; empty to 3.67 s (from strip)",
+    "principles": "anticipation: partial words create curiosity before the full phrase",
+    "relationships": "text is fixed in world space; circles are moving windows over it"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.8, "type": "iris-circle", "duration": 0.3, "basis": "estimated", "note": "circles shrink closed"}], "rhythm": "pop, converge, hold, close"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 0.97, "role": "hook", "what": "partial words in two circles"},
+      {"t": 2.17, "role": "reveal", "what": "full phrase"},
+      {"t": 3.13, "role": "ending", "what": "circles gone"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two ellipse shape layers as alpha mattes over a single text layer, position/scale keys",
+    "remotion_approach": "text layer clipped by an SVG clipPath of two circles whose cx and r animate; circles also drawn as fills behind text",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Moving circular windows assemble a phrase",
+      "technique_tags": ["mask-reveal", "split-reveal"],
+      "t_start": 0.4, "t_end": 2.0,
+      "what": "Text sits still while two circular masks show only fragments of it; as the circles slide together the full phrase appears.",
+      "why_it_works": "Fragments make the viewer guess; the moment the circles meet is the reveal. Very cheap to build.",
+      "sequence": ["circles pop open apart", "each shows part of the text", "circles slide together and overlap", "full phrase visible"],
+      "timing_easing": "~0.6 s pop, ~0.6 s converge (est.)",
+      "requirements": "short two-part phrase",
+      "suitable_for": "titles, 'A meets B' ideas, Venn moments",
+      "unsuitable_for": "long lines",
+      "variations": "three circles; the overlap region gets a third colour (Venn)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clever low-cost mask idea; muddy colours and dust overlay hold it back",
+  "notable": false
+}

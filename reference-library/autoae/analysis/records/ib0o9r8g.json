@@ -1,0 +1,73 @@
+{
+  "code": "ib0o9r8g",
+  "title": "Retro Golden Card Set with 3D Transitions (Three Cards)",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three glowing gold gradient portrait cards built one by one, each with a big glyph, title and sublines",
+    "purpose": "present three items/tips/stats as collectible cards",
+    "audience": "creator and explainer viewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["list-reveal", "stat-highlight"],
+    "tone": ["playful", "energetic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "card 1 centred; card 2 added right; camera pushes in on card 2; pull back adds card 3 for a row of three across ~75% W",
+    "palette_note": "charcoal grid ground; yellow-to-orange gradient cards with warm glow; white condensed type",
+    "lighting": "outer glow and moving sheen",
+    "depth": "layered-2.5d",
+    "texture": "faint grid, dust",
+    "hierarchy": "glyph > title > sublines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (est.)",
+    "weights_scale": "glyph ~11% H; title ~4% H; sublines ~2% H",
+    "placement": "centred stack on each card",
+    "line_breaks": "glyph / title / two sublines",
+    "kinetic": ["letter-stagger", "scale-pop"],
+    "readability": "high for glyph and title"
+  },
+  "motion": {
+    "summary": "Same card kit as the two-card version: cards rise and wobble upright on twos while content builds, the camera pushes in on card 2 with a sheen. On the pull-back a third card slides in from the left and the row re-centres.",
+    "techniques": ["ease-out-entrance", "light-sweep", "stagger-cascade", "other:stop-motion-stepping"],
+    "easing": "stepped on twos; wobble settles (est.)",
+    "timing": "card 1 0.5–2.2 s; card 2 3.5–4.4 s; push-in 4.4–5.1 s; sheen ~5.5 s; pull back with card 3 entering 7.5–9.0 s; hold to 11.0 s (est. from sheet and strip)",
+    "principles": "follow-through wobble; overlap between camera and builds",
+    "relationships": "camera always favours the newest card"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow build of three equal beats"},
+  "camera_3d": {"moves": ["push-in", "pull-out", "pan"], "perspective": "2.5D cards with slight tilt", "parallax": "slight", "lighting_materials": "glossy sheen"},
+  "graphics": ["ui-cards", "kpi-card"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "emphasis", "payoff"], "beats": [{"t": 1.4, "role": "setup", "what": "card 1"}, {"t": 4.4, "role": "setup", "what": "card 2"}, {"t": 5.5, "role": "emphasis", "what": "push-in and sheen on card 2"}, {"t": 9.5, "role": "payoff", "what": "row of three"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card precomps, Glow, CC Light Sweep, 3D camera, Posterize Time",
+    "remotion_approach": "same as two-card build: gradient divs, sheen overlay, wrapper camera transform; layout positions computed from card count",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Card row grows one card at a time and re-centres",
+      "technique_tags": ["ease-out-entrance", "stagger-cascade"],
+      "t_start": 3.5, "t_end": 9.0,
+      "what": "A row of cards grows by one at each beat; the existing cards shift to keep the row centred as each new card rises in with a wobble.",
+      "why_it_works": "The re-centring keeps balance at every step so each stage could be a held frame.",
+      "sequence": ["single card centred", "new card rises at side", "row shifts to re-centre", "repeat", "final row of three holds"],
+      "timing_easing": "~1 s per addition, stepped on twos (est.)",
+      "requirements": "card components; layout function",
+      "suitable_for": "numbered tips, tiers, features",
+      "unsuitable_for": "more than ~4 cards in landscape",
+      "variations": "cards fan as a hand; vertical stack in portrait",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "consistent kit with a decent sheen; long and repetitive for three cards",
+  "notable": false
+}

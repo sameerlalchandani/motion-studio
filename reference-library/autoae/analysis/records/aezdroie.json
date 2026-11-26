@@ -1,0 +1,87 @@
+{
+  "code": "aezdroie",
+  "title": "News Print Highlight Animation Spotlight 1 Key Quote or Headline",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "old newspaper column with one inserted name/phrase that a yellow highlighter marks",
+    "purpose": "make a keyword look like it was found in print archives",
+    "audience": "documentary, news-commentary and history channels",
+    "genre": ["history-documentary", "kinetic-typography"],
+    "use_case": ["stat-highlight", "title-card", "hook-opener"],
+    "tone": ["retro-nostalgic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; centre column sharp, flanking columns blurred; highlighted phrase sits just above centre",
+    "palette_note": "greyscale newsprint, one acid-yellow highlighter swipe",
+    "lighting": "flat, slight vignette",
+    "depth": "layered-2.5d",
+    "texture": "newsprint, halftone grain, shallow depth of field on side columns",
+    "hierarchy": "highlighted phrase > centre column > blurred columns"
+  },
+  "typography": {
+    "present": true,
+    "faces": "lowercase sans for the inserted phrase over a serif newsprint body",
+    "weights_scale": "phrase ~4% W, same scale as body text",
+    "placement": "in-line within the column",
+    "line_breaks": "1 line",
+    "kinetic": ["highlight-box"],
+    "readability": "medium; small but isolated by colour"
+  },
+  "motion": {
+    "summary": "The page drifts slowly with a stop-motion jitter while a yellow highlighter swipes left to right across one phrase. The highlight then thickens and holds as the paper keeps boiling.",
+    "techniques": ["mask-reveal", "other:stop-motion-jitter"],
+    "easing": "highlighter swipe ease-out; jitter is stepped (est.)",
+    "timing": "highlight swipe ~0.6–1.6 s; full highlight by ~2.5 s; jitter spikes roughly every 4 frames (~0.13 s) for the whole clip (measured from strip)",
+    "principles": "secondary motion: constant jitter keeps a near-static frame alive",
+    "relationships": "phrase and highlight move with the paper; side columns stay soft"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "single action, long hold with jitter"
+  },
+  "camera_3d": {
+    "moves": ["pan", "rack-focus"],
+    "perspective": "flat paper with simulated depth of field",
+    "parallax": "none",
+    "lighting_materials": "paper"
+  },
+  "graphics": ["hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["emphasis"],
+    "beats": [
+      {"t": 1.0, "role": "emphasis", "what": "highlighter marks the phrase"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) newspaper scan plate, text layer replacing a line, highlighter as a stroked shape with trim paths in multiply, posterize-time wiggle for jitter, blur on side columns",
+    "remotion_approach": "background Img with frame-stepped random translate (every 4 frames); highlight div width interpolate with mix-blend-mode multiply; CSS blur on side strips",
+    "assets_needed": "public-domain newspaper scan",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Highlighter swipe on an archival print line with stepped jitter",
+      "technique_tags": ["highlight-box", "other:stop-motion-jitter"],
+      "t_start": 0.6, "t_end": 5.0,
+      "what": "One phrase set into an old newspaper column is marked by a yellow highlighter stroke, while the whole page shakes in a stepped, frame-on-fours jitter and the side columns sit out of focus.",
+      "why_it_works": "Looks like a found document being annotated; the jitter adds a handmade, archival feel without real motion.",
+      "sequence": ["page jitters, phrase visible", "highlighter swipes left to right", "stroke thickens to full height", "hold with jitter"],
+      "timing_easing": "swipe ~1 s ease-out; jitter every ~0.13 s (measured)",
+      "requirements": "an archive-looking text plate",
+      "suitable_for": "documentaries, 'it was in the news' hooks, quotes",
+      "unsuitable_for": "modern clean brands",
+      "variations": "underline-draw instead of box; red circle doodle; zoom onto the phrase",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "convincing archival texture, but very little happens and the inserted sans phrase looks pasted",
+  "notable": false
+}

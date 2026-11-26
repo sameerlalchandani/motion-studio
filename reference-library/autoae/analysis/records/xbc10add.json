@@ -1,0 +1,105 @@
+{
+  "code": "xbc10add",
+  "title": "Apple-Style UI Animation 1 Insight + 3 Case Cards in Tech Layout",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing white profile card with an avatar and one-line text, a zoom through the avatar, then three portrait footage cards that spread out from a stack with curly-labelled callouts",
+    "purpose": "one insight/person followed by three supporting cases or examples",
+    "audience": "tech / business explainer viewers",
+    "genre": ["ui-ux-walkthrough", "educational-explainer", "tech-ai-explainer"],
+    "use_case": ["feature-showcase", "list-reveal", "testimonial-quote"],
+    "tone": ["corporate-clean", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; one centred profile card; then three equal portrait cards in a centred row with labels at left, bottom and top-right",
+    "palette_note": "white ground, cyan-blue glow halos around cards, gradient blue avatar panel, deep indigo placeholder footage, thin cyan labels",
+    "lighting": "strong cyan outer glow around cards",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "card(s) > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded sans light (est.)",
+    "weights_scale": "card text ~2% W; labels ~1.5% W",
+    "placement": "inside card bottom; labels at leader ends",
+    "line_breaks": "1 line",
+    "kinetic": ["blur-in", "typewriter"],
+    "readability": "low: tiny, pale type"
+  },
+  "motion": {
+    "summary": "A glowing card grows from a faint ghost, its avatar panel fills and text fades in, then the camera dives through the avatar into a blue field. A single portrait card appears and two more slide out from behind it to form a row, followed by curly leader labels.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "glow-pulse", "path-draw-stroke"],
+    "easing": "ease-out on card growth and fan-out; all motion stepped on twos (alternating flow spikes on strip)",
+    "timing": "card grows 0.3–1.1 s; hold 1.1–1.63, 1.67–2.33 s (measured); push into avatar 2.5–3.0 s; cut ~3.0 s (detector); single card 3.1–3.4 s; fan-out 3.5–4.3 s; labels 4.9–5.6 s; hold 4.8–7.0 s (measured)",
+    "principles": "overlap: cards 1 and 3 emerge from behind card 2 while it still settles",
+    "relationships": "the three cards share one origin (the centre card) and spread symmetrically"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 2.6, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "dive through the avatar's head-and-shoulders shape into the next scene"}
+    ],
+    "rhythm": "slow intro, dive, quick fan-out, labels, hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "zoom-snap"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "video-footage-frames", "arrows-callouts", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 1.5, "role": "setup", "what": "insight card with person"},
+      {"t": 4.2, "role": "proof", "what": "three case cards"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rect shape cards with Glow effect, scale keys into the avatar layer, three footage precomps with X position from centre, Posterize Time",
+    "remotion_approach": "cards as divs with box-shadow glow; container scale toward the avatar centre for the dive; fan-out via translateX from 0 to ±spacing with spring; quantise frames to twos",
+    "assets_needed": "avatar, three vertical clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Stacked cards fan out sideways into a row",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 3.1, "t_end": 4.3,
+      "what": "One portrait card appears centred; two identical cards slide out from directly behind it, left and right, forming a three-card row.",
+      "why_it_works": "Emerging from a single card tells the viewer the three are variations or examples of one idea.",
+      "sequence": ["card 2 appears centred with glow", "cards 1 and 3 start hidden behind it", "they slide out to ±1 card width", "row settles, slight scale-down"],
+      "timing_easing": "~0.8 s, ease-out (est.)",
+      "requirements": "3 equal-size cards",
+      "suitable_for": "case studies, examples, plan tiers",
+      "unsuitable_for": "items of different importance",
+      "variations": "fan with rotation like playing cards; vertical stack spreading down",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Dive through an avatar into the next scene",
+      "technique_tags": ["zoom-through"],
+      "t_start": 2.5, "t_end": 3.0,
+      "what": "The camera pushes into the avatar silhouette until its shapes fill the frame as abstract blue curves, then the next scene starts.",
+      "why_it_works": "Going 'into the person' implies the next cards are from their world or mind.",
+      "sequence": ["card centred", "rapid scale toward avatar head", "avatar curves fill frame", "cut to next scene"],
+      "timing_easing": "~0.5 s, ease-in (est.)",
+      "requirements": "a simple shape inside the card to fly through",
+      "suitable_for": "persona to examples, 'inside the product' transitions",
+      "unsuitable_for": "photo avatars (pixelate when scaled)",
+      "variations": "dive through a letter O; through a screen",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "workable structure, but overdone glow, pale tiny type and stepped motion make it feel less 'Apple' than the title claims",
+  "notable": false
+}

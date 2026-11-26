@@ -1,0 +1,88 @@
+{
+  "code": "phd394z5",
+  "title": "Red Glow Text Animation with Character",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 11 frames (0.10–3.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cut-out person at centre with curved skill/task labels flying in around them, some passing behind the body",
+    "purpose": "show the many jobs or skills around one person or role",
+    "audience": "creators, freelancers, agency social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["feature-showcase", "list-reveal", "hook-opener"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "cut-out figure centred, waist up; labels arranged on arcs around the torso at different heights and angles",
+    "palette_note": "black ground with faint orange-brown grid lines, warm orange labels with soft glow; figure in natural photo colours",
+    "lighting": "subtle glow on labels",
+    "depth": "layered-2.5d",
+    "texture": "faint distorted grid",
+    "hierarchy": "figure > labels (roughly equal)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "extended bold sans, uppercase (est.)",
+    "weights_scale": "bold ~3% H; labels curved along arcs",
+    "placement": "around the subject, partially behind it",
+    "line_breaks": "one label per arc",
+    "kinetic": ["text-on-path", "slide-in", "blur-in"],
+    "readability": "medium; some labels are partly hidden by the figure"
+  },
+  "motion": {
+    "summary": "Curved labels shoot in one at a time with motion blur and settle on arcs around the figure, as if orbiting the body. Labels pass behind the torso, so the figure occludes part of them and reads as 3D.",
+    "techniques": ["orbit-rotation", "trail-motion-blur", "stagger-cascade", "parallax-layers"],
+    "easing": "fast ease-out entry with blur (est.)",
+    "timing": "first label present at 0.1 s; new labels at ~0.8, ~1.6, ~2.0, ~2.3 s; gentle continuous drift to 3.5 s (from sheet; strip never flat, still ratio 0.05)",
+    "principles": "overlap between label entries; continuous slight movement afterwards",
+    "relationships": "labels share an implied orbit around the subject; the figure sits between front and back label layers"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "steady stagger every ~0.4–0.8 s, constantly alive"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2.5D with labels front and behind the figure",
+    "parallax": "labels drift slightly relative to the figure (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "grid-background", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "figure with first label"},
+      {"t": 2.3, "role": "explanation", "what": "labels fill the space around the figure"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text on circular masks/paths, 3D text layers orbiting, figure cut-out duplicated as a matte to hide labels passing behind",
+    "remotion_approach": "SVG textPath on arcs; layer order: back labels, figure PNG, front labels; translate/rotate with spring and CSS blur on entry",
+    "assets_needed": "transparent cut-out of a person",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Labels orbit a cut-out subject, passing behind it",
+      "technique_tags": ["text-on-path", "parallax-layers", "orbit-rotation"],
+      "t_start": 0.1, "t_end": 3.5,
+      "what": "Curved text labels fly in and wrap around a centred person on arcs; some sit in front of the body and some behind it, so the figure partially hides them.",
+      "why_it_works": "Occlusion creates instant depth and ties the words to the person, like thoughts or tasks circling them.",
+      "sequence": ["figure on screen", "label 1 swoops in on an arc", "more labels stagger in at other heights", "back labels slip behind the torso", "slow drift"],
+      "timing_easing": "~0.3 s per entry, staggered 0.4–0.8 s (est.)",
+      "requirements": "a clean cut-out of the subject, short labels",
+      "suitable_for": "role/skill lists, 'what I do' intros, overwhelm/to-do concepts",
+      "unsuitable_for": "long phrases, products without a clear silhouette",
+      "variations": "labels slowly rotate as a ring; icons instead of words; labels change colour when they pass in front",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the occlusion depth trick is effective; stock suit photo and logo-over-face placeholder look cheap",
+  "notable": false
+}

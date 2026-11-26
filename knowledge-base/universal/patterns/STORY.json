@@ -1,0 +1,2395 @@
+[
+ {
+  "id": "U-STORY-SUBJECT-SWAP-STUTTER",
+  "name": "Rapid subject swaps inside a locked frame",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "0tc4y79j",
+    "t": [
+     0.1,
+     1.5
+    ],
+    "craft": 3,
+    "note": "one person, identical framing, outfit changes every few frames while an accent block and name build around them"
+   },
+   {
+    "code": "yvu0ekaw",
+    "t": [
+     4.8,
+     6.0
+    ],
+    "craft": 3,
+    "note": "different portraits replace each other in a fixed box while captions and hairlines stay still"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "personal-intro-portfolio",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "intro",
+   "team-intro",
+   "social-post",
+   "title-card",
+   "outro-cta"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "swap-replace",
+   "stagger-cascade"
+  ],
+  "communicates": "Range or inclusiveness: 'many looks, one person' or 'this is for everyone', said in about a second.",
+  "why_it_works": "With position, scale and caption locked, the only thing that changes is the subject, so the eye reads the difference instead of tracking motion. Hard cuts at a steady 7-9 frame rhythm act like a flip-book and make a beat-friendly hook.",
+  "visual_elements": "One cut-out subject or portrait box at a fixed rect; captions, name or hairlines that never move; optional accent block behind.",
+  "layout": "Subject centred or on a third with the caption block anchored beside or above it. Portrait: subject fills the lower 60 %, name above. Landscape: subject on the left third, copy on the right.",
+  "sequence": [
+   "Lock the frame: subject rect, caption and accent block positions are fixed for the whole beat",
+   "Swap the subject image on a hard cut every 7-9 frames (4-8 swaps)",
+   "While swaps run, build the layout around it (accent block rises, hairlines draw, name slides in)",
+   "Final subject holds at least 1 s and scales up ~3 % to mark the landing"
+  ],
+  "timing": {
+   "duration_s": "1.0-1.5 for the swap run, then a 1 s+ hold",
+   "pacing": "Opening hook or intro card; swaps at 0.25-0.3 s each; optionally decelerate the last 2-3 swaps"
+  },
+  "easing": "Swaps are cuts (no easing). Surrounding layout enters on C.land; the final 3 % scale settles on spring({response:0.5, damping:1}). For a decelerating run, space swap times with LIB['ramp.slowDown'].",
+  "motion_character": "Staccato, mechanical rhythm in the subject against calm, settled layout motion; no overshoot on the subject itself.",
+  "typography": "Caption and name are static anchors; they may enter once with TextFx TrackIn or MaskRise but never move during swaps.",
+  "camera_3d": null,
+  "audio": "Cut each swap on a hi-hat or 1/8 note; land the final look on a downbeat or a short whoosh-stop. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Personal intros, team/community cards, 'for everyone' product claims, fashion or range showcases.",
+  "unsuitable_for": "Subjects that cannot be shot in matched framing; serious or calm pieces where flicker reads as noise; photosensitive audiences if contrast between swaps is extreme.",
+  "complexity": 2,
+  "requirements": "4-8 photos of one person (or several people) aligned to the same eye line and shoulder width; cut-outs if a backdrop builds behind.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SwapStutter",
+   "props": {
+    "images": "string[] pre-aligned stills",
+    "rect": "{x,y,w,h} locked frame",
+    "swapFrames": "number, default 8",
+    "decelerate": "boolean: stretch the last swaps",
+    "holdFrames": "number for the final look"
+   },
+   "build": [
+    "Precompute cumulative swap start frames (constant, or eased with LIB['ramp.slowDown'] when decelerate)",
+    "index = last start <= frame; render only images[index] inside the locked rect (preload all with <Img> to avoid flashes)",
+    "Layout layers animate independently with tween(..., C.land) and react(i) offsets",
+    "Final image: scale = springTo(frame, lastStart, 1, 1.03, {response:0.5, damping:1})"
+   ]
+  },
+  "variations": [
+   "Background colour swaps in sync with the subject",
+   "Swaps slow to a stop on the final look",
+   "Box colour changes per person",
+   "Swap only clothing layer on a single body cut-out"
+  ],
+  "combines_with": [
+   "U-STORY-PRESENTER-STEERS-BEATS",
+   "U-STORY-MANY-TO-ONE"
+  ],
+  "aliases": [
+   "0tc4y79j#0",
+   "yvu0ekaw#1"
+  ],
+  "basis": "estimated",
+  "notes": "Alignment of eyes and shoulders between stills is what makes it read; misaligned stills look like a glitch rather than a swap.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-PRESENTER-STEERS-BEATS",
+  "name": "A presenter cut-out choreographs each point",
+  "family": "STORY",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "tzowqji1",
+    "t": [
+     1.4,
+     6.5
+    ],
+    "craft": 2,
+    "note": "presenter slides between thirds, mirrors to face the empty side where the next line appears, ends on a pointing pose"
+   },
+   {
+    "code": "rdagk17r",
+    "t": [
+     0.2,
+     2.9
+    ],
+    "craft": 2,
+    "note": "host aims a pointer at the headline while subtopic labels pop around it, then the first content card rises over everything"
+   },
+   {
+    "code": "lnoqol7h",
+    "t": [
+     0.1,
+     3.5
+    ],
+    "craft": 2,
+    "note": "pondering character slides to the corner, freeing space for the answer word and a symbol"
+   },
+   {
+    "code": "0t8qj6v9",
+    "t": [
+     0.5,
+     3.8
+    ],
+    "craft": 2,
+    "note": "still presenter swaps poses at each beat, ending on an offering gesture toward camera"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "hook-opener",
+   "intro",
+   "section-transition",
+   "logo-reveal",
+   "title-card"
+  ],
+  "tones": [
+   "playful",
+   "warm-friendly",
+   "dramatic-cinematic",
+   "energetic",
+   "minimal-editorial",
+   "calm",
+   "corporate-clean"
+  ],
+  "tags": [
+   "push-slide",
+   "swap-replace",
+   "stagger-cascade",
+   "element-carry-over",
+   "other:caption-swap",
+   "other:pose-swap",
+   "push-in"
+  ],
+  "communicates": "A guide is walking you through: each move of the body marks a new point and shows you where to look.",
+  "why_it_works": "Gaze and gesture are the strongest attention cues: viewers look where a body faces or points. Moving or re-posing the presenter changes the layout without a cut, so each point feels new but continuous.",
+  "visual_elements": "One presenter (photo cut-out, mascot or character) in 1-4 poses; short text lines, labels or an answer word in the space they face; optional pointer prop.",
+  "layout": "Presenter on one third, text in the opposite two thirds, always on the side the presenter faces. Portrait: presenter in the lower half, text stacked above; side switches become top/bottom or small lateral shifts.",
+  "sequence": [
+   "Presenter enters on one side; text appears on the side they face",
+   "On the next point the text clears first",
+   "Presenter slides (or hops) across and mirrors at the midpoint, or swaps to a new pose in place",
+   "New text appears on the newly faced side 3-6 frames after the body settles",
+   "Final beat: a pointing or offering pose aimed at the key line or the camera (CTA)"
+  ],
+  "timing": {
+   "duration_s": "0.4-0.6 per slide; 1-2.5 per point",
+   "pacing": "List reveals and intros; one body move per point, never moving while the viewer reads"
+  },
+  "easing": "Body slides on C.heavy (slow push-off, decisive arrival). Mirror flip: scaleX through 0 over 3-4 frames on C.whip at the midpoint. Pose swaps are cuts. Labels pop on spring({response:0.3, damping:0.7}); text enters with TextFx MaskRise.",
+  "motion_character": "Weighted body move with a clean stop, followed by quick light text; text overlaps the end of the body move by a few frames.",
+  "typography": "Short lines (2-5 words) placed where the body faces; final line may take an accent colour.",
+  "camera_3d": null,
+  "audio": "Soft whoosh on each slide, light tick when text lands; pose swaps on beat hits. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Coach or creator intros, educational list videos, Q-and-A hooks, CTAs with an offering gesture.",
+  "unsuitable_for": "Pieces without a presenter or mascot; very fast montages; mirrored flips when clothing carries text or logos (mirroring reverses them, use a second pose instead).",
+  "complexity": 2,
+  "requirements": "Presenter cut-out in 1-4 poses (neutral, pointing, offering); optional pointer prop; 3-5 short lines.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PresenterBeats",
+   "props": {
+    "poses": "Record<string,string> pose images",
+    "beats": "{text, side:'left'|'right', pose}[]",
+    "slideFrames": "number, default 16",
+    "beatFrames": "number[] from the voiceover timeline"
+   },
+   "build": [
+    "For each beat compute x with tween(frame, beatStart, slideFrames, xPrev, xSide, C.heavy)",
+    "scaleX = side sign; when side changes, interpolate |scaleX| 1 -> 0 -> 1 around the slide midpoint with C.whip",
+    "Pose image switches on the beat frame (cut)",
+    "Text for the beat starts at beatStart + slideFrames + react(1) and uses TextFx MaskRise; previous text exits on C.leave before the slide",
+    "Optional labels: pop with springTo(..., {response:0.3, damping:0.7}) at react(i) offsets around the pointer tip"
+   ]
+  },
+  "variations": [
+   "Mascot hops with arc() instead of sliding",
+   "Pointer taps each label as it appears",
+   "Character steps aside to free space for an answer word",
+   "Each pose triggers a word highlight",
+   "Final content card rises over the whole set-up to say 'let's begin'"
+  ],
+  "combines_with": [
+   "U-STORY-SEARCH-QUERY-CTA",
+   "U-STORY-BURST-SETTLES-ON-FACE"
+  ],
+  "aliases": [
+   "tzowqji1#0",
+   "rdagk17r#0",
+   "lnoqol7h#0",
+   "0t8qj6v9#0"
+  ],
+  "basis": "estimated",
+  "notes": "All four sources are low-to-mid craft; the principle (body direction steers attention) is strong and widely reusable, which is why it is kept as signature.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-MANY-TO-ONE",
+  "name": "Abundance narrows to one survivor",
+  "family": "STORY",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "gjc39njy",
+    "t": [
+     1.5,
+     3.7
+    ],
+    "craft": 3,
+    "note": "crowd of identical figures sinks out of frame and a single figure with a face and a laptop rises on the same axis"
+   },
+   {
+    "code": "ljscm9fv",
+    "t": [
+     1.8,
+     4.4
+    ],
+    "craft": 2,
+    "note": "cards stream into a row, all but one fall away, the survivor rises to centre and gains audience icons"
+   },
+   {
+    "code": "c159utsp",
+    "t": [
+     1.97,
+     7.2
+    ],
+    "craft": 3,
+    "note": "several lines build as context, everything except the highlighted line disperses and it recentres"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "cinematic-narrative",
+   "slideshow-photo-montage",
+   "kinetic-typography",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "section-transition",
+   "intro",
+   "feature-showcase",
+   "list-reveal",
+   "stat-highlight",
+   "title-card"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "warm-friendly",
+   "energetic",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "element-carry-over",
+   "stagger-cascade",
+   "tilt",
+   "particle-burst"
+  ],
+  "communicates": "'Out of all of these, this one' or 'from everyone to you': selection and focus.",
+  "why_it_works": "Showing the many first makes the choice feel earned; subtraction turns the survivor into the conclusion. Keeping the survivor on the same axis or slot as the crowd makes the narrowing feel inevitable rather than a new scene.",
+  "visual_elements": "A set of similar items (figures, cards, text lines) and one that survives, optionally changed (gets a face, colour, label or icons).",
+  "layout": "Many fill a row, crowd or stack; the survivor ends centred with space for one line of copy. Portrait: crowd fills the lower third and the survivor rises in the same column. Landscape: horizontal row collapsing to centre.",
+  "sequence": [
+   "Build the many with uneven stagger (react offsets)",
+   "Hold 0.4-0.8 s so the abundance registers",
+   "Remove all but one: drop, sink or disperse, with uneven offsets",
+   "Survivor moves to centre or rises on the same axis, optionally transformed",
+   "Context marks or the takeaway line pop beside it"
+  ],
+  "timing": {
+   "duration_s": "2-4 total; removal ~0.5, recentre 0.5-0.8",
+   "pacing": "Hook or section turn; works as the pivot from context to the point"
+  },
+  "easing": "Entrances C.land with react(i); removals C.leave (accelerate out, never settle); survivor recentres on C.land or spring({response:0.5, damping:0.85}). Disperse variant: particles drift on C.drift with opacity on out.sine (no springs on opacity).",
+  "motion_character": "Busy, crowded build, then a clean decisive clear; survivor arrives with mild settle and no bounce.",
+  "typography": "If the items are text lines, the survivor line keeps its accent colour and may scale up 10-20 % as it recentres.",
+  "camera_3d": null,
+  "audio": "Swell during the build, a cut or drop to near-silence on the removal, a soft hit when the survivor settles. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Product picks, 'from everyone to you' intros, key-takeaway endings, feature selection.",
+  "unsuitable_for": "Comparisons where the others must stay visible; content with no single answer.",
+  "complexity": 2,
+  "requirements": "4-8 similar items and one clear survivor; matched style across items.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ManyToOne",
+   "props": {
+    "items": "ReactNode[]",
+    "keep": "index of the survivor",
+    "removal": "'drop'|'sink'|'disperse'|'fade-grey'",
+    "layout": "'row'|'crowd'|'lines'",
+    "takeaway": "optional ReactNode"
+   },
+   "build": [
+    "Lay out items on a grid from layout; entrance y/opacity with tween(..., C.land) at react(i)",
+    "At removeStart, each non-survivor animates out with tween(..., C.leave) at react(i, 0.6); 'sink' moves down out of frame, 'disperse' splits into seeded particles via rand()",
+    "Survivor: x/y from slot to centre with springTo(..., {response:0.5, damping:0.85}); optional image swap to the 'transformed' version at the midpoint",
+    "Takeaway pops at survivor settle + react(1)"
+   ]
+  },
+  "variations": [
+   "Others fade to grey instead of leaving",
+   "Survivor zooms to full frame",
+   "Crowd sinks and a different, personalised figure rises in the same spot",
+   "Lines strike through before vanishing",
+   "Reverse it to show scale (one becomes many)"
+  ],
+  "combines_with": [
+   "U-STORY-ODD-ONE-OUT-IN-CROWD",
+   "U-STORY-SUBJECT-SWAP-STUTTER"
+  ],
+  "aliases": [
+   "gjc39njy#0",
+   "ljscm9fv#0",
+   "c159utsp#1"
+  ],
+  "basis": "measured",
+  "notes": "",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-ODD-ONE-OUT-IN-CROWD",
+  "name": "One lit or coloured figure in a uniform crowd",
+  "family": "STORY",
+  "tier": "signature",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "vfbz0cr1",
+    "t": [
+     0.3,
+     6.0
+    ],
+    "craft": 4,
+    "note": "top-down 3D lattice of beams with white silhouettes walking lanes; one fully coloured character walks among them beside the copy"
+   },
+   {
+    "code": "lgseqhue",
+    "t": [
+     0.3,
+     3.0
+    ],
+    "craft": 3,
+    "note": "rows of dark silhouettes fade up back to front and one figure lights up from within while the camera drifts in"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator",
+   "3d-motion-product-viz",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "intro"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "minimal-editorial",
+   "calm"
+  ],
+  "tags": [
+   "continuous-loop",
+   "other:colour-isolation",
+   "glow-pulse",
+   "parallax-layers"
+  ],
+  "communicates": "Stand out, be the different one, or 'this is you'.",
+  "why_it_works": "Pop-out: a single difference in colour or brightness is found instantly regardless of how big the crowd is, so the message lands wordlessly in under a second and leaves room for one line of copy. A looping crowd holds attention without new content.",
+  "visual_elements": "Many identical, desaturated or dark silhouettes; one hero in full colour or glowing; optional architectural grid or lanes.",
+  "layout": "Hero sits near frame centre or on a third with the copy right beside it. Portrait: top-down view with diagonal lanes fills the tall frame well. Landscape: rows receding in depth with parallax.",
+  "sequence": [
+   "Crowd establishes (rows fade up back to front, or walkers already looping)",
+   "Camera drifts or rolls toward a level, readable framing",
+   "Hero brightens or is revealed in colour",
+   "Camera settles near the hero; copy sits beside it; crowd keeps looping"
+  ],
+  "timing": {
+   "duration_s": "2-3 establish, then hold as a loop",
+   "pacing": "Opening hook or title card; slow, calm, single idea"
+  },
+  "easing": "Camera on C.heavy for the settle, then C.drift breathing. Glow/brightness ramps on out.sine (opacity and colour never on springs). Walk cycles are linear loops.",
+  "motion_character": "Slow and even; motion comes from the ambient crowd, while the hero is calm and centred.",
+  "typography": "One or two short lines set right beside the hero, often rotated to align with the lanes in a top-down view.",
+  "camera_3d": "True 3D top-down with a roll to level works best (instanced walkers); a 2.5D version uses parallax rows with a slow push-in.",
+  "audio": "Low ambient bed with soft footsteps; a single warm tone when the hero lights up. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Brand or personal positioning, recruitment, 'be different' hooks, title cards.",
+  "unsuitable_for": "Data-heavy content; pieces that need more than one message; crowds that must be diverse (identical silhouettes read as anonymous).",
+  "complexity": 3,
+  "requirements": "Flat silhouette set or low-poly walkers with a walk loop; one hero asset; one accent colour.",
+  "tools": [
+   "remotion",
+   "r3f",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CrowdIsolation",
+   "props": {
+    "count": "number of walkers",
+    "hero": "index or position",
+    "mode": "'colour'|'light'",
+    "view": "'topdown3d'|'rows2d'",
+    "copy": "ReactNode"
+   },
+   "build": [
+    "Place walkers deterministically with rand(seed) per lane; position along lane = (frame * speed + phase) mod laneLength (frame-pure loop)",
+    "3D: Studio canvas with instanced meshes in a desaturated material; hero gets a full-colour material and an Environment tint pool behind it",
+    "2D: SVG rows with parallax offsets per depth; hero fill/glow ramps with tween(..., LIB['out.sine'])",
+    "Camera: Camera keyframes rolling from tilted to level on C.heavy, then wiggle() at low amplitude for breath"
+   ]
+  },
+  "variations": [
+   "Hero walks against the flow",
+   "Hero stops while others keep moving",
+   "Light spreads from the hero to neighbours",
+   "Hero is a real photo among flat silhouettes"
+  ],
+  "combines_with": [
+   "U-STORY-MANY-TO-ONE"
+  ],
+  "aliases": [
+   "vfbz0cr1#0",
+   "lgseqhue#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-STORY-PATH-RIDE-STEPS",
+  "name": "Camera rides a drawn line through the steps",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "99fwv53b",
+    "t": [
+     4.2,
+     9.2
+    ],
+    "craft": 3,
+    "note": "glowing green dot draws a smooth wave on black; each crest or trough gets a two-line step label that letter-staggers in"
+   },
+   {
+    "code": "0xdw3f3n",
+    "t": [
+     4.2,
+     6.6
+    ],
+    "craft": 2,
+    "note": "thin hand-drawn line climbs from problem symbols to a big arrow pointing at the solution while the camera scrolls"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "educational-explainer",
+   "2d-motion-graphics",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "hook-opener",
+   "feature-showcase"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "techy-futuristic",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "follow-through-overlap",
+   "push-slide"
+  ],
+  "communicates": "The steps form one journey, or the problem leads to the solution.",
+  "why_it_works": "One continuous line ties separate points into a sequence, so a list never feels like slides. The leading dot gives the eye a single target, and following it keeps the scale readable even in portrait.",
+  "visual_elements": "A single stroke (wave, curve or hand-drawn line) with a leading dot; short labels at bends; optional end arrow or goal element.",
+  "layout": "Dot held around 40-60 % of frame width while the world scrolls. Portrait: vertical or zig-zag path scrolling upward. Landscape: horizontal wave.",
+  "sequence": [
+   "Dot enters drawing the stroke behind it",
+   "Camera tracks the dot so it stays near a fixed screen anchor",
+   "At each bend the dot slows and a step label staggers in beside it",
+   "Earlier labels leave with the camera move",
+   "The path ends at a goal (arrow, answer element or final step) which holds"
+  ],
+  "timing": {
+   "duration_s": "~1.4 per step; scroll legs ~0.9",
+   "pacing": "Process steps or problem-to-solution transitions; 3-5 stops"
+  },
+  "easing": "Path progress per leg on LIB['inOut.sine'] so the dot slows where labels land. Camera follows with drag() lag of a few px for follow-through. Labels use TextFx TrackIn or a per-letter stagger with C.reveal.",
+  "motion_character": "Smooth, continuous, gliding; slight camera lag behind the dot; no hard stops.",
+  "typography": "Two-line labels, small top line and larger key word, letter-staggered in below each bend.",
+  "camera_3d": null,
+  "audio": "Continuous soft riser under the travel with a light tick per stop. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Process steps, roadmaps, financial plans, problem-to-solution hooks.",
+  "unsuitable_for": "Non-sequential content; more than 6 stops (too long a ride); dense labels.",
+  "complexity": 3,
+  "requirements": "One SVG path designed around the stops; 3-5 short labels.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PathRide",
+   "props": {
+    "d": "SVG path string",
+    "stops": "{at:0..1, label}[]",
+    "legFrames": "number per leg",
+    "anchor": "{x,y} screen anchor for the dot"
+   },
+   "build": [
+    "Precompute a length lookup table for the path (SVGPathElement.getPointAtLength at build time, or add @remotion/paths)",
+    "progress = piecewise: for leg i use tween(frame, legStart_i, legFrames, stops[i].at, stops[i+1].at, LIB['inOut.sine'])",
+    "Stroke: strokeDasharray = L, strokeDashoffset = L * (1 - progress); dot at the sampled point",
+    "World translate = anchor - point, offset by drag(frame, legStart, legFrames, lagPx) for follow-through",
+    "Label i enters at legEnd_i with TextFx TrackIn; exits naturally as the world scrolls"
+   ]
+  },
+  "variations": [
+   "Line becomes a price chart",
+   "Nodes drop pins at each stop",
+   "Vertical path for portrait scroll",
+   "Path in brand colour drawn ahead of the camera",
+   "End on a pull-back to the whole path"
+  ],
+  "combines_with": [
+   "U-STORY-PULL-BACK-TO-WHOLE",
+   "U-STORY-FIXED-READ-POINT-TIMELINE"
+  ],
+  "aliases": [
+   "99fwv53b#0",
+   "0xdw3f3n#1"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps a map-family pattern where a glowing dot follows a route through regions; this one is about abstract steps.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-PULL-BACK-TO-WHOLE",
+  "name": "Tracked close, then pull back to the whole",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "jduqxkn4",
+    "t": [
+     6.9,
+     8.4
+    ],
+    "craft": 3,
+    "note": "camera follows a toppling row of labelled blocks up close, then scales out to show the whole fallen row small, with the headline in the headroom"
+   },
+   {
+    "code": "8u6jik4g",
+    "t": [
+     7.47,
+     8.0
+    ],
+    "craft": 3,
+    "note": "after riding a path through steps, the overview shows the final node larger than the rest so the map reads as a route to a goal"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "hook-opener",
+   "timeline"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "minimal-editorial",
+   "energetic",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "other:pull-back-reveal",
+   "ease-out-entrance",
+   "path-draw-stroke"
+  ],
+  "communicates": "Here is the whole picture: a summary or the destination after the details.",
+  "why_it_works": "Close tracking hides the overall shape, so the pull-back gives a closure moment where the parts become one figure. Leaving headroom for the summary line makes the reveal and the conclusion one beat. Enlarging the final element reads as 'goal' without a label.",
+  "visual_elements": "The completed chain, path or arrangement shown small; one element (destination) emphasised by size or glow; a summary headline and small mark.",
+  "layout": "Fit the whole result into the lower 60-70 % and leave the top for the headline. Portrait needs more headroom; landscape can sit the headline above or left.",
+  "sequence": [
+   "Last tracked element settles",
+   "Short beat (~0.2 s)",
+   "Camera scales out to fit the whole result with headroom",
+   "Destination node is larger or starts a gentle pulse",
+   "Headline fades or rises in the headroom; small mark below"
+  ],
+  "timing": {
+   "duration_s": "pull-back 0.5-1.0; headline ~0.8 starting at ~70 % of the pull-back",
+   "pacing": "Ends a tracked sequence; the summary beat of a list or process"
+  },
+  "easing": "Pull-back on C.heavy (slow push-off, decisive arrival). Headline TextFx MaskRise with C.reveal. Destination pulse via scale tween on LIB['inOut.sine'] looping.",
+  "motion_character": "Weighty, single camera move with a firm stop; text arrives light after it.",
+  "typography": "One summary line in the headroom, accent colour allowed; small brand mark below.",
+  "camera_3d": "Works in 2D (scale group) or 3D (dolly back); keep perspective consistent with the tracked shots.",
+  "audio": "Breath of air or reverse swell into the pull-back; a soft resolved chord as the headline lands. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "End of a process ride, domino or chain reactions, roadmaps, list summaries.",
+  "unsuitable_for": "Sequences where the whole is visually messy; tiny details that become unreadable when small.",
+  "complexity": 2,
+  "requirements": "A layout that reads at both scales; known bounds of the whole result.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PullBackReveal",
+   "props": {
+    "bounds": "{x,y,w,h} of the whole result",
+    "headroom": "0..0.4 share of frame height",
+    "headline": "ReactNode",
+    "goalIndex": "optional emphasised node"
+   },
+   "build": [
+    "Use Camera keyframes: tracking keys first, then a final key at scale = min(stageW / bounds.w, stageH * (1 - headroom) / bounds.h)",
+    "Ease the final key with C.heavy over 15-30 frames",
+    "Goal node scale 1.4-1.6x of the others; optional pulse",
+    "Headline: TextFx MaskRise starting at pullStart + 0.7 * pullFrames"
+   ]
+  },
+  "variations": [
+   "Final node glows or pulses after the pull-back",
+   "A time axis appears on the pull-back",
+   "Reverse: start wide, punch in on one part"
+  ],
+  "combines_with": [
+   "U-STORY-PATH-RIDE-STEPS",
+   "U-STORY-ZOOM-OUT-REVERSES-MEANING",
+   "U-STORY-CLUE-CLOSEUPS-THEN-WIDE"
+  ],
+  "aliases": [
+   "jduqxkn4#1",
+   "8u6jik4g#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-ZOOM-OUT-REVERSES-MEANING",
+  "name": "Pull-out turns a dip into a blip",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "29xr66ck",
+    "t": [
+     0.1,
+     3.33
+    ],
+    "craft": 3,
+    "note": "tight on a short red negative segment with a downbeat caption; the line turns up, the frame pulls back to a long positive trend and the caption is rewritten"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "chart-story",
+   "testimonial-quote",
+   "logo-reveal"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "pull-out",
+   "path-draw-stroke"
+  ],
+  "communicates": "Perspective changes the story: the same data, seen wider, says the opposite.",
+  "why_it_works": "The viewer commits to the first reading, then the reframe overturns it on screen, which literally shows a change of perspective. The caption rewrite names the new reading so the reversal lands.",
+  "visual_elements": "One line series with a local dip; a colour change at the turn; a caption that is replaced.",
+  "layout": "Start framed on the dip filling the frame; end with the full series and the caption above. Portrait suits it: tall frame with caption on top.",
+  "sequence": [
+   "Tight frame; red down segment draws",
+   "Downbeat caption holds",
+   "Line turns up and changes colour",
+   "Frame pulls back to reveal the long history on both sides",
+   "Upbeat caption replaces the first"
+  ],
+  "timing": {
+   "duration_s": "phase 1 ~2.3; turn + pull-back ~0.9 (measured)",
+   "pacing": "Hook or testimonial reframe; the turn is the beat"
+  },
+  "easing": "Line draw linear-ish with C.land at its end; pull-back on LIB['inOut.cubic'] (measured as ease-in-out); caption swap with TextFx Wipe or Cut.",
+  "motion_character": "Calm, then a single smooth reframe; no overshoot.",
+  "typography": "Two short captions in the same slot, the second replacing the first at the end of the pull-back.",
+  "camera_3d": null,
+  "audio": "Low tension note under the dip; lift to a major tone on the pull-back. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Investing or long-term mindset messages, testimonials, 'zoom out' arguments.",
+  "unsuitable_for": "Data where the wider view does not actually reverse the reading (would be misleading).",
+  "complexity": 2,
+  "requirements": "One long series with a real local dip.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ZoomOutReframe",
+   "props": {
+    "series": "number[]",
+    "dipRange": "[i0,i1]",
+    "captions": "[before, after]"
+   },
+   "build": [
+    "Render the full series as an SVG path; scale/translate a group so dipRange fills the frame",
+    "Draw the dip with strokeDashoffset; switch stroke colour at the turn",
+    "Animate the group transform to identity with tween(..., LIB['inOut.cubic'])",
+    "Swap captions with TextFx at the end of the pull-back"
+   ]
+  },
+  "variations": [
+   "Reverse: zoom out to show a rise was a blip in a crash",
+   "Add a time axis that appears on pull-back"
+  ],
+  "combines_with": [
+   "U-STORY-PULL-BACK-TO-WHOLE",
+   "U-STORY-ALARM-COLOUR-BEAT"
+  ],
+  "aliases": [
+   "29xr66ck#0"
+  ],
+  "basis": "measured",
+  "notes": "Use only with honest data; the device is persuasive.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-CLUE-CLOSEUPS-THEN-WIDE",
+  "name": "Clue close-ups before the connected wide",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "tx4l5r70",
+    "t": [
+     2.0,
+     7.4
+    ],
+    "craft": 3,
+    "note": "drifting close-ups of single pinned items and strings, then a flash to the full connected board"
+   }
+  ],
+  "genres": [
+   "cinematic-narrative",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "intro",
+   "hook-opener"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "other:withheld-wide",
+   "parallax-layers"
+  ],
+  "communicates": "There is a hidden connection; piece it together.",
+  "why_it_works": "Withholding the wide shot makes viewers assemble the picture themselves, so the final reveal pays off curiosity they built.",
+  "visual_elements": "One large board-like layout (pinned items, strings), cropped into close-ups.",
+  "layout": "Close-ups crop one item each with a string leaving frame; the wide fits the whole board. Works in both aspects; portrait needs a taller board.",
+  "sequence": [
+   "Close-up of item A with a string leaving frame",
+   "Cut to item B",
+   "Cut to item C",
+   "Short flash to the wide; board settles"
+  ],
+  "timing": {
+   "duration_s": "close-ups 1.3-1.6 each with slow drift; flash ~0.15",
+   "pacing": "Intro or hook; 3-4 close-ups then the wide"
+  },
+  "easing": "Close-up drift on C.drift; the wide settles with a small scale from 1.03 to 1 on C.land.",
+  "motion_character": "Slow, investigative drift, then one sharp reveal.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Low pulses per close-up; a flash hit and a rising tone on the wide. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Documentary intros, mystery or 'how it's connected' stories.",
+  "unsuitable_for": "Content without real connections; fast product spots.",
+  "complexity": 2,
+  "requirements": "One large board layout that can be cropped at high resolution.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ClueBoard",
+   "props": {
+    "board": "ReactNode at full size",
+    "closeups": "{x,y,scale}[] crops",
+    "shotFrames": "number"
+   },
+   "build": [
+    "Render the board once; each shot is a Camera key on the same board (scale + translate)",
+    "Drift within each shot with tween(..., C.drift)",
+    "Flash: a 4-frame white overlay before the wide",
+    "Optional: strings draw on in the wide with strokeDashoffset"
+   ]
+  },
+  "variations": [
+   "Strings draw on in the wide",
+   "Each close-up adds a caption"
+  ],
+  "combines_with": [
+   "U-STORY-PULL-BACK-TO-WHOLE"
+  ],
+  "aliases": [
+   "tx4l5r70#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-SEARCH-QUERY-CTA",
+  "name": "Call to action framed as a search",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "jfo8lct5",
+    "t": [
+     0.1,
+     4.0
+    ],
+    "craft": 2,
+    "note": "a question the viewer might ask types into a large search pill; the result row is the creator and the action"
+   },
+   {
+    "code": "1qnxm1xc",
+    "t": [
+     3.1,
+     5.3
+    ],
+    "craft": 2,
+    "note": "the keyword to comment types into a search field and is sent with a cursor click"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "ui-ux-walkthrough",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "outro-cta",
+   "hook-opener",
+   "social-post",
+   "logo-reveal",
+   "announcement"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "typewriter",
+   "pull-out",
+   "cursor-click-sim",
+   "other:keyword-cta"
+  ],
+  "communicates": "You were already looking for this; here is the answer and the one action to take.",
+  "why_it_works": "Search UI is instantly familiar, so the instruction reads as something the viewer can copy. Framing the creator as the result positions them as the answer to a question already in the viewer's head.",
+  "visual_elements": "A generic search bar or pill, typed text, a send button or cursor, and a result row (avatar, name, CTA line).",
+  "layout": "Search pill large and centred; result below. Portrait: pill in the upper third, result row under it.",
+  "sequence": [
+   "Empty search bar appears",
+   "Query or keyword types in",
+   "Cursor clicks send (or the view pulls back to a page)",
+   "Result row: avatar and name, then the CTA line types"
+  ],
+  "timing": {
+   "duration_s": "~2-4 total; typing ~1",
+   "pacing": "Outro CTA or hook opener"
+  },
+  "easing": "Bar enters on C.land; typing via TextFx TypeOn at a steady rate; click is a 2-frame scale dip to 0.95 and back on C.whip; result row C.land.",
+  "motion_character": "Light, UI-like, crisp; small click feedback.",
+  "typography": "Query in quotes or a large pill; keyword can be marker-highlighted.",
+  "camera_3d": null,
+  "audio": "Key clicks per character, a mouse click on send. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Comment-to-get CTAs, creator outros, 'looking for X?' hooks.",
+  "unsuitable_for": "Premium or cinematic tones; content where a real search brand would be implied (keep the UI generic).",
+  "complexity": 1,
+  "requirements": "Generic search UI (no real brands), avatar, short keyword or question.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SearchCTA",
+   "props": {
+    "query": "string",
+    "result": "{avatar, name, cta}",
+    "mode": "'send'|'result'"
+   },
+   "build": [
+    "Pill enters with tween(..., C.land)",
+    "TypeOn the query",
+    "mode 'send': cursor arc() to the button, click scale dip",
+    "mode 'result': pull back with Camera then result row enters at react(i)"
+   ]
+  },
+  "variations": [
+   "Keyword highlighted with a marker",
+   "Comment bubble instead of a search bar",
+   "Autocomplete suggestions list the offer",
+   "Result card with a thumbnail"
+  ],
+  "combines_with": [
+   "U-STORY-PRESENTER-STEERS-BEATS"
+  ],
+  "aliases": [
+   "jfo8lct5#0",
+   "1qnxm1xc#0"
+  ],
+  "basis": "estimated",
+  "notes": "Both sources are craft 2; kept as occasional despite two sightings.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-MOSAIC-TEASE-RESOLVE",
+  "name": "Pixelated tease, staggered resolve",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "8vbwclco",
+    "t": [
+     2.7,
+     3.6
+    ],
+    "craft": 2,
+    "note": "three small items pop in under the logo but stay heavily pixelated as a promise"
+   },
+   {
+    "code": "gpcobsrt",
+    "t": [
+     1.8,
+     4.3
+    ],
+    "craft": 2,
+    "note": "a pixelated row clears one item at a time, centre first, each snapping into focus with its label"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "hook-opener",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "scale-burst",
+   "other:mosaic-tease",
+   "mask-reveal",
+   "stagger-cascade"
+  ],
+  "communicates": "Something is coming (tease), then here it is (payoff).",
+  "why_it_works": "Mosaic is a universal 'hidden' cue, so it creates curiosity without words; resolving items one at a time gives each its own landing.",
+  "visual_elements": "A row of item tiles shown as coarse mosaic, then sharp with labels.",
+  "layout": "Row of 3-5 tiles centred under a logo or headline; portrait stacks 2-3 per row.",
+  "sequence": [
+   "Mosaic tiles pop in with overshoot, ~0.3 s apart",
+   "Hold unreadable",
+   "(later) Centre item resolves and its label types",
+   "Next items resolve ~1 s apart",
+   "Hold on the clear row"
+  ],
+  "timing": {
+   "duration_s": "pops ~0.2; each resolve 0.2-0.3; beats ~1.1 apart",
+   "pacing": "Tease in the hook, resolve later as the payoff"
+  },
+  "easing": "Pops on spring({response:0.3, damping:0.65}); de-pixelate block size stepped down over 6-8 frames (C.whip).",
+  "motion_character": "Snappy pops; resolves as quick snaps rather than fades.",
+  "typography": "Label types under each tile as it resolves.",
+  "camera_3d": null,
+  "audio": "Pop per tile; a crisp 'focus' tick on each resolve. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Launch teasers, feature lists, lineup reveals.",
+  "unsuitable_for": "Content where the hidden items are not worth the wait.",
+  "complexity": 2,
+  "requirements": "Item images; a pixelate effect (canvas downsample or SVG filter).",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MosaicTease",
+   "props": {
+    "items": "{img,label}[]",
+    "order": "number[] resolve order",
+    "beatFrames": "number"
+   },
+   "build": [
+    "Pixelate by drawing each image to a small canvas (w/block) and scaling up with imageSmoothing off; block derived from frame",
+    "Tile pops via springTo at react(i)",
+    "Resolve: block steps 32 -> 16 -> 8 -> 1 over ~7 frames",
+    "Label TypeOn at resolve end"
+   ]
+  },
+  "variations": [
+   "Blur instead of mosaic",
+   "Silhouettes first",
+   "Resolve on beat hits",
+   "Ranked order left to right"
+  ],
+  "combines_with": [
+   "U-STORY-FLIP-ONE-OF-THREE"
+  ],
+  "aliases": [
+   "8vbwclco#1",
+   "gpcobsrt#0"
+  ],
+  "basis": "estimated",
+  "notes": "Two halves of one setup-payoff device seen in two different clips.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-ALARM-COLOUR-BEAT",
+  "name": "One element turns alarm colour as the problem is named",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "1g7g5mj4",
+    "t": [
+     0.5,
+     5.0
+    ],
+    "craft": 2,
+    "note": "speech-paced captions swap above a character while a red downward zigzag and a big percentage appear; the last caption offers the fix"
+   },
+   {
+    "code": "qos83if0",
+    "t": [
+     3.0,
+     3.8
+    ],
+    "craft": 2,
+    "note": "hero card loses its neighbours and tints red while a warning headline types across"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "data-viz-infographic",
+   "2d-motion-graphics",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "stat-highlight",
+   "feature-showcase",
+   "announcement"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "minimal-editorial",
+   "energetic",
+   "urgent"
+  ],
+  "tags": [
+   "swap-replace",
+   "path-draw-stroke"
+  ],
+  "communicates": "Something is wrong here; then, optionally, here is the fix.",
+  "why_it_works": "A single warning-coloured element is the cheapest possible problem signal; keeping everything else neutral makes it impossible to miss. Speech-paced captions read like spoken words so the beat works muted.",
+  "visual_elements": "Neutral scene plus one red element (trend line, tint, number); short swapping captions or a typed headline.",
+  "layout": "Red element near the subject; captions in a fixed slot above. Portrait: captions top third, subject middle.",
+  "sequence": [
+   "Neutral subject in place",
+   "Caption states the subject",
+   "Red element draws or tint spreads; number appears",
+   "Caption escalates",
+   "Optional: final caption offers the fix and the element flips to green"
+  ],
+  "timing": {
+   "duration_s": "~0.8 for a tint flip; 0.5-1 per caption",
+   "pacing": "Hook opener; problem beat before the solution"
+  },
+  "easing": "Captions swap as cuts; red line draws on C.land; tint ramps on out.sine over ~6 frames (no springs on colour).",
+  "motion_character": "Quick and blunt; motion is minimal, colour does the work.",
+  "typography": "Short caption phrases at speech pace; warning headline types across the card.",
+  "camera_3d": null,
+  "audio": "Low stab or alert tone on the red flip; caption cuts on syllables of the voiceover. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Problem-solution hooks, warnings, finance or health stats.",
+  "unsuitable_for": "Brand palettes where red is the main colour; pieces needing nuance.",
+  "complexity": 1,
+  "requirements": "One subject, one tintable element or trend line, 4-6 short phrases.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "AlarmBeat",
+   "props": {
+    "captions": "{text, at}[]",
+    "alarm": "'line'|'tint'",
+    "fixAt": "optional frame where it flips to green"
+   },
+   "build": [
+    "Captions: render the caption whose at <= frame (cut swaps)",
+    "Line: strokeDashoffset on C.land; tint: overlay opacity on LIB['out.sine']",
+    "Fix flip: interpolate colour red -> green and reverse the line direction"
+   ]
+  },
+  "variations": [
+   "Line turns green and reverses on the fix line",
+   "Number counts down live",
+   "Green success flip"
+  ],
+  "combines_with": [
+   "U-STORY-NUMBER-THEN-CONTEXT",
+   "U-STORY-ZOOM-OUT-REVERSES-MEANING"
+  ],
+  "aliases": [
+   "1g7g5mj4#0",
+   "qos83if0#1"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-NUMBER-THEN-CONTEXT",
+  "name": "Number alone first, then context dimmed under the line",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "b7pqdexy",
+    "t": [
+     0.1,
+     3.9
+    ],
+    "craft": 2,
+    "note": "a big figure owns the screen, blurs away into a footage card, a caption types across and the card darkens so it reads"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "hook-opener"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic"
+  ],
+  "tags": [
+   "swap-replace",
+   "card-flip"
+  ],
+  "communicates": "This number matters; here is what it means.",
+  "why_it_works": "A lone number grabs attention without competition; the footage then adds context but dims once the caption lands so it never fights the words.",
+  "visual_elements": "A single large figure; a footage card; one caption line.",
+  "layout": "Figure centred large; card fills the middle with the caption across it.",
+  "sequence": [
+   "Figure types on and holds",
+   "Figure blurs out",
+   "Footage card flips or rises in",
+   "Caption types across the card",
+   "Card dims"
+  ],
+  "timing": {
+   "duration_s": "~1.3 per beat; transitions ~0.4",
+   "pacing": "Stat hook"
+  },
+  "easing": "Figure TextFx TypeOn; blur-out on C.leave; card on C.land; dim to ~50 % brightness on out.sine.",
+  "motion_character": "Deliberate, three clear beats.",
+  "typography": "Huge figure, then a single caption line.",
+  "camera_3d": null,
+  "audio": "Hit on the figure; quiet bed under the caption. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Stat-led hooks, news-style explainers.",
+  "unsuitable_for": "Several numbers at once.",
+  "complexity": 1,
+  "requirements": "One figure, one clip, one caption.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "StatThenContext",
+   "props": {
+    "figure": "string",
+    "clip": "video src",
+    "caption": "string"
+   },
+   "build": [
+    "Figure TypeOn, then filter blur 0 -> 12px with opacity out on C.leave",
+    "Card enters with a rotateY flip or rise on C.land",
+    "Caption TypeOn; dim overlay ramps after caption end"
+   ]
+  },
+  "variations": [
+   "Figure counts up instead of typing",
+   "Card slides up from the bottom"
+  ],
+  "combines_with": [
+   "U-STORY-ALARM-COLOUR-BEAT"
+  ],
+  "aliases": [
+   "b7pqdexy#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-SHAPE-BECOMES-SPEAKER",
+  "name": "A speech-bubble shape turns out to be the speaker",
+  "family": "STORY",
+  "tier": "signature",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "84c8v7gg",
+    "t": [
+     0.7,
+     4.5
+    ],
+    "craft": 4,
+    "note": "giant black dome at the bottom grows a tail toward each line that swings in on an arc, then reshapes into shoulders as a head pops up above a green name line"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "testimonial-quote",
+   "list-reveal"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "playful"
+  ],
+  "tags": [
+   "shape-morph",
+   "other:swing-rotate-in"
+  ],
+  "communicates": "Here is what was said; and here is who said it, as a payoff.",
+  "why_it_works": "One shape plays two roles: the viewer reads it as a speech bubble, then it reveals itself as a person. The twist rewards attention and makes the attribution memorable. The tail always points at the active line, which links the shape to the words.",
+  "visual_elements": "One large flat shape (dome) with a tail; lines of text above; final head ellipse and accent-coloured name line.",
+  "layout": "Dome fills the bottom third; one line centred above its peak. Landscape native; portrait works with a taller dome and stacked lines.",
+  "sequence": [
+   "Dome rests at the bottom",
+   "Tail spike grows toward where line 1 will land",
+   "Line 1 swings in on a large arc and settles",
+   "Line 1 swings out; the tail slides to point at line 2 as it swings in",
+   "Dome reshapes into shoulders, a head ellipse pops up, the name line appears in the accent colour"
+  ],
+  "timing": {
+   "duration_s": "~0.6 per line swing; ~0.7 morph; full piece ~4.5 + hold (measured hold windows)",
+   "pacing": "Quote or testimonial; 2-3 lines then the reveal"
+  },
+  "easing": "Lines swing on an arc around a pivot below frame with C.land and slight motion blur; tail slides ahead of the text (anticipation) on C.whip; morph on LIB['inOut.cubic']; head pops on spring({response:0.35, damping:0.7}).",
+  "motion_character": "Follow-through: the tail leads and the text follows its swing; the morph is smooth and the head pop is the only bouncy moment.",
+  "typography": "Wide extended sans, one line per point; final name line larger in the accent colour.",
+  "camera_3d": null,
+  "audio": "Soft swish per line swing; a light pop on the head reveal. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Testimonials, quotes, interview pull-outs, dialogue.",
+  "unsuitable_for": "Long quotes; pieces where the speaker must be photographic from the start.",
+  "complexity": 3,
+  "requirements": "2-3 short lines; one accent colour; a dome path and a shoulders path with matching point counts.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "BubbleToSpeaker",
+   "props": {
+    "lines": "string[]",
+    "name": "string",
+    "accent": "colour token"
+   },
+   "build": [
+    "Author dome-with-tail and shoulders as SVG paths with the same number of points; interpolate point-by-point (or use flubber) for the morph",
+    "Tail x position animates toward each line's anchor 3-4 frames before the line arrives",
+    "Lines rotate around a pivot ~1.5 frame heights below frame: rotate from 25deg to 0 on C.land, then 0 to -25deg on C.leave",
+    "Head ellipse scales from 0 on springTo(..., {response:0.35, damping:0.7}); name line TextFx MaskRise"
+   ]
+  },
+  "variations": [
+   "Bubble becomes a product silhouette",
+   "Two bubbles for a dialogue",
+   "Bubble becomes a logo mark"
+  ],
+  "combines_with": [
+   "U-STORY-WINDUP-PAYOFF"
+  ],
+  "aliases": [
+   "84c8v7gg#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-STORY-WINDUP-PAYOFF",
+  "name": "Long wind-up, then a payoff that deflates or detonates",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "z7jyb7a5",
+    "t": [
+     0.4,
+     6.0
+    ],
+    "craft": 3,
+    "note": "an antique pistol slowly looms toward camera, pauses, snaps back and fires a tiny flag on a rod that unfurls with the title"
+   },
+   {
+    "code": "obifprqq",
+    "t": [
+     1.4,
+     3.3
+    ],
+    "craft": 1,
+    "note": "the last word of a count-up sprouts a sparking fuse, then a cut to a charge that sputters and blasts to white"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "cinematic-narrative",
+   "history-documentary",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "section-transition"
+  ],
+  "tones": [
+   "playful",
+   "retro-nostalgic",
+   "dramatic-cinematic",
+   "bold-loud",
+   "energetic"
+  ],
+  "tags": [
+   "anticipation",
+   "other:gag-flag-pop",
+   "particle-burst"
+  ],
+  "communicates": "Something big is about to happen; then a surprising (comic) or satisfying (explosive) resolution that carries the title.",
+  "why_it_works": "A visible promise (looming object, burning fuse) creates tension; a brief pause before the payoff sharpens it. Deflating the expectation is comic misdirection that makes the title memorable; fulfilling it makes the blast feel caused rather than random.",
+  "visual_elements": "One object with an implied output (barrel, spout, fuse, box); the payoff element (flag, banner, burst) carrying the title.",
+  "layout": "Object large and slightly off-centre with room on the output side for the payoff. Landscape suits the side-firing version; portrait can fire upward.",
+  "sequence": [
+   "Object slowly enlarges or the fuse runs",
+   "Brief pause or sputter at the peak (anticipation)",
+   "Snap: small recoil or hard cut",
+   "Payoff fires with overshoot: tiny flag on a rod, or a burst that fills the frame",
+   "Payoff settles (flag sways) and the title reads"
+  ],
+  "timing": {
+   "duration_s": "build 0.5-3.5, pause 0.2-0.4, pop ~0.5, settle/sway ~1.3",
+   "pacing": "Title card or hook-to-content transition"
+  },
+  "easing": "Build on C.heavy (slow, inevitable); pause is a hold; recoil via anticipate(); rod shoots out with withBounce(C.leave, 0.5); flag sway via wiggle() decaying; blast scale on LIB['out.expo'].",
+  "motion_character": "Slow, ominous build then a sudden, light snap with overshoot; comic timing lives in the pause length.",
+  "typography": "Title sits on the payoff element (flag, banner) or appears after the white-out.",
+  "camera_3d": "Optional slow push-in during the build adds menace.",
+  "audio": "Low rising drone or ticking fuse under the build; silence in the pause; a comic 'pop' (deflate) or a boom (detonate). (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Title cards, playful history or documentary intros, hype transitions.",
+  "unsuitable_for": "Serious subjects where a weapon or blast is inappropriate; replace with neutral objects (cannon of confetti, box with a sign).",
+  "complexity": 2,
+  "requirements": "An object with an output point; flag/banner or burst asset.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "WindupPayoff",
+   "props": {
+    "object": "ReactNode",
+    "outputPoint": "{x,y}",
+    "payoff": "'flag'|'burst'",
+    "title": "string",
+    "buildFrames": "number",
+    "pauseFrames": "number"
+   },
+   "build": [
+    "Object scale 1 -> 1.25 over buildFrames on C.heavy",
+    "Hold pauseFrames, then anticipate() a small backward recoil",
+    "Flag: rod length from 0 to L with withBounce(C.leave, 0.5); flag rotation = wiggle(frame, {r: 6}) fading out",
+    "Burst: radial particles via rand(seed) and a white overlay ramping on LIB['out.expo']"
+   ]
+  },
+  "variations": [
+   "Cannon pops a banner",
+   "Box springs a sign",
+   "Fuse runs to a logo",
+   "Confetti instead of fire"
+  ],
+  "combines_with": [
+   "U-STORY-SHAPE-BECOMES-SPEAKER"
+  ],
+  "aliases": [
+   "z7jyb7a5#0",
+   "obifprqq#0"
+  ],
+  "basis": "estimated",
+  "notes": "The comic version is the stronger source (craft 3); the fuse version is low craft but the same build-pause-payoff structure.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-BURST-SETTLES-ON-FACE",
+  "name": "Visual burst resolves on one human face",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "cf1fhml4",
+    "t": [
+     0.0,
+     4.1
+    ],
+    "craft": 3,
+    "note": "3-5 fast context cuts (product pile, phone feed) end on a held reaction portrait with a headline wiping in above"
+   },
+   {
+    "code": "8yz63ayc",
+    "t": [
+     0.1,
+     1.8
+    ],
+    "craft": 2,
+    "note": "images fly in at alternating tilts, question marks pop at the edges, the pile defocuses and a person rises from the bottom as the answer"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "cinematic-narrative",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "dramatic-cinematic",
+   "urgent",
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "hard-cut",
+   "push-in",
+   "collage-pop",
+   "rack-focus",
+   "stagger-cascade"
+  ],
+  "communicates": "Lots is going on; here is how to feel about it, or here is the answer.",
+  "why_it_works": "A burst raises curiosity fast; the sudden settle after rapid motion stops the scroll. A face tells the viewer how to feel, and defocusing the pile hands all attention to the person.",
+  "visual_elements": "3-5 context images or shots; optional question marks; one expressive portrait or cut-out; a single headline.",
+  "layout": "Burst fills the frame; the face ends centred or lower-centre with the headline above. Portrait native.",
+  "sequence": [
+   "3-5 context shots or cards arrive in under 0.6 s each",
+   "Optional: question marks pop at the edges",
+   "Pile defocuses (rack focus) or a hard cut lands on the portrait",
+   "Portrait holds with a slow push-in",
+   "Headline wipes in above"
+  ],
+  "timing": {
+   "duration_s": "burst ~1.7-2.5; hold ~1.6 (measured cuts)",
+   "pacing": "Hook opener; the settle is the stop"
+  },
+  "easing": "Cards fly in on C.land at react(i, 0.5) with alternating tilt; defocus blur ramps on out.sine; portrait rise on C.land; push-in on C.drift; headline TextFx Wipe.",
+  "motion_character": "Frantic, stepped (can animate on twos), then a sudden calm hold.",
+  "typography": "One bold headline above the face; enters only after the face lands.",
+  "camera_3d": null,
+  "audio": "Rapid hits on each cut, then a drop to quiet on the face. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Social hooks, reaction-led stories, creator intros.",
+  "unsuitable_for": "Brand pieces without a human; slow premium tones.",
+  "complexity": 2,
+  "requirements": "3-5 context images or clips; one expressive portrait or cut-out.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BurstToFace",
+   "props": {
+    "burst": "media[]",
+    "face": "media",
+    "headline": "string",
+    "mode": "'cuts'|'pile'"
+   },
+   "build": [
+    "'cuts': Sequence each burst item for 10-18 frames",
+    "'pile': cards enter from depth with scale 1.4 -> 1 and rotate +/-8deg on C.land at react(i, 0.5); question marks pop with spring({response:0.3, damping:0.6})",
+    "Defocus the pile with CSS blur ramping 0 -> 10px",
+    "Face rises from below on C.land, then scale 1 -> 1.04 on C.drift; headline Wipe after landing"
+   ]
+  },
+  "variations": [
+   "Freeze-frame on the face",
+   "Zoom-snap on the eyes",
+   "Images are headlines",
+   "Figure is a product",
+   "Silhouette first, then colour"
+  ],
+  "combines_with": [
+   "U-STORY-PRESENTER-STEERS-BEATS",
+   "U-STORY-KEYWORD-ACROSS-SOURCES"
+  ],
+  "aliases": [
+   "cf1fhml4#1",
+   "8yz63ayc#0"
+  ],
+  "basis": "measured",
+  "notes": "",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-BODY-COUNT-TO-LIST",
+  "name": "Counting on fingers becomes the numbered list",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "1i0gs6zm",
+    "t": [
+     2.3,
+     9.6
+    ],
+    "craft": 3,
+    "note": "number badges attach to each fingertip, then lift off and line up as a column where labels appear"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "bold-loud",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "element-carry-over",
+   "path-draw-stroke",
+   "stagger-cascade"
+  ],
+  "communicates": "Only five steps: small, countable, graspable.",
+  "why_it_works": "The body metaphor makes the count feel small and human; carrying the badges from the hand into the list keeps the count continuous.",
+  "visual_elements": "A clean hand cut-out; numbered badges; labels.",
+  "layout": "Hand centred; list forms on the left with labels to the right. Portrait native.",
+  "sequence": [
+   "Punch in to each fingertip",
+   "Badge outline draws, numeral fades in",
+   "Pull back to show all five",
+   "Hand recedes; badges glide into a column",
+   "Labels fade in beside each number"
+  ],
+  "timing": {
+   "duration_s": "~1 per fingertip; regroup ~1.5",
+   "pacing": "List intro"
+  },
+  "easing": "Punch-ins on C.heavy; badge outlines strokeDashoffset on C.land; regroup with arc() per badge at react(i) offsets.",
+  "motion_character": "Methodical, one beat per finger, then a fluid regroup.",
+  "typography": "Numerals inside badges; labels fade in short.",
+  "camera_3d": null,
+  "audio": "Tick per badge; soft swoosh on the regroup. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Five-step guides, checklists.",
+  "unsuitable_for": "Lists that are not 5 (or 10 with two hands).",
+  "complexity": 3,
+  "requirements": "Clean hand cut-out; exactly five steps.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "FingerCount",
+   "props": {
+    "hand": "image",
+    "tips": "{x,y}[5]",
+    "labels": "string[5]"
+   },
+   "build": [
+    "Camera keys punch to each tip",
+    "Badges drawn at tips",
+    "Regroup: each badge travels with arc() to its list slot, start offset react(i)",
+    "Labels TextFx TrackIn"
+   ]
+  },
+  "variations": [
+   "Fingers fold as each step completes",
+   "Two hands for ten items"
+  ],
+  "combines_with": [
+   "U-STORY-PATH-RIDE-STEPS"
+  ],
+  "aliases": [
+   "1i0gs6zm#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-LITERAL-METAPHOR-FIGURES",
+  "name": "One surreal cut-out figure literalises each copy beat",
+  "family": "STORY",
+  "tier": "signature",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "wwbgen31",
+    "t": [
+     5.9,
+     9.2
+    ],
+    "craft": 4,
+    "note": "engraved black-and-white figures act out each line: a man hauling a giant clock for a time-saving line, a TV-for-a-head figure for 'make it your own', cut on ~1 s"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "announcement",
+   "social-post"
+  ],
+  "tones": [
+   "bold-loud",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "collage-pop",
+   "other:halftone-cutout"
+  ],
+  "communicates": "Each line of copy as a single, memorable picture.",
+  "why_it_works": "Surreal visual metaphors stop the scroll; a consistent monochrome print treatment unifies mismatched stock, and one accent colour ties it to the brand.",
+  "visual_elements": "Halftone or engraved cut-out figures with props; satin or flat ground; one accent colour shape; bold headline overlapping the figure.",
+  "layout": "Figure centre-lower; headline overlapping its upper part. Portrait native.",
+  "sequence": [
+   "Hard cut to the ground colour",
+   "Figure appears with a small push",
+   "Headline overlaps the figure",
+   "Cut on ~1 s to the next beat"
+  ],
+  "timing": {
+   "duration_s": "~1 per beat (measured cuts)",
+   "pacing": "Rhythmic montage of copy beats"
+  },
+  "easing": "Figure push 1 -> 1.04 on C.drift; headline TextFx Cut or MaskRise; beats are hard cuts.",
+  "motion_character": "Punchy cuts, nearly static figures with a small push.",
+  "typography": "Large bold sans overlapping the figure; short phrases.",
+  "camera_3d": null,
+  "audio": "Cuts on every beat of a mid-tempo track. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Announcements, social hooks, brand manifestos.",
+  "unsuitable_for": "Literal product demos; corporate-conservative tones.",
+  "complexity": 2,
+  "requirements": "Halftone-treated cut-outs (one per beat), a strong single accent colour.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MetaphorBeats",
+   "props": {
+    "beats": "{figure, line}[]",
+    "accent": "colour token"
+   },
+   "build": [
+    "Sequence per beat, ~30 frames",
+    "Apply a consistent halftone/threshold treatment to every figure (SVG filter or pre-processed)",
+    "Figure scale tween on C.drift; headline enters at frame 2"
+   ]
+  },
+  "variations": [
+   "Figures animate with simple puppet rotations",
+   "Accent colour circles behind heads"
+  ],
+  "combines_with": [
+   "U-STORY-RECURRING-MOTIF"
+  ],
+  "aliases": [
+   "wwbgen31#0"
+  ],
+  "basis": "measured",
+  "notes": "",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-STORY-COMIC-CONFLICT-CLOUD",
+  "name": "Two rivals collapse into a cartoon fight cloud",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "rsamnwid",
+    "t": [
+     0.8,
+     9.1
+    ],
+    "craft": 2,
+    "note": "two characters with face circles pop in, one points at the other, then a boiling dust cloud replaces both with their faces bobbing on top"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "comparison",
+   "hook-opener"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "scale-burst",
+   "continuous-loop"
+  ],
+  "communicates": "These two are in conflict; a comparison or rivalry.",
+  "why_it_works": "The fight cloud is universally understood comic shorthand; keeping the faces makes it about specific people or brands.",
+  "visual_elements": "Two cut-outs with swappable face circles; a looping dust cloud; stars and motion lines.",
+  "layout": "Rivals left and right; cloud centred. Landscape native.",
+  "sequence": [
+   "Character A pops in",
+   "Pull back; character B pops in; A points",
+   "Hit: cloud bursts and replaces both bodies",
+   "Faces bob on top; stars flick out; loop"
+  ],
+  "timing": {
+   "duration_s": "pops ~0.2; cloud loop period ~0.5",
+   "pacing": "Comparison hook"
+  },
+  "easing": "Pops spring({response:0.3, damping:0.6}); cloud boil is a looping frame cycle; faces bob with wiggle().",
+  "motion_character": "Bouncy, cartoony, looping.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Comic scuffle loop and a hit on the cloud burst. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Comparisons, rivalries, playful debates.",
+  "unsuitable_for": "Serious or corporate comparisons.",
+  "complexity": 2,
+  "requirements": "Two cut-outs, face images, a cloud loop asset.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FightCloud",
+   "props": {
+    "a": "face img",
+    "b": "face img"
+   },
+   "build": [
+    "Pops with springTo",
+    "Cloud: 4-6 drawn frames cycled with frame % n",
+    "Faces positioned on the cloud with wiggle offsets; stars via rand() bursts"
+   ]
+  },
+  "variations": [
+   "Winner pops out of the cloud",
+   "Cloud in brand colours"
+  ],
+  "combines_with": [
+   "U-STORY-BURST-SETTLES-ON-FACE"
+  ],
+  "aliases": [
+   "rsamnwid#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-POV-SEARCH-MASK",
+  "name": "Binocular point-of-view search",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "9nyek4wv",
+    "t": [
+     2.3,
+     8.3
+    ],
+    "craft": 2,
+    "note": "a character raises binoculars, match cut to a twin-circle mask panning the scene, targets bob into view, then a wide with the found targets in a row"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "mask-reveal",
+   "match-cut",
+   "collage-pop"
+  ],
+  "communicates": "We are looking for something; you find it with us.",
+  "why_it_works": "The twin-circle mask is instantly read as searching, and the point of view makes the viewer do the finding.",
+  "visual_elements": "A seeker character; a twin-circle (or single) mask; a backdrop; target cut-outs.",
+  "layout": "Mask centred and panning; wide shot lines up found targets. Landscape native.",
+  "sequence": [
+   "Character raises binoculars",
+   "Match cut to the twin-circle POV",
+   "POV pans; targets pop up in the lenses",
+   "Cut back to wide",
+   "Found targets pop into a row"
+  ],
+  "timing": {
+   "duration_s": "POV ~3 with 2-3 pops; end pops ~0.3 apart",
+   "pacing": "Hook or 'looking for X' setup"
+  },
+  "easing": "POV pan on C.drift with brief holds; target pops spring({response:0.3, damping:0.65}).",
+  "motion_character": "Playful, searching, then satisfying pops.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Lens 'click' on the POV cut; pop per found target. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Hiring, 'looking for' hooks, product-finding stories.",
+  "unsuitable_for": "Premium minimal tones.",
+  "complexity": 2,
+  "requirements": "Seeker figure, backdrop, 1-3 target cut-outs.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PovSearch",
+   "props": {
+    "backdrop": "ReactNode",
+    "targets": "{img, x, y}[]"
+   },
+   "build": [
+    "Mask: SVG clipPath of two circles",
+    "Pan the backdrop under the mask with tween(..., C.drift) between hold points",
+    "Targets pop when the mask centre passes them"
+   ]
+  },
+  "variations": [
+   "Telescope single circle",
+   "Magnifying glass over a UI",
+   "Scope crosshair"
+  ],
+  "combines_with": [
+   "U-STORY-MANY-TO-ONE"
+  ],
+  "aliases": [
+   "9nyek4wv#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps a map-family search reveal (a heading cone sweeping a dark map); same 'search then lock on' idea with a different mask.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-STORY-RECURRING-MOTIF",
+  "name": "One accent shape stitches the chapters together",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "ky5pwo12",
+    "t": [
+     0.0,
+     16.9
+    ],
+    "craft": 3,
+    "note": "a yellow disc appears in every chapter: halo behind the portrait, a dot after a connector phrase that grows into the next backing disc, and behind the product at the end"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "timeline",
+   "intro",
+   "list-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "element-carry-over",
+   "collage-pop"
+  ],
+  "communicates": "These separate chapters are one designed story.",
+  "why_it_works": "Viewers track a repeated shape subconsciously, so cuts feel connected; letting the motif grow into the next backing doubles as a transition.",
+  "visual_elements": "One shape in one accent colour reused at different scales and roles.",
+  "layout": "Motif behind each chapter's subject; small dot after connector text. Any aspect.",
+  "sequence": [
+   "Chapter 1: disc halo behind the subject",
+   "Connector phrase on plain ground",
+   "Small dot appears and grows into the next backing disc",
+   "Later chapter: the same disc behind the product"
+  ],
+  "timing": {
+   "duration_s": "dot-to-disc ~0.6",
+   "pacing": "Across a whole multi-chapter piece"
+  },
+  "easing": "Dot growth on C.land; scale matched to the next subject's halo so it lands exactly.",
+  "motion_character": "Calm, consistent, the motif never bounces.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Same short tonal sting each time the motif grows. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Documentaries, brand histories, multi-chapter explainers.",
+  "unsuitable_for": "Single-beat clips.",
+  "complexity": 2,
+  "requirements": "One accent shape used consistently.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MotifCarry",
+   "props": {
+    "shape": "ReactNode",
+    "stations": "{frame, x, y, r}[]"
+   },
+   "build": [
+    "One absolutely positioned shape outside the chapter Sequences",
+    "Between stations tween x, y, r on C.land",
+    "Chapter content renders above it"
+   ]
+  },
+  "variations": [
+   "Motif changes colour per era",
+   "Motif becomes a progress marker"
+  ],
+  "combines_with": [
+   "U-STORY-LITERAL-METAPHOR-FIGURES"
+  ],
+  "aliases": [
+   "ky5pwo12#0"
+  ],
+  "basis": "estimated",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-KEYWORD-ACROSS-SOURCES",
+  "name": "Same keyword highlighted across a montage of pages",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "7lmv4rft",
+    "t": [
+     0.0,
+     4.2
+    ],
+    "craft": 3,
+    "note": "short drifting shots of different publications, the same term marked in one highlight colour near frame centre"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "stat-highlight"
+  ],
+  "tones": [
+   "energetic",
+   "dramatic-cinematic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "highlight-box",
+   "dolly-3d"
+  ],
+  "communicates": "Everyone is talking about this.",
+  "why_it_works": "Repetition across sources signals importance faster than narration; keeping the word at the same screen spot makes it read across cuts.",
+  "visual_elements": "Different page layouts, one keyword, one highlight colour.",
+  "layout": "Keyword near frame centre in every shot. Landscape native; portrait works with tighter crops.",
+  "sequence": [
+   "Shot 1: highlight swipes on the word",
+   "Blur cut",
+   "Shot 2: word already highlighted in a new layout",
+   "Repeat 2-3 more"
+  ],
+  "timing": {
+   "duration_s": "~0.7-1.4 per shot (measured cuts)",
+   "pacing": "Hook or documentary intro; shots can accelerate"
+  },
+  "easing": "Highlight wipe on C.reveal; drift on C.drift; blur cuts ~4 frames.",
+  "motion_character": "Brisk, drifting, rhythmic.",
+  "typography": "Highlight box on one term; pages are texture.",
+  "camera_3d": null,
+  "audio": "Page-turn or whoosh per cut, accelerating. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "News hooks, trends, 'everyone says' claims.",
+  "unsuitable_for": "Claims without real sources (do not fake publications).",
+  "complexity": 2,
+  "requirements": "3+ original page layouts sharing the keyword.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "KeywordMontage",
+   "props": {
+    "pages": "ReactNode[]",
+    "anchor": "{x,y} keyword position"
+   },
+   "build": [
+    "Each page positioned so its keyword sits at anchor",
+    "Highlight rect scaleX on C.reveal in shot 1 only",
+    "Scene blur dissolve (Camera Scene) between shots"
+   ]
+  },
+  "variations": [
+   "Pages stack on top of each other",
+   "Shots accelerate",
+   "Final shot zooms into the word"
+  ],
+  "combines_with": [
+   "U-STORY-BURST-SETTLES-ON-FACE"
+  ],
+  "aliases": [
+   "7lmv4rft#0"
+  ],
+  "basis": "measured",
+  "notes": "Build original page designs; never reproduce real mastheads.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-FLIP-ONE-OF-THREE",
+  "name": "Flip one of three cards, then punch in",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "42d1wdbj",
+    "t": [
+     0.4,
+     2.9
+    ],
+    "craft": 3,
+    "note": "three face-down cards deal into a row, only the centre one flips on its vertical axis, a quarter-second hold, then a hard cut to its close-up"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "stat-highlight",
+   "announcement"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "dramatic-cinematic",
+   "playful"
+  ],
+  "tags": [
+   "card-flip",
+   "zoom-snap"
+  ],
+  "communicates": "A choice was made; here is the reveal.",
+  "why_it_works": "Three hidden options set up a choice; flipping only one plus a hard punch-in delivers a mini reveal without explanation.",
+  "visual_elements": "Three identical card backs; one face; close-up of the face.",
+  "layout": "Row of three centred; close-up fills frame. Portrait native.",
+  "sequence": [
+   "Cards dealt into a row",
+   "Short hold",
+   "Centre card turns edge-on, then face-up",
+   "~0.25 s hold",
+   "Hard cut to close-up"
+  ],
+  "timing": {
+   "duration_s": "flip ~0.25; punch on a cut (measured)",
+   "pacing": "Hook opener or stat reveal"
+  },
+  "easing": "Deal on C.land at react(i); flip rotateY on C.whip; punch is a cut.",
+  "motion_character": "Snappy, decisive, game-like.",
+  "typography": null,
+  "camera_3d": "Card flip uses CSS 3D rotateY with perspective.",
+  "audio": "Card swish per deal, a snap on the flip, a hit on the cut. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Reveals, picks, stat hooks.",
+  "unsuitable_for": "Content with no choice or surprise.",
+  "complexity": 1,
+  "requirements": "Card back and face art.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FlipOneOfThree",
+   "props": {
+    "back": "ReactNode",
+    "face": "ReactNode",
+    "index": "which card flips"
+   },
+   "build": [
+    "Deal with tween(..., C.land) at react(i)",
+    "rotateY 0 -> 180deg on C.whip with backface-visibility hidden",
+    "Sequence cut to the close-up"
+   ]
+  },
+  "variations": [
+   "Flip all three in sequence",
+   "Zoom continuously instead of cutting"
+  ],
+  "combines_with": [
+   "U-STORY-MOSAIC-TEASE-RESOLVE"
+  ],
+  "aliases": [
+   "42d1wdbj#0"
+  ],
+  "basis": "measured",
+  "notes": "",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-STORY-FIXED-READ-POINT-TIMELINE",
+  "name": "Timeline scrolls stop to stop under a fixed read point",
+  "family": "STORY",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "8g3gtn89",
+    "t": [
+     2.1,
+     3.8
+    ],
+    "craft": 2,
+    "note": "dashed vertical line with year dots; the view scrolls so each year arrives at the same screen height with its content beside it"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "maps-timelines-geo"
+  ],
+  "use_cases": [
+   "timeline",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "push-slide",
+   "path-draw-stroke"
+  ],
+  "communicates": "Time passes in steps; each stop is a chapter.",
+  "why_it_works": "A fixed read position means the eye never hunts, and the scroll itself says time has passed.",
+  "visual_elements": "Dashed line, year dots, content blocks or media cards.",
+  "layout": "Line on the left with content beside it; the active stop always at the same height. Portrait suits vertical; landscape can go horizontal.",
+  "sequence": [
+   "Year A dot and caption",
+   "Hold",
+   "Scroll one stop",
+   "Year B dot and media card settle"
+  ],
+  "timing": {
+   "duration_s": "~0.5 per scroll",
+   "pacing": "Timelines and history intros"
+  },
+  "easing": "Scroll on LIB['inOut.cubic'] (or C.whip for snappier); card settle on C.land.",
+  "motion_character": "Even, stepwise, tidy.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Soft tick per stop. (recommendation only: the source clips were not listened to)",
+  "suitable_for": "Company histories, personal timelines.",
+  "unsuitable_for": "Many stops (>6) in a short clip.",
+  "complexity": 1,
+  "requirements": "List of dated stops.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "StopScrollTimeline",
+   "props": {
+    "stops": "{label, media}[]",
+    "anchorY": "screen y of the read point",
+    "stopFrames": "number"
+   },
+   "build": [
+    "World y = anchorY - stopY[i] interpolated per stop with tween",
+    "Dot and card for the active stop enter at scroll end + react(1)",
+    "Optional progress fill along the line"
+   ]
+  },
+  "variations": [
+   "Horizontal timeline for landscape",
+   "Progress fill along the line"
+  ],
+  "combines_with": [
+   "U-STORY-PATH-RIDE-STEPS"
+  ],
+  "aliases": [
+   "8g3gtn89#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps a map-family pattern where an axis whips between photo pins landing in the same screen spot.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ }
+]

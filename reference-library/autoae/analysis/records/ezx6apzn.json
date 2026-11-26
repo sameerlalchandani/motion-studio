@@ -1,0 +1,108 @@
+{
+  "code": "ezx6apzn",
+  "title": "Multitasking Power Reveal Character Animation with Custom Text",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a many-armed businessman silhouette juggling tasks, then a morphing gradient blob beside a line of text",
+    "purpose": "set up 'too much work' and resolve it with an AI/assistant-style orb",
+    "audience": "productivity and AI-tool marketing",
+    "genre": ["tech-ai-explainer", "2d-motion-graphics", "saas-software-demo"],
+    "use_case": ["hook-opener", "feature-showcase"],
+    "tone": ["playful", "energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; character fills lower half cropped tight, headline above; camera pans across its arms; end: blob left, text right on a centre line",
+    "palette_note": "pure white ground, black/teal flat character with cream suit highlights, violet-magenta gradient blob, violet text",
+    "lighting": "none; flat with gradient shading on the blob",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "character / blob > headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Poppins-like, est.)",
+    "weights_scale": "headline ~11% W; end line ~6% W medium",
+    "placement": "top-centre, later right of the blob",
+    "line_breaks": "1 line each",
+    "kinetic": ["blur-in", "slide-in", "letter-stagger"],
+    "readability": "medium; first line blurs past quickly"
+  },
+  "motion": {
+    "summary": "A many-armed figure rises from the bottom edge with motion blur and the camera whips across its arms, one holding a progress ring. A dark flash cut then pans to a second headline, and the scene clears to a breathing gradient blob whose text slides out from behind it.",
+    "techniques": ["trail-motion-blur", "liquid-blob", "ease-out-entrance", "continuous-loop"],
+    "easing": "snappy ease-out with heavy blur on whips; blob wobble sine-like (est.)",
+    "timing": "figure rises 0.2–0.8 s; whip right 1.0–1.3 s; dark flash cut 1.63 s (measured); second headline 1.9–2.4 s; blob arrives ~2.6–3.2 s; text reveals 3.1–3.6 s; blob wobble loop 3.6–6.0 s; hold 4.0–6.0 s (measured)",
+    "principles": "follow-through: arms trail behind the rise; overlap on headline and character",
+    "relationships": "camera pans across one character to show its parts in sequence; end text is masked by the blob's edge"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.1, "type": "whip-pan", "duration": 0.3, "basis": "estimated"},
+      {"t": 1.63, "type": "whip-pan", "duration": 0.3, "basis": "measured", "note": "blurred pan through a dark frame"},
+      {"t": 2.6, "type": "element-carry-over", "duration": 0.5, "basis": "estimated", "note": "character clears, blob drops into the empty white"}
+    ],
+    "rhythm": "frantic first half to match 'multitasking', calm blob ending"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "progress-ring", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["problem", "reveal"],
+    "beats": [
+      {"t": 0.8, "role": "problem", "what": "many-armed worker + headline"},
+      {"t": 1.2, "role": "problem", "what": "arm holds a 60% progress ring"},
+      {"t": 3.3, "role": "reveal", "what": "gradient orb + solution line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) flat vector character with rigged arms, camera null pans with motion blur, blob from wave-warp/turbulent displace on a gradient circle",
+    "remotion_approach": "SVG character; parent translateX for pans with CSS blur by velocity; blob as SVG path with noise-driven control points or CSS border-radius morph on a gradient div",
+    "assets_needed": "multi-armed character vector",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Breathing gradient orb as the 'solution' character",
+      "technique_tags": ["liquid-blob", "continuous-loop"],
+      "t_start": 2.6, "t_end": 6.0,
+      "what": "A soft violet-magenta gradient blob settles left of centre and keeps gently morphing its outline, while a text line slides out from behind its right edge.",
+      "why_it_works": "Reads as an AI/assistant presence without a literal mascot, and the constant wobble keeps a long hold alive.",
+      "sequence": ["blob drops in large", "shrinks and moves left", "text emerges from behind its edge", "blob wobbles in loop"],
+      "timing_easing": "entry ~0.6 s ease-out; wobble ~1 s period (est.)",
+      "requirements": "gradient circle, noise-driven outline",
+      "suitable_for": "AI products, assistant reveals, calm CTAs",
+      "unsuitable_for": "data-heavy scenes",
+      "variations": "blob pulses with voice amplitude; colour shifts per state",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Whip-pan across one character to reveal its parts",
+      "technique_tags": ["whip-pan", "trail-motion-blur"],
+      "t_start": 0.2, "t_end": 2.4,
+      "what": "The frame is cropped tighter than the character; blurred pans move across it to show different hands holding different things.",
+      "why_it_works": "Implies chaos and abundance (too many arms to fit) and gives energy without new assets.",
+      "sequence": ["character rises into tight crop", "whip right to a held prop", "dark flash", "whip to next headline"],
+      "timing_easing": "~0.3 s per whip, strong ease-in-out (est.)",
+      "requirements": "a wide character or scene larger than the frame",
+      "suitable_for": "overload/problem setups, multitasking",
+      "unsuitable_for": "calm or premium tones",
+      "variations": "vertical whip down a tall character; whips on beat",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun character concept and a nice orb, but blur-heavy whips are muddy and the two halves don't connect visually",
+  "notable": false
+}

@@ -1,0 +1,79 @@
+{
+  "code": "mzfdpnuv",
+  "title": "Blueprint Process Reveal Animation howtoai-style",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 6 frames (0.10–1.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a central keyword with eight numbered steps radiating around it; the camera zooms to step one",
+    "purpose": "overview of a multi-step process, then focus on the first step",
+    "audience": "YouTube / course explainers",
+    "genre": ["educational-explainer", "tech-ai-explainer"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "radial hub: glowing keyword centre, four steps above and four below, joined by short curved yellow strokes",
+    "palette_note": "near-black ground with faint grid; glowing golden keyword and connector strokes; white step labels",
+    "lighting": "warm glow on keyword and strokes",
+    "depth": "flat-2d",
+    "texture": "faint grid",
+    "hierarchy": "keyword > focused step > blurred other steps"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded bold sans for keyword; condensed caps for steps (est.)",
+    "weights_scale": "keyword ~7% H at overview; steps ~2% H",
+    "placement": "radial around centre",
+    "line_breaks": "steps are number + two short lines",
+    "kinetic": ["static"],
+    "readability": "steps unreadable in overview; focused step clear after zoom"
+  },
+  "motion": {
+    "summary": "The connectors draw out from the hub, then the camera snaps in toward the top-left step. The focused step stays sharp while the others fall into blur, like a rack focus.",
+    "techniques": ["path-draw-stroke", "other:focus-blur-isolate"],
+    "easing": "zoom fast ease-in-out (est.)",
+    "timing": "overview 0–0.4 s; zoom 0.4–0.8 s (cut detected 0.5 s); settle to 1.2 s",
+    "principles": "none notable at this length",
+    "relationships": "camera moves to the step; hub keyword stays partly in frame as an anchor"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.4, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "push to step one with defocus on the rest"}], "rhythm": "overview flash, zoom, hold"},
+  "camera_3d": {"moves": ["push-in", "rack-focus"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "grid-background"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB)"},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "full process map"},
+      {"t": 0.8, "role": "explanation", "what": "step one in focus"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer connectors with trim paths, camera zoom with depth-of-field or per-layer blur keyframes",
+    "remotion_approach": "SVG hub with stroke-dashoffset draw; container scale/translate to target step; filter blur on non-focused steps",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Process hub overview then zoom-and-defocus to one step",
+      "technique_tags": ["push-in", "rack-focus", "path-draw-stroke"],
+      "t_start": 0.0, "t_end": 0.8,
+      "what": "A hub-and-spoke map of steps is shown whole for a beat, then the camera pushes to one step while the others blur out.",
+      "why_it_works": "Viewers see the whole map once, so each later step has context; blur keeps the others present but quiet.",
+      "sequence": ["hub keyword + connectors + step labels visible", "camera pushes toward step N", "non-focused steps blur", "step N sharp and readable"],
+      "timing_easing": "~0.4 s overview flash, ~0.4 s push (est.)",
+      "requirements": "radial layout with labelled steps",
+      "suitable_for": "frameworks, roadmaps, multi-step guides",
+      "unsuitable_for": "linear stories with no overview",
+      "variations": "camera hops step to step through the series; dim instead of blur",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "useful overview-to-detail device with decent focus handling; glow styling is generic",
+  "notable": false
+}

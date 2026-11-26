@@ -1,0 +1,88 @@
+{
+  "code": "cskvgzqx",
+  "title": "Blueprint with One Curved Extension",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing main label slams in, a curved branch draws out of it, and the view travels along the branch to a single sub-label",
+    "purpose": "introduce a topic and branch to one sub-point",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["title-card", "process-steps"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "main label starts full-width and shrinks to centre; branch curve sweeps to the upper right; final frame shows the sub-label upper-right with the curve rising to it from lower-left",
+    "palette_note": "near-black ground; yellow glowing main label (#F4E90B); yellow-to-orange curve; white sub-label",
+    "lighting": "strong yellow glow on main label and curve",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "main label > curve > sub-label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy grotesk (est.)",
+    "weights_scale": "main ~25% W at slam, settles ~15% W; sub-label ~5% W",
+    "placement": "main centred; sub-label at the curve's end",
+    "line_breaks": "single lines",
+    "kinetic": ["scale-pop", "typewriter"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The main label slams in huge and blurred, shrinks into place, and a curve starts growing out of the corner above it. The camera then pulls along the curve to its tip, leaving the main label behind, where the sub-label types on.",
+    "techniques": ["scale-burst", "path-draw-stroke", "trail-motion-blur"],
+    "easing": "slam scale fast ease-out; camera travel smooth ease-in-out (est.)",
+    "timing": "slam 0–0.5 s; settle 0.5–0.8 s; curve draws 0.8–1.6 s; camera travels 1.2–2.2 s; sub-label types 1.9–2.4 s; hold 2.23–6.0 s (hold measured)",
+    "principles": "overlap: camera starts moving before the curve finishes",
+    "relationships": "the curve is the camera's rail"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.2, "type": "whip-pan", "duration": 1.0, "basis": "estimated", "note": "camera follows the curve away from the main label"}],
+    "rhythm": "slam, draw, travel, long hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "follow", "pull-out"],
+    "perspective": "orthographic 2D with 2D camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation"],
+    "beats": [
+      {"t": 0.47, "role": "hook", "what": "main label slams"},
+      {"t": 2.37, "role": "explanation", "what": "sub-label at branch end"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text with scale + blur keys; stroked path with trim paths and glow; 2D camera/null following the path end",
+    "remotion_approach": "SVG path with dashoffset draw; world translate driven by getPointAtLength of the path tip; text spring scale from 3x",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Camera rides a drawn branch to the next node",
+      "technique_tags": ["path-draw-stroke", "other:camera-follow-path"],
+      "t_start": 0.8, "t_end": 2.4,
+      "what": "A curve grows out of a main label and the camera follows its growing tip, arriving at a sub-label as the curve finishes.",
+      "why_it_works": "Following the tip gives the viewer a reason to move and makes the sub-point feel like a child of the main one.",
+      "sequence": ["curve starts at the parent label", "camera locks to the growing tip", "tip arrives at destination", "sub-label types on"],
+      "timing_easing": "~1.5 s; draw and camera eased together (est.)",
+      "requirements": "a world larger than the frame",
+      "suitable_for": "mind maps, topic branches, roadmaps",
+      "unsuitable_for": "static diagrams that must be seen whole",
+      "variations": "multiple branches visited in turn; final pull-out shows the whole map",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the follow-the-tip camera is useful; glow-heavy type and a 3.8 s dead hold drag it down",
+  "notable": false
+}

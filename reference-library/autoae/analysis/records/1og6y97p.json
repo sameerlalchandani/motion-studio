@@ -1,0 +1,72 @@
+{
+  "code": "1og6y97p",
+  "title": "Hand-Drawn Dashed Line Text Connection with Logo",
+  "folder": "autoae-templates-07",
+  "variant_of": "53xyvnfr",
+  "variant_note": "structurally different",
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a typed word, a dashed looping line that travels from it to a second label, and a logo sticker peeling on at the end",
+    "purpose": "connect a starting idea to an outcome with a playful journey line, then sign off with a logo",
+    "audience": "explainers, coaches, brand storytellers",
+    "genre": ["2d-motion-graphics", "kinetic-typography"],
+    "use_case": ["process-steps", "logo-reveal"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "start word left, dashed line with two loops across the middle, end label right, round logo sticker lower right",
+    "palette_note": "vignetted off-white paper; graphite text and dashes; dark grey glossy logo sticker",
+    "lighting": "embossed pencil look",
+    "depth": "flat-2d",
+    "texture": "paper grain",
+    "hierarchy": "start word > line > end label > logo"
+  },
+  "typography": {"present": true, "faces": "hand-drawn italic caps + smaller italic label (est.)", "weights_scale": "start ~5% W; end ~2.5% W", "placement": "left and right ends of the line", "line_breaks": "one line each", "kinetic": ["typewriter"], "readability": "high"},
+  "motion": {
+    "summary": "A word types on at left, then the camera slides right as a dashed line draws out of it, looping twice before reaching a small second label. The view eases back to fit everything and a logo sticker peels on in the corner.",
+    "techniques": ["path-draw-stroke", "other:sticker-peel"],
+    "easing": "camera pan eases in/out; line draw near-linear; sticker flips on with an ease-out (est.)",
+    "timing": "word types 0.1–1.0 s; hold 0.63–1.27 s (measured); line draws with camera follow 1.8–3.5 s; hold 3.03–3.73 s (measured); camera reframes ~3.8–4.3 s; sticker peel 4.3–4.9 s; hold 4.9–7.0 s (measured)",
+    "principles": "follow: camera leads the line's direction of travel",
+    "relationships": "the camera is slaved to the line's drawing head"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "type, travel, reframe, sign-off"},
+  "camera_3d": {"moves": ["follow", "pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["hand-drawn-doodle", "arrows-callouts", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "start word"},
+      {"t": 3.3, "role": "explanation", "what": "line reaches end label"},
+      {"t": 4.6, "role": "ending", "what": "logo sticker"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) dashed shape-layer path with Trim Paths, camera/null following the trim end, CC Page Turn or rotation for the sticker",
+    "remotion_approach": "SVG path with dasharray masked by a second path's dashoffset; container translateX tied to getPointAtLength of the draw head; sticker rotateY/rotateX peel",
+    "assets_needed": "logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Camera follows a looping dashed path from idea to outcome",
+      "technique_tags": ["path-draw-stroke", "follow"],
+      "t_start": 1.8, "t_end": 4.3,
+      "what": "A dashed line draws out of a word with a couple of loops, the frame tracking its drawing head to the right until it reaches a second label; then the view pulls back to show the whole route.",
+      "why_it_works": "The loops make the journey feel non-linear and human, and the follow-then-reveal gives a little 'here's the full path' payoff.",
+      "sequence": ["start word holds", "dashes draw from the word, frame tracks right", "two loops along the way", "end label writes on", "pull back to fit both ends"],
+      "timing_easing": "draw ~1.7 s; reframe ~0.5 s ease-in-out (est.)",
+      "requirements": "one path, two labels",
+      "suitable_for": "journeys, 'from A to B', story arcs",
+      "unsuitable_for": "precise processes with many steps",
+      "variations": "stops at waypoints; path ends in an arrowhead; path in brand colour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "charming and readable; the glossy logo sticker clashes with the pencil style",
+  "notable": false
+}

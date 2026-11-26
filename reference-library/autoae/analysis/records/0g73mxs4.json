@@ -1,0 +1,104 @@
+{
+  "code": "0g73mxs4",
+  "title": "Newspaper Biography Animation Highlighted Text & Character Focus",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "camera glides over a sepia newspaper page from a framed portrait to a headline that gets highlighted",
+    "purpose": "biography intro: show the person, then name/claim in print",
+    "audience": "history and biography channels",
+    "genre": ["history-documentary", "educational-explainer"],
+    "use_case": ["intro", "title-card", "stat-highlight"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; page seen at a low tilted angle; portrait in an ornate frame top-centre, headline in a column below; heavy vignette",
+    "palette_note": "sepia newsprint, dark brown vignette, saturated yellow highlighter as the only colour",
+    "lighting": "warm centre pool with deep vignette",
+    "depth": "layered-2.5d",
+    "texture": "newsprint, halftone photo, film flicker",
+    "hierarchy": "portrait > headline > columns"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic serif/grotesk headline in period style, serif body (est.)",
+    "weights_scale": "headline ~12% W",
+    "placement": "centred under the portrait, in perspective",
+    "line_breaks": "1 line",
+    "kinetic": ["highlight-box"],
+    "readability": "high once camera settles"
+  },
+  "motion": {
+    "summary": "A 3D camera skims a tilted newspaper with stop-motion jitter, pushing onto a framed portrait, then tilts down and settles on the headline. A rough yellow highlighter stroke swipes across it and the camera stays still, with only light flicker.",
+    "techniques": ["mask-reveal", "other:stop-motion-jitter"],
+    "easing": "smooth camera moves overlaid with stepped jitter; highlighter ease-out (est.)",
+    "timing": "push to portrait 0.0–2.0 s; tilt down to headline 2.3–3.5 s (strongest flow ~2.6–3.0 s); settle by ~4.3 s; highlighter 4.8–5.5 s; hold 5.5–10.0 s with faint jitter (est. from strip)",
+    "principles": "staging: one subject at a time, camera leads the eye from face to claim",
+    "relationships": "jitter decays as the camera settles, so the frame calms down when there's something to read"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "searching camera, then a long readable hold"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "tilt", "push-in"],
+    "perspective": "perspective view of a flat page at a low angle",
+    "parallax": "none (single plane)",
+    "lighting_materials": "paper"
+  },
+  "graphics": ["photo-frames", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "portrait fills frame"},
+      {"t": 3.3, "role": "reveal", "what": "headline comes into view"},
+      {"t": 5.0, "role": "emphasis", "what": "highlighter swipe"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) newspaper plate as a 3D layer, camera with position/POI keys, posterize-time wiggle, highlighter as brush stroke reveal",
+    "remotion_approach": "page div with CSS perspective + rotateX, transform interpolate for camera path; stepped random offset every 2–3 frames decaying over time; highlight SVG brush with clip-path wipe",
+    "assets_needed": "newspaper layout with portrait slot",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Tilted-page camera glide from face to headline",
+      "technique_tags": ["dolly-3d", "tilt"],
+      "t_start": 0.0, "t_end": 4.3,
+      "what": "A camera skims low over a page in perspective, holds on a portrait, then tilts down to the headline below it and settles.",
+      "why_it_works": "It builds the person first and the claim second, like a reader's eye; perspective adds documentary gravitas.",
+      "sequence": ["start close on page edge", "push onto portrait", "tilt down past rules", "settle on headline"],
+      "timing_easing": "~4.3 s, ease-in-out with stepped jitter (est.)",
+      "requirements": "a page layout with photo above headline",
+      "suitable_for": "biographies, historic events, 'in 1905…' openers",
+      "unsuitable_for": "modern product stories",
+      "variations": "end with highlighter or red circle; page burns or fades to next scene",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Jitter that decays when it's time to read",
+      "technique_tags": ["other:stop-motion-jitter"],
+      "t_start": 0.0, "t_end": 6.0,
+      "what": "The whole frame shakes in stepped increments during camera moves, then the jitter amplitude falls to near zero once the headline is in place.",
+      "why_it_works": "Gives handheld archival energy during travel without hurting legibility at the key moment.",
+      "sequence": ["strong stepped jitter on moves", "amplitude ramps down as camera settles", "faint flicker only during hold"],
+      "timing_easing": "jitter on ~2–3 frame steps; decays over ~2 s (measured from strip spikes)",
+      "requirements": "none",
+      "suitable_for": "archival, documentary, collage styles",
+      "unsuitable_for": "clean UI pieces",
+      "variations": "jitter bursts on each beat",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing period mood and a sensible camera path; the highlighter is crude and the hold is long",
+  "notable": false
+}

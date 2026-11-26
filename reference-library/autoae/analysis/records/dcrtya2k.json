@@ -1,0 +1,76 @@
+{
+  "code": "dcrtya2k",
+  "title": "Four Logos with Text in Dynamic Entry",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.93 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four mixed-shape tiles (card, disc, panel, badge) fly, tumble and roll in to pile up on a reflective floor, each with a small label",
+    "purpose": "playful group shot of four items, logos or products",
+    "audience": "social creators, product roundups",
+    "genre": ["2d-motion-graphics", "logo-brand-ident"],
+    "use_case": ["list-reveal", "logo-reveal", "product-hero"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "tight cluster at lower centre sitting on a horizon line; small labels above each item",
+    "palette_note": "near-black ground with a darker floor band; placeholder tiles in blue, beige and green; white micro-labels",
+    "lighting": "floor reflection under the pile; soft dark vignette",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "centre panel tallest > side items > tiny labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small condensed caps labels (est.)",
+    "weights_scale": "~1.5% W, very small",
+    "placement": "pinned above each item",
+    "line_breaks": "one word each",
+    "kinetic": ["scale-pop"],
+    "readability": "low; labels are tiny"
+  },
+  "motion": {
+    "summary": "Items arrive from different directions with different physics: one drops from the top, one tumbles in from the left, a disc rolls in from the right. They collide into an overlapping pile on the floor and settle, then the scene holds.",
+    "techniques": ["physics-drop", "stagger-cascade", "trail-motion-blur", "follow-through-overlap"],
+    "easing": "gravity-like drops and rolls ending in small settle bounces (est.)",
+    "timing": "first drop 0.1–0.5 s; side entries ~0.6–1.0 s; roll-in ~0.9–1.3 s; settled ~1.57 s (measured hold start)",
+    "principles": "overlap of entries; follow-through as items lean into each other",
+    "relationships": "items land overlapping each other, like a stack of objects tossed on a table"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "chaotic 1.5 s arrival, long calm hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "2D with floor reflection", "parallax": "none", "lighting_materials": "mirror floor reflection"},
+  "graphics": ["logo", "photo-frames", "coin-badge"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 0.1, "role": "reveal", "what": "first item drops"}, {"t": 1.3, "role": "reveal", "what": "last item rolls into the pile"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) position/rotation keyframes per layer (or a physics plug-in), motion blur, flipped and faded copy for reflection",
+    "remotion_approach": "per-item spring() with different entry vectors and rotations; reflection via scaleY(-1) copy with gradient mask",
+    "assets_needed": "four items with different silhouettes",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Mixed-physics pile-up on a reflective floor",
+      "technique_tags": ["physics-drop", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 1.57,
+      "what": "Each object enters with a different physical behaviour (drop, tumble, roll) and they come to rest leaning into one another on a mirrored floor.",
+      "why_it_works": "Varied physics gives each item personality, and the overlap makes them read as one collection rather than a grid.",
+      "sequence": ["tallest item drops in from above", "flat item tumbles in from one side", "round item rolls in from the other", "all settle with small bounces"],
+      "timing_easing": "~1.5 s total, gravity ease-in then bounce (est.)",
+      "requirements": "3–5 objects with distinct shapes, a floor line",
+      "suitable_for": "product roundups, bundles, playful logo groups",
+      "unsuitable_for": "formal partner walls, items that must stay legible",
+      "variations": "items fall on a beat; floor shakes on each landing",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the varied-physics idea is fun; labels are illegible and the pile looks cluttered",
+  "notable": false
+}

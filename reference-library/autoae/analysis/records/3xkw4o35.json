@@ -1,0 +1,83 @@
+{
+  "code": "3xkw4o35",
+  "title": "Glowing Image Transition with Tap",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a real hand taps a glowing media card, which swaps to the next image and drops down under a title",
+    "purpose": "tap-to-reveal image switch with a title, social style",
+    "audience": "social creators, app and product promos",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["section-transition", "title-card", "app-demo"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "one large rounded card filling ~80% W; after the tap a glowing title sits top-centre and the card shifts down, cropped by the bottom edge",
+    "palette_note": "deep purple-grey ground; card rim glow takes the card's colour (blue, then red); white title with white glow",
+    "lighting": "coloured outer glow per card; soft white bloom on the title",
+    "depth": "layered-2.5d",
+    "texture": "faint grid in the background (est.)",
+    "hierarchy": "title > card > hand prop"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy grotesk caps (est.)",
+    "weights_scale": "one black weight, ~9% W",
+    "placement": "top centre above the card",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop", "blur-in"],
+    "readability": "high; holds ~2.5 s"
+  },
+  "motion": {
+    "summary": "A cut-out hand rises from the bottom and taps the card. On the tap the card flashes with a blurred zoom and becomes the next image, then the hand leaves while the card slides down and the title blooms in above.",
+    "techniques": ["hand-gesture-prop", "cursor-click-sim", "glow-pulse", "scale-burst"],
+    "easing": "hand moves with ease-in-out; tap swap is a fast blurred scale bump (est.)",
+    "timing": "hand enters 0.6–0.9 s; tap ~1.6–1.84 s; swap 1.84–2.2 s (detected cuts at 1.835 and 2.202 s); title and card layout settle ~2.6 s; hold to 5.0 s",
+    "principles": "anticipation: the finger hovers before the press; follow-through: card keeps sliding after the swap",
+    "relationships": "the tap is the cause of the image swap; the title arrives as the card yields space"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.84, "type": "blur-transition", "duration": 0.36, "basis": "measured", "note": "tap-triggered blurred zoom swaps the card image (cut times from scene detect)"},
+      {"t": 2.2, "type": "element-carry-over", "duration": 0.4, "basis": "estimated", "note": "card slides down to make room for the title"}
+    ],
+    "rhythm": "slow anticipation, one burst on the tap, long hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "other:hand-cutout"],
+  "audio": {"present": true, "notes": "not listened; the single swap burst likely sits on a tap/whoosh effect"},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [{"t": 0.1, "role": "setup", "what": "first image card"}, {"t": 1.84, "role": "reveal", "what": "tap swaps the image"}, {"t": 2.6, "role": "emphasis", "what": "title over the new card"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) keyed hand footage or PNG with position keyframes, card pre-comps with glow, scale/blur burst on the tap frame",
+    "remotion_approach": "hand PNG translateY spring with a small press dip; on the tap frame swap image src with a scale 1→1.08→1 and blur flash; title spring scale with text-shadow bloom",
+    "assets_needed": "transparent hand-pointing cut-out, two images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Physical tap triggers the content swap",
+      "technique_tags": ["hand-gesture-prop", "cursor-click-sim", "scale-burst"],
+      "t_start": 0.6, "t_end": 2.6,
+      "what": "A real hand reaches into frame and presses a card; the press frame triggers a quick blurred pop that changes the card's content and colour.",
+      "why_it_works": "Giving the transition a visible cause makes it feel interactive and social-native, and the colour change confirms that something happened.",
+      "sequence": ["hand rises from the bottom edge", "finger hovers then presses", "card pops with blur and swaps content", "hand exits while the layout re-forms around a title"],
+      "timing_easing": "approach ~1 s, press-to-swap ~0.35 s (est. + scene-detect cuts)",
+      "requirements": "hand cut-out, two images with distinct accent colours",
+      "suitable_for": "app demos, 'tap to see' reveals, before/after",
+      "unsuitable_for": "formal corporate pieces",
+      "variations": "swipe gesture instead of tap; ripple ring at the touch point",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the tap-as-cause idea is good; glow styling and blur swap feel stock",
+  "notable": false
+}

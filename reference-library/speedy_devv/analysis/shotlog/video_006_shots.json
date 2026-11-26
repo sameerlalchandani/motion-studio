@@ -1,0 +1,1868 @@
+{
+ "video": "video_006",
+ "topic": "Grover's algorithm explained: a quantum computer does not try every answer, it makes the wrong ones shrink (suitcase-lock metaphor, 1000 codes as a 3D amplitude field)",
+ "sampling": "8 contact sheets at 1 fps (all 146 s) + 27 frame_strip close-ups = about 1,070 frames, roughly 37 s seen frame by frame. Source is 60 fps; strips sampled every 2nd native frame (30 fps) or every 3rd (20 fps), one at 60 fps. Windows: 0-1.3, 1.6-2.9, 3.5-4.8, 5.0-6.3, 8.3-9.6, 16.6-17.9 (stage), 18.0-19.9, 28.5-29.8, 38.3-40.2, 41.0-42.9, 47.5-48.8, 54.2-55.5, 63.2-64.5, 72.3-73.6, 75.9-77.2, 80.6-82.5, 92.3-94.2, 101.9-103.8, 107.0-108.9 (stage), 112.1-114.0, 115.4-117.3, 121.2-122.5, 125.5-126.2 (60 fps), 129.9-131.2, 132.0-133.9, 141.0-142.3, 143.9-145.2. measure_frame.py on frames 18, 20, 60, 400, 504, 1100, 5626, 7960, 8040; row-luma scan on frames 780, 1740, 7560; motion.csv read at 3.75-3.80, 54.43-54.50, 100.70-100.80, 101.98-102.07, 125.65-125.72, 130.33-130.40. Shots 6-7, 9-10, 16, 18-19, 23-25, 31, 33-35 internals are from the 1 fps sheets and are tagged estimated. Narration is sentence-aligned; frame numbers below are native 60 fps frames.",
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.77,
+   "narration": "Everyone says a quantum computer tries every answer at once.",
+   "visual_concept": "Cold open on a gold dilution-refrigerator render (the IBM-style chandelier). The chip at the bottom lights magenta on 'computer', fires a beam straight down, and the beam hits a floor of tiles and spreads as a radial ripple that lights every tile magenta: 'tries every answer'. A small CHANCE leader label appears on the lit field.",
+   "layout": "No narrator 0-5.5 s. Full-bleed render; caption sits LOW at centre y 0.740 H (measured f60). A soft dark ellipse sits under the caption once the magenta floor appears. Tiny grey 'Illustration' footnote top-left.",
+   "elements": [
+    "dilution-fridge-render",
+    "quantum-chip-glow",
+    "light-beam",
+    "ripple-ring",
+    "tile-grid",
+    "leader-label",
+    "footnote"
+   ],
+   "caption_style": "keyword-box (Everyone, every) + low caption position",
+   "animations": [
+    {
+     "what": "fridge camera move",
+     "type": "slow continuous dolly/crane over the render",
+     "from": "close on plates",
+     "start": 0.0,
+     "end": 1.3,
+     "easing": "linear-ish drift",
+     "basis": "measured: f0-f78 strip, framing changes steadily",
+     "notes": "Starts already moving; no static first frame."
+    },
+    {
+     "what": "chip glow",
+     "type": "emissive bloom on",
+     "from": "unlit copper chip",
+     "start": 1.067,
+     "end": 1.167,
+     "easing": "ease-out",
+     "basis": "measured: f64 faint, f70 full",
+     "notes": "Lands on spoken 'computer' (1.10)."
+    },
+    {
+     "what": "beam + ripple",
+     "type": "beam drops, hits floor, radial ripple expands lighting tiles",
+     "from": "chip",
+     "start": 1.667,
+     "end": 2.0,
+     "easing": "ease-out (fast start, long settle)",
+     "basis": "measured: beam f100-f102, disc f102-f118; events burst 1.70-2.25 peak 1.80",
+     "notes": "Concentric rings keep pulsing outward after the floor is lit."
+    },
+    {
+     "what": "CHANCE label",
+     "type": "leader-line label blur-in",
+     "from": "in place",
+     "start": 2.367,
+     "end": 2.4,
+     "easing": "1-2 frame blur",
+     "basis": "measured: f142",
+     "notes": "Uppercase tracked ~20 px white with thin angled leader."
+    }
+   ],
+   "transition_out": {
+    "type": "camera tilt down off the fridge + instant colour drain (magenta to grey)",
+    "duration": 0.27,
+    "basis": "measured: tilt f210-f222, drain is a 1-frame swap at f226 (stage diff spike 40.2 at 3.767 only)"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAP-WORD-BLUR-IN",
+    "CAP-KEYWORD-SELECT-BOX",
+    "CAP-LOWER-RELOCATE",
+    "CAP-SCRIM-BAND",
+    "FX-RIPPLE-SPREAD",
+    "TXT-LEADER-CALLOUT",
+    "TXT-SOURCE-FOOTNOTE",
+    "CAM-CRANE-TILT"
+   ]
+  },
+  {
+   "id": 2,
+   "start": 3.77,
+   "end": 5.5,
+   "narration": "If it did, it would be useless.",
+   "visual_concept": "The magenta drains from the grid. Viewfinder corner brackets snap onto one tile; that tile rises on its pillar and its 3-digit lock display flies toward camera, showing a random '083' with a RANDOM label. A red X slams over it with a red glow on 'useless'.",
+   "layout": "Grid fills the frame; the popped lock sits at about 0.45 H centre. Caption still low (0.74 H).",
+   "elements": [
+    "tile-grid",
+    "viewfinder-brackets",
+    "pillar",
+    "lock-display",
+    "leader-label",
+    "red-x",
+    "red-glow"
+   ],
+   "caption_style": "keyword-box (did, useless)",
+   "animations": [
+    {
+     "what": "observe brackets",
+     "type": "corner brackets appear and shrink onto one tile",
+     "from": "wide",
+     "start": 3.7,
+     "end": 3.8,
+     "easing": "ease-out",
+     "basis": "measured: f222-f228",
+     "notes": "Fires as the colour drains: the act of looking kills the wave."
+    },
+    {
+     "what": "tile pop-out",
+     "type": "tile rises on pillar, lock display flies toward camera, scales ~6x",
+     "from": "grid tile at ~0.2 H",
+     "start": 3.83,
+     "end": 4.1,
+     "easing": "ease-out, no overshoot",
+     "basis": "measured: f230-f246",
+     "notes": "Slight tilt during flight, flat on landing."
+    },
+    {
+     "what": "red X",
+     "type": "stamp slam: oversize to 1x + red radial glow",
+     "from": "about 1.3x",
+     "start": 4.6,
+     "end": 4.667,
+     "easing": "ease-out, 4 native frames",
+     "basis": "measured: f276-f280",
+     "notes": "Lands on 'useless.' (4.56)."
+    },
+    {
+     "what": "lock returns",
+     "type": "reverse pop-out: shrinks back into its tile",
+     "from": "centre",
+     "start": 5.433,
+     "end": 5.567,
+     "easing": "ease-in",
+     "basis": "measured: f326-f334"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity: narrator rises in from below, caption relocates to top band in 1 frame",
+    "duration": 0.0,
+    "basis": "measured: caption at top from f332 (5.53)"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-OBSERVE-RETICLE",
+    "OBJ-STAMP-SLAM",
+    "TXT-LEADER-CALLOUT",
+    "DIA-AMPLITUDE-FIELD",
+    "CAP-LOWER-RELOCATE"
+   ]
+  },
+  {
+   "id": 3,
+   "start": 5.5,
+   "end": 11.9,
+   "narration": "So what does it actually do? The trick isn't trying every answer, it's making the wrong ones shrink.",
+   "visual_concept": "Low-angle view of the 1000-tile grid on its pillars. On 'trying every answer' every tile flashes white and decays back to grey. On 'wrong ones shrink' one pillar is shown standing tall while the rest sit low.",
+   "layout": "Narrator zone active from here to the end. Caption at centre y 0.188 H (measured f504). Grid occupies 0.26-0.72 H, horizon tilted.",
+   "elements": [
+    "tile-grid",
+    "pillar-field",
+    "single-tall-pillar",
+    "footnote"
+   ],
+   "caption_style": "keyword-box (do?, trick, trying, wrong)",
+   "animations": [
+    {
+     "what": "grid flash",
+     "type": "all tiles flash white then decay to grey",
+     "from": "grey",
+     "start": 8.633,
+     "end": 8.9,
+     "easing": "instant on, ease-out decay ~16 frames",
+     "basis": "measured: f518 flash, back to grey by f534; stage diff spike at 8.633",
+     "notes": "Visualises 'every answer' without moving anything."
+    },
+    {
+     "what": "camera",
+     "type": "slow crane over grid",
+     "from": "",
+     "start": 9.85,
+     "end": 10.95,
+     "easing": "ease-in-out",
+     "basis": "estimated from sheets + burst 9.85-10.95"
+    }
+   ],
+   "transition_out": {
+    "type": "fast camera move/whip to the airport set",
+    "duration": 0.4,
+    "basis": "estimated: burst 11.97-13.12 peak 7421 px/s at 12.37"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-ALL-FLASH-DECAY",
+    "DIA-AMPLITUDE-FIELD",
+    "CAP-KEYWORD-SELECT-BOX"
+   ]
+  },
+  {
+   "id": 4,
+   "start": 11.9,
+   "end": 15.0,
+   "narration": "Imagine you're at the airport, and you forgot the code to your suitcase.",
+   "visual_concept": "Airport baggage hall render: a hard-shell suitcase on a carousel, camera pushes in to its 3-wheel combination lock reading 000. The caption gets a suitcase emoji before 'suitcase.'.",
+   "layout": "Full-bleed bright render; caption at top band, grey prior words have low contrast against the light ceiling (no scrim here, row luma ~110-130 at f780).",
+   "elements": [
+    "airport-render",
+    "suitcase-render",
+    "combination-lock"
+   ],
+   "caption_style": "keyword-box (airport, suitcase) + inline emoji",
+   "animations": [
+    {
+     "what": "push-in to lock",
+     "type": "dolly in",
+     "from": "suitcase wide",
+     "start": 13.43,
+     "end": 15.0,
+     "easing": "ease-in-out",
+     "basis": "estimated: sheets 13-15 + bursts 13.43-14.08, 14.35-15.48"
+    }
+   ],
+   "transition_out": {
+    "type": "continuous push to lock close-up",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidate 14.50 (0.18 s from nearest word)",
+   "pattern_ids": [
+    "CAP-INLINE-EMOJI-ICON",
+    "CAM-CRANE-TILT"
+   ]
+  },
+  {
+   "id": 5,
+   "start": 15.0,
+   "end": 19.8,
+   "narration": "It has 3 wheels from 0 to 9, so that's 1000 possible codes.",
+   "visual_concept": "Front-on lock close-up. The wheels spin 000 to 999 with motion blur, staggered left to right, then return to 000. Copies of the lock peel off one by one (000, 001, 002 ...) and fly into the distance while the camera pulls back to reveal them tiled into the 1000-tile grid, with a header counter 'N POSSIBLE CODES' running 0 to 1,000.",
+   "layout": "Lock centred at ~0.40 H, 600 px wide (est.). Counter label centred at ~0.30 H, uppercase ~20 px.",
+   "elements": [
+    "combination-lock",
+    "digit-wheels",
+    "clone-locks",
+    "tile-grid",
+    "count-label"
+   ],
+   "caption_style": "keyword-box (three, 1,000)",
+   "animations": [
+    {
+     "what": "wheel spin",
+     "type": "drum roll with vertical motion blur, staggered start",
+     "from": "000",
+     "start": 16.73,
+     "end": 17.27,
+     "easing": "ease-out per wheel",
+     "basis": "measured: wheel 1 starts f1004, wheel 2 f1010, wheel 3 f1018; 999 settled f1036",
+     "notes": "Stagger 6-8 native frames (0.1-0.13 s)."
+    },
+    {
+     "what": "clone stream",
+     "type": "incremented copies peel off and fly up-right, shrinking",
+     "from": "hero lock",
+     "start": 17.6,
+     "end": 18.3,
+     "easing": "ease-in on each copy",
+     "basis": "measured: first copy f1058, next ~every 6 native frames"
+    },
+    {
+     "what": "possible-codes counter",
+     "type": "live counter 0 to 1,000",
+     "from": "0",
+     "start": 18.1,
+     "end": 19.15,
+     "easing": "ease-in-out (bell-shaped increments)",
+     "basis": "measured: 45 @18.20, 129 @18.30, 257 @18.40, 415 @18.50, 585 @18.60, 743 @18.70, 871 @18.80, 955 @18.90, 993 @19.00, 1000 @19.15",
+     "notes": "Hero lock fades out at 19.3-19.4 once the grid is complete."
+    },
+    {
+     "what": "camera pull-back",
+     "type": "dolly out to reveal grid",
+     "from": "lock close-up",
+     "start": 18.0,
+     "end": 19.4,
+     "easing": "ease-out",
+     "basis": "measured: s07 strip"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity (same grid)",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "candidate 18.21 (0.19 s from nearest word): clone stream",
+   "pattern_ids": [
+    "OBJ-DIGIT-DRUM-ROLL",
+    "OBJ-CLONE-STREAM",
+    "TXT-LIVE-COUNTER",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 6,
+   "start": 19.8,
+   "end": 23.8,
+   "narration": "You'd try them one by one, and on average, it takes you 500 tries.",
+   "visual_concept": "Inset card top-left shows a finger turning the lock (002). A white marker hops tile to tile along a row, each tested tile lifting on its pillar; the marker then races down the grid and parks halfway with a '500 ON AVERAGE' leader label.",
+   "layout": "Inset card ~0.30-0.42 H left; grid fills stage.",
+   "elements": [
+    "inset-card",
+    "hand-turning-lock",
+    "scan-marker",
+    "tile-grid",
+    "leader-label"
+   ],
+   "caption_style": "keyword-box (one, average, 500)",
+   "animations": [
+    {
+     "what": "marker sweep",
+     "type": "accelerating travel across grid",
+     "from": "first tile",
+     "start": 19.85,
+     "end": 22.9,
+     "easing": "ease-in (slow start)",
+     "basis": "estimated: burst 19.85-22.90 peak at 22.37 (position 0.83)"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidate 23.14",
+   "pattern_ids": [
+    "TXT-LEADER-CALLOUT",
+    "DIA-AMPLITUDE-FIELD"
+   ]
+  },
+  {
+   "id": 7,
+   "start": 23.8,
+   "end": 26.7,
+   "narration": "A normal computer does exactly the same, just faster.",
+   "visual_concept": "Same scan, sped up: a glowing marker streaks across the tile rows leaving a light trail.",
+   "layout": "Grid fills stage, marker top-left.",
+   "elements": [
+    "tile-grid",
+    "scan-marker-streak"
+   ],
+   "caption_style": "keyword-box (same, faster)",
+   "animations": [
+    {
+     "what": "marker streak",
+     "type": "fast linear sweep with trail",
+     "from": "left",
+     "start": 25.55,
+     "end": 26.2,
+     "easing": "ease-in-out",
+     "basis": "estimated: burst 25.55-26.20"
+    }
+   ],
+   "transition_out": {
+    "type": "camera rises back to the fridge (estimated)",
+    "duration": 0.7,
+    "basis": "estimated: burst 27.18-27.92"
+   },
+   "sfx_guess": "candidate 27.09",
+   "pattern_ids": [
+    "CAM-CRANE-TILT"
+   ]
+  },
+  {
+   "id": 8,
+   "start": 26.7,
+   "end": 29.4,
+   "narration": "A quantum computer uses qubits instead.",
+   "visual_concept": "Fridge again; camera dives into the glowing chip. At the glow peak the bloom dissolves into an unlit macro shot of the same chip, which keeps pushing in and tilts to a top-down plan of the qubit array. One qubit is tinted magenta with a QUBIT label.",
+   "layout": "Chip centred ~0.40 H; dark scrim band behind caption (row luma ~31-60 vs 120-187 around it at f1740).",
+   "elements": [
+    "dilution-fridge-render",
+    "quantum-chip-macro",
+    "qubit-highlight",
+    "leader-label"
+   ],
+   "caption_style": "keyword-box (qubits)",
+   "animations": [
+    {
+     "what": "dive into chip",
+     "type": "push-in + glow-masked match dissolve",
+     "from": "fridge",
+     "start": 28.5,
+     "end": 29.1,
+     "easing": "ease-in-out",
+     "basis": "measured: s08 strip; glow-to-macro swap f1722-f1724 (2 native frames)"
+    },
+    {
+     "what": "QUBIT label",
+     "type": "blur-in",
+     "from": "in place",
+     "start": 29.25,
+     "end": 29.3,
+     "easing": "1-2 frames",
+     "basis": "measured: f1756-f1760"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity (lateral slide reveals switch)",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidate 28.93 (0.25 s from nearest word): dive",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE",
+    "TRN-SHARED-OBJECT-MATCH",
+    "CAP-SCRIM-BAND",
+    "TXT-LEADER-CALLOUT"
+   ]
+  },
+  {
+   "id": 9,
+   "start": 29.4,
+   "end": 37.5,
+   "narration": "A normal bit is either 0 or 1, but a qubit, as long as nothing looks at it, is a mix of both, and that mix behaves like a wave.",
+   "visual_concept": "Bit vs qubit: a wall light switch labelled 1/0 beside the qubit chip. Zoom into one qubit cell, which shows a magenta 0-1 gradient bar (a mix). Corner brackets flash on 'nothing looks'. Then a push into the tile grid with a WAVE label and the footnote 'Wave shown in magenta, invisible in reality'.",
+   "layout": "Switch left third, chip right two-thirds; later macro fills the frame.",
+   "elements": [
+    "wall-switch",
+    "quantum-chip-macro",
+    "qubit-cell",
+    "gradient-bar-0-1",
+    "viewfinder-brackets",
+    "tile-grid",
+    "leader-label",
+    "footnote"
+   ],
+   "caption_style": "keyword-box (bit, qubit)",
+   "animations": [
+    {
+     "what": "zoom to qubit cell",
+     "type": "push-in",
+     "from": "chip plan",
+     "start": 32.0,
+     "end": 33.0,
+     "easing": "ease-in-out",
+     "basis": "estimated: sheets 32-33 + burst 31.87-32.70"
+    },
+    {
+     "what": "into grid",
+     "type": "camera move to grid with WAVE label",
+     "from": "qubit macro",
+     "start": 34.95,
+     "end": 36.03,
+     "easing": "ease-in",
+     "basis": "estimated: burst 34.95-36.03"
+    }
+   ],
+   "transition_out": {
+    "type": "return to chip (estimated cut or dissolve)",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-OBSERVE-RETICLE",
+    "TXT-LEADER-CALLOUT",
+    "TXT-SOURCE-FOOTNOTE",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 10,
+   "start": 37.5,
+   "end": 39.6,
+   "narration": "With just 10 qubits, that wave spreads",
+   "visual_concept": "Qubit chip plan: cells light magenta one after another while a big number under the chip doubles 1, 2, 4 ... 512, 1,024 (STATES).",
+   "layout": "Chip ~0.30-0.55 H; counter centred ~0.62 H, bold ~70 px.",
+   "elements": [
+    "quantum-chip-macro",
+    "qubit-cells",
+    "doubling-counter"
+   ],
+   "caption_style": "keyword-box (10, spreads)",
+   "animations": [
+    {
+     "what": "doubling counter + cell light-up",
+     "type": "geometric step counter with roll",
+     "from": "1",
+     "start": 38.3,
+     "end": 39.25,
+     "easing": "stepped, ~3-6 native frames per doubling",
+     "basis": "measured: 1 @38.30, 4 @38.40, 16 @38.55, 64 @38.70, 256 @38.80, 512 @38.85, 1,024 @39.25",
+     "notes": "Old number ghosts upward as the new one rolls in."
+    }
+   ],
+   "transition_out": {
+    "type": "vertical push: chip scene slides up and out, grid rises from below",
+    "duration": 0.5,
+    "basis": "measured: f2376-f2406 (39.60-40.10)"
+   },
+   "sfx_guess": "candidate 40.28",
+   "pattern_ids": [
+    "DIA-DOUBLING-LIGHTUP",
+    "TRN-PUSH-UP-BLUR",
+    "CAP-SCRIM-BAND"
+   ]
+  },
+  {
+   "id": 11,
+   "start": 39.6,
+   "end": 45.1,
+   "narration": "over all 1000 codes at once, and the taller the wave on a code, the more likely that code comes out when you look.",
+   "visual_concept": "Grid slab from above; a magenta band sweeps front to back across all tiles. Camera drops to a low angle under the slab showing the pillar forest; tile labels show tiny probabilities (0.14%, 0.20%, 0.07% ...) with 'Values illustrative'.",
+   "layout": "Slab 0.26-0.62 H; pillar heights read as wave height.",
+   "elements": [
+    "tile-grid",
+    "magenta-wave-band",
+    "pillar-field",
+    "probability-labels",
+    "footnote"
+   ],
+   "caption_style": "keyword-box (1,000, once, taller)",
+   "animations": [
+    {
+     "what": "wave sweep",
+     "type": "colour band travelling across grid",
+     "from": "front edge",
+     "start": 41.0,
+     "end": 42.0,
+     "easing": "linear (est.)",
+     "basis": "measured: s10 strip"
+    },
+    {
+     "what": "camera drop",
+     "type": "crane down to low angle",
+     "from": "high",
+     "start": 42.4,
+     "end": 42.9,
+     "easing": "ease-in-out",
+     "basis": "measured: s10 strip f2544-f2574"
+    }
+   ],
+   "transition_out": {
+    "type": "fast camera move (flow spike 17,417 px/s at 44.42 is motion blur)",
+    "duration": 0.6,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "DIA-AMPLITUDE-FIELD",
+    "CAM-CRANE-TILT",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 12,
+   "start": 45.1,
+   "end": 49.4,
+   "narration": "The problem is looking. The moment you look, the wave collapses onto one code,",
+   "visual_concept": "A white scan line sweeps the slab, a translucent wave plane drops, brackets lock onto one tile, and that single pillar rises while everything else stays flat. Eyes emoji precedes 'looking.'.",
+   "layout": "Slab fills stage, target pillar at ~0.35 H.",
+   "elements": [
+    "tile-grid",
+    "scan-line",
+    "wave-plane",
+    "viewfinder-brackets",
+    "single-tall-pillar"
+   ],
+   "caption_style": "keyword-box (look, looking, collapses, one) + inline emoji",
+   "animations": [
+    {
+     "what": "plane drop + bracket lock",
+     "type": "translucent plane slides down; brackets shrink from wide to target",
+     "from": "above slab",
+     "start": 47.73,
+     "end": 48.03,
+     "easing": "ease-out",
+     "basis": "measured: f2864-f2882"
+    },
+    {
+     "what": "collapse pillar",
+     "type": "one pillar grows + camera push-in",
+     "from": "flat",
+     "start": 48.1,
+     "end": 48.8,
+     "easing": "ease-out",
+     "basis": "measured: f2886-f2928"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "candidate 45.88",
+   "pattern_ids": [
+    "FX-SCAN-LINE",
+    "FX-OBSERVE-RETICLE",
+    "DIA-AMPLITUDE-FIELD",
+    "CAP-INLINE-EMOJI-ICON"
+   ]
+  },
+  {
+   "id": 13,
+   "start": 49.4,
+   "end": 56.8,
+   "narration": "and right now, it's the same height on every code, so you get a random one. That's why trying every answer at once, on its own, is useless.",
+   "visual_concept": "Uniform magenta field with a '0.1% EACH' leader label; a random code (318) is bracketed. The collapsed pillar retracts as the magenta wash returns and the camera pulls back; a red X with brackets marks a far tile on 'useless'.",
+   "layout": "Slab fills stage; labels top-left of slab.",
+   "elements": [
+    "tile-grid",
+    "leader-label",
+    "viewfinder-brackets",
+    "red-x"
+   ],
+   "caption_style": "keyword-box (random, every)",
+   "animations": [
+    {
+     "what": "magenta restore + pull back",
+     "type": "colour wash spreads while pillar retracts and camera dollies out",
+     "from": "grey",
+     "start": 54.27,
+     "end": 55.0,
+     "easing": "ease-out",
+     "basis": "measured: s27 strip; 54.467 hard-change candidate is this sustained wash (diff ~38 for 5+ frames), not a cut"
+    },
+    {
+     "what": "red X",
+     "type": "stamp + brackets",
+     "from": "small",
+     "start": 55.37,
+     "end": 55.5,
+     "easing": "ease-out",
+     "basis": "measured: f3322-f3330"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TXT-LEADER-CALLOUT",
+    "FX-OBSERVE-RETICLE",
+    "OBJ-STAMP-SLAM",
+    "DIA-AMPLITUDE-FIELD"
+   ]
+  },
+  {
+   "id": 14,
+   "start": 56.8,
+   "end": 62.4,
+   "narration": "So you need the wave to be tall on the right code before you look. But how? If you don't know which code is right?",
+   "visual_concept": "Magenta field with a ghost tall pillar shown as the goal; the scene dims and the pillar fades to a translucent outline on 'But how?'.",
+   "layout": "Pillar centre-left at ~0.30 H.",
+   "elements": [
+    "tile-grid",
+    "ghost-pillar"
+   ],
+   "caption_style": "keyword-box (right)",
+   "animations": [
+    {
+     "what": "ghost pillar",
+     "type": "fade to translucent + dim",
+     "from": "solid",
+     "start": 59.5,
+     "end": 60.5,
+     "easing": "ease-in-out",
+     "basis": "estimated: sheets 59-61"
+    }
+   ],
+   "transition_out": {
+    "type": "camera dive into the grid",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-FOCUS-DIM",
+    "DIA-AMPLITUDE-FIELD"
+   ]
+  },
+  {
+   "id": 15,
+   "start": 62.4,
+   "end": 65.0,
+   "narration": "You don't need the right code, just a way to check one.",
+   "visual_concept": "Camera dives from the slab into the tile rows (codes 277 ... 427 legible) and lands front-on on tile 302, which is itself a lock. A gold 'check' bar slides down onto the lock.",
+   "layout": "Lock centred ~0.42 H; scrim band behind caption.",
+   "elements": [
+    "tile-grid",
+    "lock-tile",
+    "gold-check-bar"
+   ],
+   "caption_style": "keyword-box (right, check)",
+   "animations": [
+    {
+     "what": "grid dive",
+     "type": "push-in + tilt from overhead to front-on",
+     "from": "slab",
+     "start": 63.27,
+     "end": 63.97,
+     "easing": "ease-in-out",
+     "basis": "measured: f3796-f3838; 63.58-63.73 hard-change candidates are blur frames of this move"
+    },
+    {
+     "what": "check bar",
+     "type": "slide down onto lock",
+     "from": "above",
+     "start": 64.27,
+     "end": 64.37,
+     "easing": "ease-out",
+     "basis": "measured: f3856-f3862"
+    }
+   ],
+   "transition_out": {
+    "type": "shared-object match: lock stays, background becomes the airport",
+    "duration": 0.5,
+    "basis": "estimated from sheets 64-66"
+   },
+   "sfx_guess": "candidate 63.96 (0.14 s from nearest word): dive landing",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE",
+    "TRN-SHARED-OBJECT-MATCH",
+    "CAP-SCRIM-BAND"
+   ]
+  },
+  {
+   "id": 16,
+   "start": 65.0,
+   "end": 70.1,
+   "narration": "Your suitcase lock already works like that. It doesn't know your code, it only opens on the right one.",
+   "visual_concept": "Same lock with the gold check bar, now on the suitcase in the airport. Wheels click 302 to 426 to 427; on 427 the bar releases.",
+   "layout": "Lock centred ~0.40 H, airport ceiling behind caption.",
+   "elements": [
+    "combination-lock",
+    "gold-check-bar",
+    "airport-render"
+   ],
+   "caption_style": "keyword-box (check, already, code, opens) + inline emoji",
+   "animations": [
+    {
+     "what": "wheel clicks",
+     "type": "drum roll per wheel",
+     "from": "302",
+     "start": 67.5,
+     "end": 69.2,
+     "easing": "ease-out",
+     "basis": "estimated: sheets 67-69 + burst 68.98-69.63"
+    }
+   ],
+   "transition_out": {
+    "type": "fast move to chip board (lock shrinks onto the chip)",
+    "duration": 0.5,
+    "basis": "estimated: burst 70.15-71.10"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "OBJ-DIGIT-DRUM-ROLL",
+    "CAP-INLINE-EMOJI-ICON"
+   ]
+  },
+  {
+   "id": 17,
+   "start": 70.1,
+   "end": 72.6,
+   "narration": "Build that same check into the quantum computer,",
+   "visual_concept": "The 427 lock now sits embedded on the copper chip board next to the qubit array: the check is part of the machine.",
+   "layout": "Board spans full width at ~0.40-0.55 H.",
+   "elements": [
+    "chip-board-render",
+    "embedded-lock"
+   ],
+   "caption_style": "keyword-box (check)",
+   "animations": [],
+   "transition_out": {
+    "type": "vertical push up: board slides out the top, grid rises from below",
+    "duration": 0.5,
+    "basis": "measured: f4356-f4386 (72.6-73.1), accelerating"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TRN-PUSH-UP-BLUR",
+    "UI-REDRAWN-INTERFACE"
+   ]
+  },
+  {
+   "id": 18,
+   "start": 72.6,
+   "end": 75.6,
+   "narration": "and it runs it on all 1000 codes in one go.",
+   "visual_concept": "Grid slab; a gold tint washes across every tile at once (the check running in parallel).",
+   "layout": "Slab 0.30-0.65 H.",
+   "elements": [
+    "tile-grid",
+    "gold-wash"
+   ],
+   "caption_style": "keyword-box (runs, 1,000, one)",
+   "animations": [
+    {
+     "what": "gold wash",
+     "type": "colour sweep across grid",
+     "from": "near edge",
+     "start": 73.5,
+     "end": 73.62,
+     "easing": "fast",
+     "basis": "measured: f4410-f4416"
+    }
+   ],
+   "transition_out": {
+    "type": "dive into tile 427",
+    "duration": 0.6,
+    "basis": "measured: 75.9-76.5"
+   },
+   "sfx_guess": "candidate 73.82, 74.19",
+   "pattern_ids": [
+    "FX-RIPPLE-SPREAD",
+    "DIA-AMPLITUDE-FIELD"
+   ]
+  },
+  {
+   "id": 19,
+   "start": 75.6,
+   "end": 79.3,
+   "narration": "But the check can't say yes or no, because reading the answer would count as looking.",
+   "visual_concept": "Dive into tile 427 with the gold check bar on it (passes). Then a top-down view of numbered tiles on 'reading', then a dimmed grid on 'looking'.",
+   "layout": "Lock centre ~0.45 H.",
+   "elements": [
+    "tile-grid",
+    "lock-tile",
+    "gold-check-bar"
+   ],
+   "caption_style": "keyword-box (yes, reading)",
+   "animations": [
+    {
+     "what": "grid dive",
+     "type": "push-in + tilt",
+     "from": "slab",
+     "start": 76.03,
+     "end": 76.6,
+     "easing": "ease-in-out",
+     "basis": "measured: f4562-f4596; 76.22-76.38 candidates are blur frames"
+    }
+   ],
+   "transition_out": {
+    "type": "camera pull-out to top-down (77.88 candidates are this move)",
+    "duration": 0.5,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 20,
+   "start": 79.3,
+   "end": 83.1,
+   "narration": "So the code that passes gets its wave flipped upside down instead.",
+   "visual_concept": "Low angle under the slab. Tile 427 gets an outline, lifts, rotates 180 degrees and hangs below the slab on an inverted pillar: a negative amplitude.",
+   "layout": "Slab band ~0.30-0.42 H; inverted pillar reaches ~0.55 H.",
+   "elements": [
+    "pillar-field",
+    "outlined-tile",
+    "inverted-pillar"
+   ],
+   "caption_style": "keyword-box (passes)",
+   "animations": [
+    {
+     "what": "tile flip",
+     "type": "lift, rotate 180 deg, drop below plane",
+     "from": "row",
+     "start": 81.75,
+     "end": 82.05,
+     "easing": "ease-in then settle",
+     "basis": "measured: s15 strip"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "candidate 83.04",
+   "pattern_ids": [
+    "DIA-AMPLITUDE-FIELD"
+   ]
+  },
+  {
+   "id": 21,
+   "start": 83.1,
+   "end": 90.1,
+   "narration": "Upside down, it's still the same size, so if you looked now, you'd still get a random code, but it's the only wave pointing down.",
+   "visual_concept": "A dashed ghost of the original pillar sits above with an '=' dimension bracket (same size). On 'looked' a red X marks a random tile with a RANDOM label. Then back to the single downward pillar.",
+   "layout": "As shot 20.",
+   "elements": [
+    "inverted-pillar",
+    "dashed-ghost",
+    "dimension-bracket",
+    "red-x",
+    "leader-label"
+   ],
+   "caption_style": "keyword-box (same, looked, still, only)",
+   "animations": [],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "DIA-AMPLITUDE-FIELD",
+    "TXT-LEADER-CALLOUT",
+    "OBJ-STAMP-SLAM"
+   ]
+  },
+  {
+   "id": 22,
+   "start": 90.1,
+   "end": 100.75,
+   "narration": "Then it takes the average height of all the waves, and mirrors every wave over it. The wrong codes were just above the average, so they land just below it, a tiny bit shorter.",
+   "visual_concept": "A translucent grey-green AVERAGE plane slides in across the pillar forest. Camera cranes up. The wrong tiles reflect over the plane and settle a hair lower, with a tiny 'Not to scale' footnote and a percent callout.",
+   "layout": "Average plane as a horizontal band across the stage at ~0.35 H.",
+   "elements": [
+    "pillar-field",
+    "average-plane",
+    "leader-label",
+    "footnote"
+   ],
+   "caption_style": "keyword-box (down, average, mirrors)",
+   "animations": [
+    {
+     "what": "camera crane up",
+     "type": "tilt/crane",
+     "from": "low",
+     "start": 93.3,
+     "end": 94.2,
+     "easing": "ease-in-out",
+     "basis": "measured: s16 strip"
+    },
+    {
+     "what": "mirror",
+     "type": "tiles reflect over plane",
+     "from": "above plane",
+     "start": 96.5,
+     "end": 98.6,
+     "easing": "ease-in-out",
+     "basis": "estimated: sheets 96-99 + burst 97.90-98.60"
+    }
+   ],
+   "transition_out": {
+    "type": "true hard cut to orthographic side-section",
+    "duration": 0.0,
+    "basis": "measured: single-frame diff 49.7 at 100.75, luma 31 to 17, flat after"
+   },
+   "sfx_guess": "candidate 93.01",
+   "pattern_ids": [
+    "DIA-AMPLITUDE-FIELD",
+    "CAM-CRANE-TILT",
+    "TXT-SOURCE-FOOTNOTE"
+   ]
+  },
+  {
+   "id": 23,
+   "start": 100.75,
+   "end": 102.02,
+   "narration": "The right code pointing down was way below it,",
+   "visual_concept": "Flat side elevation on black: a thin magenta-lit plane line, the inverted RIGHT pillar hanging below it, and a tall vertical bracket marking how far it will travel.",
+   "layout": "Diagram in 0.30-0.55 H, lots of black.",
+   "elements": [
+    "side-section-diagram",
+    "inverted-pillar",
+    "dimension-bracket",
+    "leader-label"
+   ],
+   "caption_style": "standard",
+   "animations": [],
+   "transition_out": {
+    "type": "true hard cut back to perspective",
+    "duration": 0.0,
+    "basis": "measured: single-frame diff 48.5 at 102.017, luma 17 to 31"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "TRN-ORTHO-INSERT"
+   ]
+  },
+  {
+   "id": 24,
+   "start": 102.02,
+   "end": 104.5,
+   "narration": "so it lands way above, three times taller.",
+   "visual_concept": "Perspective again: the right pillar shoots up through the average plane to stand tall, magenta-tipped tile on top, with a '0.9%' callout and an 'x3' bracket.",
+   "layout": "Tall pillar centre ~0.30 H.",
+   "elements": [
+    "pillar-field",
+    "tall-pillar",
+    "leader-label",
+    "dimension-bracket"
+   ],
+   "caption_style": "keyword-box (above, three)",
+   "animations": [
+    {
+     "what": "pillar rise",
+     "type": "grow through plane",
+     "from": "below plane",
+     "start": 102.45,
+     "end": 102.7,
+     "easing": "ease-out",
+     "basis": "measured: f6147-f6162"
+    },
+    {
+     "what": "0.9% label",
+     "type": "blur-in with leader",
+     "from": "in place",
+     "start": 103.05,
+     "end": 103.1,
+     "easing": "1-2 frames",
+     "basis": "measured: f6183-f6186"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "candidate 102.74",
+   "pattern_ids": [
+    "DIA-AMPLITUDE-FIELD",
+    "TXT-LEADER-CALLOUT"
+   ]
+  },
+  {
+   "id": 25,
+   "start": 104.5,
+   "end": 112.1,
+   "narration": "That's one round. Every round, the right code grows while the others shrink. After about 25 rounds, it's almost the only one left.",
+   "visual_concept": "Iteration montage: the label next to the right pillar steps ROUND 1 0.9%, ROUND 2 2.5%, ROUND 5 11.6%, ROUND 10 38%, ROUND 15 69%, ROUND 20 92.7%, ROUND 25 99.8%. Each step the pillar extends, the field sinks and the camera cranes up to keep the tip in frame.",
+   "layout": "Pillar centre ~0.30-0.55 H, label to its right.",
+   "elements": [
+    "tall-pillar",
+    "pillar-field",
+    "round-label"
+   ],
+   "caption_style": "keyword-box (one, 25)",
+   "animations": [
+    {
+     "what": "round stepper",
+     "type": "label swap (small then grows 3 frames) + pillar extends",
+     "from": "ROUND 1",
+     "start": 107.15,
+     "end": 109.9,
+     "easing": "stepped, ~0.45 s per step",
+     "basis": "measured: steps at 107.15, 107.60, 108.05, 108.50 (s26 strip); bursts at 107.12, 107.47, 107.90, 108.35, 109.23 match the pulse"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidates 108.78, 109.08, 109.57 (round ticks?)",
+   "pattern_ids": [
+    "DIA-ROUND-STEPPER",
+    "DIA-AMPLITUDE-FIELD",
+    "CAM-CRANE-TILT"
+   ]
+  },
+  {
+   "id": 26,
+   "start": 112.1,
+   "end": 114.4,
+   "narration": "Now you look, and your suitcase opens.",
+   "visual_concept": "Scan line sweeps the grid, brackets lock onto the tall pillar's tile with a green check, camera pushes in until the tile is the 427 lock, the wheels spin briefly as the airport replaces the grid, and the suitcase lid swings open.",
+   "layout": "Lock centred ~0.40 H.",
+   "elements": [
+    "scan-line",
+    "viewfinder-brackets",
+    "green-check",
+    "lock-tile",
+    "suitcase-render"
+   ],
+   "caption_style": "keyword-box (look, opens) + inline emoji",
+   "animations": [
+    {
+     "what": "scan + lock-on",
+     "type": "horizontal line sweeps down, brackets shrink to target",
+     "from": "top",
+     "start": 112.25,
+     "end": 112.95,
+     "easing": "ease-out",
+     "basis": "measured: f6735-f6777"
+    },
+    {
+     "what": "match to suitcase",
+     "type": "wheels spin while background swaps to airport",
+     "from": "grid",
+     "start": 113.45,
+     "end": 113.7,
+     "easing": "ease-out",
+     "basis": "measured: f6807-f6822"
+    },
+    {
+     "what": "lid opens",
+     "type": "hinge rotation",
+     "from": "closed",
+     "start": 113.6,
+     "end": 113.75,
+     "easing": "ease-out",
+     "basis": "measured: f6816-f6825"
+    }
+   ],
+   "transition_out": {
+    "type": "split-screen pane slides in from right",
+    "duration": 0.3,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "FX-SCAN-LINE",
+    "FX-OBSERVE-RETICLE",
+    "TRN-SHARED-OBJECT-MATCH",
+    "CAM-ZOOM-DIVE",
+    "OBJ-DIGIT-DRUM-ROLL",
+    "CAP-INLINE-EMOJI-ICON"
+   ]
+  },
+  {
+   "id": 27,
+   "start": 114.4,
+   "end": 117.4,
+   "narration": "That's 25 rounds instead of 500 tries.",
+   "visual_concept": "Split screen: left half, a finger spins the suitcase lock with a TRIES counter running 0 to 500; right half, the grid with the tall pillar and ROUND 25.",
+   "layout": "Vertical divider at ~0.5 W; counters at ~0.25 H, label above number.",
+   "elements": [
+    "split-pane",
+    "hand-turning-lock",
+    "tries-counter",
+    "round-counter",
+    "tall-pillar"
+   ],
+   "caption_style": "keyword-box (25, 500)",
+   "animations": [
+    {
+     "what": "TRIES counter",
+     "type": "live counter 0 to 500",
+     "from": "0",
+     "start": 115.6,
+     "end": 116.5,
+     "easing": "expo-out",
+     "basis": "measured: 4 @115.65, 51 @115.70, 148 @115.75, 240 @115.80, 331 @115.90, 398 @116.00, 444 @116.10, 474 @116.20, 490 @116.30, 498 @116.40, 500 @116.50",
+     "notes": "Hits 500 exactly on spoken 'tries' (116.50)."
+    },
+    {
+     "what": "split exit",
+     "type": "left pane slides out left",
+     "from": "",
+     "start": 117.15,
+     "end": 117.3,
+     "easing": "ease-in",
+     "basis": "measured: f7029-f7038"
+    }
+   ],
+   "transition_out": {
+    "type": "pane wipe to the million-code grid",
+    "duration": 0.3,
+    "basis": "measured"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "DIA-SPLIT-RACE",
+    "TXT-LIVE-COUNTER"
+   ]
+  },
+  {
+   "id": 28,
+   "start": 117.4,
+   "end": 121.2,
+   "narration": "With a million codes, it's about 800 instead of 500,000.",
+   "visual_concept": "Camera rises over a vastly bigger grid until it reads as a fine mesh; one magenta dot marks the answer. Callouts '800 ROUNDS' and '500,000 TRIES' with a bracket.",
+   "layout": "Mesh 0.26-0.62 H, top-down.",
+   "elements": [
+    "tile-grid-huge",
+    "target-dot",
+    "leader-label",
+    "dimension-bracket"
+   ],
+   "caption_style": "keyword-box (million, 500,000)",
+   "animations": [
+    {
+     "what": "crane up",
+     "type": "pull back to top-down",
+     "from": "oblique",
+     "start": 117.6,
+     "end": 119.1,
+     "easing": "ease-in-out",
+     "basis": "estimated: burst 117.60-119.08"
+    }
+   ],
+   "transition_out": {
+    "type": "paper slides up from bottom over the grid",
+    "duration": 0.3,
+    "basis": "measured: 121.70-122.0"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "CAM-CRANE-TILT",
+    "TXT-LEADER-CALLOUT",
+    "DIA-SCALE-REFERENCE"
+   ]
+  },
+  {
+   "id": 29,
+   "start": 121.2,
+   "end": 125.6,
+   "narration": "This trick is called Grover's Algorithm, but it only works if nothing looks too early.",
+   "visual_concept": "Page 1 of Grover's 1996 paper, redrawn, slides up full width; the author line gets a magenta highlighter swipe. Footnote 'Page 1 of the 1996 paper, redrawn'. Then the grid with brackets at 'too early'.",
+   "layout": "Paper fills 0.30-1.0 H behind the narrator; caption on dark top band.",
+   "elements": [
+    "paper-page",
+    "highlighter-swipe",
+    "footnote",
+    "viewfinder-brackets"
+   ],
+   "caption_style": "keyword-box (Grover's, only)",
+   "animations": [
+    {
+     "what": "paper slide-in",
+     "type": "slide up",
+     "from": "below frame",
+     "start": 121.7,
+     "end": 122.0,
+     "easing": "ease-out",
+     "basis": "measured: f7302-f7320"
+    },
+    {
+     "what": "highlight",
+     "type": "magenta marker wipe left to right",
+     "from": "left",
+     "start": 122.13,
+     "end": 122.3,
+     "easing": "linear",
+     "basis": "measured: f7328-f7338"
+    }
+   ],
+   "transition_out": {
+    "type": "vertical push down to qubit macro",
+    "duration": 0.25,
+    "basis": "measured: f7530-f7547 (125.50-125.78), sustained diff, not a cut"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-PAPER-HIGHLIGHT",
+    "TXT-SOURCE-FOOTNOTE",
+    "FX-OBSERVE-RETICLE"
+   ]
+  },
+  {
+   "id": 30,
+   "start": 125.6,
+   "end": 129.9,
+   "narration": "For a qubit, even a little heat or light counts as looking,",
+   "visual_concept": "Qubit cell macro with the magenta 0-1 mix bar. Pink sparks (heat/light) hit it, brackets snap on, and it collapses to a plain '0'.",
+   "layout": "Cell centred ~0.40 H; scrim band behind caption.",
+   "elements": [
+    "qubit-cell",
+    "gradient-bar-0-1",
+    "particles",
+    "viewfinder-brackets"
+   ],
+   "caption_style": "keyword-box (qubit)",
+   "animations": [
+    {
+     "what": "collapse",
+     "type": "gradient bar snaps to 0 under bracket",
+     "from": "mix",
+     "start": 127.7,
+     "end": 128.2,
+     "easing": "instant",
+     "basis": "estimated: sheets 127-129"
+    }
+   ],
+   "transition_out": {
+    "type": "continuous pull-out to fridge with glow match",
+    "duration": 1.1,
+    "basis": "measured: f7794-f7860; glow swap f7822-f7826"
+   },
+   "sfx_guess": "candidates 126.14, 128.38",
+   "pattern_ids": [
+    "FX-OBSERVE-RETICLE",
+    "CAP-SCRIM-BAND",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 31,
+   "start": 129.9,
+   "end": 134.7,
+   "narration": "so IBM keeps its quantum chips in a giant fridge, more than 180 times colder than deep space.",
+   "visual_concept": "Pull-out from chip to the whole fridge, labelled QUANTUM CHIP and DILUTION FRIDGE. A temperature readout top-right falls 288 K to 0.015 K on a log scale, with a vertical scale line, a '180 x' tag and a '2.7 K DEEP SPACE' tick.",
+   "layout": "Fridge left-centre 0.30-0.55 H; readout right-aligned at ~0.30 H, x ~0.95 W.",
+   "elements": [
+    "dilution-fridge-render",
+    "leader-label",
+    "temperature-readout",
+    "scale-line",
+    "reference-tick"
+   ],
+   "caption_style": "keyword-box (180, colder)",
+   "animations": [
+    {
+     "what": "temperature countdown",
+     "type": "log-scale counter, 2 significant figures",
+     "from": "288 K",
+     "start": 132.0,
+     "end": 134.0,
+     "easing": "accelerating in log space (ease-in on log T)",
+     "basis": "measured: 288 @132.00, 210 @132.25, 131 @132.45, 69 @132.65, 30 @132.85, 11 @133.05, 3.4 @133.25, 0.89 @133.45, 0.20 @133.65, 0.057 @133.80, 0.024 @133.90, 0.015 final (sheet 134)"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "candidate 132.87",
+   "pattern_ids": [
+    "TXT-LOG-COUNTDOWN",
+    "DIA-SCALE-REFERENCE",
+    "TXT-LEADER-CALLOUT",
+    "CAM-ZOOM-DIVE"
+   ]
+  },
+  {
+   "id": 32,
+   "start": 134.7,
+   "end": 139.9,
+   "narration": "It's also why quantum computers won't make everything faster. They only help when someone found a trick like this one,",
+   "visual_concept": "Everyday app cards (video player, message window) float in beside the fridge for 'everything', then the grid with the single tall pillar rises in on 'only help when ... a trick'.",
+   "layout": "Fridge left, cards right at ~0.35-0.45 H.",
+   "elements": [
+    "dilution-fridge-render",
+    "ui-card-video",
+    "ui-card-message",
+    "tile-grid",
+    "tall-pillar"
+   ],
+   "caption_style": "keyword-box (everything, only, trick)",
+   "animations": [
+    {
+     "what": "UI cards",
+     "type": "float in from right",
+     "from": "right",
+     "start": 134.92,
+     "end": 137.28,
+     "easing": "ease-out",
+     "basis": "estimated: burst 134.92-137.28"
+    },
+    {
+     "what": "grid rises",
+     "type": "vertical push up",
+     "from": "below",
+     "start": 138.43,
+     "end": 139.13,
+     "easing": "ease-in",
+     "basis": "estimated: burst + sheets 138-139"
+    }
+   ],
+   "transition_out": {
+    "type": "continuity",
+    "duration": 0.0,
+    "basis": "estimated"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE",
+    "TRN-PUSH-UP-BLUR"
+   ]
+  },
+  {
+   "id": 33,
+   "start": 139.9,
+   "end": 144.4,
+   "narration": "like searching, or one day, breaking the encryption your bank uses today.",
+   "visual_concept": "A redrawn search pill ('pizza near me') pops above the target pillar like a sign, fades out, and a redrawn bank login card with a padlock takes its place under a 'ONE DAY' label; the shackle lifts open on 'bank'.",
+   "layout": "Card ~0.26-0.40 H, centred on the pillar.",
+   "elements": [
+    "search-bar",
+    "login-card",
+    "padlock",
+    "label",
+    "tile-grid",
+    "tall-pillar"
+   ],
+   "caption_style": "keyword-box (trick, day, bank)",
+   "animations": [
+    {
+     "what": "search bar out",
+     "type": "fade + slight drop + darken",
+     "from": "",
+     "start": 141.07,
+     "end": 141.37,
+     "easing": "ease-in",
+     "basis": "measured: f8464-f8482"
+    },
+    {
+     "what": "login card in",
+     "type": "fade + scale up from ~0.9",
+     "from": "",
+     "start": 141.47,
+     "end": 141.57,
+     "easing": "ease-out",
+     "basis": "measured: f8488-f8494"
+    },
+    {
+     "what": "ONE DAY label",
+     "type": "blur-in",
+     "from": "",
+     "start": 141.6,
+     "end": 141.67,
+     "easing": "1-2 frames",
+     "basis": "measured: f8496-f8500"
+    }
+   ],
+   "transition_out": {
+    "type": "scene shrinks into a vignette and fades for the end card",
+    "duration": 0.15,
+    "basis": "measured: f8664-f8674"
+   },
+   "sfx_guess": "candidate 140.56 (0.26 s from nearest word): search bar pop",
+   "pattern_ids": [
+    "UI-REDRAWN-INTERFACE"
+   ]
+  },
+  {
+   "id": 34,
+   "start": 144.4,
+   "end": 146.07,
+   "narration": "Follow for the next one.",
+   "visual_concept": "End card: the login sign stays on a shrunken, vignetted grid; a profile pill (avatar, speedy_devv, Follow button) blurs in beneath it and the button flips to a grey 'Following' state.",
+   "layout": "Card ~0.30-0.42 H; profile pill ~0.48 H left-centre.",
+   "elements": [
+    "login-card",
+    "profile-pill",
+    "follow-button"
+   ],
+   "caption_style": "keyword-box (Follow)",
+   "animations": [
+    {
+     "what": "profile pill",
+     "type": "blur-in",
+     "from": "",
+     "start": 144.53,
+     "end": 144.6,
+     "easing": "1-2 frames",
+     "basis": "measured: f8672-f8676"
+    },
+    {
+     "what": "Follow to Following",
+     "type": "button state swap white to grey",
+     "from": "Follow",
+     "start": 144.73,
+     "end": 144.8,
+     "easing": "cross-fade ~4 native frames",
+     "basis": "measured: f8684-f8688"
+    }
+   ],
+   "transition_out": {
+    "type": "end",
+    "duration": 0.0,
+    "basis": "measured"
+   },
+   "sfx_guess": "unverifiable",
+   "pattern_ids": [
+    "UI-FOLLOW-ENDCARD"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "id": "CAP-LOWER-RELOCATE",
+   "name": "Caption moves between low and top bands depending on narrator presence [reused]",
+   "time_range": "0.00-5.53",
+   "description": "Existing ID (video_009). New trigger here: caption sits at 0.74 H while the narrator zone is empty (0-5.5 s) and returns to the top band the moment he enters. While the narrator zone is empty the caption sits low at centre y 0.740 H (directly where the narrator will later stand). When the narrator rises in at 5.5 s the next phrase starts in the house top band at 0.188 H. The relocation happens at a phrase boundary, in one frame, no animation.",
+   "sequence": [
+    "f60: caption centre y 1421 px (0.740 H)",
+    "f326-f328: 'useless.' clears",
+    "f332: 'So' blurs in at top band",
+    "f344-f356: narrator rises from below"
+   ],
+   "duration_s": 0.0,
+   "easing": "instant",
+   "visual_requirements": "none",
+   "reproduction": "Caption component takes a `band` prop ('low' 0.74 H | 'top' 0.188 H) chosen per phrase from whether the narrator layer is visible at the phrase start.",
+   "measurements": {
+    "position": "low: centre y 0.734-0.740 H (f18, f60); top: 0.188 H (f504, f1100, f7960)"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "CAP-SCRIM-BAND",
+   "name": "Soft dark band behind caption over bright full-bleed imagery [reused]",
+   "time_range": "1.8-3.7, 28.6-31, 38-40, 63.9-65, 125.6-130",
+   "description": "Existing ID (video_007), confirmed with luma measurements. Over bright renders (copper chip, magenta floor, metal lock) a soft-edged dark horizontal band or ellipse sits behind the caption, so white/grey caption words stay readable. Not used on the airport set, where grey prior words lose contrast.",
+   "sequence": [
+    "appears with the bright scene, no separate animation"
+   ],
+   "duration_s": 0.0,
+   "easing": "n/a",
+   "visual_requirements": "gradient element only",
+   "reproduction": "Absolute div behind caption: radial-gradient(ellipse 60% 100% at 50% 50%, rgba(0,0,0,0.75), transparent) spanning y 0.14-0.25 H; opacity tied to scene brightness.",
+   "measurements": {
+    "size_px": "band ~ y 260-480 px",
+    "colors": [
+     "luma 16-60 inside vs 120-187 around (f1740, f7560)"
+    ]
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "CAP-INLINE-EMOJI-ICON",
+   "name": "Emoji glyph inline before a keyword [reused]",
+   "time_range": "15.0, 45.7, 65.3, 113.1",
+   "description": "Existing ID (video_003): suitcase and eyes emoji here. A colour emoji (suitcase, eyes) is placed immediately before the keyword inside the caption line and appears together with it.",
+   "sequence": [
+    "word + emoji blur in together"
+   ],
+   "duration_s": 0.03,
+   "easing": "same as word blur",
+   "visual_requirements": "emoji font (Apple/Noto colour)",
+   "reproduction": "Caption token map: {word: 'suitcase.', prefix: '🧳'} rendered as an inline span ~0.9em.",
+   "measurements": {
+    "size_px": "~cap height"
+   },
+   "basis": "estimated"
+  },
+  {
+   "id": "DIA-AMPLITUDE-FIELD",
+   "name": "3D tile grid on pillars as a probability-amplitude field",
+   "time_range": "1.7-146 (backbone)",
+   "description": "1,000 tiles (each a 3-digit lock display) sit in a 3D slab, each on its own pillar. Pillar height = wave amplitude; magenta glow = the wave. The whole quantum story is told by state changes of this one persistent set: uniform glow, collapse to one tall pillar, flip one tile below the plane (negative amplitude), a translucent AVERAGE plane, mirror over it, the right pillar shooting up, iterate. Tiles double as the suitcase-lock metaphor, so any tile can be zoomed into and becomes the lock.",
+   "sequence": [
+    "uniform magenta (1.7-3.7)",
+    "drain + one pillar (3.8, 48)",
+    "flip below plane (81.75-82.05)",
+    "AVERAGE plane (90-93)",
+    "mirror (96-99)",
+    "rise x3 (102.45-102.7)",
+    "rounds (104-112)"
+   ],
+   "duration_s": 0.0,
+   "easing": "per step: ease-out 0.25-0.3 s",
+   "visual_requirements": "Three.js / react-three-fiber instanced mesh (1000 instances), black studio, magenta emissive material, translucent plane",
+   "reproduction": "@remotion/three: InstancedMesh with per-instance height from an amplitude array; interpolate arrays between states with spring({damping: 200}); colour via emissive lerp; camera driven by keyframed position/lookAt.",
+   "measurements": {
+    "colors": [
+     "magenta glow (est. #D040C0-#FF60E0)",
+     "pillar steel grey",
+     "AVERAGE plane grey-green translucent"
+    ]
+   },
+   "basis": "measured (steps) / estimated (colours)"
+  },
+  {
+   "id": "OBJ-DIGIT-DRUM-ROLL",
+   "name": "Combination-lock wheels spin with blur, staggered",
+   "time_range": "16.73-17.27",
+   "description": "Three 3D number drums spin with vertical motion blur, starting left to right 6-8 native frames apart, and land on the target digits with an ease-out. Reused for 302 to 427 clicks and at the suitcase match.",
+   "sequence": [
+    "f1004 wheel 1 starts",
+    "f1010 wheel 2",
+    "f1018 wheel 3",
+    "f1036 settled 999",
+    "f1052-1056 back to 000"
+   ],
+   "duration_s": 0.53,
+   "easing": "ease-out per wheel",
+   "visual_requirements": "drum texture strip 0-9, bevelled housing, white digits",
+   "reproduction": "Each wheel = translateY of a digit strip in an overflow-hidden window (or 3D cylinder), interpolate with Easing.out(Easing.cubic), stagger 0.1-0.13 s, CSS blur proportional to velocity.",
+   "measurements": {
+    "size_px": "lock ~600 px wide in close-up (est.)"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "OBJ-CLONE-STREAM",
+   "name": "Incremented copies peel off a hero object to fill a grid",
+   "time_range": "17.6-19.4",
+   "description": "Copies of the lock (000, 001, 002, ...) peel off the hero one after another and fly up and away, shrinking, while the camera pulls back to show them tiled into the full grid. A header counter tracks how many exist.",
+   "sequence": [
+    "f1058 first copy",
+    "~every 6 native frames another",
+    "18.1-19.15 counter 0 to 1,000",
+    "19.3 hero fades"
+   ],
+   "duration_s": 1.8,
+   "easing": "copies ease-in; counter ease-in-out",
+   "visual_requirements": "same asset as grid tile",
+   "reproduction": "Sequence copies with stagger; each copy interpolates position from hero to its grid slot; counter = Math.round(1000 * easeInOutSine(t)).",
+   "measurements": {
+    "counter": "45/129/257/415/585/743/871/955/993/1000 at 0.1 s steps"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "FX-OBSERVE-RETICLE",
+   "name": "Observation reticle: scan line + viewfinder brackets lock-on",
+   "time_range": "3.7, 34, 47.7, 55.4, 112.25, 125, 128",
+   "description": "'Looking' is always drawn as a camera viewfinder: four corner brackets appear wide and shrink onto a target, sometimes preceded by a white horizontal scan line sweeping the grid, and followed by a verdict (green check, red X, or the state collapsing). The scan line itself is the existing FX-SCAN-LINE; the new part is the bracket lock-on plus verdict.",
+   "sequence": [
+    "scan line sweeps (112.25-112.65)",
+    "brackets appear wide",
+    "shrink onto target in ~6 native frames",
+    "verdict icon"
+   ],
+   "duration_s": 0.4,
+   "easing": "ease-out",
+   "visual_requirements": "4 L-shaped white strokes ~3 px; thin white line with glow",
+   "reproduction": "SVG corner brackets whose rect interpolates from wide to target bbox with spring({damping: 20, stiffness: 200}); line = div translateY.",
+   "measurements": {
+    "colors": [
+     "#FFFFFF strokes"
+    ],
+    "size_px": "stroke ~3 px (est.)"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "FX-RIPPLE-SPREAD",
+   "name": "Beam + radial ripple / colour wash spreads across a grid",
+   "time_range": "1.67-2.0, 41.0-42.0, 54.3-55.0, 73.5",
+   "description": "A state spreads over the field as light: a beam hits the floor and a ring expands, lighting tiles; or a colour band (magenta, gold) travels across the grid.",
+   "sequence": [
+    "f100 beam",
+    "f102 contact disc",
+    "f118 ring passes frame edge, floor lit",
+    "rings keep pulsing"
+   ],
+   "duration_s": 0.3,
+   "easing": "ease-out",
+   "visual_requirements": "emissive grid, additive glow",
+   "reproduction": "Per-instance colour = lerp(grey, magenta, smoothstep(r - radius(t))) with radius eased out; extra ring = scaled ellipse stroke fading.",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "FX-ALL-FLASH-DECAY",
+   "name": "Every item flashes white then decays",
+   "time_range": "8.633-8.9",
+   "description": "On 'every answer' all 1000 tiles go white in one frame and fade back to grey over ~16 native frames.",
+   "sequence": [
+    "f518 white",
+    "f534 grey"
+   ],
+   "duration_s": 0.27,
+   "easing": "instant on, ease-out decay",
+   "visual_requirements": "none",
+   "reproduction": "Brightness = 1 - Easing.out(Easing.quad)(t/0.27).",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "TXT-LEADER-CALLOUT",
+   "name": "Small uppercase label with angled leader line [reused]",
+   "time_range": "throughout",
+   "description": "Existing ID (video_003). Tiny uppercase tracked labels (CHANCE, RANDOM, 500 ON AVERAGE, 0.1% EACH, WAVE, QUBIT, RIGHT, AVERAGE, ROUND n / %, QUANTUM CHIP, DILUTION FRIDGE) attached to a 3D element by a thin angled leader line. They blur in over 1-2 frames and ride with the camera.",
+   "sequence": [
+    "leader draws / label blurs in together"
+   ],
+   "duration_s": 0.05,
+   "easing": "1-2 frame blur",
+   "visual_requirements": "none",
+   "reproduction": "Project the 3D anchor to screen each frame; render SVG line + label offset up-right.",
+   "measurements": {
+    "size_px": "cap ~14-20 px at 1080 (est.)",
+    "colors": [
+     "#FFFFFF label",
+     "white 1 px leader"
+    ]
+   },
+   "basis": "estimated"
+  },
+  {
+   "id": "TRN-PUSH-UP-BLUR",
+   "name": "Vertical push: current scene slides out, next slides in [reused]",
+   "time_range": "39.6-40.1, 72.6-73.1, 125.5-125.8, 138.4-139.1",
+   "description": "Existing ID (video_003, ~0.15 s). Here slower (0.25-0.5 s) and used in both directions (up 39.6, 72.6, 138.4; down 125.5). The whole stage translates vertically, like scrolling, carrying the old scene out the top (or bottom) while the next scene enters from the other edge. Used to move between the chip macro and the grid.",
+   "sequence": [
+    "f2376 chip starts moving up",
+    "f2400 grid half in",
+    "f2406 grid settled"
+   ],
+   "duration_s": 0.5,
+   "easing": "ease-in-out (up), ease-out with motion blur (down)",
+   "visual_requirements": "two full-bleed scenes",
+   "reproduction": "Two <AbsoluteFill>s with translateY(-100% * p) and translateY(100% * (1-p)), p = interpolate with Easing.inOut(Easing.cubic), plus vertical blur on fast frames.",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "TRN-SHARED-OBJECT-MATCH",
+   "name": "Match transition through an object present in both scenes",
+   "time_range": "28.77, 63.97-65, 113.45-113.7, 130.37",
+   "description": "A single object that exists in both scenes (grid tile = suitcase lock; glowing chip in fridge = chip macro) holds its screen position while the environment swaps around it, hidden by a wheel spin or a glow peak.",
+   "sequence": [
+    "camera pushes onto the object",
+    "glow peak or wheel spin masks the swap (2-4 native frames)",
+    "new environment around the same object"
+   ],
+   "duration_s": 0.25,
+   "easing": "n/a",
+   "visual_requirements": "same asset in both scenes, aligned",
+   "reproduction": "Keep the shared object on its own layer above two backgrounds; cross-fade backgrounds under a short mask event (bloom flash or blur).",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "TRN-ORTHO-INSERT",
+   "name": "Hard cut to a flat side-section diagram and back",
+   "time_range": "100.75-102.02",
+   "description": "For one sentence the 3D perspective is replaced by a flat orthographic side elevation on black (plane line, inverted pillar, dimension bracket), then it cuts straight back to perspective. Both are true 1-frame cuts.",
+   "sequence": [
+    "f6045 cut in (luma 31 to 17)",
+    "f6121 cut out (17 to 31)"
+   ],
+   "duration_s": 1.27,
+   "easing": "hard cuts",
+   "visual_requirements": "orthographic camera of the same set",
+   "reproduction": "Switch to OrthographicCamera for the span; no transition.",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-DOUBLING-LIGHTUP",
+   "name": "Doubling counter with cells lighting",
+   "time_range": "38.3-39.25",
+   "description": "Each added qubit lights magenta and a large number underneath doubles (1, 2, 4 ... 1,024), the previous value ghosting upward as the new one rolls in. Shows exponential growth.",
+   "sequence": [
+    "1 @38.30",
+    "4 @38.40",
+    "16 @38.55",
+    "64 @38.70",
+    "256 @38.80",
+    "1,024 @39.25"
+   ],
+   "duration_s": 0.95,
+   "easing": "stepped",
+   "visual_requirements": "chip plan view",
+   "reproduction": "n = floor(t / step); value = 2^n; digit roll via translateY + opacity.",
+   "measurements": {
+    "size_px": "number ~70 px bold (est.)"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-ROUND-STEPPER",
+   "name": "Iteration stepper with skip-counted labels",
+   "time_range": "104.5-112.1",
+   "description": "An iterative algorithm is compressed into a few discrete steps (ROUND 1, 2, 5, 10, 15, 20, 25) at ~0.45 s each; the label swaps with a small scale-up pop and the hero bar extends while the camera follows.",
+   "sequence": [
+    "107.15 ROUND 2 2.5%",
+    "107.60 ROUND 5 11.6%",
+    "108.05 ROUND 10 38%",
+    "108.50 ROUND 15 69%"
+   ],
+   "duration_s": 0.45,
+   "easing": "stepped",
+   "visual_requirements": "none",
+   "reproduction": "Array of {round, pct}; index = floor(t / 0.45); label key change triggers 3-frame scale 0.8 to 1.",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "DIA-SPLIT-RACE",
+   "name": "Split-screen race with paired counters",
+   "time_range": "114.4-117.3",
+   "description": "Frame split vertically: classical method left (TRIES counting 0 to 500, expo-out) vs quantum right (ROUND 25 fixed). Each pane has a small label over a bold number. Left pane slides away when the point lands.",
+   "sequence": [
+    "115.6 TRIES starts",
+    "116.5 hits 500 on 'tries'",
+    "117.15 left pane exits left"
+   ],
+   "duration_s": 3.0,
+   "easing": "counter expo-out",
+   "visual_requirements": "two scenes",
+   "reproduction": "Two AbsoluteFills clipped to halves; counter = 500 * (1 - 2^(-10 t)).",
+   "measurements": {
+    "counter": "51 @+0.10, 240 @+0.20, 398 @+0.40, 474 @+0.60, 500 @+0.90"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "TXT-LOG-COUNTDOWN",
+   "name": "Log-scale countdown with significant-figure formatting",
+   "time_range": "132.0-134.0",
+   "description": "A temperature readout falls from 288 K to 0.015 K, five orders of magnitude, in about 2 s. It moves through log space, speeding up, and is formatted to 2 significant figures, so the decimals grow naturally. A vertical scale line, a '180 x' tag and a '2.7 K DEEP SPACE' reference tick sit beside it.",
+   "sequence": [
+    "288 @132.00",
+    "131 @132.45",
+    "30 @132.85",
+    "3.4 @133.25",
+    "0.20 @133.65",
+    "0.024 @133.90",
+    "0.015 final"
+   ],
+   "duration_s": 2.0,
+   "easing": "ease-in on log10(T)",
+   "visual_requirements": "none",
+   "reproduction": "logT = interpolate(t, [0, 2], [log10(288), log10(0.015)], {easing: Easing.in(Easing.quad)}); display Number(10**logT).toPrecision(2) + ' K'.",
+   "measurements": {
+    "size_px": "~40 px bold, right-aligned at x ~0.95 W (est.)"
+   },
+   "basis": "measured"
+  },
+  {
+   "id": "UI-PAPER-HIGHLIGHT",
+   "name": "Source paper slides up and gets a highlighter swipe",
+   "time_range": "121.7-122.3",
+   "description": "A redrawn page of the original paper slides up from the bottom, full width, and a magenta highlighter swipes the author's name; a footnote says it is redrawn.",
+   "sequence": [
+    "f7302 page enters",
+    "f7320 settled",
+    "f7328-f7338 highlight wipe"
+   ],
+   "duration_s": 0.6,
+   "easing": "ease-out slide, linear wipe",
+   "visual_requirements": "redrawn paper page",
+   "reproduction": "translateY spring; highlight = absolutely positioned rect with scaleX from 0 to 1, transform-origin left, mix-blend multiply.",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "UI-FOLLOW-ENDCARD",
+   "name": "Profile pill with Follow to Following state change",
+   "time_range": "144.4-146.07",
+   "description": "End card: the last scene shrinks into a vignette, a profile pill (avatar, handle, white Follow button) blurs in, and the button flips to grey 'Following' about 0.2 s later while the caption says 'Follow'.",
+   "sequence": [
+    "f8672 pill blur-in",
+    "f8684-f8688 Follow to Following"
+   ],
+   "duration_s": 0.3,
+   "easing": "cross-fade",
+   "visual_requirements": "avatar, handle text",
+   "reproduction": "Pill component with state prop switched at frame offset; background and label cross-fade over 4 frames.",
+   "measurements": {},
+   "basis": "measured"
+  },
+  {
+   "id": "CAM-CRANE-TILT",
+   "name": "Vertical camera moves (crane/tilt) through one persistent 3D set",
+   "time_range": "whole reel",
+   "description": "Most of the reel is one set (the tile slab) filmed from new angles: high overhead, low under the slab, cranes up and down, dives onto a tile. Moves are continuous, 0.5-1.2 s, ease-in-out, so cuts are almost unnecessary (only 2 true cuts confirmed). Distinct from CAM-TRUCK-PAN (lateral) and CAM-ORBIT-REVEAL (fast orbit).",
+   "sequence": [
+    "e.g. 42.4-42.9 crane down",
+    "93.3-94.2 crane up",
+    "117.6-119.1 rise to top-down"
+   ],
+   "duration_s": 0.9,
+   "easing": "ease-in-out",
+   "visual_requirements": "3D scene",
+   "reproduction": "Keyframed camera position/lookAt per beat, interpolated with Easing.inOut(Easing.cubic).",
+   "measurements": {},
+   "basis": "measured"
+  }
+ ]
+}

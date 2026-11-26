@@ -1,0 +1,88 @@
+{
+  "code": "0m2znq8l",
+  "title": "3-Way Channel Comparison Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three logo + label rows that turn into horizontal progress bars of different lengths",
+    "purpose": "rank or compare three channels/brands by a single metric",
+    "audience": "creator and marketing viewers",
+    "genre": ["data-viz-infographic", "social-creator"],
+    "use_case": ["comparison", "chart-story", "stat-highlight"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; three stacked outlined pill rows centred, square logo tile at each row's left; large grey starburst shapes cropped at the corners",
+    "palette_note": "charcoal ground, grey starburst decoration, per-row bar colours (teal-blue, violet, green), white labels",
+    "lighting": "soft centre vignette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "bar lengths > labels > logos"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans (est.)",
+    "weights_scale": "labels regular ~2.5% W",
+    "placement": "left-aligned inside each row after the logo",
+    "line_breaks": "one label per row",
+    "kinetic": ["typewriter", "letter-stagger"],
+    "readability": "medium; once bars fill, they cover the start of the labels"
+  },
+  "motion": {
+    "summary": "Row outlines drop in and the logos arrive with a small light streak, then each label types on. Coloured bars then grow left to right inside each row to different lengths, overlapping the labels, and hold.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "light-sweep"],
+    "easing": "ease-out on bar growth, no overshoot (est.)",
+    "timing": "rows + logos 0.3–1.4 s; labels type 1.2–2.6 s; hold 2.87–4.57 s (measured); bars grow 4.5–6.4 s, staggered by row; hold 6.03–10.0 s (measured)",
+    "principles": "stagger: rows build top to bottom; no overshoot or follow-through",
+    "relationships": "bars share a common origin at the logo edge, so lengths compare directly"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quick build, long pause, single bar beat, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "logo", "ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 1.9, "role": "setup", "what": "three contenders named"},
+      {"t": 5.3, "role": "comparison", "what": "bars reveal relative size"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded-rect shape rows, bar as a scaled rectangle with anchor at left, typewriter text preset",
+    "remotion_approach": "flex rows; bar width interpolate(frame, [start, start+30], [0, value%]) with Easing.out; labels on a layer above the bar (fixes the overlap)",
+    "assets_needed": "three logos",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Label rows that fill into a ranked bar chart",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.3, "t_end": 6.4,
+      "what": "List rows first present the contenders by name; later each row fills from the left with a coloured bar whose length encodes the value.",
+      "why_it_works": "Introducing items as a list first means the chart needs no legend; the reveal is a second beat that rewards the wait.",
+      "sequence": ["outlined rows drop in", "logos + labels type on", "pause", "bars grow from the logo edge, staggered", "hold on final lengths"],
+      "timing_easing": "bars ~0.6 s each, ~0.3 s stagger, ease-out (est.)",
+      "requirements": "3–5 items with one comparable value",
+      "suitable_for": "rankings, A/B/C comparisons, poll results",
+      "unsuitable_for": "values that need exact numbers (add a counter)",
+      "variations": "counters at bar ends; winner row glows; bars race simultaneously",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "workable structure, but bars paint over the labels, the corner starbursts are noisy and the holds are long",
+  "notable": false
+}

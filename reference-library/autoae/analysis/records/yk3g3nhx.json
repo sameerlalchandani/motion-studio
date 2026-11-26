@@ -1,0 +1,90 @@
+{
+  "code": "yk3g3nhx",
+  "title": "Finance Numeric Value Animation Percentage Drop Graph",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a huge dollar figure counts up beside a spinning coin badge and a glossy figure, then a red card where a falling line's percentage label counts down as captions swap",
+    "purpose": "price/benefit hook: cost figure then a percentage reduction",
+    "audience": "creators, small businesses",
+    "genre": ["business-finance", "data-viz-infographic", "social-creator"],
+    "use_case": ["stat-highlight", "chart-story", "hook-opener"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; scene 1 big number left-of-centre with coin and figure right, a grey gradient plane fills the lower half; scene 2 card centred with caption above",
+    "palette_note": "navy-to-black ground with royal-blue top glow; white number; chrome coin with blue ring; card in crimson fading to black; white line; tiny red arrow",
+    "lighting": "blue top glow, specular coin and figure highlights",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "big number > coin/figure > caption; then line + % > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) medium (est.)",
+    "weights_scale": "number ~25% W; caption ~3% W; % label ~1% W",
+    "placement": "number left, caption top-centre",
+    "line_breaks": "caption one phrase at a time",
+    "kinetic": ["counter-roll", "swap-replace"],
+    "readability": "number high; % label tiny"
+  },
+  "motion": {
+    "summary": "A giant price counts up as a coin badge spins in from the side and a glossy figure rises behind. After a cut to a red card, a line steps downward while its tip carries a percentage that counts down, and captions swap word-group by word-group.",
+    "techniques": ["card-flip", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "ease-out on rise and number settle; linear line draw (est.)",
+    "timing": "number count 0.4–1.6 s; coin spin 0.5–1.5 s; figure rise 0.6–1.1 s (flow peak ~1.0 s); cut 1.8 s (measured); line + % 1.9–3.4 s (95% → 43%); caption swaps ~2.6, 2.9, 3.4, 3.7 s (estimated from sheet)",
+    "principles": "overlap: coin, number and figure all arrive within one second; emphasis via number scale",
+    "relationships": "% label rides the line tip"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.8, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "two fast beats, VO-paced captions"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2.5D with a perspective floor plane in scene 1",
+    "parallax": "slight",
+    "lighting_materials": "chrome coin, glossy figure"
+  },
+  "graphics": ["counter-number", "coin-badge", "illustration-character", "line-chart"],
+  "audio": {"present": false, "notes": "caption cadence implies VO"},
+  "story": {
+    "structure": ["hook", "proof"],
+    "beats": [
+      {"t": 1.3, "role": "hook", "what": "price figure"},
+      {"t": 3.4, "role": "proof", "what": "percentage drop lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) slider-driven number, 3D coin Y-rotation, trim-path line with a null-tracked label, text swaps",
+    "remotion_approach": "interpolate number with formatting; coin rotateY; SVG polyline dashoffset with label at the tip; Sequence captions",
+    "assets_needed": "coin icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Oversized counter bleeding off frame edge",
+      "technique_tags": ["counter-roll", "scale-burst"],
+      "t_start": 0.4, "t_end": 1.6,
+      "what": "A price is set so large it bleeds past the frame edge and counts up while an object spins in beside it.",
+      "why_it_works": "Sheer scale says 'this number matters' even before it is readable; the crop adds tension.",
+      "sequence": ["first digit appears at frame edge", "digits roll up", "object spins in alongside", "number settles"],
+      "timing_easing": "~1.2 s, ease-out (est.)",
+      "requirements": "one number, a display face",
+      "suitable_for": "price reveals, big stats",
+      "unsuitable_for": "several numbers at once",
+      "variations": "camera pulls back to reveal the full number at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "bold number and colour contrast, but cluttered first scene and tiny chart labels",
+  "notable": false
+}

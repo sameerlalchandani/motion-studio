@@ -1,0 +1,81 @@
+{
+  "code": "g52n0mg9",
+  "title": "Dual Image Crossover with 3D Push",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.51 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two overlapping tilted media cards that take turns pushing forward to full frame",
+    "purpose": "showcase two clips/images as a pair, giving each a moment as hero",
+    "audience": "social and creator-video viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "comparison"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two cards stacked on a diagonal (back card upper-right, front card lower-left), each ~45% W; hero moment fills ~80% W",
+    "palette_note": "charcoal ground with soft vignette; cards carry the colour (placeholder blue/white stripes); soft drop shadows",
+    "lighting": "soft drop shadow beneath each card",
+    "depth": "layered-2.5d",
+    "texture": "motion blur on entries",
+    "hierarchy": "front card > back card"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Two cards fly in from opposite edges and settle as an overlapping diagonal pair. The back card then pushes forward in Z to fill the frame, recedes, and the pair reshuffles so the other card leads.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur", "other:z-push-card-shuffle"],
+    "easing": "entries ease-out with blur; push-in ease-in-out with a soft settle (est.)",
+    "timing": "entries 0.4–1.0 s; hold 1.0–2.0 s (measured holds); push-in 2.0–2.5 s; recede and reshuffle 3.2–4.4 s; final rearrange 5.1–5.5 s (est. from strip peaks)",
+    "principles": "follow-through: cards keep a slight tilt drift after landing; overlap between the two cards' moves",
+    "relationships": "while one card advances the other stays put behind it, so depth order is always clear"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.0, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "card pushes toward camera; detector reads this as a cut"}],
+    "rhythm": "four bursts: arrive, push, swap, re-settle; short holds between"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2.5D cards with slight X/Y rotation",
+    "parallax": "card depth only",
+    "lighting_materials": "drop shadows"
+  },
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "comparison"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "pair flies in"},
+      {"t": 2.5, "role": "emphasis", "what": "back card pushed forward to hero size"},
+      {"t": 4.4, "role": "comparison", "what": "other card takes the front slot"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) two 3D layers with Z-position and rotation keyframes, drop shadow, motion blur on",
+    "remotion_approach": "perspective container; each card a div with translateZ/scale + small rotateX/Y via interpolate; zIndex swap mid-move",
+    "assets_needed": "two images or clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Stacked card pair: one pushes forward to hero, then the order swaps",
+      "technique_tags": ["other:z-push-card-shuffle", "ease-out-entrance"],
+      "t_start": 2.0, "t_end": 4.4,
+      "what": "An overlapping pair of media cards takes turns: one grows toward the viewer to near full frame, falls back, and the other slides over to the front.",
+      "why_it_works": "Each item gets a solo moment without leaving the pair context; the z-swap reads as shuffling a deck.",
+      "sequence": ["pair at rest on a diagonal", "back card scales up past the front card", "holds at hero size briefly", "recedes", "front/back order swaps"],
+      "timing_easing": "push ~0.5 s, swap ~1 s, ease-in-out (est.)",
+      "requirements": "two media items, drop shadows",
+      "suitable_for": "two-clip showcases, A/B, product pair",
+      "unsuitable_for": "more than three items",
+      "variations": "three-card deck cycle; portrait stack",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "readable depth ordering and decent shadows; generic moves and stiff easing",
+  "notable": false
+}

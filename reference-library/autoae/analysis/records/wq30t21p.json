@@ -1,0 +1,88 @@
+{
+  "code": "wq30t21p",
+  "title": "Animated Character Slide-Up with Glowing Text",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a presenter cut-out rises into frame, then two glowing lines of text rise behind them",
+    "purpose": "host intro or reaction card with a statement",
+    "audience": "YouTube viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "title-card", "team-intro"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter cut-out bottom-centre from chest up; two-line headline spans ~90% W behind the presenter's head",
+    "palette_note": "dark navy-violet ground with faint grid; white type with strong white bloom",
+    "lighting": "white glow on type",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "presenter = headline, interlocked"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed black grotesk, all caps (est.)",
+    "weights_scale": "~9% W per line; line 1 tracked wider on entry, tightens",
+    "placement": "centred behind the presenter",
+    "line_breaks": "2 lines, short phrase each",
+    "kinetic": ["slide-in", "line-mask-rise"],
+    "readability": "medium; the presenter hides part of each line"
+  },
+  "motion": {
+    "summary": "The presenter slides up from the bottom with a bounce. Line 1 rises behind them with letters spread wide and tightening; line 2 rises a beat later from lower down, both glowing.",
+    "techniques": ["ease-out-entrance", "spring-overshoot", "stagger-cascade"],
+    "easing": "presenter rise with slight overshoot; text rise ease-out (est.)",
+    "timing": "presenter rise 0.2–0.8 s; line 1 ~0.9–1.1 s; line 2 ~1.2–1.6 s; hold 2.14–2.67 s (measured) then static to 4.0 s",
+    "principles": "overshoot on the presenter; overlap: line 2 starts before line 1 settles",
+    "relationships": "text sits between the background and the presenter, so it reads as behind them"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "rise, two text beats, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "presenter lands"},
+      {"t": 1.6, "role": "reveal", "what": "statement complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) presenter PNG above text layers; position keys with overshoot; text tracking + position animators; glow",
+    "remotion_approach": "z-ordered layers: bg, text, cut-out; spring translateY; letterSpacing interpolate on line 1; text-shadow bloom",
+    "assets_needed": "presenter cut-out",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Headline sandwiched behind the host cut-out",
+      "technique_tags": ["other:text-behind-subject", "stagger-cascade"],
+      "t_start": 0.2, "t_end": 1.6,
+      "what": "A host cut-out enters first, then large text rises in the layer behind them so the head overlaps the words.",
+      "why_it_works": "Putting the subject in front of the type creates instant depth and ties the statement to the person.",
+      "sequence": ["host rises from bottom with bounce", "line 1 rises behind host, tracking tightens", "line 2 rises a beat later"],
+      "timing_easing": "~1.4 s total; text lines ~0.3 s each, ease-out (est.)",
+      "requirements": "clean cut-out of a person or product",
+      "suitable_for": "creator intros, magazine-cover style titles",
+      "unsuitable_for": "long copy that must be fully legible",
+      "variations": "text slides sideways behind the subject; subject scales up through the text",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the depth sandwich is effective, but heavy bloom and placeholder face cheapen it",
+  "notable": false
+}

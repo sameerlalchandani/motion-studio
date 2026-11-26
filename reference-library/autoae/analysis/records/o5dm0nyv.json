@@ -1,0 +1,89 @@
+{
+  "code": "o5dm0nyv",
+  "title": "3D Camera Reveal with 5 Images",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five image cards arranged in a plus/cross layout; a 3D camera hops from card to card, then pulls back to show all five",
+    "purpose": "multi-image showcase that ends on an overview",
+    "audience": "portfolio, event and product-gallery viewers",
+    "genre": ["slideshow-photo-montage", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase", "intro"],
+    "tone": ["dramatic-cinematic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "cross of five landscape cards: centre largest, one each above, below, left and right; camera framing alternates between single cards and pairs",
+    "palette_note": "deep charcoal with a centre vignette; all colour comes from the images",
+    "lighting": "soft vignette; subtle card shadows",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "focused card > neighbours > overview"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The camera starts tight on the centre card, eases back to show neighbours, then travels between arms of the cross with depth-of-field blur on the cards it passes. A final slow pull-out reveals the whole cross and holds.",
+    "techniques": ["parallax-layers", "trail-motion-blur"],
+    "easing": "ease-in-out on every camera hop, giving a breathing wave in the flow curve (est.)",
+    "timing": "initial blur-in 0–1.3 s; hops roughly every 1.2–1.5 s from 2.7 s to 7.5 s (flow peaks ~3.3, 4.6, 5.6, 6.5 s on strip); final pull-out 7.5–8.4 s; hold 8.37–10.1 s (measured hold)",
+    "principles": "anticipation: each hop starts slow; follow-through: soft settle before the next",
+    "relationships": "cards stay fixed in world space; only the camera moves, so parallax between card depths sells the 3D"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even wave of hops, then a long overview hold; detector's 11 'shots' are camera hops, not cuts"
+  },
+  "camera_3d": {
+    "moves": ["dolly-3d", "pan", "pull-out", "rack-focus"],
+    "perspective": "3D camera with perspective; cards at slightly different z",
+    "parallax": "between centre card and arm cards",
+    "lighting_materials": "flat cards, no lighting"
+  },
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "centre card in focus"},
+      {"t": 4.6, "role": "explanation", "what": "camera tours the arms"},
+      {"t": 8.9, "role": "payoff", "what": "full cross overview"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers on a cross, AE camera with position/point-of-interest keyframes, depth of field",
+    "remotion_approach": "R3F planes with image textures at cross positions; camera position keyframes with easeInOut; DoF via postprocessing; or CSS 3D with perspective container",
+    "assets_needed": "five images",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera tours a cross layout card by card, then pulls out to the overview",
+      "technique_tags": ["dolly-3d", "pull-out", "rack-focus"],
+      "t_start": 1.3, "t_end": 8.4,
+      "what": "Images sit fixed in a plus-shaped arrangement in 3D; the camera visits each arm in turn with eased moves and depth blur, and ends by retreating to show the whole shape.",
+      "why_it_works": "Seeing pieces first and the whole last turns a gallery into a small reveal, and the fixed world gives a sense of place.",
+      "sequence": ["tight on centre", "ease back to show neighbours", "hop to an arm, settle", "repeat for other arms", "slow pull-out to overview, hold"],
+      "timing_easing": "hops ~1.2–1.5 s each, ease-in-out; final pull-out ~1 s (est.)",
+      "requirements": "4–9 images, 3D or faux-3D camera",
+      "suitable_for": "portfolios, event recaps, product families",
+      "unsuitable_for": "single-image stories; text-led pieces",
+      "variations": "grid of 3×3; spiral path; overview first then dive in",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smooth, well-eased camera with a clear end reveal; no styling beyond the images",
+  "notable": false
+}

@@ -1,0 +1,104 @@
+{
+  "code": "hant70s5",
+  "title": "YouTube Clip Comparison Animation – Explain Hook Difference with Text Pointer",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two video-player mockups side by side, a drawn arrow points to the start of one timeline with a one-word label",
+    "purpose": "explain a difference between two clips (e.g. where the hook sits) while both play",
+    "audience": "creators and editing students",
+    "genre": ["educational-explainer", "social-creator", "ui-ux-walkthrough"],
+    "use_case": ["comparison", "feature-showcase"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one centred player, then two equal players in a row at mid-height; label and arrow sit under the right player",
+    "palette_note": "black ground with a thin light grid fading out at the edges and a deep red glow in the lower half; slate-navy players with red progress bars; white hand-drawn arrow and grey caps label",
+    "lighting": "red underglow, players have soft drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "perspective-less square grid",
+    "hierarchy": "right player > arrow + label > left player"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans caps (est.)",
+    "weights_scale": "single label ~2.5% W",
+    "placement": "below-right of the right player, at the arrow's tail",
+    "line_breaks": "single word",
+    "kinetic": ["static"],
+    "readability": "high, small but held 11 s"
+  },
+  "motion": {
+    "summary": "A player window lands, shrinks and slides left as a second one joins it, then a looping hand-drawn arrow strokes on from the second timeline's start to a label. After that the layout holds while footage plays and the players drift slightly.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "follow-through-overlap"],
+    "easing": "ease-out position/scale on the players; stroke draw ease-in-out (est.)",
+    "timing": "player 1 in 0.4–0.9 s; resize 1.6–2.0 s; player 2 joins 2.0–2.9 s (flow bursts 0.2–2.9 s on strip); arrow + label 3.0–4.0 s; low-level drift/footage motion to 15 s (estimated)",
+    "principles": "overlap: player 1 is still settling when player 2 enters",
+    "relationships": "arrow anchors to the timeline start, linking the label to a specific moment in the clip"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "busy first 3 s of layout, then a long read-and-watch hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D with shadow depth",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "browser-window", "arrows-callouts", "hand-drawn-doodle", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "explanation"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "first player lands"},
+      {"t": 2.9, "role": "comparison", "what": "second player sits beside it"},
+      {"t": 3.9, "role": "explanation", "what": "arrow labels the hook point"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) player UI precomps with footage inside, Trim Paths on a hand-drawn arrow shape",
+    "remotion_approach": "two player components with OffthreadVideo; SVG path with strokeDashoffset driven by interpolate; grid as CSS background with radial mask",
+    "assets_needed": "two clips, player chrome",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Hand-drawn arrow anchored to a timeline moment",
+      "technique_tags": ["path-draw-stroke", "arrows-callouts"],
+      "t_start": 3.0, "t_end": 4.0,
+      "what": "A loose, looping white arrow draws from a specific point on a player's progress bar down and around to a short caps label.",
+      "why_it_works": "The arrow's origin pins the explanation to an exact time in the clip; the hand-drawn loop feels like a teacher's annotation over cold UI.",
+      "sequence": ["players are settled", "stroke grows from the timeline point downward", "curves into a loop", "label fades in at the tail"],
+      "timing_easing": "~0.8 s stroke, ease-in-out; label ~0.2 s (est.)",
+      "requirements": "a UI element with a meaningful point, one short label",
+      "suitable_for": "tutorials, before/after edits, pointing at UI details",
+      "unsuitable_for": "many simultaneous callouts",
+      "variations": "arrow redraws to a new point per beat; circle scribble around the point",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Single subject shrinks to make room for its comparison",
+      "technique_tags": ["ease-out-entrance", "follow-through-overlap"],
+      "t_start": 0.4, "t_end": 2.9,
+      "what": "The first player arrives large and centred, then scales down and slides to the left half as an equal second player enters on the right.",
+      "why_it_works": "The viewer meets one thing first, then sees it become 'one of two', which frames the comparison.",
+      "sequence": ["player A lands centre", "A scales down ~25% and moves left", "player B enters right at the same scale", "both settle level"],
+      "timing_easing": "~0.5 s per move, ease-out (est.)",
+      "requirements": "two comparable framed items",
+      "suitable_for": "A/B, before/after, version comparisons",
+      "unsuitable_for": "more than three items",
+      "variations": "vertical stack for portrait; B pushes A out instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful annotation idea and moody grid, but murky low-contrast players and an 11 s static tail",
+  "notable": false
+}

@@ -1,0 +1,76 @@
+{
+  "code": "nwb6m5m8",
+  "title": "Magnifying Text Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a magnifying glass sweeps across a headline, enlarging the letters under its lens",
+    "purpose": "'look closer' / investigation emphasis on a word",
+    "audience": "explainer and story-time creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred one-line headline; lens with handle crosses it at text height",
+    "palette_note": "near-black ground with a soft centre lift and dust specks; white type with soft glow; grey lens ring",
+    "lighting": "soft centre vignette; glow on type",
+    "depth": "flat-2d",
+    "texture": "drifting dust particles",
+    "hierarchy": "headline > lens"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded caps (est.)",
+    "weights_scale": "single black weight, ~5% H; ~2x under the lens",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["static", "other:lens-magnify"],
+    "readability": "high; the line stays readable throughout"
+  },
+  "motion": {
+    "summary": "A lens enters and slides right across the line, then reverses left, magnifying whichever letters it covers. It drops out of frame at the bottom and the text holds.",
+    "techniques": ["other:lens-magnify", "ease-out-entrance"],
+    "easing": "ease-in-out on each pass with soft turnarounds (est.)",
+    "timing": "pass right 0.3–1.0 s; pass left 1.2–2.4 s; exit down ~2.5–2.7 s; still from ~2.9 s. Strip shows alternating diff/flow, consistent with animation on twos (estimated)",
+    "principles": "none strong; smooth back-and-forth sweep",
+    "relationships": "the magnified zone tracks the lens centre exactly"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "two sweeps then hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["emphasis"],
+    "beats": [{"t": 1.0, "role": "emphasis", "what": "lens enlarges the end of the line"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) CC Lens or Bulge effect whose centre is linked to the lens layer position",
+    "remotion_approach": "render the text twice: base layer, plus a scaled-up copy clipped to a circle at the lens position (clip-path circle + transform-origin at lens centre)",
+    "assets_needed": "magnifier icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Lens sweep that magnifies letters beneath it",
+      "technique_tags": ["other:lens-magnify", "mask-reveal"],
+      "t_start": 0.3, "t_end": 2.7,
+      "what": "A magnifier slides along the line and only the letters inside the lens appear enlarged, as if seen through glass.",
+      "why_it_works": "It stages a 'scrutiny' metaphor with zero extra copy, and the readable base line never breaks.",
+      "sequence": ["text static", "lens enters and moves along the line", "reverses to the start", "exits"],
+      "timing_easing": "~0.7–1.2 s per pass, ease-in-out (est.)",
+      "requirements": "a circular clip mask linked to a prop",
+      "suitable_for": "investigations, fact-checks, 'read the fine print'",
+      "unsuitable_for": "fast cuts where there's no time to sweep",
+      "variations": "lens stops on one keyword and holds; lens reveals hidden text instead of enlarging",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "neat, cheap-to-build idea; styling and dust overlay are generic",
+  "notable": false
+}

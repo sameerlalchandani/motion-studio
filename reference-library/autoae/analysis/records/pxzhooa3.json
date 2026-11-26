@@ -1,0 +1,80 @@
+{
+  "code": "pxzhooa3",
+  "title": "Launch Video Minimalist Sphere Path Brand Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glossy sphere flies an arcing path with a thin trailing line, revealing a two-part wordmark as it passes",
+    "purpose": "minimal wordmark reveal for a launch video",
+    "audience": "SaaS/brand audiences",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "outro-cta"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; wordmark centred; sphere path sweeps from bottom-left up over the word and exits right",
+    "palette_note": "violet-to-charcoal diagonal gradient; magenta-violet glossy sphere; white first word, violet second word; pale mint trail line",
+    "lighting": "specular highlight on the sphere",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "wordmark > sphere"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "regular ~5% W, second word in accent colour",
+    "placement": "centred",
+    "line_breaks": "one line, two words",
+    "kinetic": ["blur-in", "swap-replace"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A sphere enters from the bottom-left, arcs up and right with a thin line trailing behind it like a drawn path, and the first word fades in under its apex. It then dips right past the word's end, the second word appears in its wake, and the sphere exits right as the tail retracts.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "sphere decelerates near the apex then accelerates out; trail follows with lag (est.)",
+    "timing": "sphere enters 0.1–0.8 s (first flow peak ~0.7 s); word 1 at ~0.7 s; slow apex drift 1.0–2.0 s; second sweep 2.0–3.0 s (peak ~2.7 s) with word 2 at ~2.3 s; trail gone by ~3.4 s; hold to 4.0 s (estimated)",
+    "principles": "anticipation: slow apex before the second sweep; follow-through: trail lags and retracts after the sphere",
+    "relationships": "the sphere 'writes' each word into place: the words appear right behind it"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "two sweeps with a pause between, then a quiet hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glossy sphere"},
+  "graphics": ["geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [
+      {"t": 0.8, "role": "reveal", "what": "first word under the sphere's apex"},
+      {"t": 2.4, "role": "reveal", "what": "second word in accent colour"},
+      {"t": 3.4, "role": "ending", "what": "clean wordmark hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) sphere on a motion path, Trim Paths on a stroke following the same path with start/end offsets, text opacity/blur",
+    "remotion_approach": "SVG path; sphere at getPointAtLength(progress); trail as the same path with dasharray window [p-lag, p]; words fade when progress crosses thresholds",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Comet-trail sphere writes a wordmark in two passes",
+      "technique_tags": ["path-draw-stroke", "trail-motion-blur"],
+      "t_start": 0.1, "t_end": 3.4,
+      "what": "A small glossy ball travels a long curve with a thin line trailing it; each half of the wordmark appears just after the ball passes over it.",
+      "why_it_works": "The moving object gives the eye a single thing to follow and makes the type feel caused, not just faded in.",
+      "sequence": ["ball enters from the lower-left corner", "arcs to an apex above word 1; word 1 fades in", "pause", "ball dips right past word 2; word 2 appears in accent colour", "ball exits; trail retracts"],
+      "timing_easing": "~3.3 s; slow-in at the apex, fast sweeps (est.)",
+      "requirements": "one small object, a path",
+      "suitable_for": "wordmarks, two-word taglines, minimal end cards",
+      "unsuitable_for": "dense logos or many words",
+      "variations": "trail stays as an underline; ball lands as the dot of an i",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple but intentional: causal reveal and clean trail; gradient and sphere are generic",
+  "notable": false
+}

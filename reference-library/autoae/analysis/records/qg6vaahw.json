@@ -1,0 +1,96 @@
+{
+  "code": "qg6vaahw",
+  "title": "Video Editor Intro Pt.3 · Spotlight Name Reveal",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.87 s) + motion strip; no close-up",
+  "content": {
+    "subject": "stage spotlight fixtures drop onto a white frame and swing violet beams that reveal a three-line name statement only where lit, then blurred colour-panel wipes, ending on the statement over a full gradient",
+    "purpose": "name/studio introduction with a 'spotlight on' metaphor",
+    "audience": "editors, studios, creators introducing themselves",
+    "genre": ["personal-intro-portfolio", "kinetic-typography", "logo-brand-ident"],
+    "use_case": ["intro", "title-card", "logo-reveal"],
+    "tone": ["dramatic-cinematic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; spotlight fixtures at frame edges aiming into centre; three-line stack (outline / solid / outline) centred; full-bleed navy panels during wipes",
+    "palette_note": "white ground, black spotlight fixtures, beams in indigo-violet gradient fading to dark, deep navy panels, final lilac-to-indigo-to-charcoal gradient",
+    "lighting": "spotlight cones act as masks; soft edges on beams",
+    "depth": "layered-2.5d",
+    "texture": "heavy motion blur on panels and text",
+    "hierarchy": "name line (solid) > outline lines > fixtures"
+  },
+  "typography": {
+    "present": true,
+    "faces": "wide extended grotesk caps (Druk Wide / Monument-like), solid + outline styles (est.)",
+    "weights_scale": "~5% W per line; solid middle line, outlined top and bottom",
+    "placement": "centred stack",
+    "line_breaks": "3 lines: small word / name / descriptor",
+    "kinetic": ["outline-to-fill", "slide-in", "kinetic-stack"],
+    "readability": "medium during beams, high at the end"
+  },
+  "motion": {
+    "summary": "Black spotlight fixtures drop from above and bounce, then flip on: violet beams sweep across white, revealing the text only inside the light. Fixtures fly in from different edges for several sweeps, then navy panels whip across with heavy blur, each carrying one word, before the full statement holds on a gradient.",
+    "techniques": ["physics-drop", "light-sweep", "mask-reveal", "trail-motion-blur"],
+    "easing": "fixtures drop with bounce; beam sweeps ease-in-out; panel whips hard ease-in-out with blur (est.); flow spikes roughly every 0.7–1 s (measured strip)",
+    "timing": "fixtures drop 0.5–2.2 s; cut 3.03 s (measured); beam sweeps 2.8–5.8 s; panel whips 6.3–8.7 s; final card 9.2–10.9 s (hold 9.23–10.9 measured)",
+    "principles": "anticipation: fixtures arrive before light; follow-through: bounce on landing",
+    "relationships": "text exists everywhere but is only visible inside the beam mask"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 3.033, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 6.4, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "navy panel whips across with blur"},
+      {"t": 7.9, "type": "push-slide", "duration": 0.3, "basis": "estimated"}
+    ],
+    "rhythm": "quick, beat-like sweeps and whips, calm final hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "spotlight cone masks"},
+  "graphics": ["geometric-shapes", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal", "emphasis", "ending"], "beats": [{"t": 2.17, "role": "setup", "what": "fixtures land"}, {"t": 4.33, "role": "reveal", "what": "beam lights the statement"}, {"t": 6.93, "role": "emphasis", "what": "word-per-panel whips"}, {"t": 9.4, "role": "ending", "what": "full statement on gradient"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) spotlight shape layers parented to fixture icons, beam used as alpha matte for text, solid panels with position keys and motion blur",
+    "remotion_approach": "fixture SVG with rotate around pivot; beam as conic/polygon clip-path; text layer clipped by same polygon; panels translateX with filter blur proportional to speed",
+    "assets_needed": "spotlight fixture icon, name text",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Spotlight beam as a moving text mask",
+      "technique_tags": ["light-sweep", "mask-reveal"],
+      "t_start": 2.8, "t_end": 5.8,
+      "what": "A stage light fixture swings a coloured beam across the frame; the statement is only visible inside the beam, so sweeping light reveals different parts.",
+      "why_it_works": "'In the spotlight' is a clear metaphor for an intro, and partial reveals build curiosity before the full read.",
+      "sequence": ["fixture lands at edge", "beam switches on", "beam sweeps, text revealed inside cone", "new fixture from another edge repeats"],
+      "timing_easing": "~0.8–1 s per sweep, ease-in-out (est.)",
+      "requirements": "fixture icon, short statement",
+      "suitable_for": "name intros, award/announcement reveals, event titles",
+      "unsuitable_for": "long text",
+      "variations": "two beams cross and overlap colours; beam settles centred for final read",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Outline / solid / outline three-line name stack",
+      "technique_tags": ["outline-to-fill", "kinetic-stack"],
+      "t_start": 9.2, "t_end": 10.9,
+      "what": "A wide-caps stack where only the key line (the name) is solid and the lines around it are outlined.",
+      "why_it_works": "Weight contrast without size change gives a crisp hierarchy and a fashionable editorial look.",
+      "sequence": ["stack fades in", "holds on gradient"],
+      "timing_easing": "static hold (est.)",
+      "requirements": "wide display face with outline styling",
+      "suitable_for": "titles, intros, posters",
+      "unsuitable_for": "small sizes (outlines vanish)",
+      "variations": "outline lines fill on beat; solid line swaps",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "fresh spotlight-mask idea and good type contrast; busy whips and long blurry middle muddy it",
+  "notable": false
+}

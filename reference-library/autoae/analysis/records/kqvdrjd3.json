@@ -1,0 +1,104 @@
+{
+  "code": "kqvdrjd3",
+  "title": "YouTube Channel Showcase – 3 Video Highlights",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.37 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a channel badge (logo, name, join and subscribe pills) followed by three video cards rising into a row beneath it",
+    "purpose": "channel plug that surfaces three recent videos",
+    "audience": "creators, gaming and entertainment channels",
+    "genre": ["social-creator"],
+    "use_case": ["outro-cta", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "badge enters centre, then shrinks to top-centre; three portrait cards in a row below",
+    "palette_note": "black ground, saturated violet gradient cards with a lighter violet rim, red/white pills as the only contrast accents",
+    "lighting": "soft top spotlight on the ground; inner glow on cards",
+    "depth": "layered-2.5d",
+    "texture": "faint fabric/noise on the ground",
+    "hierarchy": "badge > three cards > tiny meta"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic sans (est.)",
+    "weights_scale": "channel name bold italic ~3% H, card titles ~2% H, meta tiny",
+    "placement": "inside badge and cards",
+    "line_breaks": "single lines",
+    "kinetic": ["static"],
+    "readability": "medium; card meta too small"
+  },
+  "motion": {
+    "summary": "The badge scales up from small at centre, holds, then lifts to the top as three cards rise from below in a staggered wave. Flow alternates frame to frame, suggesting the animation is stepped at half frame rate.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "spring-overshoot"],
+    "easing": "ease-out scale on badge; cards rise with slight overshoot (est.)",
+    "timing": "badge 0.5–1.2 s; cards rise 2.1–3.2 s, staggered ~0.15 s; hold 3.6–5.4 s (estimated from sheet); saw-tooth flow on strip suggests 15 fps stepping (estimated)",
+    "principles": "overlap: badge moves up while cards enter; follow-through: cards settle after a small overshoot",
+    "relationships": "badge and cards share one vertical move: badge rises as cards rise, so the group reads as one stack"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "intro badge, pause, one group move, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "ui-cards", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "cta"],
+    "beats": [
+      {"t": 1.2, "role": "setup", "what": "channel badge lands"},
+      {"t": 2.5, "role": "reveal", "what": "three video cards rise"},
+      {"t": 4.0, "role": "cta", "what": "full layout holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer cards with gradient and inner glow; position keyframes; posterize time ~15 fps",
+    "remotion_approach": "flex row of three cards; spring translateY per card with index delay; badge interpolates scale and y; optional frame stepping via Math.floor(frame/2)*2",
+    "assets_needed": "logo, three thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Header lifts to make room as a card row rises beneath it",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 2.1, "t_end": 3.2,
+      "what": "A centred header shrinks and moves up while a row of cards rises from below the frame into the space it vacated.",
+      "why_it_works": "The two moves share a direction, so the layout reflows instead of cutting; the header stays as context for the cards.",
+      "sequence": ["header holds centred", "header scales down and moves up", "cards rise from below, left to right stagger", "all settle"],
+      "timing_easing": "~1 s total, ~0.15 s stagger, ease-out with a small overshoot (est.)",
+      "requirements": "a header element and 2–4 cards",
+      "suitable_for": "channel plugs, product lines, menu reveals",
+      "unsuitable_for": "single-item reveals",
+      "variations": "header slides left as cards come from the right; cards fan instead of row",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Stepped half-rate animation for a punchy, game-UI feel",
+      "technique_tags": ["other:frame-stepping"],
+      "t_start": 0.5, "t_end": 3.2,
+      "what": "Motion appears to update every other frame (saw-tooth flow on the strip), giving moves a slightly choppy, energetic cadence.",
+      "why_it_works": "Stepped motion reads as stylised and punchy; it suits gaming and creator UI.",
+      "sequence": ["animate normally", "hold each pose 2 frames"],
+      "timing_easing": "2-frame holds at 30 fps (estimated from strip)",
+      "requirements": "none",
+      "suitable_for": "gaming, playful, retro UIs",
+      "unsuitable_for": "premium or calm pieces",
+      "variations": "3-frame steps for a stop-motion feel",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "coherent violet palette and a tidy reflow; glow-heavy cards and tiny meta feel stock",
+  "notable": false
+}

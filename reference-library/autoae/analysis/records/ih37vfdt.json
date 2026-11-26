@@ -1,0 +1,76 @@
+{
+  "code": "ih37vfdt",
+  "title": "Torn Paper Text Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a torn notebook page on concrete with a stacked message that writes itself on, word by word, while the page boils like stop-motion",
+    "purpose": "handmade note / quote card for vertical video",
+    "audience": "social creators, personal storytellers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "testimonial-quote"],
+    "tone": ["warm-friendly", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; torn page centred in the upper half; text block fills the page with a stepped stack",
+    "palette_note": "cool grey speckled concrete ground; white ruled paper with a red margin line; black type, words fade in from mid-grey",
+    "lighting": "soft drop shadow under the page",
+    "depth": "layered-2.5d",
+    "texture": "concrete speckle, ruled-paper lines, torn edge",
+    "hierarchy": "first line (largest) > second line > smaller stacked words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "grotesk in black, bold and regular weights (est.)",
+    "weights_scale": "line 1 black ~18% W, line 2 bold ~10% W, remaining words regular ~8% W",
+    "placement": "left-aligned with stepped indents on the page",
+    "line_breaks": "6 lines, one or two words each, alternating indents",
+    "kinetic": ["word-by-word", "typewriter"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The page sits on concrete and jitters a pixel or two every other frame, like stop-motion. Words appear one at a time in grey and darken to black, building a stepped stack down the page.",
+    "techniques": ["stagger-cascade", "other:stop-motion-boil"],
+    "easing": "each word fades grey→black ~0.15 s; page jitter is stepped, not eased (est.)",
+    "timing": "line 1 ~0.1–0.5 s; then roughly one word every ~0.25 s until ~1.7 s; boil continues to 4.0 s. Strip shows a near-constant alternating diff/flow spike every 2 frames through the whole clip (measured), i.e. a held-on-twos jitter",
+    "principles": "none strong; the boil adds life to a static layout",
+    "relationships": "text is locked to the page, so the whole note jitters as one object"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "steady word cadence, then a living hold"},
+  "camera_3d": {"moves": ["shake"], "perspective": "flat collage", "parallax": "none", "lighting_materials": "paper"},
+  "graphics": ["hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "first line on the page"}, {"t": 1.7, "role": "payoff", "what": "full note written"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) wiggle on position/rotation with posterize time at 15 fps on the page precomp; text opacity/fill animator by word",
+    "remotion_approach": "const f = Math.floor(frame/2); seeded random 1–2 px translate + 0.3° rotate per f; word spans with colour interpolate grey→black by index",
+    "assets_needed": "torn paper texture, concrete texture",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Stop-motion boil on a paper card",
+      "technique_tags": ["other:stop-motion-boil", "stagger-cascade"],
+      "t_start": 0.0, "t_end": 4.0,
+      "what": "A physical-looking paper card nudges by a pixel or two and a fraction of a degree on every second frame, so even the hold feels hand-animated.",
+      "why_it_works": "On-twos jitter instantly reads as handmade and keeps a static frame from looking frozen.",
+      "sequence": ["card placed on texture", "position/rotation re-randomised every 2 frames", "content writes on while boiling"],
+      "timing_easing": "stepped at 15 fps, ~1–2 px, <0.5° (measured cadence, amplitude est.)",
+      "requirements": "texture-heavy flat card",
+      "suitable_for": "quotes, notes, scrapbook and craft aesthetics",
+      "unsuitable_for": "slick tech UIs",
+      "variations": "boil only the text; boil a hand-drawn underline",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tactile and well-typeset, the boil gives it life; layout is a template-standard stacked quote",
+  "notable": false
+}

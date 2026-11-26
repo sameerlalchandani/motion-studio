@@ -1,0 +1,98 @@
+{
+  "code": "46ami9hv",
+  "title": "2 Text Spotlight Reveal Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip + 1 strip 0.27–2.27 s @10fps (21 frames)",
+  "content": {
+    "subject": "a soft-edged spotlight beam swings onto a dark wall to reveal a small line, then the view slides to a larger second line inside the same beam",
+    "purpose": "dramatic two-line statement or title in a stage-light look",
+    "audience": "storytelling, motivational and explainer viewers",
+    "genre": ["kinetic-typography", "cinematic-narrative"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; a tall wedge of light cuts diagonally through a charcoal frame; text sits in the upper third inside the lit area; second line larger and centred",
+    "palette_note": "charcoal #252525 darkness, warm light-grey (#CFCBC4) lit area, near-black italic type",
+    "lighting": "the light beam is the whole design: soft penumbra edges, no other source",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "line 2 > line 1 > beam edges"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans semibold italic (Open Sans-like) (est.)",
+    "weights_scale": "line 1 ~4% W, line 2 ~6.5% W; subscript-style index digit",
+    "placement": "upper third, line 1 left, line 2 centre-right",
+    "line_breaks": "one short line per beat",
+    "kinetic": ["word-by-word", "blur-in", "other:baseline-settle"],
+    "readability": "high once lit; line 2 holds ~5 s"
+  },
+  "motion": {
+    "summary": "From darkness, a light wedge rotates in from the top-right corner and opens over the wall, and line 1's words fade up and settle within it. The frame then slides right in a quick move, line 1 slipping off the left edge as line 2 settles word by word, and the beam drifts slowly for a long hold.",
+    "techniques": ["light-sweep", "mask-reveal", "stagger-cascade"],
+    "easing": "beam rotation ease-out; slide ease-in-out with a sharp middle (measured flow spike ~1.6 s); words settle ease-out",
+    "timing": "beam sweeps 0.27–0.87 s; line 1 words 0.47–0.97 s; slide 1.37–1.77 s; line 2 words 1.57–1.97 s; hold 2.87–8.01 s with slow drift (strip frames measured; hold from metrics)",
+    "principles": "anticipation: line 1 text is faintly visible in the dark before the beam arrives; overlap: line 2 builds during the slide",
+    "relationships": "text sits on the wall plane, so the beam reveals it like a real light; the slide moves wall and text together while the beam stays roughly fixed"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.37, "type": "push-slide", "duration": 0.4, "basis": "measured", "note": "frame slides from line 1 to line 2"}],
+    "rhythm": "two quick reveals in 2 s, then a long held statement"
+  },
+  "camera_3d": {"moves": ["pan"], "perspective": "flat 2D with light falloff", "parallax": "beam vs wall slightly decoupled (est.)", "lighting_materials": "soft spotlight wedge with blurred edges"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.87, "role": "setup", "what": "line 1 lit"},
+      {"t": 1.97, "role": "emphasis", "what": "line 2 lit, larger"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) dark solid with a feathered mask/shape wedge as a light, rotation keyframe on the wedge, text animators, null pan",
+    "remotion_approach": "wall layer with text; overlay dark div using CSS mask of a blurred conic/polygon wedge whose rotation interpolates; translateX on wall for the slide",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Swinging spotlight wedge reveals text on a dark wall",
+      "technique_tags": ["light-sweep", "mask-reveal"],
+      "t_start": 0.27, "t_end": 0.97,
+      "what": "A feathered wedge of light rotates in from a corner and opens across a charcoal frame; the copy is printed on the wall and only becomes readable inside the light.",
+      "why_it_works": "Light as the reveal mask feels theatrical and physical, and the soft penumbra adds depth with one shape.",
+      "sequence": ["dark frame, copy faintly visible", "wedge enters from top-right corner", "rotates and widens over the text", "words settle within the light"],
+      "timing_easing": "~0.6 s sweep ease-out (measured from strip)",
+      "requirements": "one feathered mask shape",
+      "suitable_for": "dramatic statements, titles, 'spotlight on' segments",
+      "unsuitable_for": "busy backgrounds; colourful brand content",
+      "variations": "two beams cross; beam colour shifts; beam follows a moving subject",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Slide-hand-off between statements inside a fixed light",
+      "technique_tags": ["push-slide", "stagger-cascade"],
+      "t_start": 1.37, "t_end": 1.97,
+      "what": "The wall slides sideways so the first line exits the beam and a larger second line enters it, building word by word as it arrives.",
+      "why_it_works": "The beam acts as a fixed stage; the slide shows the second line replacing the first without a cut, and its bigger size signals the main point.",
+      "sequence": ["line 1 holds", "wall slides right-to-left", "line 1 slips into shadow", "line 2 words settle in the light"],
+      "timing_easing": "~0.4 s ease-in-out slide (measured flow spike)",
+      "requirements": "two short lines",
+      "suitable_for": "setup/punchline, question/answer",
+      "unsuitable_for": "more than ~3 lines",
+      "variations": "vertical slide; beam narrows on the punchline",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple and effective light-as-mask idea with good penumbra; type is generic and the 5 s hold is static",
+  "notable": true
+}

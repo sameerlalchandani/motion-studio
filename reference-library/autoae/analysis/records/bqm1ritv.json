@@ -1,0 +1,90 @@
+{
+  "code": "bqm1ritv",
+  "title": "UI Card Showcase 2 Footage Blocks",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glass dashboard card with two footage blocks pulls back while a cyan energy ring swirls around it and reveals a landscape behind",
+    "purpose": "present two media items in a UI card with a flashy reveal",
+    "audience": "SaaS, media and portfolio brands",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "product-hero"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; card starts filling the frame bottom, ends as a centred landscape card ~60% W with two blocks in its lower half",
+    "palette_note": "black, then a dark forest canyon photo; translucent grey glass card; steel-blue footage blocks; cyan electric ring",
+    "lighting": "bright cyan glow on the ring, card edge highlight",
+    "depth": "layered-2.5d",
+    "texture": "glass, electric noise on the ring",
+    "hierarchy": "footage blocks > card skeleton > background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "slab-serif bold placeholder labels in blocks (est.)",
+    "weights_scale": "placeholder",
+    "placement": "inside blocks",
+    "line_breaks": "one line per block",
+    "kinetic": ["static"],
+    "readability": "n/a (skeleton lines and placeholders)"
+  },
+  "motion": {
+    "summary": "The camera starts tight on two footage blocks and pulls far back to reveal the card they sit in. As the card settles, a glowing cyan energy ring whips around it, and behind the ring a landscape replaces the black, turning the card into frosted glass over the scene.",
+    "techniques": ["light-sweep", "reveal-by-shape-wipe", "glow-pulse", "ease-out-entrance"],
+    "easing": "long ease-out pull-back (CSV: large net zoom-out) (est.)",
+    "timing": "pull-back 0.0–1.2 s (flow peak ~0.9 s); ring sweep and background reveal 1.2–2.6 s; card drifts to settle by ~3.0 s; hold 3.03–5.57 s (measured)",
+    "principles": "follow-through: card keeps drifting after the ring passes",
+    "relationships": "the ring is the wipe edge between black and the landscape"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.3, "type": "shape-wipe", "duration": 1.2, "basis": "estimated", "note": "energy ring swirls around the card and reveals the background"}
+    ],
+    "rhythm": "one big move and reveal, then a long hold"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "2D",
+    "parallax": "background static behind drifting card",
+    "lighting_materials": "glassmorphic card, electric glow"
+  },
+  "graphics": ["ui-cards", "video-footage-frames", "browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "card revealed by pull-back"},
+      {"t": 2.6, "role": "reveal", "what": "landscape behind glass card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Saber-like glow stroke on a circular path for the ring, track matte for the background reveal, card with fast blur behind",
+    "remotion_approach": "container scale interpolate down; SVG ellipse stroke with animated dash + feGaussianBlur glow + feTurbulence displacement; mask background with the ring sweep; card backdrop-filter blur",
+    "assets_needed": "background footage, card UI",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Electric ring swirls round a card and wipes in the scene",
+      "technique_tags": ["reveal-by-shape-wipe", "light-sweep", "glow-pulse"],
+      "t_start": 1.2, "t_end": 2.6,
+      "what": "A crackling cyan light ring orbits a UI card once, and the background behind the ring changes from black to a photo, leaving the card as frosted glass.",
+      "why_it_works": "The energy edge gives the reveal a source and a direction, more exciting than a fade.",
+      "sequence": ["card on black", "ring enters top-left, sweeps around", "photo appears inside the swept area", "ring fades; glass card over photo"],
+      "timing_easing": "~1.4 s ease-in-out (est.)",
+      "requirements": "glow stroke, mask, background media",
+      "suitable_for": "product heroes, tech reveals",
+      "unsuitable_for": "minimal or calm brands",
+      "variations": "ring in brand colour; ring leaves sparks on the card edge",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the pull-back plus ring reveal has energy, but the card is a skeleton placeholder and the Saber-style glow looks stock",
+  "notable": false
+}

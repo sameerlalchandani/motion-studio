@@ -1,0 +1,79 @@
+{
+  "code": "lflfxvzq",
+  "title": "3D Rotating Web Template with Dual Image",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.60 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three bordered footage cards shown in sequence with slow 3D drift and spin transitions",
+    "purpose": "present a few screenshots or clips as a mini slideshow",
+    "audience": "creators showing websites or screenshots",
+    "genre": ["slideshow-photo-montage", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "section-transition"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card 1 framed small on black; card 2 overscaled past the frame; card 3 framed small again",
+    "palette_note": "black ground; thick white card border with soft white glow; placeholders in violet/indigo",
+    "lighting": "outer glow on the card border",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "single card at a time"
+  },
+  "typography": {"present": false, "faces": "n/a (placeholder text only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A white-bordered card drifts in slow 3D rotation and scale; it then spins out with motion blur into an overscaled second card. A twirl distortion swirls the frame into a third, framed card.",
+    "techniques": ["trail-motion-blur", "other:3d-card-drift", "other:twirl-distort"],
+    "easing": "slow linear-ish drift; fast ease-in-out spin transitions (est.)",
+    "timing": "drift 0–3.5 s; spin transition ~3.5–3.9 s; drift 3.9–7.0 s; twirl transition ~7.1–7.5 s (shot cuts at 3.7 and 7.1 s measured)",
+    "principles": "none strongly; constant drift keeps holds alive",
+    "relationships": "single subject per shot"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 3.5, "type": "rotate-3d-cube", "duration": 0.4, "basis": "estimated", "note": "spin with motion blur into next card"},
+      {"t": 7.1, "type": "other:twirl-distort", "duration": 0.4, "basis": "estimated", "note": "radial swirl warp reveals card 3"}
+    ],
+    "rhythm": "long ~3.5 s holds separated by quick transitions"
+  },
+  "camera_3d": {"moves": ["orbit", "pull-out"], "perspective": "shallow 3D perspective on a flat card", "parallax": "none", "lighting_materials": "flat card, no shading"},
+  "graphics": ["photo-frames", "browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "first framed card"},
+      {"t": 3.9, "role": "explanation", "what": "second card overscaled"},
+      {"t": 7.5, "role": "ending", "what": "third card framed and settling"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer card with stroke + glow, slow rotation keyframes, CC Twirl / Twirl effect for the swirl transition",
+    "remotion_approach": "CSS 3D transform on card with slow interpolate; swirl via WebGL shader pass over two textures; blur transition with filter",
+    "assets_needed": "three screenshots or clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Swirl warp between two framed images",
+      "technique_tags": ["other:twirl-distort"],
+      "t_start": 7.1, "t_end": 7.5,
+      "what": "The whole frame twists around its centre into a swirl, and the swirl unwinds onto the next image.",
+      "why_it_works": "It is loud and fast, so it marks a section change in fast-paced creator edits.",
+      "sequence": ["outgoing frame twists from centre", "peak swirl with smeared content", "unwind reveals incoming framed card"],
+      "timing_easing": "~0.4 s, ease-in to peak, ease-out out (est.)",
+      "requirements": "shader or distortion effect",
+      "suitable_for": "playful slideshows, energetic recaps",
+      "unsuitable_for": "premium, calm or corporate pieces",
+      "variations": "smaller twirl radius around a focal point; counter-rotate the incoming card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional mockup; heavy white glow border and twirl transition look dated, long drifting holds lack intent",
+  "notable": false
+}

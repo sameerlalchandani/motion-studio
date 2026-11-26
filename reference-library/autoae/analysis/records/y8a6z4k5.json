@@ -1,0 +1,95 @@
+{
+  "code": "y8a6z4k5",
+  "title": "Social Profile Card Promo Typography and Follow Button",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–11.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "blurred kinetic text lines introduce a brand, a dark social profile card builds and gets followed, the avatar rolls into the button to form a handle pill that fills the screen",
+    "purpose": "follow-us promo: who we are, then follow CTA with the handle",
+    "audience": "creators and brands growing a social account",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["outro-cta", "intro", "social-post"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; small centred text on light grey; profile card centred ~55% W; final pill centred on black then full-bleed blue",
+    "palette_note": "light grey ground, black text with red highlight words, near-black card, indigo-violet button, teal logo on white avatar",
+    "lighting": "flat; slight shadow under card",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "intro line > profile card > follow button > handle"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "small: ~3% W; vertical word list ~4% W with active word bold and neighbours light/blurred",
+    "placement": "centred",
+    "line_breaks": "1–3 short lines",
+    "kinetic": ["blur-in", "word-by-word", "kinetic-stack", "highlight-box", "typewriter"],
+    "readability": "medium; text is small but holds long"
+  },
+  "motion": {
+    "summary": "Text blurs in and out in a vertical word wheel (active word sharp, neighbours blurred), then an intro line with coloured key words. A dark profile card grows from small, the bio types, the camera pushes in with blur as the follow button turns to 'Followed', then the avatar rolls into the button and the pill becomes the handle and floods the frame.",
+    "techniques": ["carousel-wheel", "ease-out-entrance", "cursor-click-sim", "shape-morph", "trail-motion-blur"],
+    "easing": "soft blur-ins; push-in on card is fast with heavy motion blur (flow burst 6.8–7.7 s); avatar roll eased (est.)",
+    "timing": "word lines 0.5–3.0 s; intro line 3.5–4.5 s (hold measured 3.5–4.5); card 5.0–6.0 s; push + followed 6.8–7.7 s; cut 7.77 s (measured); avatar roll 7.9–8.9 s; pill to full blue ~10.8–11.2 s",
+    "principles": "anticipation: holds before each change; follow-through on the avatar roll into the pill",
+    "relationships": "avatar and button merge into one object"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 7.767, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "to black with the Followed button"},
+      {"t": 10.8, "type": "shape-wipe", "duration": 0.4, "basis": "estimated", "note": "handle pill expands to fill frame"}
+    ],
+    "rhythm": "slow, many holds; one fast burst at the follow moment"
+  },
+  "camera_3d": {"moves": ["push-in"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup", "cta", "ending"], "beats": [{"t": 2.23, "role": "hook", "what": "word wheel"}, {"t": 3.87, "role": "setup", "what": "intro line with highlights"}, {"t": 7.5, "role": "cta", "what": "follow becomes followed"}, {"t": 9.47, "role": "ending", "what": "handle pill"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) text animators with blur by index offset, shape-layer card and buttons, position/rotation keys for avatar roll",
+    "remotion_approach": "vertical list with translateY and blur(|i-active|*k); card scale spring; button label swap; avatar translateX + rotate = distance/r; pill width/height to full frame",
+    "assets_needed": "logo/avatar, handle text",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Vertical word wheel with focus blur",
+      "technique_tags": ["kinetic-stack", "blur-in", "carousel-wheel"],
+      "t_start": 0.5, "t_end": 3.0,
+      "what": "Words sit in a vertical list; the list scrolls so one word lands in focus (bold, sharp) while the ones above and below are light and blurred.",
+      "why_it_works": "Depth-of-field on type gives a premium, camera-like feel and makes one word the clear focus.",
+      "sequence": ["first word sharp", "list scrolls up one step", "new word sharpens, old one blurs and lightens"],
+      "timing_easing": "~0.6 s per step, ease-in-out (est.)",
+      "requirements": "3–5 related words",
+      "suitable_for": "value lists, 'we do X, Y, Z' intros",
+      "unsuitable_for": "long phrases",
+      "variations": "horizontal wheel; active word takes accent colour",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Avatar rolls into the button and becomes a handle pill",
+      "technique_tags": ["shape-morph", "element-carry-over"],
+      "t_start": 7.8, "t_end": 11.2,
+      "what": "After the follow click, the round avatar rolls across into the button, docking at its left end; the label changes to the handle, then the pill grows to fill the screen.",
+      "why_it_works": "Merging avatar and CTA into a single handle badge is a clean way to land 'follow @handle'.",
+      "sequence": ["Followed pill on black", "avatar rolls in from right, rotating", "docks at pill's left", "label swaps to handle", "pill expands to full frame"],
+      "timing_easing": "roll ~1 s ease-out; expand ~0.4 s (est.)",
+      "requirements": "round avatar, pill button",
+      "suitable_for": "follow/subscribe end cards",
+      "unsuitable_for": "non-social contexts",
+      "variations": "avatar bounces in; pill splits into platform icons",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tidy social UI logic and nice focus-blur type; too much small text and slow middle",
+  "notable": false
+}

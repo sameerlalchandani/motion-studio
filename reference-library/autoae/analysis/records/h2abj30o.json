@@ -1,0 +1,95 @@
+{
+  "code": "h2abj30o",
+  "title": "Corrra Launch Video Pt.2 · Social Post Reply UI",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo mark lifts away as social post cards scroll past in a tilted row with colour washes, then the camera zooms into one card's reply field where a cursor clicks and a reply types out",
+    "purpose": "launch-video beat: shows the product in a social context and ends on a typed reply",
+    "audience": "social marketers, creators",
+    "genre": ["ui-ux-walkthrough", "saas-software-demo", "social-creator"],
+    "use_case": ["app-demo", "social-post"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; mark centred; then a row of slightly rotated post cards across the upper half; then a close framing of the card's engagement bar and reply field",
+    "palette_note": "pale blue-white ground, white cards with grey UI text, transient gradient washes (pink, green, yellow, periwinkle) sweeping over cards, teal-green mark",
+    "lighting": "soft card shadows",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "card UI > colour wash > mark"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (system-like) (est.)",
+    "weights_scale": "UI scale, ~1.5–2% W",
+    "placement": "inside the card UI",
+    "line_breaks": "UI lines",
+    "kinetic": ["typewriter"],
+    "readability": "low on the scroll, medium on the reply close-up"
+  },
+  "motion": {
+    "summary": "The mark slides down as tilted social cards stream in from the top-right, each briefly washed with a bright gradient that fades to white. The camera pushes in to the reply area of one card, a cursor clicks the field and the reply types out character by character.",
+    "techniques": ["device-mockup-scroll", "cursor-click-sim", "light-sweep", "ease-out-entrance"],
+    "easing": "smooth ease-in-out on scroll and push (est.)",
+    "timing": "mark 0.1–0.8 s (hold measured 0.1–0.8 s); card stream 0.9–3.6 s; push to reply 3.6–4.3 s; click ~4.7 s; typing 5.0–8.4 s; hold 5.23–9.0 s (measured)",
+    "principles": "follow-through: cards keep drifting while the camera pushes in",
+    "relationships": "the colour wash travels across cards in sequence, linking them"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 3.6, "type": "zoom-through", "duration": 0.7, "basis": "estimated", "note": "push into one card's reply bar"}], "rhythm": "busy scroll then a long, slow typing payoff"},
+  "camera_3d": {"moves": ["pan", "push-in"], "perspective": "flat cards rotated ~5°", "parallax": "slight between card rows", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.57, "role": "setup", "what": "mark"},
+      {"t": 1.77, "role": "explanation", "what": "stream of social posts"},
+      {"t": 7.77, "role": "payoff", "what": "typed reply mentions the product"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomped UI card layers with position keyframes; gradient solids masked to each card with opacity animation; cursor PNG on a path; Typewriter text preset",
+    "remotion_approach": "card components in a rotated flex row translated with interpolate; per-card gradient overlay opacity keyed by index; cursor component moved with spring; string.slice for typing",
+    "assets_needed": "social post card UI component, avatar, cursor",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Colour wash travels across a stream of UI cards",
+      "technique_tags": ["light-sweep", "device-mockup-scroll"],
+      "t_start": 0.9, "t_end": 3.6,
+      "what": "As neutral white UI cards scroll in, each gets a brief saturated gradient wash that fades back to white.",
+      "why_it_works": "Adds colour and rhythm to a monochrome UI without changing the UI itself.",
+      "sequence": ["card enters with full gradient wash", "wash fades over ~0.5 s", "next card arrives with a different hue"],
+      "timing_easing": "~0.5 s fade per card (est.)",
+      "requirements": "a set of white UI cards",
+      "suitable_for": "social feeds, notification streams, inbox demos",
+      "unsuitable_for": "dark-mode UIs",
+      "variations": "wash follows a scroll position; single brand hue for all",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Push into the input, click, type the payoff",
+      "technique_tags": ["cursor-click-sim", "typewriter"],
+      "t_start": 3.6, "t_end": 8.4,
+      "what": "The camera closes in on a text input, a cursor clicks it and a short message types out letter by letter.",
+      "why_it_works": "A slow typing reveal makes the viewer read every character of the product line.",
+      "sequence": ["push in to the field", "cursor moves and clicks", "placeholder clears", "message types", "cursor blinks at end"],
+      "timing_easing": "push ~0.7 s; typing ~0.15 s per char (est.)",
+      "requirements": "UI input component",
+      "suitable_for": "app demos, comment or reply CTAs, search prompts",
+      "unsuitable_for": "long sentences",
+      "variations": "send button press and the reply posts; autocomplete suggestion appears",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean UI and pleasant colour washes; typing section drags and UI text is too small to read",
+  "notable": false
+}

@@ -1,0 +1,71 @@
+{
+  "code": "w4gm9caz",
+  "title": "Growing Channel Mockup with 1 Footage",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a video-thumbnail card that shrinks to centre, surrounded by green up-arrow badges and a rising zigzag growth line, with a channel name below",
+    "purpose": "'this channel is growing' social-proof beat",
+    "audience": "YouTube growth and creator-economy channels",
+    "genre": ["social-creator", "data-viz-infographic"],
+    "use_case": ["stat-highlight", "social-post"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card centred; four arrow badges scattered at corners; growth line runs bottom-left to top-right behind the card; channel name lower-centre",
+    "palette_note": "black ground with horizontal emerald scanline gradients at the edges; glowing green badges; white zigzag line; chrome-grey italic name",
+    "lighting": "green glow on badges",
+    "depth": "layered-2.5d",
+    "texture": "scanline stripes",
+    "hierarchy": "card > channel name > growth line > badges"
+  },
+  "typography": {"present": true, "faces": "heavy italic sans with metallic gradient (est.)", "weights_scale": "card meta ~1.5% W; name ~7% W", "placement": "card meta under thumbnail; name lower-centre", "line_breaks": "one line", "kinetic": ["scale-pop", "blur-in"], "readability": "high for the name; card meta tiny"},
+  "motion": {
+    "summary": "A video card swoops up from the bottom large and shrinks into the centre. Up-arrow badges pop in around it, a zigzag line draws diagonally upward behind it, and the channel name punches in below.",
+    "techniques": ["ease-out-entrance", "scale-burst", "path-draw-stroke", "glow-pulse"],
+    "easing": "card swoop is a long ease-out; badges pop with overshoot (est.)",
+    "timing": "card enters 0.4–0.8 s, shrinks to ~2.0 s (strip peak ~0.8 s); badges ~1.9–2.0 s; line draws ~2.2–2.9 s; name 2.4–3.0 s; small badge pulse ~4.2 s; hold 2.87–5.07 s (measured)",
+    "principles": "overlap: line draw and name entry overlap; follow-through on the card shrink",
+    "relationships": "line rises behind the card, framing it as the thing that's growing"
+  },
+  "editing": {"shot_count": 2, "transitions": [{"t": 0.75, "type": "none", "duration": 0.0, "basis": "estimated", "note": "detected cut is the card filling the frame, not a real cut"}], "rhythm": "one swoop, quick supporting pops, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow"},
+  "graphics": ["social-ui", "video-footage-frames", "line-chart", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "video card arrives"},
+      {"t": 2.9, "role": "proof", "what": "growth line and name complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomp with scale/position keys, shape-layer zigzag with Trim Paths, badge PNGs with scale overshoot, gradient text",
+    "remotion_approach": "card div with interpolate scale 2.5→1; SVG polyline dashoffset draw; badges with spring; background-clip text for the metallic name",
+    "assets_needed": "one clip/thumbnail",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Growth zigzag drawn behind a content card",
+      "technique_tags": ["path-draw-stroke", "scale-burst"],
+      "t_start": 1.9, "t_end": 3.0,
+      "what": "Once a content card is centred, up-arrow badges pop around it and a jagged upward line draws diagonally behind it, followed by a name label.",
+      "why_it_works": "The rising line reads as 'growth' instantly without axes or numbers, and placing it behind the card attaches that meaning to the content.",
+      "sequence": ["card settles centred", "badges pop at the corners", "zigzag draws from bottom-left to top-right behind the card", "name punches in below"],
+      "timing_easing": "~1.1 s; line draw linear, pops with overshoot (est.)",
+      "requirements": "one card, one polyline",
+      "suitable_for": "growth claims, channel/product success beats",
+      "unsuitable_for": "real data (no scale)",
+      "variations": "line ends in an arrowhead; counter rolls up with the line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "readable growth metaphor; scanline gradient, glowing badges and chrome text feel dated",
+  "notable": false
+}

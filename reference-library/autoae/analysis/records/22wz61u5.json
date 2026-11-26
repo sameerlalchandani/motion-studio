@@ -1,0 +1,93 @@
+{
+  "code": "22wz61u5",
+  "title": "Agent Launch Video Minimal Search Bar Animation",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a hairline grows into a search bar, the typed prompt is shown huge as it scrolls past, then a phone chat thread thinks, answers, and expands into a branded result card",
+    "purpose": "AI agent launch: prompt in, generated output out",
+    "audience": "AI tool users, creators",
+    "genre": ["saas-software-demo", "tech-ai-explainer"],
+    "use_case": ["app-demo", "announcement"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred search bar on black; then full-width giant type band; then centred tall phone-shaped chat panel on charcoal; ends on a wide orange card",
+    "palette_note": "black and charcoal grounds, mid-grey bar, one orange accent (send button, result card, glow)",
+    "lighting": "orange bloom around the result card",
+    "depth": "flat-2d",
+    "texture": "subtle charcoal gradient",
+    "hierarchy": "single focus per beat"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like) (est.)",
+    "weights_scale": "bar text ~1.5% W; giant scroll type ~12% W medium; chat bubbles tiny",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["typewriter", "slide-in"],
+    "readability": "giant type high; chat text low (tiny)"
+  },
+  "motion": {
+    "summary": "A short line pops into a pill and stretches into a search bar with an orange button, and the prompt types in. The view jumps into the prompt itself, sliding it past in giant letters, then a chat panel shows the message, a thinking state and a reply before an orange glow sweeps across and the panel widens into a result card.",
+    "techniques": ["shape-morph", "ease-out-entrance", "light-sweep", "glow-pulse"],
+    "easing": "ease-out on the bar growth; linear on the giant type slide (est.)",
+    "timing": "line→pill→bar 0.2–1.3 s; prompt types 1.5–2.0 s; giant type slide 2.0–2.9 s (diff plateau on strip); chat panel 3.0–6.0 s with holds 4.07–4.57 and 5.03–6.27 s (measured); glow sweep ~6.2 s; panel widens to card 6.9–7.6 s (flow peak ~7.4 s); end hold 8.03–8.7 s (measured)",
+    "principles": "continuity via the prompt text carried across beats; scale contrast between tiny UI and giant type",
+    "relationships": "the phone panel stretches horizontally into the result card"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.0, "type": "zoom-through", "duration": 0.2, "basis": "estimated", "note": "jump into the typed prompt as giant type"},
+      {"t": 2.95, "type": "hard-cut", "duration": 0.0, "basis": "estimated", "note": "giant type to chat panel (not detected as a shot cut)"},
+      {"t": 6.9, "type": "morph", "duration": 0.7, "basis": "estimated", "note": "chat panel widens into the result card"}
+    ],
+    "rhythm": "slow build, fast type slide, calm chat, glowing payoff"
+  },
+  "camera_3d": {
+    "moves": ["static", "zoom-snap"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["search-bar", "chat-bubbles", "app-screen", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.7, "role": "hook", "what": "prompt typed"},
+      {"t": 4.3, "role": "explanation", "what": "agent thinking"},
+      {"t": 7.5, "role": "payoff", "what": "result card glows"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer bar with size keyframes, large text layer with position keyframe, chat UI pre-comp, gradient glow layer, mask expansion",
+    "remotion_approach": "div width/height interpolate for bar; huge span translateX; chat bubbles as Sequences; radial-gradient glow sweep; panel width spring",
+    "assets_needed": "brand mark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Prompt shown giant as a slide-past interlude",
+      "technique_tags": ["slide-in", "other:scale-jump-into-text"],
+      "t_start": 2.0, "t_end": 2.9,
+      "what": "Right after a prompt is typed in a tiny bar, the frame jumps into the text itself and slides it past at giant size across a grey band.",
+      "why_it_works": "Lets the viewer actually read the small UI input and gives a beat of scale contrast between UI moments.",
+      "sequence": ["prompt typed small", "snap to a giant version of the same words", "words slide horizontally", "cut to next UI beat"],
+      "timing_easing": "~0.9 s, linear slide (est.)",
+      "requirements": "short prompt, a bold sans",
+      "suitable_for": "AI/search demos, key phrase emphasis",
+      "unsuitable_for": "long inputs",
+      "variations": "words highlight as they pass; vertical scroll",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean dark/orange minimal look and a good type interlude; chat UI is unreadably small",
+  "notable": false
+}

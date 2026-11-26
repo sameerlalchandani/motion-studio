@@ -1,0 +1,104 @@
+{
+  "code": "6wgzc9tj",
+  "title": "Word by Word Text Build-up Animation Sequential Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.12–2.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a round logo token rolls up a steep blue hill to a summit flag and a cheering crowd, then a welcome line builds word by word",
+    "purpose": "tiny brand welcome / onboarding sting with a 'reaching the top' metaphor",
+    "audience": "new users, social followers",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro", "announcement"],
+    "tone": ["playful", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one diagonal hill polygon fills the lower half; summit plateau at mid-frame with token, flag and crowd in a row; line centred just above",
+    "palette_note": "pure black ground, saturated royal-blue gradient hill, pale lavender crowd and flag, white type",
+    "lighting": "flat; subtle vertical gradient on the hill",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "token + flag > welcome line > crowd"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) medium (est.)",
+    "weights_scale": "single weight, ~4.5% W; brand word ends slightly smaller then settles",
+    "placement": "centred above the summit",
+    "line_breaks": "one line, three words",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high; full line holds ~1.1 s"
+  },
+  "motion": {
+    "summary": "The token rolls uphill while the camera rises with it, so the slope seems to scroll down. At the plateau the view settles, a flag and crowd pop in, and the welcome line assembles one word at a time with each word fading up from grey.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "other:rolling-ascent"],
+    "easing": "steady roll with a soft ease into the summit; words ease-out with a grey-to-white fade (est.)",
+    "timing": "climb 0–1.0 s; flag/crowd 0.75–1.2 s; words 1.2–1.9 s (~0.25 s apart); hold 1.92–3.0 s (measured hold from metrics; rest estimated)",
+    "principles": "follow-through: camera eases to a stop after the token arrives; overlap: first word starts before the crowd finishes",
+    "relationships": "camera follows the token; text depends on arrival at the plateau"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one continuous climb, short build, hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "tilt"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "geometric-shapes", "illustration-character", "other:flag"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.12, "role": "setup", "what": "token begins climbing"},
+      {"t": 0.96, "role": "reveal", "what": "summit with flag and crowd"},
+      {"t": 1.75, "role": "payoff", "what": "welcome line complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer hill, logo with rotation tied to position, camera null following, text animator by word with opacity/blur",
+    "remotion_approach": "SVG polygon hill in a translateY group; token rotation = distance / radius; words mapped with interpolate opacity + colour",
+    "assets_needed": "circular logo mark",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Logo token climbs to a summit (achievement metaphor)",
+      "technique_tags": ["other:rolling-ascent", "ease-out-entrance"],
+      "t_start": 0.0, "t_end": 1.2,
+      "what": "A round mark rolls up a steep slope while the view tilts with it; on the plateau a flag and a little crowd appear beside it.",
+      "why_it_works": "The climb is a one-glance metaphor for progress, and the crowd adds warmth without copy.",
+      "sequence": ["token on lower slope, rolling", "view rises so slope scrolls down", "token reaches plateau and eases to rest", "flag and crowd pop in beside it"],
+      "timing_easing": "~1 s climb, ease-out into rest (est.)",
+      "requirements": "circular logo mark, one hill shape",
+      "suitable_for": "welcomes, milestones, launch stings",
+      "unsuitable_for": "serious or premium tones",
+      "variations": "token rolls down to a target; hill becomes a rising chart line",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Grey-to-white word build",
+      "technique_tags": ["word-by-word", "blur-in"],
+      "t_start": 1.2, "t_end": 1.9,
+      "what": "Each word appears dim grey and slightly soft, then brightens to white as the next arrives.",
+      "why_it_works": "The tonal ramp gives a reading cursor without a visible caret.",
+      "sequence": ["word 1 fades in grey", "brightens as word 2 appears", "last word arrives and line settles white"],
+      "timing_easing": "~0.25 s per word, ease-out (est.)",
+      "requirements": "short line",
+      "suitable_for": "welcome lines, taglines",
+      "unsuitable_for": "long paragraphs",
+      "variations": "colour accent on last word",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear, legible metaphor but very basic flat shapes and clip-art crowd",
+  "notable": false
+}

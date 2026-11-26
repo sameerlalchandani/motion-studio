@@ -1,0 +1,90 @@
+{
+  "code": "1yiz6fd7",
+  "title": "Modern Animated Data Callouts with Counting Effect (2 Stats)",
+  "folder": "autoae-templates-05",
+  "variant_of": "wo8fjrqi",
+  "variant_note": "structurally different",
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cursor drags two violet stat cards out of nowhere, each counting up to its value with a gloss sweep",
+    "purpose": "two-stat callout for vertical video",
+    "audience": "creators and businesses sharing numbers",
+    "genre": ["data-viz-infographic", "social-creator"],
+    "use_case": ["stat-highlight", "social-post"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one card at a time, centred-left with the cursor at its bottom-right corner",
+    "palette_note": "black; deep violet card with vertical gradient stripes and a bright violet value bar; second card darker plum; white numerals",
+    "lighting": "diagonal gloss sweep across each card",
+    "depth": "flat-2d",
+    "texture": "glass sheen",
+    "hierarchy": "number > label > card"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans, bold upright for stat 1, italic for stat 2 (est.)",
+    "weights_scale": "number ~4% H; label ~1.5% H italic",
+    "placement": "centred in the card",
+    "line_breaks": "label above number",
+    "kinetic": ["counter-roll"],
+    "readability": "high once counting stops"
+  },
+  "motion": {
+    "summary": "A cursor appears and drags out a card from its corner as if resizing a window, while the number inside counts up fast. A gloss sweep crosses the card when the count lands, then the cursor whisks it away and repeats with a second card and a bigger number.",
+    "techniques": ["cursor-click-sim", "light-sweep", "ease-out-entrance"],
+    "easing": "ease-out on the drag-resize; counters decelerate to the final value (sheet shows 65829 -> 107169 -> 113710 -> 113866)",
+    "timing": "card 1 drag 0.6–1.0 s; count lands ~1.3 s; sweep ~1.6 s; exit ~2.2–2.5 s; card 2 drag 2.7–3.3 s; sweep ~3.3 s; count lands ~3.9 s; card nudge ~4.4–4.6 s; hold 3.57–5.0 s per CSV (measured holds, beats from sheet)",
+    "principles": "follow-through: counter keeps easing after the card stops",
+    "relationships": "the cursor drives each card's size"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "push-slide", "duration": 0.4, "basis": "estimated", "note": "cursor drags card 1 away"}
+    ],
+    "rhythm": "two even beats, one per stat"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "glass sheen"
+  },
+  "graphics": ["kpi-card", "counter-number", "other:cursor"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof", "emphasis"],
+    "beats": [
+      {"t": 1.3, "role": "proof", "what": "stat 1 lands"},
+      {"t": 3.9, "role": "emphasis", "what": "stat 2, much bigger, lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card shape with size keyed to a cursor null, slider-control counter, gradient sweep matte",
+    "remotion_approach": "card width/height interpolate from 0 at the cursor anchor; Math.round(interpolate(frame,[a,b],[0,value],{easing:Easing.out})); sweep as a moving linear-gradient overlay",
+    "assets_needed": "cursor graphic",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Cursor drags open a stat card that counts up",
+      "technique_tags": ["cursor-click-sim", "counter-roll", "light-sweep"],
+      "t_start": 0.6, "t_end": 2.5,
+      "what": "A pointer pulls a card open from its corner like resizing a window, the number inside races up to its value, and a gloss streak crosses the card when it lands.",
+      "why_it_works": "The drag gives the stat a cause (someone 'pulling up' the data) and the sweep marks the final value.",
+      "sequence": ["cursor appears", "drag from corner: card grows", "counter runs, decelerating", "gloss sweep on landing", "cursor drags it away"],
+      "timing_easing": "drag ~0.4 s, count ~0.7 s, sweep ~0.3 s (est.)",
+      "requirements": "stat label and value",
+      "suitable_for": "KPIs, follower counts, revenue callouts",
+      "unsuitable_for": "many stats at once",
+      "variations": "cursor double-clicks to expand the card to full screen",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear stat delivery with a nice cursor cause; generic card styling and placeholder labels",
+  "notable": false
+}

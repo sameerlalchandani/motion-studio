@@ -1,0 +1,77 @@
+{
+  "code": "wh4fqk19",
+  "title": "Infinity Loop Animation Dual Concept Reveal for Continuous Process with 2 Text Slots",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–8.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a gradient stroke draws a figure-eight loop while the camera rides its tip, then pulls back to show the whole loop with a label at each end",
+    "purpose": "show two ideas that feed each other in a continuous cycle",
+    "audience": "business, product and process explainers",
+    "genre": ["educational-explainer", "2d-motion-graphics", "data-viz-infographic"],
+    "use_case": ["process-steps", "comparison", "title-card"],
+    "tone": ["corporate-clean", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; final frame = centred horizontal infinity sign ~85% W on a darker grey track, label inside each lobe next to a node dot",
+    "palette_note": "charcoal ground, mid-grey track; stroke gradient hot pink → violet → royal blue; pink and blue nodes mark the two concepts; white labels",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "loop stroke > node dots > labels > track"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans, medium (Inter-like, est.)",
+    "weights_scale": "label ~5% W when framed close, ~2% W in final wide",
+    "placement": "inside each lobe, beside its node",
+    "line_breaks": "one short line each",
+    "kinetic": ["blur-in", "static"],
+    "readability": "high during the close follow; small in the final wide"
+  },
+  "motion": {
+    "summary": "Label one fades in beside a pink dot; the dot drops away trailing a thick gradient stroke and the camera follows the stroke tip around the curve. The stroke meets label two at a blue node, crosses the centre, returns to the start, and the camera pulls out to reveal the complete loop on its track.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "continuous-loop"],
+    "easing": "camera follow eases through the turns; pull-out ease-in-out with a soft settle (est.)",
+    "timing": "label 1 + node 0.1–0.8 s (hold 0–0.77 s measured); stroke + fast follow 1.0–2.0 s (flow peak ~1.4 s); label 2 ~2.1–2.7 s; second lap 3.2–5.4 s (flow peak ~4.5 s); pull-out ~5.6–6.6 s; hold 6.93–8.1 s (measured)",
+    "principles": "anticipation: dot sits still before it starts drawing; follow-through: slight scale settle after the pull-out",
+    "relationships": "camera is locked to the stroke head, so the drawing reads as travel; the reveal of the full shape is withheld until the end"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 5.6, "type": "zoom-through", "duration": 1.0, "basis": "estimated", "note": "follow-cam pulls out to the full figure-eight (detected cut at 1.47 s is a fast whip along the stroke, not an edit)"}],
+    "rhythm": "slow open, two travelling laps, wide reveal hold"
+  },
+  "camera_3d": {"moves": ["follow", "pull-out", "pan"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation", "reveal"], "beats": [{"t": 0.7, "role": "setup", "what": "concept 1 labelled"}, {"t": 2.6, "role": "explanation", "what": "stroke reaches concept 2"}, {"t": 6.4, "role": "reveal", "what": "full loop shown"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape path with Trim Paths end animated and gradient stroke; camera null parented to a point on the path (or motion-tracked to trim end); final scale-down",
+    "remotion_approach": "SVG lemniscate path; strokeDashoffset driven by progress; getPointAtLength(progress) feeds a translate on the parent <g> for the follow cam; final interpolate of scale 3→1 and translate→0",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Follow the pen tip, then pull out to reveal the whole drawing",
+      "technique_tags": ["path-draw-stroke", "other:follow-cam-on-stroke"],
+      "t_start": 1.0, "t_end": 6.6,
+      "what": "The camera is zoomed in and locked to the head of a stroke as it draws a closed shape, passing labels on the way. Only at the end does it pull back so the viewer sees the full shape for the first time.",
+      "why_it_works": "Holding back the overview creates a small mystery, and the final reveal lands as an 'oh, it's a loop' moment that carries the message.",
+      "sequence": ["start node + label close-up", "node departs, stroke trails, camera follows tip", "pass second node + label", "complete the circuit", "pull out to full shape, labels shrink into place"],
+      "timing_easing": "~4.5 s of follow, ~1 s pull-out ease-in-out (est.)",
+      "requirements": "a single continuous path with meaning in its overall shape",
+      "suitable_for": "cycles, feedback loops, journeys, logo outlines",
+      "unsuitable_for": "shapes with no recognisable silhouette; dense diagrams",
+      "variations": "draw a logo outline; draw a map route then reveal the map; reverse as an exit",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smart withheld-reveal camera and a clean gradient stroke; plain type and generic labels keep it stock",
+  "notable": true
+}

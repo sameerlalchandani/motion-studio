@@ -1,0 +1,76 @@
+{
+  "code": "fgfas79e",
+  "title": "Animated Twitter(X) Post Mockup",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 8 frames (0.10–1.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a text-only social post card whose author row and body blur in quickly",
+    "purpose": "short quote-a-post overlay",
+    "audience": "creators referencing social posts",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["social-post", "testimonial-quote"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "white rounded card centred on black (~28% width), overlay-sized",
+    "palette_note": "black ground; white card; black text; violet logo avatar; small blue meta link",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "post body > author > timestamp"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (Arial-like) (est.)",
+    "weights_scale": "author bold, body regular, small",
+    "placement": "inside the card",
+    "line_breaks": "two-line body",
+    "kinetic": ["blur-in"],
+    "readability": "low at native size; to be scaled in the edit"
+  },
+  "motion": {
+    "summary": "An empty card slides up slightly, the author row blurs in, then the body text blurs in. Done in under a second, then it holds.",
+    "techniques": ["ease-out-entrance", "stagger-cascade"],
+    "easing": "ease-out on card move and blur-ins (est.)",
+    "timing": "card settles 0–0.4 s; author 0.3–0.5 s; body 0.6–1.0 s; hold 0.43–2.0 s measured",
+    "principles": "overlap between card settle and author reveal",
+    "relationships": "reading-order stagger"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick build, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof"],
+    "beats": [{"t": 1.0, "role": "proof", "what": "post fully legible"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape card with position keyframes; text layers with blur/opacity keyframes",
+    "remotion_approach": "card translateY spring; text blocks filter blur 8→0 staggered 6 frames",
+    "assets_needed": "avatar, generic copy",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Fast reading-order blur-in for a quoted post",
+      "technique_tags": ["blur-in", "stagger-cascade"],
+      "t_start": 0.0, "t_end": 1.0,
+      "what": "Card shell first, then author, then body, each blurring in a few frames apart.",
+      "why_it_works": "Short enough to drop into fast edits, and the order matches how people read a post.",
+      "sequence": ["empty card rises a few px", "author row blurs in", "body blurs in", "hold"],
+      "timing_easing": "~1 s total, ~0.2 s stagger, ease-out (est.)",
+      "requirements": "card rebuilt as layers",
+      "suitable_for": "quote overlays, reaction videos",
+      "unsuitable_for": "hero moments",
+      "variations": "highlight a phrase in the body after reveal",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean and quick; plain stock rebuild with nothing distinctive",
+  "notable": false
+}

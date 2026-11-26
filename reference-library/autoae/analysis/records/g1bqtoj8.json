@@ -1,0 +1,88 @@
+{
+  "code": "g1bqtoj8",
+  "title": "3D Purple Pyramid with Layered Text Reveal",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three numbered pyramid tiers drop and stack, then a callout labels the top tier",
+    "purpose": "hierarchy or priority pyramid with a highlighted top level",
+    "audience": "YouTube and explainer viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "pyramid centred low, later framed so the tip sits at upper-middle; callout to the upper right",
+    "palette_note": "charcoal grid ground; magenta-to-violet tiers with glow (#E564F1, #9B38E0); yellow callout type; white dashed leader",
+    "lighting": "soft violet outer glow; two-tone faces for top and side",
+    "depth": "layered-2.5d",
+    "texture": "faint grid + specks",
+    "hierarchy": "top tier + callout > lower tiers"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed italic sans for numbers and callout (est.)",
+    "weights_scale": "numbers ~5% W; callout ~3.5% W",
+    "placement": "numbers on tier fronts; callout upper-right with a dashed curved leader",
+    "line_breaks": "single-line callout",
+    "kinetic": ["typewriter"],
+    "readability": "medium; callout holds ~1 s"
+  },
+  "motion": {
+    "summary": "The bottom tier drops in from above, then each smaller tier lands on top in turn until the tip caps the stack. The view then rises and pushes toward the tip as a dashed leader draws out and the label types on.",
+    "techniques": ["physics-drop", "stagger-cascade", "path-draw-stroke"],
+    "easing": "drops decelerate to a soft landing; push-in eases out (est.)",
+    "timing": "tier 3 lands ~0.5 s; tier 2 ~0.8 s; tip ~1.2 s; camera rise/push 1.3–2.0 s; label types 2.0–2.4 s; hold to 3.03 s (estimated; strip shows alternating spikes = stepped frames)",
+    "principles": "stagger: each tier drops just as the previous lands",
+    "relationships": "tiers share one vertical drop vector; camera move hands focus to the top"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 0.4, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "detector cut, likely the jump from tier-1 drop to the stack view"}],
+    "rhythm": "three quick drops, push, label, short hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "tilt"],
+    "perspective": "isometric-like 3D",
+    "parallax": "none",
+    "lighting_materials": "flat two-tone faces with glow"
+  },
+  "graphics": ["3d-object", "arrows-callouts", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "base tier lands"},
+      {"t": 2.0, "role": "emphasis", "what": "top tier labelled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) extruded or faux-3D shape layers dropped with position keys; camera push; trim-path dashed leader",
+    "remotion_approach": "R3F frustum meshes or CSS isometric polygons; staggered spring drops; SVG dashed path drawn by dashoffset; typewriter label",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Stacked tiers drop in, focus climbs to the top",
+      "technique_tags": ["physics-drop", "stagger-cascade", "path-draw-stroke"],
+      "t_start": 0.2, "t_end": 2.4,
+      "what": "Tiers of a hierarchy fall onto each other from biggest to smallest, then the view rises to the top tier and a callout labels it.",
+      "why_it_works": "Building from the base makes the hierarchy feel earned, and the camera rise says 'this is what matters'.",
+      "sequence": ["base tier drops", "next tier lands on it", "tip caps the stack", "camera pushes toward tip", "dashed leader draws, label types"],
+      "timing_easing": "~0.35 s between drops; push ~0.7 s (est.)",
+      "requirements": "3–5 tiers",
+      "suitable_for": "priority pyramids, Maslow-style hierarchies, funnels",
+      "unsuitable_for": "flat lists with no order",
+      "variations": "label every tier on the way up; inverted funnel",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear build logic but neon purple glow, speckled grid and choppy stepping look cheap",
+  "notable": false
+}

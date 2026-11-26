@@ -1,0 +1,73 @@
+{
+  "code": "2xzj00bh",
+  "title": "Retro Image Transition with Highlighted Connection",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a captioned footage card that travels off frame along a dashed line to the next captioned card",
+    "purpose": "move from one clip/step to the next with a visible connection",
+    "audience": "creator and explainer viewers",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["process-steps", "section-transition", "timeline"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "card ~45% W tilted slightly, caption under it; dashed connector runs horizontally from the card edge",
+    "palette_note": "mid-grey grid ground; white caption with dark offset shadow; yellow dashed connector; card colour from media",
+    "lighting": "soft card shadow",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "card > caption > connector"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (est.)",
+    "weights_scale": "~4.5% H",
+    "placement": "centred under the card",
+    "line_breaks": "single line",
+    "kinetic": ["letter-stagger"],
+    "readability": "high at rest, smeared during moves"
+  },
+  "motion": {
+    "summary": "A tilted card settles with its caption building under it, then a dashed line extends from its right edge and the view travels along it with blur, leaving the card off frame left. A second card arrives at the end of the line and its caption builds.",
+    "techniques": ["path-draw-stroke", "trail-motion-blur", "other:stop-motion-stepping"],
+    "easing": "stepped on twos; travel is ease-in-out with blur (est.)",
+    "timing": "card 1 + caption 0.1–1.0 s; line 1.2–1.5 s; travel 1.5–2.5 s (cut flags at 1.2 and 2.67 s are false); card 2 settle + caption 2.5–3.2 s; hold to 5.0 s (est.)",
+    "principles": "follow-through tilt as each card lands",
+    "relationships": "the connector stays attached to both cards so the path is continuous"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.5, "type": "push-slide", "duration": 1.0, "basis": "estimated", "note": "camera travels along the dashed connector to the next card"}], "rhythm": "card, travel, card, hold"},
+  "camera_3d": {"moves": ["pan"], "perspective": "2.5D tilted cards", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "timeline", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "explanation"], "beats": [{"t": 0.6, "role": "setup", "what": "first card"}, {"t": 2.8, "role": "explanation", "what": "next card along the line"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) cards on a long horizontal layout with a parent null panning, dashed stroke between, Posterize Time, motion blur",
+    "remotion_approach": "horizontal strip of cards in a wrapper translated X with Easing.inOut; dashed SVG line between card anchors; quantised frame",
+    "assets_needed": "two or more clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Travel along a dashed connector to the next card",
+      "technique_tags": ["path-draw-stroke", "push-slide", "trail-motion-blur"],
+      "t_start": 1.2, "t_end": 3.2,
+      "what": "A dashed line extends from the current card's edge, the view slides along it, and the next card lands where the line ends.",
+      "why_it_works": "The connector turns a plain slide into a visible path, so a sequence of clips reads as a timeline.",
+      "sequence": ["card A settled", "dashed line extends right", "pan along line with blur", "card B lands at line end", "caption B builds"],
+      "timing_easing": "~2 s; ease-in-out pan (est.)",
+      "requirements": "cards laid out on a strip",
+      "suitable_for": "step-by-step, timeline, story chapters",
+      "unsuitable_for": "non-linear content",
+      "variations": "vertical travel; curved path with nodes",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful structure; stepped motion and blur make it feel rough",
+  "notable": false
+}

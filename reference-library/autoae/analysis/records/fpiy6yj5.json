@@ -1,0 +1,88 @@
+{
+  "code": "fpiy6yj5",
+  "title": "Instagram Exposure Data Mockup",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 7 frames (0.10–2.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a recreated social-app reach/insights screen whose numbers count up to a big round figure",
+    "purpose": "fake-proof B-roll showing reach growth for creator or agency content",
+    "audience": "creators, social-media marketers",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["stat-highlight", "app-demo"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait full-screen app insights page: header, headline metric, donut split, rows with horizontal bars and values",
+    "palette_note": "white UI, navy and sky-blue chart fills, black type; no accent beyond the app palette",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headline metric > donut split > per-row values"
+  },
+  "typography": {
+    "present": true,
+    "faces": "system UI sans (app-native) (est.)",
+    "weights_scale": "bold headline number ~6% W; small UI labels",
+    "placement": "native app layout",
+    "line_breaks": "n/a (UI)",
+    "kinetic": ["counter-roll", "scale-pop"],
+    "readability": "medium; small UI text in portrait"
+  },
+  "motion": {
+    "summary": "Every numeric field on the screen counts up together from a small value to the target. When the target is reached, the row values pop larger for a beat, then return to UI size.",
+    "techniques": ["scale-burst", "ease-out-entrance"],
+    "easing": "count roughly linear then fast at the end; pop ~0.25 s ease-out (est.)",
+    "timing": "count 0–1.4 s; values pop ~1.4–1.6 s and settle by ~1.75 s; hold 0.13–1.17 s measured flow-quiet while counting digits only",
+    "principles": "anticipation-free; the pop is a small overshoot on arrival",
+    "relationships": "all counters are synchronised, reinforcing one 'everything went up' message"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "single count-up with a pop finale"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D screen",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["app-screen", "counter-number", "pie-donut", "bar-chart", "social-ui"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "low starting numbers"},
+      {"t": 1.5, "role": "proof", "what": "all values hit the target and pop"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) static UI recreation, Slider Control expressions driving number text, scale keyframes on arrival",
+    "remotion_approach": "React UI component; interpolate a shared value and format with toLocaleString; spring scale on the final frame range",
+    "assets_needed": "UI layout recreation (no brand assets in patterns)",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Synchronised dashboard count-up with arrival pop",
+      "technique_tags": ["counter-roll", "scale-burst"],
+      "t_start": 0.0, "t_end": 1.75,
+      "what": "All metrics on a recreated analytics screen roll up together to one big round target, then the values scale up briefly as they land.",
+      "why_it_works": "Shared timing makes the whole screen read as one event; the pop marks the moment the target is hit.",
+      "sequence": ["UI static with low values", "all counters roll in sync", "target reached", "values pop ~130% and settle"],
+      "timing_easing": "~1.4 s count, ~0.3 s pop (est.)",
+      "requirements": "recreated UI with several numeric fields",
+      "suitable_for": "growth proof, case-study results, before/after metrics",
+      "unsuitable_for": "precise data storytelling (charts don't update)",
+      "variations": "charts grow with the counters; counters land staggered; highlight ring on the main metric",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "faithful UI recreation, but charts stay static while numbers change, which undermines believability",
+  "notable": false
+}

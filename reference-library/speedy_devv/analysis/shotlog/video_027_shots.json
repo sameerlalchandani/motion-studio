@@ -1,0 +1,100 @@
+{
+  "video": "video_027",
+  "topic": "Music-only '/full-visual' skill demo, re-skin of video_020: three prompts (laptop battery, PS5 on PC, touchscreen) typed into a redrawn Claude mobile chat each generate an explainer reel with a view count, then a 'Comment FOLDER' CTA over a drifting reel carousel",
+  "sampling": "1 contact sheet (18 frames at 1 fps) + 9 frame_strip close-ups (8 at 30 fps = 320 frames: 0-1.33, 1.33-2.66, 2.4-3.73, 4.4-5.73, 6.7-8.03, 8.9-10.23, 11.0-12.33, 13.2-14.53; 1 at 15 fps = 38 frames over 14.5-17.03) + measure_frame on f0, f40, f60, f120, f470 + motion.csv check of all 5 hard-change candidates",
+  "notes": "No voiceover: the transcript is song lyrics, and it is the same song and the same lyric timing as video_020. No caption band and no narrator zone on the outer layer; the whole 1080x1920 frame is a redrawn Claude mobile app (dark theme). The narrator only appears inside one embedded reel thumbnail on the end card, as that reel's own content. events.json hard changes 2.533 (charger glow flare) and 3.5 (red-tint 'destroying' scene) happen inside the embedded reel, not in the edit. Only 4.733, 9.1 and 13.5 are true cuts.",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 4.733,
+      "narration": "(song lyrics, no VO) I've seen it all say y'all real sometimes you just don't know for sure",
+      "visual_concept": "Cycle 1 of 3. Cold open mid-typing: '/full-visual exp' is already in the composer at f0. Prompt completes ('explain how a laptop battery wears out'), is sent, the reply shows 'Animating with /full-visual...' over a dot-matrix preview that resolves into a 3D MacBook/charger scene, the preview expands into a large reel card ('laptop battery explainer / with Claude Code') and a views pill counts to 1,478,148 while the embedded reel keeps playing (charger glow, chassis cracks and explodes).",
+      "layout": "Full-frame app UI on warm near-black #1B1B16. Top bar (Chat/Code toggle, n/3 counter) y 147-191 px. Skill chip + composer about 0.43-0.50 H while typing, keyboard 0.53-1.0 H. Expanded card x 128-980 (79% W), y ~150-1283 px; 'Reply to Claude...' composer pinned ~0.94 H.",
+      "elements": ["claude-mobile-chat-ui", "skill-autocomplete-chip", "composer", "ios-keyboard-key-preview", "user-bubble", "slash-command-tag", "animating-status-line", "dot-matrix-preview", "embedded-reel-card", "credit-label", "views-pill", "n-of-3-counter"],
+      "caption_style": "other: no outer caption; house-style captions (word blur-in, blue 2-handle selection box on 'charger') appear only inside the embedded reel",
+      "animations": [
+        {"what": "prompt typing", "type": "1 char per frame with iOS key-preview popup and quoted suggestion-bar word", "start": 0.0, "end": 1.167, "easing": "linear", "basis": "measured: f0-f35, 35 chars in 35 frames", "notes": "composer grows by one line upward on wrap (f16). Video starts with 16 of 51 chars already typed."},
+        {"what": "send", "type": "UI-CHAT-SEND-FLIGHT", "start": 1.3, "end": 1.5, "easing": "ease-out (est.)", "basis": "measured: f39-f45", "notes": "prompt flies up-right into the user bubble, skill chip and composer fade, keyboard slides down over ~6 frames; counter 0/3 -> 1/3 rolls at f37-38; coral '/full-visual' tag appears under the bubble"},
+        {"what": "generation", "type": "FX-PIXEL-RESOLVE", "start": 1.5, "end": 1.97, "easing": "stepped", "basis": "measured: f45-f59", "notes": "dark dot-matrix card fades in, coloured LED blocks sketch the scene (green/beige laptop, caption 'Stop keeping your laptop'), then random blocks swap to the real render from f57; clean at f59"},
+        {"what": "card expand", "type": "TRN-CARD-TO-FULLSCREEN (stops at 79% W)", "start": 2.2, "end": 2.333, "easing": "ease-out (est.)", "basis": "measured: f66-f70", "notes": "preview (~0.62 W, left) grows and recentres in ~5 frames while thread, bubble and status line fade"},
+        {"what": "title + credit", "type": "TXT-CREDIT-LABEL blur-in", "start": 2.633, "end": 2.967, "easing": "2-frame blur-in", "basis": "measured: title f79-80, 'with Claude Code' + views pill f88-89", "notes": ""},
+        {"what": "views counter", "type": "UI-STAT-PILL-COUNTUP", "start": 2.967, "end": 3.6, "easing": "easeOutQuart over 20 frames", "basis": "measured: f89-f108, values 274,107 / 508,338 / 706,54x / 872,00x / 1,010,40x match 1-(1-k/20)^4 x 1,478,148 for k=1..5 within 0.3%", "notes": "moving digits vertically blurred, settled digits sharp; held 33 frames before the cut"}
+      ],
+      "transition_out": {"type": "hard cut to empty composer with keyboard up", "duration": 0.0, "basis": "measured: f141 -> f142, 1 frame, caption-zone and narrator-zone diff spike"},
+      "sfx_guess": "unverifiable (music only; key clicks not separable)",
+      "pattern_ids": ["UI-PROMPT-RESULT-LOOP", "UI-PROMPT-TYPING", "UI-KEY-PREVIEW-POPUP", "UI-CHAT-SEND-FLIGHT", "OBJ-DIGIT-DRUM-ROLL", "FX-PIXEL-RESOLVE", "TRN-CARD-TO-FULLSCREEN", "UI-EMBEDDED-REEL-CARD", "TXT-CREDIT-LABEL", "UI-STAT-PILL-COUNTUP"]
+    },
+    {
+      "id": 2, "start": 4.733, "end": 9.1,
+      "narration": "(song lyrics) I feel no pressure cuz the back is been secured I can",
+      "visual_concept": "Cycle 2 of 3: '/full-visual explain how PS5 games run on a PC' typed from empty, sent, preview resolves into a 3D PS5 ringed by orbiting game-cover discs, card expands, 'PS5 explainer' counts to 1,356,982 views.",
+      "layout": "Same as shot 1; counter reads 1/3 until send, then 2/3.",
+      "elements": ["claude-mobile-chat-ui", "skill-autocomplete-chip", "composer", "ios-keyboard-key-preview", "dot-matrix-preview", "embedded-reel-card", "credit-label", "views-pill"],
+      "caption_style": "other: none on outer layer (inner reel boxes 'PS5', 'open')",
+      "animations": [
+        {"what": "empty-composer hold", "type": "hold", "start": 4.733, "end": 4.9, "easing": "none", "basis": "measured: f142-f146", "notes": "'Reply to Claude...' placeholder, keyboard already up"},
+        {"what": "slash + autocomplete", "type": "UI-PROMPT-TYPING", "start": 4.9, "end": 5.1, "easing": "1-frame swaps", "basis": "measured: '/' f147, chip appears f148, '/fu' bolds the matched prefix in the chip title f150-152, composer snaps to coral '/full-visual ' f153", "notes": "shift key lights white for capitals 'PS' (f170-172)"},
+        {"what": "generation", "type": "FX-PIXEL-RESOLVE", "start": 6.733, "end": 7.233, "easing": "stepped", "basis": "measured: grid fades in f202-206, LED sketch f207-212, block swap f212-216", "notes": ""},
+        {"what": "card expand", "type": "TRN-CARD-TO-FULLSCREEN", "start": 7.4, "end": 7.533, "easing": "ease-out (est.)", "basis": "measured: f222-f226", "notes": "inner reel keeps playing through the expand"},
+        {"what": "title blur-in", "type": "TXT-CREDIT-LABEL", "start": 7.833, "end": 7.9, "easing": "2-frame blur-in", "basis": "measured: f235-236", "notes": "views count-up then hold (est. from sheets)"}
+      ],
+      "transition_out": {"type": "hard cut", "duration": 0.0, "basis": "measured: f272 -> f273"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-PROMPT-RESULT-LOOP", "UI-PROMPT-TYPING", "UI-KEY-PREVIEW-POPUP", "UI-CHAT-SEND-FLIGHT", "FX-PIXEL-RESOLVE", "TRN-CARD-TO-FULLSCREEN", "UI-EMBEDDED-REEL-CARD", "TXT-CREDIT-LABEL", "UI-STAT-PILL-COUNTUP"]
+    },
+    {
+      "id": 3, "start": 9.1, "end": 13.5,
+      "narration": "(song lyrics) promise you it's nothing like before I feel a stack up just to watch it",
+      "visual_concept": "Cycle 3 of 3: '/full-visual explain how a touchscreen works' typed, sent, preview resolves into a fingertip and stylus over a glass/wires cross-section with gold field arcs, card expands, 'touchscreen explainer' counts to 13,365,819 views.",
+      "layout": "Same as shot 1; counter 2/3 -> 3/3.",
+      "elements": ["claude-mobile-chat-ui", "skill-autocomplete-chip", "composer", "ios-keyboard-key-preview", "dot-matrix-preview", "embedded-reel-card", "credit-label", "views-pill"],
+      "caption_style": "other: none on outer layer (inner reel boxes 'lightest', 'finger')",
+      "animations": [
+        {"what": "empty-composer hold then '/'", "type": "UI-PROMPT-TYPING", "start": 9.1, "end": 9.3, "easing": "none", "basis": "measured: hold f273-f277, '/' f278, chip f279, snap to '/full-visual ' f284", "notes": "same micro-timing as cycle 2 (5-frame hold, chip on the next frame, snap 5-6 frames later)"},
+        {"what": "generation", "type": "FX-PIXEL-RESOLVE", "start": 11.0, "end": 11.433, "easing": "stepped", "basis": "measured: f330-f343", "notes": ""},
+        {"what": "card expand", "type": "TRN-CARD-TO-FULLSCREEN", "start": 11.667, "end": 11.8, "easing": "ease-out (est.)", "basis": "measured: f350-f354", "notes": ""},
+        {"what": "title blur-in", "type": "TXT-CREDIT-LABEL", "start": 12.067, "end": 12.1, "easing": "2-frame blur-in", "basis": "measured: f362-363", "notes": ""}
+      ],
+      "transition_out": {"type": "hard cut to blank CTA ground (1 empty frame)", "duration": 0.0, "basis": "measured: f404 -> f405 blank, content from f406"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-PROMPT-RESULT-LOOP", "UI-PROMPT-TYPING", "UI-KEY-PREVIEW-POPUP", "UI-CHAT-SEND-FLIGHT", "FX-PIXEL-RESOLVE", "TRN-CARD-TO-FULLSCREEN", "UI-EMBEDDED-REEL-CARD", "TXT-CREDIT-LABEL", "UI-STAT-PILL-COUNTUP"]
+    },
+    {
+      "id": 4, "start": 13.5, "end": 17.03,
+      "narration": "(song lyrics) hit the floor seen the drop I hit the plug",
+      "visual_concept": "CTA end card: coral asterisk, 'Comment', curly-quoted coral 'FOLDER', 'to get the link', over a carousel of playing reel cards (358K, 1.4M, 1.3M, 13.3M, 9.9M) that pixel-resolve in and then drift right to left.",
+      "layout": "Asterisk y 238-359, 'Comment' y 412-480, 'FOLDER' with quotes x 54-1024 (90% W) y 516-661, 'to get the link' y 698-788; carousel y ~952-1435 (0.50-0.75 H), centre card larger and bleeding off both edges (measured f470).",
+      "elements": ["brand-asterisk", "cta-headline", "keyword-in-quotes", "reel-card-carousel", "views-pill"],
+      "caption_style": "other: CTA end card",
+      "animations": [
+        {"what": "CTA lines", "type": "TXT-CTA-KEYWORD-ENDCARD stagger blur-in", "start": 13.533, "end": 13.833, "easing": "2-3 frame blur-in each", "basis": "measured: asterisk + 'Comment' f406-407, 'FOLDER' f408-410, 'to get the link' f413-415", "notes": "~3-frame stagger per line"},
+        {"what": "carousel build", "type": "FX-PIXEL-RESOLVE on carousel cards", "start": 13.8, "end": 14.467, "easing": "stepped", "basis": "measured: dark cards fade in f414-419, centre card LED-resolves f418-425, sides f426-428, views pills blur in f431-434", "notes": "reuses the cycle's generation look as the carousel's entrance"},
+        {"what": "carousel drift", "type": "UI-REEL-CAROUSEL-MARQUEE", "start": 14.467, "end": 17.03, "easing": "linear", "basis": "estimated: centre slot hands over from the 1.4M card to the 1.3M card over ~15.3-16.0", "notes": "about one card pitch per ~1.5 s (est.)"}
+      ],
+      "transition_out": {"type": "end of video", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-CTA-KEYWORD-ENDCARD", "UI-REEL-CAROUSEL-MARQUEE", "FX-PIXEL-RESOLVE", "UI-STAT-PILL-COUNTUP"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "UI-PROMPT-RESULT-LOOP", "name": "Prompt -> generate -> result card -> views, repeated in fixed slots", "time_range": "0.00-13.50",
+      "description": "Same state machine as video_020 with new topics. Slots are 142 / 131 / 132 frames; cycle 1 is cold-opened mid-typing. Within slots 2 and 3 the micro-timing is identical: 5-frame empty hold, '/', chip next frame, coral snap, typing at 1 char/frame, send, ~0.45 s pixel resolve, 5-frame expand, title ~13 frames later, ~20-frame count-up, ~1 s hold, cut.",
+      "sequence": ["cut on empty composer, keyboard up", "f+5 '/' typed, f+6 skill chip", "typing 1 char/frame", "send flight ~6 f, n/3 rolls", "dot-matrix preview resolves ~14 f", "card expand ~5 f", "title blur-in 2 f", "views count-up 20 f easeOutQuart", "hold ~30 f", "hard cut"],
+      "duration_s": 4.37, "easing": "see sequence",
+      "visual_requirements": "redrawn Claude mobile chat UI, three finished explainer clips to embed, view numbers",
+      "reproduction": "Remotion: one <Cycle> component parameterised by prompt, clip src, title and views, placed in <Series> at 131-frame slots; all internal offsets relative to the slot start.",
+      "measurements": {"size_px": "expanded card 853 px wide (79% W), x 128-980", "colors": ["#1B1B16 bg", "#CE6C52 coral"], "position": "card centre ~0.37 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-STAT-PILL-COUNTUP", "name": "Views pill count-up", "time_range": "2.97-3.60",
+      "description": "Dark pill '▷ N views' blurs in with the credit line at ~27% of target, then counts to the final number. In this reel the curve fits easeOutQuart over 20 frames exactly (video_020 reported expo-out over 14 frames).",
+      "sequence": ["f89 274,107 (0.185)", "f90 508,338 (0.344)", "f91 ~706,5xx (0.478)", "f92 ~872,0xx (0.590)", "f93 ~1,010,4xx (0.684)", "f96 1,286,680 (0.870)", "f104 1,475,703 (0.998)", "f108 1,478,148 settled"],
+      "duration_s": 0.667, "easing": "easeOutQuart, 1-(1-t)^4, t = k/20",
+      "visual_requirements": "tabular bold numerals, grey 'views'",
+      "reproduction": "interpolate(frame, [0,20], [0,1], {easing: Easing.out(Easing.poly(4))}) * target; vertical blur on digits whose value changed this frame",
+      "measurements": {"size_px": "pill ~260x50 px (est.)", "colors": ["#FFFFFF numerals", "grey 'views'"], "position": "bottom of card, ~0.65 H"},
+      "basis": "measured"
+    }
+  ]
+}

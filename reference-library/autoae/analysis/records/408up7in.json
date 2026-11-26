@@ -1,0 +1,89 @@
+{
+  "code": "408up7in",
+  "title": "YouTube Channel Overview with Presenter",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cut-out presenter gestures toward a mock channel page: avatar, name, slogan and a row of four video thumbnails",
+    "purpose": "short channel plug where a host 'presents' their channel layout",
+    "audience": "creators promoting their channel inside videos",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["outro-cta", "social-post", "feature-showcase"],
+    "tone": ["energetic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "presenter cut-out bottom-left with an open-palm gesture; channel header and thumbnail row fill the right two-thirds; slogan headline top-right",
+    "palette_note": "near-black ground with a soft centre vignette; white glowing headline; placeholder footage stripes stand in for imagery",
+    "lighting": "soft radial vignette; white outer glow on the headline",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "presenter + avatar > slogan > thumbnail row > small meta text"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold sans display for the slogan, small UI sans for channel meta (est.)",
+    "weights_scale": "slogan ~3.5% H caps bold; meta text tiny, UI scale",
+    "placement": "top-right headline, meta beside the avatar",
+    "line_breaks": "single-line slogan",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "headline high; meta text too small to read, decorative"
+  },
+  "motion": {
+    "summary": "After an empty hold, the presenter and avatar rush in with heavy motion blur, then the thumbnail cards slide in one by one from the right into a row. Everything settles by ~1.8 s and the host gesture frames the layout.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "trail-motion-blur"],
+    "easing": "fast ease-out with strong motion blur on the first entry; softer slides on cards (est.)",
+    "timing": "empty hold 0–0.73 s (measured hold); presenter/avatar burst ~0.75–1.0 s (flow peak on strip); cards stagger ~1.1–1.8 s, ~0.15 s apart (estimated from sheet)",
+    "principles": "overlap: cards begin before the header settles; staging: the gesture points into the layout",
+    "relationships": "presenter fixed on the left as an anchor; UI elements arrive from the right toward the presenter's hand"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "silent beat, one burst, long settle"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "video-footage-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "cta"],
+    "beats": [
+      {"t": 0.8, "role": "reveal", "what": "presenter and channel header burst in"},
+      {"t": 1.5, "role": "proof", "what": "row of video cards fills in"},
+      {"t": 2.5, "role": "cta", "what": "held layout with presenter gesture"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) keyed presenter footage plus precomp UI cards, position keyframes with motion blur enabled",
+    "remotion_approach": "OffthreadVideo for keyed host (or PNG); UI header and cards as React components; staggered spring translateX; CSS blur during the burst frames",
+    "assets_needed": "transparent presenter clip, avatar, 4 thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Host gesture anchors a profile layout that assembles beside them",
+      "technique_tags": ["stagger-cascade", "trail-motion-blur"],
+      "t_start": 0.73, "t_end": 1.8,
+      "what": "A presenter cut-out holds one side of the frame with an open-palm gesture while a channel header and a row of cards build on the other side, pointing the eye into the UI.",
+      "why_it_works": "A human gesture is the strongest pointer; the UI arriving toward the hand makes the presenter feel like they are showing it off.",
+      "sequence": ["empty dark hold", "presenter and avatar enter with motion blur", "header text resolves", "cards slide in left to right in a stagger"],
+      "timing_easing": "burst ~0.25 s, cards ~0.15 s apart, ease-out (est.)",
+      "requirements": "keyed presenter or character, a simple profile mock",
+      "suitable_for": "channel plugs, creator outros, 'check out my page' moments",
+      "unsuitable_for": "brand-only pieces with no presenter",
+      "variations": "illustrated character instead of a person; cards rise from below; gesture triggers each card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear staging, but generic glow headline and unreadable micro-UI; the blur burst is the only lively moment",
+  "notable": false
+}

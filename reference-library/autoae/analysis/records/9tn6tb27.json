@@ -1,0 +1,90 @@
+{
+  "code": "9tn6tb27",
+  "title": "YouTube Channel Spotlight Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a presenter points at the viewer in front of a video-grid page; one thumbnail lifts out of the grid and zooms to fill the frame",
+    "purpose": "spotlight one video from a channel page",
+    "audience": "creators promoting a specific upload",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "section-transition"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "presenter cut-out right third pointing to camera; grid of grey thumbnails behind; selected tile at top-left of the grid",
+    "palette_note": "dark UI page with grey placeholder tiles; selected tile carries the only colour; ends full-frame on footage",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "presenter > selected tile > grid"
+  },
+  "typography": {
+    "present": false,
+    "faces": "UI sidebar text only, illegible",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The page drifts slightly, then the chosen thumbnail scales up out of the grid with motion blur while the presenter drops away, ending on the thumbnail's footage full frame.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance"],
+    "easing": "fast ease-in-out zoom, ease-out landing (est.)",
+    "timing": "small drift 0.1–0.4 s; zoom-from-grid 0.55–1.0 s (flow peak ~0.65 s on strip); full-frame hold 1.0–3.0 s (estimated)",
+    "principles": "anticipation: a small drift precedes the zoom; staging: presenter clears as the tile grows",
+    "relationships": "tile grows from its own grid slot, so the viewer sees exactly which video was chosen"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 0.55, "type": "zoom-through", "duration": 0.45, "basis": "estimated", "note": "thumbnail scales from its grid slot to full frame; detector reports a cut at 0.567 s"}
+    ],
+    "rhythm": "brief setup, one fast zoom, long hold on footage"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "video-footage-frames", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "presenter points over the channel grid"},
+      {"t": 0.8, "role": "reveal", "what": "chosen video fills the frame"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) tile precomp scaled from its grid position to comp size with motion blur",
+    "remotion_approach": "grid layout; selected tile interpolates left/top/width/height from slot rect to full frame; CSS blur on fast frames",
+    "assets_needed": "presenter cut-out, grid screenshot, featured footage",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Grid tile zooms out of its slot to become the full frame",
+      "technique_tags": ["zoom-through", "trail-motion-blur"],
+      "t_start": 0.55, "t_end": 1.0,
+      "what": "One tile in a grid of thumbnails scales from its exact slot until it fills the screen, turning the thumbnail into the content.",
+      "why_it_works": "Spatial continuity: the viewer keeps track of which item was picked, so the selection reads without a label.",
+      "sequence": ["grid on screen", "slight drift (anticipation)", "tile scales up with blur", "full-frame footage holds"],
+      "timing_easing": "~0.45 s, ease-in-out (est.)",
+      "requirements": "grid of tiles, one with real content",
+      "suitable_for": "picking from a gallery, playlist, feature selection",
+      "unsuitable_for": "pieces without a grid context",
+      "variations": "tile flips while scaling; other tiles fall away first",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "a useful selection transition, but the setup is cluttered and the effect is over in half a second",
+  "notable": false
+}

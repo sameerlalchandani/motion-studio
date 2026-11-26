@@ -1,0 +1,85 @@
+{
+  "code": "4kxqfgrg",
+  "title": "Minimalist Animated Wavy Underline Text Hook",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 6 frames (0.10–1.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one-line tagline typed on word by word with a wavy yellow underline growing under it",
+    "purpose": "minimal tagline or hook line",
+    "audience": "creator / SaaS social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred line, wavy underline the full line width",
+    "palette_note": "near-black ground, white type, mustard-yellow wavy underline",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "line > underline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (Poppins-like) (est.)",
+    "weights_scale": "bold ~3% H",
+    "placement": "centred",
+    "line_breaks": "1 line",
+    "kinetic": ["word-by-word", "underline-draw", "slide-in"],
+    "readability": "high once settled"
+  },
+  "motion": {
+    "summary": "Words pop up from slightly below one after another while a wavy underline extends beneath them, keeping pace with the text. Everything settles in under half a second and holds.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "quick ease-out rise per word (est.)",
+    "timing": "words and underline 0–0.43 s; hold 0.43–1.5 s (measured)",
+    "principles": "overlap: underline length tracks the last revealed word",
+    "relationships": "underline growth is locked to the text reveal"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "instant build, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook"],
+    "beats": [{"t": 0.43, "role": "hook", "what": "tagline fully underlined"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) word-based position/opacity animator, wavy path with Trim Paths matched to text timing",
+    "remotion_approach": "per-word translateY spring; SVG sine path with strokeDashoffset driven by the same progress value",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Wavy underline grows in step with the words",
+      "technique_tags": ["underline-draw", "word-by-word"],
+      "t_start": 0.0, "t_end": 0.43,
+      "what": "A squiggly underline extends under the line exactly as far as the words revealed so far, so text and underline finish together.",
+      "why_it_works": "Shared progress makes the line feel handwritten in real time; the wave adds friendliness to a plain sans.",
+      "sequence": ["first word rises with a short squiggle under it", "each new word extends the squiggle", "both finish together", "hold"],
+      "timing_easing": "~0.4 s total, ease-out per word (measured hold start)",
+      "requirements": "one line of text",
+      "suitable_for": "taglines, hooks, captions",
+      "unsuitable_for": "multi-line copy",
+      "variations": "underline only the key words; zigzag or dashed line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy and friendly but very basic; small type",
+  "notable": false
+}

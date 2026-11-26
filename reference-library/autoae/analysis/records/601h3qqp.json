@@ -1,0 +1,80 @@
+{
+  "code": "601h3qqp",
+  "title": "Highlighted List Animation with Top 3 Focus",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing headline followed by a seven-row ranked list with thumbnails, the top three underlined",
+    "purpose": "ranked list / top-N reveal",
+    "audience": "creator and commentary viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["list-reveal", "title-card"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "headline centred upper third; list is a left-aligned column of small thumbnail + name rows near centre",
+    "palette_note": "deep purple-navy ground with faint grid and violet bottom gradient; white glowing type; red underline bars on top three; each thumbnail a different pastel",
+    "lighting": "white glow on the headline",
+    "depth": "flat-2d",
+    "texture": "faint grid",
+    "hierarchy": "headline, then top-3 rows > remaining rows"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (Bebas/Anton-like, est.)",
+    "weights_scale": "headline ~9% H; rows ~3.5% H",
+    "placement": "headline centred; rows left-aligned",
+    "line_breaks": "headline one line; one name per row",
+    "kinetic": ["slide-in", "blur-in", "underline-draw"],
+    "readability": "headline high; rows small but clear"
+  },
+  "motion": {
+    "summary": "The headline slides in with directional blur and glow, holds, then whips off. The list rows cascade in from the bottom, and red underline bars draw under the top three names.",
+    "techniques": ["stagger-cascade", "trail-motion-blur", "glow-pulse"],
+    "easing": "headline whips with blur in/out; rows ease-out quickly (est.)",
+    "timing": "headline in 0.1–0.6 s; hold 0.73–1.33 s (measured); exit 1.4–1.6 s; rows cascade 1.8–2.4 s; underlines 2.4–2.9 s; hold 2.2–4.03 s (measured hold) (est.)",
+    "principles": "overlap: rows arrive while the headline exit blur fades",
+    "relationships": "list rows rise as one column with small stagger; underlines run top to bottom"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.4, "type": "whip-pan", "duration": 0.3, "basis": "estimated", "note": "headline blurs off sideways"}], "rhythm": "title beat, whip, list beat, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "table"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "headline"},
+      {"t": 2.0, "role": "reveal", "what": "list appears"},
+      {"t": 2.6, "role": "emphasis", "what": "top three underlined"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text with Directional Blur + Glow, list rows with position stagger, red shape bars with scale X",
+    "remotion_approach": "headline translateX with CSS blur; rows map with spring and index delay; underline divs scaleX with transform-origin left, delay by index",
+    "assets_needed": "seven thumbnails",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Ranked list with top-N underline strike",
+      "technique_tags": ["stagger-cascade", "underline-draw"],
+      "t_start": 1.8, "t_end": 2.9,
+      "what": "A column of thumbnail + name rows cascades in; then accent bars draw under only the first few rows to single them out.",
+      "why_it_works": "Shows the full set for context but tells the eye where to look with one colour cue.",
+      "sequence": ["rows rise from below with small stagger", "list settles", "underline bars draw under rows 1–3 top to bottom"],
+      "timing_easing": "rows ~0.6 s; underlines ~0.15 s each (est.)",
+      "requirements": "list data, one accent colour",
+      "suitable_for": "top-N rankings, shortlists, winners",
+      "unsuitable_for": "lists over ~10 rows",
+      "variations": "highlight boxes; dim the non-highlighted rows",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear ranking idea; glow headline and grid ground are generic, rows are tiny",
+  "notable": false
+}

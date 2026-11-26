@@ -1,0 +1,105 @@
+{
+  "code": "onsoqoze",
+  "title": "SaaS Style Gradient Oval Text Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.83 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a welcome line with a colour sweep, then a spinning gradient-outline oval that settles with concentric echoes and types a short claim",
+    "purpose": "short SaaS-style text sting",
+    "audience": "SaaS and creator brands",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one centred line, then a centred pill with three larger concentric ovals around it",
+    "palette_note": "charcoal with a dot grid and a violet top wash; then magenta blobs; red-to-violet gradient strokes; white type with a pink highlight band",
+    "lighting": "neon-like glow on strokes",
+    "depth": "flat-2d",
+    "texture": "dot grid, soft blobs, frame-noise flicker",
+    "hierarchy": "pill text > rings > background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light geometric sans (est.)",
+    "weights_scale": "~2.5% H light",
+    "placement": "centred",
+    "line_breaks": "one line",
+    "kinetic": ["word-by-word", "typewriter", "other:colour-sweep"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Words appear and a pink colour band sweeps through the letters like a highlighter passing over them. After a cut, a gradient-stroked pill spins in at an angle, levels out while concentric ovals ripple out around it, and the claim types inside with the same pink sweep.",
+    "techniques": ["orbit-rotation", "path-draw-stroke", "glow-pulse", "stagger-cascade"],
+    "easing": "ease-out spin into level (est.)",
+    "timing": "line 1 words 0.5–1.3 s with sweep; cut 1.87 s (measured); pill spin 1.8–2.4 s (peak ~1.9 s); rings out 2.2–2.6 s; typing 2.8–4.2 s; jittery diff throughout suggests animated noise in the ground",
+    "principles": "follow-through: outer rings arrive after the pill settles",
+    "relationships": "rings share the pill's centre and expand outward from it"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 1.87, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "two quick text beats"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "gradient-blob", "grid-background", "search-bar"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 1.3, "role": "hook", "what": "welcome line"},
+      {"t": 4.2, "role": "emphasis", "what": "claim typed in the pill"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rect with gradient stroke and rotation keys, offset paths for rings, text animator with fill-colour range selector",
+    "remotion_approach": "div pill with gradient border (border-image or SVG); rotate interpolate to 0; rings as scaled copies with staggered opacity; colour sweep via per-char colour based on index vs progress",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Highlighter colour band sweeps through letters",
+      "technique_tags": ["other:colour-sweep", "word-by-word"],
+      "t_start": 0.5, "t_end": 1.3,
+      "what": "As words appear, a band of accent colour travels left to right across the characters, tinting a few at a time before they return to white.",
+      "why_it_works": "It adds direction and a branded colour to plain light text without boxes or underlines.",
+      "sequence": ["words fade in", "accent band enters at the left", "band moves across ~5 chars wide", "letters return to white behind it"],
+      "timing_easing": "~0.8 s, linear sweep (est.)",
+      "requirements": "per-char colour",
+      "suitable_for": "titles, typed prompts",
+      "unsuitable_for": "long paragraphs",
+      "variations": "band is a gradient; band leaves letters coloured",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Spinning pill levels out with ripple rings",
+      "technique_tags": ["orbit-rotation", "glow-pulse"],
+      "t_start": 1.87, "t_end": 2.6,
+      "what": "A gradient-outlined pill spins in at an angle, decelerates to horizontal, and concentric oval outlines ripple outward from it.",
+      "why_it_works": "The spin-to-level gives a satisfying lock, and the ripples announce the field is ready for input.",
+      "sequence": ["pill enters rotated ~30°", "rotates to 0 with ease-out", "rings expand outward in sequence"],
+      "timing_easing": "~0.6 s (est.)",
+      "requirements": "pill shape",
+      "suitable_for": "prompt bars, buttons, badges",
+      "unsuitable_for": "dense UI",
+      "variations": "rings pulse on each typed word",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "nice neon colour and a satisfying pill lock; light text, noisy flicker and placeholder copy make it thin",
+  "notable": false
+}

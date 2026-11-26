@@ -1,0 +1,167 @@
+{
+  "code": "pinz1aww",
+  "title": "Neon Glow Animation with Bold Character Icons",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + 1 strip 0.9–1.2 s @30fps (10 frames)",
+  "content": {
+    "subject": "two generic person icons each with a name above and a yellow money figure below, linked by a dashed line the camera travels along",
+    "purpose": "compare two people or roles by a number (salary, earnings, followers)",
+    "audience": "finance and creator explainers",
+    "genre": [
+      "business-finance",
+      "educational-explainer",
+      "2d-motion-graphics"
+    ],
+    "use_case": [
+      "comparison",
+      "stat-highlight"
+    ],
+    "tone": [
+      "playful",
+      "energetic"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one icon centred per view; label above, figure below; dashed connector runs horizontally to the next icon",
+    "palette_note": "near-black ground with faint hand-drawn grid lines; white glowing icon and label; yellow figure",
+    "lighting": "soft white glow on icons",
+    "depth": "flat-2d",
+    "texture": "hand-drawn grid lines and specks that boil (re-jitter) every couple of frames",
+    "hierarchy": "figure and icon > name label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold caps for labels and figures (est.)",
+    "weights_scale": "label ~4% W, figure ~4.5% W",
+    "placement": "above and below each icon",
+    "line_breaks": "one line each",
+    "kinetic": [
+      "typewriter",
+      "slide-in"
+    ],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "An icon pops in and its label types on letter by letter, with the figure sliding up below. The camera pans along a dashed line to a second icon that repeats the build, while the whole frame boils with a hand-drawn jitter.",
+    "techniques": [
+      "stagger-cascade",
+      "path-draw-stroke",
+      "other:frame-boil"
+    ],
+    "easing": "quick pops; pan ease-in-out with blur (est.)",
+    "timing": "icon 1 and label 0.0–0.6 s; figure 0.5–0.8 s; pan along line ~1.4–2.3 s; icon 2 label ~2.2–2.7 s; settle ~2.9 s; background specks and grid re-jitter every 1–2 frames throughout (measured on 0.9–1.2 s strip)",
+    "principles": "overlap: dashed line draws as the camera moves",
+    "relationships": "dashed line links the two characters; camera follows it"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {
+        "t": 1.5,
+        "type": "whip-pan",
+        "duration": 0.8,
+        "basis": "estimated",
+        "note": "camera follows the dashed line to the second character"
+      }
+    ],
+    "rhythm": "build, travel, build"
+  },
+  "camera_3d": {
+    "moves": [
+      "pan",
+      "follow"
+    ],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "icons",
+    "counter-number",
+    "hand-drawn-doodle",
+    "arrows-callouts"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "setup",
+      "comparison"
+    ],
+    "beats": [
+      {
+        "t": 0.8,
+        "role": "setup",
+        "what": "person 1 with figure"
+      },
+      {
+        "t": 2.67,
+        "role": "comparison",
+        "what": "person 2 with figure"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) wiggle/posterize-time on a grid layer for boil, text type-on animators, null pan along a dashed stroke",
+    "remotion_approach": "seeded random offsets on the background re-rolled every 2 frames; per-letter type-on; container translateX pan; SVG dashed line",
+    "assets_needed": "person icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Hand-drawn boil on a dark explainer ground",
+      "technique_tags": [
+        "other:frame-boil"
+      ],
+      "t_start": 0.0,
+      "t_end": 4.0,
+      "what": "The background grid and stray specks re-jitter every couple of frames, like stop-motion or chalk animation, while the foreground graphics animate normally.",
+      "why_it_works": "Constant low-level texture motion makes a simple flat explainer feel hand-made and alive even during holds.",
+      "sequence": [
+        "grid lines drawn slightly wobbly",
+        "positions re-randomised every 2 frames",
+        "foreground stays smooth"
+      ],
+      "timing_easing": "specks and grid re-jitter every 1–2 frames at 30 fps (strip measured 0.9–1.2 s), plus a slow drift of the whole frame",
+      "requirements": "hand-drawn style background layer",
+      "suitable_for": "explainers, finance and money breakdowns, creator content",
+      "unsuitable_for": "premium-clean brands",
+      "variations": "boil on outlines of icons too; boil only during holds",
+      "basis": "mixed"
+    },
+    {
+      "family": "DATA",
+      "name": "Character-plus-figure stops linked by a dashed path",
+      "technique_tags": [
+        "path-draw-stroke",
+        "typewriter"
+      ],
+      "t_start": 0.0,
+      "t_end": 2.9,
+      "what": "Each person icon gets a name above and a number below; the camera travels along a dashed line from one to the next so the two figures are compared in sequence.",
+      "why_it_works": "Showing one figure at a time keeps focus, and the connecting line says these are being compared.",
+      "sequence": [
+        "icon pops",
+        "name types on",
+        "figure slides up",
+        "pan along dashed line",
+        "repeat for next icon"
+      ],
+      "timing_easing": "~1.4 s per stop (est.)",
+      "requirements": "two or more people or roles with a number each",
+      "suitable_for": "salary comparisons, creator earnings, role contrasts",
+      "unsuitable_for": "large datasets",
+      "variations": "figure counts up; final pull-back shows all characters",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the boil texture is a nice cheap trick; icons and type are basic",
+  "notable": false
+}

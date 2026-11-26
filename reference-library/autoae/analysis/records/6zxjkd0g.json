@@ -1,0 +1,104 @@
+{
+  "code": "6zxjkd0g",
+  "title": "4-Point Causal Diagram Animation",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a central circled title on graph paper is linked by hand-drawn red arrows to four black-and-white archival photos",
+    "purpose": "show a cause and its four connected people, events or effects, investigator-board style",
+    "audience": "history, documentary and explainer channels",
+    "genre": ["history-documentary", "educational-explainer"],
+    "use_case": ["chart-story", "list-reveal", "hook-opener"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; hub title centred, four photo frames at corners; close-ups reframe on each node before a final wide",
+    "palette_note": "off-white graph-paper grid with soft vignette, desaturated B&W photos, one saturated red marker colour for circles and arrows, black sans title",
+    "lighting": "vignette darkening edges; photos have their own dramatic side-light",
+    "depth": "layered-2.5d",
+    "texture": "graph-paper grid, slight defocus on idle elements",
+    "hierarchy": "circled hub title > photos > red arrows"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk medium (est.)",
+    "weights_scale": "medium ~5% W in close-up, ~3% W in final wide",
+    "placement": "centre hub",
+    "line_breaks": "single line",
+    "kinetic": ["blur-in", "underline-draw"],
+    "readability": "high in close-ups, medium in the wide"
+  },
+  "motion": {
+    "summary": "The title racks into focus on graph paper and a red marker ring draws around it. The frame then snaps between close-ups of each photo as arrows and circles are scribbled onto them, and finally lands on the full board.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "other:focus-pull-in"],
+    "easing": "slow ease-out focus pull at the start; snap reframes are near-instant (flow spikes on strip at ~3.0, 3.7, 4.4, 5.4 s) (est.)",
+    "timing": "focus-in 0.1–1.0 s; ring draws ~1.2–1.5 s; reframes/cuts ~3.0, 3.7, 4.4, 5.4 s (measured cut markers); final wide holds 5.4–10.1 s",
+    "principles": "anticipation: blurred start; staging: each close-up isolates one node",
+    "relationships": "marker strokes always draw from the hub outward to a node"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 3.0, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "snap reframe to next node"},
+      {"t": 4.37, "type": "hard-cut", "duration": 0, "basis": "measured"},
+      {"t": 5.4, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "to final wide board"}
+    ],
+    "rhythm": "slow open, quick 0.7 s node-to-node beats, long wide hold"
+  },
+  "camera_3d": {
+    "moves": ["rack-focus", "zoom-snap", "pan"],
+    "perspective": "2D board with depth-of-field blur",
+    "parallax": "slight; defocused photos at edges",
+    "lighting_materials": "paper grid, photographic prints"
+  },
+  "graphics": ["photo-frames", "hand-drawn-doodle", "arrows-callouts", "grid-background", "network-graph"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "reveal"],
+    "beats": [{"t": 1.4, "role": "hook", "what": "title circled"}, {"t": 3.0, "role": "explanation", "what": "nodes visited one by one"}, {"t": 5.4, "role": "reveal", "what": "whole causal board shown"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D camera with cut keyframes, hand-drawn stroke assets revealed with Trim Paths or stroke write-on, Camera Lens Blur for focus",
+    "remotion_approach": "board as one large div; Sequence per close-up with a transform jump; SVG hand-drawn paths with strokeDashoffset; CSS blur for focus pull",
+    "assets_needed": "grid paper texture, four photos, hand-drawn ellipse and arrow SVGs",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Investigator board: marker circles and arrows link a hub to photo nodes",
+      "technique_tags": ["path-draw-stroke", "other:hand-drawn-annotation"],
+      "t_start": 1.2, "t_end": 5.4,
+      "what": "A red marker ring is scribbled around a title, then arrows draw from it to photos and a second ring circles a face in each.",
+      "why_it_works": "Hand-drawn red over neutral paper reads as someone making the connection live, which adds urgency and authorship.",
+      "sequence": ["ring draws round the hub", "arrow draws toward a node", "ring circles the subject in the photo", "repeat per node"],
+      "timing_easing": "~0.3–0.5 s per stroke, linear-ish write-on (est.)",
+      "requirements": "hand-drawn ellipse and arrow paths, neutral background, one accent colour",
+      "suitable_for": "cause-and-effect, who-is-who, investigative history",
+      "unsuitable_for": "polished corporate data",
+      "variations": "yellow highlighter instead of red; string-and-pins variant",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Snap-cut tour of nodes before the wide reveal",
+      "technique_tags": ["zoom-snap", "other:close-to-wide-reveal"],
+      "t_start": 3.0, "t_end": 5.4,
+      "what": "Instead of panning, the edit jumps between tight framings of each node, roughly every 0.7 s, then cuts to the full board.",
+      "why_it_works": "Jumps keep pace high and let each node own the frame; the wide pull-back shows how they all connect.",
+      "sequence": ["close on node 1", "cut close on node 2", "cut close on node 3", "cut to full board"],
+      "timing_easing": "0.7–1.0 s per close-up, hard cuts (measured cut times)",
+      "requirements": "a layout big enough to crop into",
+      "suitable_for": "diagrams with 3–6 nodes",
+      "unsuitable_for": "one-idea scenes",
+      "variations": "whip-pan between nodes; end on a slow push-in",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong red-marker identity and pacing; graph-paper and rack-focus look is a common doc trope, wide shot gets small",
+  "notable": false
+}

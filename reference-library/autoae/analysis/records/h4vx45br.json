@@ -1,0 +1,79 @@
+{
+  "code": "h4vx45br",
+  "title": "Character Promo Animation Headline and Three Photo Cards",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a seated presenter talking on a light studio sweep, with a three-line headline above and three photo cards fanned beside him",
+    "purpose": "talking-head promo overlay: headline and sample cards pop on in the first 1.5 s, then the speaker carries the rest",
+    "audience": "social viewers; creator or product audiences",
+    "genre": ["social-creator", "product-ad"],
+    "use_case": ["hook-opener", "testimonial-quote", "feature-showcase"],
+    "tone": ["warm-friendly", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; presenter full-body seated, centred in the lower two-thirds; headline block top-centre; cards fanned at left mid-height overlapping the presenter's side",
+    "palette_note": "pale grey seamless sweep, black-clad presenter on a navy chair, red key word with a soft red glow, dark grey support lines, muted green photo cards",
+    "lighting": "soft studio front light; red glow behind the key word",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "red key word > presenter > cards > support lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "grotesque sans, bold key word, medium support lines (est.)",
+    "weights_scale": "key word ~13% W bold; lines above/below ~6% W and ~4% W",
+    "placement": "top-centre stack",
+    "line_breaks": "3 lines: setup / key word / small sign-off",
+    "kinetic": ["word-by-word", "other:pixel-block-dissolve"],
+    "readability": "high; holds ~8 s"
+  },
+  "motion": {
+    "summary": "The headline assembles while square pixel blocks in red flicker around the key word and dissolve away, then three photo cards fan out from behind the presenter on a quick arc. After about 1.5 s all graphics hold and only the talking footage moves.",
+    "techniques": ["stagger-cascade", "collage-pop", "glow-pulse"],
+    "easing": "snappy card fan with slight overshoot (est.)",
+    "timing": "headline 0.1–1.0 s; pixel blocks 0.5–1.1 s; card fan 1.0–1.6 s; hold 1.53–9.5 s (measured)",
+    "principles": "overlap: cards begin while the sign-off line is still typing",
+    "relationships": "cards emerge from behind the presenter so he appears to 'present' them"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "1.5 s graphic burst, then a long talking hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "photo-frames"],
+  "audio": {"present": true, "notes": "not listened; talking-head footage suggests voice-over or dialogue"},
+  "story": {
+    "structure": ["hook", "proof"],
+    "beats": [
+      {"t": 0.57, "role": "hook", "what": "red key word lands with pixel blocks"},
+      {"t": 1.87, "role": "proof", "what": "three sample cards fanned beside the speaker"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) keyed or rotoscoped talking-head footage; text with a pixel-square particle or mosaic animator; card layers rotating from a shared anchor",
+    "remotion_approach": "OffthreadVideo of a keyed presenter; headline with staggered opacity; random small squares with flicker opacity around the key word; cards with rotate() from a shared transform-origin",
+    "assets_needed": "keyed presenter footage, 3 photos",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Speaker-first overlay: build fast, then get out of the way",
+      "technique_tags": ["collage-pop", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 1.6,
+      "what": "All overlay graphics (headline, glow, cards) build in the first ~1.5 s and then stay fixed while the presenter talks.",
+      "why_it_works": "The hook is read before the speaker's first sentence ends, and static overlays don't compete with the face for the rest.",
+      "sequence": ["headline builds with a flicker accent on the key word", "cards fan out from behind the speaker", "everything locks"],
+      "timing_easing": "~1.5 s total build (measured hold start 1.53 s)",
+      "requirements": "keyed speaker footage with space above the head",
+      "suitable_for": "UGC-style ads, testimonials, creator talking heads",
+      "unsuitable_for": "silent motion-led pieces",
+      "variations": "cards swap on keywords in the speech; key word pulses on emphasis",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "practical and readable, but the pixel flicker and glow are generic and nothing moves after 1.5 s",
+  "notable": false
+}

@@ -1,0 +1,71 @@
+{
+  "code": "cg1a2jbn",
+  "title": "Paper Tear Reveal with Particle Effect Logo Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a grey sheet tears open horizontally, a colourful logo rises through the gap, then the whole frame dissolves into noise and resolves to a desaturated logo with a caption",
+    "purpose": "short logo sting with a texture-heavy reveal",
+    "audience": "brands, channels",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "horizontal torn band across the middle; logo centred in it; final frame logo centred with caption beneath",
+    "palette_note": "flat light-grey paper over a darker grey band; violet logo orb that later goes monochrome grey; faint white floating specks",
+    "lighting": "flat, soft shadow under the orb",
+    "depth": "layered-2.5d",
+    "texture": "paper tear edges, noise dissolve",
+    "hierarchy": "logo > caption"
+  },
+  "typography": {"present": true, "faces": "light italic sans (est.)", "weights_scale": "~1.2% W", "placement": "below the logo", "line_breaks": "one line", "kinetic": ["typewriter"], "readability": "low; very faint and small"},
+  "motion": {
+    "summary": "Two torn paper edges pull apart vertically, opening a band, and the logo orb rises into it. The image then breaks into noisy grain that thickens to fill the frame and clears to a quieter, desaturated version of the logo while a caption types on.",
+    "techniques": ["mask-reveal", "ease-out-entrance", "particle-burst"],
+    "easing": "tear opens with ease-out; noise dissolve ramps in then out (est.)",
+    "timing": "tear opens 0.1–0.8 s; logo rises 0.4–1.1 s; dissolve 1.6–2.3 s (strip peak ~1.8–2.4 s); caption 2.4–2.9 s; holds 2.3–3.27 and 3.3–4.0 s (measured)",
+    "principles": "overlap: logo rise starts while the tear is still opening",
+    "relationships": "the tear gap frames the logo; the dissolve converts the whole scene at once"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.6, "type": "pixel-tile", "duration": 0.7, "basis": "estimated", "note": "grain/noise dissolve from colour scene to monochrome end card"}], "rhythm": "fast: reveal in 1 s, dissolve 0.7 s, short hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [
+      {"t": 1.0, "role": "reveal", "what": "logo inside the tear"},
+      {"t": 2.4, "role": "ending", "what": "monochrome end card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) torn-edge masks animated apart, logo position keys, a noise/dissolve or particle effect (e.g. CC Pixel Polly or turbulent dissolve) with a colour-to-grey grade",
+    "remotion_approach": "two divs with jagged clip-path edges translating apart; logo spring translateY; dissolve via a canvas/shader threshold over random noise per pixel, crossfading to the grey card",
+    "assets_needed": "logo, paper texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Noise-grain dissolve from colour to monochrome end card",
+      "technique_tags": ["pixel-tile", "particle-burst"],
+      "t_start": 1.6, "t_end": 2.3,
+      "what": "The coloured scene breaks into fine random grain that spreads until the frame is all noise, then clears onto a desaturated, calmer version of the same logo.",
+      "why_it_works": "Grain makes the change of mood feel organic, and keeping the logo in place makes it read as the same object transformed.",
+      "sequence": ["grain appears at the edges and over the logo", "grain thickens across the frame", "colour drains", "grain clears onto the grey card"],
+      "timing_easing": "~0.7 s, ramp in and out (est.)",
+      "requirements": "noise threshold effect",
+      "suitable_for": "mood shifts, closing cards, 'then vs now'",
+      "unsuitable_for": "crisp corporate idents",
+      "variations": "grain reveals a different logo; colour to colour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "interesting texture idea, but flat grey paper and a nearly invisible caption weaken it",
+  "notable": false
+}

@@ -1,0 +1,1428 @@
+{
+  "video": "video_026",
+  "topic": "Let's design Stripe: one $20 payment followed through the card vault, idempotency keys, Radar, Ledger, webhooks/Kafka, DocDB and rate limits, then Stripe Pay for AI agents",
+  "sampling": "8 contact sheets at 1 fps (149 frames) + 14 frame_strip close-ups at 30 fps (551 frames: 0.0-1.3, 2.4-3.4, 4.0-5.3, 7.2-8.5, 13.9-15.2, 24.3-25.6, 32.9-34.2, 40.2-41.5, 64.6-65.9, 82.6-83.9, 98.7-100.0, 117.9-119.2, 127.7-129.0, 144.3-145.6) + measure_frame on f100, f440, f1650. Shots 10-11, 13-14, 16, 18-19, 21-22 internals come from the sheets only (est.).",
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 2.63,
+      "narration": "Let's design Stripe. Stripe moves money",
+      "visual_concept": "Brand icon flies through a tunnel of floating cards, tilts flat into an isometric platform and explodes upward into a labelled layer stack: the whole architecture (Card vault, Idempotency keys, Radar, Ledger, Redis, DocDB/MongoDB) shown once as a table of contents",
+      "layout": "No narrator. Stack centred 0.30-0.62 H, wordmark 'stripe' at ~0.72 H, caption at 0.19 H",
+      "elements": [
+        "3d-brand-icon",
+        "card-tunnel-bg",
+        "iso-layer-stack",
+        "mono-leader-labels",
+        "brand-wordmark"
+      ],
+      "caption_style": "standard (keyword-box on 'Stripe.')",
+      "animations": [
+        {
+          "what": "icon tilts from frontal to flat iso platform",
+          "type": "3D rotateX + drop",
+          "from": "upper centre",
+          "start": 0.0,
+          "end": 0.27,
+          "easing": "ease-in-out",
+          "basis": "measured: f0-f8",
+          "notes": "lands f8 with a thin purple ripple ring expanding on the floor (f8-f11)"
+        },
+        {
+          "what": "white block splits into layers that rise into an exploded stack",
+          "type": "explode-up stagger",
+          "from": "platform",
+          "start": 0.4,
+          "end": 0.8,
+          "easing": "ease-out",
+          "basis": "measured: f12-f24",
+          "notes": "platform fades out f16-f18; labels blur in on leader lines one by one f19-f23"
+        },
+        {
+          "what": "wordmark",
+          "type": "blur-in",
+          "from": "in place",
+          "start": 0.4,
+          "end": 0.43,
+          "easing": "n/a",
+          "basis": "measured: f12"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip dark->light + globe emerges from the stack (scale/dissolve)",
+        "duration": 0.13,
+        "basis": "measured: f76-f80"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-ISO-STACK-TOC",
+        "OBJ-FLYIN-BLUR",
+        "CAP-WORD-BLUR-IN",
+        "CAP-KEYWORD-SELECT-BOX"
+      ]
+    },
+    {
+      "id": 2,
+      "start": 2.63,
+      "end": 6.07,
+      "narration": "for millions of businesses, $1.9 trillion last year,",
+      "visual_concept": "3D earth with merchant logo nodes (Shopify, Wix etc.) on leader lines; payment arcs with amounts in many currencies accumulate over the globe while the headline unit rolls up million -> billion -> trillion",
+      "layout": "Light theme. Globe 0.31-0.50 H centre, figure line under it, narrator from 0.72 H",
+      "elements": [
+        "earth-render",
+        "merchant-logo-chips",
+        "arc-lines",
+        "currency-amount-tags",
+        "brand-icon",
+        "big-figure"
+      ],
+      "caption_style": "other: light-bg invert (dark active, grey prior, pale-blue box)",
+      "animations": [
+        {
+          "what": "merchant chips pop in on leaders",
+          "type": "stagger pop",
+          "from": "around globe",
+          "start": 2.83,
+          "end": 3.37,
+          "easing": "ease-out",
+          "basis": "measured: f85-f101",
+          "notes": "~3-5 f stagger, leader draws toward globe"
+        },
+        {
+          "what": "unit word rolls million -> billion -> trillion",
+          "type": "vertical roll",
+          "from": "below",
+          "start": 4.13,
+          "end": 4.43,
+          "easing": "ease-in-out",
+          "basis": "measured: f124-f133",
+          "notes": "each roll 3-4 f, '$1.9' stays fixed"
+        },
+        {
+          "what": "arcs and currency tags accumulate, purple rim glow grows",
+          "type": "additive build",
+          "from": "globe surface",
+          "start": 4.4,
+          "end": 5.3,
+          "easing": "linear accumulate",
+          "basis": "measured: f132-f159"
+        }
+      ],
+      "transition_out": {
+        "type": "slide/replace (threat deck begins)",
+        "duration": 0.2,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-GLOBE-TRANSACTION-ARCS",
+        "TXT-UNIT-ESCALATION-ROLL",
+        "TXT-SOURCE-FOOTNOTE",
+        "CAP-LIGHT-BG-INVERT",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 3,
+      "start": 6.07,
+      "end": 11.0,
+      "narration": "so it can never leak a card, charge twice, let a thief through, lose a cent, or go down.",
+      "visual_concept": "Threat deck: one prop per failure, each sliding in from the right over the previous one: card + red server.log line, phone with duplicate -$20 notifications, CCTV face + APPROVED terminal, penny + receipt $20.00 vs $19.99, rack with red '503 Service Unavailable'",
+      "layout": "Light theme. Prop centred 0.33-0.55 H, chapter rail appears at 0.29 H",
+      "elements": [
+        "credit-card-render",
+        "server-log-strip",
+        "phone-notification",
+        "cctv-frame",
+        "card-terminal",
+        "penny",
+        "receipt",
+        "server-rack"
+      ],
+      "caption_style": "other: light-bg invert",
+      "animations": [
+        {
+          "what": "next prop slides in from right, previous shrinks and recedes up-left",
+          "type": "push-left with motion blur",
+          "from": "right",
+          "start": 7.27,
+          "end": 7.5,
+          "easing": "ease-out",
+          "basis": "measured: f218-f225",
+          "notes": "same move at 8.23-8.47 (terminal, f246-f253)"
+        },
+        {
+          "what": "second notification drops onto the first then splits into two rows",
+          "type": "drop + duplicate",
+          "from": "top",
+          "start": 7.7,
+          "end": 7.83,
+          "easing": "ease-out",
+          "basis": "measured: f230-f235",
+          "notes": "the new one has red -$20.00"
+        },
+        {
+          "what": "chapter labels appear on the rail one per threat",
+          "type": "rail build",
+          "from": "left",
+          "start": 9.0,
+          "end": 14.0,
+          "easing": "n/a",
+          "basis": "estimated from sheets"
+        }
+      ],
+      "transition_out": {
+        "type": "slide/replace",
+        "duration": 0.2,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "TRN-DECK-SLIDE-RECEDE",
+        "UI-CHAPTER-RAIL-STAT",
+        "OBJ-FLYIN-BLUR"
+      ]
+    },
+    {
+      "id": 4,
+      "start": 11.0,
+      "end": 14.27,
+      "narration": "Let's follow one $20 payment through the systems it built for each.",
+      "visual_concept": "The hero object of the reel: a phone showing a coffee-shop checkout (Fernhollow, $20.00, Pay button). It returns in almost every chapter",
+      "layout": "Light. Phone 0.33-0.57 H centred, rail at 0.29 H with '0 charges' stat right",
+      "elements": [
+        "phone-checkout-ui",
+        "chapter-rail",
+        "rail-stat"
+      ],
+      "caption_style": "other: light-bg invert, keyword box on '20' and 'systems'",
+      "animations": [
+        {
+          "what": "phone rises in",
+          "type": "fly-in + blur",
+          "from": "bottom",
+          "start": 11.0,
+          "end": 11.3,
+          "easing": "ease-out",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip light->dark, phone held",
+        "duration": 0.13,
+        "basis": "measured: f425-f429"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-REDRAWN-INTERFACE",
+        "UI-CHAPTER-RAIL-STAT",
+        "TRN-CROSS-DISSOLVE",
+        "DIA-PAYLOAD-THREAD"
+      ]
+    },
+    {
+      "id": 5,
+      "start": 14.27,
+      "end": 20.3,
+      "narration": "First, the card. The card box on your checkout is an iFrame served by Stripe, so the number never touches your server.",
+      "visual_concept": "Card field lifts out of the phone and scales up; it is then shown inside a browser with DevTools revealing the iframe src=js.stripe.com; the number bypasses the merchant's server box",
+      "layout": "Dark. Stage 0.31-0.60 H",
+      "elements": [
+        "card-input-ui",
+        "browser-window",
+        "devtools-panel",
+        "server-box",
+        "flow-arrow"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "card field extracted from phone and scaled up while phone sinks",
+          "type": "extract + scale",
+          "from": "phone",
+          "start": 15.07,
+          "end": 15.2,
+          "easing": "ease-out",
+          "basis": "measured: f452-f456"
+        },
+        {
+          "what": "rail head moves to CARD dot",
+          "type": "rail advance",
+          "from": "left",
+          "start": 14.6,
+          "end": 14.9,
+          "easing": "ease-out",
+          "basis": "measured: f438-f447 (est. small)"
+        }
+      ],
+      "transition_out": {
+        "type": "push / zoom into vault",
+        "duration": 0.2,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "TXT-EXTRACT-SCALE",
+        "UI-REDRAWN-INTERFACE",
+        "UI-CHAPTER-RAIL-STAT"
+      ]
+    },
+    {
+      "id": 6,
+      "start": 20.3,
+      "end": 24.3,
+      "narration": "It goes straight to Stripe's card vault, an AWS environment cut off from the rest of Stripe.",
+      "visual_concept": "Photo-real server racks in a walled cage labelled 'AWS Card Data Vault (CDV)'; camera pulls out to show it fenced off from 'website' and 'API' racks",
+      "layout": "Dark. Racks 0.31-0.60 H",
+      "elements": [
+        "server-rack-render",
+        "cage",
+        "pink-aws-label",
+        "zone-labels"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "pull-out from vault to the three zones",
+          "type": "camera pull-back",
+          "from": "vault",
+          "start": 22.37,
+          "end": 22.83,
+          "easing": "ease-out",
+          "basis": "events: burst 22.367-22.833"
+        }
+      ],
+      "transition_out": {
+        "type": "continuous (blade pull)",
+        "duration": 0.0,
+        "basis": "measured"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "CAM-ZOOM-DIVE"
+      ]
+    },
+    {
+      "id": 7,
+      "start": 24.3,
+      "end": 33.07,
+      "narration": "Every number is encrypted with AES 256, the keys live on other machines, and everything else only sees a token, so not even Stripe's own API can read your card number.",
+      "visual_concept": "A server blade slides out of the vault toward camera; its screen shows the card number, which is enciphered left to right into hex, labelled AES-256; a decryption key badge flies to a separate key server; a token JSON (pm_..., last4 4242) sits above the racks; the API's 'read card number' dotted line stops at the wall",
+      "layout": "Dark. Blade 0.32-0.45 H over dimmed racks",
+      "elements": [
+        "server-blade",
+        "mono-screen",
+        "hex-string",
+        "algo-label",
+        "key-badge",
+        "key-server",
+        "token-json-card",
+        "dotted-request-line"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "blade pulls out and scales toward camera",
+          "type": "slide-out + scale",
+          "from": "rack slot",
+          "start": 24.37,
+          "end": 24.57,
+          "easing": "ease-out",
+          "basis": "measured: f731-f737"
+        },
+        {
+          "what": "digits enciphered to hex left to right with a scrambling head",
+          "type": "cipher sweep",
+          "from": "left",
+          "start": 24.93,
+          "end": 25.37,
+          "easing": "linear",
+          "basis": "measured: f748-f761",
+          "notes": "~2 chars/frame; then reflows to 2 centred lines f762-f765 and 'AES-256' label appears f765"
+        },
+        {
+          "what": "decryption key panel slides out to a key server",
+          "type": "slide + leader arrow",
+          "from": "screen",
+          "start": 26.9,
+          "end": 28.8,
+          "easing": "ease-out",
+          "basis": "estimated from sheets"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip dark->light, phone ghost slides in over blurred racks",
+        "duration": 0.13,
+        "basis": "measured: f989-f993"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "OBJ-RACK-BLADE-PULL",
+        "TXT-CIPHER-SWEEP",
+        "FX-FOCUS-DIM",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 8,
+      "start": 33.07,
+      "end": 40.43,
+      "narration": "Next, the click. If your Wi-Fi drops and your app sends the payment twice, both requests carry the same idempotency key, a unique ID.",
+      "visual_concept": "Phone -> dashed arrow -> api.stripe.com icon; a request pill travels the arrow; Wi-Fi icon drops and a second identical request follows; two POST blocks show the same Idempotency-Key, highlighted in purple; reduced to two purple key pills",
+      "layout": "Light. Flow row at 0.34-0.44 H; code blocks 0.33-0.47 H",
+      "elements": [
+        "phone-checkout-ui",
+        "api-endpoint-icon",
+        "request-pill",
+        "wifi-icon",
+        "mono-code-block",
+        "key-highlight-pill"
+      ],
+      "caption_style": "other: light-bg invert + keyword box",
+      "animations": [
+        {
+          "what": "rail head travels CARD -> CLICK, CLICK dot rings on 'click'",
+          "type": "rail advance",
+          "from": "CARD dot",
+          "start": 33.6,
+          "end": 34.07,
+          "easing": "ease-in-out",
+          "basis": "measured: f1008-f1022 (est. at this resolution)"
+        },
+        {
+          "what": "request pill slides along the arrow to the API",
+          "type": "slide",
+          "from": "phone",
+          "start": 34.07,
+          "end": 34.2,
+          "easing": "ease-out",
+          "basis": "measured: f1022-f1026"
+        }
+      ],
+      "transition_out": {
+        "type": "dark panel rises from bottom under the key pills (push-up)",
+        "duration": 0.13,
+        "basis": "measured: f1210-f1213"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-CHAPTER-RAIL-STAT",
+        "DIA-KEY-CACHE-REPLAY",
+        "UI-REDRAWN-INTERFACE"
+      ]
+    },
+    {
+      "id": 9,
+      "start": 40.43,
+      "end": 44.77,
+      "narration": "Stripe saves the first answer under that key, so the retry gets it back instead of a second charge.",
+      "visual_concept": "Two key pills merge into one; a copy drops into an 'api.stripe.com saved responses' table and the 200 response row slides in beside it; the retry's key matches and the same response id is highlighted; a red $20 tag is rejected at the edge",
+      "layout": "Dark panel 0.34-0.47 H",
+      "elements": [
+        "key-pill",
+        "saved-responses-panel",
+        "response-row",
+        "rail-stat-counter"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "pills merge",
+          "type": "slide-under merge",
+          "from": "lower pill",
+          "start": 40.6,
+          "end": 40.73,
+          "easing": "ease-in",
+          "basis": "measured: f1218-f1222"
+        },
+        {
+          "what": "copy drops into panel slot, original turns grey",
+          "type": "drop with vertical blur",
+          "from": "above",
+          "start": 40.77,
+          "end": 40.9,
+          "easing": "ease-out",
+          "basis": "measured: f1223-f1227"
+        },
+        {
+          "what": "response row slides in from right",
+          "type": "slide + blur",
+          "from": "right",
+          "start": 40.97,
+          "end": 41.2,
+          "easing": "ease-out",
+          "basis": "measured: f1229-f1236"
+        },
+        {
+          "what": "rail stat 0 -> 1 charges",
+          "type": "digit swap",
+          "from": "n/a",
+          "start": 40.67,
+          "end": 40.7,
+          "easing": "step",
+          "basis": "measured: f1220-f1221"
+        }
+      ],
+      "transition_out": {
+        "type": "replace on dark",
+        "duration": 0.2,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-KEY-CACHE-REPLAY",
+        "TRN-PUSH-UP-BLUR",
+        "UI-CHAPTER-RAIL-STAT"
+      ]
+    },
+    {
+      "id": 10,
+      "start": 44.77,
+      "end": 52.98,
+      "narration": "Then, fraud. Before Stripe even asks your bank, Radar, a deep neural network, scores more than 1,000 signals in under 100 milliseconds.",
+      "visual_concept": "Payment line: brand icon -> VISA -> issuing bank. Two card rows (4242, 0341) enter; a Radar panel builds a pyramid neural net of purple dots; signal names list and a counter 972 -> 1,000+; a 0-100 ms timeline bar; one row gets risk_level 'highest' and not_sent_to_network",
+      "layout": "Dark. Flow row 0.33 H, Radar panel 0.36-0.54 H",
+      "elements": [
+        "flow-line",
+        "card-rows",
+        "neural-net-pyramid",
+        "signal-list",
+        "live-counter",
+        "ms-timeline",
+        "json-risk-lines"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "network pyramid builds row by row",
+          "type": "stagger dot build",
+          "from": "top",
+          "start": 49.47,
+          "end": 49.87,
+          "easing": "ease-out",
+          "basis": "estimated (burst 49.467-49.867)"
+        },
+        {
+          "what": "signal counter",
+          "type": "count-up",
+          "from": "n/a",
+          "start": 50.0,
+          "end": 51.0,
+          "easing": "expo-out (est.)",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "panel shrinks left, grid enters right",
+        "duration": 0.3,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "TXT-LIVE-COUNTER",
+        "UI-CHAPTER-RAIL-STAT"
+      ]
+    },
+    {
+      "id": 11,
+      "start": 52.98,
+      "end": 58.7,
+      "narration": "And since 92% of payments come from a card Stripe has already seen, it knows how that card behaved at other stores.",
+      "visual_concept": "Radar panel shrinks to a thumbnail with a big '92%' and source footnote (stripe.com/radar); a grid of ~90 purple card tiles; one tile enlarges into the 4242 card, then a purchase history list (other merchants, Succeeded)",
+      "layout": "Dark. Two-up: thumbnail left 0.36-0.52 H, grid right",
+      "elements": [
+        "big-percent",
+        "card-tile-grid",
+        "card-render",
+        "history-list",
+        "source-footnote"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "one tile promotes to card render",
+          "type": "hero promote",
+          "from": "grid",
+          "start": 56.0,
+          "end": 56.5,
+          "easing": "ease-out",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip dark->light",
+        "duration": 0.13,
+        "basis": "estimated (luma step at 58.7)"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "TRN-HERO-PROMOTE",
+        "TXT-SOURCE-FOOTNOTE",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 12,
+      "start": 58.7,
+      "end": 70.1,
+      "narration": "Then, the money itself. Every move is written twice in Ledger, Stripe's own bookkeeping system, $20 out of one account and $20 into another. The two sides always have to match, across 5 billion events a day.",
+      "visual_concept": "A purple $20.00 chip with the customer avatar; two dark account tiles on a 'Ledger' plinth (immutable log - double-entry); an arc draws and the chip travels along it; rows read -$20.00 and +$20.00; equation '-$20.00 + $20.00 = $0.00' with highlighted zero; then many chips/amounts fly and the rail stat jumps to 5,000,000,000 events a day",
+      "layout": "Light. Tiles 0.34-0.47 H, equation row 0.49 H",
+      "elements": [
+        "amount-chip",
+        "account-tiles",
+        "ledger-plinth",
+        "arc-path",
+        "equation-row",
+        "zero-badge",
+        "rail-stat"
+      ],
+      "caption_style": "other: light-bg invert + keyword box",
+      "animations": [
+        {
+          "what": "arc arrow draws",
+          "type": "stroke draw",
+          "from": "left tile",
+          "start": 64.6,
+          "end": 64.8,
+          "easing": "ease-out",
+          "basis": "measured: f1938-f1944"
+        },
+        {
+          "what": "chip travels along arc to right tile",
+          "type": "path follow",
+          "from": "left",
+          "start": 65.0,
+          "end": 65.73,
+          "easing": "ease-in-out",
+          "basis": "measured: f1950-f1972"
+        },
+        {
+          "what": "equation terms appear, sum badge last",
+          "type": "sequential blur-in",
+          "from": "n/a",
+          "start": 66.5,
+          "end": 68.2,
+          "easing": "n/a",
+          "basis": "estimated from sheets"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip light->dark",
+        "duration": 0.13,
+        "basis": "estimated (luma step at 70.1)"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-LEDGER-ARC-TRANSFER",
+        "UI-CHAPTER-RAIL-STAT",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 13,
+      "start": 70.1,
+      "end": 76.5,
+      "narration": "Then, how does your website know it got paid? Every change in Stripe becomes an event.",
+      "visual_concept": "Stripe dashboard row ($20.00 Succeeded) above the merchant's order page still showing 'Awaiting payment'; the Succeeded pill gets a ring; an event JSON (evt_..., payment_intent.succeeded) appears",
+      "layout": "Dark. Dashboard row 0.33 H, order card 0.37-0.45 H",
+      "elements": [
+        "dashboard-row",
+        "status-pill",
+        "order-page-card",
+        "event-json"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "order card blurs in from soft focus",
+          "type": "focus pull",
+          "from": "n/a",
+          "start": 71.0,
+          "end": 71.3,
+          "easing": "ease-out",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "event JSON shrinks into a line, brokers rise",
+        "duration": 0.3,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-REDRAWN-INTERFACE"
+      ]
+    },
+    {
+      "id": 14,
+      "start": 76.5,
+      "end": 82.6,
+      "narration": "Stripe's core business runs on Kafka, a log that hands each message to every system that needs it. 50 clusters, 700 terabytes a day,",
+      "visual_concept": "Three broker boxes on an 'Apache Kafka' plinth; a horizontal log of numbered offsets scrolls; consumer servers above pull from it via drop lines; then a wall of ~50 cluster thumbnails with a '50 clusters' counter; stat '700 TB into Kafka / day'",
+      "layout": "Dark. Log row 0.36 H, brokers 0.40 H",
+      "elements": [
+        "broker-boxes",
+        "offset-log-strip",
+        "consumer-servers",
+        "cluster-wall",
+        "rail-stat"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "offset log scrolls left",
+          "type": "linear marquee",
+          "from": "right",
+          "start": 77.1,
+          "end": 79.7,
+          "easing": "linear",
+          "basis": "estimated"
+        },
+        {
+          "what": "cluster wall",
+          "type": "pull-back multiply",
+          "from": "single cluster",
+          "start": 79.5,
+          "end": 80.0,
+          "easing": "ease-out",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "replace",
+        "duration": 0.1,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "CAM-PULLBACK-MULTIPLY",
+        "UI-CHAPTER-RAIL-STAT"
+      ]
+    },
+    {
+      "id": 15,
+      "start": 82.6,
+      "end": 84.57,
+      "narration": "built to be down less than 32 seconds a year.",
+      "visual_concept": "Nested time-scale bars: 1 year -> 1 day -> 1 hour -> 1 minute, each a segmented bar zoomed from a tick on the one above; the minute bar fills red to 32 s; '99.9999% availability target'",
+      "layout": "Dark. Bars stacked 0.33-0.48 H",
+      "elements": [
+        "segmented-bars",
+        "projection-hairlines",
+        "red-fill",
+        "big-percent"
+      ],
+      "caption_style": "standard + keyword-box on '32'",
+      "animations": [
+        {
+          "what": "each bar projects from a tick on the parent and fills its segments left to right",
+          "type": "nested zoom + fill",
+          "from": "parent tick",
+          "start": 82.7,
+          "end": 83.33,
+          "easing": "ease-out",
+          "basis": "measured: f2480-f2500 (one level per ~8 f)"
+        },
+        {
+          "what": "99.9999% line",
+          "type": "blur-in",
+          "from": "in place",
+          "start": 83.7,
+          "end": 83.77,
+          "easing": "n/a",
+          "basis": "measured: f2511-f2512"
+        }
+      ],
+      "transition_out": {
+        "type": "replace",
+        "duration": 0.1,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-NESTED-TIMESCALE-ZOOM"
+      ]
+    },
+    {
+      "id": 16,
+      "start": 84.57,
+      "end": 90.56,
+      "narration": "Stripe signs the event with your secret, posts it to your server, and if your server is down, it retries for up to three days.",
+      "visual_concept": "POST /webhook request card gains a Stripe-Signature header with a masked whsec_ secret; posts to the merchant API box which flips the order card; then the server goes down: red 'Unable to connect', and a 0-3 day axis fills with red retry ticks until a green 200",
+      "layout": "Dark. Request card 0.34 H, timeline 0.36-0.52 H",
+      "elements": [
+        "request-card",
+        "signature-line",
+        "secret-chip",
+        "server-box",
+        "retry-timeline"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "retry ticks drop on the axis then green 200 bar",
+          "type": "stagger ticks",
+          "from": "top",
+          "start": 88.0,
+          "end": 90.0,
+          "easing": "n/a",
+          "basis": "estimated from sheets"
+        }
+      ],
+      "transition_out": {
+        "type": "replace",
+        "duration": 0.1,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-RETRY-TIMELINE",
+        "UI-REDRAWN-INTERFACE"
+      ]
+    },
+    {
+      "id": 17,
+      "start": 90.56,
+      "end": 100.3,
+      "narration": "Now imagine Black Friday. Over four days in 2025, Stripe processed more than $40 billion, peaking at 152,000 transactions a minute. All of it lives in DocDB,",
+      "visual_concept": "The single $20 dashboard row multiplies into a payments table that scrolls faster and faster (day label Fri -> Sun -> Mon, rail stat counting transactions/min) until it blurs into texture; '$40 billion+' and then '152,000 / min' blur in over it with a source footnote; 152,000 then shrinks into the rail stat slot",
+      "layout": "Dark. Table 0.33-0.55 H; headline centred 0.44 H",
+      "elements": [
+        "payments-table",
+        "date-chip",
+        "big-figure",
+        "source-footnote",
+        "rail-stat"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "table scroll accelerates into blur",
+          "type": "accelerating scroll",
+          "from": "bottom",
+          "start": 92.07,
+          "end": 98.5,
+          "easing": "ease-in",
+          "basis": "events: burst 92.067-100.1 ease-in, peak 99.63"
+        },
+        {
+          "what": "152,000 docks into rail stat slot top-right",
+          "type": "shrink + move",
+          "from": "centre",
+          "start": 99.03,
+          "end": 99.2,
+          "easing": "ease-in",
+          "basis": "measured: f2971-f2976"
+        },
+        {
+          "what": "DocDB build: API box, proxies slide out, shards pop left to right, plinth wipes in",
+          "type": "stagger build",
+          "from": "top",
+          "start": 99.03,
+          "end": 99.8,
+          "easing": "ease-out",
+          "basis": "measured: f2971-f2994"
+        }
+      ],
+      "transition_out": {
+        "type": "continuous build (no cut)",
+        "duration": 0.0,
+        "basis": "measured"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-SCROLL-BLUR",
+        "TXT-DOCK-HEADER",
+        "OBJ-STAGGER-POP",
+        "TXT-SOURCE-FOOTNOTE",
+        "UI-CHAPTER-RAIL-STAT"
+      ]
+    },
+    {
+      "id": 18,
+      "start": 100.3,
+      "end": 110.17,
+      "narration": "Stripe's own database built on MongoDB, split into more than 2,000 shards.",
+      "visual_concept": "Stripe API -> proxies -> shard_a..d racks on a DocDB plinth (green 'built on MongoDB Community'); camera pulls back to a field of 2,000+ racks with a counter",
+      "layout": "Dark. Diagram 0.33-0.55 H",
+      "elements": [
+        "api-box",
+        "proxy-boxes",
+        "shard-racks",
+        "plinth-label",
+        "rack-field",
+        "counter"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "pull-back to rack field",
+          "type": "pull-back multiply",
+          "from": "4 racks",
+          "start": 104.17,
+          "end": 104.6,
+          "easing": "ease-out",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "dive into one shard",
+        "duration": 0.2,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "CAM-PULLBACK-MULTIPLY",
+        "TXT-LIVE-COUNTER"
+      ]
+    },
+    {
+      "id": 19,
+      "start": 110.17,
+      "end": 118.07,
+      "narration": "When one gets too busy, Stripe splits it and moves the data live, with zero downtime. And if it still runs hot, a Redis cluster counts every request, and a share of servers is always kept for charges, so listing old payments gets turned away before anyone's checkout does.",
+      "visual_concept": "Routing table (key range -> shard) above a red-hot shard_a; a new shard_k rack slides in and the key range 6-10 re-routes to it while an 'API uptime 99.9999%' chip stays; then three Redis boxes count 'creating charges' vs 'listing charges' live; a purple-tinted slice of servers is reserved 'creating charges only'; listing requests get red 429-style rejections while a $20 charge passes with green 200",
+      "layout": "Dark. Table 0.31 H, racks 0.35-0.53 H",
+      "elements": [
+        "routing-table",
+        "rack-red-glow",
+        "new-rack",
+        "uptime-chip",
+        "redis-boxes",
+        "dual-counters",
+        "reserved-capacity-tint",
+        "reject-tags"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "hot shard glows red, new rack slides in, routing rows rewrite",
+          "type": "split + reroute",
+          "from": "right",
+          "start": 110.13,
+          "end": 115.53,
+          "easing": "ease-out",
+          "basis": "estimated (burst 110.133-115.533)"
+        },
+        {
+          "what": "Redis counters tick",
+          "type": "live counter",
+          "from": "n/a",
+          "start": 116.0,
+          "end": 117.8,
+          "easing": "linear",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip dark->light, scene blurs out",
+        "duration": 0.13,
+        "basis": "measured: f3539-f3543"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-SHARD-SPLIT",
+        "DIA-RESERVED-CAPACITY",
+        "FX-ALARM-TINT",
+        "TXT-LIVE-COUNTER",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 20,
+      "start": 118.07,
+      "end": 127.9,
+      "narration": "So Stripe is a vault for the card, a key against double charges, a model against fraud, a ledger for every cent, a signed event for your website, and a database that splits itself under load.",
+      "visual_concept": "Recap: the horizontal chapter rail turns into a vertical list of empty chapter rows; on each recap noun the row expands and a miniature of that chapter's hero visual fills it (vault rack, key + requests, Radar net + cards, ledger equation, Stripe-Signature, DocDB shard grid)",
+      "layout": "Light. List 0.33-0.60 H, vertical rail on left edge of list",
+      "elements": [
+        "recap-rows",
+        "vertical-rail",
+        "chapter-miniatures",
+        "active-row-outline"
+      ],
+      "caption_style": "other: light-bg invert + keyword box",
+      "animations": [
+        {
+          "what": "rows unfold downward",
+          "type": "cascade unfold",
+          "from": "rail",
+          "start": 118.27,
+          "end": 118.5,
+          "easing": "ease-out",
+          "basis": "measured: f3548-f3555, ~1 f stagger"
+        },
+        {
+          "what": "row expands with miniature, outline + rail dot on the noun",
+          "type": "accordion expand",
+          "from": "row",
+          "start": 118.93,
+          "end": 119.13,
+          "easing": "ease-out",
+          "basis": "measured: f3568-f3574 ('vault')"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip light->dark; a customer card rises out of the list as the rest blurs away",
+        "duration": 0.1,
+        "basis": "measured: f3834-f3837"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "DIA-RECAP-ACCORDION",
+        "UI-CHAPTER-RAIL-STAT",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 21,
+      "start": 127.9,
+      "end": 139.97,
+      "narration": "And now Stripe is building for a new customer, AI agents. It just launched Stripe Pay, one command in the terminal that lets a business pay another business by its handle, instantly and for free. An agent can run it, once you say yes.",
+      "visual_concept": "Customer card 'Nora' with the $20 Succeeded row; it ghosts out and a terminal window appears; an announcement post card pops; then 'stripe pay @papercrane 20.00 usd' is typed, a 'Recipient found' transfer panel lists fee Free / Instant; an agent line runs the same command with --agent and waits for 'yes'",
+      "layout": "Dark. Card / terminal 0.33-0.52 H; rail gains an AGENTS dot",
+      "elements": [
+        "customer-card",
+        "terminal-window",
+        "social-post-card",
+        "mono-command",
+        "transfer-panel",
+        "confirmation-json"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "customer row blurs in",
+          "type": "blur-in",
+          "from": "in place",
+          "start": 128.3,
+          "end": 128.37,
+          "easing": "n/a",
+          "basis": "measured: f3849-f3851"
+        },
+        {
+          "what": "command typed",
+          "type": "typewriter",
+          "from": "left",
+          "start": 134.0,
+          "end": 135.0,
+          "easing": "linear",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "terminal shrinks right, phone enters left",
+        "duration": 0.3,
+        "basis": "estimated"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-PROMPT-TYPING",
+        "UI-REDRAWN-INTERFACE",
+        "UI-CHAPTER-RAIL-STAT"
+      ]
+    },
+    {
+      "id": 22,
+      "start": 139.97,
+      "end": 144.47,
+      "narration": "The next web isn't only people clicking pay, it's agents paying, and Stripe is building the rails.",
+      "visual_concept": "Phone checkout on the left, agent transfer log on the right; the log multiplies into four parallel agent transfer cards wired back to the rail ('rails' paid off literally by purple connector lines from the chapter rail)",
+      "layout": "Dark. Phone 0.33-0.48 H left, log cards right",
+      "elements": [
+        "phone-checkout-ui",
+        "agent-log-cards",
+        "connector-lines"
+      ],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {
+          "what": "log cards stack in",
+          "type": "stagger slide",
+          "from": "top",
+          "start": 142.2,
+          "end": 144.0,
+          "easing": "ease-out",
+          "basis": "estimated"
+        }
+      ],
+      "transition_out": {
+        "type": "theme flip dark->light; profile phone rises from bottom with blur",
+        "duration": 0.13,
+        "basis": "measured: f4332-f4336"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-AGENT-FANOUT-LOG",
+        "TRN-CROSS-DISSOLVE"
+      ]
+    },
+    {
+      "id": 23,
+      "start": 144.47,
+      "end": 148.67,
+      "narration": "Follow for more breakdowns and share it with a dev friend building their own checkout.",
+      "visual_concept": "Redrawn profile page: Follow tapped (ring), turns Following and followers +1; whip scroll to the reel grid; share sheet with contacts; DM thread with a checkout card, Send -> Sent",
+      "layout": "Light. Phone 0.33-0.55 H",
+      "elements": [
+        "profile-ui",
+        "tap-ring",
+        "reel-grid",
+        "share-sheet",
+        "dm-thread",
+        "checkout-card"
+      ],
+      "caption_style": "other: light-bg invert + keyword box",
+      "animations": [
+        {
+          "what": "Follow -> Following",
+          "type": "state flip after tap ring",
+          "from": "n/a",
+          "start": 144.9,
+          "end": 145.07,
+          "easing": "step",
+          "basis": "measured: f4347-f4352"
+        },
+        {
+          "what": "scroll to grid",
+          "type": "scroll blur",
+          "from": "bottom",
+          "start": 145.37,
+          "end": 145.57,
+          "easing": "ease-out",
+          "basis": "measured: f4361-f4367"
+        }
+      ],
+      "transition_out": {
+        "type": "end",
+        "duration": 0.0,
+        "basis": "measured"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-FOLLOW-ENDCARD",
+        "UI-SCROLL-BLUR",
+        "UI-SHARE-SHEET-SEND",
+        "UI-TAP-DEMO"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "TRN-CROSS-DISSOLVE",
+      "name": "Chapter theme flip light <-> dark",
+      "time_range": "2.53-2.67, 14.17-14.30, 32.97-33.10, 118.00-118.13, 127.83-127.93, 144.40-144.53",
+      "description": "Each chapter owns a theme: dark #111111 or light #F9F9F9 with a faint grid. On a chapter boundary the whole background ramps through grey in ~4 frames while the outgoing scene blurs or dissolves and the carried-over hero (phone, customer card, profile phone) stays sharp. Caption, rail and UI recolour in the same frames.",
+      "sequence": [
+        "f0: dark #111",
+        "f1: ~#3A3A3A",
+        "f2: ~#8A8A8A",
+        "f3: ~#CFCFCF",
+        "f4: #F9F9F9 settled"
+      ],
+      "duration_s": 0.13,
+      "easing": "linear-ish luma ramp",
+      "visual_requirements": "two theme token sets (bg, caption active/prior, box fill/stroke, card fills)",
+      "reproduction": "Remotion: interpolate(frame,[0,4],[0,1]) mixing two theme palettes; outgoing layer filter blur(0->12px)+opacity; hero layer above both",
+      "measurements": {
+        "colors": [
+          "#111111 dark bg",
+          "#F9F9F9 light bg"
+        ],
+        "position": "full frame"
+      },
+      "basis": "measured",
+      "status": "Existing ID (video_022). Here it is the chapter theme flip; sibling of TRN-THEME-FLIP-RECT (video_019), but a grey luma ramp instead of a growing rect."
+    },
+    {
+      "id": "UI-CHAPTER-RAIL-STAT",
+      "name": "Persistent chapter rail with live stat",
+      "time_range": "9.0-148.67",
+      "description": "Thin horizontal rail under the caption: brand icon at left, 7-8 small dots with tiny uppercase mono labels (CARD, CLICK, FRAUD, MONEY, WEBHOOKS, BLACK FRIDAY, AGENTS), a live stat readout at right ('0 charges', '5,000,000,000 events a day', '700 TB into Kafka / day', '152,000 transactions / min'). Labels are added one per threat during the hook. On a chapter word a head travels to the next dot, which gets a ring; visited dots stay purple. Big on-stage numbers can shrink and dock into the stat slot. In the recap it turns vertical and becomes the list spine.",
+      "sequence": [
+        "hook: labels appear one per named threat",
+        "chapter word: head travels ~14 f, dot rings",
+        "stat swaps or counts per chapter"
+      ],
+      "duration_s": 0.47,
+      "easing": "ease-in-out (est.)",
+      "visual_requirements": "brand icon, mono 10-11 px labels",
+      "reproduction": "Remotion: one <ChapterRail chapters activeIndex stat/> component in a top overlay layer that survives scene changes",
+      "measurements": {
+        "size_px": "bbox x 50-998, y 535-601; label row 11 px high",
+        "colors": [
+          "#6848F8 purple (est. Stripe blurple)",
+          "#737277 grey labels"
+        ],
+        "position": "y 0.279-0.313 H"
+      },
+      "basis": "measured (position, colour); estimated (head timing)",
+      "status": "Existing ID (video_019); measured again here."
+    },
+    {
+      "id": "DIA-ISO-STACK-TOC",
+      "name": "Brand icon explodes into iso architecture stack",
+      "time_range": "0.00-0.80",
+      "description": "3D brand icon tilts flat into an isometric platform with a floor ripple, its block splits into thin layers that rise into an exploded stack, each layer a mini render of one subsystem with a mono leader label. Serves as the table of contents for the whole reel.",
+      "sequence": [
+        "f0-8: icon tilts flat and lands",
+        "f8-11: ripple ring",
+        "f12-16: block splits",
+        "f16-24: layers rise, labels blur in",
+        "f24: settled"
+      ],
+      "duration_s": 0.8,
+      "easing": "ease-out",
+      "visual_requirements": "3D brand icon, per-layer subsystem thumbnails, mono labels",
+      "reproduction": "Remotion: CSS 3D (rotateX 60deg, rotateZ -45deg) layers with staggered translateZ springs; labels on SVG leaders",
+      "measurements": {
+        "position": "stack 0.30-0.62 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "TXT-UNIT-ESCALATION-ROLL",
+      "name": "Unit word rolls up million -> billion -> trillion",
+      "time_range": "4.13-4.43",
+      "description": "Number stays fixed ('$1.9') while the unit word rolls vertically through bigger magnitudes, landing on the true one; a gag that builds scale.",
+      "sequence": [
+        "f124-127: million rolls up, billion in",
+        "f128: hold",
+        "f129-133: billion -> trillion"
+      ],
+      "duration_s": 0.3,
+      "easing": "ease-in-out",
+      "visual_requirements": "bold sans figure",
+      "reproduction": "Remotion: overflow-hidden slot, translateY list of units, 4 f per step",
+      "measurements": {
+        "position": "figure line ~0.33 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-GLOBE-TRANSACTION-ARCS",
+      "name": "Globe with merchant nodes and currency arcs",
+      "time_range": "2.63-6.07",
+      "description": "Earth render with brand chips on leader lines around it; thin white arcs with amount tags in many currencies (GBP, EUR, ZAR, GHS) accumulate across the surface while a purple rim glow grows.",
+      "sequence": [
+        "chips pop with ~3-5 f stagger",
+        "arcs added a few per frame",
+        "rim glow ramps"
+      ],
+      "duration_s": 3.4,
+      "easing": "linear accumulation",
+      "visual_requirements": "earth render, merchant logos",
+      "reproduction": "Remotion: SVG great-circle arcs drawn with strokeDashoffset over a sphere image; tags fade in",
+      "measurements": {
+        "position": "globe 0.31-0.50 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "TRN-DECK-SLIDE-RECEDE",
+      "name": "Prop deck: next slides in, previous recedes up-left",
+      "time_range": "6.07-11.0",
+      "description": "For a rapid list (five threats) each new prop slides in from the right with horizontal motion blur while the previous one shrinks and shoots off toward the top-left, like dealing a deck.",
+      "sequence": [
+        "f0: new prop enters at right with blur",
+        "f3: previous shrinking up-left",
+        "f7: new prop settled"
+      ],
+      "duration_s": 0.23,
+      "easing": "ease-out",
+      "visual_requirements": "one standalone prop per item",
+      "reproduction": "Remotion: per item spring translateX 600->0; previous scale 1->0.3 + translate(-400,-300) + blur",
+      "measurements": {
+        "position": "prop 0.33-0.55 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "OBJ-RACK-BLADE-PULL",
+      "name": "Server blade slides out of rack to camera",
+      "time_range": "24.37-24.57",
+      "description": "A blade slides out of a photo-real rack and scales toward camera, its front panel becoming a readable mono screen; racks behind dim.",
+      "sequence": [
+        "f0: slot highlights",
+        "f3: blade half out, growing",
+        "f6: settled full width"
+      ],
+      "duration_s": 0.2,
+      "easing": "ease-out",
+      "visual_requirements": "rack render, blade with barcode strip + screen",
+      "reproduction": "Remotion: translateZ/scale spring from slot rect to target rect; FX-FOCUS-DIM on background",
+      "measurements": {
+        "position": "blade 0.32-0.45 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "TXT-CIPHER-SWEEP",
+      "name": "Plaintext enciphered left to right",
+      "time_range": "24.93-25.47",
+      "description": "Card number on a mono screen is replaced by hex left to right; the boundary glyph scrambles; the longer hex then reflows into two centred lines and the algorithm label (AES-256) appears in the header.",
+      "sequence": [
+        "f748: first digit scrambles",
+        "f749-761: ~2 chars/frame replaced",
+        "f762-764: reflow to 2 lines",
+        "f765: AES-256 label"
+      ],
+      "duration_s": 0.57,
+      "easing": "linear sweep",
+      "visual_requirements": "mono font, hex string",
+      "reproduction": "Remotion: per-char index < frame*2 ? cipher[i] : plain[i]; random glyph at the boundary index",
+      "measurements": {},
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-KEY-CACHE-REPLAY",
+      "name": "Idempotency key dedupe and cached replay",
+      "time_range": "37.0-44.6",
+      "description": "Two identical requests show the same key highlighted; they reduce to two key pills that merge into one; a copy drops into a 'saved responses' table and the response row slides in beside it; the retry looks up the key and gets the same response id highlighted, the second charge is rejected.",
+      "sequence": [
+        "f1218-1222 pills merge",
+        "f1223-1227 copy drops in with blur",
+        "f1229-1236 response row slides in from right"
+      ],
+      "duration_s": 0.6,
+      "easing": "ease-out",
+      "visual_requirements": "mono pills in brand purple, dark table panel",
+      "reproduction": "Remotion: shared-element pill (layout animation between slots), response row spring from x+300",
+      "measurements": {
+        "colors": [
+          "#6848F8 pill (est.)",
+          "#3A3A3A spent pill (est.)"
+        ]
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-LEDGER-ARC-TRANSFER",
+      "name": "Double-entry arc transfer with zero-sum row",
+      "time_range": "64.6-68.2",
+      "description": "An arc draws between two account tiles, the amount chip follows the arc and lands, rows show -$X and +$X, then an equation '-$X + $X = $0.00' builds with the zero highlighted. Repeated with other amounts at speed for the 5 billion beat.",
+      "sequence": [
+        "f1938-1944 arc draws",
+        "f1950-1972 chip travels the arc",
+        "rows update on landing",
+        "equation terms then zero badge"
+      ],
+      "duration_s": 1.2,
+      "easing": "ease-in-out on the path",
+      "visual_requirements": "amount chip with avatar, dark account tiles on a labelled plinth",
+      "reproduction": "Remotion: SVG path + getPointAtLength(progress) for the chip; strokeDashoffset for the arc",
+      "measurements": {
+        "position": "tiles 0.34-0.47 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-NESTED-TIMESCALE-ZOOM",
+      "name": "Nested time-scale bars (year -> minute)",
+      "time_range": "82.7-83.8",
+      "description": "Segmented bar for 1 year; hairlines project from a tick to the full width of a new 1 day bar below, which fills its segments left to right; repeated for hour and minute; the minute bar fills red to the downtime budget (32 s) and a 99.9999% line blurs in.",
+      "sequence": [
+        "~8 f per level: projection lines 2 f, segment fill 4 f",
+        "red fill on last level",
+        "headline blur-in 2 f"
+      ],
+      "duration_s": 1.1,
+      "easing": "ease-out",
+      "visual_requirements": "grey segmented bars, mono unit labels, red accent",
+      "reproduction": "Remotion: array of levels, each Sequence offset 8 f; trapezoid SVG for projection; scaleX fill",
+      "measurements": {
+        "colors": [
+          "red ~#E01E4A (est.)"
+        ],
+        "position": "0.33-0.48 H"
+      },
+      "basis": "measured",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-RECAP-ACCORDION",
+      "name": "Recap accordion of chapter miniatures",
+      "time_range": "118.07-127.9",
+      "description": "The chapter rail turns into a vertical list of empty rows (cascade unfold); on each recap noun the matching row expands, gains a purple outline and a miniature of that chapter's hero visual, then compresses as the next expands.",
+      "sequence": [
+        "f3548-3555 rows unfold, ~1 f stagger",
+        "f3568-3574 first row expands with vault miniature",
+        "one row per phrase, ~1.5-2 s each"
+      ],
+      "duration_s": 9.8,
+      "easing": "ease-out",
+      "visual_requirements": "a miniature of each chapter's hero",
+      "reproduction": "Remotion: list of rows with height spring keyed to activeIndex; reuse each scene component scaled down",
+      "measurements": {
+        "position": "0.33-0.60 H"
+      },
+      "basis": "measured (first row), estimated (rest)",
+      "status": "Existing ID (video_019); here the rows cascade down from the rail instead of dropping in tilted."
+    },
+    {
+      "id": "DIA-RETRY-TIMELINE",
+      "name": "Retry timeline: red failures then green success",
+      "time_range": "88.0-90.5",
+      "description": "Time axis 0-3 days under a downed server; red attempt ticks drop at growing intervals, then a tall green bar labelled 200.",
+      "sequence": [
+        "server shows Unable to connect",
+        "red ticks drop one by one",
+        "green 200 bar"
+      ],
+      "duration_s": 2.5,
+      "easing": "n/a",
+      "visual_requirements": "axis with day labels, red/green",
+      "reproduction": "Remotion: ticks with exponential spacing, each a scaleY spring",
+      "measurements": {},
+      "basis": "estimated",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-SHARD-SPLIT",
+      "name": "Hot shard splits live with routing table",
+      "time_range": "110.17-115.5",
+      "description": "Routing table (key range -> shard) above a shard rack that glows red when busy; a new rack slides in and half the key range re-routes to it; an uptime chip stays at 99.9999% throughout.",
+      "sequence": [
+        "rack red tint",
+        "new rack slides in from right",
+        "table row rewrites",
+        "uptime chip pops"
+      ],
+      "duration_s": 5.4,
+      "easing": "ease-out",
+      "visual_requirements": "rack renders, small table",
+      "reproduction": "Remotion: table rows as state, rack enter spring, red glow as FX-ALARM-TINT",
+      "measurements": {},
+      "basis": "estimated",
+      "status": "NEW"
+    },
+    {
+      "id": "DIA-RESERVED-CAPACITY",
+      "name": "Reserved capacity slice with rate counters",
+      "time_range": "115.9-118.0",
+      "description": "Redis boxes count two request types live; a slice of the server row is tinted purple and labelled 'creating charges only'; the low-priority requests are rejected with red tags while a charge passes green.",
+      "sequence": [
+        "counters tick",
+        "slice tints",
+        "reject tags pop"
+      ],
+      "duration_s": 2.0,
+      "easing": "n/a",
+      "visual_requirements": "server row, two counters",
+      "reproduction": "Remotion: counters via interpolate, purple overlay rect on last N servers",
+      "measurements": {},
+      "basis": "estimated",
+      "status": "NEW"
+    }
+  ]
+}

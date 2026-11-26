@@ -1,0 +1,102 @@
+{
+  "code": "hgi539aq",
+  "title": "Attention-Grabbing Text Animation Effect Huston Kold Style",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 10 frames (0.10–2.93 s) + 1 strip 0.30–1.50 s @20fps (19 frames)",
+  "content": {
+    "subject": "portrait caption sequence: a warning phrase, a zoom through a white letter into a light scene, then a red scene",
+    "purpose": "high-energy talking-head captions for short-form vertical video",
+    "audience": "short-form creators (reels, shorts)",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "section-transition"],
+    "tone": ["bold-loud", "urgent", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait 9:16; captions centred mid-frame; one scene per phrase with full-frame colour changes",
+    "palette_note": "black scene with salmon-red warning triangle; white scene with dark grey type and red underline; deep red radial-gradient scene with white and red type",
+    "lighting": "red radial glow in the last scene",
+    "depth": "flat-2d",
+    "texture": "grunge/stone texture inside the giant letters; faint dot grid on the white scene",
+    "hierarchy": "keyword > supporting words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (Inter-like), bold and regular (est.)",
+    "weights_scale": "~7% W at rest; zoomed letters exceed the frame",
+    "placement": "centred",
+    "line_breaks": "2–3 words per scene",
+    "kinetic": ["word-by-word", "underline-draw", "swap-replace", "scale-pop"],
+    "readability": "high per phrase, very fast pacing"
+  },
+  "motion": {
+    "summary": "A short warning phrase sits over a warning triangle, then the camera accelerates into the letters until a white letterform covers the frame and becomes the next scene's white background. New words pop in word by word with a red underline, then a hard cut to a red scene where words slide past and swap.",
+    "techniques": ["scale-burst", "other:zoom-into-glyph", "stagger-cascade"],
+    "easing": "exponential ease-in zoom: scale ~1.1x per frame early, ~1.5x per frame near the end (measured from strip)",
+    "timing": "zoom 0.30–1.17 s, frame fully white at 1.167 s; 'this' at 1.37 s, second word 1.43 s greyed then darkened by 1.5 s (measured from strip); cut to red scene 2.03 s (measured)",
+    "principles": "anticipation: slow start to the zoom; contrast: black→white→red scene changes",
+    "relationships": "the zoomed glyph's fill becomes the next background (match on colour)"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.3, "type": "zoom-through", "duration": 0.87, "basis": "measured", "note": "accelerating zoom into a white letter that becomes the next background"},
+      {"t": 2.03, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "to red radial scene"}
+    ],
+    "rhythm": "very fast, ~0.8–1.2 s per phrase, beat-like"
+  },
+  "camera_3d": {"moves": ["zoom-snap"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["icons", "arrows-callouts"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB); cut rhythm implies speech-synced captions"},
+  "story": {
+    "structure": ["hook", "emphasis", "setup"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "warning phrase with triangle"},
+      {"t": 1.4, "role": "emphasis", "what": "key noun underlined in red"},
+      {"t": 2.1, "role": "setup", "what": "red scene starts the condition clause"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) scale keyframes with steep ease-in (or exponential expression) anchored inside a letter; grunge texture matte; scene cuts per phrase",
+    "remotion_approach": "scale = Math.pow(k, frame-start) anchored on a chosen glyph's bbox; when coverage hits 100% swap to a solid bg scene; per-word Sequences with underline scaleX",
+    "assets_needed": "warning icon, grunge texture",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Exponential zoom into a letter until its fill becomes the next background",
+      "technique_tags": ["other:zoom-into-glyph", "zoom-through"],
+      "t_start": 0.3, "t_end": 1.17,
+      "what": "The camera zooms into a word with accelerating speed, aimed inside one letter's stroke, until the stroke covers the frame. That solid colour is the background of the next scene.",
+      "why_it_works": "The transition is made of the text itself, so there is no cut, and the colour flip resets attention for the next line.",
+      "sequence": ["phrase at rest", "zoom starts slow toward a point inside a letter stroke", "zoom accelerates; letters break past frame edges", "frame fully covered by the stroke colour", "next phrase appears on that colour"],
+      "timing_easing": "~0.87 s; exponential ease-in, final frames ~1.5x scale per frame (measured)",
+      "requirements": "heavy-weight letter with a wide stroke; contrasting next-scene colour = stroke colour",
+      "suitable_for": "caption-driven shorts, hooks, chapter breaks",
+      "unsuitable_for": "calm or premium pieces; thin typefaces",
+      "variations": "zoom into the counter (hole) of an O to reveal footage; zoom into an icon instead of a letter",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Grey-then-dark word confirm with red underline on the key word",
+      "technique_tags": ["word-by-word", "underline-draw"],
+      "t_start": 1.37, "t_end": 1.5,
+      "what": "Each word appears light grey and darkens to full colour a couple of frames later; the key word gets a short red underline.",
+      "why_it_works": "Mimics speech timing (word heard, then confirmed) and the underline marks the important word without a colour change.",
+      "sequence": ["word 1 appears dark with red underline", "word 2 appears grey", "word 2 darkens to full black"],
+      "timing_easing": "~2–4 frames per step (measured)",
+      "requirements": "word-level timing from speech",
+      "suitable_for": "talking-head captions",
+      "unsuitable_for": "long lines",
+      "variations": "underline grows under the current spoken word",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the zoom-into-glyph colour handoff is a genuinely useful trick and pacing is tight; scenes and type are otherwise generic",
+  "notable": true
+}

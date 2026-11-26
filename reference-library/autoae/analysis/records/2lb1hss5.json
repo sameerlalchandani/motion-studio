@@ -1,0 +1,68 @@
+{
+  "code": "2lb1hss5",
+  "title": "Triangular 3-Image Display with Glowing Frames",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.83 s) + motion strip; no close-up",
+  "content": {
+    "subject": "neon outlines trace empty slots, each fills with an image, and the camera reframes until three images sit in a pyramid",
+    "purpose": "build a three-image layout slot by slot",
+    "audience": "creators, portfolio and product galleries",
+    "genre": ["slideshow-photo-montage", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "final: two landscape cards side by side bottom, one centred above (triangle)",
+    "palette_note": "pure black ground with faint dark slot backplates; cyan neon frame strokes; placeholder images blue, magenta, green",
+    "lighting": "cyan glow from frames",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "equal cards, top one slightly emphasised by position"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A cyan stroke traces the outline of an empty slot and the image blurs in inside it. The camera slides to the next empty slot where the stroke traces again, then tilts up to the top slot where the image fills upward from the bottom edge, and pulls back to the pyramid.",
+    "techniques": ["path-draw-stroke", "mask-reveal", "trail-motion-blur"],
+    "easing": "steady stroke traces; camera moves ease-in-out with blur (est.)",
+    "timing": "slot 1 trace 0.3–0.9 s, fill ~1.0–1.2 s; pan to slot 2 ~1.4–1.6 s, trace ~1.6–2.1 s; reframe ~2.3–2.5 s; top slot trace ~2.6–3.0 s, bottom-up fill ~3.0–3.5 s (cut detected ~3.0 s); settle ~3.6–4.2 s; hold 4.2–4.77 s (measured)",
+    "principles": "follow-through: frame glow lingers after each fill",
+    "relationships": "camera always centres the slot currently being built"
+  },
+  "editing": {"shot_count": 2, "transitions": [{"t": 1.5, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "camera slides to the next slot"}], "rhythm": "trace, fill, move; three times; hold"},
+  "camera_3d": {"moves": ["pan", "tilt", "pull-out"], "perspective": "2D with camera moves", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 1.13, "role": "setup", "what": "first image in its frame"}, {"t": 2.4, "role": "reveal", "what": "second image"}, {"t": 3.57, "role": "reveal", "what": "pyramid complete"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rectangle strokes with trim paths and glow, image layers with masks/blur-in, camera/null moves",
+    "remotion_approach": "SVG rect stroke dashoffset trace; image clip-path inset reveal; container transform for camera between slot centres",
+    "assets_needed": "three images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Trace the slot, then fill it, one slot per camera stop",
+      "technique_tags": ["path-draw-stroke", "mask-reveal"],
+      "t_start": 0.3, "t_end": 3.6,
+      "what": "For each image, a glowing outline first draws the empty frame, then the image appears inside it; the camera moves to the next empty slot and repeats until the layout is complete.",
+      "why_it_works": "Drawing the container first sets up expectation, so each image arrival feels like filling a promise; the camera keeps one focus at a time.",
+      "sequence": ["outline traces around an empty slot", "image fills (blur-in or bottom-up wipe)", "camera moves to the next slot", "repeat", "pull back to the full arrangement"],
+      "timing_easing": "~1.1 s per slot (est.)",
+      "requirements": "2–5 images, a layout of slots",
+      "suitable_for": "galleries, features, portfolio pieces",
+      "unsuitable_for": "fast-cut edits",
+      "variations": "slots in a grid; fill direction varies per slot",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear build logic; the cyan neon frames on pure black look cheap",
+  "notable": false
+}

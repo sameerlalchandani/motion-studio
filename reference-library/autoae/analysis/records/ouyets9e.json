@@ -1,0 +1,91 @@
+{
+  "code": "ouyets9e",
+  "title": "Radial Zoom Newspaper Title Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three newspaper layouts, each pushing in on the same centred name with radial zoom blur at the edges",
+    "purpose": "punch a name or title as 'headline news'",
+    "audience": "commentary, business and documentary channels",
+    "genre": ["history-documentary", "kinetic-typography"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["dramatic-cinematic", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; keyword dead centre in every shot; surrounding columns and photos smear radially",
+    "palette_note": "grey-white newsprint with muted colour photos, black headline type",
+    "lighting": "soft vignette",
+    "depth": "layered-2.5d",
+    "texture": "newsprint, radial zoom blur, stepped jitter",
+    "hierarchy": "centred keyword > photos > columns"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold grotesk headline within each layout (est.)",
+    "weights_scale": "keyword ~10–15% W growing with the push",
+    "placement": "dead centre",
+    "line_breaks": "1 line",
+    "kinetic": ["scale-pop"],
+    "readability": "high; centre stays sharp while edges blur"
+  },
+  "motion": {
+    "summary": "Each shot is a continuous push toward a centred headline with radial blur dragging the outer page, plus a stepped jitter every few frames. Three layouts cut in sequence, ending on a sharp held frame.",
+    "techniques": ["trail-motion-blur", "other:radial-zoom-blur", "other:stop-motion-jitter"],
+    "easing": "steady push (near-linear) with stepped jitter (est.)",
+    "timing": "shots 0.0–2.0, 2.0–3.0, 3.0–4.2 s (measured cuts); jitter spike every ~0.1 s (3 frames) until ~3.9 s, then still (measured from strip)",
+    "principles": "focus by blur: only the centre is crisp",
+    "relationships": "keyword stays locked at frame centre across cuts, so the cuts read as one continuous push"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 2.0, "type": "match-cut", "duration": 0.0, "basis": "measured", "note": "keyword position matched across layouts"},
+      {"t": 3.0, "type": "match-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "shots shorten (2 s, 1 s, 1.2 s); still final beat"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "shake"],
+    "perspective": "flat page",
+    "parallax": "none",
+    "lighting_materials": "paper"
+  },
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "first layout pushes onto name"},
+      {"t": 3.1, "role": "emphasis", "what": "final layout, name large and sharp"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) newspaper plates with scale keys, CC Radial Fast Blur centred, wiggle with posterize time",
+    "remotion_approach": "Img with scale interpolate; radial blur approximated by stacking 4–6 scaled semi-transparent copies; stepped random offset every 3 frames",
+    "assets_needed": "3 generic newspaper layouts with a keyword slot",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Centre-locked keyword match cuts with radial zoom blur",
+      "technique_tags": ["match-cut", "other:radial-zoom-blur"],
+      "t_start": 0.0, "t_end": 4.2,
+      "what": "Several different pages cut in sequence, all pushing in on the same word placed at exact frame centre, with radial blur smearing the outer page.",
+      "why_it_works": "The locked centre makes the cuts invisible to the eye while the surroundings change, so the word feels unstoppable.",
+      "sequence": ["page A pushes in, edges blurred", "cut to page B with word at same spot", "cut to page C, sharper", "hold"],
+      "timing_easing": "~1–2 s per page, linear push (measured cuts)",
+      "requirements": "layouts with the keyword at identical screen position",
+      "suitable_for": "names, buzzwords, event titles",
+      "unsuitable_for": "multi-line messages",
+      "variations": "cuts accelerate to the beat; final page in colour",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and effective emphasis, but generic mockups and constant jitter feel cheap",
+  "notable": false
+}

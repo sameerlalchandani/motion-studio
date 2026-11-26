@@ -1,0 +1,104 @@
+{
+  "code": "7so1kvy2",
+  "title": "SaaS Launch Video Glassmorphic Q&A Chat Reveal",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a ring morphs into a glass prompt pill, then rows of question pills with avatars multiply and the camera pulls back to a wired cluster",
+    "purpose": "show a community or AI tool fielding many user questions",
+    "audience": "creator communities, AI assistants, course or tool brands",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "hook-opener", "list-reveal"],
+    "tone": ["premium-luxury", "techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one pill top-centre, then a brick-like grid of 3 rows of pills; finally a smaller cluster with thin connector lines running to the frame edges",
+    "palette_note": "near-black with soft grey zig-zag light streaks; translucent glass pills with thin light borders; small avatar circles; white type",
+    "lighting": "diffuse light streaks in the background, glass highlights on pill edges",
+    "depth": "layered-2.5d",
+    "texture": "glass",
+    "hierarchy": "pill text > avatars > background light"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "~2.5% H regular, shrinking to ~1.3% H as the camera pulls out",
+    "placement": "inside pills",
+    "line_breaks": "one short question per pill",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "high early, low once pulled out"
+  },
+  "motion": {
+    "summary": "A small outline ring stretches into a glass pill and an avatar and prompt appear in it. More question pills slide in by row from the right, the field scrolls left, then the camera pulls back so the whole set becomes a tidy cluster with lines tracing out to the edges.",
+    "techniques": ["shape-morph", "stagger-cascade", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "smooth ease-out on morph and pull-out (est.)",
+    "timing": "ring to pill 0.2–1.0 s; hold 0.83–1.37 s (measured); pills fill 1.8–4.2 s (flow peak ~1.9 s); pull-back 4.2–5.3 s (diff peak ~4.8 s, net zoom strongly negative in CSV); lines draw 4.8–5.5 s; settle to 8.0 s",
+    "principles": "overlap: rows arrive while the previous one is still sliding",
+    "relationships": "pills keep fixed spacing as a grid; camera does the reframing"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow single-prompt open, busy build, calm pulled-back end"
+  },
+  "camera_3d": {
+    "moves": ["pan", "pull-out"],
+    "perspective": "orthographic 2D",
+    "parallax": "background streaks move slower than pills",
+    "lighting_materials": "glassmorphic pills"
+  },
+  "graphics": ["chat-bubbles", "search-bar", "illustration-character", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "single prompt pill"},
+      {"t": 3.2, "role": "setup", "what": "many questions"},
+      {"t": 5.5, "role": "payoff", "what": "organised connected cluster"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangle with animated size from a circle, pill precomps duplicated with offsets, camera null scale, trim paths for lines",
+    "remotion_approach": "div border-radius 9999 with width interpolate from height; backdrop-filter blur for glass; grid of pills with staggered translateX; container scale for pull-back; SVG polylines with dashoffset",
+    "assets_needed": "avatar set",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Ring stretches into a glass prompt pill",
+      "technique_tags": ["shape-morph", "ease-out-entrance"],
+      "t_start": 0.2, "t_end": 1.0,
+      "what": "A small outlined circle grows sideways into a rounded pill with a glass fill; an avatar dot sits at the left and the prompt text fades in.",
+      "why_it_works": "Starting from a dot makes the UI feel born from one point of focus, and it's cheap to build.",
+      "sequence": ["outline ring appears", "width grows, height steady", "glass fill and edge highlight", "avatar and text"],
+      "timing_easing": "~0.8 s ease-out (est.)",
+      "requirements": "pill UI",
+      "suitable_for": "AI prompts, search bars, chat starts",
+      "unsuitable_for": "complex panels",
+      "variations": "pill grows from a cursor click point",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Pull back from one question to a wired cluster of many",
+      "technique_tags": ["pull-out", "path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.8, "t_end": 5.5,
+      "what": "Rows of question pills slide in around the first one, then the camera pulls back to reveal the whole block, and thin lines draw out from it to the frame edges.",
+      "why_it_works": "Scale reveal: one question becomes a crowd, which sells demand or community size.",
+      "sequence": ["rows slide in staggered", "field pans", "camera pulls out ~40%", "connector lines draw outward"],
+      "timing_easing": "~3.5 s; pull-out ~1 s ease-in-out (est.)",
+      "requirements": "6-12 pill items",
+      "suitable_for": "FAQ, community questions, user demand",
+      "unsuitable_for": "single-answer demos",
+      "variations": "lines connect pills to an answer card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful dark glass styling and a clear one-to-many story; background streaks are muddy and the final lines lead nowhere",
+  "notable": false
+}

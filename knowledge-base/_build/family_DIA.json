@@ -1,0 +1,3442 @@
+[
+ {
+  "video": "video_001",
+  "id": "DIA-METAPHOR-KITCHEN",
+  "name": "Tech concept explained as physical metaphor (cores = cooks)",
+  "time_range": "15.50-33.90",
+  "description": "Processor = kitchen, cores = cooks (P big, E small), GHz = chop speed, cache = counter space. Rendered as a clean top-down 3D-ish illustration on dark grey counters. Each spoken term adds one physical change to the same set.",
+  "sequence": [
+   "stations pop in",
+   "cooks added, count 1 to 14",
+   "isolate 2 cooks + zoom",
+   "chop speed tied to the GHz count",
+   "counter widens for cache"
+  ],
+  "duration_s": 18.4,
+  "easing": "n/a",
+  "visual_requirements": "Consistent top-down illustration set: counter rail, cook (2 sizes), board, plate, ingredient trays. Looping chop animation (sprite or Lottie).",
+  "reproduction": "Remotion: build the scene as one React tree with data-driven counts (cooks, plates). Drive the chop loop rate from the GHz value: frame % round(30/ghzRate). Reuse the CAM-ZOOM-DIVE wrapper for focus.",
+  "basis": "estimated"
+ },
+ {
+  "video": "video_001",
+  "id": "DIA-BAR-COUNT",
+  "name": "Bar chart bars grow with synced live counters (expo-out)",
+  "time_range": "110.43-112.13",
+  "description": "Two bars rise from a shared baseline. The value label rides the bar top and counts in sync. The winner bar is white and the loser dark grey. The crown sits on the winner.",
+  "sequence": [
+   "f3314: 193 / 934",
+   "f3324: 2,224 / 10,749 (0.763 of final)",
+   "f3357: 2,907 / 14,045",
+   "f3364: 2,914 / 14,081 final"
+  ],
+  "duration_s": 1.7,
+  "easing": "Easing.out(Easing.exp), about 51 frames",
+  "visual_requirements": "Bars about 90 px wide (est.), winner #F2F2F2 with a light vertical gradient, loser #4A4A4A (est.).",
+  "reproduction": "Remotion: p = interpolate(f,[0,51],[0,1],{easing:Easing.out(Easing.exp)}). height = p*maxH*(v/vmax), label = Math.round(p*v).toLocaleString().",
+  "basis": "measured"
+ },
+ {
+  "video": "video_001",
+  "id": "DIA-SLOT-GRID-FILL",
+  "name": "Empty outline slots fill one by one with badges",
+  "time_range": "39.6-41.9, 72-79",
+  "description": "A row or matrix of empty rounded outline boxes shows the full set up front (4 tiers, 3 brands x 3). Badges drop in as each one is named, and the active slot glows.",
+  "sequence": [
+   "seen on the 1 fps sheets only"
+  ],
+  "duration_s": 2.3,
+  "easing": "ease-out per badge",
+  "visual_requirements": "Slot outline 1-2 px #3A3A3A (est.), radius about 8 px.",
+  "reproduction": "Remotion: render slots from data. Each badge uses the OBJ-DROP-IN-BLUR spring at its word's timestamp.",
+  "basis": "estimated"
+ },
+ {
+  "video": "video_001",
+  "id": "DIA-TIMELINE-AXIS",
+  "name": "Tick timeline with a sliding marker and a span bracket",
+  "time_range": "44-48",
+  "description": "Horizontal axis with generation numbers (yellow) over years (grey). A marker dot slides to the current value, with a ring highlight and a bracket labelling the span ('6 YEARS APART').",
+  "sequence": [
+   "seen on the 1 fps sheets only"
+  ],
+  "duration_s": 0.6,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "Axis 1 px grey, gen numerals in the generation token colour #F6CB44.",
+  "reproduction": "Remotion: marker x = interpolate over about 18 frames with Easing.inOut(Easing.cubic). The bracket is an SVG path drawn with pathLength.",
+  "basis": "estimated"
+ },
+ {
+  "video": "video_001",
+  "id": "DIA-SCALE-REFERENCE",
+  "name": "Real-world scale reference (object over a familiar body part)",
+  "time_range": "22.0-22.7",
+  "description": "The die image sits over a photo of a thumbnail, with black-pill dimension tags ('DIE · ABOUT 10 X 20 MM', 'THUMBNAIL · ABOUT 14 MM').",
+  "sequence": [
+   "seen on the 1 fps sheet at 22 s and strip 11 f678-f680"
+  ],
+  "duration_s": 0.7,
+  "easing": "n/a",
+  "visual_requirements": "Reference photo. Tags in white uppercase on black pills.",
+  "reproduction": "Remotion: layered images plus a <DimTag> component.",
+  "basis": "estimated"
+ },
+ {
+  "video": "video_002",
+  "id": "DIA-HIDDEN-LAYER-OVERLAY",
+  "name": "Invisible mechanism drawn as a glowing overlay on real UI, toggled on/off",
+  "time_range": "0.0-5.8, 27.6-33.97, 41.97, 71.07",
+  "description": "The hidden system (touch zones) is drawn as warm gold translucent cells behind/over a faithful UI. It fades off to show 'what the user sees' and back on to show 'what really happens'. A disclaimer footnote says the zones are drawn visible.",
+  "sequence": [
+   "f1011: zones + % badges on",
+   "f1012-1013: badges fade",
+   "f1014-1019: zones fade, plain keyboard remains"
+  ],
+  "duration_s": 0.27,
+  "easing": "linear fade off; on-switch can be a 3-frame flash + ripple",
+  "visual_requirements": "UI keyboard layer + separate zone layer (rounded cells, fill gradient #E9A026 to #F6B43D, 95th pct #FAC75E, thin light outline, outer glow); bg #101010.",
+  "reproduction": "Remotion: two absolutely stacked layers; zone layer opacity = interpolate(frame,[a,a+8],[1,0]). Optional mix-blend-mode: screen for glow; box-shadow 0 0 24px rgba(246,180,61,.6) on the active cell.",
+  "measurements": {
+   "colors": [
+    "#E9A026",
+    "#F6B43D",
+    "#FAC75E",
+    "#101010"
+   ],
+   "position": "keyboard rows 0.27-0.55 H in close-ups"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "DIA-EXPLODED-LAYERS",
+  "name": "UI split into stacked 'what you see' / 'what you touch' layers with projection hairlines",
+  "time_range": "8.2-14.8",
+  "description": "The keyboard lifts and a second, empty key grid appears below it; labels name each layer. The lower layer fills gold, then vertical hairlines drop from each visible key to its cell, and the cells brighten in a left-to-right sweep.",
+  "sequence": [
+   "f396: hairlines start",
+   "f405: hairlines complete",
+   "f407-f412: cells brighten column by column"
+  ],
+  "duration_s": 0.55,
+  "easing": "ease-out lines, 1-frame column stagger",
+  "visual_requirements": "Two copies of the keyboard grid; 1 px white hairlines at ~40% opacity.",
+  "reproduction": "Remotion: layer B translateY(+H) below layer A; per-key <div> line with scaleY 0->1 (transform-origin top) staggered by column index.",
+  "measurements": {
+   "position": "upper layer ~0.30-0.37 H, lower ~0.42-0.50 H (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "DIA-ZONE-RESIZE",
+  "name": "Target region swells while neighbours are squeezed",
+  "time_range": "31.2-33.07, 71.6",
+  "description": "The predicted key's zone becomes an outlined, glowing rounded rect that grows (~1.8x width) and the neighbouring zone borders bow inward like a soft Voronoi, in a second step on the word 'squeezed'.",
+  "sequence": [
+   "f921: E zone brightens",
+   "f922: outline + glow",
+   "f936-f941: grows",
+   "f957-f992: neighbour outlines appear and compress"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-out, no overshoot",
+  "visual_requirements": "Zone cells as SVG paths so edges can bow; % badge inside the key.",
+  "reproduction": "Remotion: spring({damping: 200, durationInFrames: 6}) on the active cell's width/height; neighbour path control points interpolate toward the active cell's new edge.",
+  "measurements": {
+   "size_px": "active cell ~212 -> ~375 px wide at close-up scale (est.)",
+   "colors": [
+    "#F6B43D"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "DIA-HIT-SIGNAL-TRAVEL",
+  "name": "Touch -> zone flash -> signal up a hairline -> key lights -> character typed",
+  "time_range": "16.8-17.37, 41.97-42.83",
+  "description": "Causal chain made visible: a crosshair ring stays where the finger touched, the receiving zone flashes white, a dot travels up the connecting hairline, the visible key flashes white and the letter appears in the field.",
+  "sequence": [
+   "f504: ring at contact",
+   "f507-f509: zone flash",
+   "f513-f515: dot travels up",
+   "f517-f521: key lit, char typed"
+  ],
+  "duration_s": 0.57,
+  "easing": "flash 3 frames, travel 3 frames ease-in-out, key glow decays",
+  "visual_requirements": "Crosshair ring (thin white circle + plus), white flash overlay, small glowing dot.",
+  "reproduction": "Remotion: sequence of <Sequence> blocks; dot translateY interpolate over 3 frames; key background interpolate white->grey.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "DIA-DATA-TOKEN-FLOW",
+  "name": "Mono data table emits tokens that fly to UI targets and resolve into % badges",
+  "time_range": "23.2-24.1, 26.0-27.47",
+  "description": "A dark terminal-style panel titled with a filename (count_1w.txt) grows in and types rows one per frame (word + count). Words lift out of their rows and fly to their next-letter keys, where they turn into small % badges. A grey footnote cites the data.",
+  "sequence": [
+   "f696-f698: panel in",
+   "f699-f705: rows, 1 per frame",
+   "f707-f719: tokens fly",
+   "f720-f723: badges"
+  ],
+  "duration_s": 0.9,
+  "easing": "rows step; tokens ease-in-out (est.)",
+  "visual_requirements": "JetBrains Mono ~14-16 px rows, grey counts, highlighted next letter; panel #161616 with 1 px border (est.).",
+  "reproduction": "Remotion: rows revealed by index <= frame-start; each token a <span> with interpolated x/y from row to key centre; badge scale pop at arrival.",
+  "measurements": {
+   "position": "panel bottom-left 0.42-0.58 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_002",
+  "id": "DIA-DIMENSION-CALLOUT",
+  "name": "Measurement bracket with expo-out px counter (and red overflow equation)",
+  "time_range": "36.2, 51.23-55.6",
+  "description": "A dimension bracket grows beside a UI element while its label counts up in px and lands on the spoken number. Unit boxes are then laid along a row; the ones past the container edge turn red and an equation 'N x size = total px' counts its total in red.",
+  "sequence": [
+   "f1537-f1543: 17, 34, 40, 43, 44 px",
+   "f1599-f1618: 175 ... 320 px",
+   "f1622-f1628: overflow red, 431, 438, 440"
+  ],
+  "duration_s": 0.67,
+  "easing": "expo-out (per-frame steps shrink ~0.88x)",
+  "visual_requirements": "Bold white number + small grey 'px' unit; red #DF3644 for overflow.",
+  "reproduction": "Remotion: value = target * (1 - Math.pow(0.88, f)); bracket length tied to the same progress; Math.round for display.",
+  "measurements": {
+   "colors": [
+    "#DF3644"
+   ],
+   "position": "labels outside the device bezel, left and top"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "DIA-CROSS-SECTION-STACK",
+  "name": "Persistent side-elevation cut-away set",
+  "time_range": "0.0-12.5, 30.15-40.1, 51.05-57.6, 62.25-63.87, 68.57-72.6, 73.67-79.63",
+  "description": "A recurring 'home' set: a magnified side cut-away of the screen (glass sheet, electrode pads, gold field arcs, RGB subpixel strip, dark base layers) spanning the full width. Each new subject (finger, pen, ions, glove, water drop, conductive thread) is dropped onto the same stack, so every comparison is apples to apples.",
+  "sequence": [
+   "scene enters via push-up",
+   "subject drops in from top-left",
+   "arcs react",
+   "readout row reports"
+  ],
+  "duration_s": null,
+  "easing": "n/a",
+  "visual_requirements": "layered 3D render or SVG stack; footnote 'Magnified illustration'",
+  "reproduction": "One <CrossSection subject={...} readouts={[...]}/> component; subjects swap in, the stack never re-renders",
+  "measurements": {
+   "size_px": "stack band ~0.55-0.75 H",
+   "colors": [
+    "gold arcs ~#F8E8B8/#887848",
+    "RGB strip red/green/blue",
+    "base #0F1015"
+   ],
+   "position": "full width"
+  },
+  "basis": "measured (position, colours), estimated (layer details)"
+ },
+ {
+  "video": "video_003",
+  "id": "DIA-FIELD-ARCS",
+  "name": "Glowing field-line arcs that bend toward a conductor",
+  "time_range": "1.9-2.15, 25.75-26.23, 36.9-38.0, 62.6-63.0, 69.6-71",
+  "description": "Thin gold glowing arcs loop between neighbouring electrodes as a calm 'idle' state. When a conductor approaches, arcs under it stretch upward and stream into it, brighter and denser; non-conductors leave them untouched.",
+  "sequence": [
+   "idle arcs shimmer",
+   "conductor nears: arcs lean and lengthen",
+   "arcs connect into conductor with bloom"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-in-out",
+  "visual_requirements": "SVG paths with additive glow, gold #F8E8B8 core",
+  "reproduction": "SVG arcs with control point interpolated toward conductor position; stroke-dashoffset shimmer; drop-shadow glow",
+  "measurements": {
+   "colors": [
+    "#F8E8B8",
+    "#887848"
+   ]
+  },
+  "basis": "measured (timing), estimated (geometry)"
+ },
+ {
+  "video": "video_003",
+  "id": "DIA-NODE-READOUT-ROW",
+  "name": "Mono value row under nodes, dipping values turn white",
+  "time_range": "30.2-40.1, 57, 62.7-63.4, 72",
+  "description": "A row of monospace numbers under each electrode. Rest value 100 in grey; affected nodes count down irregularly to new values and turn white; a bracket then groups the changed values. 'Values illustrative' footnote.",
+  "sequence": [
+   "f2250: white pulse runs along row",
+   "f2252-f2282: values tick 100→81/62/84, decelerating",
+   "~f2390: bracket under group"
+  ],
+  "duration_s": 0.5,
+  "easing": "ease-out (decelerating steps)",
+  "visual_requirements": "mono font (JetBrains Mono-like)",
+  "reproduction": "interpolate(frame,[0,30],[100,target],{easing: Easing.out(Easing.cubic)}) + small random jitter per node; colour switch when value != 100",
+  "measurements": {
+   "size_px": "digit cap height 25 px (measured)",
+   "colors": [
+    "#F8F8F8 changed",
+    "#9E9FA2 rest"
+   ],
+   "position": "y 0.735 H (measured)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_003",
+  "id": "DIA-LATTICE-TRACE",
+  "name": "Grid rows trace in with comet heads, staggered",
+  "time_range": "19.93-20.4",
+  "description": "Lattice rows draw from left to right one after another, each led by a bright comet head; the first (labelled) row stays brightest.",
+  "sequence": [
+   "f1196: first segments at left",
+   "f1204: top 3 rows partially drawn",
+   "f1224: all rows complete"
+  ],
+  "duration_s": 0.47,
+  "easing": "ease-out per row, ~2-frame (60 fps) stagger",
+  "visual_requirements": "SVG lattice paths",
+  "reproduction": "stroke-dashoffset per row with delay i*2 frames; small radial glow at path head",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_004",
+  "id": "DIA-VS-SPLIT",
+  "name": "Colour-coded card pair with VS badge",
+  "time_range": "21.0-24.9, 26.4-29.0",
+  "description": "Two embedded cards side by side over a darkened set, a white circular VS badge on the seam and coloured tabs naming each side. Both cards play the same beat of content, so the only variable is the quality. The winner's glow pulses once. Related to DIA-SPLIT-RACE (video_006), but built from playing cards plus a VS badge rather than counters.",
+  "sequence": [
+   "f1274-1286: second card fades in",
+   "f1289-1292: VS pops",
+   "f1295-1310: tabs fade in staggered",
+   "f1313: winner glow pulse"
+  ],
+  "duration_s": 0.65,
+  "easing": "ease-out pops, linear fades",
+  "visual_requirements": "two synced clips",
+  "reproduction": "Remotion: flex row with gap ~24 px; VS = 112 px white circle, black 900-weight 'VS'; tabs fade with 9-frame stagger",
+  "measurements": {
+   "size_px": "pair spans 975 x 887 px; VS ~112 px diameter",
+   "colors": [
+    "#FDFDFD VS fill",
+    "#F85865 / #4EDE9E"
+   ],
+   "position": "0.14-0.60 H; VS centre (530, 958)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_005",
+  "id": "DIA-LITERAL-METAPHOR-INSERT",
+  "name": "Punchline as a literal object insert",
+  "time_range": "69.85-72.4",
+  "description": "A joke or metaphor in the dialogue ('you already caught two' = two clients) gets a held top-down insert of the literal object (a bucket with exactly two fish), reusing the keyword from earlier ('have [two] clients').",
+  "sequence": [
+   "hard cut to top-down",
+   "hold ~2.5 s",
+   "caption keyword pill echoes earlier one"
+  ],
+  "duration_s": 2.55,
+  "easing": "static",
+  "visual_requirements": "Prop render from a contrasting angle (top-down)",
+  "reproduction": "Static plate or still with a gentle 1-2% scale drift",
+  "measurements": {
+   "size_px": "bucket ~0.6 W",
+   "colors": [],
+   "position": "0.05-0.55 H"
+  },
+  "basis": "measured (cut), estimated (rest)"
+ },
+ {
+  "video": "video_006",
+  "id": "DIA-AMPLITUDE-FIELD",
+  "name": "3D tile grid on pillars as a probability-amplitude field",
+  "time_range": "1.7-146 (backbone)",
+  "description": "1,000 tiles (each a 3-digit lock display) sit in a 3D slab, each on its own pillar. Pillar height = wave amplitude; magenta glow = the wave. The whole quantum story is told by state changes of this one persistent set: uniform glow, collapse to one tall pillar, flip one tile below the plane (negative amplitude), a translucent AVERAGE plane, mirror over it, the right pillar shooting up, iterate. Tiles double as the suitcase-lock metaphor, so any tile can be zoomed into and becomes the lock.",
+  "sequence": [
+   "uniform magenta (1.7-3.7)",
+   "drain + one pillar (3.8, 48)",
+   "flip below plane (81.75-82.05)",
+   "AVERAGE plane (90-93)",
+   "mirror (96-99)",
+   "rise x3 (102.45-102.7)",
+   "rounds (104-112)"
+  ],
+  "duration_s": 0.0,
+  "easing": "per step: ease-out 0.25-0.3 s",
+  "visual_requirements": "Three.js / react-three-fiber instanced mesh (1000 instances), black studio, magenta emissive material, translucent plane",
+  "reproduction": "@remotion/three: InstancedMesh with per-instance height from an amplitude array; interpolate arrays between states with spring({damping: 200}); colour via emissive lerp; camera driven by keyframed position/lookAt.",
+  "measurements": {
+   "colors": [
+    "magenta glow (est. #D040C0-#FF60E0)",
+    "pillar steel grey",
+    "AVERAGE plane grey-green translucent"
+   ]
+  },
+  "basis": "measured (steps) / estimated (colours)"
+ },
+ {
+  "video": "video_006",
+  "id": "DIA-DOUBLING-LIGHTUP",
+  "name": "Doubling counter with cells lighting",
+  "time_range": "38.3-39.25",
+  "description": "Each added qubit lights magenta and a large number underneath doubles (1, 2, 4 ... 1,024), the previous value ghosting upward as the new one rolls in. Shows exponential growth.",
+  "sequence": [
+   "1 @38.30",
+   "4 @38.40",
+   "16 @38.55",
+   "64 @38.70",
+   "256 @38.80",
+   "1,024 @39.25"
+  ],
+  "duration_s": 0.95,
+  "easing": "stepped",
+  "visual_requirements": "chip plan view",
+  "reproduction": "n = floor(t / step); value = 2^n; digit roll via translateY + opacity.",
+  "measurements": {
+   "size_px": "number ~70 px bold (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "DIA-ROUND-STEPPER",
+  "name": "Iteration stepper with skip-counted labels",
+  "time_range": "104.5-112.1",
+  "description": "An iterative algorithm is compressed into a few discrete steps (ROUND 1, 2, 5, 10, 15, 20, 25) at ~0.45 s each; the label swaps with a small scale-up pop and the hero bar extends while the camera follows.",
+  "sequence": [
+   "107.15 ROUND 2 2.5%",
+   "107.60 ROUND 5 11.6%",
+   "108.05 ROUND 10 38%",
+   "108.50 ROUND 15 69%"
+  ],
+  "duration_s": 0.45,
+  "easing": "stepped",
+  "visual_requirements": "none",
+  "reproduction": "Array of {round, pct}; index = floor(t / 0.45); label key change triggers 3-frame scale 0.8 to 1.",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_006",
+  "id": "DIA-SPLIT-RACE",
+  "name": "Split-screen race with paired counters",
+  "time_range": "114.4-117.3",
+  "description": "Frame split vertically: classical method left (TRIES counting 0 to 500, expo-out) vs quantum right (ROUND 25 fixed). Each pane has a small label over a bold number. Left pane slides away when the point lands.",
+  "sequence": [
+   "115.6 TRIES starts",
+   "116.5 hits 500 on 'tries'",
+   "117.15 left pane exits left"
+  ],
+  "duration_s": 3.0,
+  "easing": "counter expo-out",
+  "visual_requirements": "two scenes",
+  "reproduction": "Two AbsoluteFills clipped to halves; counter = 500 * (1 - 2^(-10 t)).",
+  "measurements": {
+   "counter": "51 @+0.10, 240 @+0.20, 398 @+0.40, 474 @+0.60, 500 @+0.90"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_007",
+  "id": "DIA-VIDEO-WALL-SUBDIVIDE",
+  "name": "Frame subdivides into an ever-denser wall of clips",
+  "time_range": "18.07-19.97",
+  "description": "Abundance made literal: one full-bleed clip becomes a 2x2 wall, then 3x3, then 4x4, gutterless 9:16 tiles that all keep playing. Each step is a hard swap timed to a word.",
+  "sequence": [
+   "18.067: 2x2 ('make')",
+   "18.433: 3x3 ('many')",
+   "18.8: 4x4 ('your')",
+   "18.67: overlay panel enters over the wall"
+  ],
+  "duration_s": 0.73,
+  "easing": "steps every 0.367 s",
+  "visual_requirements": "16+ different clips",
+  "reproduction": "Remotion: grid of <OffthreadVideo> with N = [2,3,4][step]; cell = 1080/N x 1920/N; objectFit cover",
+  "measurements": {
+   "size_px": "tiles 540x960 / 360x640 / 270x480"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_008",
+  "id": "DIA-VIDEO-WALL-SUBDIVIDE",
+  "name": "Single clip snaps into a growing wall of clips",
+  "time_range": "18.27-18.93",
+  "description": "To say 'as many as you want', the full-bleed clip re-tiles instantly into 2x2, then 3x3, then a denser grid of different clips, all playing. Hard steps on word beats, no tweening.",
+  "sequence": [
+   "f548: 2x2",
+   "f557: 3x3",
+   "f568: denser (4 columns)"
+  ],
+  "duration_s": 0.67,
+  "easing": "hard steps (measured)",
+  "visual_requirements": "9-16 short clips",
+  "reproduction": "Remotion: pick grid n from frame thresholds; render n*n <OffthreadVideo> tiles with object-fit cover and no gaps",
+  "measurements": {
+   "steps_s": [
+    18.267,
+    18.567,
+    18.933
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_009",
+  "id": "DIA-VIDEO-WALL-SUBDIVIDE",
+  "name": "Frame subdivides into more clip tiles on each beat",
+  "time_range": "18.017-18.717",
+  "description": "Literalises 'as many as': the full-frame clip instantly becomes a 2x2 grid (the previous clip keeps a tile), then 3x3, then ~4x4, each split on a stressed word. Tiles are edge-to-edge, no gutters, each a different clip still playing.",
+  "sequence": [
+   "f1080: single clip",
+   "f1082: 2x2",
+   "f1102: 3x3",
+   "f1122: ~4x4"
+  ],
+  "duration_s": 0.7,
+  "easing": "instant (1-frame swaps)",
+  "visual_requirements": "9-16 short looping clips",
+  "reproduction": "Remotion: CSS grid whose columns/rows switch at frame thresholds; each cell an <OffthreadVideo> with object-fit: cover",
+  "measurements": {
+   "position": "full frame"
+  },
+  "basis": "measured",
+  "status": "reused (first seen video_007); measurements for video_009"
+ },
+ {
+  "video": "video_012",
+  "id": "DIA-BOARD-CITY-EXTRUDE",
+  "name": "Circuit board becomes an isometric city",
+  "time_range": "8.1-25.5",
+  "description": "Top-down motherboard tilts to isometric and its chips extrude into buildings (processor tower, GPU block, long RAM block). Each building's windows light in its legend colour when named, with a 3-line label (role / real part / metaphor). Traces become roads that carry courier scooters.",
+  "sequence": [
+   "f243-256: tilt",
+   "f246-258: extrude",
+   "per building: windows fill 4-8 f, label lines blur in on words"
+  ],
+  "duration_s": 0.45,
+  "easing": "ease-in-out tilt, ease-out extrude",
+  "visual_requirements": "real board layout redrawn as isometric blocks with window grids; legend colours",
+  "reproduction": "three.js/R3F boxes extruded from a board texture; window emissive colour animated per building",
+  "measurements": {
+   "label": "x 98-358 px, two rows 22-25 px tall, #DADADA / #ADADAD"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_012",
+  "id": "DIA-REGION-TINT-LEGEND",
+  "name": "Die regions tint in legend colours as they are named",
+  "time_range": "29.9-34.0, 60.3",
+  "description": "A lid wipe (8 f, bright edge line) reveals a die-shot floorplan; then each functional region floods with its legend colour on the spoken word (CPU purple, GPU green, memory gold) and gets a bracket label. The tints are reused later as the 'sharing' beams.",
+  "sequence": [
+   "f897-905 wipe",
+   "f935 CPU purple",
+   "~f956 GPU green",
+   "~f1016 memory gold"
+  ],
+  "duration_s": 0.2,
+  "easing": "fast fade per region",
+  "visual_requirements": "die-shot style floorplan with region masks",
+  "reproduction": "region masks over a die image; mix-blend colour layer opacity 0->0.8 over 4-6 f on word timestamps",
+  "measurements": {
+   "colors": [
+    "purple ~#B888E8",
+    "green ~#88B828",
+    "gold ~#E8C858"
+   ]
+  },
+  "basis": "measured (wipe, CPU); estimated (GPU, memory)"
+ },
+ {
+  "video": "video_012",
+  "id": "DIA-MORPH-INTO-METAPHOR",
+  "name": "Real part morphs into the metaphor object and back",
+  "time_range": "39.37-41.4, 49.6-50.77",
+  "description": "The camera dives into the memory package; a disc embosses out of its surface and a tilt turns it into a round meeting table labelled UNIFIED MEMORY. CPU and GPU arrive as monitors-on-stands. After the payoff the whole thing plays in reverse back to the chip, so the metaphor is shown to be the chip.",
+  "sequence": [
+   "f1180-1191 dive",
+   "f1192-1199 emboss",
+   "f1207-1211 tilt",
+   "reverse f1488-1523"
+  ],
+  "duration_s": 1.0,
+  "easing": "ease-in-out",
+  "visual_requirements": "metaphor object textured with the real part's surface (same gold, same part numbers)",
+  "reproduction": "share one texture between chip face and table top; animate extrusion + camera pitch; reverse the same timeline for exit",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_012",
+  "id": "DIA-GHOST-SLOT-ZERO",
+  "name": "Absence shown as a red ghost slot filled by a dropped zero",
+  "time_range": "46.4-48.6",
+  "description": "Where the old way would put a copy, a red dashed empty rectangle with an X appears (and a red wireframe courier). On 'Zero' a glossy red 3D '0' drops into the slot, squashes, sends a ring ripple, and a leader label names it (COPIES, COURIERS).",
+  "sequence": [
+   "ghost slot + X",
+   "f1423-1428 '0' falls",
+   "f1429 impact + ring to f1440",
+   "f1431 label"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-in fall, ease-out ring",
+  "visual_requirements": "3D numeral asset, dashed red outline style",
+  "reproduction": "translateY with Easing.in(Easing.quad) over 6 f, scaleY 0.9 squash on impact frame, ring scale 1->2 opacity 1->0 over 10 f",
+  "measurements": {
+   "colors": [
+    "red ~#E84868"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_013",
+  "id": "DIA-CODE-BUILDS-WORLD",
+  "name": "Typed code assembles the 3D set",
+  "time_range": "31.00–32.70",
+  "description": "A dark editor card (filename centred, 'written by Claude' right, line numbers, syntax colours) types the scene's code, and each line materialises in the world beneath it. 'keys: 26' raises navy keycaps out of the floor around the props, 'typed: \"what time works\"' brings giant message bubbles into the sky, and 'camera.orbit' moves the view.",
+  "sequence": [
+   "f942: 'keys: 26' typing",
+   "f948: first keycaps rise",
+   "f956: 'sizes:' line, more keys",
+   "f968: bubbles slide in",
+   "f977+: 'camera.orbit(...)'"
+  ],
+  "duration_s": 1.7,
+  "easing": "keys ease-out per item, stagger ~1-2 frames (est.)",
+  "visual_requirements": "3D keycap models (navy with white legends), message bubble shapes",
+  "reproduction": "Remotion: one timeline drives both the typed string length and per-object spring() entrances, keyed to the frame each line finishes",
+  "measurements": {
+   "position": "editor 0.04-0.96 W, 0.14-0.24 H"
+  },
+  "basis": "measured (sync), estimated (easing)"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-PATH-DRAW-COMET",
+  "name": "Polyline drawn with a bright ball head",
+  "time_range": "49.47-50.13",
+  "description": "A word's path through key centres draws on as a thick rounded stroke led by a bright dot, like a comet. Each word gets its own colour.",
+  "sequence": [
+   "ball appears at first letter",
+   "stroke extends segment by segment",
+   "ball rests on last letter"
+  ],
+  "duration_s": 0.33,
+  "easing": "ease-in-out per word (est.)",
+  "visual_requirements": "polyline coordinates from key layout",
+  "reproduction": "SVG path pathLength=1, strokeDashoffset 1->0 with Easing.inOut(Easing.cubic); circle positioned with getPointAtLength",
+  "measurements": {
+   "colors": [
+    "white line ~#E1DEDB",
+    "orange line ~#C69C49 (measured frame 1520)"
+   ],
+   "size_px": "stroke ~10 px at 1080 W (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-WORD-SHAPE-CARD",
+  "name": "Glass template card of a word's shape",
+  "time_range": "28.2-31.6, 39.9-41.4, 49.3-57.5",
+  "description": "A translucent glass card the size of the keyboard (faint key grid visible) carrying one word's polyline and its label in the top corner. Used as the 'dictionary entry'. Gold-tinted when it is the active candidate, clear/white otherwise.",
+  "sequence": [
+   "card lifts off keyboard plane",
+   "label fades in top-left",
+   "line draws"
+  ],
+  "duration_s": 0.5,
+  "easing": "ease-out",
+  "visual_requirements": "keyboard layout as faint strokes; rounded rect with 1-2 px light stroke and ~15% fill",
+  "reproduction": "div with backdrop-filter blur, border 1.5px rgba(255,240,210,0.6), 3D transform rotateX for perspective; SVG polyline inside",
+  "measurements": {
+   "colors": [
+    "gold glass tint, est. #A08A5A at ~40% alpha",
+    "label white"
+   ],
+   "position": "on top of phone keyboard, 0.45-0.70 H"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-SHAPE-OVERLAY-COMPARE",
+  "name": "Overlay two word shapes to compare",
+  "time_range": "28.23-28.80, 49.5-55.5",
+  "description": "Two templates are superposed so the viewer sees whether their lines coincide: either a second card slides in from the side and lands on the first (helo onto hello), or two differently coloured lines are drawn on one card (vampire white vs value orange).",
+  "sequence": [
+   "f847: second card enters from left edge",
+   "f864: settled exactly on top, lines coincide"
+  ],
+  "duration_s": 0.57,
+  "easing": "ease-out, no overshoot",
+  "visual_requirements": "two word-shape cards, labels at opposite corners so both stay readable",
+  "reproduction": "translateX from -W to 0 with spring({damping: 200}), opacity 0.6 on top card",
+  "measurements": {
+   "position": "labels top-left and top-right of the card"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-TEMPLATE-STACK",
+  "name": "Dictionary as a stack of template layers",
+  "time_range": "17.1-19.7, 32.0-36.0, 60.7-63.1",
+  "description": "The keyboard plane extrudes into a stack of thin outlined glass layers, one per dictionary word, with small word-tag pills on the edges. The user's glowing line floats through the stack; the best match lights and comes forward. The stack also collapses back into the phone.",
+  "sequence": [
+   "outline frame around keyboard (2 f)",
+   "plane lifts into slab (14 f)",
+   "layers multiply upward (~20 f)",
+   "tags pop with 1-2 f stagger",
+   "camera cranes up the stack",
+   "match layer glows"
+  ],
+  "duration_s": 2.5,
+  "easing": "extrude ease-out; collapse ease-in",
+  "visual_requirements": "n layered planes with 1 px light outline, faint word lines on each, tag pills",
+  "reproduction": "Remotion 3D (three.js/@remotion/three) or CSS 3D: map index i -> translateZ(i*gap) with staggered spring; camera Y interpolated for the crane",
+  "measurements": {
+   "position": "stack 0.20-0.72 H, centred"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-CONTEXT-CHIPS",
+  "name": "Context words as key-cap chips",
+  "time_range": "55.67-56.90",
+  "description": "Surrounding words of a sentence appear as small key-cap-shaped chips above the ambiguous shape ('Dracula' 'is' 'a'), then swap to another context ('such' 'good', gold-tinted) to show context choosing the word.",
+  "sequence": [
+   "f1670 'Dracula' fades in",
+   "f1672 'is'",
+   "f1675 'a'",
+   "f1703-1707 swap to 'such' 'good'"
+  ],
+  "duration_s": 0.17,
+  "easing": "~2-frame stagger, 3-frame fade each",
+  "visual_requirements": "rounded grey chips with 1 px light rim, white text ~30 px",
+  "reproduction": "flex row of chips, opacity + blur(4px->0) with delay i*2 frames",
+  "measurements": {
+   "position": "row at ~0.40 H, left-aligned to card"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-SOURCE-FIGURE-TRACE",
+  "name": "Explainer line traced over a source figure",
+  "time_range": "44.13-45.2",
+  "description": "The original figure in a cited paper gets the reel's own gold glowing trail drawn over its strokes, tying the historical source to the reel's visual language.",
+  "sequence": [
+   "figure visible",
+   "gold trail draws over each word shape",
+   "holds while the year is spoken"
+  ],
+  "duration_s": 0.2,
+  "easing": "est. ease-out",
+  "visual_requirements": "scanned/redrawn paper figure, polyline coordinates traced from it",
+  "reproduction": "SVG path over the image, strokeDashoffset draw",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_014",
+  "id": "DIA-KEY-DISTANCE-RAY",
+  "name": "Distance rays on a key macro",
+  "time_range": "37.77-38.9",
+  "description": "In an extreme close-up of one key, thin light rays from the swipe line cross the key towards its centre to show how close the finger came, then a whip pan moves to the next key.",
+  "sequence": [
+   "f1133 rays appear",
+   "f1144-1146 whip pan to next key"
+  ],
+  "duration_s": 1.1,
+  "easing": "rays 2 frames; whip 3 frames",
+  "visual_requirements": "3D key macro",
+  "reproduction": "thin SVG lines with low opacity, then translateX whip with blur(20px)",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "DIA-CAPACITY-DESK",
+  "name": "Memory as a desk: capacity grid, ruler and traffic-light fill",
+  "time_range": "15.8-50.0",
+  "description": "A 3/4-view desk whose top is a 4x4 grid of squares (1 square = 256 MB). Along the front edge, a 0-4 GB ruler with a fill bar. Programs are cards that take squares; the bar goes green -> yellow -> red. When full, a new card hangs off the edge and the '4 GB' limit gets a red underline.",
+  "sequence": [
+   "f476-482: cards dissolve off, grid revealed",
+   "f477-488: ruler labels blur in, ~3-frame stagger",
+   "f488-502: idle cells shimmer",
+   "f532: bar starts filling as Windows lands",
+   "f799-818: overflow card slides and overhangs, f816 red underline on '4 GB'"
+  ],
+  "duration_s": 0.65,
+  "easing": "cards ease-out drop; bar fill ease-out (est.)",
+  "visual_requirements": "3D desk render (white base and legs, charcoal top with gold-pin front edge), redrawn app cards, mono ruler text",
+  "reproduction": "Remotion: a CSS 3D plane (rotateX ~50deg) with a 4x4 CSS grid; cards are absolutely placed by cell index; bar width = used/total, colour by threshold (<50% green, <85% yellow, else red); overflow card is positioned past the grid with translateY over the edge",
+  "measurements": {
+   "size_px": "desk bbox 830x817 at f600",
+   "colors": [
+    "bar green ~#2ED573 (est.)",
+    "yellow ~#E0B030 (est.)",
+    "red ~#E03030 (est.)"
+   ],
+   "position": "x 0.12-0.88 W, y 0.28-0.71 H"
+  },
+  "basis": "measured (layout and timings), estimated (colours)"
+ },
+ {
+  "video": "video_016",
+  "id": "DIA-MORPH-INTO-METAPHOR",
+  "name": "Real object physically becomes its metaphor",
+  "time_range": "12.40-13.53",
+  "description": "The RAM stick, seen flat, tips back into a tabletop. The PCB becomes the desktop, the gold contacts become the front edge, a white base and legs grow, and the sticker fades. Its leader label types on ' = DESK'. The metaphor is shown as a transformation, not a cut.",
+  "sequence": [
+   "f372: stick starts tilting back",
+   "f389-390: white base appears under it",
+   "f390-394: label types 'RAM = DESK'",
+   "f394-398: legs extend",
+   "f395-406: green PCB crossfades to charcoal, sticker gone"
+  ],
+  "duration_s": 1.13,
+  "easing": "tilt ease-in-out (est.), crossfade linear",
+  "visual_requirements": "Two matched renders (stick top-down and desk 3/4) or a 3D model with animatable material; shared silhouette",
+  "reproduction": "Remotion: interpolate rotateX 0->50deg on a perspective container; fade in base and legs layers; crossfade the PCB texture to a dark fill; type the label suffix with string slicing at 2 chars/frame",
+  "measurements": {
+   "size_px": "desk ends 830 px wide",
+   "colors": [
+    "PCB green -> #2A2C30 (est.)"
+   ],
+   "position": "centred at 0.50 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "DIA-LOAD-GAUGE",
+  "name": "Vertical RAM gauge with traffic-light fill",
+  "time_range": "4.40-11.8, 44.87-46.6",
+  "description": "A narrow vertical pill gauge with a 'RAM / 4 GB' label next to the device. It fills per workload step and changes colour green -> yellow -> red. Full red adds a red bloom behind the device.",
+  "sequence": [
+   "f132: label + empty pill",
+   "f134-141: fills to ~50% green",
+   "later beats: step to yellow, then red + glow"
+  ],
+  "duration_s": 0.23,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "Pill track, glowing fill, small two-line label",
+  "reproduction": "Remotion: div height = interpolate(level) with spring({damping: 200}); colour picked by threshold; box-shadow glow in the fill colour",
+  "measurements": {
+   "size_px": "~18x170 px (est.)",
+   "colors": [
+    "green ~#3CE07A (est.)",
+    "yellow",
+    "red"
+   ],
+   "position": "~0.93 W, 0.30-0.40 H"
+  },
+  "basis": "measured timing, estimated size"
+ },
+ {
+  "video": "video_016",
+  "id": "DIA-COMPRESS-PACK",
+  "name": "Idle items frost and squeeze into a packed block",
+  "time_range": "28.03-28.73",
+  "description": "Items not in use turn into grey frosted glass, then shrink and pack tightly into one corner block tagged 'COMPRESSED', freeing space for the new item.",
+  "sequence": [
+   "f841-847: idle cards desaturate to translucent grey",
+   "f856-862: scale down and slide into a packed block",
+   "f859: 'COMPRESSED' tag blurs in"
+  ],
+  "duration_s": 0.7,
+  "easing": "linear frost, ease-in-out pack (est.)",
+  "visual_requirements": "Cards with a frosted variant",
+  "reproduction": "Remotion: filter grayscale(1) + opacity 0.6 + backdrop blur; then interpolate each card to a packed grid slot at scale ~0.5",
+  "measurements": {
+   "size_px": "",
+   "colors": [
+    "tag text #FFFFFF on #000 at 60%"
+   ],
+   "position": "bottom-left of desktop"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "DIA-DRAWER-PAGING",
+  "name": "Drawer slides out of the desk and items file into it",
+  "time_range": "29.83-30.90, 37.2",
+  "description": "Disk as a drawer under the desktop: it slides out in 4 frames (legs drop away). Compressed thumbnails fly down into it one by one, and the capacity bar drops a colour. Going back to a tab reverses it, and a card flies back up.",
+  "sequence": [
+   "f894-898: drawer slides out",
+   "f903-919: 5 thumbnails drop in, ~3-frame stagger",
+   "f910: bar red -> yellow",
+   "f927: 'UFS' tag on drawer front"
+  ],
+  "duration_s": 1.1,
+  "easing": "ease-out",
+  "visual_requirements": "Desk model with a drawer part; thumbnail cards",
+  "reproduction": "Remotion: drawer translateY/Z with spring; Sequence per thumbnail offset by 3 frames",
+  "measurements": {
+   "size_px": "",
+   "colors": [],
+   "position": "0.60-0.70 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_016",
+  "id": "DIA-TRANSFER-SHUTTLE",
+  "name": "Speed lanes: shuttle chips plus a big ratio counter",
+  "time_range": "32.53-35.6",
+  "description": "Over a dimmed scene, two labelled lanes (DESK · RAM, DRAWER · DISK), each a hairline track with a small chip. The fast chip shuttles with a ghost trail; the slow one creeps. Speed counters expo-count, then a giant white '×450' counts up between them.",
+  "sequence": [
+   "f976-980: scene dims to ~14% luma",
+   "f981-994: counters 0 -> 8,377 MB/s and 0 -> 18.6 MB/s",
+   "f1000-1009: ×144 -> ×450",
+   "loop: shuttle continues until the shot ends"
+  ],
+  "duration_s": 1.1,
+  "easing": "expo-out on counters (measured sequence)",
+  "visual_requirements": "Track hairlines, small chip glyph with motion trail, bold numerals",
+  "reproduction": "Remotion: counter = round(target * (1 - 2^(-10t))); chip x = sawtooth/triangle of frame at a speed ratio; trail = 3-4 copies at decreasing opacity",
+  "measurements": {
+   "size_px": "speed digits 64 px tall; ×450 glyphs 149 px tall, 479 px wide",
+   "colors": [
+    "#F6F8FB digits",
+    "#161614 dimmed bg"
+   ],
+   "position": "desk counter x 221 / 0.38 H; ×450 centred 0.53 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-PAYLOAD-THREAD",
+  "name": "One payload threaded through every subsystem",
+  "time_range": "8.0-86.0",
+  "description": "A single concrete object (the ines-okafor push card / commit a3f9c1e) is the protagonist. It appears in each chapter: becomes a git-graph node, is routed along wires into the rack, docks into a drive label, is the hash replicas vote on, is the Kafka event and the CI job. It gives a 2-minute tour one thread.",
+  "sequence": [
+   "push card",
+   "commit node on a wire",
+   "card docks into HDD",
+   "hash updates on 5 replicas",
+   "event in Kafka log",
+   "job in runner"
+  ],
+  "duration_s": 78.0,
+  "easing": "n/a",
+  "visual_requirements": "consistent hash, avatar and branch name everywhere",
+  "reproduction": "Single source data object (commit) passed as props to every scene; shared-element style transitions between scenes",
+  "measurements": {},
+  "basis": "measured (presence across sheets and 6 close-ups)"
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-NETWORK-PACKET-WIRES",
+  "name": "Circuit-style wires with streaming packets",
+  "time_range": "18.2-30.9",
+  "description": "Orthogonal hairlines run from the frame edges into rack units; small green dots stream along them at constant speed as ambient traffic. The protagonist packet is a larger white ring that takes a specific route and flashes on arrival.",
+  "sequence": [
+   "f0: wires draw with the rack",
+   "constant loop of green dots",
+   "white ring routed around the rack into a unit, ring flash"
+  ],
+  "duration_s": 12.7,
+  "easing": "linear for traffic; ease-in-out for the routed node (est.)",
+  "visual_requirements": "rack render, SVG paths",
+  "reproduction": "SVG paths + getPointAtLength for each dot; offset dots by phase; routed node uses interpolate over its own path",
+  "measurements": {
+   "colors": [
+    "green dots",
+    "grey wires"
+   ]
+  },
+  "basis": "measured: frames 549-582"
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-QUORUM-TALLY",
+  "name": "Replica quorum vote",
+  "time_range": "42.6-43.5",
+  "description": "N replica rows; green checks land in non-sequential order while a 'k of N' header counter rolls up. At majority the ref header's old hash rolls out and every row's hash updates top to bottom.",
+  "sequence": [
+   "f1283: 1 of 5",
+   "f1291: 2 of 5",
+   "f1297: 3 of 5",
+   "f1298-1303: ref + rows update, 1-frame stagger"
+  ],
+  "duration_s": 0.7,
+  "easing": "votes irregular (8 then 6 frames apart)",
+  "visual_requirements": "rack rows with hash text, check icon",
+  "reproduction": "Array of vote frames; counter uses a vertical digit roll; on majority map rows with delay i*1 frame",
+  "measurements": {
+   "position": "rack 0.33-0.55 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-RECAP-ACCORDION",
+  "name": "Chapter recap accordion with scene thumbnails",
+  "time_range": "87.13-94.0",
+  "description": "Four chapter rows drop in tilted and flatten; on each recap clause one row expands to show a miniature of that chapter's scene, then collapses to a header with a thumbnail. A vertical dot timeline runs down the left.",
+  "sequence": [
+   "f2614-2619: 4 slabs drop in, perspective tilt to flat",
+   "f2621: previous scene docked as thumbnail",
+   "f2625-2634: row expands, thumbnail grey->dark, content blurs in"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "scaled-down renders of earlier scenes",
+  "reproduction": "Reuse earlier scene components at scale 0.35 inside rows; animate row height with spring({damping: 200})",
+  "measurements": {
+   "position": "0.3-0.56 H, ~85% W"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-UNIT-BLOCK-BARS",
+  "name": "Unit-block histogram with rolling total",
+  "time_range": "94.57-96.0",
+  "description": "A month axis types in, then each column builds from small red blocks (one per incident) while the big number above drum-rolls from the year to the total.",
+  "sequence": [
+   "f2837-2853: JAN..SEP labels in",
+   "f2856: number starts rolling, first blocks appear",
+   "~96.0: columns complete, total = 52"
+  ],
+  "duration_s": 0.6,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "red block colour, mono numerals",
+  "reproduction": "For each month render n blocks; block i appears at frame start + i*1; total = sum of visible blocks",
+  "measurements": {
+   "size_px": "'52' cap height 136 px",
+   "position": "number 0.37-0.44 H"
+  },
+  "basis": "measured start, end est."
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-COMPARE-EQUATION-TILES",
+  "name": "Comparison equation built from tiles",
+  "time_range": "104.33-105.9",
+  "description": "Hero stat shrinks into a dark tile and slides left; an operator glyph and comparison tiles blur in one by one on the spoken words: [17.9 billion] > [2024] + [2025].",
+  "sequence": [
+   "f3130-3134: hero -> tile",
+   "f3135: '>'",
+   "f3143-3146: '2024' tile 4-frame blur-in",
+   "on 'combined': '+ 2025'"
+  ],
+  "duration_s": 1.5,
+  "easing": "ease-out",
+  "visual_requirements": "mono numerals, dark tile",
+  "reproduction": "Flex row; each item gets blur(8px->0)+opacity over 4 frames at its word frame",
+  "measurements": {
+   "position": "~0.38 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_019",
+  "id": "DIA-LATENCY-ARC",
+  "name": "Two-site latency arc",
+  "time_range": "111.3-121.2",
+  "description": "Replicas split into two sites (GitHub data center, Microsoft Azure) joined by a thin arc labelled with the round-trip time in mono ms; votes travel the arc and a 'k of N' counter sits on it.",
+  "sequence": [
+   "rack splits into two",
+   "arc draws",
+   "'23 ms' -> '25 ms'",
+   "'3 of 5' -> '5 of 5'"
+  ],
+  "duration_s": 2.0,
+  "easing": "est.",
+  "visual_requirements": "two rack renders, SVG arc",
+  "reproduction": "SVG quadratic path, stroke-dashoffset draw, label on apex",
+  "measurements": {
+   "position": "racks 0.48-0.56 H, arc apex ~0.44 H"
+  },
+  "basis": "estimated (sheets) + measured frames 3504-3543 steady state"
+ },
+ {
+  "video": "video_021",
+  "id": "DIA-LINE-RIDER-CHART",
+  "name": "Product rides the head of a price line",
+  "time_range": "9.5–12.2",
+  "description": "Line chart drawn from real data; the product render is the marker riding the line head, leaving dimmed ghost copies stacked along the path. The big counter follows the raw data, including small dips, rather than an eased curve.",
+  "sequence": [
+   "f285: origin",
+   "f297-366: line draws, marker climbs, ghosts left behind, counter $108 to $572 with wobble",
+   "f366+: end label + footnote"
+  ],
+  "duration_s": 2.7,
+  "easing": "data-driven",
+  "visual_requirements": "Data series; product PNG; mono-tracked header",
+  "reproduction": "Remotion: progress = frame/len; draw path with strokeDashoffset; marker at path.getPointAtLength; ghost copies every N px at 25% opacity; counter = data[index]",
+  "measurements": {
+   "position": "chart 0.36-0.58 H, counter top-right ~0.46 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "DIA-TEARDOWN-SEQUENCE",
+  "name": "Teardown (reused from video_022): heatspreader halves split apart to reveal the chip row",
+  "time_range": "18.43–18.6",
+  "description": "Teardown in place of an x-ray: the casing's halves fly apart (top up, bottom down with blur), leaving the inner component row labelled.",
+  "sequence": [
+   "f540-553: slow push-in",
+   "f554-556: halves separate",
+   "f557-559: halves exit, 'MEMORY CHIP' leader label"
+  ],
+  "duration_s": 0.17,
+  "easing": "ease-in",
+  "visual_requirements": "Product split into shell layers + inner layer",
+  "reproduction": "Translate shell halves ±200 px with blur, ease-in 5 f",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "DIA-WAFFLE-REGROUP-TALLY",
+  "name": "Unit waffle regroups into owner rows with sweep tally",
+  "time_range": "19.0–23.1",
+  "description": "A 10x10 grid of product icons (1 icon = 1%) regroups into one row per owner. On each spoken name a light sweep runs along that row, the logo blurs in and the share counts up expo-out.",
+  "sequence": [
+   "f615: sweep starts at row left, logo in",
+   "f617-623: counter 34.9, 38.6, 39.3, 39.4"
+  ],
+  "duration_s": 0.4,
+  "easing": "expo-out counter, linear sweep",
+  "visual_requirements": "Small 3D chip icon; brand logos",
+  "reproduction": "Layout grid positions per state; spring between states; per-row brightness wave on cue",
+  "measurements": {
+   "position": "rows 0.34-0.52 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "DIA-CELL-LEAK-REFILL",
+  "name": "Capacitor cells as fluid tubes that leak and get refreshed",
+  "time_range": "31.0–39.0",
+  "description": "Memory cells drawn as dark tubes with a bit digit above; charge is gold fluid. Levels sag (leak), a REFRESH head sweeps the bus and snaps each tube full as it passes, and a rate counter reports the refresh frequency.",
+  "sequence": [
+   "f1038-1076: leak",
+   "f1080-1090: sweep left to right refilling",
+   "f1092-1102: counter 8 to 31"
+  ],
+  "duration_s": 0.33,
+  "easing": "linear sweep, ease-out counter",
+  "visual_requirements": "Metallic rack render, gold fill",
+  "reproduction": "Per-tube level state; sweep x position linear; level = max(level, 1) when sweepX > tubeX",
+  "measurements": {
+   "colors": [
+    "gold ~#D9A13A (est.)"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "DIA-CONVEYOR-OUTPUT",
+  "name": "Production lines as running conveyors; cuts make items fall",
+  "time_range": "92.0–97.3",
+  "description": "Each producer is a fab box feeding a looping conveyor. Production cuts are shown literally: the conveyors stop and items tumble off the rails.",
+  "sequence": [
+   "f2862-2900: constant loop",
+   "f2904-2920: items fall and pile"
+  ],
+  "duration_s": 0.5,
+  "easing": "linear loop, ease-in fall",
+  "visual_requirements": "Brand box renders, rail sprite, item sprite",
+  "reproduction": "Item x = (t*speed + offset) % len; on cue set speed 0 and add gravity + rotation to a subset",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_021",
+  "id": "DIA-SPAN-WIDTH-BAR",
+  "name": "Bar width = time span, height = amount",
+  "time_range": "113.9–115.6",
+  "description": "Two results on one time axis: a wide grey block below the baseline for a full-year loss (12 MONTHS bracket) and a thin white bar shooting high above for a three-month profit, so the contrast reads as both size and speed.",
+  "sequence": [
+   "f3418: 12 MONTHS bracket",
+   "f3440-3444: narrow bracket",
+   "f3454-3468: bar shoots up, counter 6.6 to 83.2"
+  ],
+  "duration_s": 0.47,
+  "easing": "expo-out",
+  "visual_requirements": "Axis, brackets, counters",
+  "reproduction": "Bar height = interpolate expo-out; counter tied to the same progress",
+  "measurements": {
+   "size_px": "counter digits ~134 px tall (measured f3460)",
+   "position": "baseline ~0.52 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_022",
+  "id": "DIA-TEARDOWN-SEQUENCE",
+  "name": "Product teardown on white studio",
+  "time_range": "5.70-7.20",
+  "description": "Flipped device is disassembled step by step: screws unscrew and fall away, the bottom panel slides off fast, and the target component lifts toward camera while everything behind it defocuses, setting up a dive into it.",
+  "sequence": [
+   "f171: screws start spinning out",
+   "f185: screws gone below frame",
+   "f190-f195: panel slides up-right out",
+   "f198-f216: battery lifts, board blurs"
+  ],
+  "duration_s": 1.5,
+  "easing": "screws gravity ease-in; panel fast ease-in; lift ease-out",
+  "visual_requirements": "Separable 3D parts (screws, panel, board, pack), white seamless backdrop with contact shadow",
+  "reproduction": "Three.js: per-part keyframed transforms; DOF via postprocessing BokehPass focus on the lifted part",
+  "measurements": {
+   "bg": "white sweep ~#F0F0F2",
+   "panel_exit": "~5 frames"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_022",
+  "id": "DIA-CIRCUIT-LOAD-CONNECT",
+  "name": "Circuit wires to a load that powers on",
+  "time_range": "15.40-16.67",
+  "description": "While the camera pulls back, the load (laptop) descends into frame above the cell; wires arc from both collectors into it, a labelled dot ('electron') rides along the wire turning it electric blue, and the load's screen switches on in 2 frames when the circuit completes.",
+  "sequence": [
+   "f462: laptop entering from top, label at anode top",
+   "f470-f490: label rides wire up and over",
+   "f498-f500: screen on"
+  ],
+  "duration_s": 1.27,
+  "easing": "descent ease-out; path follow near-linear; screen-on 2 frames",
+  "visual_requirements": "Wire paths as SVG/3D tubes, glow material, device screen texture",
+  "reproduction": "Remotion: SVG path + getPointAtLength for dot/label; stroke colour lerp behind the dot; screen opacity step at circuit-complete frame",
+  "measurements": {
+   "colors": [
+    "wire copper + electric blue ~#9EC8FF (est.)"
+   ]
+  },
+  "basis": "measured (timing), estimated (colours)"
+ },
+ {
+  "video": "video_024",
+  "id": "DIA-INSTRUCTION-STREAM",
+  "name": "Instructions stream from one chip into another",
+  "time_range": "32.5-35.1",
+  "description": "Hex bytes on the source chip decode to a mnemonic, a stack of mono instruction chips grows around it, then rows flow down into the target chip like a conveyor; system-call rows (svc #0x21) stay bold white to set up the next beat.",
+  "sequence": [
+   "f975: hex + mnemonic",
+   "f997: stack of 5",
+   "f1029: stack starts moving down",
+   "f1053: rows enter Apple chip, source board dims"
+  ],
+  "duration_s": 2.6,
+  "easing": "ease-out build, linear stream",
+  "visual_requirements": "Two board renders, mono chips",
+  "reproduction": "Array of rows with y = base + (frame - start_i) * speed, clip at target",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "DIA-TILE-FLIP-WAVE",
+  "name": "Tile grid flips state in a diagonal wave synced to a counter",
+  "time_range": "58.27-59.63",
+  "description": "Dark tiles pop over a screen to form a grid; they flip to the new format (green Metal tiles) in a diagonal wave from top-left while a big counter counts linearly; two tiles stay dark for the unconverted remainder.",
+  "sequence": [
+   "f1748-f1758: tiles cover",
+   "f1759: counter 0",
+   "f1765: first tile flips",
+   "f1773: counter 7,673, wave a third done",
+   "f1788: all done, icon pops"
+  ],
+  "duration_s": 1.36,
+  "easing": "linear; counter +614/frame",
+  "visual_requirements": "Tile sprite in two states",
+  "reproduction": "For tile (r,c) delay = (r+c)*k; scaleY flip 1->0->1 swapping sprite at midpoint; counter = round(lerp)",
+  "measurements": {
+   "size_px": "counter ~70 px digits (est.)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "DIA-FRAME-CADENCE-STRIP",
+  "name": "Frame-rate comparison filmstrips",
+  "time_range": "68.5-71.1",
+  "description": "Two numbered filmstrips scroll under a fixed playhead: one shows every frame (60, 'every vsync'), the other repeats each frame twice (30, 'every 2nd vsync'), each next to its device and a big numeral.",
+  "sequence": [
+   "phone + 60 row",
+   "Switch + 30 row counts up",
+   "both strips scroll"
+  ],
+  "duration_s": 2.6,
+  "easing": "linear scroll",
+  "visual_requirements": "Frame thumbnails with numbers",
+  "reproduction": "Row translateX = -frame*speed; second row index = floor(i/2)",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_024",
+  "id": "DIA-CALENDAR-SPAN-FILL",
+  "name": "Calendar days flood to show a time span",
+  "time_range": "95.0-98.5",
+  "description": "A month calendar under a star counter fills days yellow one by one from the launch date while a 'N days' label and the counter advance together.",
+  "sequence": [
+   "13th-14th highlighted (3 days)",
+   "fills to 18 days",
+   "19 days, 10,531"
+  ],
+  "duration_s": 3.5,
+  "easing": "est. stepped",
+  "visual_requirements": "Calendar grid component",
+  "reproduction": "days filled = interpolate(frame, ...)",
+  "measurements": {
+   "colors": [
+    "yellow fill ~#E8C13A (est.)"
+   ]
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-TIMELINE-NEWS-PIN",
+  "name": "News cards rise and pin to a year timeline",
+  "time_range": "4.23–7.80",
+  "description": "Redrawn article/press-release cards rise one at a time under a year axis; each leaves a thumbnail + amount label pinned at its year. The opening clock docks in as the axis's 'now' end.",
+  "sequence": [
+   "f129-137: clock shrinks and slides to the 2026 end",
+   "f136-139: card rises",
+   "f138-141: thumbnail + $ label pin at 2016",
+   "f162-165: next card pushes up over it"
+  ],
+  "duration_s": 0.1,
+  "easing": "ease-out",
+  "visual_requirements": "redrawn headline cards, axis with ticks",
+  "reproduction": "Each card: translateY from 100% with spring; on exit, interpolate a scaled copy to its year x; label blur-in",
+  "measurements": {
+   "position": "axis ~0.37 H, card 0.40-0.70 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-MAP-FUNDS-CONVERGE",
+  "name": "Amount tags converge on a map point while a total sums them",
+  "time_range": "7.87–8.60",
+  "description": "On a full-bleed night satellite photo, logo + amount tags fly in and get absorbed at a city; a big running total adds each one; a payoff object (missile) rises from the point.",
+  "sequence": [
+   "f236: first tag",
+   "f237-254: total $0M to $2,609M",
+   "f250-258: missile rises and ignites"
+  ],
+  "duration_s": 0.73,
+  "easing": "tags ease-in into the point, counter steps",
+  "visual_requirements": "night satellite photo, logo tags, 3D missile",
+  "reproduction": "Path interpolation per tag with scale->0 at the target, sum on arrival; spring the counter between sums",
+  "measurements": {
+   "position": "total at 0.07 W / 0.42 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-BLACKBOX-SIGNER",
+  "name": "Persistent process device: requests in, signed chips out, counter ticks",
+  "time_range": "21.2–27.0, 53.7–60.6, 72–74, 97–102, 130–133",
+  "description": "A recurring 3D rack device (HSM) stands for the hidden system. Request chips enter on the left, signature chips (r, s) exit right, and a green LCD counter increments per signature. It is reused across chapters as the anchor object.",
+  "sequence": [
+   "pull back from the device face (f636-650)",
+   "counter 482,191 -> 482,201 over the shot"
+  ],
+  "duration_s": 5.0,
+  "easing": "chips ease-out",
+  "visual_requirements": "rack-device render with blank LCD, mono chips",
+  "reproduction": "Static device PNG + overlaid LCD text; chips spring along fixed slots",
+  "measurements": {
+   "position": "0.33-0.55 H centre"
+  },
+  "basis": "measured (pull-back) / estimated (chip loop)"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-DERIVATION-CHAIN",
+  "name": "One-way derivation chain of mono panels",
+  "time_range": "37.2–39.1",
+  "description": "Source panel top; a labelled one-way arrow ('× G one way', 'SHA-256 + RIPEMD-160') leads to the next panel that unfolds below and types its hex value; the final panel gets a real-world tag (Binance wallet pile).",
+  "sequence": [
+   "f1135-1138 curve plot fades",
+   "f1139-1149 hex types ~5 chars/frame",
+   "f1150-1153 next panel slides down",
+   "f1157 tag slides in"
+  ],
+  "duration_s": 1.0,
+  "easing": "ease-out slides, linear typing",
+  "visual_requirements": "mono font, dark panels on light bg",
+  "reproduction": "Sequence of <Panel/> with height spring + per-char reveal",
+  "measurements": {
+   "position": "0.24-0.36 H, left"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-FORMULA-TERM-BUILD",
+  "name": "Formula whose terms receive values flown in from source cards",
+  "time_range": "41–46",
+  "description": "A typeset equation (s = k^-1(r d + z) mod n) sits under the source objects; named values ('the secret number', 'hash') fly from the key/card into their term, which recolours green, and the result panel prints.",
+  "sequence": [
+   "formula blur-in",
+   "token flight per term",
+   "result panel"
+  ],
+  "duration_s": 3.0,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "math typesetting (KaTeX), mono tokens",
+  "reproduction": "KaTeX render, per-term spans recoloured; token path interpolate",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-VERIFY-DEVICE-ROW",
+  "name": "Row of devices stamping valid/invalid chips",
+  "time_range": "47–56, 75–77, 131–133",
+  "description": "Laptop, phone and servers in a row; each gets a green 'valid' chip in a stagger. Flipping one digit (0 -> 1, red) of the key or data turns every chip red 'invalid'.",
+  "sequence": [
+   "stagger valid chips",
+   "digit flip",
+   "all invalid"
+  ],
+  "duration_s": 1.0,
+  "easing": "ease-out pops",
+  "visual_requirements": "small device renders, chip component",
+  "reproduction": "map devices with 2-3 f stagger; state swap recolour",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-BLOCK-STACK-APPEND",
+  "name": "Block slams onto a chain stack with vertical blur",
+  "time_range": "52–53.7",
+  "description": "Blockchain as stacked dark cards (height, tx count, hash/prev). A new block drops in from above with heavy vertical motion blur in ~3 frames, pushing the stack down; the block holding our transfer sinks further each time ('no undo'). Related to OBJ-STACK-BUILD-COUNT (video_021) but the newest block lands on top and pushes older ones down, so the tracked block sinks.",
+  "sequence": [
+   "f1591 blurred streak",
+   "f1593 settled, stack shifted",
+   "f1607-1609 next block"
+  ],
+  "duration_s": 0.1,
+  "easing": "ease-out, no overshoot",
+  "visual_requirements": "block card component, mono text",
+  "reproduction": "translateY from -120 px with blur proportional to velocity; siblings shift by one row height",
+  "measurements": {
+   "position": "0.30-0.38 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-NONCE-TRACK",
+  "name": "Sequence-number track with slot, counter and target match",
+  "time_range": "83.3–105.3",
+  "description": "A number line scrolls under a source pile; each event drops a coin into the current slot, the line steps one place and a big mono 'next transaction' counter rolls +1 (2-frame roll). A target card's number 'must be equal'; on match both go green. A range bracket ('safety margin') can be filled with many target cards.",
+  "sequence": [
+   "f2499-2507 pile shrinks to top-left, track fades in",
+   "f2507-2512 coin arcs into slot",
+   "f2513-2515 counter rolls 757 -> 758"
+  ],
+  "duration_s": 0.27,
+  "easing": "coin ease-in, digit roll 2 f",
+  "visual_requirements": "coin token, mono numbers",
+  "reproduction": "Track = flex row translateX(-step*n); digit roll via translateY of a digit column",
+  "measurements": {
+   "position": "track 0.27-0.30 H, counter 0.31 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-CLAW-GRAB",
+  "name": "Claw-machine grabber as 'program takes control'",
+  "time_range": "82.4–83.3, 105.3–108.1",
+  "description": "A labelled arcade claw ('their program') lowers onto the asset pile to show control being handed over, retracts, and returns to grab when the permission matches.",
+  "sequence": [
+   "lower",
+   "close",
+   "f2494-2499 retract up"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-in-out",
+  "visual_requirements": "3D claw render with cable",
+  "reproduction": "translateY spring + prong rotation",
+  "measurements": {
+   "position": "above pile, ~0.22 H"
+  },
+  "basis": "measured (retract)"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-ISSUER-STRINGS",
+  "name": "Issuer logo strings hairlines to every coin (central control)",
+  "time_range": "116–118.6",
+  "description": "The issuing company's logo sits top-left and draws thin pale-blue hairlines to every coin of its kind in the pile, paired with a redrawn contract snippet; the strings fade as the freeze lands.",
+  "sequence": [
+   "logo pop",
+   "hairlines draw",
+   "code card",
+   "strings fade"
+  ],
+  "duration_s": 1.5,
+  "easing": "ease-out draws (est.)",
+  "visual_requirements": "coin pile with known coin positions",
+  "reproduction": "SVG lines with stroke-dashoffset from logo anchor to coin anchors",
+  "measurements": {
+   "colors": [
+    "pale blue hairline"
+   ]
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-HUB-SPOKE-AMOUNTS",
+  "name": "Hub logo with spokes to chain logos and amounts",
+  "time_range": "14.87–16.9",
+  "description": "Central brand mark; satellite chain logos pop out radially on hairline spokes with their amounts.",
+  "sequence": [
+   "hub",
+   "radial stagger pop"
+  ],
+  "duration_s": 1.0,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "logo icons",
+  "reproduction": "polar layout + stagger spring",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_025",
+  "id": "DIA-SPLIT-PILE",
+  "name": "Asset pile splits into sub-piles by owner or type",
+  "time_range": "31.4–32.4, 112.8–113.5",
+  "description": "A single coin pile separates into several piles (wallets, or USDT vs other coins), each then labelled.",
+  "sequence": [
+   "pile",
+   "coins fly apart",
+   "sub-piles settle"
+  ],
+  "duration_s": 0.7,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "coin pile renders",
+  "reproduction": "crossfade/translate pile sprites",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-ISO-STACK-TOC",
+  "name": "Brand icon explodes into iso architecture stack",
+  "time_range": "0.00-0.80",
+  "description": "3D brand icon tilts flat into an isometric platform with a floor ripple, its block splits into thin layers that rise into an exploded stack, each layer a mini render of one subsystem with a mono leader label. Serves as the table of contents for the whole reel.",
+  "sequence": [
+   "f0-8: icon tilts flat and lands",
+   "f8-11: ripple ring",
+   "f12-16: block splits",
+   "f16-24: layers rise, labels blur in",
+   "f24: settled"
+  ],
+  "duration_s": 0.8,
+  "easing": "ease-out",
+  "visual_requirements": "3D brand icon, per-layer subsystem thumbnails, mono labels",
+  "reproduction": "Remotion: CSS 3D (rotateX 60deg, rotateZ -45deg) layers with staggered translateZ springs; labels on SVG leaders",
+  "measurements": {
+   "position": "stack 0.30-0.62 H"
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-GLOBE-TRANSACTION-ARCS",
+  "name": "Globe with merchant nodes and currency arcs",
+  "time_range": "2.63-6.07",
+  "description": "Earth render with brand chips on leader lines around it; thin white arcs with amount tags in many currencies (GBP, EUR, ZAR, GHS) accumulate across the surface while a purple rim glow grows.",
+  "sequence": [
+   "chips pop with ~3-5 f stagger",
+   "arcs added a few per frame",
+   "rim glow ramps"
+  ],
+  "duration_s": 3.4,
+  "easing": "linear accumulation",
+  "visual_requirements": "earth render, merchant logos",
+  "reproduction": "Remotion: SVG great-circle arcs drawn with strokeDashoffset over a sphere image; tags fade in",
+  "measurements": {
+   "position": "globe 0.31-0.50 H"
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-KEY-CACHE-REPLAY",
+  "name": "Idempotency key dedupe and cached replay",
+  "time_range": "37.0-44.6",
+  "description": "Two identical requests show the same key highlighted; they reduce to two key pills that merge into one; a copy drops into a 'saved responses' table and the response row slides in beside it; the retry looks up the key and gets the same response id highlighted, the second charge is rejected.",
+  "sequence": [
+   "f1218-1222 pills merge",
+   "f1223-1227 copy drops in with blur",
+   "f1229-1236 response row slides in from right"
+  ],
+  "duration_s": 0.6,
+  "easing": "ease-out",
+  "visual_requirements": "mono pills in brand purple, dark table panel",
+  "reproduction": "Remotion: shared-element pill (layout animation between slots), response row spring from x+300",
+  "measurements": {
+   "colors": [
+    "#6848F8 pill (est.)",
+    "#3A3A3A spent pill (est.)"
+   ]
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-LEDGER-ARC-TRANSFER",
+  "name": "Double-entry arc transfer with zero-sum row",
+  "time_range": "64.6-68.2",
+  "description": "An arc draws between two account tiles, the amount chip follows the arc and lands, rows show -$X and +$X, then an equation '-$X + $X = $0.00' builds with the zero highlighted. Repeated with other amounts at speed for the 5 billion beat.",
+  "sequence": [
+   "f1938-1944 arc draws",
+   "f1950-1972 chip travels the arc",
+   "rows update on landing",
+   "equation terms then zero badge"
+  ],
+  "duration_s": 1.2,
+  "easing": "ease-in-out on the path",
+  "visual_requirements": "amount chip with avatar, dark account tiles on a labelled plinth",
+  "reproduction": "Remotion: SVG path + getPointAtLength(progress) for the chip; strokeDashoffset for the arc",
+  "measurements": {
+   "position": "tiles 0.34-0.47 H"
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-NESTED-TIMESCALE-ZOOM",
+  "name": "Nested time-scale bars (year -> minute)",
+  "time_range": "82.7-83.8",
+  "description": "Segmented bar for 1 year; hairlines project from a tick to the full width of a new 1 day bar below, which fills its segments left to right; repeated for hour and minute; the minute bar fills red to the downtime budget (32 s) and a 99.9999% line blurs in.",
+  "sequence": [
+   "~8 f per level: projection lines 2 f, segment fill 4 f",
+   "red fill on last level",
+   "headline blur-in 2 f"
+  ],
+  "duration_s": 1.1,
+  "easing": "ease-out",
+  "visual_requirements": "grey segmented bars, mono unit labels, red accent",
+  "reproduction": "Remotion: array of levels, each Sequence offset 8 f; trapezoid SVG for projection; scaleX fill",
+  "measurements": {
+   "colors": [
+    "red ~#E01E4A (est.)"
+   ],
+   "position": "0.33-0.48 H"
+  },
+  "basis": "measured",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-RECAP-ACCORDION",
+  "name": "Recap accordion of chapter miniatures",
+  "time_range": "118.07-127.9",
+  "description": "The chapter rail turns into a vertical list of empty rows (cascade unfold); on each recap noun the matching row expands, gains a purple outline and a miniature of that chapter's hero visual, then compresses as the next expands.",
+  "sequence": [
+   "f3548-3555 rows unfold, ~1 f stagger",
+   "f3568-3574 first row expands with vault miniature",
+   "one row per phrase, ~1.5-2 s each"
+  ],
+  "duration_s": 9.8,
+  "easing": "ease-out",
+  "visual_requirements": "a miniature of each chapter's hero",
+  "reproduction": "Remotion: list of rows with height spring keyed to activeIndex; reuse each scene component scaled down",
+  "measurements": {
+   "position": "0.33-0.60 H"
+  },
+  "basis": "measured (first row), estimated (rest)",
+  "status": "Existing ID (video_019); here the rows cascade down from the rail instead of dropping in tilted."
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-RETRY-TIMELINE",
+  "name": "Retry timeline: red failures then green success",
+  "time_range": "88.0-90.5",
+  "description": "Time axis 0-3 days under a downed server; red attempt ticks drop at growing intervals, then a tall green bar labelled 200.",
+  "sequence": [
+   "server shows Unable to connect",
+   "red ticks drop one by one",
+   "green 200 bar"
+  ],
+  "duration_s": 2.5,
+  "easing": "n/a",
+  "visual_requirements": "axis with day labels, red/green",
+  "reproduction": "Remotion: ticks with exponential spacing, each a scaleY spring",
+  "measurements": {},
+  "basis": "estimated",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-SHARD-SPLIT",
+  "name": "Hot shard splits live with routing table",
+  "time_range": "110.17-115.5",
+  "description": "Routing table (key range -> shard) above a shard rack that glows red when busy; a new rack slides in and half the key range re-routes to it; an uptime chip stays at 99.9999% throughout.",
+  "sequence": [
+   "rack red tint",
+   "new rack slides in from right",
+   "table row rewrites",
+   "uptime chip pops"
+  ],
+  "duration_s": 5.4,
+  "easing": "ease-out",
+  "visual_requirements": "rack renders, small table",
+  "reproduction": "Remotion: table rows as state, rack enter spring, red glow as FX-ALARM-TINT",
+  "measurements": {},
+  "basis": "estimated",
+  "status": "NEW"
+ },
+ {
+  "video": "video_026",
+  "id": "DIA-RESERVED-CAPACITY",
+  "name": "Reserved capacity slice with rate counters",
+  "time_range": "115.9-118.0",
+  "description": "Redis boxes count two request types live; a slice of the server row is tinted purple and labelled 'creating charges only'; the low-priority requests are rejected with red tags while a charge passes green.",
+  "sequence": [
+   "counters tick",
+   "slice tints",
+   "reject tags pop"
+  ],
+  "duration_s": 2.0,
+  "easing": "n/a",
+  "visual_requirements": "server row, two counters",
+  "reproduction": "Remotion: counters via interpolate, purple overlay rect on last N servers",
+  "measurements": {},
+  "basis": "estimated",
+  "status": "NEW"
+ },
+ {
+  "video": "video_028",
+  "id": "DIA-NEGATION-STRIKE",
+  "name": "Red strike-through across a row",
+  "time_range": "7.60-8.55",
+  "description": "Row items first swap to identical copies, then a single red line draws left to right through the whole row to negate the idea ('isn't a template').",
+  "sequence": [
+   "f228-232: screens swap to identical layout",
+   "f236: line starts at left edge",
+   "f240: line spans all three",
+   "held to f252"
+  ],
+  "duration_s": 0.13,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "row of items, ~6 px red line with slight glow",
+  "reproduction": "SVG line with strokeDashoffset driven by interpolate(frame,[0,5],[len,0],{easing: Easing.out(Easing.cubic)})",
+  "measurements": {
+   "colors": [
+    "#C93951 (measured, saturated median)"
+   ],
+   "position": "y ~0.52 H across 0.14-0.87 W"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_028",
+  "id": "DIA-IN-WORLD-STAT",
+  "name": "Payoff stat rendered inside the case's own world",
+  "time_range": "17.2-29.4",
+  "description": "Each case study's views number appears in that creator's visual language: a stadium jumbotron for football, a views pill over the town grid, a counter under the phone. It drum-rolls to the exact figure while the voice and caption give the rounded one.",
+  "sequence": [
+   "counter starts ~3-5% below the final value",
+   "lands on the spoken number word",
+   "'VIEWS' unit blurs in on 'views'"
+  ],
+  "duration_s": 0.4,
+  "easing": "expo-out (est.)",
+  "visual_requirements": "an in-world surface for the number",
+  "reproduction": "Counter component with expo-out interpolate, digit columns with blur while moving; mount it on a plane in the scene",
+  "measurements": {
+   "colors": [
+    "#430009 stadium red",
+    "#F8F8F8 digits"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_028",
+  "id": "DIA-RACE-LANE-RANK",
+  "name": "Neon race road ranking brands",
+  "time_range": "27.2-29.13",
+  "description": "Perspective neon road with lanes; competitor logos ride ahead in their lanes with light trails while the subject falls back, recolours red and gets a red 'LAST' pill.",
+  "sequence": [
+   "logo enters centre",
+   "competitors overtake",
+   "subject recolours + shrinks back",
+   "LAST pill pops",
+   "camera pushes down the road"
+  ],
+  "duration_s": 1.9,
+  "easing": "ease-out (est.)",
+  "visual_requirements": "brand logos, neon road, lane trails",
+  "reproduction": "3D plane road with vanishing point at 0.30 H; logos as billboards with z positions animated; tag spring pop",
+  "measurements": {
+   "colors": [
+    "#2B5090 lane blue",
+    "red LAST pill (est. #E53935)"
+   ]
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-NN-FORWARD-PASS",
+  "name": "Neural network forward pass panel",
+  "time_range": "4.03-7.3",
+  "description": "A labelled model panel ('CLIP ViT-B/32') of node columns; input patch tiles stream in from the photo, each layer column glows white in turn, and an output column of mono numbers counts to the vector length.",
+  "sequence": [
+   "f123-126: panel fades in",
+   "f140-149: patch tiles stream into input column",
+   "f146-156: layer glow sweeps left to right",
+   "5.5-7.3 s: output rows + 'N numbers' count"
+  ],
+  "duration_s": 3.3,
+  "easing": "linear sweep, ease-out stream",
+  "visual_requirements": "Dark rounded panel, outline node ellipses, small coloured patch squares, mono font",
+  "reproduction": "SVG panel; patches with staggered translate; glow = per-column opacity keyed to frame; counter via interpolate",
+  "measurements": {
+   "size_px": "panel ~210x280 px (est.)",
+   "colors": [
+    "#FFFFFF glow",
+    "grey outlines"
+   ],
+   "position": "centre-left, 0.30-0.45 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-AXIS-STARBURST",
+  "name": "Dimension starburst with counter",
+  "time_range": "9.4-12.5",
+  "description": "Extra dimensions drawn as more and more rays from one origin while a 'N dimensions' counter climbs to 512; then it collapses back to three labelled axes.",
+  "sequence": [
+   "9.4: 2-3 axes",
+   "10.0: dense starburst, counter 371",
+   "11.0: 512",
+   "12.3: collapse to dim 1/2/3"
+  ],
+  "duration_s": 3.1,
+  "easing": "est. accelerating count",
+  "visual_requirements": "Thin white lines, random 3D directions, mono counter",
+  "reproduction": "Generate N rays with random unit vectors; visible count = interpolate(frame) easeIn; rays fade in over 2 frames",
+  "measurements": {
+   "size_px": "~640 px diameter (est.)",
+   "colors": [
+    "#FFFFFF rays at varied opacity"
+   ],
+   "position": "centre 0.43 H"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-PROJECTION-HISTOGRAM-SWEEP",
+  "name": "Projection histogram sweep to find max spread",
+  "time_range": "20.1-24.6, 24.6-29.6",
+  "description": "A coloured direction arrow lies under the cloud; every point drops a hairline to it and the projections pile into a histogram. The cloud rotates so the histogram widens while a pill counts the variance %; at the max the arrow is promoted into the cloud as a labelled PC vector. Repeated in orange for PC2.",
+  "sequence": [
+   "f630: narrow hump, '5.7%'",
+   "f640-660: cloud rotates, histogram splits into two wide humps",
+   "23.0: '13.4% of the variance'",
+   "23.3-23.7: arrow lifts into cloud with pill"
+  ],
+  "duration_s": 3.5,
+  "easing": "ease-in-out rotation, ease-out counter",
+  "visual_requirements": "Point cloud, thin vertical hairlines, histogram bars tinted by point colour, blue/orange arrow and pill",
+  "reproduction": "Project positions onto direction d(t); bin to histogram each frame; rotate d with easeInOut; % = variance along d / total",
+  "measurements": {
+   "size_px": "arrow ~600 px",
+   "colors": [
+    "PC1 blue ~#3898D0",
+    "PC2 orange #E87818"
+   ],
+   "position": "floor ~0.62 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-PROJECT-ONTO-PLANE",
+  "name": "Points drop flat onto a projection plane",
+  "time_range": "15.3-17.0, 37.3-37.87",
+  "description": "A translucent plane spans the kept axes; each point hangs on a hairline and all slide down onto the plane together, so dimensionality reduction is shown as a physical drop.",
+  "sequence": [
+   "f1119: points above plane on hairlines",
+   "f1125-1132: accelerating fall, hairlines shorten",
+   "f1136: all on plane, slight motion blur gone"
+  ],
+  "duration_s": 0.57,
+  "easing": "ease-in (gravity-like), no bounce",
+  "visual_requirements": "Plane with thin light border, ~10% white fill",
+  "reproduction": "z(t) = z0 * (1 - easeInQuad(t)); hairline from point to its plane foot",
+  "measurements": {
+   "size_px": "plane ~700 px wide in 3/4 view",
+   "colors": [
+    "plane border ~#FFFFFF 40%"
+   ],
+   "position": "0.45-0.70 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-SCATTER-TO-SCREE",
+  "name": "Scatter morphs into a 3D scree chart",
+  "time_range": "43.53-44.47",
+  "description": "2D scatter axes fade, the plot tilts into a 3D floor, points dissolve and variance bars rise left to right; the PC label pills slide down onto their own bars, keeping the legend continuous.",
+  "sequence": [
+   "f1306-1309: axes fade",
+   "f1309-1316: plane tilts",
+   "f1315-1324: bars rise with ~1-frame stagger, points dissolve",
+   "f1321-1328: pills migrate to bars",
+   "f1331: axis labels fade in"
+  ],
+  "duration_s": 0.94,
+  "easing": "ease-out",
+  "visual_requirements": "Blue/orange/green first bars, grey tail, log-scale x",
+  "reproduction": "Camera rotateX interpolate; bar scaleY spring with index delay; pills interpolate from vector tip to bar top",
+  "measurements": {
+   "size_px": "chart 871x820 bbox (measured f1335)",
+   "colors": [
+    "#3898C8 blue",
+    "#E87818 orange",
+    "green",
+    "#888888 grey tail"
+   ],
+   "position": "0.32-0.66 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-INSET-ZOOM-WINDOW",
+  "name": "Rectangular inset zoom on a tiny chart region",
+  "time_range": "45.9-46.9",
+  "description": "A dark rectangle with leader lines from the x-axis opens over the chart and shows a few magnified bars, one highlighted red with a red-bordered label ('cats/dogs gap direction 0.14% of the variance').",
+  "sequence": [
+   "45.9: empty dark rect",
+   "46.4: populated with bars and red label"
+  ],
+  "duration_s": 0.5,
+  "easing": "est. ease-out",
+  "visual_requirements": "Dark panel, grey bars, one red bar, red-outline pill",
+  "reproduction": "Scale rect from 0 at the axis anchor; draw leader lines; bars render as second chart with own y scale",
+  "measurements": {
+   "size_px": "~230x200 px (est.)",
+   "colors": [
+    "red ~#E03040 (est.)"
+   ],
+   "position": "top-right of chart ~0.38 H"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-CLASS-SPLIT-CUT",
+  "name": "Class colour frames + separating cut line",
+  "time_range": "48.3-52.5",
+  "description": "Thumbnails get legend-coloured frames per class (orange cats, blue dogs) under a legend pill; a white hairline draws between groups and the legend gains an accuracy row ('one cut: 2,000 of 2,000 right').",
+  "sequence": [
+   "48.3-50.5: frames recolour, groups separate",
+   "f1562-1575: line draws left to right",
+   "then accuracy row"
+  ],
+  "duration_s": 0.43,
+  "easing": "ease-out line draw",
+  "visual_requirements": "Coloured 2 px frame per tile, legend pill, white 2 px line",
+  "reproduction": "strokeDashoffset or scaleX on the line from the left; tile border colour from class",
+  "measurements": {
+   "size_px": "line ~560 px",
+   "colors": [
+    "cats orange ~#E87818",
+    "dogs blue ~#3898D0",
+    "#FFFFFF line"
+   ],
+   "position": "line ~0.47 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-CLASS-MERGE-BLOB",
+  "name": "Separated classes collapse into one mixed blob",
+  "time_range": "59.17-62.0",
+  "description": "From a close-up the camera pulls out while both coloured groups converge and flatten into a single overlapping blob on the 2D map; header 'On your 2D map: one blob' and a best-cut line with an error count prove the loss.",
+  "sequence": [
+   "f1775: close-up tiles",
+   "f1780-1790: pull-out, tiles converge",
+   "f1793: header cuts in",
+   "f1800: blob settled",
+   "61.6-62.0: best cut + '665 of 2,000 wrong'"
+  ],
+  "duration_s": 0.85,
+  "easing": "ease-in-out",
+  "visual_requirements": "Same class-framed tiles; 2D axes",
+  "reproduction": "Interpolate each tile from its 3D position to its PCA 2D position while camera scale eases out",
+  "measurements": {
+   "size_px": "blob ~480 px wide",
+   "colors": [
+    "orange/blue frames"
+   ],
+   "position": "0.33-0.66 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-TABLE-SCATTER-MORPH",
+  "name": "Dataframe <-> scatter morph",
+  "time_range": "62.3-62.87, 67.93-68.47",
+  "description": "Forward: a dataframe panel rises tilted from below, tiles fly from the plot into the row thumbnail slots, code types on. Reverse: rows dissolve top-down into dots that land in a scatter, and the PC column headers rotate/slide to become the axis labels.",
+  "sequence": [
+   "f1869-1882: panel rises and flattens",
+   "f1872-1880: tiles fly into rows",
+   "f2038-2048: rows clear ~1 per frame, dots fly",
+   "f2045-2054: headers become axes, notebook chrome fades in"
+  ],
+  "duration_s": 0.55,
+  "easing": "ease-out",
+  "visual_requirements": "Dark panel #1E1F22-ish, mono numbers, coloured header labels (PC 1 blue, PC 2 orange)",
+  "reproduction": "Shared-element interpolation: header DOM rect -> axis label rect with rotate 0->-90 deg; row index stagger 1 frame",
+  "measurements": {
+   "size_px": "panel ~860 px wide",
+   "colors": [
+    "PC1 blue",
+    "PC2 orange",
+    "mono white/grey"
+   ],
+   "position": "0.30-0.62 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_029",
+  "id": "DIA-VARIANCE-STRIPE-BAR",
+  "name": "Variance stripe bar: kept vs dropped",
+  "time_range": "73.2-77.0",
+  "description": "A full-width bar of 512 thin grey stripes labelled 'all the variance · 512 directions'; on the result, the first stripes fill blue/orange and a label reads '20.3% of the variance kept · 79.7% dropped'.",
+  "sequence": [
+   "73.2: grey stripe bar fades in",
+   "76.6: kept share fills colour on '20%'"
+  ],
+  "duration_s": 0.4,
+  "easing": "est. ease-out",
+  "visual_requirements": "Stripe widths proportional to each direction's variance",
+  "reproduction": "Flex row of 512 divs width ~ variance_i; fill colour for i<2",
+  "measurements": {
+   "size_px": "925 x 58 px bar (measured f2305)",
+   "colors": [
+    "#DFE0E6 stripes",
+    "#7C7D82 label"
+   ],
+   "position": "centre 0.698 H (measured)"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_030",
+  "id": "DIA-PROP-TIME-METER",
+  "name": "Persistent prop whose state shows elapsed time",
+  "time_range": "0-38",
+  "description": "A coffee cup with steam sits at the lower-left of every step. Its coffee level drops step by step (brown pixel count in the cup falls from ~1,000 at 0 s to ~200 at 26.7 s and ~0 by 30.7 s) and the steam stops: the cup is empty on 'When I come back'. It refills with a drop at 36.9 s for the loop. It shows the 'done while you drink a coffee' claim without any text.",
+  "sequence": [
+   "0 s: full + steam",
+   "gradual drain across steps 02-07",
+   "30.7 s: empty, no steam",
+   "36.93-37.07: drop falls, refill, steam returns"
+  ],
+  "duration_s": 38.0,
+  "easing": "stepwise (est.)",
+  "visual_requirements": "3D cup render with a separately maskable liquid surface, steam sprite",
+  "reproduction": "Remotion: interpolate liquid level (mask translateY) against global frame; steam opacity tied to level > 0.",
+  "measurements": {
+   "position": "x 0-0.24 W, y ~0.66-0.76 H",
+   "colors": [
+    "#381818 / #382818 coffee"
+   ]
+  },
+  "basis": "measured (colour counts at 14 frames)"
+ },
+ {
+  "video": "video_031",
+  "id": "DIA-BLUEPRINT-DRAW",
+  "name": "Blueprint sheet draws itself",
+  "time_range": "10.77-11.8",
+  "description": "Blue engineering blueprint panel appears empty, then line work draws on: module outline with dashed inner part, numbered circle callouts on leaders, a BOM table whose rows (agent skills) fill one by one, a title block 'CO-OP MOD · REV A / DRAWN BY Claude'. Ends with a status stamp. Means 'built from scratch'.",
+  "sequence": [
+   "f323: empty blue panel",
+   "f327-333: frame + table grid",
+   "f335-341: rows 1-2, callouts",
+   "f345: row 3, title block complete"
+  ],
+  "duration_s": 0.7,
+  "easing": "linear stroke draw (est.)",
+  "visual_requirements": "blueprint blue ~#1A3A80 with light hairlines, mono table text",
+  "reproduction": "Remotion: SVG with strokeDashoffset per path, staggered 2-4 f; table rows opacity stagger 4 f",
+  "measurements": {
+   "size_px": "panel ~1000x260 px (est.)",
+   "colors": [
+    "panel ~#1A3A80 (est.)",
+    "lines ~#B8D0F0 (est.)"
+   ],
+   "position": "0.38-0.50 H"
+  },
+  "basis": "measured (timing), sizes estimated"
+ },
+ {
+  "video": "video_031",
+  "id": "DIA-PLAYER-SLOT-ACTIVATE",
+  "name": "Split-screen player slot activates",
+  "time_range": "12.27-14.73",
+  "description": "Two side-by-side gameplay viewports with P1/P2 labels and a controller under each. While a download bar fills in the header, both screens are dim; when ready the P2 label turns from grey to its legend gold and its viewport brightens to full = second player joined.",
+  "sequence": [
+   "f368: dim screens, P2 grey",
+   "f385-402: bar fills 0->11/24 MB",
+   "f440-442: P2 gold, right screen bright"
+  ],
+  "duration_s": 2.5,
+  "easing": "bar near-linear; activate 2-frame fade",
+  "visual_requirements": "two real gameplay clips, legend colours P1 blue / P2 gold",
+  "reproduction": "Remotion: two <OffthreadVideo> tiles with brightness filter 0.4->1; label colour interpolate",
+  "measurements": {
+   "size_px": "each viewport ~430x260 px (est.)",
+   "colors": [
+    "P1 #3878D8",
+    "P2 #D8A848"
+   ],
+   "position": "0.33-0.45 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_031",
+  "id": "DIA-ROUTE-MAP-FASTFORWARD",
+  "name": "Route map campaign fast-forward",
+  "time_range": "15.6-17.2",
+  "description": "Two player pins (P1 blue, P2 gold) hop together across a dark dotted world map from waypoint to waypoint, leaving blue arcs, while a bottom-left label ticks through every chapter (mono index 'M01'... + bold name) every 2-3 frames, ending on 'END the ending'. Compresses a whole campaign into ~1.6 s.",
+  "sequence": [
+   "f458: M01 Liberty Island",
+   "f476: arc draws to Hong Kong",
+   "f506: M15 Area 51",
+   "f516: END the ending"
+  ],
+  "duration_s": 1.6,
+  "easing": "per-hop ease-in-out (est.), label steps",
+  "visual_requirements": "dotted world map, pin chips, list of chapter names",
+  "reproduction": "Remotion: array of waypoints, interpolate pin position per hop; arcs as quadratic SVG paths with dashoffset draw; label = names[Math.floor(frame/2.5)]",
+  "measurements": {
+   "size_px": "map full card width",
+   "colors": [
+    "arcs ~#5080E0 (est.)"
+   ],
+   "position": "0.36-0.50 H"
+  },
+  "basis": "measured (timing)"
+ },
+ {
+  "video": "video_032",
+  "id": "DIA-IN-WORLD-ARCHIVE-WALL",
+  "name": "Historical source hung on the set wall",
+  "time_range": "21.67-24.6",
+  "description": "Instead of a source card, the discoverer's B/W portrait and his paper hang as framed pictures on the same hallway the demo happens in. The camera trucks over to them; leader labels add the name, life dates and the year, each blurring in on its spoken word and handing off.",
+  "sequence": [
+   "f650-668: truck pan to the wall",
+   "f665-667: OSKAR KOHNSTAMM label",
+   "f687-688: 1871-1917 on 'doctor'",
+   "f716-719: 1915 label in, dates label out"
+  ],
+  "duration_s": 2.9,
+  "easing": "pan ease-out (est.), labels 2-frame blur-in",
+  "visual_requirements": "Framed archival portrait + document as textures in the 3D set",
+  "reproduction": "Remotion: camera x interpolated with Easing.out(Easing.cubic) over 18 f; reuse leader-callout component per label with startFrame on word",
+  "measurements": {
+   "position": "frames 0.30-0.45 H; labels tracked uppercase ~24 px (est.)"
+  },
+  "basis": "measured (timing), estimated (sizes)"
+ },
+ {
+  "video": "video_032",
+  "id": "DIA-RATIO-CROWD-LINEUP",
+  "name": "Statistic staged as a lineup of identical figures",
+  "time_range": "28.13-31.6",
+  "description": "To say '1 in 4 feel nothing', the camera pulls back from the hero to a hallway of doorways, each holding an identical figure. The exceptions show the opposite state (arm slack), sit dimmer and get a leader label (FELT NOTHING). The whole set dims (luma ~52 vs ~66).",
+  "sequence": [
+   "f844: pull-back starts after '4'",
+   "f855-864: hallway and other figures revealed, lights dim",
+   "f862-863: FELT NOTHING label"
+  ],
+  "duration_s": 0.7,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "Instanced copies of the hero figure in a repeating architectural set",
+  "reproduction": "three/Remotion: instance N figures along a corridor; pose index per instance; exception material darkened; camera dolly back + light intensity tween",
+  "measurements": {
+   "position": "corridor across 0.30-0.72 H"
+  },
+  "basis": "measured (timing), estimated (layout)"
+ },
+ {
+  "video": "video_033",
+  "id": "DIA-FINGER-PRESS-DENT",
+  "name": "Fingertip press leaves a dent",
+  "time_range": "9.20-10.80",
+  "description": "To show a material is soft, a photoreal fingertip slides in diagonally, presses into the surface and lifts away, leaving a round dent that stays in the next shot.",
+  "sequence": [
+   "f276: fingertip enters top-right",
+   "f286: contact",
+   "~f300-315: held press on 'modeling clay'",
+   "f317-325: lifts, dent remains"
+  ],
+  "duration_s": 1.6,
+  "easing": "ease-out in, ease-in out",
+  "visual_requirements": "Finger render with shadow, surface with displacement/dent map",
+  "reproduction": "Remotion: finger PNG translate along a 35 deg diagonal with spring({damping:200}); dent = radial gradient decal scaled 0->1 at contact",
+  "measurements": {
+   "size_px": "finger ~600 px long",
+   "colors": [
+    "rubber #4A3A2E-ish (est.)"
+   ],
+   "position": "contact ~0.45 W, 0.55 H"
+  },
+  "basis": "measured (timing) / estimated (sizes)"
+ },
+ {
+  "video": "video_033",
+  "id": "DIA-INNER-INFLATE-PRESS",
+  "name": "Inner balloon inflates and presses outward",
+  "time_range": "18.30-19.30",
+  "description": "Inside a cutaway, a labelled inner bladder swells and pushes the soft material outward against the outer mold.",
+  "sequence": [
+   "bladder at rest",
+   "swells on 'fills'",
+   "holds on 'crushes'"
+  ],
+  "duration_s": 1.0,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "Cutaway with an inner shape that can scale",
+  "reproduction": "Remotion: scaleX on the bladder layer from its centre with spring, material layer offset outward in sync",
+  "measurements": {
+   "size_px": "est.",
+   "colors": [
+    "bladder dark grey #2A2D33-ish"
+   ],
+   "position": "centre 0.45 H"
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_033",
+  "id": "DIA-CHANNEL-DRAIN-FILL",
+  "name": "Colour-coded fluids travel along a channel",
+  "time_range": "32.40-35.40",
+  "description": "A blue air pocket drains into a bore as a lit pill-shaped slug travelling along it; right behind it the brown rubber fills the same bores. Fluids keep their legend colours (air blue, rubber brown).",
+  "sequence": [
+   "bubble at bore mouth",
+   "blue slug slides left ~1.3 s",
+   "brown fill follows into each bore"
+  ],
+  "duration_s": 3.0,
+  "easing": "near-linear travel",
+  "visual_requirements": "Channel paths, two legend colours",
+  "reproduction": "Remotion: rounded rect inside a clipped channel, translateX linear; second rect with brown fill extends width with ease-out",
+  "measurements": {
+   "size_px": "bore ~14 px tall",
+   "colors": [
+    "air blue #4878C8 rim / #9DB8E0 fill (est.)",
+    "rubber #8A4A20-ish (est.)"
+   ],
+   "position": "bores at 0.35-0.55 H"
+  },
+  "basis": "measured (timing, 15 fps)"
+ },
+ {
+  "video": "video_033",
+  "id": "DIA-MOLD-RELEASE-RESIDUE",
+  "name": "Mold pulls away, leaving the residue standing",
+  "time_range": "42.00-44.00",
+  "description": "The steel block slides off sideways; the rubber filaments it held snap free and remain as standing hairs, and the camera pulls back through them to reveal the finished object. Cause becomes effect in one move.",
+  "sequence": [
+   "f1262: block starts sliding",
+   "f1270-1284: filaments exposed, flicking",
+   "f1288-1320: pull-back through the hair field to the tire"
+  ],
+  "duration_s": 2.0,
+  "easing": "ease-in slide, ease-out pull-back",
+  "visual_requirements": "Mold block, strand particles, final object render",
+  "reproduction": "Remotion: translateX on the mold layer, strand sprites with small random rotation jitter, then scale-down zoom on the whole group",
+  "measurements": {
+   "size_px": "est.",
+   "colors": [
+    "strands #C8885A-ish"
+   ],
+   "position": "full frame"
+  },
+  "basis": "measured (15 fps)"
+ },
+ {
+  "video": "video_034",
+  "id": "DIA-ECG-SPIKE-TRACE",
+  "name": "Oscilloscope trace that spikes per pulse",
+  "time_range": "27.53-28.2, 67-76",
+  "description": "A thin lime line draws flat, then spikes once per spoken 'pulse'. Reused in the phone's pulse log, which gains a spike per press to show repetition (habituation).",
+  "sequence": [
+   "f826-830: flat line draws in",
+   "f831-832: first spike on 'pulse'",
+   "f843: second spike"
+  ],
+  "duration_s": 0.6,
+  "easing": "linear draw, step spikes",
+  "visual_requirements": "dark area under the macro",
+  "reproduction": "SVG polyline with a moving head; insert a spike segment at the cue frame",
+  "measurements": {
+   "position": "~0.63 H, x 0.2-0.6 W (est.)",
+   "colors": [
+    "lime ~#C8F088 (est.)"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_034",
+  "id": "DIA-TRAJECTORY-TRAIL",
+  "name": "Subject leaves a path trail",
+  "time_range": "69-76, 85-92",
+  "description": "The moving subject leaves a faint white or yellow-green line on the ground showing where it went. A ring marks a turn point, and many trails show a swarm drifting.",
+  "sequence": [
+   "trail extends behind the subject frame by frame",
+   "persists through camera moves"
+  ],
+  "duration_s": 5.0,
+  "easing": "linear",
+  "visual_requirements": "top-down or high-angle view",
+  "reproduction": "SVG path following the subject's position, strokeDashoffset tied to frame",
+  "measurements": {
+   "colors": [
+    "white ~50% opacity (est.)"
+   ]
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_034",
+  "id": "DIA-SWARM-LEADER-RINGS",
+  "name": "Leader ring + staggered follower rings",
+  "time_range": "83.0-84.3",
+  "description": "In a swarm, the leader carries a white hairline ring and a tracked LEADER label. On the count word ('19'), rings pop over every follower with ~1-frame stagger, expand slightly and fade. Small yellow rings mark individual nudges.",
+  "sequence": [
+   "leader ring persistent",
+   "f2511: first follower rings",
+   "f2511-2522: wave across group",
+   "rings fade by f2525"
+  ],
+  "duration_s": 0.37,
+  "easing": "ease-out per ring",
+  "visual_requirements": "top-down group of identical items",
+  "reproduction": "map followers -> ring with delay = i frames, scale 0.8->1.1, opacity 1->0",
+  "measurements": {
+   "colors": [
+    "#FFFFFF hairline",
+    "yellow nudge rings (est.)"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "DIA-CHAIN-REACTION-SPARKS",
+  "name": "Branching chain reaction in a lattice",
+  "time_range": "30.87-31.70",
+  "description": "In a regular atom lattice, one gold spark hits a nucleus which becomes two sparks, then four, spreading across the grid.",
+  "sequence": [
+   "f926: single spark",
+   "f936: two",
+   "f942: four",
+   "f951: cluster spreading"
+  ],
+  "duration_s": 0.83,
+  "easing": "discrete steps ~5-6 f",
+  "visual_requirements": "lattice render, glow sprite",
+  "reproduction": "generation n spawns at f0 + n*6; each spark = radial-gradient sprite with 1-frame attack, travels to neighbour node",
+  "measurements": {
+   "colors": [
+    "gold glow ~#F6C337"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "DIA-ASSEMBLE-TO-SCHEMATIC",
+  "name": "Props assemble into a schematic",
+  "time_range": "62.27-62.53",
+  "description": "Loose scene props (small bomb + hydrogen particle sphere) fly together and resolve into a two-chamber rounded capsule diagram while its outline draws.",
+  "sequence": [
+   "f1868: props start moving",
+   "f1870: particles stretch upward, bomb slides under",
+   "f1874: capsule outline closed, uranium spheres in bottom chamber"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "particle system, capsule SVG",
+  "reproduction": "particles interpolate from sphere positions to capsule-grid positions; outline stroke-dashoffset 1->0 over 5 f",
+  "measurements": {
+   "position": "capsule 0.42-0.62 W, 0.3-0.68 H",
+   "colors": [
+    "outline ~#8A8070 (est.)"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "DIA-CHAMBER-HEAT-FLOOD",
+  "name": "Chamber ignites and floods with heat",
+  "time_range": "64.40-71.0",
+  "description": "Sparks multiply inside one chamber of the schematic, it floods with molten gold, and the glow later spreads into the neighbouring chamber.",
+  "sequence": [
+   "f1932: first sparks",
+   "f1943: chamber full of sparks",
+   "f1950: settled molten fill",
+   "~67 s: hydrogen chamber turns gold"
+  ],
+  "duration_s": 0.6,
+  "easing": "ramp then settle (est.)",
+  "visual_requirements": "capsule schematic, spark sprites, gold gradient",
+  "reproduction": "spark count = interpolate; fill opacity ramp; second chamber fill delayed",
+  "measurements": {
+   "colors": [
+    "gold ~#C89A40 (est.)"
+   ]
+  },
+  "basis": "measured (spread est.)"
+ },
+ {
+  "video": "video_035",
+  "id": "DIA-YIELD-DISC-GROW",
+  "name": "Yield disc grows with multiplier",
+  "time_range": "72.70-73.07",
+  "description": "A gold dot grows into a large translucent gold disc (area = power) while an 'about N times' counter inside it runs expo-out to 700; it overlaps and hides the source capsule.",
+  "sequence": [
+   "f2181: disc ~0.3 W, 'about 337 times'",
+   "f2186: 678",
+   "f2192: 700, disc ~0.45 W"
+  ],
+  "duration_s": 0.37,
+  "easing": "expo-out (remaining x~0.6/frame)",
+  "visual_requirements": "none (vector)",
+  "reproduction": "circle r interpolate with Easing.out(Easing.exp); counter = Math.round(700*(1-0.6^n))",
+  "measurements": {
+   "colors": [
+    "fill #896C22 (measured)",
+    "label #EAD291 (measured)"
+   ],
+   "position": "centre ~0.55 W, 0.46 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_035",
+  "id": "DIA-SCHEMATIC-RECAP-OVERLAY",
+  "name": "Schematic redrawn over the opening footage as recap",
+  "time_range": "81.33-84.4",
+  "description": "The explainer's capsule diagram redraws as a thin outline over the archival mushroom from the opening; the top chamber fills with sun texture and the small bomb drops into the bottom chamber as the 'match'.",
+  "sequence": [
+   "f2440-2444: outline draws",
+   "f2459-2462: sun texture fills",
+   "~83 s: bomb drops in",
+   "~84 s: spark"
+  ],
+  "duration_s": 3.1,
+  "easing": "4 f draws/fades",
+  "visual_requirements": "sun texture, capsule SVG, archival plate",
+  "reproduction": "stroke-dashoffset draw; texture opacity fade; bomb translateY spring",
+  "measurements": {
+   "position": "0.47-0.62 W, 0.3-0.6 H"
+  },
+  "basis": "measured (drop est.)"
+ },
+ {
+  "video": "video_036",
+  "id": "DIA-ROLLING-WAVEFORM-TAPE",
+  "name": "Rolling waveform tape with erase box",
+  "time_range": "0.07-5.13, 9.27-10.83",
+  "description": "Horizontal audio tape written at a right-edge playhead: white waveform bars plus each spoken word in mono, alternating above/below. Tape scrolls left at constant speed; at the left edge a dashed 'ERASED' box shreds the waveform into falling scribble debris.",
+  "sequence": [
+   "f2: first word appears at the playhead",
+   "steady linear scroll",
+   "left edge: bars fragment and fall inside the dashed box"
+  ],
+  "duration_s": 5.0,
+  "easing": "linear scroll ~200 px/s (est.)",
+  "visual_requirements": "waveform from VO audio, word timestamps, mono font, black bg",
+  "reproduction": "Remotion: render bars from audio amplitude (useAudioData), translateX = -frame*speed; words placed at word.start*speed; clipPath at erase box x, falling particles for bars crossing it",
+  "measurements": {
+   "position": "tape 0.05-0.95 W at ~0.55-0.62 H",
+   "colors": [
+    "#F8F8F8 bars/text",
+    "#111111 bg"
+   ]
+  },
+  "basis": "measured (scroll from frames), speed est."
+ },
+ {
+  "video": "video_036",
+  "id": "DIA-RING-BUFFER-SLOTS",
+  "name": "Ring-buffer slot row with write pointer",
+  "time_range": "18.0-35.6, 38.9-44, 66.97-70.9, 85.6-90.3",
+  "description": "Six addressed slots (0x00-0x05), each a waveform glyph over a mono word, a 'write' pointer above and a loop-back bracket from the last slot to the first. Overwrite: target slot outline brightens, word glitches, waveform collapses vertically to a flat line, new content is written. The same row is the payload carried across scenes (tinted blue when it matches or is sent).",
+  "sequence": [
+   "f678: oldest slot outline brightens",
+   "f680-684: word glitches, bars collapse",
+   "f685: flat empty slot",
+   "f700: slot greys up, ready for write"
+  ],
+  "duration_s": 0.23,
+  "easing": "ease-in collapse (est.), step pointer ~2-3 f/slot",
+  "visual_requirements": "mono font, waveform glyph component, dark slot cards with 1 px outline",
+  "reproduction": "Remotion: array of 6 slot components keyed by write index = floor(frame/stepFrames)%6; collapse via scaleY interpolate; pointer translateX; blue state via colour interpolate staggered 2 f",
+  "measurements": {
+   "size_px": "row 978 x ~140 px",
+   "position": "x 51-1028, centre y 0.484 H (f690)",
+   "colors": [
+    "#DFDFDD bars",
+    "#121316 slot fill",
+    "~#3878E8 matched/sent"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_036",
+  "id": "DIA-CITED-TABLE-TALLY",
+  "name": "Cited phrase expands into its table and total",
+  "time_range": "59.07-59.9",
+  "description": "After a paper phrase is highlighted, a white table card pushes in with the underlying rows (12 TV shows) ticking in, while a mono total counts up expo-out to the cited figure (134 h).",
+  "sequence": [
+   "f1771-1774: card pushes in from right",
+   "f1775: total 39",
+   "f1779: 110",
+   "f1791: 134 locked",
+   "f1797: SUM row"
+  ],
+  "duration_s": 0.8,
+  "easing": "expo-out counter (remaining x0.7 per frame)",
+  "visual_requirements": "white card, serif/sans table, mono total",
+  "reproduction": "Remotion: value = target*(1-Math.pow(0.7, frame)); rows revealed every 2 frames",
+  "measurements": {
+   "colors": [
+    "#FFFFFF card",
+    "#111 text"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_036",
+  "id": "DIA-WINDOW-TO-TIMELINE-SLIVER",
+  "name": "Live window zooms out into a sliver of the day",
+  "time_range": "90.27-91.2",
+  "description": "The buffer row shrinks into the 'now, RAM' end-cap of a ONE DAY axis, showing how small the kept window is; then blue pins mark the only clips actually sent (after the wake word, a false wake).",
+  "sequence": [
+   "f2709: buffer row full",
+   "f2712: shrinking toward right end",
+   "f2716: axis with end-cap",
+   "f2732-2735: blue pin + label"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-in-out (est.)",
+  "visual_requirements": "mono axis labels 00:00-now",
+  "reproduction": "Remotion: scale/translate row into end-cap rect, axis fades in; pins spring in",
+  "measurements": {
+   "position": "axis ~0.55 H full width"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_036",
+  "id": "DIA-PHONEME-NEAR-MISS",
+  "name": "Syllable tiles over near-miss words",
+  "time_range": "52.3-57.0",
+  "description": "Dashed tiles labelled A / LEX / A (with hex addresses) sit over waveform glyphs of an innocent phrase ('I care about', 'I messed up'); on a false match they fill blue.",
+  "sequence": [
+   "tiles + words shown",
+   "on match: fill blue, device ring lights"
+  ],
+  "duration_s": 0.4,
+  "easing": "est.",
+  "visual_requirements": "mono labels, dashed outlines",
+  "reproduction": "Remotion: three slot components reusing DIA-RING-BUFFER-SLOTS styling with a dashed border variant",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_036",
+  "id": "DIA-OFFSTAGE-SPEECH-BUBBLE",
+  "name": "Speech bubbles from off-frame speakers",
+  "time_range": "12.9-15.43",
+  "description": "Dark rounded bubbles with tails pointing off-frame voice an imagined conversation next to the device (props stand in for the people); text grows word by word.",
+  "sequence": [
+   "bubble pops at tail",
+   "text types in",
+   "reply bubble appears opposite side"
+  ],
+  "duration_s": 2.5,
+  "easing": "est.",
+  "visual_requirements": "bubble component, props",
+  "reproduction": "Remotion: spring scale from tail anchor, words revealed by timestamp",
+  "measurements": {},
+  "basis": "estimated"
+ },
+ {
+  "video": "video_037",
+  "id": "DIA-READOUT-SUM-MERGE",
+  "name": "Per-sensor readouts merge into one total",
+  "time_range": "20.00-21.80",
+  "description": "Each of N sensors carries a small live number that jitters while force is applied. On the summarising word the numbers slide to a common point, overlap for a frame or two and resolve into one larger white total (100). The total then becomes the input for the next diagram (it flies into a scale).",
+  "sequence": [
+   "f639-f649: four values update every frame",
+   "f650-f652: values drift toward centre-left",
+   "f653: overlapped digits",
+   "f654: single '100' at larger size"
+  ],
+  "duration_s": 0.17,
+  "easing": "fast ease-in convergence (est.)",
+  "visual_requirements": "positions of each sensor; mono/tabular figures",
+  "reproduction": "Remotion: each readout = <span> at sensor xy; at mergeFrame interpolate xy to target over 4 f with Easing.in(Easing.cubic); crossfade to a total element scaled 1.6x; drive values from noise before merge.",
+  "measurements": {
+   "size_px": "small readouts ~20 px, total ~40 px cap (est.)",
+   "colors": [
+    "#FCFBFE white (measured f654)"
+   ],
+   "position": "total ~0.47 H, 0.25 W"
+  },
+  "basis": "measured (frames), sizes estimated"
+ },
+ {
+  "video": "video_037",
+  "id": "DIA-THRESHOLD-SCALE-CROSS",
+  "name": "Marker crosses a threshold tick on a labelled scale",
+  "time_range": "22.63-25.80",
+  "description": "A value becomes a glowing dot on a horizontal Light / Medium / Firm scale drawn over the object. The dot slides along; the label nearest it turns bold white. When it passes the set tick a crosshair reticle ring and bloom flash on the tick (the 'click' decision), then the dot keeps going off the scale and travels down a cable as the signal, with the camera following.",
+  "sequence": [
+   "f680-f686: '100' shrinks and becomes the dot",
+   "f688-f730: slow slide right, 'Medium' turns bold",
+   "f732: reticle + bloom on the Medium tick",
+   "f740: flash decays",
+   "f748-f756: dot leaves scale, rides cable up, camera tilts up"
+  ],
+  "duration_s": 3.17,
+  "easing": "slide near-linear; flash 1-frame attack ~8 f decay; cable travel ease-in",
+  "visual_requirements": "hairline scale with 3 ticks + labels; glowing dot sprite; cable path",
+  "reproduction": "Remotion: dot x = interpolate over slide frames; label weight switches at nearest-tick; at cross frame render a ring (scale 0.6->1.4, opacity 1->0 over 8 f) plus radial bloom; then move dot along an SVG path with getPointAtLength and keyframe camera translateY to follow.",
+  "measurements": {
+   "size_px": "scale ~70% of pad width; labels ~18-20 px (est.)",
+   "colors": [
+    "white dot + bloom",
+    "grey labels, active white bold"
+   ],
+   "position": "~0.40 H over the pad"
+  },
+  "basis": "measured (frames, 15 fps strip), sizes estimated"
+ },
+ {
+  "video": "video_037",
+  "id": "DIA-STACKED-SECTION-COMPARE",
+  "name": "Stacked same-scale cross-sections (new vs old mechanism)",
+  "time_range": "41.20-45.80, 60.40-64.80",
+  "description": "Two side-elevation cutaways of the same part are stacked vertically at the same scale: the current design on top, the older or hypothetical one below (outlined or dimmer). A finger acts on each in turn so the behaviour difference reads directly (old hinged plate pivots onto a labelled SWITCH; new one fires its coils).",
+  "sequence": [
+   "pull-out lands on two sections",
+   "f1875: SWITCH label blurs in",
+   "f1911-f1917: old plate pivots under finger",
+   "f1929: new section coils glow when pressed"
+  ],
+  "duration_s": 4.4,
+  "easing": "n/a (layout); pivots ease-in-out (est.)",
+  "visual_requirements": "two registered cross-section renders, matched scale and x span",
+  "reproduction": "Remotion: two <Section> components in a column with ~4% H gap; shared fingertip sprite moves between them; old section at 70% brightness.",
+  "measurements": {
+   "size_px": "each section ~1000 px wide (est.)",
+   "colors": [
+    "grey metal",
+    "copper coils, amber when active"
+   ],
+   "position": "~0.30-0.36 H and ~0.40-0.46 H"
+  },
+  "basis": "measured (15 fps strip) + sheets"
+ },
+ {
+  "video": "video_038",
+  "id": "DIA-LIQUID-BATTERY-TANK",
+  "name": "Battery as a glass tank of gold liquid",
+  "time_range": "0.00-5.40, 74.5-81.3",
+  "description": "Battery drawn as a glass tank (or bar) of gold liquid next to the device. The surface sloshes when the device is handled, a sheen sweeps the glass on the word 'battery', and the level drains as a gold particle arc streams from the tank into the app that consumes it.",
+  "sequence": [
+   "f0: tank ~95% full, flat surface",
+   "f21-30: level dips, surface tilts and ripples during a swipe",
+   "f58-63: diagonal sheen",
+   "f92: particle arc starts from tank mouth into the phone",
+   "f92-155: level falls to ~55%, phone gets a gold rim glow"
+  ],
+  "duration_s": 5.2,
+  "easing": "slosh = damped sine (est.), drain linear (est.)",
+  "visual_requirements": "glass battery-shaped container with metal cap and side contacts, gold liquid, particle sprite",
+  "reproduction": "Remotion: SVG/Canvas liquid with a surface path y = level + A*sin(kx + wt)*exp(-t/tau) kicked on gesture frames; level interpolated with linear drain; particle arc along a quadratic bezier with per-particle offset and fade.",
+  "measurements": {
+   "size_px": "tank ~150x260 at 1080 W (est.)",
+   "colors": [
+    "#F3C239",
+    "#D8A818"
+   ],
+   "position": "x 0.48-0.62 W, y 0.33-0.55 H"
+  },
+  "basis": "measured (timings, colour) / estimated (size)"
+ },
+ {
+  "video": "video_038",
+  "id": "DIA-MEMORY-BITMAP-STATE",
+  "name": "Memory slot as a dot-matrix of the app's exact state",
+  "time_range": "19.8-24.4, 33.7-38.0",
+  "description": "RAM shown as a square slot of grey bits with the app icon as a corner badge. The random bits resolve into a halftone of the exact frozen frame (same timestamp). Closing = a soft-edged erase sweep left to right leaving an empty slot. Reloading = gold rows fill bottom-up and cool to grey bits.",
+  "sequence": [
+   "f594-609: slot pushes in, bits brighten",
+   "f610-612: MEMORY leader + label",
+   "f634-640: bits resolve to halftone frame",
+   "f1043-1052: erase sweep L->R",
+   "f1116-1140: gold row fill, cooling"
+  ],
+  "duration_s": 0.3,
+  "easing": "resolve ease-in-out (est.), sweep ease-in-out (est.)",
+  "visual_requirements": "screenshot of the app state to threshold into a dot grid",
+  "reproduction": "Remotion: canvas grid of N x N dots; each dot's brightness = mix(random, halftone(screenshot), progress) with a diagonal stagger; wipe = mask with a feathered linear-gradient whose x animates.",
+  "measurements": {
+   "size_px": "slot ~430x430 (est.)",
+   "colors": [
+    "#C8C8D8",
+    "#282828",
+    "#F3C239"
+   ],
+   "position": "x 0.22-0.62 W, y 0.29-0.5 H"
+  },
+  "basis": "measured (timings, colours) / estimated (size)"
+ },
+ {
+  "video": "video_038",
+  "id": "DIA-BATTERY-COST-COMPARE",
+  "name": "Twin batteries with component cost trees",
+  "time_range": "41.47-44.1",
+  "description": "Two identical battery icons labelled with the two paths (WAKE / RELOAD); under each, gold wires branch to the component icons that path uses (CPU only vs CPU + storage + modem). The expensive path drains in visible row steps as its icons light; disclosure: 'no measured values'.",
+  "sequence": [
+   "f1244-1248: batteries rise from below with blur",
+   "f1251: WAKE label",
+   "f1256-1266: RELOAD drains in steps, icons light",
+   "f1269: RELOAD label"
+  ],
+  "duration_s": 0.7,
+  "easing": "stepped",
+  "visual_requirements": "battery outline SVG with striped gold fill, circle icons",
+  "reproduction": "Remotion: fill height = Math.floor(progress*steps)/steps; wires as SVG paths with strokeDashoffset; icons switch to gold stroke on their step.",
+  "measurements": {
+   "colors": [
+    "#F3C239",
+    "#EEC13C",
+    "#B8B8B8 shell"
+   ],
+   "position": "x 0.1-0.42 and 0.58-0.9 W, y 0.3-0.6 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_038",
+  "id": "DIA-SHELF-QUEUE-EVICT",
+  "name": "Memory shelf with oldest-first eviction",
+  "time_range": "51.63-59.93",
+  "description": "Running/frozen apps stand as cards on a tray ordered by age (oldest left). A new live app enters from the right; the row reflows left and the oldest card tilts and flies out the left edge with blur, labelled with the OS term (JETSAM).",
+  "sequence": [
+   "f1740: new app card at right with gold border",
+   "f1746: oldest card starts tilting left",
+   "f1746-1758: it exits left with blur while the others slide left"
+  ],
+  "duration_s": 0.4,
+  "easing": "exit ease-in, reflow ease-out (est.)",
+  "visual_requirements": "card thumbnails of app screens, tray/shelf base",
+  "reproduction": "Remotion: flex row with each card's x from index via spring; evicted card rotate(-25deg) + translateX(-300px) + blur.",
+  "measurements": {
+   "position": "shelf y 0.4-0.53 H, full width"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_038",
+  "id": "DIA-PROCESS-TETHER-RELEASE",
+  "name": "App tethered to a glowing core; swipe releases it",
+  "time_range": "71.0-74.5",
+  "description": "An x-ray view shows a CPU core as a glowing gold ring inside the phone, linked to a stuck app by a gold hairline. When the card is swiped away the tether thins and breaks and the core cools to a grey outline.",
+  "sequence": [
+   "f2184: tether taut, core glowing",
+   "f2205-2207: card moves up, tether stretches",
+   "f2208-2213: tether gone, core glow decays to outline"
+  ],
+  "duration_s": 0.27,
+  "easing": "ease-out glow decay",
+  "visual_requirements": "phone with translucent lower body, ring with bloom",
+  "reproduction": "Remotion: SVG line from card anchor to core centre updated per frame; core filter drop-shadow/brightness interpolated to 0.",
+  "measurements": {
+   "colors": [
+    "#F3C239 glow (est.)"
+   ],
+   "position": "core at ~0.5 W, 0.55 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_039",
+  "id": "DIA-TRACK-RULE-FILE-LABELS",
+  "name": "Timeline tracks labelled by the rule file that governs them",
+  "time_range": "8.9-10.0",
+  "description": "Tilted into a folder plane, each timeline row carries a mono filename tag (motion-rules.md on FRAMES, voice-timing.md on VOICE, sync-rules.md on WORDS, hook-rules.md on the start) so the product's files map onto the visible output.",
+  "sequence": [
+   "timeline tilts",
+   "filenames appear on each track"
+  ],
+  "duration_s": 1.0,
+  "easing": "est.",
+  "visual_requirements": "none",
+  "reproduction": "small mono gold labels pinned to track headers inside a 3D-rotated container",
+  "measurements": {
+   "colors": [
+    "#C8A868"
+   ]
+  },
+  "basis": "estimated"
+ },
+ {
+  "video": "video_039",
+  "id": "DIA-TRACK-ZERO-TALLY",
+  "name": "Track counters drum down to zero for each 'I don't'",
+  "time_range": "31.1-32.6",
+  "description": "Track labels re-letter to human tasks (FILMED, CUTS BY HAND, STROKES BY HAND) and a gold mono counter pill on each drum-rolls from the real amount to 0 on its verb, with a grey sublabel crediting the machine.",
+  "sequence": [
+   "label re-letters",
+   "counter shows real value",
+   "rolls down to 0 in ~6 f"
+  ],
+  "duration_s": 0.3,
+  "easing": "ease-out",
+  "visual_requirements": "none",
+  "reproduction": "Math.round(interpolate(f,[0,8],[n,0],{easing: Easing.out(Easing.cubic)})) per digit drum",
+  "measurements": {
+   "colors": [
+    "#D8B868"
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_039",
+  "id": "DIA-VIEWER-PARTICLE-RETENTION",
+  "name": "Viewers as particles: retention field with END pile",
+  "time_range": "35.7-50.4",
+  "description": "Under the docked timeline, a 0 s -> END chart where each viewer is a white particle drifting right. Density = audience size; a gold retention curve draws over it; viewers who stay stream out of the playhead as gold particles and pile up at END while an 'AT THE END' counter climbs. Reused to compare two reels (sparse vs flood).",
+  "sequence": [
+   "field fades in",
+   "density increases on 'more'",
+   "curve draws",
+   "gold stream + END pile + counter"
+  ],
+  "duration_s": 9.0,
+  "easing": "counter accelerates (ease-in)",
+  "visual_requirements": "none",
+  "reproduction": "seeded particle system; x = (t*speed + seed) mod width, dropout by retention curve; gold particles bezier from playhead to END column",
+  "measurements": {
+   "colors": [
+    "white #F8F8F8",
+    "gold #C8A868"
+   ],
+   "position": "0.49-0.64 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_040",
+  "id": "DIA-DAYNIGHT-ORBIT-TIMER",
+  "name": "Sun/moon orbit timer around a pinned location",
+  "time_range": "3.63-5.90",
+  "description": "Duration shown as a day-night time-lapse over a 3D city. A thin white circle centred on the pin acts as the clock track; the sun, then the moon, travel it while a gold arc fills in the elapsed part. The scene grade cycles day white -> sunset peach -> night purple in ~4 frames per step. A corner counter '16 UP TO HOURS' counts up. The camera keeps pulling back slowly.",
+  "sequence": [
+   "f109: day map, counter '1'",
+   "f118: sun enters top-left, grade warms",
+   "f120: peach sunset",
+   "f122: purple night, gold arc starts",
+   "f130-152: moon travels the track, gold arc follows it, counter climbs"
+  ],
+  "duration_s": 2.27,
+  "easing": "orbit roughly linear; grade steps ~4 frames",
+  "visual_requirements": "3D city (or map) that can be colour-graded, sun and moon sprites with glow, circle track, gold progress arc, mono counter with small uppercase unit",
+  "reproduction": "Remotion: angle = interpolate(frame, [0, N], [startDeg, endDeg]); place sun/moon at the pin centre + r*(cos, sin); SVG arc path for the elapsed part with strokeDasharray; grade via CSS filter or LUT layers crossfaded on day/sunset/night keys",
+  "measurements": {
+   "size_px": "orbit radius ~0.35 W (est.)",
+   "colors": [
+    "#F2B53A gold arc (est.)",
+    "sun #F39A2B (est.)",
+    "night grade ~#4A4680 (est.)"
+   ],
+   "position": "centred on the pin at ~0.5 W, 0.50 H"
+  },
+  "basis": "measured (frames 109-152 at 15 fps), colours est."
+ },
+ {
+  "video": "video_040",
+  "id": "DIA-TRACE-CODE-HANDOFF",
+  "name": "Codes ride a PCB trace from chip to chip",
+  "time_range": "24.60-26.90",
+  "description": "The source chip writes a column of mono hex rows ('7e 02 d5 b8'). Then the camera follows the rows as they travel single file down a copper trace into the target chip; the rows stack inside its die, and its outline and fill turn gold.",
+  "sequence": [
+   "24.6-25.9: rows type in, ~1 row per 3-4 frames",
+   "26.0-26.6: camera tracks down the trace, rows ride it",
+   "26.4-26.9: rows pack into the chip, chip tints gold"
+  ],
+  "duration_s": 2.3,
+  "easing": "type linear; tracking pan ease-in-out (est.)",
+  "visual_requirements": "PCB macro art with a copper trace path, mono font (JetBrains Mono-like), chip die with an inner window",
+  "reproduction": "Remotion: rows positioned with getPointAtLength along an SVG path, staggered offsets; camera translateY follows the lead row with spring; the chip fill uses an interpolate tint",
+  "measurements": {
+   "colors": [
+    "hex text #E7C46A gold (est.)",
+    "trace #C4743A copper (est.)"
+   ],
+   "position": "codes column right of the die, ~0.60 W"
+  },
+  "basis": "measured (frames 738-807 at 10 fps)"
+ },
+ {
+  "video": "video_040",
+  "id": "DIA-BEACON-CODE-RINGS",
+  "name": "Beacon rings carrying the current code",
+  "time_range": "32.7-38.8",
+  "description": "A broadcast drawn as thin gold rings or arcs expanding from the emitter about every 12 frames. Each ring carries the current hex code as text along its arc. A small analogue clock beside it marks rotation: when its hand completes, the code on the rings swaps (EVERY 15 MINUTES).",
+  "sequence": [
+   "ring spawns at the chip, radius 0",
+   "~12 f: expands to ~0.4 W while fading",
+   "next ring spawns",
+   "clock tick: code text swaps on new rings"
+  ],
+  "duration_s": 0.4,
+  "easing": "ease-out expand + linear fade (est.)",
+  "visual_requirements": "gold hairline ring, mono text on a path, small clock icon",
+  "reproduction": "Remotion: for k rings, r = ((frame - k*12) % 36) / 36 * R; opacity 1 - r/R; SVG <textPath> on each circle for the code",
+  "measurements": {
+   "size_px": "ring stroke ~2 px; code text ~18 px (est.)",
+   "colors": [
+    "#D9A93E gold (est.)"
+   ],
+   "position": "centred on the radio chip"
+  },
+  "basis": "measured period (frames 1129, 1141, 1153); sizes est."
+ },
+ {
+  "video": "video_040",
+  "id": "DIA-PADLOCK-CIPHER-SEAL",
+  "name": "Padlock seals a payload, body scrambles hex",
+  "time_range": "46.97-47.17",
+  "description": "Encryption drawn as a 3D silver padlock that drops over the payload (code + location pin), shackle closing as it lands. The lock body shows a 4-byte hex string that keeps changing every ~2 frames, meaning unreadable. The same lock then rides a tether to Apple and copies to the owner's devices.",
+  "sequence": [
+   "f0: lock enters from top, shackle open",
+   "f3: lands over the payload, payload hidden",
+   "f6: shackle closed, hex starts scrambling"
+  ],
+  "duration_s": 0.2,
+  "easing": "ease-out, no overshoot",
+  "visual_requirements": "padlock render with a flat label plate, mono font",
+  "reproduction": "Remotion: translateY spring({damping: 200}); body text = random hex seeded by Math.floor(frame/2)",
+  "measurements": {
+   "size_px": "lock body ~180 x 60 px at 1080 (est.)",
+   "colors": [
+    "#C9CDD2 silver (est.)",
+    "text #3A3F45 (est.)"
+   ],
+   "position": "over the payload, upper-left of the board"
+  },
+  "basis": "measured (frames 1409-1443)"
+ },
+ {
+  "video": "video_040",
+  "id": "DIA-GRANULE-RESERVE-DRAIN",
+  "name": "Battery as granules with a gold reserve that drains",
+  "time_range": "54.37-59.0, 65.3-71.5",
+  "description": "The battery is a metal tray of grey granules (spent charge) with a narrow strip of gold granules (what is left), wired in gold to the radio. A ruler and tick label give the time claim (APPLE: UP TO 24 HOURS); the gold strip drains top-down. Later the gold shrinks to a sliver labelled POWER RESERVE.",
+  "sequence": [
+   "hold: gold strip full height",
+   "on the number: ruler tick + label blur in",
+   "drain: gold level drops top-down over ~0.5 s"
+  ],
+  "duration_s": 0.5,
+  "easing": "ease-in (est.)",
+  "visual_requirements": "granular texture (grey and gold versions), tray frame, wire",
+  "reproduction": "Remotion: gold layer clipPath inset(top%) interpolated; noise-texture granules; wire with a gold dash flow",
+  "measurements": {
+   "colors": [
+    "gold granules #D9A52A (est.)",
+    "grey granules #4A4A4A (est.)"
+   ],
+   "position": "tray 0.30-0.62 H"
+  },
+  "basis": "measured drain (frames 1752-1767 at 10 fps); other phases from sheets (est.)"
+ },
+ {
+  "video": "video_041",
+  "id": "DIA-AC-POLARITY-FLIP",
+  "name": "Alternating current shown as flipping pole marker and reversing flow",
+  "time_range": "12.8-13.93; 24.9-27.0; 72.5-78.4",
+  "description": "Alternating current drawn literally: a small N/S marker on the coil swaps every 3-4 frames, gold field arcs reverse, and current dots plus rim arrows run one way then the other. A disclosure note says it's slowed down.",
+  "sequence": [
+   "f384-386: N up",
+   "f387-392: S up, arcs redrawn",
+   "f393-397: N up",
+   "repeat ~3-4 f cadence"
+  ],
+  "duration_s": 1.1,
+  "easing": "step (hard swaps)",
+  "visual_requirements": "Coil render, tiny white N/S tile, gold arc set, dot path along spiral",
+  "reproduction": "Remotion: const pol = Math.floor(f/3.5)%2; render N or S tile, flip arc arrow direction and dot path progress sign by pol",
+  "measurements": {
+   "size_px": "N/S tile ~28 px",
+   "colors": [
+    "#EBD793 field gold",
+    "#B2693F copper current"
+   ],
+   "position": "coil centre"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_041",
+  "id": "DIA-RECTIFIER-CHIP",
+  "name": "Chip macro converting a wave into steady flow",
+  "time_range": "40.47-41.57",
+  "description": "Top-down macro of a QFN chip on a green board. A thin sine wave enters on the left, internal bridge switches toggle, and a solid glowing copper bar exits on the right: AC in, DC out.",
+  "sequence": [
+   "f1215: chip appears at ~0.6x",
+   "f1218: full size, CHIP label",
+   "f1218-f1233: switches toggle, sine scrolls"
+  ],
+  "duration_s": 1.1,
+  "easing": "entry ease-out 3 f, loop",
+  "visual_requirements": "Chip render with transparent die window, sine SVG, glowing trace bars",
+  "reproduction": "Remotion: chip scale spring; SVG sine dashoffset scroll; switch line rotate ±30 deg every 4 f; output bar with constant gradient sweep",
+  "measurements": {
+   "size_px": "chip ~300 px",
+   "colors": [
+    "#B2693F copper glow",
+    "#2E4A2A board"
+   ],
+   "position": "centred ~0.36 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_041",
+  "id": "DIA-EDDY-LOOPS-HEAT",
+  "name": "Eddy-current loops inside metal, then heat flood",
+  "time_range": "46.4-50.07",
+  "description": "A metal object over an X-rayed coil tints gold, closed rings of glowing dots form and circulate inside it, then on the 'hot' word it floods orange-red under a radial zoom smear.",
+  "sequence": [
+   "f1390-f1394: key tints gold",
+   "f1395-f1410: dot loops appear one by one",
+   "f1498-f1502: orange flood + radial smear"
+  ],
+  "duration_s": 3.7,
+  "easing": "stagger build; heat ease-out 4 f",
+  "visual_requirements": "Object render with a mask for loops, dot-ring SVG, orange multiply layer",
+  "reproduction": "Remotion: loops as SVG circles with stroke-dasharray dots, dashoffset animated; heat = mix-blend multiply #E0602A opacity 0->0.9 over 4 f plus CSS blur on a scaled copy",
+  "measurements": {
+   "size_px": "loop dia ~60-80 px",
+   "colors": [
+    "#F5C64A loop gold",
+    "#E0602A heat (est.)"
+   ],
+   "position": "on object"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_041",
+  "id": "DIA-PING-REPLY-RAMP",
+  "name": "Ping, reply, power ramp handshake",
+  "time_range": "50.4-56.2",
+  "description": "Two candidates on identical pads, each with a small wattmeter reading 0.2 W. A gold pulse fires in both; only the valid device answers with green arcs (new legend row 'the phone's reply'), the other desaturates; then the valid meter ramps to 7.5 W ease-out while gold arcs fill the device.",
+  "sequence": [
+   "f1517-f1524: layout slides in, meters drop from top",
+   "f1604: pulse on 'pulse'",
+   "f1656-1657: keys side greys",
+   "f1658-f1673: green reply arcs",
+   "f1675-f1685: 0.2 to 7.5 W"
+  ],
+  "duration_s": 5.8,
+  "easing": "ramp ease-out (frame values 1.9, 3.3, 4.4, 5.3, 6.1, 6.6, 7.0, 7.2, 7.4, 7.5)",
+  "visual_requirements": "Wattmeter widget (dark rounded box, big value + small max + sparkline), green and gold arc overlays",
+  "reproduction": "Remotion: watts = interpolate(f,[0,11],[0.2,7.5],{easing:Easing.out(Easing.cubic)}).toFixed(1); grey-out via filter: saturate(0) brightness(0.7) on the non-responder",
+  "measurements": {
+   "size_px": "meter ~320 x 140 px (measured)",
+   "colors": [
+    "#2FD06A reply green (est.)",
+    "#EBD793 field gold"
+   ],
+   "position": "meters 0.29-0.36 H over each device"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_042",
+  "id": "DIA-FILL-TANK-LEVEL",
+  "name": "Battery as a two-colour particle tank",
+  "time_range": "19.23-24.43, 32.5-34.5",
+  "description": "Charge drawn as a glass tank of glittering particles wired to a laptop: gold drains as a ragged red front rises (discharge); at zero the screen goes black; plugging in shows a red empty glyph and the tank refills. Reused later with a permanent dark band at the top to show lost capacity.",
+  "sequence": [
+   "f588: full gold",
+   "f600-610: red front climbs",
+   "f676: screen black on 'zero'",
+   "f694-698: plug slides in",
+   "f716-730: red then gold refill, screen wakes"
+  ],
+  "duration_s": 5.2,
+  "easing": "drain linear (est.), refill fast ease-out",
+  "visual_requirements": "particle texture fill, metal tank frame, laptop redraw above",
+  "reproduction": "Two particle layers masked by a noisy horizontal boundary whose y = level(frame); laptop screen opacity keyed to level>0",
+  "measurements": {
+   "position": "tank ~0.38-0.70 H, full stage width ~0.85 W"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_042",
+  "id": "DIA-LATTICE-LINKED-GAUGE",
+  "name": "Electrode lattices wired to a laptop battery %",
+  "time_range": "49.9-61.33",
+  "description": "Rendered 3D crystal lattices of anode and cathode, wired to a small laptop above whose menubar battery % counts in step with where the ions are; the extremes (0/100%) and the happy band (20-80%) are shown by the ion distribution and the number together.",
+  "sequence": [
+   "f1495: 60%",
+   "f1530: 42%",
+   "54 s: 100%, all gold on one side",
+   "60 s: 80%"
+  ],
+  "duration_s": 11.4,
+  "easing": "linear counts per beat",
+  "visual_requirements": "two lattice renders + mini laptop with legible menubar",
+  "reproduction": "share one 'charge' value between ion layout interpolation and the menubar text",
+  "measurements": {
+   "position": "laptop ~0.44-0.48 H, lattice 0.48-0.70 H"
+  },
+  "basis": "measured (counts), estimated (ion motion)"
+ },
+ {
+  "video": "video_042",
+  "id": "DIA-MATERIAL-CRACK-SEEP",
+  "name": "Grain crack with seeping reaction molecules",
+  "time_range": "57.17-57.97",
+  "description": "Push into a particle grain cluster; a jagged dark crack opens top to bottom, then side-reaction molecules seep into it and glow orange = damage accelerating.",
+  "sequence": [
+   "f1715-1721: zoom into grains",
+   "f1723: hairline",
+   "f1727: full crack",
+   "f1734-1739: molecules seep, orange glow"
+  ],
+  "duration_s": 0.8,
+  "easing": "crack 4 f ease-out",
+  "visual_requirements": "sphere-cluster render, crack mask path",
+  "reproduction": "stroke-dashoffset reveal of a jagged path at 8-12 px width + dark fill; molecule sprites along it with orange glow",
+  "measurements": {},
+  "basis": "measured"
+ },
+ {
+  "video": "video_043",
+  "id": "DIA-PROCESS-PREVIEW-MORPH",
+  "name": "Whole process previewed as a 1 s morph chain, reversed at the end",
+  "time_range": "1.40-2.47 and 112.20-112.70",
+  "description": "The hook compresses the whole pipeline into one continuous morph: raw material swirls into a column, rings into a wafer, dies print onto it, then scatter and vortex into the finished product. The payoff line plays the chain backwards (die grid -> wafer -> crumbles to sand), so the reel opens and closes on the same pile.",
+  "sequence": [
+   "f42-50: pile grains lift into a twisting column",
+   "f52-54: column hollows into a ring",
+   "f56: ring flattens into a polished wafer with sheen",
+   "f58-64: dies print in rows under a lilac scan bar",
+   "f66-70: dies scatter and swirl",
+   "f72: package assembled, shockwave ring",
+   "f3366-3372: reverse, wafer crumbles to sand"
+  ],
+  "duration_s": 1.07,
+  "easing": "ease-in into each stage, snap on arrival (est.)",
+  "visual_requirements": "Particle system of grains/dies on dark #101010; 3D wafer and package renders sharing scale",
+  "reproduction": "Remotion: one <ProcessMorph stages={[pile, column, ring, wafer, dies, chip]}> driven by a single progress value; Three.js instanced particles lerp between per-stage target positions; play progress 1->0 for the bookend.",
+  "measurements": {
+   "position": "centre, full-bleed top to ~0.55 H (no narrator)",
+   "colors": [
+    "#101010 bg",
+    "sand beige",
+    "lilac scan #C8B8F0 est."
+   ]
+  },
+  "basis": "measured (15 fps strip + 30 fps at the end)"
+ },
+ {
+  "video": "video_043",
+  "id": "DIA-ISO-STATION-LINE-HUB",
+  "name": "Isometric factory line with numbered stations as the chapter map",
+  "time_range": "14.5-16.6, 34.1-35.4, 59.8-61.9, 74.0-75.4, 92.4-93.9",
+  "description": "One isometric set of five white machines numbered 01-05 on a conveyor with an overhead pipe. Introduced on 'five steps'; at each 'Step N' the camera zooms to station N (or a close iso view of it) before diving into that step's detail scene. On 'Repeat' a wafer token laps stations 02-04, changing tint at each, while a pulse runs the pipe and a stack grows on 04.",
+  "sequence": [
+   "intro: full line, dark",
+   "Step N: zoom-dive into station N (with theme flip on odd steps)",
+   "Step 4: token laps 02->03->04 ~0.8 s per lap"
+  ],
+  "duration_s": 1.5,
+  "easing": "zoom ease-in, 4-6 f blur dissolve",
+  "visual_requirements": "Iso render of 5 stations with big station numbers on the casings, both light (#FAFAFA floor) and dark (#101010) variants",
+  "reproduction": "Remotion: one <FactoryLine activeStation={n} theme={...}> SVG/3D set; camera = transform on a wrapper (scale 1 -> 2.5 toward station centre, blur during the last 3 frames).",
+  "measurements": {
+   "position": "stage band 0.26-0.62 H",
+   "colors": [
+    "white casings",
+    "per-station accent: purple 02, magenta 03, teal 04"
+   ]
+  },
+  "basis": "measured (transitions f493-f499, f2218-f2253) + estimated (sheets)"
+ },
+ {
+  "video": "video_043",
+  "id": "DIA-STEP-REPEAT-EXPOSE",
+  "name": "Step-and-repeat exposure: slide, flash, imprint",
+  "time_range": "45.30-45.73",
+  "description": "Top view of the coated wafer. The field whips one die-width sideways in 2 frames, a lit square with beams from above flashes on the next field, and the circuit pattern imprints there. Repeats every 5 frames, three times.",
+  "sequence": [
+   "f1358-1360: pattern slides left out of frame",
+   "f1361: lit square + beams, full white",
+   "f1362-1364: square dims, pattern visible, slides",
+   "f1366, f1371: next exposures"
+  ],
+  "duration_s": 0.43,
+  "easing": "2 f whip, 1 f flash, ~3 f decay",
+  "visual_requirements": "Tileable circuit pattern sprite, amber coating texture, lilac-white light square + beam lines",
+  "reproduction": "Remotion: loop i = floor(f/5); translateX by -i*fieldW with a 2-frame ease; flash opacity 1 -> 0 over 3 f at each i; stamp pattern into the i-th slot.",
+  "measurements": {
+   "position": "full-width stage band",
+   "colors": [
+    "coating amber #C89858 est.",
+    "light #F0E8FF est."
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_043",
+  "id": "DIA-CALENDAR-TEAROFF-TALLY",
+  "name": "Calendar days X'd at speed, months tear off onto a pile, step counter rolls",
+  "time_range": "83.53-86.30",
+  "description": "Long duration compressed into 3 s: a red-header wall calendar gets a red X on each day (~2 per frame), each finished month rotates and falls onto a growing pile of torn pages at the lower left, while a clipboard run card scrolls ticked operations and a STEP LCD rolls into the hundreds.",
+  "sequence": [
+   "f2507: calendar + empty run card blur in",
+   "f2511-2521: July days X'd",
+   "f2522-2525: July tears off, falls tilted onto pile, August revealed",
+   "f2537-2539: August tears off",
+   "STEP 0 -> 52 by f2541, 700 by ~86 s"
+  ],
+  "duration_s": 2.8,
+  "easing": "linear tally, ease-in page fall (~3 f)",
+  "visual_requirements": "Month page sprites, red X glyph, cream run card with mono rows and ticks, mustard ground",
+  "reproduction": "Remotion: day index = floor(f*2); X opacity step per day; page tear = rotate(-25deg) + translate with ease-in over 4 f then park in pile; STEP via LcdReadout.",
+  "measurements": {
+   "position": "calendar left ~0.30-0.50 H, run card right",
+   "colors": [
+    "red header #C8202A est.",
+    "cream #F4EEDC est.",
+    "mustard bg #B89838 est."
+   ]
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "DIA-GLOBE-CITY-COUNT",
+  "name": "Globe grows out of a UI card, city lights pop with an expo-out city counter",
+  "time_range": "7.97-11.5",
+  "description": "A hash pill lifts out of the dashboard, then a night-earth globe scales up from the card centre. Orange city lights pop on the globe in sync with a big counter rolling to the total. An orange '+' pops after the number lands, then the globe spins slowly while mono IATA codes blur in.",
+  "sequence": [
+   "f237: hash pill lifts out of Versions row",
+   "f239-245: globe scales up from card centre, card dissolves",
+   "f243: 240, f247: 302, f253: 325, f261: 330",
+   "f265: orange '+'",
+   "f275+: spin + IATA labels"
+  ],
+  "duration_s": 0.7,
+  "easing": "counter expo-out (measured); globe scale ease-out (est.)",
+  "visual_requirements": "night-earth globe render with city-light point list, mono numeral, IATA label set",
+  "reproduction": "Remotion: interpolate(frame,[0,20],[170,330],{easing: Easing.out(Easing.exp)}); reveal city dots where index < count*dots/330; globe as rotating sphere (three.js / pre-rendered sequence)",
+  "measurements": {
+   "colors": [
+    "dots orange ~#E87828",
+    "globe navy"
+   ],
+   "position": "counter top-left ~0.42 H, globe 0.43-0.62 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "DIA-ADDRESS-MERGE-BURST",
+  "name": "Identical value tags merge into one hero tag, then burst into hundreds of map pins",
+  "time_range": "42.07-45.5",
+  "description": "Three city tags on a satellite map all show the same IP. On 'anycast' they fly together with blur and scale into one large orange-outlined hero tag that pulses with a glow. The map pulls out to the world, and the tag bursts radially into hundreds of orange city pins while a 'N cities' counter counts up. One value = many places.",
+  "sequence": [
+   "f1260: three tags at their cities",
+   "f1262-1270: tags converge with blur",
+   "f1272-1278: hero tag scales up to ~2x, glow pulse",
+   "f1308-1320: map pull-out",
+   "f1324+: radial burst into pins, counter from 0"
+  ],
+  "duration_s": 0.55,
+  "easing": "merge ease-out (measured), pull-out ease-in-out (est.)",
+  "visual_requirements": "satellite map, white tag component with mono value in orange outline, pin dot sprite",
+  "reproduction": "Remotion: each tag interpolates x/y/scale to the centre over 16 f with Easing.out(Easing.cubic); crossfade to one hero tag; pins spawn from centre with spring and random stagger",
+  "measurements": {
+   "colors": [
+    "tag outline/text orange ~#E87828",
+    "tag fill white"
+   ],
+   "position": "hero tag centre ~0.40 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "DIA-LAYER-STRIP-REPACK",
+  "name": "Duplicated layers strip off as streaks; bare items repack into a dense grid",
+  "time_range": "62.07-63.2",
+  "description": "Per-tenant VM cards each carry runtime/OS/kernel rows. When the new model lands, those rows detach and fly away diagonally as tilted, blurred streaks, leaving only tenant names. The names slide together into a tighter grid of small 'heap' cells, and queued tenants from a waiting row fly in to fill the freed space. Shows overhead being removed as a single visual move.",
+  "sequence": [
+   "f1862: rows start detaching",
+   "f1864-1878: streaks fly out at ~30 degrees with blur",
+   "f1880-1888: names translate into new grid",
+   "f1889-1896: queued chips fly in, cells gain 'heap' labels"
+  ],
+  "duration_s": 1.1,
+  "easing": "streaks ease-out, repack ease-in-out (measured frames, curve est.)",
+  "visual_requirements": "card components with separable row layers, mono labels",
+  "reproduction": "Remotion: rows get translate + rotate(-25deg) + blur proportional to velocity; names use layout interpolation between two grid positions; queued chips spring into empty slots",
+  "measurements": {
+   "colors": [
+    "our tenant orange outline",
+    "dark card #1A1A1A est."
+   ],
+   "position": "panel 0.33-0.55 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "DIA-SANDBOX-PROBE-BLOCKED",
+  "name": "Probe line from a cell hits the sandbox wall; capability card shows 'blocked'",
+  "time_range": "76.83-78.2",
+  "description": "Hexagon tenant cells sit inside a light-blue process wall. A pink 'stranger' cell sends a thin pink line toward the wall; it stops at the wall with a small x. A capability card drops in below ('Files / 0 items, an empty filesystem'); a second probe to another wall adds 'Network: connect(): blocked'. A tag names the only allowed door.",
+  "sequence": [
+   "f2304: line starts",
+   "f2310: x at wall, Files card",
+   "f2330-2340: second line + Network card",
+   "f2344: 'one door: UNIX socket' tag"
+  ],
+  "duration_s": 0.3,
+  "easing": "line draw ease-out",
+  "visual_requirements": "hex cell grid, glowing wall stroke, small status cards with mono red status",
+  "reproduction": "Remotion: SVG line with strokeDashoffset over 6 f; x mark scale-pop; cards translateY 12px + opacity over 4 f",
+  "measurements": {
+   "colors": [
+    "wall light blue",
+    "probe pink/magenta",
+    "status red mono"
+   ],
+   "position": "panel 0.33-0.47 H, cards 0.49-0.55 H"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "DIA-RATE-SAMPLE-SQUARE",
+  "name": "Graph-paper sample square with ringed events and a 'N in 10,000' countdown",
+  "time_range": "92.77-95.0",
+  "description": "After a whip smear, a graph-paper square is revealed by a diagonal wipe with an orange leading edge. Small dots stand for requests; ten get blue rings with a '10 in 10,000' counter. Rings turn orange and collapse one by one while the counter drops to 1. A footnote gives the before/after percentages.",
+  "sequence": [
+   "f2783-2787: horizontal smear",
+   "f2787-2792: diagonal wipe reveal",
+   "f2796: rings + '10 in 10,000'",
+   "f2804+: ring turns orange, collapses; counter 9, 8 ..."
+  ],
+  "duration_s": 2.2,
+  "easing": "wipe ease-out; countdown stepped",
+  "visual_requirements": "light grey square with fine grid, blue ring markers, bold counter with coloured lead number",
+  "reproduction": "Remotion: clipPath polygon animated along the diagonal; rings array with per-ring kill frames; counter = remaining rings",
+  "measurements": {
+   "colors": [
+    "ring blue ~#4A9FE0 est.",
+    "kill orange"
+   ],
+   "position": "square 0.33-0.52 H centred, counter below"
+  },
+  "basis": "measured"
+ },
+ {
+  "video": "video_044",
+  "id": "DIA-FLOOD-STREAM-PILL",
+  "name": "Flood of streams converges on a target with a tilted magnitude pill and ratio counter",
+  "time_range": "116.73-122.6",
+  "description": "On a full-bleed night-earth map, hundreds of thin pink lines build up from everywhere toward one white target label. A huge crimson pill tilted along the bundle carries the magnitude (31.4 Tbps) with a small mono reference along it ('one server: 0.2 Tbps'); a ratio counter rolls to '157x wider than one server'. On the counter-move the pill collapses into the target and the view pulls out as the streams split to many cities.",
+  "sequence": [
+   "116.7: streams start",
+   "~119: pill lands tilted ~-30 degrees",
+   "f3628-3634: 122x -> 157x",
+   "f3668-3678: pill collapses, pull-out, streams retarget to orange city dots"
+  ],
+  "duration_s": 5.9,
+  "easing": "streams linear; counter expo-out; collapse ease-out",
+  "visual_requirements": "night-earth map, additive pink line renderer, crimson rounded pill with white bold numerals",
+  "reproduction": "Remotion: canvas lines from random edge points to target with additive blend, count grows with frame; pill rotate(-30deg); counter interpolate expo-out over 6 f",
+  "measurements": {
+   "colors": [
+    "pill #780838 / #B82858 (measured)",
+    "streams pink ~#F870B0",
+    "ratio text #C83868"
+   ],
+   "position": "map 0.33-0.50 H full width"
+  },
+  "basis": "measured"
+ }
+]

@@ -1,0 +1,106 @@
+{
+  "code": "848y4pjm",
+  "title": "SaaS Launch Video Logo Reveal to Testimonial Showcase",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "central title disc with logo badges orbiting on rings, pulling out; then testimonial chat cards drift up into a scattered grid under a heading",
+    "purpose": "SaaS launch: brand ident into social proof",
+    "audience": "SaaS and app marketers",
+    "genre": ["saas-software-demo", "logo-brand-ident", "product-ad"],
+    "use_case": ["logo-reveal", "testimonial-quote", "intro"],
+    "tone": ["corporate-clean", "warm-friendly", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; first a centred disc with two concentric orbit rings; then 4–5 white cards in a loose staggered two-column grid with a heading top-centre",
+    "palette_note": "saturated violet gradient ground, lighter violet disc, white logo badges and white cards, purple placeholder bars",
+    "lighting": "soft inner glow on disc; card drop shadows",
+    "depth": "layered-2.5d",
+    "texture": "faint floating bokeh circles",
+    "hierarchy": "disc title > orbiting logos; heading > cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), medium (est.)",
+    "weights_scale": "disc title ~8% W shrinking with pull-out; heading ~4% W; card text ~1.5% W",
+    "placement": "centre, then top-centre heading",
+    "line_breaks": "1 line each; cards 1–2 lines",
+    "kinetic": ["typewriter", "word-by-word"],
+    "readability": "high for title; card text too small to read"
+  },
+  "motion": {
+    "summary": "A disc with a title grows in as logo badges whirl around it on orbit rings and the camera pulls back to show the whole system. The orbit fades away as testimonial cards float up from the bottom, settle into a staggered grid, the heading types on, and one card collapses into its avatar at the end.",
+    "techniques": ["orbit-rotation", "continuous-loop", "stagger-cascade", "ease-out-entrance"],
+    "easing": "fast spin decelerating into a slow orbit; cards rise with gentle ease-out (est.)",
+    "timing": "disc + fast orbit 0.3–1.3 s (flow peak ~0.9 s); slow orbit + pull-out 1.3–4.0 s; cards rise 4.0–6.0 s (flow peak ~5.0 s); heading types 6.4–7.3 s; hold 7.33–9.87 s; card-to-avatar collapse ~9.8–9.97 s (measured holds, rest est.)",
+    "principles": "follow-through: orbits decelerate after the initial whirl; overlap of card arrivals",
+    "relationships": "logos orbit a shared centre on two radii; cards rise on a shared upward vector at staggered x"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.0, "type": "dissolve-crossfade", "duration": 0.6, "basis": "estimated", "note": "orbit fades while first cards rise"}
+    ],
+    "rhythm": "energetic open, slow orbit, gentle card float, long hold"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "flat 2D",
+    "parallax": "bokeh dots drift slower than orbit",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "chat-bubbles", "ui-cards", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "proof"],
+    "beats": [
+      {"t": 0.8, "role": "reveal", "what": "title disc with orbiting logos"},
+      {"t": 5.0, "role": "proof", "what": "testimonial cards arrive"},
+      {"t": 7.3, "role": "proof", "what": "heading frames the feedback"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) logo layers parented to rotating nulls at two radii, circle strokes for rings, camera/scale pull-out, card precomps with position keys and offsets",
+    "remotion_approach": "orbit = logos positioned with cos/sin(frame*k + i*phase) on two radii; parent scale interpolate for pull-out; cards as divs with spring translateY and per-index delay; heading substring typing",
+    "assets_needed": "logo badge, avatars, testimonial text",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Logo badges orbit a title disc, camera pulls back",
+      "technique_tags": ["orbit-rotation", "pull-out"],
+      "t_start": 0.3, "t_end": 4.0,
+      "what": "A central disc carries the product name while copies of the logo (or partner logos) circle it on two concentric rings. The orbit starts fast and settles, and the camera slowly pulls back to show the whole system.",
+      "why_it_works": "Says 'everything revolves around this product' in one image; the slow-down feels like the system stabilising.",
+      "sequence": ["disc scales in with title", "badges whip around rings", "spin decays to slow orbit", "pull-back reveals rings and bokeh"],
+      "timing_easing": "whirl ~1 s decelerating; pull-out ~2.7 s ease-in-out (est.)",
+      "requirements": "one title, 4–8 badges",
+      "suitable_for": "platform launches, integrations, ecosystems",
+      "unsuitable_for": "single-feature stories",
+      "variations": "badges are integration logos; rings tilt in 3D",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Testimonial cards float up into a staggered grid",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 4.0, "t_end": 7.33,
+      "what": "Chat-style quote cards with avatars rise from below the frame one after another and settle into a loose two-column zig-zag, then a heading types above them.",
+      "why_it_works": "Volume of proof is visible at a glance, and the zig-zag avoids a rigid table feel.",
+      "sequence": ["first card rises", "next cards overlap in", "grid settles", "heading types on"],
+      "timing_easing": "~0.4 s apart, ease-out (est.)",
+      "requirements": "4–6 short quotes with avatars",
+      "suitable_for": "social proof, reviews, community quotes",
+      "unsuitable_for": "long testimonials that need reading",
+      "variations": "cards keep scrolling as a loop; one card zooms to full screen",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "polished, on-brand SaaS motion with a good orbit opener; testimonial text is unreadably small and the violet is generic",
+  "notable": false
+}

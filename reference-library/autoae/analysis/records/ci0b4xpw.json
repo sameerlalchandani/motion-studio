@@ -1,0 +1,165 @@
+{
+  "code": "ci0b4xpw",
+  "title": "3 Footages Mosaic Animation with 1 Text",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a headline and a row of three footage cards; the camera dives in and tracks along the row, then pulls back to the full layout",
+    "purpose": "showcase three clips under one heading (portfolio, examples, 'three ways to...')",
+    "audience": "creators, editors, small brands",
+    "genre": [
+      "social-creator",
+      "slideshow-photo-montage"
+    ],
+    "use_case": [
+      "feature-showcase",
+      "list-reveal",
+      "title-card"
+    ],
+    "tone": [
+      "energetic",
+      "bold-loud"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "headline top-centre, three landscape cards in a row below; mid-section is close-up crops of the cards",
+    "palette_note": "black ground with a violet corner glow, warm yellow italic headline with soft glow, placeholder striped cards",
+    "lighting": "headline glow, card shadows",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "headline > cards (camera favours each card in turn)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy italic sans caps (est.)",
+    "weights_scale": "~7% W at the wide; much larger when the camera is in close",
+    "placement": "top-centre",
+    "line_breaks": "one line",
+    "kinetic": [
+      "blur-in",
+      "letter-stagger"
+    ],
+    "readability": "high on the wide; cropped during the fly-through"
+  },
+  "motion": {
+    "summary": "The headline blurs in letter by letter, a first card appears small, then the full row. The camera pushes in and tracks along the cards with heavy motion blur, landing on each, before pulling back out to the full headline-plus-row layout.",
+    "techniques": [
+      "stagger-cascade",
+      "trail-motion-blur",
+      "ease-out-entrance"
+    ],
+    "easing": "camera moves ease-in-out with motion blur at speed (est.)",
+    "timing": "headline 0.5–1.7 s; cards 1.7–3.5 s; push-in 3.4–4.4 s; tracking with stops 4.4–8.0 s (detected cuts 3.43, 5.37, 6.17, 6.67, 7.8, 8.1 s are blur peaks, not real cuts); pull-back 7.9–8.2 s; hold to 10.1 s (measured cut times, rest estimated)",
+    "principles": "anticipation before each track (slow start); follow-through on the pull-back",
+    "relationships": "headline stays in world space above the cards, so it slides out of frame during the close moves"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {
+        "t": 3.43,
+        "type": "zoom-through",
+        "duration": 1.0,
+        "basis": "estimated",
+        "note": "push-in from wide to card close-up"
+      },
+      {
+        "t": 5.37,
+        "type": "whip-pan",
+        "duration": 0.4,
+        "basis": "measured",
+        "note": "blurred track to the next card"
+      },
+      {
+        "t": 7.8,
+        "type": "zoom-through",
+        "duration": 0.4,
+        "basis": "measured",
+        "note": "pull-back to the wide"
+      }
+    ],
+    "rhythm": "slow set-up, three quick card stops, settle on the wide"
+  },
+  "camera_3d": {
+    "moves": [
+      "push-in",
+      "pan",
+      "pull-out"
+    ],
+    "perspective": "2.5D camera over a flat layout",
+    "parallax": "slight between headline and cards",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "video-footage-frames"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "setup",
+      "explanation",
+      "payoff"
+    ],
+    "beats": [
+      {
+        "t": 1.7,
+        "role": "setup",
+        "what": "headline set"
+      },
+      {
+        "t": 4.4,
+        "role": "explanation",
+        "what": "camera visits each card"
+      },
+      {
+        "t": 8.2,
+        "role": "payoff",
+        "what": "full layout resolves"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D layout inside a 3D camera rig or scaled null; motion blur enabled; text animator with blur",
+    "remotion_approach": "one layout div transformed by a keyframed camera (translate/scale) with a CSS blur proportional to velocity",
+    "assets_needed": "three clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Tour the layout, then reveal it whole",
+      "technique_tags": [
+        "push-in",
+        "pan",
+        "pull-out",
+        "trail-motion-blur"
+      ],
+      "t_start": 3.4,
+      "t_end": 8.2,
+      "what": "Instead of cutting between clips, a virtual camera dives into a static grid layout, whips from item to item, and finally pulls back to show the full arrangement.",
+      "why_it_works": "Each item gets a full-frame moment, and the final pull-back gives the satisfying 'so that's the whole picture' reveal.",
+      "sequence": [
+        "wide layout established",
+        "push into item 1",
+        "blurred whip to item 2",
+        "whip to item 3",
+        "pull back to the wide and hold"
+      ],
+      "timing_easing": "push ~1 s, stops ~0.8 s, whips ~0.4 s, ease-in-out with blur (est.)",
+      "requirements": "a static layout of 3–6 items",
+      "suitable_for": "portfolios, feature grids, 'three examples' videos",
+      "unsuitable_for": "dense text slides (blur makes them unreadable mid-move)",
+      "variations": "tour in reverse order then pull back; tilt the layout into 3D during the tour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the camera tour is effective; garish yellow-on-violet and heavy blur cheapen it",
+  "notable": false
+}

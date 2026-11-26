@@ -1,0 +1,132 @@
+{
+  "code": "2eqi2kz5",
+  "title": "AutoAE SaaS Launch S2 Pt.4 · Media Selection",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a 'select media' pill; two thumbnails tumble in and park above it, then drop into the pill, which tilts as if catching them and morphs into a Cancel/Apply bar that gets tapped",
+    "purpose": "show the media-selection step of an app flow in a playful way",
+    "audience": "SaaS prospects",
+    "genre": [
+      "saas-software-demo",
+      "ui-ux-walkthrough"
+    ],
+    "use_case": [
+      "app-demo"
+    ],
+    "tone": [
+      "playful",
+      "techy-futuristic"
+    ]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one pill centred; thumbnails orbit then park above it; final bar smaller, centred then drifting down-left",
+    "palette_note": "deep indigo gradient, outlined dark pill with white label, violet thumbnails, light lavender filled pill, white Cancel and dark-violet Apply buttons, violet tap dot",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "pill/button > thumbnails > tap dot"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk regular (est.)",
+    "weights_scale": "pill label ~2.5% W; buttons ~1% W",
+    "placement": "inside pills",
+    "line_breaks": "single words",
+    "kinetic": [
+      "swap-replace"
+    ],
+    "readability": "medium; Apply/Cancel small"
+  },
+  "motion": {
+    "summary": "Thumbnails spin in from the lower right, swoop up and settle above the pill. They then fall into it, shrinking to dots, and the pill tilts and wobbles under the impact before filling lighter. It shrinks into a compact Cancel/Apply bar; a tap dot slides to Apply and presses it.",
+    "techniques": [
+      "physics-drop",
+      "squash-stretch",
+      "shape-morph",
+      "cursor-click-sim"
+    ],
+    "easing": "thumbs ease-out with spin; pill wobble damped spring (est.)",
+    "timing": "thumbs fly in 0.3–1.6 s (flow peak ~0.9 s); drop + wobble 1.8–2.7 s; pill fill 2.9 s; morph to bar ~3.2 s (flow spike ~3.2 s); tap 3.6–4.3 s; hold 3.93–4.53 s (measured); exit 4.6–5.0 s",
+    "principles": "follow-through: pill rocks after catching; squash: pill tilts and compresses on impact",
+    "relationships": "the pill reacts physically to the items it receives"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "playful continuous chain, no holds longer than 0.6 s"
+  },
+  "camera_3d": {
+    "moves": [
+      "static"
+    ],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [
+    "ui-cards",
+    "photo-frames",
+    "other:cursor"
+  ],
+  "audio": {
+    "present": false,
+    "notes": ""
+  },
+  "story": {
+    "structure": [
+      "setup",
+      "explanation"
+    ],
+    "beats": [
+      {
+        "t": 1.63,
+        "role": "setup",
+        "what": "media parked above selector"
+      },
+      {
+        "t": 4.3,
+        "role": "explanation",
+        "what": "Apply tapped"
+      }
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer pills with rotation/scale keys and overshoot, thumbnail layers with path + rotation, morph via path keyframes",
+    "remotion_approach": "thumbnail divs on bezier paths with rotate; pill rotate with damped sine after impact frame; width/height interpolate for morph",
+    "assets_needed": "2 thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "UI control physically catches dropped items",
+      "technique_tags": [
+        "physics-drop",
+        "squash-stretch"
+      ],
+      "t_start": 1.8,
+      "t_end": 2.9,
+      "what": "Items fall into a button or field; it tilts and wobbles like a tray taking weight, then settles into its filled state.",
+      "why_it_works": "Giving UI mass makes an abstract 'add' action tangible and fun.",
+      "sequence": [
+        "items hover above",
+        "fall and shrink into the control",
+        "control tilts ~8° and rocks",
+        "settles and changes state"
+      ],
+      "timing_easing": "~1 s, damped spring wobble (est.)",
+      "requirements": "control + items to add",
+      "suitable_for": "upload, add-to-cart, select flows",
+      "unsuitable_for": "serious enterprise UI",
+      "variations": "control bulges instead of tilting; counter badge pops",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "charming physicality in UI; final Cancel/Apply bar is too small and the morph is abrupt",
+  "notable": false
+}

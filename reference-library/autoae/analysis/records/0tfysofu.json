@@ -1,0 +1,88 @@
+{
+  "code": "0tfysofu",
+  "title": "YouTube Banner Split Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.90 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a channel banner that drops in, tilts into perspective and splits into three panels",
+    "purpose": "showcase a channel banner design and its crop zones",
+    "audience": "YouTubers, thumbnail/banner designers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "social-post"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single wide banner centred; later tilted and cut into three slices with gaps",
+    "palette_note": "black-to-violet diagonal gradient ground; grey-silver banner; violet dashed cut lines",
+    "lighting": "gradient glow from top-right",
+    "depth": "layered-2.5d",
+    "texture": "brushed-silver banner art",
+    "hierarchy": "banner > cut lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold sans inside the banner art (sample content)",
+    "weights_scale": "small; ~4% H",
+    "placement": "inside banner",
+    "line_breaks": "title + subline",
+    "kinetic": ["static"],
+    "readability": "low once tilted; the banner is the subject"
+  },
+  "motion": {
+    "summary": "The banner pops in, settles with a small wobble, then rotates back into perspective. It separates into three panels with dashed lines marking the cuts, and holds.",
+    "techniques": ["spring-overshoot", "ease-out-entrance"],
+    "easing": "springy entry with decaying oscillation (strip shows ringing 0.9–1.6 s); smooth ease into tilt (est.)",
+    "timing": "entry 0.9–1.6 s; tilt 2.0–3.0 s; split 3.3–3.6 s; hold to 5.9 s (estimated from strip)",
+    "principles": "follow-through: the banner wobbles after landing",
+    "relationships": "three slices move apart along the banner's own axis"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "pop, settle, tilt, split, long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "single layer rotated in 3D (X/Y tilt)",
+    "parallax": "none",
+    "lighting_materials": "flat"
+  },
+  "graphics": ["social-ui", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation"],
+    "beats": [
+      {"t": 0.93, "role": "reveal", "what": "banner appears"},
+      {"t": 3.5, "role": "explanation", "what": "banner split into crop panels"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer with orientation keys, three precomp duplicates masked into thirds, dashed stroke layers",
+    "remotion_approach": "one image in three overflow-hidden divs; CSS perspective + rotateX/Y; spring for entry; translateX for gaps",
+    "assets_needed": "one banner image",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Flat image tilts into perspective and slices into panels",
+      "technique_tags": ["other:slice-split", "spring-overshoot"],
+      "t_start": 2.0, "t_end": 3.6,
+      "what": "A flat wide image rotates back into a shallow 3D tilt, then separates into three equal slices with dashed guides in the gaps.",
+      "why_it_works": "Slicing shows how a wide asset breaks into zones (desktop / TV / mobile crops) while keeping it recognisable as one piece.",
+      "sequence": ["image settles flat", "tilts back ~20–30°", "two vertical cuts open small gaps", "dashed guides fade in at the cuts"],
+      "timing_easing": "tilt ~1 s ease-in-out; split ~0.3 s ease-out (est.)",
+      "requirements": "one wide image",
+      "suitable_for": "banner/crop explainers, before/after zones, triptychs",
+      "unsuitable_for": "images whose content sits on the cut lines",
+      "variations": "uneven slices for safe zones; slices fan out on Z",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean but thin idea; the tilt makes the banner small and hard to read",
+  "notable": false
+}

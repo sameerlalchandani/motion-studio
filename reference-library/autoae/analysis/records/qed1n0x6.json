@@ -1,0 +1,88 @@
+{
+  "code": "qed1n0x6",
+  "title": "0X100x Style Dynamic Audience Growth Chart",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.23 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a crowd of abstract glass-bubble heads watches a rising line chart on a dark card above them",
+    "purpose": "illustrate audience or follower growth in an explainer",
+    "audience": "creators, marketers, business-explainer viewers",
+    "genre": ["data-viz-infographic", "business-finance"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; crowd of sphere heads fills lower half as a foreground mass; rounded chart card floats in the top half, framed by heads",
+    "palette_note": "pure black, white rim highlights on glass spheres, one acid-green rim glow on the hero heads and a faint green sheen on the card",
+    "lighting": "strong back/rim light under each sphere (green on hero, white elsewhere); card has a diagonal green light streak",
+    "depth": "layered-2.5d",
+    "texture": "faint grid on the card; glassy spheres",
+    "hierarchy": "line chart > hero heads > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans regular (est.)",
+    "weights_scale": "one small label ~3.5% W, two-word slot",
+    "placement": "top-left inside the card",
+    "line_breaks": "one line",
+    "kinetic": ["word-by-word", "other:baseline-settle"],
+    "readability": "medium; small but high contrast"
+  },
+  "motion": {
+    "summary": "The chart card rises from behind the crowd and grows into place while a zig-zag line draws left to right across its grid. The label settles word by word, then the card holds and the whole scene lifts out.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "parallax-layers"],
+    "easing": "card rise strong ease-out (est.); line draw near-linear",
+    "timing": "card rise 0–0.6 s (flow peak ~0.4 s); line draws 0.4–2.4 s; label 1.6–2.4 s; holds 0.8–1.4 and 2.07–3.03 s (measured from metrics); exit from ~3.0 s",
+    "principles": "overlap: line starts drawing before the card finishes rising",
+    "relationships": "crowd stays static as a foreground layer, card moves behind it, which sells depth"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 3.05, "type": "push-slide", "duration": 0.2, "basis": "estimated", "note": "scene exits upward at the end (strip spike)"}],
+    "rhythm": "one rise, slow draw, hold, quick exit"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "2.5D: spheres sized by distance",
+    "parallax": "card behind crowd layers",
+    "lighting_materials": "glass spheres with rim light, fake via radial gradients"
+  },
+  "graphics": ["line-chart", "illustration-character", "grid-background", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "crowd with card rising"},
+      {"t": 2.4, "role": "emphasis", "what": "line complete, rising end"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-rendered or gradient-shape spheres, rounded rect card with grid, trim-paths line, text animator",
+    "remotion_approach": "SVG spheres with radialGradient rim lights; card div rising with spring; polyline stroke-dashoffset; crowd as top z-layer",
+    "assets_needed": "none (all generable as shapes)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Chart card rises from behind an audience silhouette",
+      "technique_tags": ["parallax-layers", "path-draw-stroke"],
+      "t_start": 0.0, "t_end": 2.4,
+      "what": "A crowd of simple heads sits in the foreground; a chart card slides up from behind them and its line draws as the 'thing they are watching'.",
+      "why_it_works": "The audience makes an abstract metric human and implies 'people watching this grow'; foreground occlusion adds depth for free.",
+      "sequence": ["crowd static in lower half", "card rises from behind, scaling up", "line draws left to right", "label settles top-left"],
+      "timing_easing": "~0.6 s rise, ~2 s draw (est.)",
+      "requirements": "foreground crowd layer, chart card",
+      "suitable_for": "audience growth, views, adoption stats",
+      "unsuitable_for": "precise multi-series data",
+      "variations": "bar chart; screen shows a video; heads turn to follow",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong rim-lit glass crowd gives mood with few elements; chart and label are generic and small",
+  "notable": false
+}

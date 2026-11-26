@@ -1,0 +1,77 @@
+{
+  "code": "41on3m76",
+  "title": "Relationship Board Animation 6-Image Relationship Map & 1 Text",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.07 s) + motion strip + shot list; no close-up",
+  "content": {
+    "subject": "camera travels along red strings from one pinned portrait to the next, then pulls back to reveal a web of six photos and a title",
+    "purpose": "introduce people and how they connect (who-knows-who / power map)",
+    "audience": "history, politics and true-crime creators",
+    "genre": ["history-documentary", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "team-intro", "list-reveal"],
+    "tone": ["dramatic-cinematic", "urgent"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; a torn grey paper strip runs diagonally on black; photos pinned along it at angles, linked by red string; final wide shows a compact cluster centre with outliers",
+    "palette_note": "black ground with torn mid-grey paper; photos tinted dark green with a diagonal red light slash; maroon or grey-white frames; red pins and string",
+    "lighting": "red light slash inside every photo gives one visual signature; drop shadows on frames",
+    "depth": "layered-2.5d",
+    "texture": "torn paper edge, photo grain",
+    "hierarchy": "current photo > string > paper strip"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans (est.)",
+    "weights_scale": "one title ~6% W",
+    "placement": "upper area in the final wide",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in"],
+    "readability": "medium; title appears only at the end"
+  },
+  "motion": {
+    "summary": "The camera starts close on one pinned portrait, then glides and rotates along a red string to the next and the next, each photo popping into place as the camera arrives. It then pulls back to show all six photos linked in a web, with extra photos dropping in around the edges before a title appears.",
+    "techniques": ["path-draw-stroke", "collage-pop", "ease-out-entrance"],
+    "easing": "ease-in-out glides between photos; photos land with a small settle (est.)",
+    "timing": "photo 1 hold 0–0.7 s; glide to photo 2 ~0.8–2.4 s; to photo 3 ~3.3–4.0 s; pull-back 5.6–7.2 s; outlier photos 7.5–9.6 s; title ~11.5 s; cut to black ~12.0 s (est. from sheet; flow strip shows alternating spikes, suggesting stepped / on-twos motion in this render)",
+    "principles": "anticipation: each glide eases out of a still beat; follow-through: photos rotate slightly after landing",
+    "relationships": "strings are the camera path: the viewer literally follows the connection"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [{"t": 11.9, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "ends on black; earlier detected cuts (1.47, 3.33, 3.87 s) are fast camera glides, not edits"}],
+    "rhythm": "three close beats, one reveal, slow embellishment"
+  },
+  "camera_3d": {"moves": ["follow", "pan", "dutch-roll", "pull-out"], "perspective": "2D board with camera rotation", "parallax": "minimal", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "network-graph", "other:evidence-board"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup", "reveal"], "beats": [{"t": 0.1, "role": "hook", "what": "first portrait close"}, {"t": 3.5, "role": "setup", "what": "following the strings"}, {"t": 7.2, "role": "reveal", "what": "the full web"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 2D board precomp moved by a camera null keyed to each photo's anchor; strings as stroked paths between pin nulls; photos with scale/rotation pop",
+    "remotion_approach": "board container transform interpolated through a list of photo anchors (x, y, rotate, scale) with Easing.inOut; SVG lines between pins computed from photo positions; outlier photos spring in late",
+    "assets_needed": "6 portraits, torn paper texture, pin icon",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera follows the string from node to node, then reveals the web",
+      "technique_tags": ["other:follow-cam-on-stroke", "path-draw-stroke"],
+      "t_start": 0.8, "t_end": 7.2,
+      "what": "A zoomed-in camera glides along a connecting line from one pinned image to the next, rotating to match the line's angle, and only after several hops pulls back to show the whole network.",
+      "why_it_works": "Following one connection at a time keeps focus and builds intrigue; the pull-back pays off with the scale of the web.",
+      "sequence": ["close on node 1", "glide + roll along string to node 2", "repeat to node 3", "pull back to show all nodes and strings", "extra nodes drop in at the edges", "title"],
+      "timing_easing": "~1.5 s per hop, ~1.6 s pull-back, ease-in-out (est.)",
+      "requirements": "4–8 images, a connection graph",
+      "suitable_for": "who's-who explainers, org charts with drama, investigation stories",
+      "unsuitable_for": "upbeat or product content",
+      "variations": "strings draw on as the camera travels; nodes light up when visited",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong art direction (red light slash unifies the photos) and purposeful camera; the landscape render looks stepped/jerky and the title arrives too late",
+  "notable": false
+}

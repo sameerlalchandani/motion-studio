@@ -1,0 +1,88 @@
+{
+  "code": "kaloyfod",
+  "title": "Glowing Text & Handwritten Underline",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 6 frames (0.10–1.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two-line glowing headline that settles and gets a hand-drawn red brush underline",
+    "purpose": "title or hook card with a hand-drawn emphasis stroke",
+    "audience": "creator social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["energetic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred two-line stack; underline sweeps beneath line 2 across most of the width",
+    "palette_note": "black ground, golden-yellow type with warm glow, red-orange tapered brush stroke",
+    "lighting": "outer glow on type and stroke",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "headline > subline > underline accent"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded grotesk sans (est.)",
+    "weights_scale": "bold; line 1 ~4.5% H larger than line 2 ~3.5% H",
+    "placement": "centred",
+    "line_breaks": "2 lines: greeting / benefit",
+    "kinetic": ["slide-in", "underline-draw"],
+    "readability": "high; holds 0.5 s at end"
+  },
+  "motion": {
+    "summary": "The two lines rise from low in frame, overshoot above their rest position and drift back down. A tapered red brush stroke then draws left to right under the second line, ending in a small upward flick.",
+    "techniques": ["spring-overshoot", "path-draw-stroke", "follow-through-overlap"],
+    "easing": "rise with overshoot (~0.37 s peak above rest), settle by ~0.7 s; stroke ease-out (est.)",
+    "timing": "rise 0–0.37 s, settle 0.37–0.73 s; stroke draws ~0.37–1.0 s; hold 1.0–1.5 s (measured hold from data, rest estimated from sheet)",
+    "principles": "overshoot on the type; overlap: stroke starts while text is still settling; the flick at the stroke end is follow-through",
+    "relationships": "stroke is subordinate to and anchored under line 2"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "quick entrance, one accent, short hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "headline rising"},
+      {"t": 0.73, "role": "emphasis", "what": "brush underline draws"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) position keyframes with overshoot, brush stroke as a masked PNG or Trim Paths with tapered stroke, Glow",
+    "remotion_approach": "spring() on translateY; SVG path with variable-width via filled shape + strokeDashoffset mask; filter drop-shadow for glow",
+    "assets_needed": "brush-stroke shape",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Tapered brush underline with an end flick",
+      "technique_tags": ["underline-draw", "path-draw-stroke"],
+      "t_start": 0.37, "t_end": 1.0,
+      "what": "A thick-to-thin brush stroke draws under the key line left to right and finishes with a short upward hook, like a marker swipe.",
+      "why_it_works": "The taper and flick read as human gesture, adding warmth and emphasis to otherwise plain type.",
+      "sequence": ["text nearly settled", "stroke starts thin at left", "thickens mid-way", "ends with an upward flick at right"],
+      "timing_easing": "~0.6 s, ease-out (est.)",
+      "requirements": "tapered stroke shape, accent colour",
+      "suitable_for": "hooks, key-word emphasis, titles",
+      "unsuitable_for": "corporate-precise looks",
+      "variations": "circle-around instead of underline; double underline; stroke under a single word",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the stroke has a nice gesture but heavy glow on everything flattens hierarchy; stock feel",
+  "notable": false
+}

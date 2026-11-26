@@ -1,0 +1,102 @@
+{
+  "code": "10enjdux",
+  "title": "SaaS Launch Video Browser Window Showcase",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an oversized word sweeps through, a two-word title tracks in inside a blue glow ring, two tilted browser windows pop up from below, then a tagline",
+    "purpose": "SaaS launch title sequence with a quick product glimpse",
+    "audience": "SaaS prospects, creators",
+    "genre": ["kinetic-typography", "saas-software-demo"],
+    "use_case": ["intro", "title-card", "outro-cta"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred type; a large soft blue ring framing the centre; browser windows along the bottom edge",
+    "palette_note": "charcoal ground; soft cyan-blue blurred ring; white type fading to blue at the right end; violet and orange browser windows",
+    "lighting": "ring glow is the only light",
+    "depth": "layered-2.5d",
+    "texture": "heavy blur on the ring",
+    "hierarchy": "title > browser windows; tagline alone at the end"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (Inter-like) (est.)",
+    "weights_scale": "medium; first word at ~30% H, title ~5% W, tagline ~3% W",
+    "placement": "centred; title moves upward to make room for the windows",
+    "line_breaks": "single lines",
+    "kinetic": ["slide-in", "blur-in", "other:tracking-in"],
+    "readability": "high for the title and tagline; the giant word is only a texture"
+  },
+  "motion": {
+    "summary": "A giant word whips across the frame, then a title fades in with very wide letter-spacing that tightens to normal while a blurred blue ring grows behind it. The title moves up as two browser windows rise tilted from the bottom, then a quick cut brings the tagline, also tracking in.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance", "glow-pulse", "stagger-cascade"],
+    "easing": "fast ease-out on the whip and windows; long ease-out on the tracking (est.)",
+    "timing": "giant word 0.5–1.3 s (flow peak ~0.8 s); title tracks in 1.3–2.8 s; windows rise 3.0–3.6 s (strip spikes ~3.1–3.3 s); cut ~4.75 s (measured); tagline 4.7–5.1 s; hold 4.77–7.0 s (measured)",
+    "principles": "overlap: ring grows while tracking tightens; follow-through on the tilted windows",
+    "relationships": "title yields upward as windows rise, keeping both in frame"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 4.75, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut to the tagline card with the same ring"}
+    ],
+    "rhythm": "fast whip, slow title, quick product pop, calm tagline"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with tilted windows", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["browser-window", "gradient-blob", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "cta"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "giant word whips through"},
+      {"t": 2.8, "role": "reveal", "what": "title settles"},
+      {"t": 3.6, "role": "proof", "what": "browser windows glimpse"},
+      {"t": 5.1, "role": "cta", "what": "tagline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text tracking animator with opacity, huge text layer with position keys and motion blur, blurred ellipse ring, window precomps with rotation and position",
+    "remotion_approach": "letterSpacing interpolated from 0.6em to 0 with Easing.out; ring as a border div with heavy filter blur scaling up; windows translateY + rotate with spring",
+    "assets_needed": "two browser window mockups",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Wide-tracked title tightens inside a glow ring",
+      "technique_tags": ["other:tracking-in", "blur-in", "glow-pulse"],
+      "t_start": 1.3, "t_end": 2.8,
+      "what": "A title fades in with letters spread wide, and the spacing closes to normal while a soft blurred ring of light grows around it.",
+      "why_it_works": "Tracking-in feels like the word is focusing; the ring gives a single light source that frames the type without boxes.",
+      "sequence": ["letters appear spread and dim", "spacing closes", "brightness rises left to right", "ring grows behind"],
+      "timing_easing": "~1.5 s, long ease-out (est.)",
+      "requirements": "short title, one glow shape",
+      "suitable_for": "product names, chapter titles, taglines",
+      "unsuitable_for": "long lines",
+      "variations": "ring pulses on beat; tracking-out on exit",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Oversized word whip as a hook",
+      "technique_tags": ["slide-in", "trail-motion-blur"],
+      "t_start": 0.5, "t_end": 1.3,
+      "what": "One word scaled far larger than the frame races horizontally through, readable only for a few frames, before the real title appears.",
+      "why_it_works": "Scale and speed create an instant jolt; the real title then feels calm by contrast.",
+      "sequence": ["empty frame", "giant word enters from one side", "exits the other with blur"],
+      "timing_easing": "~0.8 s, ease-in-out (est.)",
+      "requirements": "one short word",
+      "suitable_for": "openers, beat drops",
+      "unsuitable_for": "slow corporate pieces",
+      "variations": "vertical whip; word whips in and stops huge",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good typographic contrast and a nice glow ring; the browser-window beat is rushed and generic",
+  "notable": false
+}

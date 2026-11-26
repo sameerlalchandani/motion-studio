@@ -1,0 +1,95 @@
+{
+  "code": "5xyxc3u5",
+  "title": "Logo & Text with Camera Zoom-Out Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a four-line mixed-weight headline builds large, then the view pulls back to place it beside an app-icon logo with a caption below",
+    "purpose": "brand or app title card for vertical video",
+    "audience": "app makers, creators",
+    "genre": ["logo-brand-ident", "kinetic-typography"],
+    "use_case": ["title-card", "logo-reveal"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; left-aligned text stack on the left half, rounded-square icon right, caption centred near the bottom",
+    "palette_note": "white speckled-paper ground; black and dark-grey type; vivid violet for the key line and the icon's glow",
+    "lighting": "soft shadow under the icon; icon has its own inner glow",
+    "depth": "flat-2d",
+    "texture": "speckled grain paper",
+    "hierarchy": "violet key line > icon > lead-in words > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "single grotesk family across light, semibold and black weights (est.)",
+    "weights_scale": "weight climbs line by line: light 'lead-in' → semibold → black violet; final ~8% W per line",
+    "placement": "left-aligned stack with a stepped indent",
+    "line_breaks": "4 short lines, last two in the accent colour",
+    "kinetic": ["word-by-word", "blur-in", "slide-in"],
+    "readability": "high; held from ~1.7 s"
+  },
+  "motion": {
+    "summary": "Each line fades up from blur in sequence while the stack sits large in frame. A fast camera pull-back with directional blur shrinks the stack to the left as the icon slides in from the right, and a caption drops in below.",
+    "techniques": ["stagger-cascade", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "line reveals ease-out; pull-back fast ease-in-out with blur (est.)",
+    "timing": "lines 0.1–0.8 s; pull-back + icon 1.1–1.6 s (flow peak ~1.4 s on strip); caption 1.5–1.8 s; hold 1.9–2.77 s (measured)",
+    "principles": "overlap: icon slides in during the pull-back; caption lands as motion dies",
+    "relationships": "text and icon end as a balanced left/right pair; the pull-back makes room for the logo"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.1, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "camera pulls out to reveal the logo slot"}],
+    "rhythm": "build close, pull back, hold"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 0.8, "role": "hook", "what": "headline complete at large size"}, {"t": 1.5, "role": "reveal", "what": "logo appears beside the text"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animators per line; parent null scaled down with motion blur for the zoom; icon position keyframe",
+    "remotion_approach": "staggered spring opacity+blur per line; wrapper scale interpolate 1.6→1 with Easing.inOut; icon translateX spring",
+    "assets_needed": "logo/app icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Weight ladder stack: each line heavier than the last",
+      "technique_tags": ["stagger-cascade", "blur-in"],
+      "t_start": 0.1, "t_end": 0.8,
+      "what": "A short phrase is broken into four lines whose weight increases line by line, ending in a black-weight accent colour. Lines reveal top to bottom.",
+      "why_it_works": "The weight climb works like a crescendo: the eye slides down to the heaviest words, which carry the message.",
+      "sequence": ["light lead-in word", "semibold second word", "black accent lines", "stepped indent per line"],
+      "timing_easing": "~0.2 s per line, ease-out (est.)",
+      "requirements": "one family with 3+ weights",
+      "suitable_for": "titles, brand lines, hooks",
+      "unsuitable_for": "phrases where the key word comes first",
+      "variations": "size ladder instead of weight; colour shifts only on the last line",
+      "basis": "estimated"
+    },
+    {
+      "family": "CAM",
+      "name": "Pull-back to make room for the logo",
+      "technique_tags": ["trail-motion-blur", "ease-out-entrance"],
+      "t_start": 1.1, "t_end": 1.8,
+      "what": "The text starts oversized; a quick blurred zoom-out shrinks it to one side while the logo enters into the freed space.",
+      "why_it_works": "The camera move turns 'read this' into 'from this brand' in one gesture.",
+      "sequence": ["text fills frame", "zoom-out with motion blur", "logo slides in opposite side", "caption drops"],
+      "timing_easing": "~0.5 s, ease-in-out (est.)",
+      "requirements": "logo asset",
+      "suitable_for": "brand sign-offs, app intros",
+      "unsuitable_for": "text-only pieces",
+      "variations": "zoom-out reveals a phone mockup instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tidy weight hierarchy and a well-placed pull-back; grain texture and app-icon glow are generic",
+  "notable": false
+}

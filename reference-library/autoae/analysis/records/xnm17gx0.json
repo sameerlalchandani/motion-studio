@@ -1,0 +1,86 @@
+{
+  "code": "xnm17gx0",
+  "title": "SaaS Launch Video Logo Drag & Drop UI Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an upload drop-zone card slams in oversized and settles; a hand cursor drags a file tile onto it and the file is absorbed",
+    "purpose": "show drag-and-drop upload in one beat",
+    "audience": "SaaS prospects",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; drop-zone card centred; file enters from the lower-right",
+    "palette_note": "dark violet ground with faint swirling contour texture; frosted lilac card with white upload icon and text; deep indigo file tile",
+    "lighting": "flat with soft card glow",
+    "depth": "layered-2.5d",
+    "texture": "subtle swirl/contour pattern in the ground",
+    "hierarchy": "upload icon > card text > file tile"
+  },
+  "typography": {"present": true, "faces": "geometric sans (Poppins-like) (est.)", "weights_scale": "~1.5% W title, smaller helper text", "placement": "centred in the card under the icon", "line_breaks": "3 lines", "kinetic": ["scale-pop"], "readability": "medium"},
+  "motion": {
+    "summary": "The upload card appears far larger than the frame and scales down hard to a small centred card. A hand cursor drags a tilted file tile from the corner up onto the card, releases, and the file shrinks and fades into the icon.",
+    "techniques": ["scale-burst", "cursor-click-sim", "ease-out-entrance"],
+    "easing": "very fast ease-out scale-down with no overshoot; drag eased in and out (est.)",
+    "timing": "slam 0.3–1.0 s (strip peak ~0.4–0.5 s); drag 1.4–2.4 s; drop and absorb 2.4–2.9 s; hold 3.2–4.0 s (measured)",
+    "principles": "anticipation: drag pauses above the target before release",
+    "relationships": "file follows the cursor rigidly; absorbs into the card centre"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one slam, one drag, quiet hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "frosted card"},
+  "graphics": ["ui-cards", "icons", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "drop zone ready"},
+      {"t": 2.7, "role": "payoff", "what": "file absorbed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomp scale keys from ~400% to 100% with motion blur, cursor and file parented, scale/opacity out on drop",
+    "remotion_approach": "card scale interpolate 4→1 with Easing.out(expo); cursor + file share a path; on drop, file scale to 0.3 and opacity to 0 toward the icon centre",
+    "assets_needed": "upload icon, file thumbnail, hand cursor",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Oversize slam-down of a UI card",
+      "technique_tags": ["scale-burst", "ease-out-entrance"],
+      "t_start": 0.3, "t_end": 1.0,
+      "what": "A UI card starts far larger than the frame (so you only see its icon and title huge) and rapidly scales down to its resting size.",
+      "why_it_works": "The first frames read as giant type, then resolve into UI: a punchy entrance that doubles as a title.",
+      "sequence": ["card at ~400% (title fills frame)", "fast scale-down", "lands at ~35% frame"],
+      "timing_easing": "~0.6 s, expo ease-out (est.)",
+      "requirements": "a card with a strong icon and label",
+      "suitable_for": "feature intros, UI beats in launches",
+      "unsuitable_for": "detailed UI that needs reading first",
+      "variations": "slam up from tiny; add a small shake on landing",
+      "basis": "estimated"
+    },
+    {
+      "family": "UI",
+      "name": "Drag-and-drop absorb",
+      "technique_tags": ["cursor-click-sim", "other:drop-absorb"],
+      "t_start": 1.4, "t_end": 2.9,
+      "what": "A cursor drags a tilted file onto a drop zone and on release the file shrinks into the target icon.",
+      "why_it_works": "The absorb is the success state; no extra confirmation UI is needed.",
+      "sequence": ["cursor grabs file at the edge", "drags it in an arc to the card", "hovers", "release; file scales into the icon"],
+      "timing_easing": "drag ~1 s ease-in-out; absorb ~0.4 s ease-in (est.)",
+      "requirements": "drop zone and a file tile",
+      "suitable_for": "upload, import, 'add your logo' features",
+      "unsuitable_for": "non-interactive concepts",
+      "variations": "progress ring fills after the drop; multiple files fan in",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the oversize slam is punchy; the drag is plain and the rest of the clip idles",
+  "notable": false
+}

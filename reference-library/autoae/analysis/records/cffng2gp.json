@@ -1,0 +1,110 @@
+{
+  "code": "cffng2gp",
+  "title": "3D Mobile App & Character Showcase",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.90 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a wordmark, a macro of a phone's top edge, the phone surrounded by orbiting 3D cartoon avatars, a blurred-backdrop title, stacking notification pills, sliding text lines and a giant-letter wipe",
+    "purpose": "promo for a social or messaging app built from quick showcase beats",
+    "audience": "consumer app users, social media audiences",
+    "genre": ["product-ad", "ui-ux-walkthrough", "3d-motion-product-viz"],
+    "use_case": ["app-demo", "feature-showcase", "intro"],
+    "tone": ["playful", "energetic", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; mostly centred single subject per beat; avatars arranged in a loose circle around the phone; notifications stack centre",
+    "palette_note": "white ground with soft pink and sky-blue corner gradients; dark navy phone; colourful avatars; dark charcoal notification pills with sky-blue time chips; one dark title beat with blurred colourful backdrop",
+    "lighting": "soft studio light on the 3D phone and avatars",
+    "depth": "mixed",
+    "texture": "none",
+    "hierarchy": "single hero per beat: phone, title, notifications, text"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) medium/semibold (est.)",
+    "weights_scale": "wordmark ~6% W; dark-beat title ~8% W white; light-beat lines ~4% W charcoal",
+    "placement": "centred",
+    "line_breaks": "single line per beat",
+    "kinetic": ["slide-in", "blur-in", "swap-replace"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A blurry wordmark resolves, a hard cut goes to a macro of the phone's top edge, and the phone pulls back into view with 3D avatars popping around it. After a dark title beat over a blurred version of the scene, notification pills drop in with a tilt and stack, text lines slide sideways like a ticker, and giant black letters sweep across as a wipe to the end card.",
+    "techniques": ["collage-pop", "stagger-cascade", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "snappy ease-out on pills and avatars, some overshoot on pills (est.)",
+    "timing": "wordmark 0.1–0.8 s; cuts at 0.87 and 2.63 s (measured); phone reveal 1.0–2.0 s; avatars pop ~2.0–2.4 s; dark title 2.63–4.4 s; pills drop 4.5–7.2 s with hold 7.53–8.17 s (measured); text slides 7.9–10.0 s; giant-letter wipe ~10.6–11.1 s (flow peak); end hold 11.07–11.93 s (measured)",
+    "principles": "overshoot: pills settle with a small tilt correction; overlap: each pill enters before the last one settles",
+    "relationships": "new pills push older ones up the stack"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.87, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "wordmark to phone macro"},
+      {"t": 2.63, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "light phone scene to dark blurred title beat"},
+      {"t": 4.4, "type": "dissolve-crossfade", "duration": 0.3, "basis": "estimated", "note": "back to light ground for notifications"},
+      {"t": 10.6, "type": "shape-wipe", "duration": 0.5, "basis": "estimated", "note": "giant dark letterforms sweep across frame"}
+    ],
+    "rhythm": "rapid opening cuts, then mid-tempo UI beats, fast wipe to close"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "static"],
+    "perspective": "3D phone and avatars; flat UI pills with slight 3D tilt",
+    "parallax": "avatars at different depths around the phone",
+    "lighting_materials": "glossy phone glass, soft-plastic avatar renders"
+  },
+  "graphics": ["phone-mockup", "illustration-character", "notification", "social-ui", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "explanation", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "wordmark"},
+      {"t": 2.3, "role": "reveal", "what": "phone with avatars"},
+      {"t": 5.5, "role": "explanation", "what": "notifications stack"},
+      {"t": 11.5, "role": "ending", "what": "final text card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D phone render plus avatar PNGs with scale pops, notification shape layers with position/rotation and motion blur, oversized text layer as wipe",
+    "remotion_approach": "Sequences per beat; phone as Img or R3F model; avatars spring scale; pills stacked with spring translateY and rotate; giant text translateX across as matte",
+    "assets_needed": "phone render, avatar images, app icons",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Notification pills drop and stack with tilt",
+      "technique_tags": ["stagger-cascade", "spring-overshoot"],
+      "t_start": 4.5, "t_end": 7.2,
+      "what": "Dark rounded notification pills fall into the centre one by one, entering tilted and motion-blurred, then straighten; each new one pushes the stack upward.",
+      "why_it_works": "Feels like real incoming messages and shows volume without any phone frame.",
+      "sequence": ["pill 1 drops in tilted, straightens", "pill 2 arrives below, stack shifts up", "pill 3 arrives, older pills blur and drift up"],
+      "timing_easing": "~0.5 s per pill with slight overshoot (est.)",
+      "requirements": "pill component with icon, title, time chip",
+      "suitable_for": "messaging apps, alerts, engagement proof",
+      "unsuitable_for": "serious finance or B2B tones",
+      "variations": "pills fan into a 3D stack; counter badge increments",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Giant letterforms sweep as a wipe",
+      "technique_tags": ["shape-wipe", "trail-motion-blur"],
+      "t_start": 10.6, "t_end": 11.1,
+      "what": "Huge dark letters, far larger than the frame, slide across fast so their strokes cover and uncover the screen, revealing the end card.",
+      "why_it_works": "Uses type as the transition shape, keeping it on-brand and kinetic.",
+      "sequence": ["oversized word enters from one side", "strokes pass across the frame", "end card revealed behind"],
+      "timing_easing": "~0.5 s, ease-in-out with motion blur (est.)",
+      "requirements": "bold display face",
+      "suitable_for": "brand intros, section changes",
+      "unsuitable_for": "calm or editorial pieces",
+      "variations": "letters as mask windows showing footage",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "lively pacing, nice pill stack and type wipe; placeholder beats feel stitched together rather than designed",
+  "notable": false
+}

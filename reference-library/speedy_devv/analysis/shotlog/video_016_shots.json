@@ -1,0 +1,402 @@
+{
+  "video": "video_016",
+  "topic": "Every RAM size explained, ep. 1: why 4 GB is the bare minimum (RAM as a desk, disk as a drawer, paging)",
+  "sampling": "4 contact sheets at 1 fps (66 frames) + 22 frame_strip close-ups at 30 fps (~690 frames, ~23 s frame by frame) + measure_frame on 4 frames + luma probe on 7 frames. Shots 10 (35.6-40.3) and 13 (46.65-50.03) are from sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 2.5,
+      "narration": "Every RAM size explained, four gigabytes.",
+      "visual_concept": "Series index: five laptop RAM sticks (4/8/16/32/64 GB) cascade in as a tilted stack, each labelled. Then the 4 GB stick is promoted to hero and the rest shrink into a to-scale strip under it.",
+      "layout": "Stack centred at ~0.30-0.45 H, labels in a left column with hairline leaders. Hero stick ~0.33-0.42 H, spec label at 0.61 H, thumbnail strip just below. No narrator in 0-2.5 s.",
+      "elements": ["ram-stick-3d-render x5", "size-label + leader", "hero-stick", "spec-label", "to-scale-thumbnail-strip", "source-footnote"],
+      "caption_style": "keyword-box ('RAM', '4')",
+      "animations": [
+        {"what": "stick stack cascades in", "type": "fly-in + motion blur", "from": "bottom-right", "start": 0.0, "end": 0.33, "easing": "ease-out, at speed on frame 0", "basis": "measured: f0-f10", "notes": "lower sticks still blurred at f6-f7; whole stack settled by f10"},
+        {"what": "size labels 4/8/16/32/64 GB", "type": "label blur-in + leader draw, each paired with a sheen sweep on its stick", "from": "left", "start": 0.17, "end": 1.0, "easing": "2-frame blur-in, 6-frame stagger", "basis": "measured: labels at f5, f11, f17, f23, f29", "notes": "grey -> white over 2 frames; sheen crosses the matching stick 3 frames after its label"},
+        {"what": "labels clear, 4 GB stick promoted", "type": "hero promote (lift, rotate, scale up)", "from": "top of stack", "start": 1.2, "end": 1.57, "easing": "ease-out (est.)", "basis": "measured: labels fade f36-39, hero f40-47", "notes": "siblings shrink and drop into a small row below (f43-50)"},
+        {"what": "spec label '4 GB · SO-DIMM, LAPTOP MEMORY'", "type": "blur-in", "from": "in place", "start": 1.73, "end": 1.77, "easing": "2 frames", "basis": "measured: f52-53", "notes": "fades out again f62-64"}
+      ],
+      "transition_out": {"type": "background pop-in: laptop appears behind the stick in 1 frame, stick then flies into its slot", "duration": 0.33, "basis": "measured: f75-f85"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-FLYIN-BLUR", "TXT-LEADER-CALLOUT", "FX-SHEEN-SWEEP", "TRN-HERO-PROMOTE", "OBJ-SIBLING-THUMB-DOCK", "TXT-SPEC-LABEL-FADE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 2, "start": 2.5, "end": 5.03,
+      "narration": "You find a really cheap laptop, so you buy it.",
+      "visual_concept": "The 4 GB stick flies into the RAM slot of an x-ray HP laptop. A Walmart-style price card ($179, 4 GB RAM, 128 GB UFS) shows how cheap it is. The laptop boots and a RAM gauge appears.",
+      "layout": "Laptop centred 0.30-0.62 H; price card overlaps the bottom-left of the keyboard; RAM gauge (vertical pill + 'RAM 4 GB') at right edge ~0.93 W; footnote bottom-right.",
+      "elements": ["laptop-3d-render (x-ray chassis)", "ram-stick", "price-tag-card", "vertical-ram-gauge", "source-footnote 'HP Laptop 14 at Walmart, 2025'"],
+      "caption_style": "keyword-box ('cheap')",
+      "animations": [
+        {"what": "stick inserts into slot", "type": "rotate + shrink + travel into x-ray slot", "from": "centre-left", "start": 2.5, "end": 2.83, "easing": "ease-in (accelerating shrink)", "basis": "measured: f75-f85", "notes": "laptop appears in 1 frame at f75 with a translucent see-through bottom chassis; footnote arrives f84"},
+        {"what": "screen boots", "type": "lock-screen fade then desktop dissolve", "from": "in place", "start": 4.37, "end": 4.57, "easing": "linear dissolve", "basis": "measured: f131-137"},
+        {"what": "RAM gauge fills to ~50% green", "type": "bar fill", "from": "bottom", "start": 4.47, "end": 4.7, "easing": "ease-out (est.)", "basis": "measured: f134-141"},
+        {"what": "price card exits", "type": "blur-fade", "from": "in place", "start": 4.6, "end": 4.67, "easing": "3 frames", "basis": "measured: f138-140"}
+      ],
+      "transition_out": {"type": "in-screen dissolve (Chrome window opens on the laptop)", "duration": 0.1, "basis": "measured: f151-153"},
+      "sfx_guess": "candidate transient 3.93 (0.25 s from nearest word), weak; 4.80 (0.18 s), weak",
+      "pattern_ids": ["OBJ-SLOT-INSERT-XRAY", "UI-REDRAWN-INTERFACE", "DIA-LOAD-GAUGE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 3, "start": 5.03, "end": 11.867,
+      "narration": "You open one tab, all good. Three tabs, it lags. Five tabs and a YouTube video, the screen freezes. Why?",
+      "visual_concept": "Tabs pile up in Chrome on the laptop screen. The gauge goes green -> yellow (3 tabs) -> red (5 tabs + YouTube) with a red glow round the frame. The window greys to 'Not Responding' with a spinner; the x-ray RAM chip glows red with a 'RAM' tag on 'Why?'.",
+      "layout": "Same laptop framing; gauge right; red bloom spills behind the laptop when full.",
+      "elements": ["laptop-3d-render", "chrome-window-redraw", "tab-strip", "vertical-ram-gauge", "red-overload-glow", "x-ray RAM chip + tag"],
+      "caption_style": "keyword-box ('tab', 'Three', 'lags', 'Five', 'freezes')",
+      "animations": [
+        {"what": "gauge steps colour and level per tab beat", "type": "fill + colour swap", "from": "bottom", "start": 6.7, "end": 10.0, "easing": "est. ease-out per step", "basis": "estimated from sheets"},
+        {"what": "red glow behind laptop", "type": "bloom fade-in", "from": "behind object", "start": 9.8, "end": 10.2, "easing": "est.", "basis": "estimated from sheets"},
+        {"what": "RAM chip highlighted inside x-ray base", "type": "red glow + tag", "from": "in place", "start": 11.0, "end": 11.3, "easing": "est.", "basis": "estimated: visible f351"}
+      ],
+      "transition_out": {"type": "hard cut / match on the 'RAM' tag (chip in laptop -> full-screen stick with RAM leader)", "duration": 0.0, "basis": "measured: f355 -> f356, no blend"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "DIA-LOAD-GAUGE", "FX-ALARM-TINT", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 4, "start": 11.867, "end": 15.8,
+      "narration": "RAM is your computer's desk. Everything you're working on right now sits on it.",
+      "visual_concept": "The flat RAM stick tips back in perspective and physically becomes a desk: PCB = desktop, gold contacts = front edge, white base and legs grow. Label types 'RAM = DESK'. App windows land on the desktop.",
+      "layout": "Desk centred, x 125-954 (77% W), y 544-1360 (28-71% H, measured f600); label 'RAM = DESK' above the desk at ~0.29 H.",
+      "elements": ["ram-stick", "desk (morphed from stick)", "label 'RAM = DESK'", "app-window cards"],
+      "caption_style": "keyword-box ('desk', 'working')",
+      "animations": [
+        {"what": "'RAM' leader label", "type": "line draw + text", "from": "above", "start": 11.9, "end": 11.93, "easing": "2 frames", "basis": "measured: f357-358"},
+        {"what": "stick tilts back into a tabletop", "type": "3D tilt (rotateX) + perspective", "from": "front view", "start": 12.4, "end": 13.0, "easing": "ease-in-out (est.)", "basis": "measured: f372-f390"},
+        {"what": "label extends to 'RAM = DESK'", "type": "type-on, no cursor", "from": "left", "start": 13.0, "end": 13.13, "easing": "~2 chars/frame", "basis": "measured: f390-394"},
+        {"what": "legs extend, PCB green -> charcoal, sticker fades", "type": "morph", "from": "in place", "start": 13.13, "end": 13.53, "easing": "linear crossfade (est.)", "basis": "measured: f394-406"},
+        {"what": "window cards drop onto desk", "type": "drop-in + blur, scale down to rest", "from": "top", "start": 13.2, "end": 13.87, "easing": "ease-out", "basis": "measured: card 1 f396-405, card 2 f411-416"}
+      ],
+      "transition_out": {"type": "in-place dissolve: windows clear, grid appears on same desk", "duration": 0.2, "basis": "measured: f476-482"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-MORPH-INTO-METAPHOR", "FX-SHEEN-SWEEP", "TXT-LEADER-CALLOUT", "OBJ-DROP-IN-BLUR"]
+    },
+    {
+      "id": 5, "start": 15.8, "end": 21.2,
+      "narration": "On four gigabytes, Windows 11 sits down first and already takes about half the desk, often more.",
+      "visual_concept": "Desk becomes a capacity grid: 4x4 squares (1 square = 256 MB) with a 0-4 GB ruler along the front edge. A Windows 11 strip appears in the caption band under its word, then drops onto the back of the desk with a ripple; the ruler bar fills green to ~2 GB; label 'WINDOWS 11 · ABOUT HALF'.",
+      "layout": "Desk 0.28-0.71 H; Windows prop parks at ~0.21 H, just under the caption word, before dropping; footnote '1 square = 256 MB' bottom-left of stage.",
+      "elements": ["desk-capacity-grid 4x4", "GB ruler + fill bar", "windows-11-ui-strip", "label", "footnote 'Sizes vary by PC'"],
+      "caption_style": "keyword-box ('Windows', 'half', 'more')",
+      "animations": [
+        {"what": "ruler tick labels 0/1/2/3/4 GB", "type": "staggered blur-in", "from": "in place", "start": 15.9, "end": 16.27, "easing": "~3-frame stagger", "basis": "measured: f477-488"},
+        {"what": "grid cells shimmer", "type": "random cell brighten/decay", "from": "in place", "start": 16.27, "end": 16.73, "easing": "est.", "basis": "measured: f488-502"},
+        {"what": "Windows strip rises into caption band", "type": "rise + fade, word blurs in on top", "from": "below caption", "start": 16.8, "end": 16.87, "easing": "2 frames", "basis": "measured: f504-505"},
+        {"what": "Windows strip sits down on the desk", "type": "drop + impact ripple", "from": "caption band", "start": 17.57, "end": 17.83, "easing": "ease-in drop, ripple ease-out", "basis": "measured: drop f527-530, ripple f531-535", "notes": "caption phrase clears the same frame the drop starts"},
+        {"what": "ruler bar fills green", "type": "bar wipe from left", "from": "left", "start": 17.73, "end": 19.7, "easing": "est. ease-out", "basis": "measured start f532; end from sheets"}
+      ],
+      "transition_out": {"type": "continuous (same set)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-CAPACITY-DESK", "OBJ-CAPTION-PROP-DROP", "FX-RIPPLE-SPREAD", "TXT-SPEC-LABEL-FADE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 6, "start": 21.2, "end": 26.5,
+      "narration": "Then every tab you open takes its own space and a single YouTube video can take about 500 megabytes.",
+      "visual_concept": "Tab cards (Wikipedia, Amazon, Google, Gmail, YouTube) land into free squares; bar goes yellow then red. A Task-Manager-style tooltip under YouTube counts 'Memory usage' to 500 MB.",
+      "layout": "Cards tile the desk grid; tooltip pops below the desk front edge, right of centre.",
+      "elements": ["tab cards", "capacity bar", "memory-usage tooltip with live counter"],
+      "caption_style": "keyword-box ('tab', 'own', '500')",
+      "animations": [
+        {"what": "tab cards land", "type": "drop-in + blur", "from": "top-left", "start": 21.3, "end": 24.1, "easing": "ease-out", "basis": "estimated from sheets + bursts 21.3-22.7, 23.5-24.1"},
+        {"what": "memory usage counter", "type": "live counter to 500 MB", "from": "in place", "start": 25.0, "end": 25.9, "easing": "est. expo-out", "basis": "estimated (sheet shows 48x MB at 25.0, 500 MB at 26.0)"}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "weak candidates 23.0, 23.55, 24.23 (0.11-0.15 s from words), unverifiable",
+      "pattern_ids": ["DIA-CAPACITY-DESK", "OBJ-DROP-IN-BLUR", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 7, "start": 26.5, "end": 29.8,
+      "narration": "When the desk is full, Windows squeezes what you're not using,",
+      "visual_concept": "An Instagram card arrives with nowhere to go and hangs off the front edge (the '4 GB' ruler label gets a red underline). Then the idle cards frost grey and shrink into one packed block labelled 'COMPRESSED'; Instagram slides into the freed space.",
+      "layout": "Same desk; 'COMPRESSED' tag bottom-left of desktop.",
+      "elements": ["overflow card", "red limit underline", "frosted idle cards", "COMPRESSED tag"],
+      "caption_style": "standard + keyword-box ('not')",
+      "animations": [
+        {"what": "Instagram card overflows", "type": "slide down across desk, lands overhanging edge", "from": "top-left", "start": 26.63, "end": 27.27, "easing": "ease-out", "basis": "measured: f799-818"},
+        {"what": "idle cards frost", "type": "desaturate + translucent glass", "from": "in place", "start": 28.03, "end": 28.23, "easing": "linear, 6 frames", "basis": "measured: f841-847"},
+        {"what": "frosted cards shrink and pack", "type": "scale down + move to a packed block", "from": "spread out", "start": 28.53, "end": 28.73, "easing": "ease-in-out (est.)", "basis": "measured: f856-862"}
+      ],
+      "transition_out": {"type": "continuous (drawer slides out of same desk)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate 29.67 (0.11 s from word), weak",
+      "pattern_ids": ["DIA-CAPACITY-DESK", "DIA-COMPRESS-PACK", "TXT-SPEC-LABEL-FADE"]
+    },
+    {
+      "id": 8, "start": 29.8, "end": 32.6,
+      "narration": "then moves it to a drawer, your disk. That's called paging,",
+      "visual_concept": "A drawer slides out under the desktop (legs drop away), marked 'UFS'. The compressed thumbnails file into it one by one and the bar drops from red to yellow. A 'pagefile.sys · System file · PAGING' tag labels the drawer.",
+      "layout": "Desk shifts up slightly; drawer occupies ~0.60-0.70 H, tag under the drawer front.",
+      "elements": ["drawer (disk)", "UFS tag", "thumbnail cards", "file tag 'pagefile.sys'"],
+      "caption_style": "keyword-box ('moves')",
+      "animations": [
+        {"what": "drawer slides out", "type": "translate out toward camera", "from": "under desktop", "start": 29.83, "end": 29.97, "easing": "ease-out", "basis": "measured: f894-898"},
+        {"what": "cards file into drawer", "type": "staggered fly-down", "from": "desktop", "start": 30.1, "end": 30.63, "easing": "ease-out each, ~3-frame stagger", "basis": "measured: f903-919 (5 items)"},
+        {"what": "bar red -> yellow", "type": "colour swap", "from": "in place", "start": 30.33, "end": 30.37, "easing": "1-2 frames", "basis": "measured: f910"}
+      ],
+      "transition_out": {"type": "focus dim to ~14% + overlay", "duration": 0.13, "basis": "measured: luma 94 -> 14 f975-980"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-DRAWER-PAGING", "OBJ-STAGGER-POP", "TXT-SPEC-LABEL-FADE"]
+    },
+    {
+      "id": 9, "start": 32.6, "end": 35.6,
+      "narration": "except the drawer is hundreds of times slower than the desk.",
+      "visual_concept": "Over the dimmed desk, two speed lanes: DESK · RAM (top) and DRAWER · DISK (bottom). A bright chip shuttles fast along the desk track; the disk chip barely moves. Counters run to 8,377 MB/s and 18.6 MB/s, then a giant '×450' counts up.",
+      "layout": "Desk counter at 0.38 H left-aligned (x 221), ×450 centred at 0.53 H, disk counter ~0.62 H; source footnote 'Small reads, measured (Notebookcheck)'.",
+      "elements": ["dimmed scene", "lane labels", "speed counters", "shuttle chips on tracks", "ratio counter", "source footnote"],
+      "caption_style": "keyword-box ('hundreds', 'slower')",
+      "animations": [
+        {"what": "scene dims", "type": "focus dim", "from": "full", "start": 32.53, "end": 32.67, "easing": "4 frames", "basis": "measured: stage luma 94.4 (f975) -> 13.6 (f980)"},
+        {"what": "speed counters", "type": "live counter", "from": "0", "start": 32.7, "end": 33.13, "easing": "expo-out (0 -> 3,462 -> 5,493 -> 6,685 -> 7,384 ...)", "basis": "measured: f981-994"},
+        {"what": "×N ratio counter", "type": "live counter, big", "from": "×144", "start": 33.33, "end": 33.63, "easing": "expo-out (144, 308, 384, 420, 436, 443, 447, 449, 449, 450)", "basis": "measured: f1000-1009"},
+        {"what": "shuttle chip", "type": "looping translate with ghost trail", "from": "track ends", "start": 32.7, "end": 35.5, "easing": "est. constant speed", "basis": "measured positions f981-1013, speed est."}
+      ],
+      "transition_out": {"type": "un-dim back to desk", "duration": 0.15, "basis": "estimated from sheets"},
+      "sfx_guess": "candidate 32.82 (0.10 s from word), weak",
+      "pattern_ids": ["FX-FOCUS-DIM", "DIA-TRANSFER-SHUTTLE", "TXT-LIVE-COUNTER", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 10, "start": 35.6, "end": 40.3,
+      "narration": "So every time you go back to a tab, Windows has to fetch it again. Everything slows to a crawl and",
+      "visual_concept": "A Google card is fetched back out of the drawer onto the desk; the whole set then tints red as it chokes.",
+      "layout": "Desk + drawer; red tint over everything at 40.0.",
+      "elements": ["desk", "drawer", "fetched card", "red tint"],
+      "caption_style": "keyword-box ('back', 'fetch', 'crawl')",
+      "animations": [
+        {"what": "card fetched from drawer to desk", "type": "fly-up", "from": "drawer", "start": 37.2, "end": 37.77, "easing": "est. ease-out", "basis": "estimated from sheets + burst 37.2-37.77"},
+        {"what": "red tint", "type": "colour overlay fade", "from": "none", "start": 39.6, "end": 40.0, "easing": "est.", "basis": "estimated from sheets"}
+      ],
+      "transition_out": {"type": "hero promote of the Google card", "duration": 0.2, "basis": "measured: f1210-1216"},
+      "sfx_guess": "candidate 39.52 (0.12 s), weak",
+      "pattern_ids": ["DIA-DRAWER-PAGING", "FX-ALARM-TINT"]
+    },
+    {
+      "id": 11, "start": 40.3, "end": 41.7,
+      "narration": "the little circle keeps spinning.",
+      "visual_concept": "The Google card lifts off the red desk to fill the stage, becomes a real Chrome window '(Not Responding)', its content washes out and a blue busy spinner appears, tagged 'BUSY POINTER'.",
+      "layout": "Window ~70% W centred at ~0.45 H; desk dark and red behind it.",
+      "elements": ["chrome-window-redraw", "busy-spinner", "leader label"],
+      "caption_style": "keyword-box ('crawl')",
+      "animations": [
+        {"what": "card promoted", "type": "scale up + move to centre", "from": "desk tile", "start": 40.33, "end": 40.53, "easing": "ease-out", "basis": "measured: f1210-1216"},
+        {"what": "frozen state", "type": "title bar swap + content washout", "from": "in place", "start": 40.57, "end": 40.63, "easing": "3 frames", "basis": "measured: f1217-1219"},
+        {"what": "spinner pops", "type": "pop-in, then rotates", "from": "in place", "start": 40.67, "end": 40.7, "easing": "1 frame", "basis": "measured: f1220"},
+        {"what": "'BUSY POINTER' callout", "type": "text blur-in, then leader draws to spinner", "from": "below-left", "start": 41.03, "end": 41.17, "easing": "text 1 frame, line 4 frames", "basis": "measured: f1231-1235"}
+      ],
+      "transition_out": {"type": "cross-dissolve + blur: stick fades in on top, window blurs out under it", "duration": 0.17, "basis": "measured: f1251-1256"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-HERO-PROMOTE", "UI-FROZEN-WASHOUT", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 12, "start": 41.7, "end": 46.65,
+      "narration": "Four gigabytes is exactly Windows 11's minimum. Enough to start, not enough to be comfortable.",
+      "visual_concept": "4 GB stick at top ('4 GB · SO-DIMM'). The Microsoft Learn 'Windows 11 requirements' page slides up; 'Memory: 4 gigabytes (GB) or greater' is highlighted yellow. Then the page sinks and the laptop rises in, booting, with the gauge green ('enough to start') and then yellow on a busier screen.",
+      "layout": "Stick parked at ~0.30 H all shot; page/laptop below it 0.36-0.62 H; gauge left of laptop.",
+      "elements": ["ram-stick", "ms-learn-page-redraw", "highlighter", "laptop", "vertical-ram-gauge", "source-footnote"],
+      "caption_style": "keyword-box ('4', 'minimum' blurred-in)",
+      "animations": [
+        {"what": "requirements page enters", "type": "slide up + vertical blur", "from": "bottom", "start": 42.43, "end": 42.53, "easing": "ease-out", "basis": "measured: f1273-1276"},
+        {"what": "Memory line highlighted", "type": "highlighter wipe", "from": "left", "start": 43.9, "end": 44.3, "easing": "est.", "basis": "estimated from sheets"},
+        {"what": "page sinks, laptop rises", "type": "vertical push", "from": "below", "start": 44.6, "end": 44.73, "easing": "ease-out", "basis": "measured: f1338-1342"},
+        {"what": "gauge appears", "type": "blur-in", "from": "in place", "start": 44.87, "end": 44.9, "easing": "2 frames", "basis": "measured: f1346-1347"}
+      ],
+      "transition_out": {"type": "unsampled swap back to desk (hard change candidate 46.667)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "candidate 42.92 (0.18 s), 43.45 (0.13 s), weak",
+      "pattern_ids": ["TRN-BLUR-DISSOLVE", "UI-PAPER-HIGHLIGHT", "TRN-PUSH-UP-BLUR", "DIA-LOAD-GAUGE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 13, "start": 46.65, "end": 50.03,
+      "narration": "A document, one or two tabs, a video, it gets by.",
+      "visual_concept": "Back on the desk: Windows plus a document, two tabs and a video fit, with the bar in green/yellow and some squares still free.",
+      "layout": "Desk framing as shot 5.",
+      "elements": ["desk-capacity-grid", "cards", "capacity bar"],
+      "caption_style": "keyword-box ('document', 'two', 'video', 'by')",
+      "animations": [
+        {"what": "cards land one per spoken item", "type": "drop-in + blur", "from": "top", "start": 46.67, "end": 48.8, "easing": "ease-out", "basis": "estimated from sheets + bursts 46.67, 47.3, 48.43"}
+      ],
+      "transition_out": {"type": "page drop-in + blur crossfade (Steam page)", "duration": 0.13, "basis": "measured: f1501-1505"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-CAPACITY-DESK", "OBJ-DROP-IN-BLUR"]
+    },
+    {
+      "id": 14, "start": 50.03, "end": 53.97,
+      "narration": "A big new game, it asks for 16 gigabytes, four times this.",
+      "visual_concept": "A redrawn Steam store page for a new game with its trailer playing. It whips down to System Requirements, where 'MEMORY: 16 GB RAM' is boxed. The 4 GB stick clones into a row of four while '×1 ... ×4 = 16 GB' counts.",
+      "layout": "Page 0.36-0.60 H; clone row ~0.63 H; multiplier text under the row; footnote 'Steam store page'.",
+      "elements": ["steam-page-redraw", "embedded trailer", "spec highlight box", "ram-stick clones", "multiplier label", "source-footnote"],
+      "caption_style": "keyword-box ('game', '16')",
+      "animations": [
+        {"what": "Steam page enters", "type": "drop + blur crossfade over desk", "from": "top", "start": 50.03, "end": 50.17, "easing": "ease-out", "basis": "measured: f1501-1505"},
+        {"what": "trailer inside page", "type": "hard cut between trailer shots", "from": "n/a", "start": 50.8, "end": 50.8, "easing": "1 frame", "basis": "measured: f1523 -> f1524"},
+        {"what": "page scrolls to requirements", "type": "fast scroll with heavy vertical blur", "from": "top", "start": 51.07, "end": 51.4, "easing": "est. ease-in-out", "basis": "measured: f1532-1539 streaking"},
+        {"what": "stick clones into row", "type": "copies slide right with blur", "from": "left", "start": 52.83, "end": 53.5, "easing": "ease-out each, ~3-frame stagger", "basis": "measured: ×1 f1589, ×2 f1595, ×3 f1598, ×4 f1601"},
+        {"what": "'= 16 GB'", "type": "blur-in", "from": "in place", "start": 53.53, "end": 53.57, "easing": "2 frames", "basis": "measured: f1606-1607"}
+      ],
+      "transition_out": {"type": "laptop drops in with blur while the row and page blur out", "duration": 0.13, "basis": "measured: f1619-1622"},
+      "sfx_guess": "candidate 52.03 (0.17 s), weak",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "UI-SCROLL-BLUR", "UI-PAPER-HIGHLIGHT", "OBJ-CLONE-STREAM", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 15, "start": 53.97, "end": 59.8,
+      "narration": "That's why you only find four gigabytes on the cheapest machines now, like some Chromebooks, whose system is lighter on memory.",
+      "visual_concept": "The HP laptop with a spec block 'HP LAPTOP 14 / 4 GB $179 / 128 GB STORAGE'; '4 GB' gets a gold pill. A Lenovo Chromebook slides in beside it (4 GB, $249). Then bars compare Windows 11 vs ChromeOS memory use.",
+      "layout": "Single hero centred, then a 2-up pair 0.40-0.58 H with spec blocks under each.",
+      "elements": ["laptop-3d-render x2", "spec-price block", "gold highlight pill", "comparison bars", "source-footnote"],
+      "caption_style": "keyword-box ('cheapest', 'Chromebooks', 'lighter')",
+      "animations": [
+        {"what": "HP slides left and shrinks to make room", "type": "translate + scale", "from": "centre", "start": 57.07, "end": 57.27, "easing": "ease-in-out (est.)", "basis": "measured: f1712-1718"},
+        {"what": "Chromebook enters", "type": "slide-in + motion blur, screen powers on", "from": "right", "start": 57.23, "end": 57.4, "easing": "ease-out", "basis": "measured: f1717-1722"},
+        {"what": "'4 GB' spec", "type": "blur-in", "from": "in place", "start": 57.53, "end": 57.57, "easing": "2 frames", "basis": "measured: f1726-1727"}
+      ],
+      "transition_out": {"type": "blur dissolve into replay of the opening stack fly-in", "duration": 0.1, "basis": "measured: f1794-1797"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-FLYIN-BLUR", "TXT-SPEC-LABEL-FADE", "DIA-BAR-COUNT", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 16, "start": 59.8, "end": 65.34,
+      "narration": "For most people, the real starting point is eight gigabytes and that's the next episode. Follow so you don't miss it.",
+      "visual_concept": "The opening stack animation replays, then the 8 GB stick is promoted the same way ('8 GB · THE REAL STARTING POINT'). An 'EPISODE 2' callout and a follow pill appear; Follow is tapped and flips to grey 'Following'.",
+      "layout": "Hero stick 0.30-0.45 H; header label top-left ~0.29 H; follow pill ~0.56 H; thumbnail strip ~0.60 H.",
+      "elements": ["ram-stick stack", "hero-stick", "header label", "episode callout", "follow pill", "thumbnail strip"],
+      "caption_style": "keyword-box ('8', 'episode')",
+      "animations": [
+        {"what": "stack replay", "type": "fly-in + motion blur (same as shot 1)", "from": "bottom-right", "start": 59.87, "end": 60.3, "easing": "ease-out", "basis": "measured: f1796-1809"},
+        {"what": "Follow -> Following", "type": "press ripple then state swap", "from": "in place", "start": 64.07, "end": 64.2, "easing": "4 frames", "basis": "measured: f1922-1926"},
+        {"what": "sheen loops on hero stick", "type": "sheen sweep", "from": "left", "start": 63.9, "end": 65.3, "easing": "repeat ~0.5 s", "basis": "measured: f1917-1956"}
+      ],
+      "transition_out": {"type": "end (hold)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate 62.77 (0.13 s), weak",
+      "pattern_ids": ["TRN-OPENER-REPLAY", "TRN-HERO-PROMOTE", "OBJ-SIBLING-THUMB-DOCK", "TXT-LEADER-CALLOUT", "UI-FOLLOW-ENDCARD", "FX-SHEEN-SWEEP"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "DIA-CAPACITY-DESK", "name": "Memory as a desk: capacity grid, ruler and traffic-light fill", "time_range": "15.8-50.0",
+      "description": "A 3/4-view desk whose top is a 4x4 grid of squares (1 square = 256 MB). Along the front edge, a 0-4 GB ruler with a fill bar. Programs are cards that take squares; the bar goes green -> yellow -> red. When full, a new card hangs off the edge and the '4 GB' limit gets a red underline.",
+      "sequence": ["f476-482: cards dissolve off, grid revealed", "f477-488: ruler labels blur in, ~3-frame stagger", "f488-502: idle cells shimmer", "f532: bar starts filling as Windows lands", "f799-818: overflow card slides and overhangs, f816 red underline on '4 GB'"],
+      "duration_s": 0.65, "easing": "cards ease-out drop; bar fill ease-out (est.)",
+      "visual_requirements": "3D desk render (white base and legs, charcoal top with gold-pin front edge), redrawn app cards, mono ruler text",
+      "reproduction": "Remotion: a CSS 3D plane (rotateX ~50deg) with a 4x4 CSS grid; cards are absolutely placed by cell index; bar width = used/total, colour by threshold (<50% green, <85% yellow, else red); overflow card is positioned past the grid with translateY over the edge",
+      "measurements": {"size_px": "desk bbox 830x817 at f600", "colors": ["bar green ~#2ED573 (est.)", "yellow ~#E0B030 (est.)", "red ~#E03030 (est.)"], "position": "x 0.12-0.88 W, y 0.28-0.71 H"},
+      "basis": "measured (layout and timings), estimated (colours)"
+    },
+    {
+      "id": "DIA-MORPH-INTO-METAPHOR", "name": "Real object physically becomes its metaphor", "time_range": "12.40-13.53",
+      "description": "The RAM stick, seen flat, tips back into a tabletop. The PCB becomes the desktop, the gold contacts become the front edge, a white base and legs grow, and the sticker fades. Its leader label types on ' = DESK'. The metaphor is shown as a transformation, not a cut.",
+      "sequence": ["f372: stick starts tilting back", "f389-390: white base appears under it", "f390-394: label types 'RAM = DESK'", "f394-398: legs extend", "f395-406: green PCB crossfades to charcoal, sticker gone"],
+      "duration_s": 1.13, "easing": "tilt ease-in-out (est.), crossfade linear",
+      "visual_requirements": "Two matched renders (stick top-down and desk 3/4) or a 3D model with animatable material; shared silhouette",
+      "reproduction": "Remotion: interpolate rotateX 0->50deg on a perspective container; fade in base and legs layers; crossfade the PCB texture to a dark fill; type the label suffix with string slicing at 2 chars/frame",
+      "measurements": {"size_px": "desk ends 830 px wide", "colors": ["PCB green -> #2A2C30 (est.)"], "position": "centred at 0.50 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "OBJ-SLOT-INSERT-XRAY", "name": "Part flies into its slot inside an x-ray chassis", "time_range": "2.50-2.83",
+      "description": "A host device appears in one frame behind the floating part, with its lower chassis see-through and its internals visible. The part rotates, shrinks fast and drops into its real slot.",
+      "sequence": ["f75: laptop pops in, translucent base", "f75-80: stick rotates ~45 deg and travels down", "f80-85: shrinks to slot size and seats", "f84: source footnote"],
+      "duration_s": 0.33, "easing": "ease-in (accelerating shrink)",
+      "visual_requirements": "Device render with an x-ray/translucent internal layer and a slot position",
+      "reproduction": "Remotion: interpolate scale 1->0.1, rotate, translate toward the slot coordinates with Easing.in(Easing.cubic); laptop layer opacity 1 at the start frame",
+      "measurements": {"size_px": "stick ~60% W -> ~6% W", "colors": [], "position": "slot ~0.62 W, 0.53 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-LOAD-GAUGE", "name": "Vertical RAM gauge with traffic-light fill", "time_range": "4.40-11.8, 44.87-46.6",
+      "description": "A narrow vertical pill gauge with a 'RAM / 4 GB' label next to the device. It fills per workload step and changes colour green -> yellow -> red. Full red adds a red bloom behind the device.",
+      "sequence": ["f132: label + empty pill", "f134-141: fills to ~50% green", "later beats: step to yellow, then red + glow"],
+      "duration_s": 0.23, "easing": "ease-out (est.)",
+      "visual_requirements": "Pill track, glowing fill, small two-line label",
+      "reproduction": "Remotion: div height = interpolate(level) with spring({damping: 200}); colour picked by threshold; box-shadow glow in the fill colour",
+      "measurements": {"size_px": "~18x170 px (est.)", "colors": ["green ~#3CE07A (est.)", "yellow", "red"], "position": "~0.93 W, 0.30-0.40 H"},
+      "basis": "measured timing, estimated size"
+    },
+    {
+      "id": "DIA-COMPRESS-PACK", "name": "Idle items frost and squeeze into a packed block", "time_range": "28.03-28.73",
+      "description": "Items not in use turn into grey frosted glass, then shrink and pack tightly into one corner block tagged 'COMPRESSED', freeing space for the new item.",
+      "sequence": ["f841-847: idle cards desaturate to translucent grey", "f856-862: scale down and slide into a packed block", "f859: 'COMPRESSED' tag blurs in"],
+      "duration_s": 0.7, "easing": "linear frost, ease-in-out pack (est.)",
+      "visual_requirements": "Cards with a frosted variant",
+      "reproduction": "Remotion: filter grayscale(1) + opacity 0.6 + backdrop blur; then interpolate each card to a packed grid slot at scale ~0.5",
+      "measurements": {"size_px": "", "colors": ["tag text #FFFFFF on #000 at 60%"], "position": "bottom-left of desktop"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-DRAWER-PAGING", "name": "Drawer slides out of the desk and items file into it", "time_range": "29.83-30.90, 37.2",
+      "description": "Disk as a drawer under the desktop: it slides out in 4 frames (legs drop away). Compressed thumbnails fly down into it one by one, and the capacity bar drops a colour. Going back to a tab reverses it, and a card flies back up.",
+      "sequence": ["f894-898: drawer slides out", "f903-919: 5 thumbnails drop in, ~3-frame stagger", "f910: bar red -> yellow", "f927: 'UFS' tag on drawer front"],
+      "duration_s": 1.1, "easing": "ease-out",
+      "visual_requirements": "Desk model with a drawer part; thumbnail cards",
+      "reproduction": "Remotion: drawer translateY/Z with spring; Sequence per thumbnail offset by 3 frames",
+      "measurements": {"size_px": "", "colors": [], "position": "0.60-0.70 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-TRANSFER-SHUTTLE", "name": "Speed lanes: shuttle chips plus a big ratio counter", "time_range": "32.53-35.6",
+      "description": "Over a dimmed scene, two labelled lanes (DESK · RAM, DRAWER · DISK), each a hairline track with a small chip. The fast chip shuttles with a ghost trail; the slow one creeps. Speed counters expo-count, then a giant white '×450' counts up between them.",
+      "sequence": ["f976-980: scene dims to ~14% luma", "f981-994: counters 0 -> 8,377 MB/s and 0 -> 18.6 MB/s", "f1000-1009: ×144 -> ×450", "loop: shuttle continues until the shot ends"],
+      "duration_s": 1.1, "easing": "expo-out on counters (measured sequence)",
+      "visual_requirements": "Track hairlines, small chip glyph with motion trail, bold numerals",
+      "reproduction": "Remotion: counter = round(target * (1 - 2^(-10t))); chip x = sawtooth/triangle of frame at a speed ratio; trail = 3-4 copies at decreasing opacity",
+      "measurements": {"size_px": "speed digits 64 px tall; ×450 glyphs 149 px tall, 479 px wide", "colors": ["#F6F8FB digits", "#161614 dimmed bg"], "position": "desk counter x 221 / 0.38 H; ×450 centred 0.53 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-FROZEN-WASHOUT", "name": "Promoted app window freezes: Not Responding washout and spinner", "time_range": "40.33-41.17",
+      "description": "A card lifts off the scene into a full Chrome window. Its title bar gains '(Not Responding)', the content washes out to pale grey in 3 frames, and a blue busy spinner pops in and keeps spinning, with a leader callout.",
+      "sequence": ["f1210-1216: promote", "f1217-1219: title swap + washout", "f1220: spinner", "f1231-1235: 'BUSY POINTER' label + leader"],
+      "duration_s": 0.83, "easing": "promote ease-out; washout linear",
+      "visual_requirements": "Redrawn Windows Chrome frame, spinner ring",
+      "reproduction": "Remotion: white overlay opacity 0 -> 0.6 over 3 frames; spinner rotate = frame * 12deg",
+      "measurements": {"size_px": "window ~70% W", "colors": ["spinner #2D9CDB (est.)"], "position": "0.36-0.55 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-SCROLL-BLUR", "name": "Whip scroll with heavy vertical blur", "time_range": "51.07-51.40",
+      "description": "A redrawn web page jumps from the hero to a deep section (system requirements) with ~0.3 s of streaked vertical motion blur, not a cut.",
+      "sequence": ["f1532: blur starts", "f1533-1539: streaks", "~f1545: lands on requirements (est.)"],
+      "duration_s": 0.33, "easing": "ease-in-out (est.)",
+      "visual_requirements": "Full-length page capture",
+      "reproduction": "Remotion: translateY of a tall page image with Easing.inOut(Easing.cubic) and a vertical directional blur (SVG feGaussianBlur stdDeviation 0 N) proportional to velocity",
+      "measurements": {"size_px": "", "colors": [], "position": "0.36-0.60 H"},
+      "basis": "measured start, estimated end"
+    },
+    {
+      "id": "OBJ-SIBLING-THUMB-DOCK", "name": "Siblings shrink into a to-scale strip under the promoted hero", "time_range": "1.33-1.67",
+      "description": "When one item of a set is promoted, the others don't disappear. They shrink and drop into a small row of thumbnails under the hero ('Laptop sticks, to scale'), keeping the set in view as context.",
+      "sequence": ["f40: hero lifts", "f43-50: siblings shrink and fall into a row", "row persists through the shot and returns at 62 s"],
+      "duration_s": 0.33, "easing": "ease-out (est.)",
+      "visual_requirements": "The same renders as the set",
+      "reproduction": "Remotion: per sibling interpolate scale 1 -> 0.2 and position to row slot i, offset 1 frame each",
+      "measurements": {"size_px": "thumbs ~60 px wide each (est.)", "colors": [], "position": "~0.62 H, centred"},
+      "basis": "measured"
+    },
+    {
+      "id": "OBJ-CAPTION-PROP-DROP", "name": "Prop introduced in the caption band, then dropped into the scene", "time_range": "16.80-17.83",
+      "description": "An object (a Windows 11 UI strip) rises into the caption band right under its spoken word and shares the word's keyword box moment. When the phrase clears, it drops down onto the stage set and lands with a ripple ('sits down').",
+      "sequence": ["f503: caption blank", "f504-505: strip rises in, 'Windows' blurs in on top", "f507-511: keyword box builds", "f527-530: caption clears, strip drops", "f531-535: impact ripple on the desk"],
+      "duration_s": 1.03, "easing": "drop ease-in, ripple ease-out",
+      "visual_requirements": "Small UI strip render; target surface",
+      "reproduction": "Remotion: prop absolutely positioned at caption y (~0.21 H), then interpolate y to target with Easing.in(Easing.quad) over 4 frames; ripple = scaling ring with fading opacity",
+      "measurements": {"size_px": "strip ~250x28 px (est.)", "colors": [], "position": "0.21 H -> 0.30 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "FX-ALARM-TINT", "name": "Overload red tint / glow over the whole object", "time_range": "9.8-11.8, 39.6-40.5",
+      "description": "When the system is overloaded, the object (laptop, or the whole desk and drawer) is tinted red or gets a red bloom behind it, signalling failure before the UI shows it.",
+      "sequence": ["red bloom behind laptop at 10-11 s", "full red multiply on desk at 40.0-40.4"],
+      "duration_s": 0.4, "easing": "est.",
+      "visual_requirements": "None beyond the scene",
+      "reproduction": "Remotion: overlay div with mix-blend-mode multiply, #B01818, opacity 0 -> 0.7; or a radial red glow behind",
+      "measurements": {"size_px": "", "colors": ["sampled BGR [11,12,35] on tinted desk f1205"], "position": "full stage"},
+      "basis": "estimated"
+    },
+    {
+      "id": "TRN-OPENER-REPLAY", "name": "Opening animation replays to set up the next episode", "time_range": "59.80-60.30",
+      "description": "Near the end, the opening stack fly-in replays exactly, then the next item (8 GB) is promoted the way the first was. This frames the reel as one episode of a series and teases the next.",
+      "sequence": ["f1794-1797: previous scene blur-dims out", "f1796-1809: stack flies in at speed, labels restart"],
+      "duration_s": 0.5, "easing": "ease-out",
+      "visual_requirements": "Reuse the opening composition",
+      "reproduction": "Remotion: mount the same <OpeningStack/> component in a Sequence near the end with a different promoted index",
+      "measurements": {"size_px": "", "colors": [], "position": "same as shot 1"},
+      "basis": "measured"
+    }
+  ]
+}

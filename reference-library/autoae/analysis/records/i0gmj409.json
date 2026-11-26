@@ -1,0 +1,88 @@
+{
+  "code": "i0gmj409",
+  "title": "2-Image Slide with Glowing Frames for Comparison",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.43 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two images in neon-outlined frames, built one after the other and parked side by side",
+    "purpose": "set up a two-image comparison",
+    "audience": "YouTube and social viewers",
+    "genre": ["2d-motion-graphics", "slideshow-photo-montage"],
+    "use_case": ["comparison"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two 16:9 frames ~23% W each, side by side in the upper-middle with a gap",
+    "palette_note": "near-black ground with soft vignette; cyan neon stroke (#1F84C3 family) as frame and glow; images carry the colour",
+    "lighting": "outer glow on frame strokes",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "two equal images"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A glowing outline draws itself around an empty rectangle, the image wipes in from top, and the whole framed card slides left with blur. A second outline then draws on the right and fills with the second image.",
+    "techniques": ["path-draw-stroke", "mask-reveal", "glow-pulse", "trail-motion-blur"],
+    "easing": "stroke draw linear-ish; slide fast ease-in-out (est.)",
+    "timing": "frame 1 draws 0.1–0.6 s, fills ~0.7 s; slides left 0.8–1.2 s; frame 2 draws 1.3–1.8 s, fills ~2.0 s; hold from ~2.8 s (estimated from strip peaks; hold 1.97–2.77 measured)",
+    "principles": "none beyond clean sequencing",
+    "relationships": "first card moves out of the centre to make room for the second; both end on mirrored positions"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "build, shift, build, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "image A framed"},
+      {"t": 2.0, "role": "comparison", "what": "image B framed beside it"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rectangle shape layer with Trim Paths + glow; image with a linear wipe; position keyframes with motion blur",
+    "remotion_approach": "SVG rect with stroke-dashoffset draw and drop-shadow glow; clip-path inset reveal for image; interpolate translateX for the slide",
+    "assets_needed": "two images",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Build at centre, shift aside, build the partner",
+      "technique_tags": ["path-draw-stroke", "mask-reveal"],
+      "t_start": 0.1, "t_end": 2.1,
+      "what": "The first item is built in the centre where attention is, then slides to its final half so the second item can build in the freed space.",
+      "why_it_works": "Each item gets a solo moment at centre stage before the side-by-side layout appears, so neither is missed.",
+      "sequence": ["outline draws around an empty slot", "image wipes in", "card slides to the left half", "second outline draws on the right", "second image wipes in"],
+      "timing_easing": "~1 s per card; slide ~0.4 s fast ease-in-out (est.)",
+      "requirements": "two images",
+      "suitable_for": "before/after, A vs B, two options",
+      "unsuitable_for": "more than three items",
+      "variations": "vertical stack on portrait; third card pushes the first two",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean sequencing but neon glow frames are generic and there's no label or payoff",
+  "notable": false
+}

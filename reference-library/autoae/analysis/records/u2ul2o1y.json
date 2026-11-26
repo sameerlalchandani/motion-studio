@@ -1,0 +1,77 @@
+{
+  "code": "u2ul2o1y",
+  "title": "Modern Glassmorphism Text Reveal & Scene Transition",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a frosted glass card with glowing text rises over interior footage, then a fast lateral camera move carries it out and lands on new footage with a big glowing headline",
+    "purpose": "overlay a title on lifestyle footage and transition to the next clip with its own message",
+    "audience": "brand, lifestyle and social ad makers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["title-card", "section-transition", "hook-opener"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; glass card ~70% W centred upper-middle in shot 1; shot 2 people framed lower half, headline across the upper third",
+    "palette_note": "soft sage/grey interior footage; frosted white card; neon cyan text in shot 1; hot pink-red glowing headline in shot 2",
+    "lighting": "natural interior daylight; text has outer glow",
+    "depth": "layered-2.5d",
+    "texture": "frosted glass, footage",
+    "hierarchy": "glowing text > glass card > footage"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, bold (est.)",
+    "weights_scale": "card text ~8% W caps; shot-2 headline bold ~17% W",
+    "placement": "centred in card; headline upper third",
+    "line_breaks": "one line each",
+    "kinetic": ["blur-in", "letter-stagger"],
+    "readability": "medium; neon colours on bright footage, glow helps"
+  },
+  "motion": {
+    "summary": "An empty frosted card slides up from the bottom while the footage drifts, and cyan text glows on inside it. The footage then pans fast to the right, the card riding off with the move, and the pan lands on a second clip where a large pink headline reveals letter by letter with glow.",
+    "techniques": ["ease-out-entrance", "trail-motion-blur", "glow-pulse"],
+    "easing": "ease-out card rise; ease-in-out whip pan peaking ~2.7 s (strip)",
+    "timing": "card rise 0.4–1.3 s; text glow-in 1.0–1.5 s; whip pan 2.2–3.1 s (cut at 2.63 s measured); headline letter reveal ~4.0–5.1 s; hold 5.43–7.7 s (measured)",
+    "principles": "overlap: the card leaves while the pan is still accelerating, so the overlay feels attached to the camera world",
+    "relationships": "card follows the footage pan vector out of frame, tying graphic and plate together"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.4, "type": "whip-pan", "duration": 0.7, "basis": "estimated", "note": "lateral move with motion blur hides the cut at 2.63 s; the glass card exits with the move"}],
+    "rhythm": "title beat, whip, second title beat, hold"
+  },
+  "camera_3d": {"moves": ["pan", "push-in"], "perspective": "live-action plates with 2D overlay", "parallax": "card moves slightly faster than the plate during the whip (est.)", "lighting_materials": "frosted glass, neon glow"},
+  "graphics": ["video-footage-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "reveal"], "beats": [{"t": 1.3, "role": "hook", "what": "glass card title"}, {"t": 5.1, "role": "reveal", "what": "big glowing headline over clip 2"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) glass card via adjustment-layer blur under a matte; transition preset (directional blur + position) across the cut; text animators with glow",
+    "remotion_approach": "two Video/OffthreadVideo plates in a horizontal strip translated during the whip with CSS blur keyed to velocity; glass card div with backdropFilter that inherits the same translateX; headline letters with staggered opacity + text-shadow glow",
+    "assets_needed": "two footage clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Overlay rides the whip-pan out of the shot",
+      "technique_tags": ["whip-pan", "element-carry-over", "trail-motion-blur"],
+      "t_start": 2.2, "t_end": 3.1,
+      "what": "A graphic overlay (glass card) is pulled off-screen by the same fast lateral move that carries the footage into the next clip, instead of fading on its own.",
+      "why_it_works": "Locking the overlay to the camera move makes it feel part of the scene and gives one clean exit for both graphic and shot.",
+      "sequence": ["overlay holds on clip 1", "plate accelerates sideways with blur", "overlay translates with the plate (slightly faster)", "cut hidden at peak blur", "clip 2 decelerates into place"],
+      "timing_easing": "~0.9 s, ease-in-out, cut at the velocity peak (est.; cut measured 2.63 s)",
+      "requirements": "two clips, an overlay element",
+      "suitable_for": "lifestyle reels, product ads, chapter changes",
+      "unsuitable_for": "calm or documentary pacing",
+      "variations": "vertical whip; overlay stays and the plate moves under it",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "neat glass-to-whip integration and bold glow headline; neon-on-pastel colour pairing and generic stock plates look template-ish",
+  "notable": false
+}

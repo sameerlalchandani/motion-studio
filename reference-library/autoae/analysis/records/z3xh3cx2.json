@@ -1,0 +1,65 @@
+{
+  "code": "z3xh3cx2",
+  "title": "Image Swap with 3D Diagonal Sweep",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–4.74 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single tilted media card that sweeps in, spins edge-on to swap its image, and sweeps diagonally toward camera",
+    "purpose": "energetic presentation of one or two clips",
+    "audience": "creator and social viewers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["section-transition", "feature-showcase"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one rounded card ~60% W, tilted in perspective; grows past frame during the sweep",
+    "palette_note": "near-black ground; colour from media; faint blue rim glow",
+    "lighting": "soft glow/shadow around the card",
+    "depth": "true-3d",
+    "texture": "heavy motion blur",
+    "hierarchy": "card only"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A card swings in from the right in perspective and settles. It spins around its vertical axis through edge-on to swap content, then travels on a long diagonal toward the camera and off the left edge, before a fresh card settles at the end.",
+    "techniques": ["card-flip", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "ease-in-out sweeps with blur; flip is quick (est.)",
+    "timing": "entry 0.1–0.5 s; hold 0.6–1.7 s; Y-spin 1.7–2.1 s; diagonal sweep 2.4–3.9 s (two flow peaks); settle 4.2–4.7 s (est.)",
+    "principles": "follow-through in tilt after each move",
+    "relationships": "single object; camera static"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.8, "type": "page-flip", "duration": 0.3, "basis": "estimated", "note": "edge-on spin swaps content; detector logs false cuts during moves"}, {"t": 2.4, "type": "zoom-through", "duration": 1.4, "basis": "estimated", "note": "card sweeps diagonally toward camera"}], "rhythm": "enter, hold, spin, long sweep, settle"},
+  "camera_3d": {"moves": ["static"], "perspective": "3D card with Y rotation and Z travel", "parallax": "none", "lighting_materials": "soft rim glow"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 0.5, "role": "setup", "what": "card arrives"}, {"t": 1.9, "role": "reveal", "what": "spin to second clip"}, {"t": 4.7, "role": "ending", "what": "card settles"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D footage layer with Y-rotation, position and Z keyframes, motion blur",
+    "remotion_approach": "perspective wrapper; rotateY through 90° with content swap; translate3d on a diagonal path with Easing.inOut",
+    "assets_needed": "two clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Diagonal 3D sweep of a card toward camera",
+      "technique_tags": ["zoom-through", "trail-motion-blur"],
+      "t_start": 2.4, "t_end": 3.9,
+      "what": "A tilted card travels on a long diagonal while moving toward the camera, growing past the frame edge with blur before exiting.",
+      "why_it_works": "Combining lateral and Z motion gives more energy than a flat slide and hides the next card's entry.",
+      "sequence": ["card at rest tilted", "moves down-right and toward camera", "fills frame partially with blur", "exits left as next card enters"],
+      "timing_easing": "~1.5 s, ease-in-out (est.)",
+      "requirements": "3D layer, motion blur",
+      "suitable_for": "clip-to-clip transitions in montages",
+      "unsuitable_for": "readable content during the move",
+      "variations": "reverse diagonal; pair with a flip",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "same 3D-card kit as the other sweep templates; long blurry moves",
+  "notable": false
+}

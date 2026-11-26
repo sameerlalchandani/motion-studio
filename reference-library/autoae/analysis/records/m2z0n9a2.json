@@ -1,0 +1,87 @@
+{
+  "code": "m2z0n9a2",
+  "title": "3-Color Text Animation with Camera Zoom",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three lines of type in three colours, each typed on while a camera pushes in, travels to it, and finally pulls back to the full stack",
+    "purpose": "punchy three-line statement or title for a YouTube video",
+    "audience": "YouTubers, gaming and commentary creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "left-aligned stack: small cyan line, huge yellow line, small white line offset right below",
+    "palette_note": "dark charcoal ground with faint grid and white dust specks; cyan, yellow and white type with dark outlines",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "dust specks and faint grid",
+    "hierarchy": "yellow main line > cyan kicker > white subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed display (Bebas/Anton-like) for main line; rounded heavy sans for small lines (est.)",
+    "weights_scale": "main ~20% H; kicker and subline ~4% H; dark stroke outline on all",
+    "placement": "left-centre stack",
+    "line_breaks": "3 lines, one per colour",
+    "kinetic": ["typewriter", "letter-stagger"],
+    "readability": "high; final stack holds ~1 s"
+  },
+  "motion": {
+    "summary": "Each line types on letter by letter. The camera starts tight on the first line, tilts and pushes as the big line types, glides down to the bottom line, then pulls back to show all three together.",
+    "techniques": ["stagger-cascade", "trail-motion-blur"],
+    "easing": "ease-in-out camera moves with motion blur; letters pop on hard (est.)",
+    "timing": "kicker 0.1–1.5 s; main line 1.8–3.3 s (camera move peak ~2.5 s); subline 3.5–4.6 s; pull-back 5.4–6.0 s; hold to 7.04 s (from strip)",
+    "principles": "overlap: camera starts moving before each line finishes",
+    "relationships": "camera follows the line being typed; scale contrast between lines does the hierarchy"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 2.0, "type": "zoom-through", "duration": 0.6, "basis": "estimated", "note": "detected cuts are fast camera moves"},
+      {"t": 5.6, "type": "other:pull-back-reveal", "duration": 0.6, "basis": "estimated"}
+    ],
+    "rhythm": "~1.5 s per line, quick final pull-back"
+  },
+  "camera_3d": {"moves": ["push-in", "tilt", "pull-out"], "perspective": "3D camera on flat type (visible skew during moves)", "parallax": "specks drift at a different rate (est.)", "lighting_materials": "n/a"},
+  "graphics": ["grid-background"],
+  "audio": {"present": true, "notes": "not listened; audio track present; camera moves may be keyed to beats"},
+  "story": {
+    "structure": ["hook", "emphasis", "payoff"],
+    "beats": [
+      {"t": 1.53, "role": "hook", "what": "kicker line typed"},
+      {"t": 3.2, "role": "emphasis", "what": "main line fills frame"},
+      {"t": 5.97, "role": "payoff", "what": "full stack revealed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animators (character opacity), 3D camera with position/orientation keys and motion blur",
+    "remotion_approach": "per-character opacity by frame; container with perspective + translate/rotateX keyframes per line focus; CSS filter blur during fast moves",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera chases the typing line, then pulls back to the stack",
+      "technique_tags": ["other:camera-follow-type", "typewriter"],
+      "t_start": 0.1, "t_end": 6.0,
+      "what": "Each line of a multi-scale title is shown in close-up as it types, with the camera moving between lines, and the last move pulls back to show the whole composition.",
+      "why_it_works": "Close framing makes even small lines big and readable; the final pull-back shows the scale contrast as a designed lockup.",
+      "sequence": ["tight on line 1 as it types", "tilt/push to line 2 (largest)", "glide down to line 3", "pull back to the full stack"],
+      "timing_easing": "~1.5 s per line, camera legs ~0.6 s ease-in-out with blur (est.)",
+      "requirements": "3 lines with strong size contrast",
+      "suitable_for": "video titles, hooks, statements",
+      "unsuitable_for": "long sentences",
+      "variations": "flat 2D camera; colour flips per line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "energetic and readable; outlined loud type and dust specks are stock YouTube styling",
+  "notable": false
+}

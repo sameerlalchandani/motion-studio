@@ -1,0 +1,110 @@
+{
+  "code": "mchc85kr",
+  "title": "SaaS Chat UI Text Reveal Animation Interactive Input Field",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–15.03 s) + motion strip + 1 strip 3.6–4.4 s @15fps (13 frames)",
+  "content": {
+    "subject": "an AI chat product: a word reveal, an app icon, a prompt typed into an input field, a streamed answer, then a footage card and a glassy input over a gradient",
+    "purpose": "AI assistant promo showing prompt in, answer out",
+    "audience": "SaaS and AI-tool buyers",
+    "genre": ["saas-software-demo", "tech-ai-explainer", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase", "hook-opener"],
+    "tone": ["minimal-editorial", "techy-futuristic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; mostly white with one input field; user bubble right, answer paragraph left; later full-bleed violet gradient with a centred glass input",
+    "palette_note": "white and periwinkle/violet; soft blue-violet gradient blobs; black icons, small grey copy",
+    "lighting": "flat; gradient glow later",
+    "depth": "layered-2.5d",
+    "texture": "glass input in the last scene",
+    "hierarchy": "typed prompt > answer > icon/brand"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "opening word ~8% H bold; prompt ~2% H regular; answer ~1.2% H",
+    "placement": "inside UI elements",
+    "line_breaks": "prompt one line; answer a wrapped paragraph",
+    "kinetic": ["typewriter", "text-on-path", "letter-stagger"],
+    "readability": "low-medium for the small answer copy; prompt readable"
+  },
+  "motion": {
+    "summary": "A single word types on over violet, cuts to an app icon that shrinks into the corner of an input field, and a prompt types in with its newest letters arriving on a little rising arc before dropping to the baseline. A user bubble appears, an answer streams in, then the piece cuts to a footage card and a glass input over a drifting gradient.",
+    "techniques": ["other:arc-typing-trail", "ease-out-entrance", "cursor-click-sim"],
+    "easing": "ease-out on the arc letters as they settle (strip); smooth camera follow (est.)",
+    "timing": "word 0.1–0.8 s; cut 0.87 s; icon 0.9–2.9 s; cut 2.9 s; prompt types ~3.0–5.5 s at ~35 chars/s with the frame panning to follow the cursor (measured on strip); answer streams 6.8–9.2 s; cut 10.67 s; glass input 11.7–15 s (cuts measured)",
+    "principles": "follow-through: letters overshoot upward on an arc then settle",
+    "relationships": "camera follows the text caret, so the newest letters stay near frame centre"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 0.87, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 2.9, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 9.4, "type": "blur-transition", "duration": 0.6, "basis": "estimated", "note": "white to violet gradient with a footage card"},
+      {"t": 10.67, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "quick start, long typing and reading middle, quick footage beats, gentle end"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "flat 2D UI",
+    "parallax": "none",
+    "lighting_materials": "glass input over gradient"
+  },
+  "graphics": ["search-bar", "chat-bubbles", "icons", "gradient-blob", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "one-word reveal"},
+      {"t": 3.0, "role": "setup", "what": "prompt typing"},
+      {"t": 7.0, "role": "explanation", "what": "answer streams in"},
+      {"t": 12.9, "role": "payoff", "what": "glass input over gradient"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator with position/rotation offsets on a range selector for the arc trail, camera null following the caret, gradient solid with fractal noise",
+    "remotion_approach": "split prompt into chars; chars within N of the caret get translateY/rotate from an arc function and violet colour, older chars settle to baseline; container translateX follows caret; CSS radial gradients drifting",
+    "assets_needed": "app icon, footage, gradient",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Typing trail: newest letters arc in, then settle",
+      "technique_tags": ["text-on-path", "typewriter", "letter-stagger"],
+      "t_start": 3.0, "t_end": 5.5,
+      "what": "As a prompt types, the last ~8-10 characters ride a small rising arc in a lighter accent colour and then drop onto the baseline and darken, while the field pans to follow the caret.",
+      "why_it_works": "It makes AI typing feel fluid and alive instead of mechanical, and the accent trail shows exactly where the text is being written.",
+      "sequence": ["char appears at caret on the arc, accent colour, small and tilted", "slides back along the arc as more chars arrive", "settles to baseline, turns dark", "container pans to keep the caret in view"],
+      "timing_easing": "~35 chars/s; each char settles over ~0.25 s, ease-out (strip measured, ease est.)",
+      "requirements": "per-character text control",
+      "suitable_for": "AI prompts, search queries, chat inputs",
+      "unsuitable_for": "long paragraphs (use plain streaming)",
+      "variations": "trail as a wave below the baseline; trail with blur",
+      "basis": "measured"
+    },
+    {
+      "family": "UI",
+      "name": "App icon docks into the input field",
+      "technique_tags": ["ease-out-entrance", "element-carry-over"],
+      "t_start": 0.9, "t_end": 2.9,
+      "what": "A big app icon sits centred, then shrinks and moves to the top corner while a minimal input bar fades in with its controls.",
+      "why_it_works": "Connects brand to interface in one move: the logo becomes part of the tool.",
+      "sequence": ["icon large centre", "scales down, moves up", "input bar and icons fade in"],
+      "timing_easing": "~0.8 s, ease-in-out (est.)",
+      "requirements": "app icon, input UI",
+      "suitable_for": "AI tools, app intros",
+      "unsuitable_for": "non-interface products",
+      "variations": "icon becomes the send button",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "arc-typing trail is a fresh detail and the palette is tidy; the answer copy is tiny, pacing drags and the logo-headed stock photo is cheap",
+  "notable": true
+}

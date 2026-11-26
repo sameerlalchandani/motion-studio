@@ -1,0 +1,73 @@
+{
+  "code": "itydz665",
+  "title": "Three Circles Animation with Text Labels",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three labelled colour discs that replace each other at centre, each growing out of the previous one",
+    "purpose": "flick through three words/steps fast, landing on the last",
+    "audience": "creator and explainer viewers",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "process-steps", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single disc centred, ~18–25% H",
+    "palette_note": "near-black ground with vignette; discs in yellow-orange gradient, magenta, then lime-green gradient; white labels with dark shadow",
+    "lighting": "vertical gradient on discs",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "current disc label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded sans caps (est.)",
+    "weights_scale": "~5% H",
+    "placement": "centred in disc",
+    "line_breaks": "single labels",
+    "kinetic": ["scale-pop", "swap-replace"],
+    "readability": "first two labels brief (~0.4 s); last holds ~1.3 s"
+  },
+  "motion": {
+    "summary": "A small disc pops and grows with its label, then a second colour disc snaps in over it, and a third grows outward from the second's centre like an iris until it is the only one left. The final disc overshoots and settles.",
+    "techniques": ["scale-burst", "spring-overshoot", "other:nested-iris-swap"],
+    "easing": "springy pops with overshoot (est.)",
+    "timing": "disc 1 0.1–0.4 s; disc 2 ~0.65 s; disc 3 grows from inside 1.0–1.5 s (flow peak ~1.25 s); settle ~1.6 s; hold 1.73–3.0 s (measured)",
+    "principles": "overshoot on every pop",
+    "relationships": "each new disc is born from the centre of the previous"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.0, "type": "iris-circle", "duration": 0.5, "basis": "estimated", "note": "disc 3 expands from inside disc 2"}], "rhythm": "pop, pop, grow, hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "payoff"], "beats": [{"t": 0.3, "role": "setup", "what": "label 1"}, {"t": 0.7, "role": "setup", "what": "label 2"}, {"t": 1.5, "role": "payoff", "what": "label 3 lands"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse shape layers with scale overshoot keyframes, stacked order swaps",
+    "remotion_approach": "Sequence per disc; each a div with border-radius 50% and spring scale; next disc starts at scale 0 over the previous",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Word discs replace each other by growing out of the centre",
+      "technique_tags": ["scale-burst", "iris-circle", "swap-replace"],
+      "t_start": 0.1, "t_end": 1.6,
+      "what": "A labelled colour disc is replaced by the next, which springs out from the centre of the current one, with a colour change each time; the last one holds.",
+      "why_it_works": "Fast rhythmic flicks with one fixed focal point; colour coding makes each word distinct.",
+      "sequence": ["disc A pops", "disc B pops over A", "disc C grows from B's centre past B's edge", "C overshoots and holds"],
+      "timing_easing": "~0.4 s per swap, spring overshoot (est.)",
+      "requirements": "3 short words, 3 colours",
+      "suitable_for": "'ready, set, go', three-step taglines, options leading to a pick",
+      "unsuitable_for": "long labels",
+      "variations": "rings instead of discs; number counter in the disc",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "snappy and readable; gradients and drop-shadow labels look stock",
+  "notable": false
+}

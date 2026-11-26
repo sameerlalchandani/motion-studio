@@ -1,0 +1,103 @@
+{
+  "code": "nbf2gtkp",
+  "title": "Dynamic Logo Reveal with Character Pop-Up & 5 Logo Transitions",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo mark on a glossy sphere is knocked off by successive spheres of new colours while a sticker-cut person pops in from the corners; the last sphere shatters into fragments over a title",
+    "purpose": "playful logo ident with several colourways and a destructive finale",
+    "audience": "creators and channels needing a vertical intro",
+    "genre": ["logo-brand-ident", "social-creator"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; sphere upper-centre (~45% W); character cut-out peeks from bottom-left then top-right corners; title lower third at end",
+    "palette_note": "black ground with centred grey radial glow; each sphere a saturated glossy colour (green, gold, magenta, violet, lime); white mark; grey bevelled title",
+    "lighting": "strong specular highlights on spheres; radial spotlight ground",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "sphere logo > character > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded sans with bevel/inner shadow (est.)",
+    "weights_scale": "one bold line ~11% W",
+    "placement": "lower third, centred",
+    "line_breaks": "one line, word-by-word build",
+    "kinetic": ["word-by-word", "scale-pop"],
+    "readability": "high; holds ~3.5 s"
+  },
+  "motion": {
+    "summary": "Each new coloured sphere rolls in from a frame edge and shoves the previous one out, a quick chain of colour swaps punctuated by a white-outlined cut-out character who points from different corners. The final sphere cracks and explodes into drifting shards while the title thuds in below.",
+    "techniques": ["spring-overshoot", "particle-burst", "collage-pop", "elastic-bounce"],
+    "easing": "elastic slides with wobble on each push (dense oscillating flow peaks) (est.)",
+    "timing": "first sphere 0.3–1.3 s; character pops ~0.4 s and ~1.9–3.3 s; swaps at ~1.9, ~2.9, ~3.9, ~5.2 s; title 5.9–6.6 s; shatter 6.3–8.0 s, shards drift to 10 s (est. from sheet ticks)",
+    "principles": "overshoot and wobble on every arrival; follow-through in the shard drift",
+    "relationships": "incoming sphere physically displaces the outgoing one; character reacts at corners"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.9, "type": "element-carry-over", "duration": 0.6, "basis": "estimated", "note": "a new sphere pushes the old one off to swap colourway"}],
+    "rhythm": "bouncy rapid swaps, then a slow explosive release"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D with faked sphere shading; shards appear 3D",
+    "parallax": "none",
+    "lighting_materials": "glossy plastic spheres, specular hotspot"
+  },
+  "graphics": ["logo", "illustration-character", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "character points at the viewer"},
+      {"t": 1.3, "role": "reveal", "what": "logo sphere lands centre"},
+      {"t": 6.3, "role": "ending", "what": "sphere shatters over title"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-comped glossy sphere with logo, position keyframes with elastic expressions; cut-out photo with stroke; shatter effect (CC Pixel Polly / Shatter) on the last sphere",
+    "remotion_approach": "sphere as radial-gradient div; spring() with low damping for pushes; character PNG with outline via drop-shadow filter; shatter as pre-sliced polygons in R3F or SVG with random velocities",
+    "assets_needed": "logo SVG, transparent person cut-out",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Colourway chain: each new logo badge shoves the last out",
+      "technique_tags": ["element-carry-over", "elastic-bounce"],
+      "t_start": 1.3, "t_end": 5.9,
+      "what": "A logo badge is replaced by a recoloured copy that slides in and physically pushes the old one off-frame, repeated several times from varying directions.",
+      "why_it_works": "Contact-based swaps feel playful and continuous; each colour reads as a new beat without a cut.",
+      "sequence": ["badge A settles centre", "badge B enters from an edge and collides", "A is pushed out, B wobbles to centre", "repeat with new direction"],
+      "timing_easing": "~1 s per swap, elastic settle (est.)",
+      "requirements": "logo mark, 3–5 colourways",
+      "suitable_for": "brand idents, multi-product lines, channel intros",
+      "unsuitable_for": "serious corporate brands",
+      "variations": "badges carry different product shots; each swap synced to a beat",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Final badge shatters into drifting shards",
+      "technique_tags": ["particle-burst"],
+      "t_start": 6.3, "t_end": 9.9,
+      "what": "The last badge cracks, then breaks into many small angular pieces that expand slowly outward and hang in the air while the title holds.",
+      "why_it_works": "A slow, expanding shard cloud gives an energetic sequence a calm, lingering ending.",
+      "sequence": ["crack lines appear", "pieces separate outward", "slow drift and rotate"],
+      "timing_easing": "burst ~0.6 s then slow linear drift ~3 s (est.)",
+      "requirements": "a solid shape to break",
+      "suitable_for": "dramatic logo exits, 'breaking' reveals",
+      "unsuitable_for": "minimal or calm brands",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic and fun, but bevelled grey title, glossy-ball spheres and cut-out sticker style read dated and busy",
+  "notable": false
+}

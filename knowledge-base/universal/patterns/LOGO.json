@@ -1,0 +1,4172 @@
+[
+ {
+  "id": "U-LOGO-RING-CLOSE-TRIGGERS-MARK",
+  "name": "A drawn ring or outline closes and its completion delivers the mark",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "7kcyutuc",
+    "t": [
+     0.1,
+     1.7
+    ],
+    "craft": 3,
+    "note": "single point grows into a traced outline, glyph pops in at close"
+   },
+   {
+    "code": "02mgovcf",
+    "t": [
+     8.1,
+     9.8
+    ],
+    "craft": 2,
+    "note": "progress ring completes and swaps the icon"
+   },
+   {
+    "code": "wh1toi1c",
+    "t": [
+     1.4,
+     4.4
+    ],
+    "craft": 2,
+    "note": "spinning badge wound into place by a ring sweep"
+   },
+   {
+    "code": "yxg4qj33",
+    "t": [
+     0.4,
+     3.0
+    ],
+    "craft": 2,
+    "note": "dashed placeholder circle that a logo sticker peels into"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "kinetic-typography",
+   "personal-intro-portfolio",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "list-reveal",
+   "team-intro",
+   "feature-showcase"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "energetic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "scale-pop",
+   "swap-replace",
+   "orbit-rotation",
+   "reveal-by-shape-wipe",
+   "other:sticker-peel"
+  ],
+  "communicates": "Something was being completed, and the brand is what completion looks like.",
+  "why_it_works": "A stroke sweeping round a closed path is a progress bar the eye reads without instruction; the viewer waits for the gap to close, so the payoff (mark pops, icon swaps, badge stops upright) lands exactly where attention peaks.",
+  "visual_elements": "A single thick stroke (round ring, rounded-rect frame or dashed cut-line circle), optional travelling glow head, the mark inside or arriving into it.",
+  "layout": "Centred; ring diameter ~30-40% of the short side. Works identically in portrait and landscape; in portrait leave room below for a name line.",
+  "sequence": [
+   "Start from a point or a faint placeholder (dim icon, dashed circle, nothing)",
+   "Stroke extends from 12 o'clock (or from a dot) and travels the closed path, turning corners if rectangular",
+   "Optionally the mark inside rotates in step with the sweep, as if wound up by it",
+   "At closure: inner glyph scale-pops, the placeholder icon swaps to the brand mark, or a sticker-like mark slaps into the drawn slot",
+   "Hold; ring may keep a soft glow"
+  ],
+  "timing": {
+   "duration_s": "1.0-2.5",
+   "pacing": "The draw is the build-up (1-1.5 s); the payoff is a fast 0.15-0.4 s pop so the close reads as a beat."
+  },
+  "easing": "Draw near-linear or C.drift so the speed feels mechanical; payoff with springTo (damping ~0.6) or withBounce(C.land, 0.35). A winding mark uses C.land so it decelerates to upright with the ring.",
+  "motion_character": "Even, mechanical sweep then one elastic snap; the only overshoot is on the payoff.",
+  "typography": "Name or 'success' word can scale-pop on the same frame as the glyph, or follow 0.2 s later.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Rising tone or tick-tick under the draw, a single pop or click at closure.",
+  "suitable_for": "Creator idents, 'find me on' handoffs, completion or achievement moments, app badges.",
+  "unsuitable_for": "Marks without a clear enclosing shape; scenes that already use a progress ring for data.",
+  "complexity": 2,
+  "requirements": "Mark as SVG or PNG; enclosing shape path; optional second (placeholder) icon.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RingCloseReveal",
+   "props": {
+    "shape": "'circle' | 'roundRect' | 'dashed'",
+    "drawFrames": "number",
+    "payload": "ReactNode (mark)",
+    "payoff": "'pop' | 'swap' | 'slap' | 'wind'",
+    "placeholder": "ReactNode? (shown before closure)"
+   },
+   "build": [
+    "Measure path length once with getTotalLength(); drive strokeDashoffset from progress(frame, start, drawFrames, C.drift)",
+    "Put a small radial-gradient dot at getPointAtLength(len*p) for the glowing head",
+    "payoff 'pop': scale = springTo(frame, closeFrame, 0, 1, {damping: 0.6}); 'swap': crossfade placeholder to mark over 3 frames at closeFrame",
+    "'wind': rotate the mark by (1-p)*-360 eased with C.land so it stops upright as the ring closes",
+    "'slap': mark scale 1.25 to 1 with withBounce plus a 6-frame skew 'curl' for a sticker feel"
+   ]
+  },
+  "variations": [
+   "Rounded-rect frame for app-icon shapes",
+   "Segmented ring, one segment per platform before the swap",
+   "Dashed placeholder held empty ~1 s to build anticipation before the mark arrives"
+  ],
+  "combines_with": [
+   "U-LOGO-OUTLINE-THEN-FILL",
+   "U-LOGO-LIQUID-LEVEL-IN-MARK",
+   "U-LOGO-HERO-POP-RETREAT-TO-LOCKUP"
+  ],
+  "aliases": [
+   "7kcyutuc#1",
+   "02mgovcf#1",
+   "wh1toi1c#0",
+   "yxg4qj33#0"
+  ],
+  "basis": "estimated",
+  "notes": "Distinct from OUTLINE-THEN-FILL: here the stroke is a frame around the mark, not the mark's own contour.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-OUTLINE-THEN-FILL",
+  "name": "The mark exists first as light or line on its contour, then the fill sweeps in",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "7l2wmgy7",
+    "t": [
+     0.4,
+     4.4
+    ],
+    "craft": 3,
+    "note": "light orbs trace the hidden outline before the fill"
+   },
+   {
+    "code": "tqptpmbf",
+    "t": [
+     0.0,
+     1.6
+    ],
+    "craft": 3,
+    "note": "echo-outline stack collapses into a solid mark"
+   },
+   {
+    "code": "lf3qpi42",
+    "t": [
+     0.0,
+     3.5
+    ],
+    "craft": 2,
+    "note": "blur-to-outline focus pull, then two-stage fill (white, then colour)"
+   },
+   {
+    "code": "dom19hcl",
+    "t": [
+     1.1,
+     3.7
+    ],
+    "craft": 2,
+    "note": "edge-on swing-up, outline first, fill second"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "outro-cta"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "premium-luxury",
+   "dramatic-cinematic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "light-sweep",
+   "trail-motion-blur",
+   "blur-transition",
+   "orbit-rotation",
+   "shape-morph"
+  ],
+  "communicates": "The brand is being drawn into existence: precise, engineered, worth the wait.",
+  "why_it_works": "Showing the silhouette before the mass gives the viewer the shape to recognise first; the fill then reads as confirmation. Light on the edges also implies quality and material.",
+  "visual_elements": "Thin luminous outline (or travelling light orbs leaving fading streaks, or several offset echo outlines), then a solid or gradient fill, optionally white first and brand colour second.",
+  "layout": "Centred on dark ground. In portrait keep the mark at ~45% of width; the long build needs negative space.",
+  "sequence": [
+   "Dark frame, mark invisible or a soft blur of light",
+   "Contour appears: orbs travel the edges leaving short streaks, or a blur collapses to a crisp outline, or 6-8 offset outline copies draw and converge",
+   "Optional: lockup swings up from edge-on while still an outline",
+   "Fill sweeps across diagonally or left to right (optionally white first with a shine, then a second sweep recolours to brand)",
+   "Mark settles to final size; glow fades"
+  ],
+  "timing": {
+   "duration_s": "1.6-4.5",
+   "pacing": "Long tracing phase (1.5-3 s) for idents; the fill is the quick release (0.5-1 s)."
+  },
+  "easing": "Tracing on C.drift or linear; focus pull on LIB['out.expo']; fill wipe on C.reveal so most of the coverage happens early. Swing-up from edge-on on C.land.",
+  "motion_character": "Patient and luminous; no bounce. Echo copies converge with slight drag() lag per copy.",
+  "typography": "Name can type or fade after the fill, never during the trace.",
+  "camera_3d": "Optional edge-on to frontal swing (rotateX ~85 to 0) for 2.5D variants.",
+  "audio": "Recommended, not observed (clips were not listened to): Low riser or shimmer during tracing, a soft whoosh synced to the fill sweep.",
+  "suitable_for": "Premium or tech brand idents, intros, outros where 3-6 s can be spent on the mark alone.",
+  "unsuitable_for": "Fast social hooks; marks with very complex interiors (outline becomes noise).",
+  "complexity": 3,
+  "requirements": "Vector mark with clean outline paths (stroke version) and fill version.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "OutlineFillReveal",
+   "props": {
+    "paths": "string[] (outline d)",
+    "trace": "'orbs' | 'blur' | 'echo' | 'stroke'",
+    "fillStages": "Array<{color, frames}>",
+    "swingUp": "boolean"
+   },
+   "build": [
+    "Outline: strokeDasharray = len, strokeDashoffset from progress(...); for 'orbs' render 2-3 dots at different path offsets and draw only a short trailing dash segment behind each",
+    "'blur': filter blur from 24px to 0 on LIB['out.expo'] while stroke opacity rises",
+    "'echo': N copies of the outline at y offsets (i-N/2)*6px converging with drag(frame, start, dur, lag)",
+    "Fill: clipPath rect sweeping diagonally (rotate 25deg) with C.reveal; second stage uses a second clip with brand gradient",
+    "Fade outline opacity out over the last 6 frames of the fill"
+   ]
+  },
+  "variations": [
+   "Two-stage fill: white with a shine, then brand colour",
+   "Edge-on swing-up while still outline",
+   "Echo-outline stack that collapses into one"
+  ],
+  "combines_with": [
+   "U-LOGO-RING-CLOSE-TRIGGERS-MARK",
+   "U-LOGO-LIGHT-REVEALS-STILL-MARK",
+   "U-LOGO-TUMBLE-RESOLVES-FRONTAL"
+  ],
+  "aliases": [
+   "7l2wmgy7#0",
+   "lf3qpi42#0",
+   "dom19hcl#0",
+   "tqptpmbf#0"
+  ],
+  "basis": "measured",
+  "notes": "One source's fill timing was measured from a frame strip; tracing durations are estimates.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-LIQUID-LEVEL-IN-MARK",
+  "name": "Liquid level rises, sloshes and drains inside the mark or its ring",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "zzscn38a",
+    "t": [
+     0.1,
+     7.9
+    ],
+    "craft": 3,
+    "note": "ring progress with liquid fill that hides then returns the mark"
+   },
+   {
+    "code": "u9kn7q1t",
+    "t": [
+     0.3,
+     7.4
+    ],
+    "craft": 3,
+    "note": "loader ring fills with sloshing liquid, then drains for a loop"
+   },
+   {
+    "code": "821ufteu",
+    "t": [
+     0.7,
+     3.4
+    ],
+    "craft": 3,
+    "note": "liquid-light fill that drains to the flat mark"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "calm",
+   "premium-luxury"
+  ],
+  "tags": [
+   "liquid-blob",
+   "path-draw-stroke",
+   "glow-pulse"
+  ],
+  "communicates": "Loading, filling up, energy: the brand charges and settles.",
+  "why_it_works": "A wavy liquid surface is instantly physical; its tilt and slosh give life to a static mark, and draining back reveals the clean logo as the end state or makes a seamless loop.",
+  "visual_elements": "Circular badge or mark silhouette as a container; liquid with a tilted sine-wave surface in brand colour; optional outline arc rising in sync; bloom on the bright bands.",
+  "layout": "Centred badge; label lines below. Portrait and landscape both fine.",
+  "sequence": [
+   "Empty container with the mark visible (or a dark frame for the silhouette variant)",
+   "Outline arc sweeps from 12 o'clock while liquid rises with a tilted, moving wave surface",
+   "Full: hold with sloshing surface, glow peaks (the mark may be fully covered)",
+   "Reverse: arc unwinds, liquid drains, mark reappears; loop or end on the flat mark"
+  ],
+  "timing": {
+   "duration_s": "2.7-8",
+   "pacing": "Fill ~3 s, hold ~1-1.5 s, drain ~1.5-3 s; good as a looping idle."
+  },
+  "easing": "Level on LIB['inOut.sine'] (slow in/out like real fluid); wave phase linear in time; tilt amplitude damped with withBounce at the hold.",
+  "motion_character": "Heavy, viscous, never snappy; surface keeps moving even when the level holds.",
+  "typography": "Labels stay static under the badge; avoid animating them during the fill.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Liquid bubbling or pour bed under the fill, soft swell at full.",
+  "suitable_for": "Loader-style idents, wellness or drink brands, 'charging' metaphors, loops for live streams.",
+  "unsuitable_for": "Short hooks under 2 s; marks that must stay readable the whole time (the liquid covers it).",
+  "complexity": 3,
+  "requirements": "Mark as a mask shape; brand colour; optional ring path.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LiquidFillMark",
+   "props": {
+    "mask": "ReactNode (container shape)",
+    "fillFrames": "number",
+    "holdFrames": "number",
+    "drainFrames": "number",
+    "waveAmp": "px",
+    "loop": "boolean"
+   },
+   "build": [
+    "level = rise then fall built from progress(...) segments with LIB['inOut.sine']",
+    "Surface path: sample x across width, y = levelY + amp*sin(x*k + frame*w) + tilt*(x-cx); close the path to the bottom",
+    "Clip the liquid path with the mark shape (SVG clipPath)",
+    "Ring arc = strokeDashoffset tied to the same level value so both stay in sync",
+    "Silhouette variant: start with bright banded fill + bloom, let bands sink and fade to the flat brand colour"
+   ]
+  },
+  "variations": [
+   "Liquid-light bands that drain to a flat mark (no ring)",
+   "Ring-only gauge without covering the mark"
+  ],
+  "combines_with": [
+   "U-LOGO-RING-CLOSE-TRIGGERS-MARK",
+   "U-LOGO-OUTLINE-THEN-FILL"
+  ],
+  "aliases": [
+   "zzscn38a#0",
+   "u9kn7q1t#0",
+   "821ufteu#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-PIXEL-MOSAIC-RESOLVE",
+  "name": "Mark resolves from coarse pixel blocks to crisp vector in steps",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "9dpjosjk",
+    "t": [
+     1.2,
+     2.8
+    ],
+    "craft": 2,
+    "note": "pixel-resolution build: logo resolves from coarse blocks to crisp"
+   },
+   {
+    "code": "0sxrwpjd",
+    "t": [
+     1.9,
+     3.2
+    ],
+    "craft": 2,
+    "note": "logo resolves from coarse mosaic to sharp in steps"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "dramatic-cinematic",
+   "retro-nostalgic",
+   "playful"
+  ],
+  "tags": [
+   "other:pixel-flicker-build",
+   "glow-pulse",
+   "other:mosaic-resolve"
+  ],
+  "communicates": "Loading from low resolution to full fidelity: digital, gaming, retro-tech.",
+  "why_it_works": "Stepped resolution is a familiar digital loading cue; holding each step gives a rhythm and the final snap to crisp feels like focus arriving.",
+  "visual_elements": "Mark rendered as big square blocks (optionally with RGB colour fringing and a hot glow), refining through 3-4 block sizes to the clean vector.",
+  "layout": "Centred; works at any aspect.",
+  "sequence": [
+   "Empty frame, optional small hot spark",
+   "Mark appears as coarse blocks (~8% of mark width)",
+   "Blocks halve in size every few frames, colour fringe and glow reduce",
+   "Clean vector mark; glow settles"
+  ],
+  "timing": {
+   "duration_s": "1.2-1.5",
+   "pacing": "3-4 discrete steps of ~6-8 frames each; no tweening between steps."
+  },
+  "easing": "Stepped (no easing between levels); scale and glow under the blocks on C.land.",
+  "motion_character": "Digital, quantised, crisp; the only smooth motion is overall scale.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Bit-crush or glitch ticks on each resolution step, clean chime on the final crisp frame.",
+  "suitable_for": "Gaming, tech, retro, AI or 'rendering' brands; logo bumpers.",
+  "unsuitable_for": "Luxury or organic brands; small marks where blocks are unreadable.",
+  "complexity": 2,
+  "requirements": "Raster or vector mark rendered at small sizes.",
+  "tools": [
+   "remotion",
+   "canvas"
+  ],
+  "recipe": {
+   "component": "MosaicResolveMark",
+   "props": {
+    "steps": "number[] (block sizes px)",
+    "stepFrames": "number",
+    "fringe": "boolean"
+   },
+   "build": [
+    "Render the mark to an offscreen canvas at width/blockSize, draw it back scaled up with imageSmoothingEnabled=false",
+    "Pick blockSize by Math.floor(progress*steps.length) so it changes in hard steps",
+    "Fringe: draw red and blue copies offset by blockSize/4 with 'screen' blending, opacity falling per step",
+    "Final step swaps to the real SVG"
+   ]
+  },
+  "variations": [
+   "Spark that grows while pixelated",
+   "Reverse (crisp to blocks) as an exit"
+  ],
+  "combines_with": [
+   "U-LOGO-HERO-POP-RETREAT-TO-LOCKUP"
+  ],
+  "aliases": [
+   "9dpjosjk#0",
+   "0sxrwpjd#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-OPEN-INSIDE-MARK-PULL-BACK",
+  "name": "Open inside the mark, then pull back fast to the logo",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "8sam579m",
+    "t": [
+     0.0,
+     1.5
+    ],
+    "craft": 3,
+    "note": "frame-filling soft mark contracts into a crisp logo"
+   },
+   {
+    "code": "tsnj2aip",
+    "t": [
+     0.3,
+     2.1
+    ],
+    "craft": 2,
+    "note": "open inside the mark, pull back to the lock-up"
+   },
+   {
+    "code": "yt6mre9t",
+    "t": [
+     0.37,
+     1.3
+    ],
+    "craft": 2,
+    "note": "logo coin flies through the lens into its slot, icons burst from behind"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator",
+   "tech-ai-explainer",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "app-demo",
+   "outro-cta"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "premium-luxury",
+   "bold-loud",
+   "corporate-clean"
+  ],
+  "tags": [
+   "scale-burst",
+   "zoom-through",
+   "pull-out",
+   "zoom-snap",
+   "collage-pop"
+  ],
+  "communicates": "You were already inside the brand; now see it whole.",
+  "why_it_works": "The first frame is abstract colour and shape, which creates a question; the pull-back answers it in under a second. Strong ease-out makes it feel like the mark lands rather than shrinks.",
+  "visual_elements": "Full-frame brand colour or a blurred, giant fragment of the mark; the mark at final small size; optional secondary icons that slide out from behind it after landing.",
+  "layout": "Mark ends centred (or slot left of where the name will go). Portrait: end slightly above centre to leave room for the name.",
+  "sequence": [
+   "Frame is filled by the mark (soft, blurred, colour field with a giant glyph edge)",
+   "Fast scale-down, blur clears as edges appear",
+   "Mark lands small with a slight overshoot or a strong ease-out",
+   "Optional: secondary icons pop out from behind it, or the mark slides aside for the name"
+  ],
+  "timing": {
+   "duration_s": "0.3-1.0",
+   "pacing": "Opening beat of a piece; the pull-back itself 0.3-0.9 s, then a short hold."
+  },
+  "easing": "Scale on LIB['out.expo'] or C.land (exponential ease-out); blur tied to scale; optional springTo overshoot (damping 0.7) at landing.",
+  "motion_character": "Explosive start, long settle; no anticipation.",
+  "typography": "Name follows after landing (TextFx TypeOn or MaskRise).",
+  "camera_3d": "Implied camera dolly out; 2D scale is enough.",
+  "audio": "Recommended, not observed (clips were not listened to): Reverse-whoosh or air pull into a soft impact at landing.",
+  "suitable_for": "Intros, app and AI product idents, hook openers that need an abstract first frame.",
+  "unsuitable_for": "Marks whose fragments look like nothing recognisable even in context; very long build-ups.",
+  "complexity": 2,
+  "requirements": "Vector mark (must scale to 20x cleanly).",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PullBackFromMark",
+   "props": {
+    "fromScale": "number (~15-25)",
+    "frames": "number",
+    "blurMax": "px",
+    "satellites": "ReactNode[]?"
+   },
+   "build": [
+    "scale = tween(frame, s, frames, fromScale, 1, LIB['out.expo']); blur = (scale-1)/(fromScale-1)*blurMax",
+    "transformOrigin at a point inside the mark chosen so the opening frame is a pleasing colour field",
+    "Satellites: start hidden behind the mark, translate outward with arc() and a small tilt, staggered with react(i)"
+   ]
+  },
+  "variations": [
+   "The same giant mark grows again later as a wipe into the next scene",
+   "Secondary icons burst out from behind on landing"
+  ],
+  "combines_with": [
+   "U-LOGO-DIVE-THROUGH-MARK",
+   "U-LOGO-LOCKUP-MAKE-ROOM",
+   "U-LOGO-RING-SHOCKWAVE"
+  ],
+  "aliases": [
+   "8sam579m#0",
+   "tsnj2aip#0",
+   "yt6mre9t#0"
+  ],
+  "basis": "estimated",
+  "notes": "Inverse of DIVE-THROUGH-MARK; the pair can bookend a piece.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-DIVE-THROUGH-MARK",
+  "name": "Camera dives into a mark until its colour becomes the next scene",
+  "family": "LOGO",
+  "tier": "signature",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "azim48qo",
+    "t": [
+     0.8,
+     1.5
+    ],
+    "craft": 4,
+    "note": "dive through a letter-orb into its colour world"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "saas-software-demo",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "intro",
+   "logo-reveal",
+   "app-demo"
+  ],
+  "tones": [
+   "warm-friendly",
+   "minimal-editorial",
+   "premium-luxury"
+  ],
+  "tags": [
+   "zoom-through",
+   "mask-reveal"
+  ],
+  "communicates": "Step into the brand's world.",
+  "why_it_works": "Exponential scale into one element turns it into a portal; the colour field it leaves behind becomes the next background, so the cut is invisible.",
+  "visual_elements": "A word or lockup with one element (letter or orb) carrying a gradient; the gradient that becomes full-frame and starts to flow.",
+  "layout": "Target element ideally near centre; in portrait keep the word on one line so the dive target is clear.",
+  "sequence": [
+   "Word holds with one letter replaced by a coloured orb or mark",
+   "Scale accelerates toward that element; neighbours blur past the edges",
+   "Gradient fills the frame",
+   "Gradient begins to flow; next scene's content builds on it"
+  ],
+  "timing": {
+   "duration_s": "0.6-0.8",
+   "pacing": "A transition beat between intro and content."
+  },
+  "easing": "LIB['in.expo'] for the dive (accelerating), then a gentle C.drift on the gradient flow.",
+  "motion_character": "Accelerating, committed; no settle until the new scene.",
+  "typography": "Remaining letters motion-blur outward (directional blur).",
+  "camera_3d": "Scale-based zoom-through toward a chosen transform origin.",
+  "audio": "Recommended, not observed (clips were not listened to): Accelerating whoosh into a soft bloom.",
+  "suitable_for": "Intro to app demo, hook to body handoff, brand colour world openings.",
+  "unsuitable_for": "Mid-sequence where continuity of layout matters.",
+  "complexity": 2,
+  "requirements": "Mark or orb with a gradient that works full-frame.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "DiveThroughMark",
+   "props": {
+    "target": "{x,y} (dive point)",
+    "frames": "number",
+    "toScale": "number (~40)"
+   },
+   "build": [
+    "scale = tween(frame, s, frames, 1, toScale, LIB['in.expo']) with transformOrigin at target",
+    "Add horizontal blur proportional to d(scale)/dframe for neighbours",
+    "Underneath, mount the next scene's gradient background; crossfade when scale > toScale*0.6"
+   ]
+  },
+  "variations": [
+   "Dive into the last letter of a headline instead of a mark"
+  ],
+  "combines_with": [
+   "U-LOGO-OPEN-INSIDE-MARK-PULL-BACK",
+   "U-LOGO-MARK-REPLACES-LETTER"
+  ],
+  "aliases": [
+   "azim48qo#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-LOGO-HERO-POP-RETREAT-TO-LOCKUP",
+  "name": "Mark gets a big solo pop, then retreats to its lockup slot",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "tawg3h7z",
+    "t": [
+     0.1,
+     2.0
+    ],
+    "craft": 2,
+    "note": "big pop, then retreat into a lockup"
+   },
+   {
+    "code": "13p64xjs",
+    "t": [
+     0.3,
+     1.9
+    ],
+    "craft": 1,
+    "note": "hero icon shrinks into its label badge"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "title-card",
+   "outro-cta"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean",
+   "bold-loud",
+   "energetic"
+  ],
+  "tags": [
+   "spring-overshoot",
+   "scale-burst",
+   "element-carry-over",
+   "elastic-bounce"
+  ],
+  "communicates": "This is the brand (big moment), and here is its proper name and context (calm lockup).",
+  "why_it_works": "A solo hero beat gives recognition; shrinking into a slot next to the name hands attention to the text without a cut, and the travel connects the two.",
+  "visual_elements": "App-icon style mark, then name and tagline (or channel name and avatar) building around its final small position.",
+  "layout": "Hero at ~40% of short side, centred; final slot above (portrait) or left of (landscape) the name.",
+  "sequence": [
+   "Mark spins or pops up from a point with overshoot",
+   "Brief hold at hero size (~0.5 s)",
+   "Mark shrinks to ~20-35% and travels to its slot, with a little blur",
+   "Name drops or types in beside/below; tagline types"
+  ],
+  "timing": {
+   "duration_s": "1.5-2.0",
+   "pacing": "Hero pop ~0.4 s, hold ~0.5 s, retreat ~0.5 s, then text."
+  },
+  "easing": "Pop: springTo damping ~0.55 (visible overshoot); retreat: C.heavy so it pushes off slowly and lands decisively; text with TextFx MaskRise.",
+  "motion_character": "Elastic first beat, then a disciplined, weighted move.",
+  "typography": "Name and tagline enter only after the mark reaches its slot.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Pop sound on the hero beat, whoosh on the retreat, soft click when text locks.",
+  "suitable_for": "Channel outros, app intros, title cards with a strong icon.",
+  "unsuitable_for": "Wordmark-only brands.",
+  "complexity": 2,
+  "requirements": "Icon mark, name, optional tagline.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "HeroRetreatLockup",
+   "props": {
+    "mark": "ReactNode",
+    "heroScale": "number",
+    "slot": "{x,y,scale}",
+    "name": "string",
+    "tagline": "string?"
+   },
+   "build": [
+    "scale/pos: springTo for the pop, then tween(..., C.heavy) from hero to slot",
+    "Motion blur via a 2-frame ghost copy at 30% opacity during the retreat",
+    "Name via TextFx MaskRise starting on the retreat's last 4 frames; tagline via TypeOn"
+   ]
+  },
+  "variations": [
+   "Icon shrinks into a small badge slot beside a channel name while an avatar builds around it"
+  ],
+  "combines_with": [
+   "U-LOGO-LOCKUP-MAKE-ROOM",
+   "U-LOGO-RING-CLOSE-TRIGGERS-MARK",
+   "U-LOGO-OPEN-INSIDE-MARK-PULL-BACK"
+  ],
+  "aliases": [
+   "tawg3h7z#0",
+   "13p64xjs#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-LOCKUP-MAKE-ROOM",
+  "name": "Mark and wordmark make room for each other, the move revealing the name",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "h71wbdtw",
+    "t": [
+     4.2,
+     7.2
+    ],
+    "craft": 3,
+    "note": "icon rises and shoves the intro word off, then forms a lockup"
+   },
+   {
+    "code": "a7v2d6e8",
+    "t": [
+     1.6,
+     2.4
+    ],
+    "craft": 2,
+    "note": "icon slides aside to unveil the wordmark from behind it"
+   },
+   {
+    "code": "ssl73wcq",
+    "t": [
+     0.3,
+     2.7
+    ],
+    "craft": 2,
+    "note": "line opens into the mark, then mark makes room for the name"
+   },
+   {
+    "code": "1qnxm1xc",
+    "t": [
+     5.8,
+     7.4
+    ],
+    "craft": 2,
+    "note": "wordmark slides in, mark drops on top"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "testimonial-quote",
+   "outro-cta",
+   "announcement"
+  ],
+  "tones": [
+   "warm-friendly",
+   "minimal-editorial",
+   "corporate-clean",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "mask-reveal",
+   "shape-morph",
+   "spring-overshoot",
+   "slide-in"
+  ],
+  "communicates": "Symbol first, then its name: the full identity assembles as one gesture.",
+  "why_it_works": "Tying the wordmark's mask to the mark's moving edge makes the name appear to come out from behind the symbol, so the lockup feels like one object, not two layers.",
+  "visual_elements": "Mark (sometimes opening from a thin bar via scaleY, or springing up and knocking an intro word away) and a wordmark clipped by a mask linked to the mark.",
+  "layout": "Lockup centred at the end: the mark moves ~half the lockup width. Portrait: stacked variant (mark drops on top, wordmark nudges down).",
+  "sequence": [
+   "Mark appears alone centred (pop, rise, or a thin sliver opening to full height)",
+   "Short hold",
+   "Mark eases sideways; the wordmark is revealed from the mark's trailing edge",
+   "Stacked variant: wordmark reveals first, mark drops in above and nudges it down",
+   "Optional flourish (small tail curl, sparkle) on the settle"
+  ],
+  "timing": {
+   "duration_s": "0.8-3.0",
+   "pacing": "Each step 0.5-0.8 s; the slide is the money move."
+  },
+  "easing": "Slide on C.heavy or LIB['inOut.cubic']; mask edge follows the mark's x exactly; drop-in with springTo damping 0.75.",
+  "motion_character": "Clean, weighted, one object pushing another.",
+  "typography": "Wordmark is clipped, never faded; letters do not animate individually.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Soft whoosh on the slide; light thud if the mark drops onto the wordmark.",
+  "suitable_for": "Every logo ident, outro end cards, app intros.",
+  "unsuitable_for": "Marks without a separate symbol.",
+  "complexity": 1,
+  "requirements": "Symbol and wordmark as separate layers.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "LockupMakeRoom",
+   "props": {
+    "mark": "ReactNode",
+    "wordmark": "ReactNode",
+    "layout": "'horizontal' | 'stacked'",
+    "intro": "'pop' | 'bar' | 'rise'"
+   },
+   "build": [
+    "markX = tween(frame, s, 20, 0, -lockupW/2 + markW/2, C.heavy)",
+    "Wordmark inside a div with overflow hidden whose left edge = markX + markW/2; the wordmark itself translates with the mark so it is uncovered, not slid",
+    "'bar' intro: scaleY from 0.04 to 1 on C.land",
+    "'rise' intro: springTo from below; an intro word exits upward with C.leave on contact"
+   ]
+  },
+  "variations": [
+   "Mark springs up and shoves an intro word ('Meet') off frame first",
+   "Mark opens from a flat sliver",
+   "Stacked lockup: mark drops on top"
+  ],
+  "combines_with": [
+   "U-LOGO-HERO-POP-RETREAT-TO-LOCKUP",
+   "U-LOGO-MARK-AS-WIPER",
+   "U-LOGO-OPEN-INSIDE-MARK-PULL-BACK"
+  ],
+  "aliases": [
+   "a7v2d6e8#0",
+   "ssl73wcq#0",
+   "h71wbdtw#1",
+   "1qnxm1xc#1"
+  ],
+  "basis": "estimated",
+  "notes": "Most-reused structural move in the family; also appears as the closing step of other reveals.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-MARK-AS-WIPER",
+  "name": "The mark travels as a wiper whose edge swaps one line of text for the next",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "o26dea9q",
+    "t": [
+     1.0,
+     6.8
+    ],
+    "craft": 3,
+    "note": "logo mark as a wiper that uncovers each line"
+   },
+   {
+    "code": "b584hhnz",
+    "t": [
+     4.0,
+     5.3
+    ],
+    "craft": 2,
+    "note": "mark slides in and its edge wipes old text into new"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "kinetic-typography",
+   "saas-software-demo",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "hook-opener",
+   "intro",
+   "outro-cta"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "minimal-editorial",
+   "bold-loud"
+  ],
+  "tags": [
+   "mask-reveal",
+   "other:logo-wiper",
+   "slide-in"
+  ],
+  "communicates": "The brand is the agent of change; everything it passes over becomes its message.",
+  "why_it_works": "The mark's edge doubles as a mask boundary, so the logo is on screen the whole time while copy changes. The viewer tracks one object, and every swap is brand-attributed.",
+  "visual_elements": "Large mark (or icon) on a centre band; lines of copy clipped on either side of its moving edge.",
+  "layout": "Centre band; mark height ~1.5x cap height of the copy. In portrait use short lines (2-4 words).",
+  "sequence": [
+   "Mark lands centre",
+   "Mark slides right: line 1 revealed in its wake",
+   "Mark slides back: its leading edge hides line 1 while its trailing edge reveals line 2",
+   "Repeat per line",
+   "Final pass: mark scales up and exits (or settles beside the name), revealing the closing line"
+  ],
+  "timing": {
+   "duration_s": "0.6-0.8 per pass",
+   "pacing": "One pass per line; total 3-6 s for a short claim sequence."
+  },
+  "easing": "Each pass on C.whip (hang, snap, hang) so the text is readable while the mark rests; final exit on C.leave.",
+  "motion_character": "Shuttle-like, rhythmic; slight tilt into the direction of travel.",
+  "typography": "Lines are static and clipped; never fade them.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Swipe sound per pass on the beat; bigger whoosh on the exit.",
+  "suitable_for": "Hook openers, claim sequences, brand manifesto lines.",
+  "unsuitable_for": "Long sentences; marks with ragged or transparent edges (the clip line looks wrong).",
+  "complexity": 2,
+  "requirements": "Mark with a mostly straight leading and trailing edge; 2-5 short lines.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MarkWiper",
+   "props": {
+    "mark": "ReactNode",
+    "lines": "string[]",
+    "passFrames": "number"
+   },
+   "build": [
+    "Keep markX(frame) as a piecewise tween over passes with C.whip",
+    "Line i visible where x is behind the trailing edge for that pass: clipPath inset from markX",
+    "Tilt mark rotate = 6deg * sign(velocity) with drag() lag",
+    "Final line revealed by a last full-width pass"
+   ]
+  },
+  "variations": [
+   "Mark enters from the frame edge once, wiping an old word into the brand name"
+  ],
+  "combines_with": [
+   "U-LOGO-LOCKUP-MAKE-ROOM",
+   "U-LOGO-LEADER-REVEALS-IN-WAKE"
+  ],
+  "aliases": [
+   "o26dea9q#0",
+   "b584hhnz#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-EDGE-ON-FLIP-BEAT",
+  "name": "Edge-on flip as a beat: the mark turns to a sliver and back",
+  "family": "LOGO",
+  "tier": "signature",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "phf7yt5z",
+    "t": [
+     3.3,
+     7.27
+    ],
+    "craft": 4,
+    "note": "coin tumble as a step metronome"
+   },
+   {
+    "code": "qmunr0u8",
+    "t": [
+     6.8,
+     7.4
+    ],
+    "craft": 3,
+    "note": "edge-on flip as a closing accent"
+   },
+   {
+    "code": "38cm6qud",
+    "t": [
+     0.5,
+     3.67
+    ],
+    "craft": 2,
+    "note": "logo coin flips edge-on as idle and exit"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "3d-motion-product-viz",
+   "tech-ai-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "process-steps",
+   "intro",
+   "list-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "premium-luxury",
+   "playful"
+  ],
+  "tags": [
+   "card-flip",
+   "orbit-rotation"
+  ],
+  "communicates": "A heartbeat or step change carried by the brand itself.",
+  "why_it_works": "Passing through edge-on hides the mark for one or two frames, which is a natural place to swap content; repeated, it becomes a metronome the viewer syncs to.",
+  "visual_elements": "Round coin or flat mark with visible thickness (rim) or just a thin sliver at 90 degrees; step labels that change on each flip.",
+  "layout": "Coin centred or slightly right with labels left; portrait works well (one label per flip).",
+  "sequence": [
+   "Mark face-on",
+   "Rotates on Y (or tumbles on X) to edge-on",
+   "Content behind/beside swaps while the face is hidden",
+   "Returns face-on as the new label arrives",
+   "Repeat per step; a final flip to edge-on can be the exit"
+  ],
+  "timing": {
+   "duration_s": "0.35-0.6 per flip",
+   "pacing": "Cycle ~1 s per step when used as a metronome; single flip as a closing accent."
+  },
+  "easing": "LIB['inOut.cubic'] per half-turn; label arrives with C.land as the face settles.",
+  "motion_character": "Crisp and regular; optional rim light catching at edge-on.",
+  "typography": "Step labels swap at the edge-on frame; orbit or slide beside the coin.",
+  "camera_3d": "True Y/X rotation with perspective ~800-1200px; a rim (thickness) sells the coin.",
+  "audio": "Recommended, not observed (clips were not listened to): Tick or coin-flip sound per flip, aligned to the music beat.",
+  "suitable_for": "Process steps, idle loops, closing accents, feature lists keyed to the logo.",
+  "unsuitable_for": "Text-heavy marks (mirror image is visible mid-turn).",
+  "complexity": 2,
+  "requirements": "Mark, optional rim geometry; labels.",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "FlipBeatCoin",
+   "props": {
+    "mark": "ReactNode",
+    "beats": "number[] (frames)",
+    "axis": "'x' | 'y'",
+    "labels": "string[]?"
+   },
+   "build": [
+    "rotate = 180 * floor-per-beat + 180 * progress(frame, beat, 11, LIB['inOut.cubic'])",
+    "Show back face as the same mark (backface mirrored) or render a rim: stack 6 copies at translateZ -1..-6 in a darker tone",
+    "Swap label index when |cos(rotation)| < 0.1",
+    "In R3F: a CylinderGeometry coin in Studio with a rim light"
+   ]
+  },
+  "variations": [
+   "Idle loop of slow flips",
+   "Single closing flip after everything is in place",
+   "Final flip as the exit"
+  ],
+  "combines_with": [
+   "U-LOGO-TUMBLE-RESOLVES-FRONTAL",
+   "U-LOGO-ROW-ACCENT-PASS"
+  ],
+  "aliases": [
+   "phf7yt5z#0",
+   "38cm6qud#1",
+   "qmunr0u8#1"
+  ],
+  "basis": "measured",
+  "notes": "Top source timing measured from a frame strip.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-LOGO-TUMBLE-RESOLVES-FRONTAL",
+  "name": "Mark tumbles or flies through 3D space and decelerates to dead frontal",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "t7779jgo",
+    "t": [
+     0.3,
+     1.9
+    ],
+    "craft": 2,
+    "note": "tumbling flat-card logo entry with settle wobble"
+   },
+   {
+    "code": "f57sxz2x",
+    "t": [
+     0.9,
+     2.1
+    ],
+    "craft": 2,
+    "note": "mark rises from a floor plane and stands up to face camera"
+   },
+   {
+    "code": "ktxc6wd6",
+    "t": [
+     0.1,
+     2.8
+    ],
+    "craft": 2,
+    "note": "multi-axis tumble that resolves frontal, then 3D-to-flat dissolve"
+   },
+   {
+    "code": "cn81hopn",
+    "t": [
+     0.3,
+     2.8
+    ],
+    "craft": 2,
+    "note": "flyby orbit then camera-rush snap to lockup"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean",
+   "dramatic-cinematic",
+   "bold-loud"
+  ],
+  "tags": [
+   "card-flip",
+   "orbit-rotation",
+   "spring-overshoot",
+   "ease-out-entrance",
+   "dissolve-crossfade",
+   "scale-burst"
+  ],
+  "communicates": "A physical object arrives and presents itself.",
+  "why_it_works": "Rotation through edge-on states shows the mark has thickness and weight; a long deceleration to perfectly frontal reads as the object choosing to face the viewer.",
+  "visual_elements": "Flat card mark or 3D logo slab; optional floor plane; optional crossfade from a chrome 3D version to the flat 2D logo at the end.",
+  "layout": "Centred; in portrait start the tumble from below frame. Final frame should match the flat logo exactly.",
+  "sequence": [
+   "Mark enters small and far, or from below rotated ~60-85 degrees on X (lying on a floor), or on a curved flyby",
+   "Spins through edge-on on one or more axes while travelling toward its rest position",
+   "Decelerates to face-on; small rotational overshoot and a damped wobble",
+   "Optional: crossfade 3D/chrome version to flat 2D version"
+  ],
+  "timing": {
+   "duration_s": "1.2-2.5",
+   "pacing": "Opening move of an ident; 1-2 s of spin, ~0.4-0.6 s settle."
+  },
+  "easing": "Rotation on C.land or LIB['out.quart'] (long ease-out); settle with withBounce(C.land, 1.2, {freq: 2, decay: 7}) on rotation only. Flyby snap-back on LIB['out.expo'].",
+  "motion_character": "Weighted, gyroscopic; overshoot is small (3-6 degrees) and dies fast.",
+  "typography": null,
+  "camera_3d": "Perspective rotation on X and Y; true 3D in R3F Studio for chrome versions.",
+  "audio": "Recommended, not observed (clips were not listened to): Air whoosh during the spin, soft thud or shimmer at frontal rest.",
+  "suitable_for": "Creator and channel idents, product logos, 3D brand intros.",
+  "unsuitable_for": "Minimal editorial brands that need stillness.",
+  "complexity": 2,
+  "requirements": "Mark (flat) and optionally an extruded 3D version.",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "TumbleToFront",
+   "props": {
+    "mark": "ReactNode",
+    "from": "{rx, ry, rz, y, scale}",
+    "frames": "number",
+    "toFlat": "boolean"
+   },
+   "build": [
+    "rx/ry/rz = tween(frame, s, frames, from, 0, C.land) then add a damped wiggle: withBounce on the last 30%",
+    "Translate from below or along arc() for flyby variants",
+    "toFlat: mount the flat SVG on top and crossfade over 18 frames after rest",
+    "3D: extrude the SVG path (ExtrudeGeometry) inside Studio with HDRI for chrome"
+   ]
+  },
+  "variations": [
+   "Rise up from a floor plane on X",
+   "Multi-axis tumble from far away",
+   "Flyby circling the viewer then snapping back to the slot"
+  ],
+  "combines_with": [
+   "U-LOGO-EDGE-ON-FLIP-BEAT",
+   "U-LOGO-OUTLINE-THEN-FILL",
+   "U-LOGO-LIGHT-REVEALS-STILL-MARK"
+  ],
+  "aliases": [
+   "t7779jgo#0",
+   "f57sxz2x#0",
+   "ktxc6wd6#0",
+   "cn81hopn#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-CARD-CONVEYOR-SWING",
+  "name": "Conveyor of thick cards swinging from edge-on to face-on, one at a time",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "gr82qwuv",
+    "t": [
+     0.4,
+     10.3
+    ],
+    "craft": 3,
+    "note": "conveyor of 3D cards swinging in edge-on"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm"
+  ],
+  "tags": [
+   "card-flip",
+   "follow-through-overlap"
+  ],
+  "communicates": "A collection presented one by one, each with a moment of its own.",
+  "why_it_works": "Edge-on to face-on rotation tied to horizontal travel gives a continuous rhythm; overlapping exit and entry keeps the stream unbroken.",
+  "visual_elements": "Thick 3D logo cards (visible depth) travelling left to right across centre.",
+  "layout": "Landscape preferred; in portrait shorten travel and enlarge cards.",
+  "sequence": [
+   "Card enters at left, edge-on",
+   "Rotates face-on while moving to centre",
+   "Brief idle at centre",
+   "Drifts right with growing tilt as the next card swings in"
+  ],
+  "timing": {
+   "duration_s": "~2.4 per card",
+   "pacing": "Entry swing ~0.4 s, hold ~0.6 s, exit ~0.6 s, overlapping."
+  },
+  "easing": "Entry C.land, exit C.leave; overlap so the next entry starts as the previous exit begins.",
+  "motion_character": "Smooth follow-through; tilt lags travel slightly (drag()).",
+  "typography": null,
+  "camera_3d": "Y-rotation with perspective; card thickness via stacked layers or R3F boxes.",
+  "audio": "Recommended, not observed (clips were not listened to): Soft swish per card.",
+  "suitable_for": "Logo walls, partner lists, portfolio of brands.",
+  "unsuitable_for": "Single-logo idents.",
+  "complexity": 3,
+  "requirements": "N logo cards.",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "CardConveyor",
+   "props": {
+    "cards": "ReactNode[]",
+    "cycleFrames": "number"
+   },
+   "build": [
+    "Per card i: local = frame - i*cycle; x and ry tweened through enter/hold/exit segments",
+    "Exit tilt ry = -35deg on C.leave",
+    "Thickness: Box in R3F or 8 stacked divs with translateZ"
+   ]
+  },
+  "variations": [
+   "Vertical conveyor for portrait"
+  ],
+  "combines_with": [
+   "U-LOGO-STEPPED-SPOTLIGHT-ROW",
+   "U-LOGO-EDGE-ON-FLIP-BEAT"
+  ],
+  "aliases": [
+   "gr82qwuv#0"
+  ],
+  "basis": "measured",
+  "notes": "Timing measured from the source strip.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-ROLL-IN-PARK",
+  "name": "Round badge rolls in with rotation locked to distance and parks upright",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "9dyq7r26",
+    "t": [
+     1.5,
+     3.6
+    ],
+    "craft": 2,
+    "note": "logo badge rolls in like a wheel and parks"
+   },
+   {
+    "code": "zeu2axmk",
+    "t": [
+     1.4,
+     2.1
+    ],
+    "craft": 2,
+    "note": "logo rolls into a waiting socket"
+   },
+   {
+    "code": "6wgzc9tj",
+    "t": [
+     0.0,
+     1.2
+    ],
+    "craft": 2,
+    "note": "logo token climbs to a summit (achievement metaphor)"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "3d-motion-product-viz",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "corporate-clean",
+   "techy-futuristic",
+   "minimal-editorial",
+   "calm"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "orbit-rotation",
+   "other:rolling-ascent"
+  ],
+  "communicates": "A physical token arrives with momentum and finds its place.",
+  "why_it_works": "Locking rotation to travel (angle = distance / radius) is physically correct, so the badge feels real; stopping with the mark upright is a satisfying alignment.",
+  "visual_elements": "Circular badge, a floor line or slope, optionally a recessed socket or a summit plateau as destination.",
+  "layout": "Floor line in the lower third; destination centred. Portrait: shorter roll, larger badge.",
+  "sequence": [
+   "Destination established (floor, socket, slope)",
+   "Badge rolls in from the frame edge, rotation tied to travel",
+   "Decelerates and stops with the mark upright (drops into a socket or reaches a plateau)",
+   "Hold; optional roll-out the other side as exit, or props pop in beside it"
+  ],
+  "timing": {
+   "duration_s": "0.7-2.1",
+   "pacing": "Roll-in ~0.7-1 s, hold ~1 s, optional roll-out ~0.3 s."
+  },
+  "easing": "Position on C.land; rotation derived from position, never eased separately. Seat into socket with springTo damping 0.8.",
+  "motion_character": "Momentum and friction; tiny settle rock at rest.",
+  "typography": null,
+  "camera_3d": "Optional view tilt following an uphill climb.",
+  "audio": "Recommended, not observed (clips were not listened to): Rolling rumble then a click as it seats.",
+  "suitable_for": "Logo bumpers, achievement or 'arrival' metaphors, coin-like marks.",
+  "unsuitable_for": "Non-circular marks.",
+  "complexity": 2,
+  "requirements": "Circular mark; floor or socket graphic.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RollingBadge",
+   "props": {
+    "mark": "ReactNode",
+    "radius": "px",
+    "fromX": "px",
+    "toX": "px",
+    "exit": "boolean"
+   },
+   "build": [
+    "x = tween(frame, s, dur, fromX, toX, C.land); rotation = (x - toX) / radius radians so it ends at 0",
+    "Socket: recessed circle with inner shadow; on arrival drop y by 6px with springTo",
+    "Slope variant: rotate the whole world group and scroll it down while the badge climbs"
+   ]
+  },
+  "variations": [
+   "Rolls into a waiting socket",
+   "Climbs a slope to a summit where props pop in"
+  ],
+  "combines_with": [
+   "U-LOGO-RING-CLOSE-TRIGGERS-MARK",
+   "U-LOGO-SUPPORT-FALLS-AWAY"
+  ],
+  "aliases": [
+   "9dyq7r26#0",
+   "zeu2axmk#0",
+   "6wgzc9tj#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-ORBIT-AROUND-CORE",
+  "name": "Marks or letters orbit a central core on tilted rings with depth",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "848y4pjm",
+    "t": [
+     0.3,
+     4.0
+    ],
+    "craft": 3,
+    "note": "logo badges orbit a title disc, camera pulls back"
+   },
+   {
+    "code": "ty22gk2j",
+    "t": [
+     1.9,
+     4.0
+    ],
+    "craft": 3,
+    "note": "badge icons orbiting concentric rings around a claim"
+   },
+   {
+    "code": "79c9wp1l",
+    "t": [
+     1.2,
+     6.2
+    ],
+    "craft": 2,
+    "note": "name orbits the mark as a 3D ring"
+   },
+   {
+    "code": "49au38ux",
+    "t": [
+     3.8,
+     5.0
+    ],
+    "craft": 2,
+    "note": "two marks swap sides on a 3D orbit around a core"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "saas-software-demo",
+   "product-ad",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "testimonial-quote",
+   "feature-showcase",
+   "announcement"
+  ],
+  "tones": [
+   "corporate-clean",
+   "techy-futuristic",
+   "premium-luxury",
+   "warm-friendly"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "pull-out",
+   "continuous-loop",
+   "text-on-path"
+  ],
+  "communicates": "An ecosystem: the brand at the centre, everything else revolving around it.",
+  "why_it_works": "Elliptical orbits with scale and occlusion by depth read as 3D with almost no cost; a fast whirl that decays to a slow drift shows energy, then calm.",
+  "visual_elements": "Central disc, sphere, mark or claim; satellites (logo badges, partner marks, or the brand name's letters) on 1-3 concentric or tilted rings; optional faint ring lines and bokeh.",
+  "layout": "Centred; ring radii up to ~40% of the short side. Portrait: compress the ellipse vertically less, keep 2 rings max.",
+  "sequence": [
+   "Core scales in with title",
+   "Satellites appear on ring paths (or letters scale in at the equator)",
+   "Rings whirl fast and decay to a slow drift, at different speeds",
+   "Near-side satellites scale up and pass in front; far-side pass behind the core",
+   "Optional slow camera pull-back to show the whole system"
+  ],
+  "timing": {
+   "duration_s": "1.2-4",
+   "pacing": "Whirl ~1 s decelerating, then linear drift as a held background."
+  },
+  "easing": "Angular velocity decays on C.land into constant drift; pull-back on C.heavy.",
+  "motion_character": "Gyroscopic energy settling into calm; depth sorting makes it feel solid.",
+  "typography": "Name as a ring of letters around the mark (text on a circle, rotating and occluded).",
+  "camera_3d": "Fake 3D: x = r cos a, y = r sin a * tilt, scale and z-index from sin a.",
+  "audio": "Recommended, not observed (clips were not listened to): Whirl whoosh into a sustained pad.",
+  "suitable_for": "Ecosystem or integration stories, partner lists, claims surrounded by proof, idents.",
+  "unsuitable_for": "Busy scenes; marks that must stay legible while small.",
+  "complexity": 3,
+  "requirements": "Core element, 3-12 satellite marks or a name.",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "OrbitSystem",
+   "props": {
+    "core": "ReactNode",
+    "rings": "Array<{radius, tilt, items: ReactNode[], speed}>",
+    "whirlFrames": "number"
+   },
+   "build": [
+    "angle(frame) = a0 + speed*frame + spinBoost*(1 - C.land(progress(frame, s, whirlFrames)))",
+    "For each item: depth = sin(angle); scale = 0.75 + 0.25*depth; zIndex above core when depth > 0",
+    "Letters ring: same maths per glyph, rotateY to face tangent, opacity dim on far side",
+    "Pull-back: scale the whole group 1.25 to 1 on C.heavy"
+   ]
+  },
+  "variations": [
+   "Name letters orbiting the mark",
+   "Two marks swapping sides on a half-orbit",
+   "Concentric rings around a claim"
+  ],
+  "combines_with": [
+   "U-LOGO-DEPTH-CLOUD-SETTLES-TO-RING",
+   "U-LOGO-RADIAL-MULTIPLY"
+  ],
+  "aliases": [
+   "848y4pjm#0",
+   "ty22gk2j#0",
+   "79c9wp1l#0",
+   "49au38ux#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-DEPTH-CLOUD-SETTLES-TO-RING",
+  "name": "Out-of-focus logo cloud near the lens drifts back into a sharp ring around a claim",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "vyevo1dz",
+    "t": [
+     0.0,
+     1.8
+    ],
+    "craft": 3,
+    "note": "logo cloud pulls focus into a ring around a claim"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "social-post"
+  ],
+  "tones": [
+   "corporate-clean",
+   "playful"
+  ],
+  "tags": [
+   "other:defocus-to-focus",
+   "stagger-cascade",
+   "parallax-layers"
+  ],
+  "communicates": "Many voices converge around one message.",
+  "why_it_works": "Starting oversized and defocused puts the logos in the viewer's space; pulling back and sharpening is a rack focus that gathers proof around the claim.",
+  "visual_elements": "Several logo badges, a central line of copy.",
+  "layout": "Ring around centre; portrait suits a tall oval ring.",
+  "sequence": [
+   "Logos large, blurred, partly off-frame",
+   "Drift inward at staggered rates",
+   "Blur clears as each reaches its slot",
+   "Ring complete around the copy"
+  ],
+  "timing": {
+   "duration_s": "1.5-1.8",
+   "pacing": "Opening beat of a social-proof scene."
+  },
+  "easing": "C.land per item with react(i) offsets; blur tied to scale.",
+  "motion_character": "Floaty, parallax-rich.",
+  "typography": "Claim static at centre.",
+  "camera_3d": "Parallax by depth layer.",
+  "audio": "Recommended, not observed (clips were not listened to): Airy whoosh, soft focus-pull swell.",
+  "suitable_for": "Integrations, testimonials, 'used by' scenes.",
+  "unsuitable_for": "Single-brand idents.",
+  "complexity": 2,
+  "requirements": "Logos, claim.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DepthCloudRing",
+   "props": {
+    "logos": "ReactNode[]",
+    "claim": "string"
+   },
+   "build": [
+    "Each logo: scale 3 to 1, blur 20 to 0, position from outside to ring slot, all on C.land, start offset react(i)"
+   ]
+  },
+  "variations": [
+   "Settle into a grid instead of a ring"
+  ],
+  "combines_with": [
+   "U-LOGO-ORBIT-AROUND-CORE",
+   "U-LOGO-BACKDROP-DEMOTES-ON-ARRIVAL"
+  ],
+  "aliases": [
+   "vyevo1dz#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-RADIAL-MULTIPLY",
+  "name": "One mark or point multiplies radially into a symmetric figure",
+  "family": "LOGO",
+  "tier": "signature",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "ofwwug96",
+    "t": [
+     2.2,
+     2.6
+    ],
+    "craft": 4,
+    "note": "one point splits into the nodes of a ring"
+   },
+   {
+    "code": "68xz6b0t",
+    "t": [
+     1.0,
+     2.0
+    ],
+    "craft": 2,
+    "note": "icon multiplies into a rotational cross"
+   },
+   {
+    "code": "8vbwclco",
+    "t": [
+     0.8,
+     2.4
+    ],
+    "craft": 2,
+    "note": "spinning tile sheds copies into a pinwheel"
+   },
+   {
+    "code": "rmpxztsz",
+    "t": [
+     1.2,
+     2.9
+    ],
+    "craft": 2,
+    "note": "logo multiplies into satellites, frame encloses them, frame becomes a window"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "abstract-experimental",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "title-card",
+   "intro",
+   "hook-opener",
+   "section-transition"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "premium-luxury",
+   "calm"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "scale-burst",
+   "stagger-cascade",
+   "collage-pop",
+   "path-draw-stroke",
+   "element-carry-over"
+  ],
+  "communicates": "One idea generates a system.",
+  "why_it_works": "Rotational copies around a common centre create symmetry the eye finds satisfying and turn a single mark into a richer emblem or a set of related items.",
+  "visual_elements": "A tile, mark or glowing point; its copies at fixed angle steps (pinwheel, plus-shaped cross, ring nodes, corner satellites); optional ring or frame drawn through them.",
+  "layout": "Centred; final figure ~35-50% of the short side.",
+  "sequence": [
+   "Single element appears (tumbling tile, spinning mark or glowing point)",
+   "Copies spawn from its centre",
+   "Each rotates or travels to its angular offset (quarter turns, pinwheel steps, ring nodes)",
+   "Figure settles; optional ring or outline draws through the copies and can reshape into a window for the next image"
+  ],
+  "timing": {
+   "duration_s": "0.3-1.7",
+   "pacing": "Burst is short (0.3-0.6 s); pinwheel shedding can run ~1.6 s."
+  },
+  "easing": "Spawn on LIB['out.cubic'] with a slight overshoot via springTo damping 0.7; pinwheel on LIB['inOut.cubic']; nodes then drift with C.drift.",
+  "motion_character": "Crisp, mechanical symmetry; overshoot small.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Layered ticks per copy or one bright burst; sustained shimmer if nodes keep orbiting.",
+  "suitable_for": "Emblem builds, 'system' or 'platform' stories, transitions into feature showcases.",
+  "unsuitable_for": "Asymmetric marks that look broken when rotated.",
+  "complexity": 2,
+  "requirements": "Mark or tile; optional ring path.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RadialMultiply",
+   "props": {
+    "item": "ReactNode",
+    "count": "number",
+    "angleStep": "deg",
+    "radius": "px",
+    "mode": "'burst' | 'shed' | 'nodes'"
+   },
+   "build": [
+    "For copy i: angle = i*angleStep; pos = polar(radius*p, angle); rotate = angle*p where p = springTo(...)",
+    "'shed': copies appear one at a time at the rotating master's current angle, with react(i)",
+    "'nodes': points split from centre, then a gradient ring (strokeDashoffset) draws through them",
+    "Frame-to-window: outline rect path morphs to a wider aspect, image fills it with a mask"
+   ]
+  },
+  "variations": [
+   "Plus-shaped cross of four quarter-turn copies",
+   "Pinwheel shed by a spinning tile",
+   "Point splits into ring nodes",
+   "Satellites fenced by an outline that becomes a window"
+  ],
+  "combines_with": [
+   "U-LOGO-SPLIT-INTO-SIBLINGS",
+   "U-LOGO-ORBIT-AROUND-CORE"
+  ],
+  "aliases": [
+   "ofwwug96#1",
+   "68xz6b0t#0",
+   "8vbwclco#0",
+   "rmpxztsz#0"
+  ],
+  "basis": "measured",
+  "notes": "Top source timing measured.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-LOGO-SPLIT-INTO-SIBLINGS",
+  "name": "One mark splits sideways into two or three siblings",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "pj9bdvzt",
+    "t": [
+     2.8,
+     3.6
+    ],
+    "craft": 2,
+    "note": "one mark splits into a row of three from behind"
+   },
+   {
+    "code": "xl1amlgo",
+    "t": [
+     1.2,
+     4.8
+    ],
+    "craft": 2,
+    "note": "swell-and-split into two with confetti burst"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "corporate-clean",
+   "techy-futuristic",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "element-carry-over",
+   "ease-out-entrance",
+   "orbit-rotation",
+   "anticipation",
+   "particle-burst",
+   "spring-overshoot"
+  ],
+  "communicates": "One becomes many: a family, a duo, a range.",
+  "why_it_works": "Copies emerging from behind the original keep identity continuous; anticipation (swell and tremble) before the split makes the pop feel earned.",
+  "visual_elements": "Central badge; copies emerging from behind it; optional radial particle spray.",
+  "layout": "Row across centre; portrait may stack vertically.",
+  "sequence": [
+   "Single mark holds",
+   "Optional swell ~20% with tremble (anticipation)",
+   "Copies emerge from behind and travel outward on mirrored paths",
+   "Inner marks spin and settle; particles drift; caption types"
+  ],
+  "timing": {
+   "duration_s": "0.8-2",
+   "pacing": "Split itself ~0.2-0.8 s."
+  },
+  "easing": "anticipate() for the swell; split on springTo damping 0.65; spin decay on C.land.",
+  "motion_character": "Mirrored, springy.",
+  "typography": "Caption after settle.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Pop with a sparkle tail.",
+  "suitable_for": "Product ranges, duos, announcements.",
+  "unsuitable_for": "Single-brand idents where copies dilute the mark.",
+  "complexity": 2,
+  "requirements": "Mark.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SplitSiblings",
+   "props": {
+    "mark": "ReactNode",
+    "count": "2 | 3",
+    "spacing": "px",
+    "confetti": "boolean"
+   },
+   "build": [
+    "Copies start at x=0 behind (zIndex lower), translate to ±spacing with springTo",
+    "Swell: anticipate(frame, s, 1, 1.2)",
+    "Particles: rand(seed) directions, drift with C.drift, fade"
+   ]
+  },
+  "variations": [
+   "Two marks spring apart with mirrored tilts and confetti"
+  ],
+  "combines_with": [
+   "U-LOGO-RADIAL-MULTIPLY",
+   "U-LOGO-BOUNCE-ROW-POP-DROP"
+  ],
+  "aliases": [
+   "pj9bdvzt#0",
+   "xl1amlgo#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-CRACK-OPEN-REVEAL",
+  "name": "Mark cracks along a jagged line and opens to release or swallow something",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "c0py7d6k",
+    "t": [
+     2.2,
+     3.6
+    ],
+    "craft": 2,
+    "note": "logo hatches a smaller logo like an egg"
+   },
+   {
+    "code": "dface5j5",
+    "t": [
+     2.3,
+     3.6
+    ],
+    "craft": 2,
+    "note": "logo cracks open and releases a symbol"
+   },
+   {
+    "code": "5i9xia58",
+    "t": [
+     1.6,
+     4.7
+    ],
+    "craft": 2,
+    "note": "logo opens like jaws and swallows the caption"
+   },
+   {
+    "code": "b7e78ymp",
+    "t": [
+     0.3,
+     6.0
+    ],
+    "craft": 2,
+    "note": "repeated crack-open per item, then a shared headline"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "announcement",
+   "hook-opener",
+   "intro",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "techy-futuristic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "other:crack-split",
+   "scale-burst",
+   "physics-drop",
+   "shape-morph",
+   "stagger-cascade",
+   "typewriter"
+  ],
+  "communicates": "There is something inside the brand: a surprise, a feature, a message.",
+  "why_it_works": "A zigzag crack is universally read as 'breaking open'; the hinge or shell motion creates a moment of suspense, and what pops out inherits the mark's attention.",
+  "visual_elements": "Round mark or orb; zigzag split line; top shell that lifts on a hinge, tumbles aside or opens like jaws; inner symbol, smaller logo or label.",
+  "layout": "Centred; in a row for multiple items (each cracks in turn). Portrait: one orb, label below.",
+  "sequence": [
+   "Mark holds whole (~1 s)",
+   "Zigzag crack appears",
+   "Top half lifts on a hinge, arcs off to one side, or opens like a mouth",
+   "Inner content pops up with overshoot (or caption is pulled into the gap)",
+   "Hold; optional snap shut"
+  ],
+  "timing": {
+   "duration_s": "1.3-3",
+   "pacing": "Crack near-instant; open ~0.3-0.7 s; pop ~0.2 s; repeat ~0.5 s apart for rows."
+  },
+  "easing": "Open on C.land with a hinge rotation; shell arc via arc(); inner pop springTo damping 0.55; snap shut on LIB['in.cubic'].",
+  "motion_character": "Cartoon-physical; snappy hinge, bouncy pop.",
+  "typography": "Caption can type after the reveal.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Crack sound, then pop; snap-shut click.",
+  "suitable_for": "Announcements, feature reveals, playful brand idents, comparison rows.",
+  "unsuitable_for": "Serious or corporate tone; marks that should not be 'damaged'.",
+  "complexity": 2,
+  "requirements": "Round mark split into two layers along a zigzag path; inner content.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CrackOpenMark",
+   "props": {
+    "mark": "ReactNode",
+    "crackPath": "string",
+    "mode": "'hinge' | 'shell' | 'jaws'",
+    "inner": "ReactNode"
+   },
+   "build": [
+    "Clip the mark twice with complementary clipPaths along crackPath",
+    "'hinge': top half rotate -35deg around the crack's end point on C.land",
+    "'shell': top half follows arc() to the side and lands with a small bounce",
+    "Inner: scale springTo 0 to 1 from the gap"
+   ]
+  },
+  "variations": [
+   "Hatch a smaller logo",
+   "Swallow the caption like a mouth, then snap shut",
+   "Row of orbs cracking in sequence under a typed headline"
+  ],
+  "combines_with": [
+   "U-LOGO-SPLIT-INTO-SIBLINGS",
+   "U-LOGO-BOUNCE-ROW-POP-DROP"
+  ],
+  "aliases": [
+   "c0py7d6k#0",
+   "dface5j5#0",
+   "5i9xia58#0",
+   "b7e78ymp#0"
+  ],
+  "basis": "estimated",
+  "notes": "Seen across clips from one stylistic series; principle is general.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-BOUNCE-ROW-POP-DROP",
+  "name": "Badges jump in from below with overshoot, bob as a group, then drop out in order",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "8n7zynou",
+    "t": [
+     0.4,
+     3.9
+    ],
+    "craft": 2,
+    "note": "zigzag logo row that jumps in on twos"
+   },
+   {
+    "code": "4zuoo8k9",
+    "t": [
+     0.3,
+     4.0
+    ],
+    "craft": 2,
+    "note": "overlapping badge cluster launched from below"
+   },
+   {
+    "code": "vorro171",
+    "t": [
+     0.4,
+     3.6
+    ],
+    "craft": 2,
+    "note": "logo flock: cluster pops, spreads, drifts and drops"
+   },
+   {
+    "code": "rwo3nw04",
+    "t": [
+     0.1,
+     3.1
+    ],
+    "craft": 1,
+    "note": "jump-in, grow-and-rock, drop-out logo insert"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "list-reveal"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "elastic-bounce",
+   "stagger-cascade",
+   "other:stop-motion-stepping",
+   "trail-motion-blur",
+   "scale-burst"
+  ],
+  "communicates": "A lively crowd of logos (partners, platforms, features) in a playful, social tone.",
+  "why_it_works": "Staggered jumps with overshoot read as personality; alternating heights and a shared bob make the group feel like characters; ordered exit gives closure.",
+  "visual_elements": "Circular badges (or one badge), zigzag high/low row or overlapping cluster, optional motion blur on launch.",
+  "layout": "Row across centre; portrait: 2 rows or a tighter zigzag.",
+  "sequence": [
+   "Badge 1 launches from below frame with blur and lands with overshoot",
+   "Badges 2..n follow ~0.2-0.25 s apart into a zigzag",
+   "Group bobs (and may drift sideways or spread)",
+   "Badges drop out in order"
+  ],
+  "timing": {
+   "duration_s": "2.5-4",
+   "pacing": "~1 s in, ~1.2-1.5 s hold, ~1 s out."
+  },
+  "easing": "Launch with springTo damping ~0.5 (visible overshoot); bob with wiggle on y; drop with C.leave. Often stepped on twos for a hand-made feel.",
+  "motion_character": "Bouncy, cartoony, stepped on twos.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Pop per badge on the stagger, playful bounce sounds.",
+  "suitable_for": "Social creators, partner and platform lists, playful brands.",
+  "unsuitable_for": "Premium or calm tones.",
+  "complexity": 1,
+  "requirements": "3-6 round marks.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BounceRow",
+   "props": {
+    "items": "ReactNode[]",
+    "zigzag": "px",
+    "staggerFrames": "number",
+    "onTwos": "boolean"
+   },
+   "build": [
+    "Item i: y = springTo(frame, s + react(i)*stagger, 300, slotY, {damping: 0.5})",
+    "Bob: add wiggle(frame, {y: 6}) after landing",
+    "Exit: tween to +300 with C.leave in order",
+    "onTwos: quantise frame = frame - frame % 2 before all maths"
+   ]
+  },
+  "variations": [
+   "Single logo jump-in, grow-and-rock, drop-out",
+   "Cluster pops bunched then spreads to zigzag"
+  ],
+  "combines_with": [
+   "U-LOGO-STEPPED-SPOTLIGHT-ROW",
+   "U-LOGO-SELF-RECENTRING-ROW",
+   "U-LOGO-BACKDROP-DEMOTES-ON-ARRIVAL"
+  ],
+  "aliases": [
+   "8n7zynou#0",
+   "4zuoo8k9#0",
+   "vorro171#0",
+   "rwo3nw04#0"
+  ],
+  "basis": "estimated",
+  "notes": "Low-craft sources but a very reusable structure.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-STEPPED-SPOTLIGHT-ROW",
+  "name": "Packed row steps sideways, each member swells in the centre spotlight, then spreads evenly",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "nepfeaxd",
+    "t": [
+     0.1,
+     6.4
+    ],
+    "craft": 2,
+    "note": "packed row, stepped spotlight, spaced finale"
+   },
+   {
+    "code": "3m9m32cq",
+    "t": [
+     0.1,
+     7.2
+    ],
+    "craft": 2,
+    "note": "packed row, stepped spotlight, spaced finale (n items)"
+   },
+   {
+    "code": "ik57gkq4",
+    "t": [
+     0.1,
+     4.4
+    ],
+    "craft": 2,
+    "note": "packed row, stepped spotlight, spaced finale (3 items)"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "list-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "stagger-cascade"
+  ],
+  "communicates": "Every member of the set gets its moment, and then they stand together as equals.",
+  "why_it_works": "A carousel that pauses on each item gives individual focus without cuts; ending evenly spaced resolves the tension into a calm group shot. Shortening hold per step scales to any count.",
+  "visual_elements": "3-6 logo tiles in a single row.",
+  "layout": "Landscape natural; in portrait use 3 items and larger tiles.",
+  "sequence": [
+   "Logos whip in and bunch together",
+   "Row shrinks slightly",
+   "Row steps sideways; the centre logo swells (~1.3x)",
+   "Repeat per logo",
+   "Row spreads to even gaps and holds"
+  ],
+  "timing": {
+   "duration_s": "4-7",
+   "pacing": "~0.6-0.8 s per step including ~0.5 s hold."
+  },
+  "easing": "Each step on C.whip so it rests readable; swell on LIB['out.cubic']; directional blur during steps.",
+  "motion_character": "Rhythmic, mechanical carousel.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Click or tick per step on the beat.",
+  "suitable_for": "Partner logos, product range, feature icons.",
+  "unsuitable_for": "Single-mark idents.",
+  "complexity": 2,
+  "requirements": "3-6 logos.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SpotlightRow",
+   "props": {
+    "items": "ReactNode[]",
+    "stepFrames": "number",
+    "swell": "number"
+   },
+   "build": [
+    "Row offset = -stepIndex*gap, eased per step with C.whip",
+    "Item scale = 1 + (swell-1)*max(0, 1 - |x|/gap)",
+    "Final spread: tween gap from tight to even with C.land"
+   ]
+  },
+  "variations": [
+   "Shorter holds for 5+ items"
+  ],
+  "combines_with": [
+   "U-LOGO-BOUNCE-ROW-POP-DROP",
+   "U-LOGO-CARD-CONVEYOR-SWING",
+   "U-LOGO-SELF-RECENTRING-ROW"
+  ],
+  "aliases": [
+   "nepfeaxd#0",
+   "3m9m32cq#0",
+   "ik57gkq4#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-SELF-RECENTRING-ROW",
+  "name": "Row grows by arrival and recentres so the frame stays balanced",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "r74226ky",
+    "t": [
+     0.0,
+     1.37
+    ],
+    "craft": 2,
+    "note": "self-recentring row that grows by arrival"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "list-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "scale-burst"
+  ],
+  "communicates": "The list grows but always looks composed.",
+  "why_it_works": "Shrinking and recentring on every arrival keeps the composition balanced at each frame; accelerating stagger builds momentum.",
+  "visual_elements": "Logos or items in one row.",
+  "layout": "Centred row; portrait fits 3-4 items.",
+  "sequence": [
+   "Item 1 pops in centred and large",
+   "Item 2 slides in from the right; whole row shrinks and recentres",
+   "Items 3+ follow faster",
+   "Row settles evenly"
+  ],
+  "timing": {
+   "duration_s": "1.0-1.5",
+   "pacing": "Accelerating stagger."
+  },
+  "easing": "Each re-layout on C.land; arrivals on LIB['out.cubic'].",
+  "motion_character": "Smooth, self-correcting.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Rising pops, accelerating.",
+  "suitable_for": "Logo lists, 'and also' feature additions.",
+  "unsuitable_for": "Static grids.",
+  "complexity": 2,
+  "requirements": "Items.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "RecentringRow",
+   "props": {
+    "items": "ReactNode[]",
+    "arrivals": "number[] (frames)"
+   },
+   "build": [
+    "Compute layout for n visible items; tween each item's x and the row scale between layouts with C.land"
+   ]
+  },
+  "variations": [
+   "Vertical stack for portrait"
+  ],
+  "combines_with": [
+   "U-LOGO-BOUNCE-ROW-POP-DROP",
+   "U-LOGO-STEPPED-SPOTLIGHT-ROW"
+  ],
+  "aliases": [
+   "r74226ky#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-ROW-ACCENT-PASS",
+  "name": "Once a row of marks is built, an accent passes through each in turn",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "fczwj3un",
+    "t": [
+     0.0,
+     2.4
+    ],
+    "craft": 2,
+    "note": "coin-spin entries then a glint ripple across the row"
+   },
+   {
+    "code": "jw7m8khi",
+    "t": [
+     1.5,
+     2.4
+    ],
+    "craft": 2,
+    "note": "sequential coloured aura ignition"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "list-reveal",
+   "team-intro"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "card-flip",
+   "light-sweep",
+   "glow-pulse"
+  ],
+  "communicates": "Each member is alive and distinct.",
+  "why_it_works": "A sequential highlight after the build gives the eye a path across the set and adds a finishing sparkle without new layout motion.",
+  "visual_elements": "Row of round marks; a glint sweep or a coloured flickering rim per mark.",
+  "layout": "Centred row.",
+  "sequence": [
+   "Row builds (e.g. coins spin in on Y and shrink to slots)",
+   "Glint or coloured rim ignites on mark 1",
+   "Passes to mark 2, 3 ~0.3-0.4 s apart",
+   "All keep a subtle flicker or rest"
+  ],
+  "timing": {
+   "duration_s": "1.5-2.5",
+   "pacing": "Accent pass ~0.3-0.4 s apart."
+  },
+  "easing": "Glint on C.reveal; ignite with a quick LIB['out.expo'] glow then wiggle flicker.",
+  "motion_character": "Light and quick.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Ting per glint.",
+  "suitable_for": "Partner rows, team or feature sets.",
+  "unsuitable_for": "Single logo.",
+  "complexity": 2,
+  "requirements": "Row of marks.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "RowAccentPass",
+   "props": {
+    "items": "ReactNode[]",
+    "mode": "'glint' | 'aura'",
+    "gapFrames": "number"
+   },
+   "build": [
+    "Glint: gradient stripe clipped to each mark, translateX on C.reveal at start i*gap",
+    "Aura: blurred coloured ring behind each mark, opacity spike then wiggle(frame,{o:0.15})"
+   ]
+  },
+  "variations": [
+   "Coin-spin entries before the glint"
+  ],
+  "combines_with": [
+   "U-LOGO-EDGE-ON-FLIP-BEAT",
+   "U-LOGO-BOUNCE-ROW-POP-DROP"
+  ],
+  "aliases": [
+   "fczwj3un#0",
+   "jw7m8khi#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-PHASE-LAGGED-PAIR",
+  "name": "Two marks share one motion path with a phase lag",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "npqmgo7z",
+    "t": [
+     0.3,
+     3.3
+    ],
+    "craft": 2,
+    "note": "paired marks travel on one path with a phase lag"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "follow-through-overlap"
+  ],
+  "communicates": "Two things in harmony: a partnership or a duo.",
+  "why_it_works": "Same path, small delay: the seesaw reads as companionship and adds follow-through without new choreography.",
+  "visual_elements": "Two circular marks.",
+  "layout": "Lower-middle band; enter and exit through the same edge.",
+  "sequence": [
+   "Mark A rises from below",
+   "Mark B follows a few frames later",
+   "Both glide sideways on a gentle wave",
+   "Both sink out"
+  ],
+  "timing": {
+   "duration_s": "~3",
+   "pacing": "Entry/exit ~0.4 s each."
+  },
+  "easing": "Entry C.land, exit C.leave; path y = sin wave.",
+  "motion_character": "Soft, companionable.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Gentle swells.",
+  "suitable_for": "Collaborations, duos.",
+  "unsuitable_for": "Single-brand idents.",
+  "complexity": 1,
+  "requirements": "Two marks.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PhaseLagPair",
+   "props": {
+    "a": "ReactNode",
+    "b": "ReactNode",
+    "lagFrames": "number"
+   },
+   "build": [
+    "pos(t) shared function; B uses pos(frame - lag)"
+   ]
+  },
+  "variations": [
+   "Three marks in a chain"
+  ],
+  "combines_with": [
+   "U-LOGO-SPLIT-INTO-SIBLINGS"
+  ],
+  "aliases": [
+   "npqmgo7z#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-PUSH-OUT-CHAIN",
+  "name": "Each new version of the badge collides with and shoves out the last",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "nbf2gtkp",
+    "t": [
+     1.3,
+     5.9
+    ],
+    "craft": 2,
+    "note": "colourway chain: each new logo badge shoves the last out"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "element-carry-over",
+   "elastic-bounce"
+  ],
+  "communicates": "Many colourways, one identity.",
+  "why_it_works": "Physical collision makes each swap feel causal rather than a cut, and varying the entry direction keeps the chain lively.",
+  "visual_elements": "One badge in several colourways.",
+  "layout": "Centred; portrait friendly.",
+  "sequence": [
+   "Badge A settles centre",
+   "Badge B enters from an edge and collides",
+   "A is pushed off-frame, B wobbles to centre",
+   "Repeat from a new direction"
+  ],
+  "timing": {
+   "duration_s": "~1 per swap",
+   "pacing": "Chain of 3-6 swaps."
+  },
+  "easing": "Entry C.land into contact; pushed badge C.leave; wobble withBounce.",
+  "motion_character": "Elastic, physical.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Bump sound per collision.",
+  "suitable_for": "Colourway or variant showcases.",
+  "unsuitable_for": "Single static identity.",
+  "complexity": 2,
+  "requirements": "Badge variants.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PushOutChain",
+   "props": {
+    "variants": "ReactNode[]",
+    "directions": "Array<'l'|'r'|'t'|'b'>"
+   },
+   "build": [
+    "Contact frame c: incoming x reaches badge edge; outgoing gets velocity and exits with C.leave from c"
+   ]
+  },
+  "variations": [
+   "Products instead of colourways"
+  ],
+  "combines_with": [
+   "U-LOGO-BOUNCE-ROW-POP-DROP"
+  ],
+  "aliases": [
+   "nbf2gtkp#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-BACKDROP-DEMOTES-ON-ARRIVAL",
+  "name": "As the marks arrive, the layer behind them blurs, greys or smokes over",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "vb0e3dzy",
+    "t": [
+     1.3,
+     3.6
+    ],
+    "craft": 3,
+    "note": "glass card turns smoked to hand focus from object to text"
+   },
+   {
+    "code": "quaxhrdf",
+    "t": [
+     1.4,
+     3.6
+    ],
+    "craft": 2,
+    "note": "paired coin marks spin in while footage drains to grey"
+   },
+   {
+    "code": "copsi20q",
+    "t": [
+     4.1,
+     4.9
+    ],
+    "craft": 2,
+    "note": "badges rise and bounce onto the lower edge of the hero card while it defocuses"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "kinetic-typography",
+   "3d-motion-product-viz",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "title-card",
+   "comparison",
+   "intro",
+   "section-transition"
+  ],
+  "tones": [
+   "premium-luxury",
+   "techy-futuristic",
+   "calm",
+   "corporate-clean"
+  ],
+  "tags": [
+   "blur-transition",
+   "other:glass-opacity-shift",
+   "card-flip",
+   "trail-motion-blur",
+   "spring-overshoot",
+   "stagger-cascade"
+  ],
+  "communicates": "Attention is being handed over: look here now.",
+  "why_it_works": "Demoting the background (blur, desaturation, darker glass) increases contrast for the new layer without moving it, so the handoff is clear and calm.",
+  "visual_elements": "Hero footage or card behind; arriving logo badges, coin marks or text; the demotion effect (blur, grey, smoked glass).",
+  "layout": "Marks overlap the lower edge of the hero card or sit either side of centre; portrait friendly.",
+  "sequence": [
+   "Hero layer plays sharp",
+   "Marks spring or spin in (stagger ~0.15 s)",
+   "Simultaneously the hero desaturates, blurs or its glass darkens",
+   "Text builds on the demoted layer if needed"
+  ],
+  "timing": {
+   "duration_s": "0.8-2.5",
+   "pacing": "Demotion runs over the arrival, ~0.4-0.9 s."
+  },
+  "easing": "Demotion on LIB['inOut.sine']; arrivals with springTo damping 0.6 or coin spins on C.land.",
+  "motion_character": "Calm background, energetic foreground.",
+  "typography": "White text builds over the demoted layer (TextFx MaskRise).",
+  "camera_3d": "Rack focus feel.",
+  "audio": "Recommended, not observed (clips were not listened to): Swell or whoosh under the arrival, drop low frequencies of the music bed slightly.",
+  "suitable_for": "Partner badges over a hero, logo over footage, object-to-text handoffs.",
+  "unsuitable_for": "Scenes where the background must stay readable.",
+  "complexity": 2,
+  "requirements": "Hero footage or card; marks.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BackdropDemote",
+   "props": {
+    "backdrop": "ReactNode",
+    "arrivals": "ReactNode[]",
+    "effect": "'blur' | 'grey' | 'smoke'"
+   },
+   "build": [
+    "Backdrop filter: blur(0 to 8px) grayscale(0 to 0.8) brightness tweened with LIB['inOut.sine']",
+    "Smoke: overlay rgba(0,0,0,a) with backdrop-filter blur on the card",
+    "Arrivals staggered with react(i)"
+   ]
+  },
+  "variations": [
+   "Badges lock onto the lower edge of a card",
+   "Glass card turns smoked to push the mark back for text",
+   "Footage drains to grey as two coin marks spin in"
+  ],
+  "combines_with": [
+   "U-LOGO-BOUNCE-ROW-POP-DROP",
+   "U-LOGO-DEPTH-CLOUD-SETTLES-TO-RING"
+  ],
+  "aliases": [
+   "vb0e3dzy#0",
+   "quaxhrdf#0",
+   "copsi20q#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-CONTENT-COLLAPSES-INTO-MARK",
+  "name": "Busy content funnels, squashes or collapses into the mark",
+  "family": "LOGO",
+  "tier": "signature",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "olj6ytsc",
+    "t": [
+     14.2,
+     16.5
+    ],
+    "craft": 4,
+    "note": "card ring collapses into a single glass logo tile"
+   },
+   {
+    "code": "cw04is4g",
+    "t": [
+     1.0,
+     2.7
+    ],
+    "craft": 3,
+    "note": "content card squashes into the brand tile beside it"
+   },
+   {
+    "code": "y5dt8eg8",
+    "t": [
+     0.0,
+     3.2
+    ],
+    "craft": 2,
+    "note": "content cards funnel inward and resolve into the logo"
+   },
+   {
+    "code": "uvz1jhwv",
+    "t": [
+     0.3,
+     2.8
+    ],
+    "craft": 2,
+    "note": "busy montage collapses into a small badge that flips and grows"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "social-creator",
+   "kinetic-typography",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "list-reveal",
+   "feature-showcase",
+   "outro-cta"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "energetic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "card-flip",
+   "shape-morph",
+   "carousel-wheel",
+   "morph",
+   "stagger-cascade",
+   "element-carry-over"
+  ],
+  "communicates": "All of this comes from one brand.",
+  "why_it_works": "Collapse turns a montage into a single point of attribution: the content's energy is literally absorbed into the logo, which makes an ending feel earned.",
+  "visual_elements": "Cards, clips or a ring of cards; the mark as a tile, dot or glass tile; optional sheen on the final mark.",
+  "layout": "Converge to centre; portrait works (cards funnel vertically).",
+  "sequence": [
+   "Content shown (cards around a title, a spinning card ring, a montage)",
+   "Content accelerates inward (radius shrinks, cards squash scaleX toward a tile)",
+   "All overlap as one small shape, which flips edge-on or blurs",
+   "Returns as the mark (glass tile, badge), grows to size",
+   "Wordmark slides out beside it or a sheen sweeps it"
+  ],
+  "timing": {
+   "duration_s": "1.0-3.0",
+   "pacing": "Collapse ~0.3-0.6 s, then flip/grow ~0.4-0.8 s."
+  },
+  "easing": "Collapse on LIB['in.cubic'] (accelerating in); flip and grow on C.land; squash on C.whip.",
+  "motion_character": "Implosive then calm; motion blur at peak speed.",
+  "typography": "Wordmark exits beside the mark with TextFx Wipe.",
+  "camera_3d": "Card ring and flip with perspective.",
+  "audio": "Recommended, not observed (clips were not listened to): Accelerating suck-in whoosh into a soft impact.",
+  "suitable_for": "Outros after a montage, product idents ending a feature tour.",
+  "unsuitable_for": "Openers (there is nothing to collapse yet).",
+  "complexity": 3,
+  "requirements": "Content cards; mark; optional glass tile treatment.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CollapseIntoMark",
+   "props": {
+    "items": "ReactNode[]",
+    "mark": "ReactNode",
+    "mode": "'funnel' | 'ring' | 'squash'"
+   },
+   "build": [
+    "Funnel: each card position tween to centre with LIB['in.cubic'], scale to 0.2, add blur",
+    "Ring: radius tween to 0 while spin speed rises; at r=0 swap to the single tile",
+    "Flip tile rotateY 0 to 90 (swap content) to 0 on C.land",
+    "Glass: backdrop-filter blur + white 12% fill + 1px highlight border"
+   ]
+  },
+  "variations": [
+   "Card ring collapses into a frosted glass tile",
+   "Content card squashes sideways into the tile beside it",
+   "Montage shrinks to a dot that flips into the mark"
+  ],
+  "combines_with": [
+   "U-LOGO-LOCKUP-MAKE-ROOM",
+   "U-LOGO-EDGE-ON-FLIP-BEAT"
+  ],
+  "aliases": [
+   "olj6ytsc#1",
+   "y5dt8eg8#0",
+   "cw04is4g#0",
+   "uvz1jhwv#0"
+  ],
+  "basis": "measured",
+  "notes": "Top source timing measured from a strip.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-LOGO-CONTAINER-MORPH-HOLDS-TEXT",
+  "name": "The container shape morphs and becomes the vessel for the brand name",
+  "family": "LOGO",
+  "tier": "signature",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ulztdhxu",
+    "t": [
+     1.9,
+     5.0
+    ],
+    "craft": 4,
+    "note": "ribbon flares into a bell that holds the wordmark"
+   },
+   {
+    "code": "53xyvnfr",
+    "t": [
+     1.97,
+     2.53
+    ],
+    "craft": 3,
+    "note": "badge shape morphs while its word is erased and retyped"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "outro-cta",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "shape-morph",
+   "path-draw-stroke",
+   "typewriter",
+   "swap-replace"
+  ],
+  "communicates": "Form and message change together; the shape is the transition.",
+  "why_it_works": "Morphing the container (ribbon to horn, circle to rounded square) while its text deletes and retypes means the frame never cuts; the eye follows the shape into the new state.",
+  "visual_elements": "A brush ribbon or badge shape; the brand name or a word inside it.",
+  "layout": "Ribbon flares to the right edge (landscape) or downwards (portrait); badges centred.",
+  "sequence": [
+   "Container in its first state (wide ribbon, round badge with a word)",
+   "Retract or squash: ribbon trims to a short stub, circle squashes toward a square",
+   "Hold a beat (~0.4 s)",
+   "Expand into the new shape (horn flaring on a concave taper) or settle as the square",
+   "Text fills in: letters fade left to right inside the flare, or the old word deletes backwards and the new one types"
+  ],
+  "timing": {
+   "duration_s": "0.6-3",
+   "pacing": "Morph 0.1-0.9 s; retype ~2 frames per letter."
+  },
+  "easing": "Flare on C.land; retract on LIB['inOut.cubic']; fast morphs can be stepped on twos with a slight boil.",
+  "motion_character": "Elastic shape logic, crisp text.",
+  "typography": "Delete-and-retype (TextFx TypeOn reversed then forwards) or left-to-right fades.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Brush swish on the flare; keyboard ticks on the retype.",
+  "suitable_for": "Idents with a strong brand shape; before/after word swaps.",
+  "unsuitable_for": "Brands without a shape language.",
+  "complexity": 3,
+  "requirements": "Container path states with matching point counts.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ContainerMorphText",
+   "props": {
+    "paths": "string[] (shape states)",
+    "texts": "string[]",
+    "morphFrames": "number"
+   },
+   "build": [
+    "Interpolate path points between states (same point count) with the chosen ease",
+    "Horn: polygon whose right-end height grows on a concave taper as x extends",
+    "Text clipped by the container; TypeOn for retype; per-letter fade for the flare"
+   ]
+  },
+  "variations": [
+   "Badge morph with word erase and retype",
+   "Ribbon retracts then flares into a horn"
+  ],
+  "combines_with": [
+   "U-LOGO-LOCKUP-MAKE-ROOM",
+   "U-LOGO-MARK-AS-WIPER"
+  ],
+  "aliases": [
+   "ulztdhxu#0",
+   "53xyvnfr#0"
+  ],
+  "basis": "measured",
+  "notes": "Both sources measured.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-LOGO-RING-SHOCKWAVE",
+  "name": "An expanding ring from the mark flips the frame's colour or opens a hub",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "0nhbfwiv",
+    "t": [
+     1.85,
+     2.4
+    ],
+    "craft": 3,
+    "note": "app icon pop with an expanding colour ring that floods the frame"
+   },
+   {
+    "code": "v9e4szij",
+    "t": [
+     0.1,
+     0.9
+    ],
+    "craft": 2,
+    "note": "expanding ring as a two-state mask over the mark"
+   },
+   {
+    "code": "dwo5v9by",
+    "t": [
+     0.4,
+     2.4
+    ],
+    "craft": 2,
+    "note": "concentric ripple hub that opens to hold a title"
+   }
+  ],
+  "genres": [
+   "product-ad",
+   "ui-ux-walkthrough",
+   "saas-software-demo",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "app-demo",
+   "outro-cta",
+   "intro",
+   "process-steps"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "scale-burst",
+   "glow-pulse",
+   "iris-circle",
+   "reveal-by-shape-wipe",
+   "stagger-cascade"
+  ],
+  "communicates": "Impact: the brand arrives and changes the world around it.",
+  "why_it_works": "A ring travelling outward is a shockwave the eye follows to the edges; using it as the boundary of a colour change performs the scene transition and emphasises the logo in one move.",
+  "visual_elements": "Mark at centre; thick bright ring (or several concentric rings); background or mark tint inside vs outside the ring.",
+  "layout": "Centred; ring must reach the far corners (radius = half diagonal).",
+  "sequence": [
+   "Mark pops in (or a dot appears)",
+   "Ring grows from behind it",
+   "Inside the ring the background (or the mark's tint) is the new state",
+   "Ring reaches the frame edges; ground is now brand colour; optional title fades into the inner disc"
+  ],
+  "timing": {
+   "duration_s": "0.5-2",
+   "pacing": "Single hit 0.5-0.8 s; concentric hub ~2 s."
+  },
+  "easing": "Ring radius on LIB['out.expo'] or C.land; ring thickness thins as it grows; concentric rings staggered with react(i).",
+  "motion_character": "One hard hit, then quiet.",
+  "typography": "Title fades up in the centre once rings settle (hub variant).",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Bass hit or boom on the ring launch.",
+  "suitable_for": "Logo hits, colour-world transitions, outro CTAs, process hubs.",
+  "unsuitable_for": "Subtle editorial pieces.",
+  "complexity": 2,
+  "requirements": "Mark, two colour states.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RingShockwave",
+   "props": {
+    "mark": "ReactNode",
+    "from": "color",
+    "to": "color",
+    "rings": "number"
+   },
+   "build": [
+    "r = tween(frame, s, dur, 0, halfDiagonal, LIB['out.expo'])",
+    "New background drawn in a circle clipPath of radius r; ring stroke at r with width shrinking",
+    "Two-state mark: render the mark twice, inner tint clipped by the circle, outer tint by its inverse"
+   ]
+  },
+  "variations": [
+   "Ring as a two-state mask over an oversized mark",
+   "Concentric ripple hub that holds a title"
+  ],
+  "combines_with": [
+   "U-LOGO-OPEN-INSIDE-MARK-PULL-BACK",
+   "U-LOGO-HERO-POP-RETREAT-TO-LOCKUP"
+  ],
+  "aliases": [
+   "0nhbfwiv#0",
+   "v9e4szij#0",
+   "dwo5v9by#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-LIGHT-REVEALS-STILL-MARK",
+  "name": "The mark never moves; light uncovers it",
+  "family": "LOGO",
+  "tier": "signature",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "snm48ntg",
+    "t": [
+     2.2,
+     3.2
+    ],
+    "craft": 4,
+    "note": "door opens and casts the name in its light"
+   },
+   {
+    "code": "ty22gk2j",
+    "t": [
+     8.0,
+     10.0
+    ],
+    "craft": 3,
+    "note": "wordmark rising over a glowing horizon arc"
+   },
+   {
+    "code": "b83u0301",
+    "t": [
+     0.0,
+     6.6
+    ],
+    "craft": 2,
+    "note": "light-only reveal: a still metal logo is uncovered by moving highlights"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "cinematic-narrative",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "title-card",
+   "feature-showcase"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "premium-luxury",
+   "minimal-editorial",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "light-sweep",
+   "mask-reveal",
+   "other:light-only-reveal",
+   "ease-out-entrance"
+  ],
+  "communicates": "Gravitas: the brand was always there, now you can see it.",
+  "why_it_works": "Withholding motion from the subject and moving only light creates stillness and suspense; the reveal feels cinematic and premium.",
+  "visual_elements": "Dark ground; the logo or name; a light source (moving highlights across metal, a door's wedge of light on the floor, a glowing horizon arc).",
+  "layout": "Name centred or lying in the light wedge on the floor (perspective). Portrait: horizon arc low, name above.",
+  "sequence": [
+   "Near-black frame",
+   "Light appears (crack of a door, a highlight, a horizon glow)",
+   "Light widens or slides; the name is visible only where lit",
+   "Brightness rises to full",
+   "Optional dissolve from the lit/metal version to the flat logo"
+  ],
+  "timing": {
+   "duration_s": "0.7-6.6",
+   "pacing": "Door/wedge ~0.7 s crack-to-full; metal highlights can run ~6 s for slow idents."
+  },
+  "easing": "Light growth on LIB['inOut.sine'] or C.heavy; dissolve linear over ~0.7 s.",
+  "motion_character": "Still subject, moving light; no bounce.",
+  "typography": "Name can lie in floor perspective inside the light wedge.",
+  "camera_3d": "Optional 3D metal lockup lit by moving area lights (R3F Studio).",
+  "audio": "Recommended, not observed (clips were not listened to): Door creak or low drone into a swell; sunrise pad for the horizon variant.",
+  "suitable_for": "Premium and cinematic idents, title cards, story openings.",
+  "unsuitable_for": "Fast social hooks.",
+  "complexity": 3,
+  "requirements": "Mark; light shape (wedge polygon, gradient arc); optional 3D metal version.",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "LightReveal",
+   "props": {
+    "mark": "ReactNode",
+    "light": "'wedge' | 'sweep' | 'horizon'",
+    "frames": "number"
+   },
+   "build": [
+    "Wedge: polygon from door base whose far edge angle widens with door angle; use it as a mask over the name",
+    "Sweep: gradient highlight stripes moving across a dark mark with mix-blend 'screen'",
+    "Horizon: radial gradient arc at bottom; name opacity/brightness grey to white on C.land",
+    "Metal: R3F Studio extruded mark, animate a rect light position; crossfade to flat SVG"
+   ]
+  },
+  "variations": [
+   "Door opens and casts the name in its light",
+   "Moving highlights bring a metal logo out of black",
+   "Wordmark brightens over a glowing planet rim"
+  ],
+  "combines_with": [
+   "U-LOGO-OUTLINE-THEN-FILL",
+   "U-LOGO-TUMBLE-RESOLVES-FRONTAL"
+  ],
+  "aliases": [
+   "snm48ntg#0",
+   "b83u0301#0",
+   "ty22gk2j#2"
+  ],
+  "basis": "measured",
+  "notes": "Top source timing measured.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-LOGO-LINE-ENDS-IN-MARK",
+  "name": "A drawn line travels and the mark pops at its end point",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "29xr66ck",
+    "t": [
+     3.5,
+     5.33
+    ],
+    "craft": 3,
+    "note": "logo rides the tip of the line"
+   },
+   {
+    "code": "u4ufnhqa",
+    "t": [
+     2.0,
+     3.0
+    ],
+    "craft": 2,
+    "note": "statement lifts and a drawn line delivers the logo"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "data-viz-infographic",
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "chart-story",
+   "testimonial-quote",
+   "title-card",
+   "outro-cta"
+  ],
+  "tones": [
+   "calm",
+   "minimal-editorial",
+   "warm-friendly",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "ease-out-entrance",
+   "scale-burst"
+  ],
+  "communicates": "Everything leads here: the trend, the statement, the story ends at the brand.",
+  "why_it_works": "The eye follows a drawing line's tip; placing the logo at the terminus turns the line into an arrow pointing at the brand.",
+  "visual_elements": "A chart line or a curved connector from a headline; a small glowing logo badge at the end vertex.",
+  "layout": "Line from lower-left or from under the text; mark at the line's end (upper right for growth lines). Portrait: S-curve downward from headline to logo.",
+  "sequence": [
+   "Statement or chart is read",
+   "Headline lifts aside, or the chart line keeps drawing",
+   "Line draws to its end point",
+   "Mark pops on the end vertex with a glow and stays locked to it"
+  ],
+  "timing": {
+   "duration_s": "1-2",
+   "pacing": "Draw ~0.8-1 s; pop ~0.2 s."
+  },
+  "easing": "Draw on LIB['inOut.cubic']; pop springTo damping 0.55.",
+  "motion_character": "Directed, conclusive.",
+  "typography": "Headline lifts to top third before the line starts.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Rising whoosh along the draw, pop at the end.",
+  "suitable_for": "Data stories ending on the brand, statement-to-logo outros.",
+  "unsuitable_for": "Scenes without a line motif.",
+  "complexity": 2,
+  "requirements": "Line path; mark.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LineToMark",
+   "props": {
+    "path": "string",
+    "mark": "ReactNode",
+    "drawFrames": "number"
+   },
+   "build": [
+    "strokeDashoffset driven by progress; mark at getPointAtLength(total) popping when p reaches 1",
+    "Glow: duplicate mark blurred 12px at 60% opacity"
+   ]
+  },
+  "variations": [
+   "Mark rides the tip of a rising chart line",
+   "Curve draws down from a headline in an S"
+  ],
+  "combines_with": [
+   "U-LOGO-RING-CLOSE-TRIGGERS-MARK",
+   "U-LOGO-LEADER-REVEALS-IN-WAKE"
+  ],
+  "aliases": [
+   "29xr66ck#1",
+   "u4ufnhqa#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-LEADER-REVEALS-IN-WAKE",
+  "name": "A travelling leader (ball, spark trail) reveals the name or card in its wake",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "pxzhooa3",
+    "t": [
+     0.1,
+     3.4
+    ],
+    "craft": 3,
+    "note": "comet-trail sphere writes a wordmark in two passes"
+   },
+   {
+    "code": "l6q2p6s1",
+    "t": [
+     0.3,
+     1.2
+    ],
+    "craft": 2,
+    "note": "particle streak wipes a card into existence"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "outro-cta",
+   "intro"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "energetic",
+   "playful"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "trail-motion-blur",
+   "particle-burst",
+   "reveal-by-shape-wipe"
+  ],
+  "communicates": "The brand is written into being by a guiding hand.",
+  "why_it_works": "A small moving object gives the eye a pacing guide; content appearing just behind it feels caused by it, like handwriting.",
+  "visual_elements": "Small glossy ball with a thin trailing line, or a glowing spark trail; wordmark halves or a card revealed behind its edge.",
+  "layout": "Long curves across the frame; portrait: vertical S-curves, two-line wordmark.",
+  "sequence": [
+   "Leader enters from a corner on a long curve",
+   "Slows at an apex; the first part of the name appears beneath",
+   "Sweeps on; the second part appears (accent colour)",
+   "Leader exits; trail retracts or fades; card rotates level"
+  ],
+  "timing": {
+   "duration_s": "0.9-3.3",
+   "pacing": "Slow-in at the apex, fast sweeps between."
+  },
+  "easing": "Path progress on a custom ramp (LIB['ramp.slowMid']); reveal opacity tied to the leader passing each word.",
+  "motion_character": "Graceful, calligraphic.",
+  "typography": "Words appear after the leader passes (fade or mask), not before.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Sparkle trail whoosh, soft tone per word.",
+  "suitable_for": "Outros, wordmark reveals with two parts.",
+  "unsuitable_for": "Dense layouts.",
+  "complexity": 2,
+  "requirements": "Path; wordmark split into parts.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LeaderReveal",
+   "props": {
+    "path": "string",
+    "parts": "Array<{node, atProgress}>",
+    "frames": "number"
+   },
+   "build": [
+    "Leader position = getPointAtLength(len*ease(p)); trail = dash segment behind it",
+    "Each part fades/masks in when p passes atProgress (TextFx Sweep)",
+    "Spark variant: particles spawned at leader position each frame with rand(seed), fading over 10 frames; card clip follows the trail's edge"
+   ]
+  },
+  "variations": [
+   "Spark trail wipes a card into existence diagonally"
+  ],
+  "combines_with": [
+   "U-LOGO-LINE-ENDS-IN-MARK",
+   "U-LOGO-MARK-AS-WIPER"
+  ],
+  "aliases": [
+   "pxzhooa3#0",
+   "l6q2p6s1#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-SUPPORT-FALLS-AWAY",
+  "name": "The stage or container under the mark falls away and the mark takes the stage",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ta7h57ed",
+    "t": [
+     2.2,
+     4.0
+    ],
+    "craft": 3,
+    "note": "container dissolves to grain, logo inherits the stage"
+   },
+   {
+    "code": "caqwq9bd",
+    "t": [
+     0.3,
+     1.9
+    ],
+    "craft": 2,
+    "note": "stage falls away, logo stays (implied rise)"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro"
+  ],
+  "tones": [
+   "premium-luxury",
+   "minimal-editorial",
+   "calm",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "particle-burst",
+   "other:grain-dissolve",
+   "light-sweep",
+   "scale-burst"
+  ],
+  "communicates": "The brand stands on its own.",
+  "why_it_works": "Removing what held the logo (a tile, a glowing dome) while the logo stays creates an implied rise and promotes it from object-in-scene to hero.",
+  "visual_elements": "Logo inside a container tile or on a lit stage with light pillars; grain or a drop motion; tagline beneath at the end.",
+  "layout": "Centred; portrait friendly.",
+  "sequence": [
+   "Logo sits in a container or on a stage",
+   "Container surface turns grainy and dissolves outward, or stage and pillars drop out of frame",
+   "Logo glides to centre and scales up ~15%",
+   "Tagline condenses beneath"
+  ],
+  "timing": {
+   "duration_s": "1.6-2.5",
+   "pacing": "Dissolve ~1.6 s or drop ~0.5 s; logo move ~0.6 s."
+  },
+  "easing": "Drop on LIB['in.cubic']; logo settle on C.land; grain spread linear.",
+  "motion_character": "Quiet, elevating.",
+  "typography": "Tagline fades up after the logo settles.",
+  "camera_3d": "Optional true-3D stage.",
+  "audio": "Recommended, not observed (clips were not listened to): Low whoosh or granular dissolve; settle tone.",
+  "suitable_for": "Idents moving from product context to brand.",
+  "unsuitable_for": "Mid-scene logo moments.",
+  "complexity": 3,
+  "requirements": "Logo; container/stage layer.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "SupportFallsAway",
+   "props": {
+    "mark": "ReactNode",
+    "support": "ReactNode",
+    "mode": "'grain' | 'drop'"
+   },
+   "build": [
+    "'grain': mask the support with a noise threshold rising over time (SVG feTurbulence + feComponentTransfer)",
+    "'drop': support translateY to +H on LIB['in.cubic']",
+    "Mark: tween to centre and scale 1.15 on C.land"
+   ]
+  },
+  "variations": [
+   "Container dissolves to grain",
+   "Stage and light pillars drop away"
+  ],
+  "combines_with": [
+   "U-LOGO-LIGHT-REVEALS-STILL-MARK",
+   "U-LOGO-LOCKUP-MAKE-ROOM"
+  ],
+  "aliases": [
+   "ta7h57ed#0",
+   "caqwq9bd#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-LOGO-MARK-AS-CHARACTER",
+  "name": "The mark becomes part of a character: head, torso, or a mascot's prop",
+  "family": "LOGO",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "p1um23h8",
+    "t": [
+     4.6,
+     9.0
+    ],
+    "craft": 2,
+    "note": "logo badge becomes a figure's head"
+   },
+   {
+    "code": "ean37cla",
+    "t": [
+     0.1,
+     1.0
+    ],
+    "craft": 2,
+    "note": "logo as the head of a posed silhouette"
+   },
+   {
+    "code": "ogdkjfsu",
+    "t": [
+     1.17,
+     3.2
+    ],
+    "craft": 2,
+    "note": "mark sprouts a body-part silhouette to act out a trait"
+   },
+   {
+    "code": "irjvyi2q",
+    "t": [
+     0.3,
+     10.0
+    ],
+    "craft": 2,
+    "note": "mascot hugs the logo while it turns in place"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "3d-motion-product-viz"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "lower-third",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "bold-loud",
+   "corporate-clean",
+   "energetic"
+  ],
+  "tags": [
+   "spring-overshoot",
+   "ease-out-entrance",
+   "card-flip",
+   "element-carry-over",
+   "scale-burst",
+   "continuous-loop"
+  ],
+  "communicates": "The brand has a personality and acts out a trait.",
+  "why_it_works": "Giving the logo a body (or a body to the logo) anthropomorphises it instantly; a recognisable pose communicates a trait (thoughtful, strong, professional) in one frame.",
+  "visual_elements": "Round badge used as a head or torso; a simple silhouette (suit, flexing arms, posed figure) or a small mascot hugging the disc.",
+  "layout": "Figure centred or beside a short label; portrait suits full figures.",
+  "sequence": [
+   "Mark appears (flip, pop, or slide in with blur)",
+   "Silhouette fades up beneath or bursts out from behind with overshoot",
+   "Pose holds; label pops beside",
+   "Optional accent pulse (flex) or idle loop (disc rotates, character blinks)"
+  ],
+  "timing": {
+   "duration_s": "0.5-10",
+   "pacing": "Entry 0.5-2.5 s; idle loops run as long as needed."
+  },
+  "easing": "Silhouette burst springTo damping 0.55; head flip on LIB['inOut.cubic']; idle rotation linear.",
+  "motion_character": "Charming, characterful.",
+  "typography": "Short label next to the head.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Playful pop; character foley for the gesture.",
+  "suitable_for": "Mascot-friendly brands, social creators, recruitment and team intros.",
+  "unsuitable_for": "Serious corporate or luxury brands.",
+  "complexity": 2,
+  "requirements": "Round mark; silhouette art.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "MarkCharacter",
+   "props": {
+    "mark": "ReactNode",
+    "body": "ReactNode",
+    "pose": "string",
+    "idle": "boolean"
+   },
+   "build": [
+    "Body anchored so the mark sits at the neck point",
+    "Burst: body scale 0 to 1 from behind the mark with springTo",
+    "Idle: disc rotate frame*0.6 deg; blink every ~2 s with a 3-frame scaleY"
+   ]
+  },
+  "variations": [
+   "Badge becomes a suited presenter's head",
+   "Logo as head of a posed silhouette",
+   "Arms sprout from the mark and flex",
+   "Mascot hugs the turning disc"
+  ],
+  "combines_with": [
+   "U-LOGO-MARK-LANDS-ON-REAL-OBJECT",
+   "U-LOGO-HERO-POP-RETREAT-TO-LOCKUP"
+  ],
+  "aliases": [
+   "p1um23h8#0",
+   "ean37cla#0",
+   "ogdkjfsu#0",
+   "irjvyi2q#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-MARK-LANDS-ON-REAL-OBJECT",
+  "name": "A graphic mark is placed onto a real-world surface or prop",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "2g0pk97d",
+    "t": [
+     0.9,
+     4.2
+    ],
+    "craft": 2,
+    "note": "logo floats around the host and lands on their prop"
+   },
+   {
+    "code": "jser0n0p",
+    "t": [
+     0.9,
+     2.1
+    ],
+    "craft": 2,
+    "note": "stickers slapped onto a real-world object around the logo"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "intro",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "warm-friendly",
+   "bold-loud"
+  ],
+  "tags": [
+   "continuous-loop",
+   "physics-drop",
+   "collage-pop",
+   "spring-overshoot"
+  ],
+  "communicates": "The brand lives in the real world.",
+  "why_it_works": "Mixing a flat graphic with photography grounds the mark; a slap or drop onto a surface reads as physical placement.",
+  "visual_elements": "Photo or footage of a person with a prop or a street object; logo stickers or a floating mark.",
+  "layout": "Prop near centre; portrait friendly.",
+  "sequence": [
+   "Real-world plate established (person with empty prop, street object)",
+   "Mark floats around or stickers slap on one by one (scale 1.3 to 1)",
+   "Mark drops neatly onto the prop or the stickers settle"
+  ],
+  "timing": {
+   "duration_s": "0.9-3.3",
+   "pacing": "Float ~3 s, landing ~0.3 s; slaps ~0.15 s each, 0.2-0.3 s apart."
+  },
+  "easing": "Slaps with withBounce on scale; drop with C.land and a tiny squash.",
+  "motion_character": "Tactile, playful.",
+  "typography": null,
+  "camera_3d": "Match perspective of the surface (skew/rotate).",
+  "audio": "Recommended, not observed (clips were not listened to): Sticker slap sounds; soft thud on landing.",
+  "suitable_for": "Street-culture and social brands, merch.",
+  "unsuitable_for": "Pure graphic pieces without footage.",
+  "complexity": 2,
+  "requirements": "Real-world plate; die-cut mark with white border.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MarkOnRealObject",
+   "props": {
+    "plate": "ReactNode",
+    "marks": "ReactNode[]",
+    "targets": "Array<{x,y,rot,skew}>"
+   },
+   "build": [
+    "Slap: scale 1.3 to 1 with withBounce(C.land, 0.25); slight random rotation per sticker via rand()",
+    "Float: path with wiggle; final drop C.land",
+    "Add a soft drop shadow matching the plate's light"
+   ]
+  },
+  "variations": [
+   "Stickers slapped onto a street object",
+   "Mark floats around a host and lands on their tray"
+  ],
+  "combines_with": [
+   "U-LOGO-MARK-AS-CHARACTER"
+  ],
+  "aliases": [
+   "2g0pk97d#0",
+   "jser0n0p#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-MARK-REPLACES-LETTER",
+  "name": "The mark stands in for a letter of a word",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "zxagl3nd",
+    "t": [
+     5.4,
+     5.9
+    ],
+    "craft": 2,
+    "note": "logo tile replaces a letter in the final word"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "logo-reveal"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic"
+  ],
+  "tags": [
+   "swap-replace",
+   "scale-pop"
+  ],
+  "communicates": "The brand is part of the language of the message.",
+  "why_it_works": "Swapping one letter for the logo makes the word and the brand one unit; the eye notices the anomaly and remembers it.",
+  "visual_elements": "A word set in display type; a square logo tile sized to cap height, slightly rotated and glowing.",
+  "layout": "Word centred; portrait fine with short words.",
+  "sequence": [
+   "Word lands (whip)",
+   "Letters settle",
+   "Logo tile pops into the letter gap with slight overshoot",
+   "Glow settles"
+  ],
+  "timing": {
+   "duration_s": "~0.5",
+   "pacing": "A punctuating beat at the end of a line."
+  },
+  "easing": "Pop springTo damping 0.6.",
+  "motion_character": "Punchy.",
+  "typography": "Letter gap reserved at the tile width.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Pop on the beat.",
+  "suitable_for": "Hook openers, title cards.",
+  "unsuitable_for": "Long copy.",
+  "complexity": 1,
+  "requirements": "Word; mark tile.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "LetterSwapMark",
+   "props": {
+    "word": "string",
+    "index": "number",
+    "mark": "ReactNode"
+   },
+   "build": [
+    "Render word with the letter at index replaced by a spacer of cap-height width; place the tile there and springTo its scale"
+   ]
+  },
+  "variations": [
+   "Orb replaces a letter, then the camera dives into it"
+  ],
+  "combines_with": [
+   "U-LOGO-DIVE-THROUGH-MARK"
+  ],
+  "aliases": [
+   "zxagl3nd#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-SHUFFLED-LETTER-RESOLVE",
+  "name": "Wordmark letters appear one at a time in shuffled order",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "riul8gpm",
+    "t": [
+     0.3,
+     1.4
+    ],
+    "craft": 2,
+    "note": "wordmark resolves with letters in random order"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "outro-cta"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "other:random-order-letters",
+   "letter-stagger"
+  ],
+  "communicates": "Assembling, decoding, thinking.",
+  "why_it_works": "Random order prevents reading until near the end, so completion becomes the reveal.",
+  "visual_elements": "Wordmark beside a mark.",
+  "layout": "Lockup centred.",
+  "sequence": [
+   "Mark fades up",
+   "Letters pop in dim in a shuffled order",
+   "Each brightens with a touch of blur clearing",
+   "Last gap fills"
+  ],
+  "timing": {
+   "duration_s": "~1.1",
+   "pacing": "~0.1 s per letter."
+  },
+  "easing": "Per-letter opacity/blur on C.land; order from rand(seed).",
+  "motion_character": "Crisp, digital.",
+  "typography": "Per-letter appearance, no position motion.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Soft ticks per letter.",
+  "suitable_for": "Tech and AI brands, outro lockups.",
+  "unsuitable_for": "Long names.",
+  "complexity": 1,
+  "requirements": "Wordmark as text.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ShuffledLetters",
+   "props": {
+    "text": "string",
+    "seed": "number",
+    "perLetterFrames": "number"
+   },
+   "build": [
+    "Order = indices shuffled with rand(seed); letter i starts at order.indexOf(i)*perLetter; TextFx Scramble is a close variant"
+   ]
+  },
+  "variations": [
+   "Scramble glyphs before settling"
+  ],
+  "combines_with": [
+   "U-LOGO-LOCKUP-MAKE-ROOM"
+  ],
+  "aliases": [
+   "riul8gpm#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps the text family.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-LOGO-RULE-AS-TWO-SIDED-MASK",
+  "name": "A horizontal rule acts as a two-sided mask: elements rise above and drop below it",
+  "family": "LOGO",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "vpcjrkjq",
+    "t": [
+     0.4,
+     0.8
+    ],
+    "craft": 2,
+    "note": "divider rule as a two-sided mask (peek-over-ledge lockup)"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "intro",
+   "logo-reveal"
+  ],
+  "tones": [
+   "warm-friendly",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "mask-reveal",
+   "other:peek-over-ledge"
+  ],
+  "communicates": "A neat, layered lockup with a hint of play.",
+  "why_it_works": "One line serving as both horizon and mask gives two reveals for one gesture; small characters peeking over it add charm.",
+  "visual_elements": "A thin rule; top line and bottom brand line; optional tiny characters peeking.",
+  "layout": "Rule across centre; portrait friendly.",
+  "sequence": [
+   "Rule draws",
+   "Top elements rise out of the rule (clipped below it)",
+   "Brand line and second element slide down from it (clipped above it)"
+  ],
+  "timing": {
+   "duration_s": "~0.4-0.8",
+   "pacing": "Fast, one gesture."
+  },
+  "easing": "C.reveal for both reveals; rule draw on C.land.",
+  "motion_character": "Neat and quick.",
+  "typography": "Two text lines mirror each other.",
+  "camera_3d": null,
+  "audio": "Recommended, not observed (clips were not listened to): Single swish.",
+  "suitable_for": "Lockups, lower thirds, intros.",
+  "unsuitable_for": "Busy scenes.",
+  "complexity": 1,
+  "requirements": "Rule; two lines.",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "RuleMaskLockup",
+   "props": {
+    "top": "ReactNode",
+    "bottom": "ReactNode"
+   },
+   "build": [
+    "Two overflow-hidden containers meeting at the rule; translateY from ±100% to 0 with C.reveal (TextFx MaskRise both ways)"
+   ]
+  },
+  "variations": [
+   "Characters peeking over the ledge"
+  ],
+  "combines_with": [
+   "U-LOGO-LOCKUP-MAKE-ROOM"
+  ],
+  "aliases": [
+   "vpcjrkjq#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ }
+]

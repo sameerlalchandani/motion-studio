@@ -1,0 +1,65 @@
+{
+  "code": "s8rz3abh",
+  "title": "Google Search Bar Animation with Custom Text (Neon Style)",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a neon search-engine wordmark and search bar that opens and types a query",
+    "purpose": "'searching for X' insert for commentary videos",
+    "audience": "YouTube explainers, commentary channels",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "wordmark centred upper-middle, wide search bar below",
+    "palette_note": "charcoal noisy ground with violet radial glow; violet/lilac wordmark; lilac outline bar; white query text",
+    "lighting": "violet bloom behind the wordmark",
+    "depth": "flat-2d",
+    "texture": "animated noise in the ground (diff stays above flow on the strip)",
+    "hierarchy": "wordmark > query"
+  },
+  "typography": {"present": true, "faces": "clean sans caps in the field (est.)", "weights_scale": "~1.5% W", "placement": "inside the bar, left", "line_breaks": "one line", "kinetic": ["typewriter"], "readability": "low-medium; query is small"},
+  "motion": {
+    "summary": "The wordmark fades up small, the bar stretches open under it, and the pair scales up as the query types in. Then it just holds while the background noise flickers.",
+    "techniques": ["ease-out-entrance", "scale-burst"],
+    "easing": "bar opens and group scales with ease-out (est.)",
+    "timing": "wordmark 0.4–0.8 s; bar 1.1–1.5 s; scale-up and typing 1.5–2.6 s; motion decays by ~3.4 s; hold 3.47–6.03 s (measured)",
+    "principles": "overlap: typing starts while the group is still scaling",
+    "relationships": "wordmark and bar scale together as one group"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "short build, long hold"},
+  "camera_3d": {"moves": ["push-in"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["search-bar", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook"], "beats": [{"t": 2.4, "role": "hook", "what": "query finishes typing"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer bar with size keys, group scale keys, typewriter text, fractal noise background",
+    "remotion_approach": "bar div width interpolate; parent scale spring; char slice typing; animated noise via SVG feTurbulence seed per frame",
+    "assets_needed": "a wordmark",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Search bar stretches open under a wordmark, then types",
+      "technique_tags": ["typewriter", "ease-out-entrance"],
+      "t_start": 0.4, "t_end": 2.6,
+      "what": "A small wordmark fades up, a pill-shaped bar grows in width beneath it, and the group scales up while the query types in.",
+      "why_it_works": "Growing the bar before typing makes it read as 'opening' the tool, and scaling the group gives a gentle push-in without a camera.",
+      "sequence": ["wordmark fades up small", "pill bar grows horizontally from centre", "group scales ~1.6x", "query types left to right"],
+      "timing_easing": "~2.2 s total, ease-out (est.)",
+      "requirements": "wordmark, pill bar",
+      "suitable_for": "search hooks, question openers",
+      "unsuitable_for": "long queries",
+      "variations": "autocomplete list drops below; cursor clicks the search icon",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and functional; long empty hold and tiny query text",
+  "notable": false
+}

@@ -1,0 +1,86 @@
+{
+  "code": "kd571h91",
+  "title": "0X100x Style Minimal Vertical Text Slider",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "two tall dark cards with a short label and a thin curve each, sliding past as a horizontal carousel",
+    "purpose": "step through two short statements or trends, one card at a time",
+    "audience": "explainer and business-content viewers",
+    "genre": ["kinetic-typography", "data-viz-infographic"],
+    "use_case": ["list-reveal", "section-transition"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; tall portrait card in the upper half, next card peeking from the right edge; label upper-middle of the card",
+    "palette_note": "black; cards in charcoal top-to-black gradient with a faint hairline border; white light type; thin grey curve; tiny red end dot",
+    "lighting": "top-down gradient on cards",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "label > curve > neighbour cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans light/regular (est.)",
+    "weights_scale": "single label ~4% W",
+    "placement": "centred on card, upper third",
+    "line_breaks": "one line per card",
+    "kinetic": ["blur-in", "slide-in"],
+    "readability": "medium; label holds ~1.3 s per card"
+  },
+  "motion": {
+    "summary": "A card fades up and its label sharpens while a thin curve draws across it (rising on the first, falling on the second). The row then slides left so the next card takes centre, its curve drawing to a red end dot, and finally slides off.",
+    "techniques": ["carousel-wheel", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "slides ease-in-out; labels fade with blur (est.)",
+    "timing": "card 1 in 0.1–1.0 s; slide to card 2 ~2.0–2.5 s (flow rise ~2.3 s); card 2 curve ~2.4–2.9 s; exit slide ~3.4–3.7 s (estimated from strip peaks)",
+    "principles": "overlap: next card's label fades in during the slide",
+    "relationships": "cards move as one row; neighbour peeks set up the next beat"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.1, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "carousel advance"},
+      {"t": 3.4, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "exit to black"}
+    ],
+    "rhythm": "two even beats of ~1.5 s"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["ui-cards", "line-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "card 1 label with rising curve"},
+      {"t": 2.6, "role": "comparison", "what": "card 2 label with falling curve"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomped cards in a row, position keys on parent, trim-path curves",
+    "remotion_approach": "flex row with translateX = -index * (cardW + gap) via spring; SVG path stroke-dashoffset per card",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Peek carousel of statement cards with a drawn trend curve",
+      "technique_tags": ["carousel-wheel", "path-draw-stroke"],
+      "t_start": 0.1, "t_end": 3.7,
+      "what": "Tall cards sit in a row with the next one peeking in; each centred card shows one label and a hairline curve that draws across it, then the row slides on.",
+      "why_it_works": "The peek promises more; the curve gives each statement a direction (up/down) without numbers.",
+      "sequence": ["card centred, label blurs in", "curve draws", "row slides one card left", "next curve draws, ends on a dot"],
+      "timing_easing": "~1.5 s per card, ~0.5 s slides ease-in-out (est.)",
+      "requirements": "short labels",
+      "suitable_for": "pros/cons, trend pairs, multi-point lists",
+      "unsuitable_for": "dense copy",
+      "variations": "vertical stack; curve becomes a bar",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tasteful restraint but thin and dim; little to carry the eye",
+  "notable": false
+}

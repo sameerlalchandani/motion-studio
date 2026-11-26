@@ -1,0 +1,91 @@
+{
+  "code": "6azry26o",
+  "title": "8-Panel Rotating Loop Display",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.67 s) + motion strip + 1 strip 1.9–3.4 s @10fps (16 frames)",
+  "content": {
+    "subject": "a row of image cards curls into a ring threaded on a yellow line, then the ring rotates as the camera pulls back to show eight panels in a loop",
+    "purpose": "show a set of items as a continuous cycle",
+    "audience": "explainer, product and creator viewers",
+    "genre": ["2d-motion-graphics", "slideshow-photo-montage"],
+    "use_case": ["process-steps", "feature-showcase", "list-reveal"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "starts as a horizontal row at mid-height; ends as a centred ring of eight cards, each tangent to the circle, on a thin yellow ring line",
+    "palette_note": "charcoal vignette; each card a different saturated hue with a thin gold rim; yellow ring line as the connecting accent",
+    "lighting": "flat with slight card shadows",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "ring shape > individual cards"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "Four cards pop into a row one by one. The camera pushes in and the row starts to bend downward; a yellow line whips in from above and threads between the cards as they curl into an arc. The arc keeps rotating as the camera pulls back, revealing a full ring of eight that slowly decelerates to rest.",
+    "techniques": ["carousel-wheel", "ribbon-flow", "stagger-cascade", "orbit-rotation"],
+    "easing": "pops with slight overshoot; curl is ease-in; ring rotation decelerates smoothly to a stop (measured from strip / est.)",
+    "timing": "pops 0.1–1.5 s (~0.35 s apart); push-in 1.6–2.0 s; row bends 2.0–2.3 s; yellow line enters 2.2–2.6 s and links cards by ~2.7 s (measured from strip); ring rotates and camera pulls back 2.7–5.3 s; at rest by ~5.4 s (estimated)",
+    "principles": "follow-through: ring rotation eases out long after the curl; overlap: line arrives while cards are still curling",
+    "relationships": "cards stay tangent to the curve as it forms; the line is the spine that makes the row become a loop"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.0, "type": "morph", "duration": 0.8, "basis": "measured", "note": "straight row bends into an arc; detector reports cuts at 2.17 and 2.7 s"}
+    ],
+    "rhythm": "even pops, one long transformation, slow settle"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pull-out"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "loop"],
+    "beats": [
+      {"t": 1.5, "role": "setup", "what": "row of four"},
+      {"t": 2.7, "role": "reveal", "what": "row curls into a ring on a line"},
+      {"t": 5.3, "role": "loop", "what": "full ring of eight at rest"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cards placed along a path via expressions (bend from line to circle), yellow stroke with trim paths, ring rotation and camera scale keyframes",
+    "remotion_approach": "compute each card's position as a blend between a line layout and a circle layout (t from 0→1), rotate tangent; ring group rotate with Easing.out; SVG circle stroke draws for the line",
+    "assets_needed": "8 images",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Row bends into a ring threaded on a line, then spins to rest",
+      "technique_tags": ["carousel-wheel", "ribbon-flow", "shape-morph"],
+      "t_start": 2.0, "t_end": 5.4,
+      "what": "Items in a straight line curl into an arc while a thin line threads between them, and the arc keeps turning as the camera retreats until a complete ring of items is revealed.",
+      "why_it_works": "Turning a list into a loop visually says 'this is a cycle'; the threading line makes the items feel connected rather than just arranged.",
+      "sequence": ["row of items", "camera pushes in", "row bends downward into an arc", "line enters and threads between items", "arc rotates, camera pulls back", "full ring settles"],
+      "timing_easing": "curl ~0.7 s; rotation and pull-back ~2.6 s with long ease-out (measured / est.)",
+      "requirements": "6–10 items, a thin connector line",
+      "suitable_for": "cycles, feedback loops, recurring routines, product families",
+      "unsuitable_for": "linear processes with a clear end",
+      "variations": "ring unrolls back into a row; ring becomes a clock face",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the row-to-ring transformation is genuinely nice and reusable; card styling is placeholder-generic",
+  "notable": true
+}

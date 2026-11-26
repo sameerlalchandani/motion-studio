@@ -1,0 +1,76 @@
+{
+  "code": "08py7trp",
+  "title": "Golden Glow 3-Text Shift",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a main ringed word badge, then the camera shifts to discover two smaller satellite badges, ending on a row of three",
+    "purpose": "one main term with two supporting terms",
+    "audience": "explainers, social creators",
+    "genre": ["2d-motion-graphics", "kinetic-typography"],
+    "use_case": ["list-reveal", "title-card"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "final: horizontal row, large centre ring flanked by two small rings, all small in frame",
+    "palette_note": "charcoal radial ground; yellow ring outlines and text with soft yellow glow",
+    "lighting": "glow on rings",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "centre ring ~2x the satellites"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold caps (est.)",
+    "weights_scale": "centre ~3% W final; satellites ~1% W",
+    "placement": "inside rings",
+    "line_breaks": "one word",
+    "kinetic": ["scale-pop"],
+    "readability": "medium; satellites tiny at the end"
+  },
+  "motion": {
+    "summary": "The main badge grows from a dot to fill the centre. The camera then slides right to pick up one satellite, swings back left past centre to reveal the other with motion blur, and settles on the row while pulling back.",
+    "techniques": ["scale-burst", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "ease-in-out camera shifts with blur at peak speed (est.)",
+    "timing": "badge grows 0.0–0.6 s; shift right ~0.7–1.3 s; shift left ~1.4–2.2 s (largest strip peak ~1.9 s); recentre and pull back ~2.3–2.9 s; hold 2.9–5.0 s (measured)",
+    "principles": "overshoot-free but with ease-in-out sway that implies a handheld follow",
+    "relationships": "satellites are fixed in world space; only the camera moves"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "pop, sway right, sway left, settle, hold"},
+  "camera_3d": {"moves": ["pan", "pull-out"], "perspective": "2D with camera pan and zoom", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation"],
+    "beats": [{"t": 0.6, "role": "reveal", "what": "main term"}, {"t": 1.3, "role": "explanation", "what": "first supporting term"}, {"t": 2.5, "role": "explanation", "what": "second supporting term, full row"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D layout with camera or parent null position/scale keyframes, motion blur, ring stroke with glow",
+    "remotion_approach": "row of ring badges in one container; interpolate container translateX and scale through keyframes; CSS blur proportional to speed",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera sway discovers satellites around a hero term",
+      "technique_tags": ["trail-motion-blur", "ease-out-entrance"],
+      "t_start": 0.7, "t_end": 2.9,
+      "what": "After the hero badge lands, the frame sways to one side to find a smaller badge, sways back past the hero to find another, then pulls back to show the full row.",
+      "why_it_works": "Each satellite gets its own moment of discovery, and the final pull-back explains the relationship by size.",
+      "sequence": ["hero badge grows from a dot", "camera slides to satellite A", "camera swings to satellite B with blur", "recentre and zoom out"],
+      "timing_easing": "~2.2 s total, ease-in-out sways (est.)",
+      "requirements": "one main and two minor items on a shared canvas",
+      "suitable_for": "core idea plus supports, brand plus sub-brands",
+      "unsuitable_for": "equal-weight lists",
+      "variations": "vertical sway; satellites connected by lines on the pull-back",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "camera sway gives it life; final layout is tiny and the ring badges are generic",
+  "notable": false
+}

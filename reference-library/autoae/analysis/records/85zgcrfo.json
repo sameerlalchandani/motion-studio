@@ -1,0 +1,88 @@
+{
+  "code": "85zgcrfo",
+  "title": "Animated Circular Flowchart 4-Step Loop with Main Idea Highlight",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing dot that travels clockwise around a thin ring holding a central idea, stopping at four quadrant positions where a small label appears",
+    "purpose": "show a four-stage cycle around one core idea, as a seamless loop",
+    "audience": "explainer, business and education viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; ring centred upper-middle with the main idea inside; labels sit just outside the ring at the four diagonals",
+    "palette_note": "charcoal #141316 with radial vignette; thin magenta ring; hot pink dot with bloom; white glowing centre text; small grey labels",
+    "lighting": "bloom on the dot and a faint glow on the centre text",
+    "depth": "flat-2d",
+    "texture": "thin wispy arc lines trailing the dot",
+    "hierarchy": "centre idea > dot > active label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold sans caps for the centre; small sans labels (est.)",
+    "weights_scale": "centre ~5% W; labels ~1.5% W",
+    "placement": "centre text inside ring; labels outside at each stop",
+    "line_breaks": "one line each",
+    "kinetic": ["blur-in"],
+    "readability": "centre high; labels low"
+  },
+  "motion": {
+    "summary": "The dot rests at one quadrant with its label beside it, then glides a quarter turn clockwise trailing a brightened arc and wispy lines; the old label fades and the new one blurs in. After four stops it is back at the start, so the clip loops.",
+    "techniques": ["orbit-rotation", "trail-motion-blur", "glow-pulse", "continuous-loop"],
+    "easing": "slow ease-in-out quarter turns (est.)",
+    "timing": "moves peak at ~1.4, 4.0, 6.7, 9.4 s (flow peaks); each ~1.2 s; holds ~2.5 s each (measured holds 1.43–3.97, 4.13–6.67, 6.77–9.3 s)",
+    "principles": "follow-through: the bright trail fades after the dot stops",
+    "relationships": "dot constrained to the ring; labels tied to stop positions"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "even 2.7 s cycle per step, seamless loop"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "emissive dot"
+  },
+  "graphics": ["flow-diagram", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["explanation", "loop"],
+    "beats": [
+      {"t": 2.1, "role": "explanation", "what": "step 2 label shown"},
+      {"t": 10.6, "role": "loop", "what": "dot back at step 1"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) dot on a circular path driven by a rotation keyframe with easy ease; trim path arc trailing behind; label opacity keyframes",
+    "remotion_approach": "angle = interpolate with bezier per quarter; dot at centre + r*(cos, sin); trailing arc via SVG dasharray ending at the dot; labels fade by active index",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Cycle shown by one dot stepping around a ring",
+      "technique_tags": ["orbit-rotation", "trail-motion-blur"],
+      "t_start": 0.1, "t_end": 10.6,
+      "what": "A ring holds the core idea. A single glowing dot moves around it in quarter turns, and each stop reveals the label for that stage.",
+      "why_it_works": "A cycle is shown as literal motion around a centre, and one moving dot keeps focus on one stage at a time.",
+      "sequence": ["dot at stage 1 with label", "quarter-turn glide with a bright trailing arc", "label 1 fades, label 2 blurs in", "repeat to close the loop"],
+      "timing_easing": "~1.2 s glide, ~1.5 s rest, ease-in-out (measured peaks and holds)",
+      "requirements": "3–6 stages and one central idea",
+      "suitable_for": "feedback loops, life cycles, habit loops, PDCA",
+      "unsuitable_for": "linear processes with a start and end",
+      "variations": "ring segment lights up behind the dot; stage cards expand at each stop",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "calm and loopable; very sparse, labels tiny, magenta neon is stock",
+  "notable": false
+}

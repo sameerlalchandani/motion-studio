@@ -1,0 +1,106 @@
+{
+  "code": "vyevo1dz",
+  "title": "Multiple Logo Showcase Animation 6 Brand Marks",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "six coloured logo slots floating around a central line that swaps from one claim to another",
+    "purpose": "show that a product works with many brands, as a quick vertical logo cloud",
+    "audience": "SaaS and template sellers, agencies showing clients/partners",
+    "genre": ["logo-brand-ident", "saas-software-demo"],
+    "use_case": ["feature-showcase", "social-post"],
+    "tone": ["corporate-clean", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; text line centred; six marks in a loose ring around it (one hero mark below centre, five smaller around)",
+    "palette_note": "pale lavender ground with fine diagonal stripes; marks in violet, orange, teal, navy and green; dark grey text",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "fine diagonal line pattern",
+    "hierarchy": "line of copy > hero mark > five smaller marks"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light geometric sans (est.)",
+    "weights_scale": "~2.5% H light",
+    "placement": "centre, between the marks",
+    "line_breaks": "one line",
+    "kinetic": ["swap-replace", "word-by-word"],
+    "readability": "medium; first line ~1 s, second ~1.2 s"
+  },
+  "motion": {
+    "summary": "Logo marks drift in from beyond the frame with heavy depth-of-field blur and focus into a ring around the copy line. The line swaps words to a second claim, everything holds briefly, then the whole group whips sideways with motion blur and leaves an empty frame.",
+    "techniques": ["other:defocus-to-focus", "stagger-cascade", "trail-motion-blur"],
+    "easing": "ease-out drift into place; ease-in whip exit (est.)",
+    "timing": "marks drift and focus 0.0–1.5 s; copy swap 1.2–1.8 s; hold ~1.8–2.7 s; whip exit 2.7–3.2 s (flow peak ~3.1 s); empty 3.3–3.67 s (measured peak from strip, beats estimated)",
+    "principles": "overlap: marks are at different depths and land at different times",
+    "relationships": "marks converge from all directions toward the copy; then all leave on one shared vector"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.8, "type": "whip-pan", "duration": 0.4, "basis": "estimated", "note": "group exits with directional blur"}
+    ],
+    "rhythm": "drift in, swap, short hold, whip out"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "pan"],
+    "perspective": "2.5D with per-layer depth blur",
+    "parallax": "near marks move faster and blurrier than far ones",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "first claim among drifting logos"},
+      {"t": 1.8, "role": "proof", "what": "second claim with logos in a ring"},
+      {"t": 3.2, "role": "ending", "what": "whip out to empty"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D logo layers with camera depth-of-field, camera dolly; text swap by word animator; whip via position + motion blur",
+    "remotion_approach": "each logo absolute with z-depth -> scale + CSS blur proportional to distance from focus; interpolate depth to 0; whip with translateX and a directional blur filter",
+    "assets_needed": "six logo marks",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Logo cloud pulls focus into a ring around a claim",
+      "technique_tags": ["other:defocus-to-focus", "stagger-cascade", "parallax-layers"],
+      "t_start": 0.0, "t_end": 1.8,
+      "what": "Several logos start oversized and blurred near the lens, then drift back and sharpen into an even ring around a central line of copy.",
+      "why_it_works": "Depth blur gives a flat logo wall real dimension, and the convergence makes the copy the centre of the brands.",
+      "sequence": ["marks large, blurred, partly off-frame", "drift inward at staggered rates", "blur clears as each reaches its slot", "ring complete around the copy"],
+      "timing_easing": "~1.5 s total, ease-out (est.)",
+      "requirements": "4-8 logo marks, one copy line",
+      "suitable_for": "integrations, partner/client logos, 'works with' claims",
+      "unsuitable_for": "a single brand hero",
+      "variations": "ring slowly rotates; marks orbit in z",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Whole layout whips off with directional blur",
+      "technique_tags": ["whip-pan", "trail-motion-blur"],
+      "t_start": 2.7, "t_end": 3.3,
+      "what": "Everything on screen accelerates sideways together and smears into a directional blur, leaving a clean frame.",
+      "why_it_works": "A fast shared exit clears the stage in one beat and is easy to hide a cut in.",
+      "sequence": ["hold", "group accelerates", "heavy motion blur at peak", "frame empty"],
+      "timing_easing": "~0.4 s ease-in (est.)",
+      "requirements": "nothing special",
+      "suitable_for": "scene ends, beat hits",
+      "unsuitable_for": "slow, calm pieces",
+      "variations": "whip in the next scene from the opposite side",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "depth-of-field drift is a nice touch and the timing is snappy; flat placeholder logos and thin copy keep it stock",
+  "notable": false
+}

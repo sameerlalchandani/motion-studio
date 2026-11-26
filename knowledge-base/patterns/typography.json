@@ -1,0 +1,1656 @@
+[
+  {
+    "id": "TXT-LIVE-COUNTER",
+    "name": "Live number that counts to its value",
+    "family": "TXT",
+    "aliases": [
+      "TXT-LOG-COUNTDOWN"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 35,
+      "uses": 94
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "0.03–7.43",
+        "note": "race counters, linear at data-true rates (+0.1 vs +0.5 %/frame = the 5x claim)"
+      },
+      {
+        "video": "001",
+        "time_range": "27.20–27.37",
+        "note": "GHz flick 2.3→5.0 in 6 frames"
+      },
+      {
+        "video": "001",
+        "time_range": "110.43–112.13",
+        "note": "benchmark scores, expo-out over 51 frames"
+      },
+      {
+        "video": "010",
+        "time_range": "17.97–18.50",
+        "note": "usage meter 0→47% with bound bar, ease-in-out quad (60 fps)"
+      },
+      {
+        "video": "006",
+        "time_range": "132.0–134.0",
+        "note": "log-space countdown 288 K → 0.015 K, 2 sig figs (was TXT-LOG-COUNTDOWN)"
+      },
+      {
+        "video": "011",
+        "time_range": "8.30–18.45",
+        "note": "usage log, shot 2 (F5-MUSIC-TEMPLATE-DEMO)"
+      },
+      {
+        "video": "019",
+        "time_range": "5.20–7.97",
+        "note": "usage log, shot 4 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "002",
+        "time_range": "43.00–47.20",
+        "note": "usage log, shot 11 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "Numbers on screen are never static: every figure that matters counts from a start value to its true value. Race counters run linearly at rates proportional to the real data, so the speed difference itself is the evidence. Reveal counters (scores, clock speeds, percentages) run fast with an exponential ease-out and land on the spoken number. Values spanning orders of magnitude are interpolated in log space and shown to fixed significant figures so the decimals grow naturally. A bar or meter can be bound to the same value.",
+    "when_to_use": "Any spoken number that matters (scores, speeds, percentages, prices, temperatures). Use linear race mode when two quantities are compared by rate; log mode when the value crosses orders of magnitude.",
+    "animation_sequence": [
+      "frame 0 (on or just before the spoken number): value = from",
+      "reveal: value = interpolate with Easing.out(Easing.exp), lands at the end frame and holds",
+      "race: value increases by a fixed per-frame rate proportional to the real quantity",
+      "log: log10(value) interpolated with ease-in, displayed with toPrecision(2)",
+      "bound meters/bars read the same value every frame"
+    ],
+    "duration_s": "0.2–2.0 (GHz flick 6 f; usage meter 0.5 s; scores 1.7 s; log countdown 2.0 s)",
+    "easing": "expo-out (default reveal); variants: linear for rate races, easeInOutQuad for meters, easeInQuad on log10 for magnitude drops",
+    "visual_requirements": "Bold sans numerals (Figtree / Inter Bold), tabular-nums. Unit suffix (%, MB, W, K) at ~0.5× size. Bars in the stage accent colour.",
+    "reproduction": "Remotion: const t = frame - start; linear/expo: value = interpolate(t, [0, dur], [from, to], {easing: Easing.out(Easing.exp), extrapolateLeft:'clamp', extrapolateRight:'clamp'}); race: value = from + rate * t (rate proportional to the real data); log: const lg = interpolate(t,[0,dur],[Math.log10(from), Math.log10(to)],{easing:Easing.in(Easing.quad), extrapolateRight:'clamp'}); display Number(10**lg).toPrecision(2). Format with toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}); style fontVariantNumeric:'tabular-nums'. Bar width = value/max * trackWidth.",
+    "parameters": {
+      "from": 0,
+      "to": "number",
+      "startFrame": "spoken-number onset",
+      "durationFrames": "6–60 at 30 fps",
+      "mode": "reveal | race | meter | log",
+      "easing": "expoOut | linear | inOutQuad | inQuad",
+      "ratePerFrame": "race only",
+      "decimals": "int",
+      "sigFigs": "log only, 2",
+      "unitSuffix": "string",
+      "unitScale": 0.5,
+      "boundBar": "bool"
+    },
+    "measurements": {
+      "race": "+0.1 %/frame vs +0.5 %/frame (001 f57–f96)",
+      "ghz": "2.3, 3.4, 4.1, 4.6, 4.8, 5.0 over f816–f821 (001)",
+      "scores": "expo-out over 51 f (001 f3313–f3364)",
+      "meter": "0, 13, 30, 40, 45, 47 at 6-frame steps (010, 60 fps)",
+      "log": "288 @0.00, 131 @0.45, 30 @0.85, 3.4 @1.25, 0.20 @1.65, 0.024 @1.90, 0.015 final (006)"
+    },
+    "variants": [
+      "reveal expo-out",
+      "linear race at data-true rates",
+      "meter count-up with bound bar (ease-in-out)",
+      "log-space countdown with sig-fig formatting (merged TXT-LOG-COUNTDOWN)"
+    ],
+    "basis": "measured",
+    "notes": "TXT-LOG-COUNTDOWN merged in: same counter, the interpolation runs on log10(value). TXT-EVENT-RATE-RAMP and TXT-SCRAMBLE-SETTLE stay separate (event-synced phase; random-value decode). Also seen in excluded F6 skit reels (004, 005, 013). Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "TXT-EVENT-RATE-RAMP",
+    "name": "Counter ticks per visible event, then ramps geometrically to the real rate",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "043",
+        "time_range": "56.90–57.80",
+        "note": "drop hits 4..9 one per 2–3 f, then x2.6/frame to 50,000 as TIME hits 1.000000 s"
+      }
+    ],
+    "description": "A two-phase counter that makes a per-second rate feel physical. First it ticks one at a time, each tick on a visible event (a drop hitting, a request landing). Then it multiplies by ~2.6 every frame until it lands exactly on the spoken rate, while a TIME sub-readout reaches 1.000000 s. The viewer counts the first few, then feels the scale.",
+    "when_to_use": "A rate claim ('50,000 per second') where single events can be shown first.",
+    "animation_sequence": [
+      "phase 1: count += 1 on each visible event (every 2–3 f)",
+      "phase 2 (rampStart): value = min(target, lastCount × 2.6^(f − rampStart))",
+      "end frame: value = target, TIME = 1.000000 s, hold"
+    ],
+    "duration_s": "0.9",
+    "easing": "linear singles, then exponential (×2.6/frame), hard stop",
+    "visual_requirements": "LCD or mono counter with a TIME sub-readout. Digits ~#FFEDCE.",
+    "reproduction": "Remotion: const v = f < rampStart ? hitCount(f) : Math.min(target, Math.round(base * 2.6 ** (f - rampStart))); time = f >= end ? 1 : (f - start) / fps * smallFactor; render v.toLocaleString('en-US') and time.toFixed(6) + ' s'.",
+    "parameters": {
+      "eventFrames": "array of hit frames",
+      "base": 9,
+      "growthPerFrame": 2.6,
+      "target": "number",
+      "timeReadout": true
+    },
+    "measurements": {
+      "sequence": "4,5,6,7,8,9 (f1707–1724), 23, 61, 159, 415, 1,083, 2,823, 7,359, 19,182, 50,000 at f1734",
+      "position": "bottom-right LCD ~0.66–0.73 H",
+      "colors": [
+        "#FFEDCE digits"
+      ]
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-SCRAMBLE-SETTLE",
+    "name": "Glyph scramble that resolves to the real value",
+    "family": "TXT",
+    "aliases": [
+      "TXT-CIPHER-SWEEP"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 5
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "021",
+        "time_range": "39.8–40.13",
+        "note": "whole-value mode: 6.0550, 1.9443, 0.8615, 0.0308, 0.0287 → locks on 0.0212"
+      },
+      {
+        "video": "026",
+        "time_range": "24.93–25.47",
+        "note": "sweep mode: card number replaced by hex L→R ~2 chars/frame, boundary glyph scrambles (was TXT-CIPHER-SWEEP)"
+      },
+      {
+        "video": "025",
+        "time_range": "19.00–21.03",
+        "note": "usage log, shot 8 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "043",
+        "time_range": "7.10–10.03",
+        "note": "usage log, shot 3 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "044",
+        "time_range": "47.87–52.67",
+        "note": "usage log, shot 9 (F2-CHAPTER-FLIP-SYSTEM)"
+      }
+    ],
+    "description": "Monospace text that decodes rather than counts. In whole-value mode a number cycles through unrelated random values of shrinking magnitude and then locks on the true value, reading as bits decoding into a number. In sweep mode one string is replaced by another left to right, with a random glyph at the moving boundary, then the result reflows. No blur, no sound cue needed.",
+    "when_to_use": "Computed or encoded values: a model output, a hash, encryption, a lookup result. Use whole mode for a number, sweep mode for transforming one string into another.",
+    "animation_sequence": [
+      "whole: frames 0..N−1 show seeded random values scaled by (1−t)^2, dim; frame N: real value, white",
+      "sweep: per frame, chars with index < k·frame show the target, the boundary char shows a random glyph, the rest the source",
+      "sweep end: longer result reflows (e.g. into two centred lines), then a label (AES-256) appears"
+    ],
+    "duration_s": "0.33 (whole, ~10 f) – 0.57 (sweep, 17 f)",
+    "easing": "whole: decreasing magnitude (est. (1−t)^2); sweep: linear",
+    "visual_requirements": "Mono face (JetBrains Mono-like). Scrambling values dimmer than the locked value.",
+    "reproduction": "Remotion: const rnd = random(`${seed}-${frame}`). Whole: if frame < N, value = (rnd * 10) * (1 - frame/N)**2, formatted to the same decimals, color '#8A8A8A'; else the real value, '#FFFFFF'. Sweep: const k = Math.floor(frame * charsPerFrame); text = target.split('').map((c,i) => i < k ? c : i === k ? GLYPHS[Math.floor(rnd*GLYPHS.length)] : source[i] ?? '').join('').",
+    "parameters": {
+      "mode": "whole | sweep",
+      "frames": "10 (whole)",
+      "charsPerFrame": "2 (sweep)",
+      "source": "string",
+      "target": "string",
+      "seed": "string",
+      "magnitudeCurve": "(1-t)^2"
+    },
+    "measurements": {
+      "whole": "f1194 dim 6.0550, f1196–1202 random, f1204 0.0212 locked (021)",
+      "sweep": "f748 first char scrambles, f749–761 ~2 chars/frame, f762–764 reflow to 2 lines, f765 label (026)"
+    },
+    "variants": [
+      "whole-value decode",
+      "left-to-right cipher sweep (merged TXT-CIPHER-SWEEP)"
+    ],
+    "basis": "mixed",
+    "notes": "Related but kept separate: TXT-SPLIT-FLAP-BOARD (physical flap cells + fly-in), TXT-FONT-MORPH (typeface change), TXT-PILL-STRIKE-RELABEL (strike + chip insert)."
+  },
+  {
+    "id": "TXT-UNIT-ESCALATION-ROLL",
+    "name": "Unit word rolls up million → billion → trillion while the figure holds",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "026",
+        "time_range": "4.13–4.43",
+        "note": "'$1.9' fixed, unit slot rolls twice to 'trillion'"
+      }
+    ],
+    "description": "The number stays fixed (e.g. '$1.9') while the unit word beside it rolls vertically through bigger magnitudes and lands on the true one. A quick gag that builds scale.",
+    "when_to_use": "A spoken figure whose magnitude is the surprise. One-off; don't repeat within a reel.",
+    "animation_sequence": [
+      "f0–3: 'million' rolls up, 'billion' in",
+      "f4: hold",
+      "f5–9: 'billion' → 'trillion', hold"
+    ],
+    "duration_s": "0.3",
+    "easing": "ease-in-out",
+    "visual_requirements": "Bold sans figure; unit slot with overflow hidden.",
+    "reproduction": "Remotion: overflow:hidden slot one line tall; inner column of units; translateY = -lineHeight * stepIndex, each step interpolate over 4 frames with Easing.inOut(Easing.cubic), 1-frame hold between steps.",
+    "parameters": {
+      "figure": "string",
+      "units": [
+        "million",
+        "billion",
+        "trillion"
+      ],
+      "framesPerStep": 4,
+      "holdFrames": 1
+    },
+    "measurements": {
+      "position": "figure line ~0.33 H"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Narrow gag; kept as rare."
+  },
+  {
+    "id": "TXT-TIMELAPSE-CLOCK",
+    "name": "Time-lapse HUD: clock that accelerates with a live speed multiplier",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 5
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "011",
+        "time_range": "0.00–25.80",
+        "note": "REC dot, 'TIME-LAPSE', '>> xN · since 7:40pm', mono HH:MM:SS; freezes at 04:12:33"
+      },
+      {
+        "video": "025",
+        "time_range": "19.00–21.03",
+        "note": "usage log, shot 8 (F2-CHAPTER-FLIP-SYSTEM)"
+      }
+    ],
+    "description": "A rounded dark HUD card with a blinking red REC dot, a tracked 'TIME-LAPSE' label, a '>> xN · since 7:40pm' sub-line and a large mono HH:MM:SS clock. The clock runs at real time for about a second, then ramps; the xN multiplier counts up with it and always matches the true rate. Stopping the clock marks the work as done. It turns a long process into a few seconds while staying honest about the compression.",
+    "when_to_use": "Showing long-running work (an agent building, a render, a job) compressed into a short shot.",
+    "animation_sequence": [
+      "f0–29: 00:00:00, x1, dot blinking",
+      "f30: 00:00:01 (real time)",
+      "f57: multiplier starts climbing x2, x4, x7…",
+      "3.1 s x99, 5.0 s x290, 9 s ~x585, 21.5 s x850",
+      "end (25.6 s): clock freezes (04:12:33), completion"
+    ],
+    "duration_s": "5–25.6 (shot-length)",
+    "easing": "ease-in ramp (~93x per s gain for 2–9 s, then ~24x per s)",
+    "visual_requirements": "Mono clock (JetBrains Mono Bold), card #0F0F0F with ~#383838 1–2 px stroke, radius ~10 px, on #090909.",
+    "reproduction": "Remotion: rate(t) = interpolate(t,[0,1.9,9,21.5],[1,1,585,850],{extrapolateRight:'clamp'}); clockSeconds = Σ rate(f/fps)/fps over frames 0..frame (precompute a cumulative array); format HH:MM:SS; multiplier = Math.round(rate). REC dot opacity = Math.floor(frame/15) % 2. Freeze both at the end frame.",
+    "parameters": {
+      "rateKeyframes": {
+        "t": [
+          0,
+          1.9,
+          9,
+          21.5
+        ],
+        "rate": [
+          1,
+          1,
+          585,
+          850
+        ]
+      },
+      "since": "7:40pm",
+      "endFrame": "int",
+      "blinkFrames": 15
+    },
+    "measurements": {
+      "size_px": "clock cap height 50 px (4.6% W) at x 613–920, y 266–315; label 17 px tall; card 894×100 at x 60, y 242",
+      "colors": [
+        "#E45B76 dot",
+        "#C2717F label",
+        "#FCFCFC clock",
+        "#0F0F0F card",
+        "#090909 bg"
+      ],
+      "position": "card top 12.6% H, 60 px side margins"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-LEADER-CALLOUT",
+    "name": "Small label blurs in on its target, usually via a hairline leader",
+    "family": "TXT",
+    "aliases": [
+      "TXT-SPEC-LABEL-FADE"
+    ],
+    "tier": "core",
+    "frequency": {
+      "videos": 29,
+      "uses": 130
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "003",
+        "time_range": "0.25–69.0",
+        "note": "tracked uppercase labels (GLASS, WIRES); leader draws, text blurs in ~4 f later (60 fps)"
+      },
+      {
+        "video": "002",
+        "time_range": "8.5–12.8",
+        "note": "sentence-case variant: elbow leader, white bold label + grey sub-label"
+      },
+      {
+        "video": "006",
+        "time_range": "throughout",
+        "note": "3D-anchored labels riding the camera"
+      },
+      {
+        "video": "001",
+        "time_range": "0.87–0.93",
+        "note": "under-object spec label, no leader, 2-frame blur-in (was TXT-SPEC-LABEL-FADE)"
+      },
+      {
+        "video": "008",
+        "time_range": "7.00–8.47",
+        "note": "usage log, shot 3 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "019",
+        "time_range": "0.00–2.13",
+        "note": "usage log, shot 1 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "022",
+        "time_range": "7.73–8.90",
+        "note": "usage log, shot 4 (F5-MUSIC-TEMPLATE-DEMO)"
+      }
+    ],
+    "description": "The house way to name things on stage. A 1 px hairline (straight, angled or with an elbow) draws from the label slot to the target, then a small white label blurs in over 1–2 frames, optionally followed by a grey sub-label (often a source or value). Without a target point it becomes a tracked uppercase spec label sitting under the object ('HP ENVY 13 · 2018'). Labels never fade slowly; they snap in with a short blur.",
+    "when_to_use": "Naming parts, values or states of an object or diagram as the voice mentions them; spec lines under a hero object.",
+    "animation_sequence": [
+      "frames 0–2: leader path draws (dashoffset 100%→0), ease-out",
+      "+1…+4 f: label mounts at blur(4–6px), opacity 0.5",
+      "+1 f: sharp; optional grey sub-label blurs in 1–2 f later",
+      "3D-anchored: re-project the anchor every frame so label and leader ride with the camera"
+    ],
+    "duration_s": "0.05–0.2",
+    "easing": "leader ease-out; label 1–2 frame blur step",
+    "visual_requirements": "Tracked uppercase: Inter/Figtree SemiBold 14–30 px at 1080 w, letter-spacing ~0.12–0.15em, #FFFFFF or light grey #D0D0D0, middle dot '·' as separator. Sentence case: SemiBold 26–28 px white + Regular ~18 px #898989 sub-label. Leader 1 px white or grey.",
+    "reproduction": "Remotion: <Callout anchor={[x,y]} at={[lx,ly]} elbow?>. SVG path M anchor L elbow L labelPoint, pathLength=1, strokeDasharray 1, strokeDashoffset = interpolate(t,[0,2],[1,0],{easing:Easing.out(Easing.cubic),extrapolateRight:'clamp'}). Label: t' = t - labelDelay (1–4 f); t'==0 -> {filter:'blur(5px)', opacity:0.5}; t'>=1 -> sharp. For 3D, compute screen anchor from the camera projection each frame. No-leader mode: skip the path, keep the blur step.",
+    "parameters": {
+      "text": "string",
+      "subText": "string?",
+      "case": "upper-tracked | sentence",
+      "leader": "none | straight | angled | elbow | curved",
+      "anchor": "[x,y] or 3D point",
+      "drawFrames": "2–5",
+      "labelDelayFrames": "1–4",
+      "blurPx": "4–6",
+      "trackingEm": "0.12–0.15"
+    },
+    "measurements": {
+      "tracked_caps": "cap 25 px, 335 px wide 'HP ENVY 13 · 2018' (001); ~20–24 px caps (003); 14–20 px caps on 3D (006)",
+      "sentence_case": "labels left-aligned x ~66 px; rows y 1219–1260 (002 f480)",
+      "frames": "line f1980–1984, label blurred f1985, sharp f1986 (002)"
+    },
+    "variants": [
+      "tracked uppercase on hairline (house default)",
+      "sentence case with grey sub-label (002)",
+      "spec label under object, no leader (merged TXT-SPEC-LABEL-FADE)",
+      "3D-anchored, rides the camera (006)",
+      "curved connector between two objects (002)"
+    ],
+    "basis": "measured",
+    "notes": "TXT-SPEC-LABEL-FADE merged in: same 1–2 frame blur-in label, leader optional. Renaming a label in place: TXT-LABEL-SWAP-INPLACE. Also seen in excluded F6 skit reels (013). Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "TXT-LABEL-SWAP-INPLACE",
+    "name": "Label keeps its slot and leader while its text changes",
+    "family": "TXT",
+    "aliases": [
+      "TXT-LABEL-RENAME-CROSSFADE"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 4
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "033",
+        "time_range": "22.20–22.30",
+        "note": "BLADDER 350 PSI → YOUR TIRE 35 PSI, 1–2 f ghost"
+      },
+      {
+        "video": "033",
+        "time_range": "27.67–28.33",
+        "note": "AIR → DENT"
+      },
+      {
+        "video": "035",
+        "time_range": "43.73–43.87",
+        "note": "HYDROGEN → HELIUM after two objects merge: fade out, 2 f gap, fade in (was TXT-LABEL-RENAME-CROSSFADE)"
+      },
+      {
+        "video": "038",
+        "time_range": "14.63–19.20",
+        "note": "usage log, shot 4 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "A leader label stays anchored to the same slot and line while its text changes to a new value: a comparison value, or a new name after the object transforms. A 1–2 frame ghost or a short fade-out / gap / fade-in sits between old and new, so the viewer reads it as the same thing re-titled.",
+    "when_to_use": "Comparisons in the same spot (theirs vs yours), or an object that changes identity (merge, reaction, upgrade).",
+    "animation_sequence": [
+      "old label holds",
+      "step mode: 1–2 f where the outgoing label ghosts at 2 px blur under the incoming one",
+      "fade mode: old opacity 1→0 over 2 f, 2 f empty, new 0→1 over 2 f",
+      "new label holds in the same slot"
+    ],
+    "duration_s": "0.07–0.13",
+    "easing": "step / linear fades",
+    "visual_requirements": "Label component with a stable anchor; tracked caps ~18–26 px, #FFFFFF.",
+    "reproduction": "Remotion: two Text layers in one anchored container. Step: outgoing opacity interpolate(t,[0,2],[1,0]) with filter blur(2px), incoming opacity interpolate(t,[0,2],[0,1]). Fade: outgoing [0,2]→[1,0], incoming [4,6]→[0,1]. Container width snaps to the new text.",
+    "parameters": {
+      "from": "string",
+      "to": "string",
+      "mode": "ghost | fade-gap",
+      "fadeFrames": 2,
+      "gapFrames": "0–2"
+    },
+    "measurements": {
+      "size_px": "caps ~18–20 px tracked ~0.15em (033); ~22–26 px (035)",
+      "frames": "f1312 fading, f1314–1315 gap, f1316 new (035)"
+    },
+    "variants": [
+      "1–2 f ghost (033)",
+      "fade-out, gap, fade-in (035)"
+    ],
+    "basis": "mixed",
+    "notes": "TXT-LABEL-RENAME-CROSSFADE merged in: same move, the trigger differs (comparison vs transformation)."
+  },
+  {
+    "id": "TXT-LETTER-GLOW",
+    "name": "Specific letters inside a label light up with a glow",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "014",
+        "time_range": "31.07–31.17",
+        "note": "the two L's in 'hello' turn orange with bloom"
+      }
+    ],
+    "description": "Individual glyphs inside a word label shift to an accent colour with a soft glow to point at the detail being discussed (repeated letters, a typo, a suffix).",
+    "when_to_use": "When the voice talks about particular letters or characters of a word.",
+    "animation_sequence": [
+      "f0: label white",
+      "f3: chosen letters orange with bloom, hold"
+    ],
+    "duration_s": "0.1",
+    "easing": "3-frame linear",
+    "visual_requirements": "Label split per glyph; accent ~#F09030.",
+    "reproduction": "Remotion: span per letter; for highlighted indices color = interpolateColors(t,[0,3],['#FFFFFF','#F09030']), textShadow `0 0 ${interpolate(t,[0,3],[0,14])}px rgba(240,144,48,0.8)`.",
+    "parameters": {
+      "text": "string",
+      "indices": "int[]",
+      "color": "#F09030",
+      "glowPx": 14,
+      "frames": 3
+    },
+    "measurements": {
+      "colors": [
+        "orange ~#F09030 (est.)"
+      ]
+    },
+    "variants": [],
+    "basis": "mixed",
+    "notes": "One use, but cheap and reusable."
+  },
+  {
+    "id": "TXT-STATUS-STAMP-TAG",
+    "name": "Tilted stamp tag slides in with motion blur to give a verdict",
+    "family": "TXT",
+    "aliases": [
+      "TXT-NEGATION-TAG"
+    ],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 5
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "031",
+        "time_range": "6.70–6.83",
+        "note": "outlined blue pill 'IN LIBRARY' with Steam icon, from the right; also 11.6, 14.4, 16.53"
+      },
+      {
+        "video": "013",
+        "time_range": "29.93–30.07",
+        "note": "negative polarity: white pill 'AI VIDEO' + red circled X, from the left (was TXT-NEGATION-TAG)"
+      }
+    ],
+    "description": "A recurring verdict label: a pill tilted about −8° with an icon and uppercase tracked text, slightly stamp-textured. It slides in with heavy motion blur and settles in ~4 frames beside or on the corner of the subject, exactly on the spoken word, and holds. Positive polarity states what something is ('PLAYABLE NOW'); negative polarity states what it is not (red X, 'AI VIDEO').",
+    "when_to_use": "Per-beat verdicts in a list or showcase; myth-busting ('this is NOT …').",
+    "animation_sequence": [
+      "f0: faint, offset ±60–200 px, blur 6–10 px",
+      "f2: near position, slightly large",
+      "f4: settled, rotate −8°, holds"
+    ],
+    "duration_s": "0.13",
+    "easing": "ease-out (cubic), no overshoot",
+    "visual_requirements": "Positive: outlined pill, 2 px stroke ~#98B8E8, fill ~#1D2764, text ~#C9DBF8, icon left. Negative: white pill, #111111 bold caps, red circled X ~#E5484D. ~300×60 px.",
+    "reproduction": "Remotion: e = interpolate(t,[0,4],[0,1],{easing:Easing.out(Easing.cubic),extrapolateRight:'clamp'}); transform `translateX(${(1-e)*dx}px) rotate(-8deg) scale(${1+0.05*(1-e)})`; opacity = e; filter blur(${(1-e)*8}px). dx = +60 (from right) or -200 (from left).",
+    "parameters": {
+      "text": "string",
+      "icon": "asset?",
+      "polarity": "positive | negative",
+      "from": "left | right",
+      "dxPx": "60–200",
+      "rotateDeg": -8,
+      "frames": 4,
+      "anchor": "subject corner"
+    },
+    "measurements": {
+      "positive": "~300×60 px, lower-right of card, y ~0.60 H (031)",
+      "negative": "~0.06–0.42 W, ~0.46 H (013)",
+      "colors": [
+        "#98B8E8 / #1D2764 / #C9DBF8 positive",
+        "#FFFFFF / #111111 / #E5484D negative"
+      ]
+    },
+    "variants": [
+      "positive outlined stamp (031)",
+      "negative white pill with red X (merged TXT-NEGATION-TAG)"
+    ],
+    "basis": "mixed",
+    "notes": "TXT-NEGATION-TAG merged in: the 031 spec itself calls the stamp its 'positive sibling'; mechanics identical, only polarity and direction differ. Also seen in excluded F6 skit reels (013). Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "TXT-PILL-STRIKE-RELABEL",
+    "name": "Status pill strikes its claim and scrambles into the corrected one",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "031",
+        "time_range": "1.40–2.33",
+        "note": "'P1 SINGLE PLAYER' → strike → '2 PLAYERS' + P2 chip → '· CO-OP'"
+      }
+    ],
+    "description": "A status pill above the hero updates its claim in place: a red strike runs through the outgoing word, the letters scramble into the new label, a new colour chip is inserted next to the existing one, and a suffix appends on its spoken word. The pill widens smoothly each time. It shows a correction or upgrade as an edit, not a replacement.",
+    "when_to_use": "When the story corrects or upgrades a claim ('single player… no, two players, co-op').",
+    "animation_sequence": [
+      "f0: red strike line scaleX 0→1 through the outgoing word",
+      "f16: letters scramble for 3–4 f into the new label",
+      "f18–20: new label settled, colour chip inserted, pill width springs wider",
+      "f26–28: suffix appended on its spoken word, width grows again"
+    ],
+    "duration_s": "0.93",
+    "easing": "steps for glyphs; width spring / ease-out",
+    "visual_requirements": "Dark pill #121722 with thin blue-grey stroke; uppercase tracked SemiBold ~34 px; square P-chips in legend colours (P1 #4868A8, P2 ~#D8A848); strike red.",
+    "reproduction": "Remotion: strike div height 3 px, red, transform scaleX(interpolate(t,[0,3],[0,1])) origin left. Scramble: per char random glyph for 3–4 frames then target. Pill width = spring({frame: t - changeFrame, fps, config:{damping:20, stiffness:200}}) between measured old and new text widths. Chip: scale 0→1 over 3 f.",
+    "parameters": {
+      "from": "string",
+      "to": "string",
+      "suffix": "string?",
+      "chipColor": "hex",
+      "scrambleFrames": "3–4"
+    },
+    "measurements": {
+      "size_px": "pill 750×111 px final incl. glow (f84)",
+      "position": "centre y 0.32 H",
+      "colors": [
+        "P1 #4868A8",
+        "P2 ~#D8A848",
+        "fill #121722"
+      ]
+    },
+    "variants": [],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "TXT-TYPEWRITER-CURSOR",
+    "name": "Text types on with a visible bar cursor",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 7,
+      "uses": 14
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "002",
+        "time_range": "56.17–56.43",
+        "note": "name under a portrait at ~1.3 chars/frame, then grey title sub-label"
+      },
+      {
+        "video": "019",
+        "time_range": "98.90–106.13",
+        "note": "usage log, shot 22 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "030",
+        "time_range": "10.10–12.83",
+        "note": "usage log, shot 3 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "021",
+        "time_range": "8.70–15.50",
+        "note": "usage log, shot 4 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "A name, prompt or command types on character by character with a visible bar cursor, then a grey sub-label appears. Reads as 'someone is entering this', which suits names under portraits, prompts and terminal commands.",
+    "when_to_use": "Names under portraits, prompts or commands being entered, search queries.",
+    "animation_sequence": [
+      "frame 0: cursor alone",
+      "~1.3 chars per frame (30 fps) until complete",
+      "cursor blinks; grey sub-label blurs in"
+    ],
+    "duration_s": "0.27 for a short name; scales with length",
+    "easing": "linear",
+    "visual_requirements": "Figtree SemiBold white ~22 px (names) or the UI's mono face (prompts); cursor bar same colour, 2 px wide.",
+    "reproduction": "Remotion: const n = Math.floor((frame - start) * charsPerFrame); text.slice(0, n) + <span style={{opacity: Math.floor(frame/8)%2 ? 0 : 1}}>|</span>. Sub-label blur-in 2 f after n >= text.length.",
+    "parameters": {
+      "text": "string",
+      "charsPerFrame": 1.3,
+      "cursor": "bar",
+      "blinkFrames": 8,
+      "subLabel": "string?"
+    },
+    "measurements": {
+      "frames": "'K|' f1685, 'Ken |' f1687, 'Ken Koci|' f1690, full f1693 (002)"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-CREDIT-LABEL",
+    "name": "Two-line credit: bold sans title over italic serif byline",
+    "family": "TXT",
+    "aliases": [
+      "TXT-CREDIT-LOWER-THIRD"
+    ],
+    "tier": "common",
+    "frequency": {
+      "videos": 5,
+      "uses": 13
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "008",
+        "time_range": "4.43–8.47",
+        "note": "'flat Earth explainer' / 'with Claude Code' at ~0.83 H; blurs in 2 f after the cut over 4 f"
+      },
+      {
+        "video": "009",
+        "time_range": "3.97–8.17",
+        "note": "static with the clip, ~0.72–0.74 H"
+      },
+      {
+        "video": "010",
+        "time_range": "6.32–6.40",
+        "note": "byline staggered 3 f after the title (was TXT-CREDIT-LOWER-THIRD)"
+      },
+      {
+        "video": "020",
+        "time_range": "0.00–4.33",
+        "note": "usage log, shot 1 (F5-MUSIC-TEMPLATE-DEMO)"
+      },
+      {
+        "video": "027",
+        "time_range": "0.00–4.73",
+        "note": "usage log, shot 1 (F5-MUSIC-TEMPLATE-DEMO)"
+      }
+    ],
+    "description": "Each showcase clip carries a small two-line credit: what it is in white bold sans ('PCA explainer') over a grey italic serif byline ('with Claude Code'). On a cut it vanishes and the new clip's credit blurs in a couple of frames later, sometimes with the byline staggered. The sans/serif pairing makes it read as a caption on a work, not UI.",
+    "when_to_use": "Showreels and montages of outputs (F4, F5): every clip that is an example of the product's work.",
+    "animation_sequence": [
+      "cut frame: no credit",
+      "+2…+4 f: title blurs in (blur 8px→0, opacity 0→1 over 3–4 f)",
+      "+3 f after the title: byline blurs in the same way (stagger variant)",
+      "holds until the next cut"
+    ],
+    "duration_s": "0–0.15 (static variant has no build)",
+    "easing": "blur-in, linear over 3–4 frames",
+    "visual_requirements": "Inter/Figtree Bold ~26–28 px + italic serif ~24–26 px grey. White on dark, near-black on white. Bottom-left (~0.05 W) or bottom-centre, 0.72–0.84 H. Variant: a '/command' pill (orange glyph + orange text on a dark rounded pill).",
+    "reproduction": "Remotion: credit keyed to the clip's <Sequence>; title style {opacity: interpolate(t,[0,4],[0,1]), filter:`blur(${interpolate(t,[0,4],[8,0])}px)`} with t = frame - 2; byline same with t = frame - 5.",
+    "parameters": {
+      "title": "string",
+      "byline": "string",
+      "delayFrames": "2–4",
+      "buildFrames": "3–4",
+      "bylineStaggerFrames": "0–3",
+      "position": "bottom-left | bottom-centre",
+      "y": "0.72–0.84"
+    },
+    "measurements": {
+      "position": "~0.83 H (008); 0.72–0.74 H (009); bottom-left 0.05 W, 0.83 H on dark, centred 0.84 H on white (010)",
+      "frames": "cut f210, build f212–216 (008, 60 fps); title f379–381, byline f382–384 (010, 60 fps)"
+    },
+    "variants": [
+      "static",
+      "blur-in after cut",
+      "staggered byline (merged TXT-CREDIT-LOWER-THIRD)",
+      "/command pill byline"
+    ],
+    "basis": "mixed",
+    "notes": "TXT-CREDIT-LOWER-THIRD merged in: same two-line credit, it only adds a 3-frame stagger."
+  },
+  {
+    "id": "TXT-SOURCE-FOOTNOTE",
+    "name": "Tiny grey source footnote under every data or UI scene",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 26,
+      "uses": 99
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "throughout",
+        "note": "'intel.com, Compare Products', 'Cinebench R23 multi-core, Notebookcheck'"
+      },
+      {
+        "video": "006",
+        "time_range": "0.00–3.77",
+        "note": "usage log, shot 1 (F3-PHOTOREAL-CAMERA-JOURNEY)"
+      },
+      {
+        "video": "009",
+        "time_range": "3.97–6.70",
+        "note": "usage log, shot 3 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "024",
+        "time_range": "17.50–22.90",
+        "note": "usage log, shot 8 (F2-CHAPTER-FLIP-SYSTEM)"
+      }
+    ],
+    "description": "Every data or redrawn-UI scene carries a small grey source line ('Seat map: AeroLOPA…', 'Illustration: speeds in the Cinebench R23 ratio'). It appears with its scene, has no animation of its own, and builds trust at almost no visual cost.",
+    "when_to_use": "Any scene that shows data, a benchmark, a redrawn interface or a borrowed image. Default on; omit only on pure metaphor shots.",
+    "animation_sequence": [
+      "mounts and unmounts with its scene"
+    ],
+    "duration_s": "0 (scene-length)",
+    "easing": "n/a",
+    "visual_requirements": "Inter Regular ~16 px, #6B6B6B (est.), left-aligned at x ~40 px, just under the stage group.",
+    "reproduction": "Remotion: <Footnote text=… /> placed by the scene layout: position absolute, left 40, top = stageBottom + 12, fontSize 16, color '#6B6B6B'.",
+    "parameters": {
+      "text": "string",
+      "x": 40,
+      "fontSizePx": 16,
+      "color": "#6B6B6B",
+      "prefix": "'Illustration:' when the visual is schematic"
+    },
+    "measurements": {
+      "size_px": "~16 px",
+      "colors": [
+        "#6B6B6B (est.)"
+      ],
+      "position": "x ~40 px, under the stage group"
+    },
+    "variants": [],
+    "basis": "estimated",
+    "notes": "Kept separate from TXT-DISCLOSURE-NOTE: different slot and job (where data came from vs what was made up); both can appear in one scene."
+  },
+  {
+    "id": "TXT-DISCLOSURE-NOTE",
+    "name": "Top-left honesty note that discloses artistic liberties",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 13,
+      "uses": 58
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM",
+      "F3-PHOTOREAL-CAMERA-JOURNEY",
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "014",
+        "time_range": "1.43–69.5",
+        "note": "'Trail colour added.', 'Word lines drawn visible.', 'Illustrative'; lines stack per scene"
+      },
+      {
+        "video": "018",
+        "time_range": "12.40–14.57",
+        "note": "usage log, shot 7 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "023",
+        "time_range": "19.20–19.57",
+        "note": "usage log, shot 8 (F5-MUSIC-TEMPLATE-DEMO)"
+      },
+      {
+        "video": "025",
+        "time_range": "9.37–13.30",
+        "note": "usage log, shot 4 (F2-CHAPTER-FLIP-SYSTEM)"
+      }
+    ],
+    "description": "A tiny grey note in the top-left corner, above the caption, that says where the visual takes liberties: 'Trail colour added.', 'Illustrative', 'Candidates from our own matcher, not Apple's model.' Lines stack as more liberties are taken and the note changes per scene. Keeps an explainer honest without breaking flow.",
+    "when_to_use": "Whenever a visual adds colour, makes the invisible visible, simplifies, or uses a stand-in model.",
+    "animation_sequence": [
+      "fades in with the scene (~3 f)",
+      "a new line appends when a new liberty appears",
+      "changes or clears on the next scene"
+    ],
+    "duration_s": "0.1 (fade); persists for the scene",
+    "easing": "fade (est.)",
+    "visual_requirements": "16–18 px grey ~#8E8E8E, line-height 1.2, left x 49 px (4.5% W), top y 238 px (12.4% H).",
+    "reproduction": "Remotion: <Disclosure lines={[…]}/> absolute at left 49, top 238; each line opacity interpolate(t,[0,3],[0,1]) from its own start frame; fontSize 17, color '#8E8E8E', lineHeight 1.2.",
+    "parameters": {
+      "lines": "[{text, startFrame}]",
+      "x": 49,
+      "y": 238,
+      "fontSizePx": "16–18",
+      "color": "#8E8E8E",
+      "fadeFrames": 3
+    },
+    "measurements": {
+      "size_px": "line box 22 px tall (014 f1520)",
+      "colors": [
+        "~#8E8E8E (measured)"
+      ],
+      "position": "x 49 px (4.5% W), y 238 px (12.4% H)"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-SERIF-CITATION-CARD",
+    "name": "Serif citation block floating over the scene",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 6
+    },
+    "formats": [
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "034",
+        "time_range": "59–62",
+        "note": "journal, paper title, authors, year"
+      },
+      {
+        "video": "034",
+        "time_range": "79–82 / 93–97",
+        "note": "company quote with logo; persists across dissolves within the beat"
+      }
+    ],
+    "description": "When a claim rests on a study or a company statement, the source is shown prominently as a small white serif text block (journal, paper title, authors and year, or a quote with logo) floating top-left or top-centre with no card. It blurs in with its beat, holds across dissolves, and fades on the next beat. The serif face separates evidence from the sans UI of the reel.",
+    "when_to_use": "A specific scientific or corporate claim where the source itself is part of the argument. For routine sourcing use TXT-SOURCE-FOOTNOTE.",
+    "animation_sequence": [
+      "blurs in with its beat (~4–6 f)",
+      "holds across dissolves",
+      "fades on the next beat"
+    ],
+    "duration_s": "3.0 (hold); build ~0.15",
+    "easing": "blur-in (est.)",
+    "visual_requirements": "Serif (Source Serif / Tiempos-like) bold 28–34 px title + regular subtitle + 14 px grey attribution. Needs a darker region or top scrim.",
+    "reproduction": "Remotion: absolute block at x 0.03–0.4 W, y 0.27–0.33 H; opacity and blur(10px→0) over 5 frames; fade out over 6 frames at beat end. Keep it outside the dissolve layers so it persists.",
+    "parameters": {
+      "title": "string",
+      "subtitle": "string",
+      "attribution": "string",
+      "logo": "asset?",
+      "align": "left | centre"
+    },
+    "measurements": {
+      "position": "x 0.03–0.4 W, y 0.27–0.33 H (est.)"
+    },
+    "variants": [
+      "paper citation",
+      "company quote with logo"
+    ],
+    "basis": "estimated",
+    "notes": ""
+  },
+  {
+    "id": "TXT-EXTRACT-SCALE",
+    "name": "Text lifted out of its source UI and scaled up into the headline",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 4,
+      "uses": 6
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "10.50–10.80",
+        "note": "CPU name lifted off a spec card; card body slides down under a clip"
+      },
+      {
+        "video": "001",
+        "time_range": "76–78.5",
+        "note": "same move from a web page"
+      },
+      {
+        "video": "026",
+        "time_range": "14.27–20.30",
+        "note": "usage log, shot 5 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "031",
+        "time_range": "5.93–7.07",
+        "note": "usage log, shot 3 (F1-DARK-STAGE-EXPLAINER)"
+      },
+      {
+        "video": "044",
+        "time_range": "7.03–11.97",
+        "note": "usage log, shot 4 (F2-CHAPTER-FLIP-SYSTEM)"
+      }
+    ],
+    "description": "The real text is lifted out of its source interface (spec card, Settings row, web page) and becomes the stage headline while its container falls away. It proves on screen that the type comes from the real interface, then gives it the full stage.",
+    "when_to_use": "When the subject of the next beat is a string that lives inside a UI (a product name, a setting, a header value). Usually followed by TXT-FONT-MORPH or TXT-DOCK-HEADER.",
+    "animation_sequence": [
+      "f0: card intact",
+      "f2: card body slides down inside an overflow clip, title rising",
+      "f4: title free of the card",
+      "f5–9: title scaled ~×2.2 to the headline slot, card gone"
+    ],
+    "duration_s": "0.3",
+    "easing": "container ease-in (quad); title ease-out cubic-bezier(0.16,1,0.3,1)",
+    "visual_requirements": "UI rebuilt as live text, not a bitmap, so the title can transform.",
+    "reproduction": "Remotion: container translateY interpolate(t,[0,8],[0,320],{easing:Easing.in(Easing.quad)}) inside overflow:hidden. Title: FLIP from its bbox in the card to the headline bbox over 5 frames starting at t=4, easing Easing.bezier(0.16,1,0.3,1), scale 1→2.2.",
+    "parameters": {
+      "sourceBBox": "rect",
+      "targetBBox": "rect",
+      "scale": 2.2,
+      "containerDropPx": 320,
+      "containerFrames": 8,
+      "titleFrames": 5
+    },
+    "measurements": {
+      "frames": "f315 intact, f317 sliding, f319 free, f320–324 scaled (001)",
+      "scale": "~×2.2"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-FONT-MORPH",
+    "name": "Sans headline glitches into a monospace code string",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 2
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "11.40–11.47",
+        "note": "'Core i7-13700H' sans → mono with a broken mid-frame"
+      },
+      {
+        "video": "001",
+        "time_range": "34.70–34.73",
+        "note": "repeat in the second chapter"
+      }
+    ],
+    "description": "The extracted sans headline turns into the mono 'code' version of itself in 2–3 frames. Glyphs scramble briefly in place (a broken mid-frame like 'Cor· ·7-13700H') and character positions jump to the mono layout. It signals 'now we read this as data'.",
+    "when_to_use": "Right after TXT-EXTRACT-SCALE when a name is about to be parsed token by token (TXT-MONO-TOKEN-BUILD).",
+    "animation_sequence": [
+      "f0: per char a random pick of [sans char, mono char, '·'] at opacity 0.7, some missing",
+      "f1: mono chars at blur(2px)",
+      "f2: clean mono"
+    ],
+    "duration_s": "0.1",
+    "easing": "step",
+    "visual_requirements": "Both fonts loaded; mono JetBrains Mono Bold-like.",
+    "reproduction": "Remotion: for t==0 render each char as random(seed+i) < 0.33 ? sansChar : < 0.66 ? monoChar : '·' with opacity 0.7, positioned on the mono grid; t==1 mono with filter blur(2px); t>=2 clean mono.",
+    "parameters": {
+      "text": "string",
+      "fromFont": "sans",
+      "toFont": "mono",
+      "frames": 3,
+      "seed": "string"
+    },
+    "measurements": {
+      "frames": "f342 mixed, f343 mono with ghosts, f344 clean (001)"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Part of the 001 chain: extract → morph → token build → dock."
+  },
+  {
+    "id": "TXT-MONO-TOKEN-BUILD",
+    "name": "Monospace string coloured token by token, gaps open, becomes a legend",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 7
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "12.47–13.00",
+        "note": "Core i7-13700H: i7 green, 13 yellow, 700 purple, H red, underlines, gaps open"
+      },
+      {
+        "video": "001",
+        "time_range": "34.83–34.90",
+        "note": "reused later as a legend: tokens dim, tick and recolour per topic"
+      }
+    ],
+    "description": "A product code or name set in monospace is parsed visually: one token at a time turns its own colour and gets an underline in that colour, then the gaps between tokens open. In later scenes the same string stays as a legend; tokens dim, tick or recolour as each is explained.",
+    "when_to_use": "Decoding a structured string (model numbers, version strings, URLs, file names) into meaningful parts.",
+    "animation_sequence": [
+      "token i at s+2i: colour base→token colour over 2 f; underline scaleX 0→1 over 3 f (origin left)",
+      "after the last token: gaps open 0→18 px over 9 f, ease-out cubic",
+      "later beats: non-focused tokens dim, the focused one ticks"
+    ],
+    "duration_s": "0.53",
+    "easing": "2-frame stagger; ease-out cubic on the gap",
+    "visual_requirements": "JetBrains Mono Bold ~110 px (cap ~80 px, 922 px wide for 'Core i7-13700H'). Base #F2F2F2, dash #8A8A8A, token colours e.g. #59F58D, #F6CB44, #D27CF9, #EE4761. Underline 8 px thick, 20 px below baseline.",
+    "reproduction": "Remotion: tokens as inline spans; colour = interpolateColors(frame,[s+2i,s+2i+2],['#F2F2F2',tokenColor]); underline div height 8, top baseline+20, transform scaleX(interpolate(frame,[s+2i,s+2i+3],[0,1],clamp)), origin left; gap marginLeft = interpolate(frame,[gStart,gStart+9],[0,18],{easing:Easing.out(Easing.cubic)}).",
+    "parameters": {
+      "tokens": "[{text, color}]",
+      "staggerFrames": 2,
+      "underlinePx": 8,
+      "gapPx": 18,
+      "gapFrames": 9
+    },
+    "measurements": {
+      "colors": [
+        "base #F2F2F2",
+        "tier #59F58D",
+        "dash #8A8A8A",
+        "generation #F6CB44",
+        "rank #D27CF9",
+        "suffix #EE4761"
+      ],
+      "frames": "f374 i7, f376–378 13/700, f381 H, f381–390 gaps (001)"
+    },
+    "variants": [
+      "build",
+      "legend mode (dim / tick / recolour per topic)"
+    ],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-DOCK-HEADER",
+    "name": "Headline shrinks and docks to the top of the stage as a persistent header",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 7
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER",
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "001",
+        "time_range": "13.37–13.87",
+        "note": "decoded CPU string docks; persists 34–66 s and 104–113 s"
+      },
+      {
+        "video": "026",
+        "time_range": "90.56–100.30",
+        "note": "usage log, shot 17 (F2-CHAPTER-FLIP-SYSTEM)"
+      },
+      {
+        "video": "031",
+        "time_range": "7.07–9.03",
+        "note": "usage log, shot 4 (F1-DARK-STAGE-EXPLAINER)"
+      }
+    ],
+    "description": "Once the headline has done its job centre stage, it scales down and moves to a header slot at the top of the stage, where it stays as the chapter header while each part is explained underneath. Continuity without a cut.",
+    "when_to_use": "After a headline is introduced and the next beats break it down. Pairs with TXT-EXTRACT-SCALE and TXT-MONO-TOKEN-BUILD.",
+    "animation_sequence": [
+      "f0: start at headline position",
+      "f7: mid",
+      "f15: docked at ~0.30 H, scale 0.62; holds for the chapter"
+    ],
+    "duration_s": "0.5",
+    "easing": "ease-in-out cubic-bezier(0.45,0,0.2,1)",
+    "visual_requirements": "Header slot clear of the caption band (caption at 0.188 H, header at ~0.30 H).",
+    "reproduction": "Remotion: e = interpolate(t,[0,15],[0,1],{easing:Easing.bezier(0.45,0,0.2,1),extrapolateRight:'clamp'}); scale = 1 - 0.38*e; translateY = e*(headerY - startY).",
+    "parameters": {
+      "headerY": 0.3,
+      "scale": 0.62,
+      "frames": 15
+    },
+    "measurements": {
+      "frames": "f401 start, f408 mid, f416 docked (001)",
+      "position": "header y ~0.30 H"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-ACRONYM-EXPAND-HEADER",
+    "name": "Acronym header expands word by word as it is spoken",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F1-DARK-STAGE-EXPLAINER"
+    ],
+    "references": [
+      {
+        "video": "029",
+        "time_range": "12.73–15.0",
+        "note": "'PCA' → '= Principal Component Analysis', initials bold white, rest grey"
+      }
+    ],
+    "description": "The stage header first shows the bare acronym, then '= Principal Component Analysis' is appended word by word as each word is spoken. Initial letters are bold white and the rest regular grey, so the acronym stays readable inside the expansion.",
+    "when_to_use": "Introducing any acronym or initialism.",
+    "animation_sequence": [
+      "f0: acronym bold white (leads speech by ~0.25 s)",
+      "each expansion word appears on its spoken onset; line re-centres instantly"
+    ],
+    "duration_s": "2.3 (speech-paced)",
+    "easing": "instant per word",
+    "visual_requirements": "Sans header ~32 px; initials #E8E8E8 bold, rest ~#888888 regular; centre 0.300 H.",
+    "reproduction": "Remotion: words with startFrame from the transcript; render visible words as <span><b style={{color:'#E8E8E8'}}>{w[0]}</b><span style={{color:'#888'}}>{w.slice(1)}</span></span>; centred flex row, no transitions.",
+    "parameters": {
+      "acronym": "string",
+      "expansion": "[{word, startFrame}]",
+      "leadSeconds": 0.25,
+      "y": 0.3
+    },
+    "measurements": {
+      "size_px": "line 655 px wide, 34 px ascender-descender (f600)",
+      "colors": [
+        "#E8E8E8 bold",
+        "~#888888 regular"
+      ],
+      "position": "centre 0.300 H"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-HOOK-HEADLINE-HOLD",
+    "name": "Unspoken hook headline holds the top slot over the payoff visual",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F3-PHOTOREAL-CAMERA-JOURNEY"
+    ],
+    "references": [
+      {
+        "video": "032",
+        "time_range": "0.00–2.97",
+        "note": "'This looks like real magic' from frame 0; VO caption runs low at 0.74 H; cuts off in one frame"
+      }
+    ],
+    "description": "A two-line bold white headline that is never spoken sits in the top caption slot from frame 0, over the payoff visual, while the karaoke caption for the voiceover runs low. It cuts off in one frame once the first clause is said. The reel opens with a written hook and a spoken one at the same time.",
+    "when_to_use": "Openers where the payoff visual is strong enough to show first; the headline frames it in a few words.",
+    "animation_sequence": [
+      "f0: headline + payoff visual on screen",
+      "f3: first spoken word appears in the low band",
+      "≈f89: last frame of headline",
+      "next frame: headline gone; caption returns to the top band at its next phrase"
+    ],
+    "duration_s": "~3.0",
+    "easing": "none (hard on/off)",
+    "visual_requirements": "Payoff footage behind; bold white #FDFAF8, 2 lines, ~150 px block.",
+    "reproduction": "Remotion: <Sequence from={0} durationInFrames={firstClauseEnd}> headline centred at top 0.17–0.20 H; Caption band = 'low' while mounted (CAP-LOWER-RELOCATE).",
+    "parameters": {
+      "text": "string (2 lines)",
+      "durationFrames": "until first clause ends",
+      "y": "0.17–0.20"
+    },
+    "measurements": {
+      "size_px": "block ~150 px tall incl. leading (bbox y330–479, f20)",
+      "colors": [
+        "#FDFAF8"
+      ],
+      "position": "centre x, ~0.20 H"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": ""
+  },
+  {
+    "id": "TXT-LETTER-DROP-TITLE",
+    "name": "Title builds letter by letter, each letter dropping in with blur",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "rare",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "030",
+        "time_range": "33.73–34.03",
+        "note": "'KEY FRAMES' one letter per frame"
+      }
+    ],
+    "description": "A wide-tracked bold caps title builds left to right, one letter per frame, each letter falling a short distance from above while it de-blurs.",
+    "when_to_use": "Short brand or section titles that need an entrance; not for running text.",
+    "animation_sequence": [
+      "letter i starts at frame i",
+      "each letter: translateY −20→0 px and blur 6→0 px over 3 f",
+      "complete after len+3 f"
+    ],
+    "duration_s": "0.3",
+    "easing": "ease-out per letter",
+    "visual_requirements": "Heavy geometric sans, caps, tracked ~0.1em.",
+    "reproduction": "Remotion: per letter t = frame - start - i; y = interpolate(t,[0,3],[-20,0],{easing:Easing.out(Easing.cubic),extrapolateLeft:'clamp',extrapolateRight:'clamp'}); blur = interpolate(t,[0,3],[6,0],clamp); opacity = interpolate(t,[0,2],[0,1],clamp).",
+    "parameters": {
+      "text": "string",
+      "staggerFrames": 1,
+      "dropPx": 20,
+      "blurPx": 6,
+      "framesPerLetter": 3
+    },
+    "measurements": {
+      "frames": "'KEY' f1012, 'KEY FRA' f1016, complete f1021 (030)"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "One use; generic title entrance."
+  },
+  {
+    "id": "TXT-CHAPTER-PILL",
+    "name": "Top chapter pill that re-titles each beat with a hard swap",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 20
+    },
+    "formats": [],
+    "references": [
+      {
+        "video": "004",
+        "time_range": "0–46.6",
+        "note": "10 titles (ONE PROMPT VS 18M VIEWS, 25 MINUTES…); swaps on the cut, width snaps"
+      }
+    ],
+    "description": "A dark rounded pill at top centre carries a running headline for the current beat. Connector words are grey, key words bold white. It swaps instantly on the camera cut and its width snaps to the new text. It gives a footage-heavy reel a persistent table of contents.",
+    "when_to_use": "Multi-beat reels over footage or a busy stage where each beat needs a 3–6 word headline. Pair with TXT-STEP-PROGRESS-DASHES for numbered steps.",
+    "animation_sequence": [
+      "old title holds",
+      "cut frame: new title, new width, no tween"
+    ],
+    "duration_s": "0 (hard swap)",
+    "easing": "none",
+    "visual_requirements": "Uppercase sans in 2 weights, ~42 px (cap 30 px). Fill #171619, 1–2 px stroke #312E32, grey text #B8B8B8–#C8C8C8, strong text #FFFFFF. Centre y 0.125 H.",
+    "reproduction": "Remotion: <Pill titles={[{from, segments:[{text, strong}]}]}/>; pick the last title with from <= frame; render segments with weight 700 #FFF for strong, 500 #BEBEBE otherwise; padding 14×28 px, radius 999; no transition.",
+    "parameters": {
+      "titles": "[{fromFrame, segments:[{text, strong}]}]",
+      "y": 0.125
+    },
+    "measurements": {
+      "size_px": "cap 30 px (~42 px font), text block 562 px wide at f60",
+      "colors": [
+        "#171619 fill",
+        "#312E32 stroke",
+        "#B8B8B8–#C8C8C8 grey",
+        "#FFFFFF strong"
+      ],
+      "position": "centre y 0.125 H"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Only seen in excluded F6 skit reels (004, 013); formats left empty. Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "TXT-STEP-PROGRESS-DASHES",
+    "name": "Row of step dashes that advance per step",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 6
+    },
+    "formats": [],
+    "references": [
+      {
+        "video": "013",
+        "time_range": "13.83–45.23",
+        "note": "5 dashes under the chapter pill; advance on the cut that opens each step"
+      }
+    ],
+    "description": "A row of short rounded dashes under the chapter pill. Completed and current steps are white, the rest dark grey. They advance on the cut that opens each step, stay put while the pill text changes for sub-beats, and are hidden outside the numbered steps.",
+    "when_to_use": "Any 3–7 step walkthrough; shows where the viewer is in the list.",
+    "animation_sequence": [
+      "step n opens (on its cut): dash n turns white instantly",
+      "hidden before step 1 and after the last step"
+    ],
+    "duration_s": "0 (instant swap)",
+    "easing": "instant",
+    "visual_requirements": "Dashes 44×8 px, radius 4, gap 14–15 px; active #FCFCFC, inactive #4C4C49; y 0.156–0.160 H, centred.",
+    "reproduction": "Remotion: N divs 44×8, borderRadius 4, gap 14, background i <= step ? '#FCFCFC' : '#4C4C49'; step from a frame→step map.",
+    "parameters": {
+      "steps": 5,
+      "current": "int",
+      "visible": "bool"
+    },
+    "measurements": {
+      "size_px": "44×8 each, gap 14–15 px, row 276 px wide",
+      "colors": [
+        "#FCFCFC active",
+        "#4C4C49 inactive"
+      ],
+      "position": "y 300–307 px (0.156–0.160 H)"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Only seen in excluded F6 skit reels (013); formats left empty. Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "TXT-CTA-KEYWORD-ENDCARD",
+    "name": "Comment-keyword CTA end card built on the spoken words",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "core",
+    "frequency": {
+      "videos": 12,
+      "uses": 12
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO",
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "008",
+        "time_range": "20.10–22.20",
+        "note": "measured: blur-ins 3–4 f; keyword #D77351, 709 px = 66% W"
+      },
+      {
+        "video": "007",
+        "time_range": "19.97–22.21",
+        "note": "'FOLDER' blurs in on 'folder', subline on 'and'"
+      },
+      {
+        "video": "009",
+        "time_range": "19.85–21.97",
+        "note": "keyword blur 12→0 + scale 1.06→1 over 5 f at 30 fps"
+      },
+      {
+        "video": "011",
+        "time_range": "32.60–35.01",
+        "note": "usage log, shot 9 (F5-MUSIC-TEMPLATE-DEMO)"
+      },
+      {
+        "video": "010",
+        "time_range": "19.03–21.22",
+        "note": "usage log, shot 14 (F4-UI-PRODUCT-PROMO)"
+      },
+      {
+        "video": "017",
+        "time_range": "27.37–28.93",
+        "note": "usage log, shot 14 (F4-UI-PRODUCT-PROMO)"
+      }
+    ],
+    "description": "The closing card: warm near-black ground, brand mark, 'Comment', a giant brand-orange quoted keyword, a white or grey subline ('and I'll send you the link'), and two slightly tilted preview cards playing outputs. Each line blurs in exactly on its spoken word; the running caption drops to a bottom band. Usually loops back to frame 0.",
+    "when_to_use": "The last 2–4 s of every promo or lead-magnet reel.",
+    "animation_sequence": [
+      "0.00: fade up from dark; brand mark + 'Comment' fade in (~0.2 s)",
+      "0.03–0.30: two preview cards resolve (pixel-resolve / blur-in, staggered)",
+      "on spoken keyword: keyword blur 10–12 px→0, opacity 0→1, optional scale 1.06→1 over 4–5 f",
+      "on 'and': subline blurs in the same way",
+      "caption relocates to ~0.83 H (CAP-LOWER-RELOCATE)"
+    ],
+    "duration_s": "2.1–2.24 (card on screen 2–4 s)",
+    "easing": "ease-out blur-ins, 3–5 frames",
+    "visual_requirements": "Ground #1B1B16; keyword #D77351–#D97251 heavy grotesk ~140 px cap, ~66% W, curly quotes; 'Comment' white bold ~67–69 px cap; brand mark ~117–120 px at y 0.13–0.19 H; keyword y 0.27–0.34 H; cards ~24 px radius, ±3° tilt, soft shadow, y ~840–1530 px.",
+    "reproduction": "Remotion: static layout; each line <Sequence from={wordFrame}> with opacity interpolate(t,[0,4],[0,1]) and blur(interpolate(t,[0,4],[12,0])px); keyword also scale interpolate(t,[0,5],[1.06,1],{easing:Easing.out(Easing.cubic)}). Cards rotate(±3deg), staggered 3–4 f blur-in. Caption band='bottom'.",
+    "parameters": {
+      "brandMark": "asset",
+      "keyword": "string",
+      "subline": "string",
+      "previewCards": "2 clips",
+      "keywordColor": "#D77351",
+      "bg": "#1B1B16",
+      "wordFrames": "{keyword, subline}"
+    },
+    "measurements": {
+      "keyword": "#D77351, 140 px block, 709 px = 66% W (008)",
+      "comment": "white bold 67–69 px",
+      "asterisk": "117–120 px, centre x 538",
+      "caption_y": "0.80–0.86 H",
+      "bg": "#1B1B16",
+      "positions": "mark y 240–358, keyword y 520–660, cards y ~840–1530 (009)"
+    },
+    "variants": [
+      "with preview cards (007–009)",
+      "music-only reels: lines land on beats instead of words (011, 022, 023, see AUD-BEAT-GRID-SYNC)"
+    ],
+    "basis": "measured",
+    "notes": "Also seen in excluded F6 skit reels (004). Only the text/caption mechanics are kept, nothing character-specific."
+  },
+  {
+    "id": "TXT-PROMPT-DISINTEGRATE",
+    "name": "Sent prompt crumbles into glyph particles that become the scene",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 7
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "017",
+        "time_range": "2.90–3.57",
+        "note": "composer fades, glyphs scatter to gold flecks, fall into the lattice, lattice flares"
+      },
+      {
+        "video": "017",
+        "time_range": "10.87–11.00",
+        "note": "short repeat"
+      },
+      {
+        "video": "018",
+        "time_range": "5.40–7.03",
+        "note": "usage log, shot 4 (F4-UI-PRODUCT-PROMO)"
+      }
+    ],
+    "description": "On send, the composer chrome fades and the bare prompt text breaks into glyph fragments that turn gold and rain down into the scene, which brightens where they land. The prompt is visibly 'made into' the visual.",
+    "when_to_use": "The moment an input (prompt, command, file) turns into an output in a product promo.",
+    "animation_sequence": [
+      "f0–2: card fades, text remains",
+      "f5: first glyphs jitter",
+      "f9–15: glyphs scatter and shrink to gold flecks",
+      "f17–20: flecks fall into the target",
+      "f21–26: target flares where they land"
+    ],
+    "duration_s": "0.67",
+    "easing": "ease-in fall (gravity)",
+    "visual_requirements": "Per-glyph text layer, particle sprites, a target surface that can brighten. Text #F4F6F1 → gold ~#E8B84A.",
+    "reproduction": "Remotion: split text into spans with measured positions; per glyph seeded velocity v0 = (random(-3,3), random(-6,-2)) px/f and gravity 0.9 px/f²; pos = p0 + v0*t + 0.5*g*t²; colour interpolateColors(t,[0,8],['#F4F6F1','#E8B84A']); scale interpolate(t,[0,10],[1,0.2]); spawn 2–3 trailing dots. Target glow opacity rises as glyphs cross its y.",
+    "parameters": {
+      "text": "string",
+      "targetY": "0.58 H",
+      "gravity": 0.9,
+      "seed": "string",
+      "goldColor": "#E8B84A"
+    },
+    "measurements": {
+      "colors": [
+        "#F4F6F1 → ~#E8B84A (est.)"
+      ],
+      "position": "starts at composer y 0.50 H, ends at ~0.58 H"
+    },
+    "variants": [],
+    "basis": "mixed",
+    "notes": ""
+  },
+  {
+    "id": "TXT-SPLIT-FLAP-BOARD",
+    "name": "UI token flies into a split-flap board that resolves its meaning",
+    "family": "TXT",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 1
+    },
+    "formats": [
+      "F2-CHAPTER-FLIP-SYSTEM"
+    ],
+    "references": [
+      {
+        "video": "044",
+        "time_range": "50.13–51.4",
+        "note": "'-CDG' pill from DevTools flies into a flap board: C D G, then city + airport name"
+      }
+    ],
+    "description": "A token inside a redrawn UI (a header suffix) highlights and becomes a pill. A black split-flap board slides in from the left with heavy blur; the pill lifts out and flies into it. The flaps scramble per character and settle left to right into the code, then the longer sub-lines (city, full name) scramble longer before settling. Turns an opaque code into its real-world meaning.",
+    "when_to_use": "Decoding a short code into what it stands for (airport/region codes, status codes, ticker symbols).",
+    "animation_sequence": [
+      "f0: row tint",
+      "f5: suffix becomes an orange pill",
+      "f13–18: board slides in from the left with blur",
+      "f18–25: pill flies along a curve into the board",
+      "f20–31: big letters settle, 2 f stagger",
+      "f31–36+: sub-lines settle"
+    ],
+    "duration_s": "1.2",
+    "easing": "slide ease-out; flaps stepped",
+    "visual_requirements": "Black board with rounded flap cells, white mono letters, a split line across each cell; orange pill.",
+    "reproduction": "Remotion: board translateX interpolate(t,[0,5],[-W*0.5,0],{easing:Easing.out(Easing.cubic)}) with blur 12→0. Each cell shows GLYPHS[random(seed+i+frame)] until settle = boardIn + 2*i, then the target; on each glyph change, top half rotateX 0→-90° over 1 f. Pill follows a quadratic bezier from its UI bbox to the board over 7 f.",
+    "parameters": {
+      "code": "string",
+      "subLines": "string[]",
+      "staggerFrames": 2,
+      "subLineExtraFrames": 5
+    },
+    "measurements": {
+      "position": "board top-left of stage ~0.33–0.40 H, ~45% W"
+    },
+    "variants": [],
+    "basis": "mixed",
+    "notes": "Scramble mechanics shared with TXT-SCRAMBLE-SETTLE; kept separate for the board, flip and fly-in."
+  }
+]

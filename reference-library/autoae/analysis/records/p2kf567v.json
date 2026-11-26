@@ -1,0 +1,89 @@
+{
+  "code": "p2kf567v",
+  "title": "Text Flowchart Hook 6 Key-Point",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing title over a six-item list; the camera pushes in and steps down the list, each item resolving from pixel blocks as it is reached",
+    "purpose": "six key points revealed one at a time in a hook format",
+    "audience": "creator / educational social viewers",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["list-reveal", "hook-opener", "process-steps"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "two-line title top-centre; narrow centred column of six list lines; later the camera frames ~3 lines at a time",
+    "palette_note": "black ground; yellow title with yellow-green glow; white list text with soft white bloom; unresolved items as grey pixel blocks",
+    "lighting": "bloom on text",
+    "depth": "flat-2d",
+    "texture": "pixel mosaic on unresolved items",
+    "hierarchy": "title > resolved item > pixelated upcoming items"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist bold sans (est.)",
+    "weights_scale": "title ~4% H wide shot, ~9% H after push-in; list items ~8% H when framed",
+    "placement": "centred column",
+    "line_breaks": "one item per line",
+    "kinetic": ["scramble-decode", "letter-stagger"],
+    "readability": "high for the current item"
+  },
+  "motion": {
+    "summary": "The title letters scatter in and assemble; the list appears as blurred placeholder rows that dissolve into pixel blocks. The camera then pushes in and steps down the list, one item per beat, and each item snaps from pixel blocks to sharp text as it becomes the focus.",
+    "techniques": ["stagger-cascade", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "each camera step is a quick ease-out with blur (~0.3 s) followed by a hold (est.)",
+    "timing": "title assembles 0–0.4 s; list placeholders 0.4–1.6 s; push-in ~1.9–2.4 s; cut 2.7 s (measured); step-downs at ~3.4, 4.0, 4.6, 5.2, 5.7 s (regular strip spikes ~0.6 s apart)",
+    "principles": "anticipation: unresolved items preview what's coming",
+    "relationships": "camera position and item resolve are locked: the framed item is always the one that just resolved"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.7, "type": "zoom-through", "duration": 0.3, "basis": "estimated", "note": "push-in from the overview into the list"}],
+    "rhythm": "slow overview, then a metronomic ~0.6 s step per item"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "tilt"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": [],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "title assembled"},
+      {"t": 2.8, "role": "explanation", "what": "first item resolves"},
+      {"t": 6.0, "role": "explanation", "what": "last item resolves"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp list with camera null stepping in Y, Mosaic keyed per item, letter-level position randomiser on the title, Glow",
+    "remotion_approach": "column translateY to item index via spring per step; per-item pixelation on canvas or blur until active; title letters from random offsets",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera steps down a list, resolving each item on arrival",
+      "technique_tags": ["scramble-decode", "tilt"],
+      "t_start": 2.7, "t_end": 6.0,
+      "what": "After a wide view, the camera pushes in on a list and steps down one line per beat; upcoming lines stay pixelated until the camera arrives, then snap sharp.",
+      "why_it_works": "The viewer sees the list length up front but can only read the current item, which paces attention and builds curiosity.",
+      "sequence": ["overview with pixelated items", "push in on item 1, it resolves", "blurred step down", "next item resolves", "repeat"],
+      "timing_easing": "~0.3 s step with blur, ~0.3 s hold (est.)",
+      "requirements": "4–8 short list items",
+      "suitable_for": "tips lists, ranked points, hooks",
+      "unsuitable_for": "items that need comparison side by side",
+      "variations": "blur instead of pixelation; items scale up when active; number counter in a corner",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "good pacing idea; bloom and pixelation look dated",
+  "notable": false
+}

@@ -1,0 +1,93 @@
+{
+  "code": "xrwo22rz",
+  "title": "3-Image Retro Slide Showcase",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–3.33 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three portrait cards appear one at a time between a pair of pointing chevrons, each in a new flat colour, each knocked out sideways by the next",
+    "purpose": "rapid three-image showcase with a punk/retro sticker feel",
+    "audience": "social creators, music and street-culture content",
+    "genre": ["slideshow-photo-montage", "social-creator"],
+    "use_case": ["list-reveal", "social-post"],
+    "tone": ["retro-nostalgic", "energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "a portrait card centred between two static chevron marks '>>' and '<<' at left and right that point inward to the slot",
+    "palette_note": "charcoal ground with faint grid and dust specks; each card a single saturated flat colour (magenta, mustard, teal) with matching glow; white chevrons",
+    "lighting": "coloured outer glow per card",
+    "depth": "flat-2d",
+    "texture": "dust specks and a faint warped grid, film-like",
+    "hierarchy": "card > chevrons"
+  },
+  "typography": {
+    "present": true,
+    "faces": "chunky display sans with a small script kicker (est.)",
+    "weights_scale": "card label ~3% H",
+    "placement": "inside card, top half",
+    "line_breaks": "3–4 short stacked lines",
+    "kinetic": ["static"],
+    "readability": "medium; each card holds ~0.5 s"
+  },
+  "motion": {
+    "summary": "Each card pops into the slot slightly rotated with a jittery settle, holds briefly, then smears sideways out of frame as the next colour pops in. The motion is stepped (saw-tooth flow), giving a choppy, hand-made cadence.",
+    "techniques": ["scale-burst", "trail-motion-blur", "other:frame-stepping"],
+    "easing": "snappy pops; smeared horizontal exits (est.)",
+    "timing": "card 1 in ~0.2–0.4 s, out ~1.05 s; card 2 in ~1.27 s, out ~2.07 s; card 3 in ~2.4 s, out ~3.1 s; ~0.9 s per card (estimated from sheet and detector cuts at 0.2/1.27/2.07/3.07 s)",
+    "principles": "anticipation absent; the stepped cadence stands in for squash and stretch",
+    "relationships": "chevrons stay fixed as a frame; only the card in the slot changes"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 1.1, "type": "push-slide", "duration": 0.2, "basis": "estimated", "note": "card smears out sideways"},
+      {"t": 2.1, "type": "push-slide", "duration": 0.2, "basis": "estimated"},
+      {"t": 3.1, "type": "push-slide", "duration": 0.2, "basis": "estimated"}
+    ],
+    "rhythm": "even ~0.9 s per card, beat-like"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 0.4, "role": "reveal", "what": "card 1"},
+      {"t": 1.4, "role": "reveal", "what": "card 2"},
+      {"t": 2.6, "role": "reveal", "what": "card 3"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomps with position/rotation keyframes, directional blur on exits, posterize time, dust overlay",
+    "remotion_approach": "one slot component keyed by index; scale pop with spring; exit translateX with CSS blur; frame stepping via Math.floor(frame/2)*2; dust as a looping overlay",
+    "assets_needed": "three portrait images, dust/grain overlay",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Fixed pointer frame with a swapping colour-coded slot",
+      "technique_tags": ["scale-burst", "other:frame-stepping", "trail-motion-blur"],
+      "t_start": 0.2, "t_end": 3.2,
+      "what": "Two inward-pointing marks stay fixed on screen while a card in the slot between them is replaced on a beat; each new card has its own flat colour and is knocked out sideways by the next.",
+      "why_it_works": "The fixed marks give the eye a stable target, and the colour change per card makes each swap readable even at speed.",
+      "sequence": ["pointer marks hold", "card pops in tilted", "short jitter settle", "card smears out sideways", "next colour pops in"],
+      "timing_easing": "~0.9 s per card; pop ~0.15 s; exit ~0.2 s (est.)",
+      "requirements": "3+ images, one accent colour per item",
+      "suitable_for": "music drops, product line-ups, rapid lists",
+      "unsuitable_for": "slow or premium showcases",
+      "variations": "brackets instead of chevrons; slot changes aspect per item",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun stepped cadence and texture, but the glow cards and skull stickers are clip-art level",
+  "notable": false
+}

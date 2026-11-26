@@ -1,0 +1,76 @@
+{
+  "code": "54chbxbd",
+  "title": "Scrolling Screen Animation – 6-Step Highlight",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–12.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a vertical stack of six numbered 'day' banners that scrolls upward, enlarging one banner at a time",
+    "purpose": "step through a six-part series or challenge (day 1 to day 6)",
+    "audience": "creators running challenges or series",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["list-reveal", "timeline", "process-steps"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; narrow column of banners centred; the active banner is ~1.3x wider than its neighbours",
+    "palette_note": "near-black textured ground; deep purple banners with a lighter violet edge; white italic titles; bright violet 'Day N' numerals; tiny grey channel line above each",
+    "lighting": "soft violet glow on banners",
+    "depth": "layered-2.5d",
+    "texture": "dark woven/grain texture on the ground",
+    "hierarchy": "active banner numeral > its title > neighbour banners"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic sans titles, heavy italic numerals (est.)",
+    "weights_scale": "numeral ~8% H on the active banner; titles ~3% H",
+    "placement": "title left, 'Day N' right within each banner",
+    "line_breaks": "one line per banner plus a tiny kicker line",
+    "kinetic": ["kinetic-stack", "scale-pop"],
+    "readability": "high for the active banner"
+  },
+  "motion": {
+    "summary": "Banners slide in to form a stack, then the stack scrolls up one row at a time, each step scaling up the newly centred banner and shrinking the previous one. The step is a smooth ease with a peak in the middle; it ends on the final two banners.",
+    "techniques": ["carousel-wheel", "ease-out-entrance", "stagger-cascade"],
+    "easing": "symmetrical ease-in-out per step (bell-shaped flow peaks) (measured shape from strip)",
+    "timing": "stack enters 0.5–1.7 s; scroll steps peak at ~0.7, 2.9, 4.4, 5.9, 7.5, 9.0 s, each ~0.6 s long, ~1.5 s apart (measured from strip); end holds 9.4–10.2 and 10.8–12.57 s (measured)",
+    "principles": "none strong; very regular",
+    "relationships": "scale is a function of distance from centre, so neighbours shrink as the active one grows"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "metronomic ~1.5 s steps, then a long tail"},
+  "camera_3d": {"moves": ["tilt"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["ui-cards", "timeline", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [{"t": 1.7, "role": "setup", "what": "stack with day 1 active"}, {"t": 5.9, "role": "explanation", "what": "mid-series steps"}, {"t": 9.0, "role": "ending", "what": "day 6 active"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) column of banner precomps on a null with stepped position keyframes; scale linked by expression to distance from centre",
+    "remotion_approach": "list of banners; offset = interpolate(frame, stepKeyframes, ...); scale = 1 + 0.3*max(0, 1 - |y - centre|/rowHeight)",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Vertical scroll stack with distance-based focus scaling",
+      "technique_tags": ["carousel-wheel", "ease-out-entrance"],
+      "t_start": 0.5, "t_end": 9.4,
+      "what": "A column of rows scrolls one step at a time; the row at the centre line grows and its neighbours shrink as they move away.",
+      "why_it_works": "Scale-by-distance gives a lens-like focus and makes each step legible without hiding context above and below.",
+      "sequence": ["stack builds", "scroll one row", "centred row grows", "pause ~1 s", "repeat"],
+      "timing_easing": "~0.6 s per step, ease-in-out; ~1.5 s cadence (measured from strip)",
+      "requirements": "N uniform rows",
+      "suitable_for": "day-by-day series, roadmaps, ranked lists",
+      "unsuitable_for": "items that need comparing at once",
+      "variations": "horizontal version; fade by distance too; 3D cylinder curve",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean mechanic with good regular timing; purple italic banners look templated and the end hold is long",
+  "notable": false
+}

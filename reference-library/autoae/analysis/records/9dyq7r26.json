@@ -1,0 +1,89 @@
+{
+  "code": "9dyq7r26",
+  "title": "Geometric Shape Logo Reveal Animation Brand Intro",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "tall white extruded slabs (an abstract monument with a label on top) seen from close, the camera pulls back over a blue floor, and a round logo badge rolls in like a wheel, pauses, and rolls away",
+    "purpose": "brand intro built from monumental geometry plus a rolling logo",
+    "audience": "corporate, tech or real-estate brands",
+    "genre": ["logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["corporate-clean", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; slab monument centred, rising from a horizon line at lower third; badge rolls along the floor line",
+    "palette_note": "navy-to-black gradient sky; ultramarine floor plane with a white horizon line; white-to-periwinkle gradient slabs; badge in cobalt ring with white face and black mark",
+    "lighting": "gradient shading on slab faces suggesting side light",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "monument > badge > label"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small sans label on the top block (placeholder)",
+    "weights_scale": "~3% W, shrinking with the pull-back",
+    "placement": "top face of the monument",
+    "line_breaks": "single line",
+    "kinetic": ["static"],
+    "readability": "medium early, low after pull-back"
+  },
+  "motion": {
+    "summary": "The camera starts close on the white slabs and pulls back and down while the floor rises into view, settling on a small monument. A round badge rolls in from the left along the floor, rotating as it travels, stops in front, then rolls off right, leaving the monument alone.",
+    "techniques": ["ease-out-entrance", "orbit-rotation", "trail-motion-blur"],
+    "easing": "long ease-out on the pull-back; rolling badge with ease-in-out start/stop (est.)",
+    "timing": "pull-back 0.0–1.6 s with jittery flow peaking ~1.0 s; badge rolls in 1.5–2.2 s (bump ~1.9 s); pause 2.2–3.2 s; rolls out 3.3–3.6 s (diff peak ~3.5 s); hold 3.96–6.0 s (measured)",
+    "principles": "rotation matched to travel (rolling contact) sells weight; slow-in/slow-out on stop",
+    "relationships": "badge rolls on the floor line; monument static"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow reveal, one roll-through, long hold"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "tilt"],
+    "perspective": "2.5D faux-3D slabs with a horizon",
+    "parallax": "floor and monument separate during the pull-back",
+    "lighting_materials": "matte gradient slabs, flat badge"
+  },
+  "graphics": ["geometric-shapes", "logo", "coin-badge", "3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "close on monument"},
+      {"t": 2.4, "role": "reveal", "what": "badge stops in front"},
+      {"t": 4.0, "role": "ending", "what": "monument holds alone"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer extrusions faked with gradient faces, camera scale/position keyframes, badge rotation linked to x-position",
+    "remotion_approach": "SVG polygons for slab faces with gradients; group scale/translateY interpolate; badge rotate = x / radius in radians",
+    "assets_needed": "logo mark",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Logo badge rolls in like a wheel and parks",
+      "technique_tags": ["orbit-rotation", "ease-out-entrance"],
+      "t_start": 1.5, "t_end": 3.6,
+      "what": "A circular logo badge rolls along a floor line into frame with rotation locked to distance travelled, stops upright with the mark readable, then rolls on and out.",
+      "why_it_works": "Physical rolling gives a flat badge weight and a playful entrance; the stop is the reveal.",
+      "sequence": ["badge enters from frame edge rolling", "decelerates", "stops with mark upright", "pause", "rolls out the other side"],
+      "timing_easing": "~0.7 s in, ~1 s pause, ~0.3 s out (est.)",
+      "requirements": "round badge, a floor line",
+      "suitable_for": "logo stings, coin/token intros, transport brands",
+      "unsuitable_for": "non-circular marks",
+      "variations": "badge rolls up a ramp; leaves a track line; bounces on stop",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "bold blue monochrome and a fun roll, but the slabs feel arbitrary and the clip is mostly idle",
+  "notable": false
+}

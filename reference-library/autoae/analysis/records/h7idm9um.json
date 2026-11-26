@@ -1,0 +1,89 @@
+{
+  "code": "h7idm9um",
+  "title": "YouTube Subscribe Bar Animation with Avatar & Stats Clean CTA Ending",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a round logo pops in, then a white pill opens out from behind it to both sides, carrying the channel name and a subscribe button",
+    "purpose": "end-of-video subscribe card",
+    "audience": "video creators",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["outro-cta", "lower-third"],
+    "tone": ["corporate-clean", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "logo circle dead centre, pill extending symmetrically left (name, count) and right (button)",
+    "palette_note": "black-to-red diagonal gradient, violet logo disc, white pill, red subscribe chip, black text",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "logo > name > button > count"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans, semibold + regular (est.)",
+    "weights_scale": "name ~1.8% W, count ~1% W, button label ~1% W",
+    "placement": "inside the pill, left half",
+    "line_breaks": "name over count",
+    "kinetic": ["typewriter"],
+    "readability": "medium; small but held"
+  },
+  "motion": {
+    "summary": "A logo disc pops in and rises to the centre line, then a pill grows out sideways from behind it in both directions. Name and count type in on the left, the button fills in on the right, the card idles, and the left half fades at the end.",
+    "techniques": ["spring-overshoot", "mask-reveal", "stagger-cascade", "continuous-loop"],
+    "easing": "disc pop with overshoot; pill growth ease-out (est.)",
+    "timing": "disc 0.3–0.6 s, rises ~1.2 s; pill opens 1.4–2.0 s; name types 1.9–2.6 s; button fills 2.6–3.0 s; idle 3.0–9.5 s; left half fades ~9.6–10.0 s (estimated from sheet ticks and strip)",
+    "principles": "overlap between pill growth and typing; follow-through in a gentle idle drift",
+    "relationships": "pill is anchored to the logo; both halves grow from the logo outward"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "3 s build, long idle, abrupt partial fade"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "logo", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "cta", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "reveal", "what": "logo pops"},
+      {"t": 2.6, "role": "cta", "what": "subscribe button ready"},
+      {"t": 9.7, "role": "ending", "what": "name half fades out"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape rect with two-sided scale from the logo anchor, track mattes for text, scale pop on the disc",
+    "remotion_approach": "flex row with centre disc; side panels animate width from 0 with spring; text via clip-path",
+    "assets_needed": "logo",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Bar unfurls both ways from a centre badge",
+      "technique_tags": ["mask-reveal", "spring-overshoot"],
+      "t_start": 0.3, "t_end": 3.0,
+      "what": "A circular badge lands at centre and a pill opens out symmetrically from behind it; one side carries identity text, the other the action.",
+      "why_it_works": "The badge becomes the hinge of the layout, so identity and action read as one object.",
+      "sequence": ["badge pops in centre", "pill halves grow out from behind it", "left side text types", "right side button fills"],
+      "timing_easing": "pop ~0.3 s with overshoot; unfurl ~0.6 s ease-out (est.)",
+      "requirements": "round badge, two short content zones",
+      "suitable_for": "subscribe cards, contact chips, speaker tags",
+      "unsuitable_for": "long names",
+      "variations": "unfurl one side at a time; badge spins while unfurling",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "symmetric hinge idea is nice; execution is plain mock UI with tiny text and a long idle",
+  "notable": false
+}

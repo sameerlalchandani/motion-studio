@@ -1,0 +1,89 @@
+{
+  "code": "nzmhgsz2",
+  "title": "YouTube Sliding Highlights Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a large video card with a stack of three small cards beside it; a headline box fills with tag pills, and the small cards' red markers turn green one by one",
+    "purpose": "show a featured video plus a checklist of topics or chapters",
+    "audience": "creators, course or tutorial channels",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "large card left two-thirds; vertical stack of three small grey cards right; outlined headline box above the main card holding a row of pills",
+    "palette_note": "charcoal ground, grey gradient small cards, acid-yellow outline and headline, red-to-green status glyphs",
+    "lighting": "soft radial glow behind; bevelled grey cards",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "main card > headline > pills > side cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold sans headline, small caps pills (est.)",
+    "weights_scale": "headline ~2.5% H, pills ~1.5% H",
+    "placement": "top-left inside the outlined box",
+    "line_breaks": "one line plus a pill row",
+    "kinetic": ["typewriter", "scale-pop"],
+    "readability": "low to medium; pills are small"
+  },
+  "motion": {
+    "summary": "Small cards slide in from the right edge as a staggered stack, the main card drops in from the top, then the headline box draws and its pills pop in one after another. Over the long tail, the side cards' arrow markers rotate and turn from red to green in sequence, like ticking off items.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "scale-burst"],
+    "easing": "ease-out slides, small pop on pills (est.)",
+    "timing": "side cards 0.3–1.3 s; main card ~0.9–1.4 s (flow peak ~1.0 s); pills 1.6–3.0 s ~0.3 s apart; status flips 3.0–4.3 s; hold 3.47–5.03 s (measured hold)",
+    "principles": "overlap between card entries; secondary action: status markers rotate while turning green",
+    "relationships": "pill count and green ticks progress in parallel, implying completion"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "busy entry, slow drip of pills and ticks, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "video-footage-frames", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "main card and side stack in place"},
+      {"t": 2.5, "role": "explanation", "what": "tag pills fill the headline box"},
+      {"t": 4.3, "role": "payoff", "what": "all side markers green"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp cards with position keyframes; pill layers with scale; triangle glyph colour and rotation keyframes",
+    "remotion_approach": "flex layout; side cards spring in from x+; pills mapped with index delay; marker colour interpolates red→green with rotate",
+    "assets_needed": "featured footage",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Status markers flip from pending to done in sequence",
+      "technique_tags": ["stagger-cascade", "other:state-flip"],
+      "t_start": 3.0, "t_end": 4.3,
+      "what": "Each item in a side list carries a small marker that rotates and changes colour from a warning hue to a success hue, one after another.",
+      "why_it_works": "A colour flip is the fastest way to say 'done', and the sequence gives a satisfying checklist rhythm.",
+      "sequence": ["list holds with red markers", "marker 1 rotates and turns green", "marker 2 follows", "marker 3 follows, hold"],
+      "timing_easing": "~0.4 s per flip, staggered (est.)",
+      "requirements": "a list with a small status glyph per item",
+      "suitable_for": "chapter lists, checklists, onboarding steps",
+      "unsuitable_for": "single-item scenes",
+      "variations": "checkmark draws on; progress bar fills alongside",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the ticking-off idea is useful, but bevelled grey cards and tiny pills look dated and cluttered",
+  "notable": false
+}

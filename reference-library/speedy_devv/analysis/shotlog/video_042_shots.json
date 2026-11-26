@@ -1,0 +1,372 @@
+{
+  "video": "video_042",
+  "topic": "Myth-bust: keeping your laptop on the charger all day doesn't kill the battery (how Li-ion cells age, heat, extremes, 80% charge limit)",
+  "sampling": "5 contact sheets at 1 fps (90 frames) + 20 frame_strip close-ups viewed: 16 at 30 fps (640 frames, ~21 s frame by frame: 0-1.3, 1.25-2.55, 2.7-4.0, 7.6-8.9, 15.4-16.7, 19.0-20.3, 34.3-35.6, 39.8-41.1, 49.7-51.0, 56.8-58.1, 61.2-62.5, 64.4-65.7, 67.1-68.4, 70.3-71.6, 74.2-75.5, 79.3-80.6), 2 at 15 fps (22.4-25.0, 83.5-86.1), 1 at 10 fps (86.0-89.9), 1 at 5 fps (42.6-49.9) + measure_frame on 7 frames (116, 300, 1210, 1225, 1233, 2040, 2130) + luma track from motion.csv. Shots 3, 6, 7 and the 4.0-7.6 teardown internals are from sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 3.63,
+      "narration": "Stop keeping your laptop on the charger all day, you're destroying its battery.",
+      "visual_concept": "Cold open stating the myth as a cinematic product shot: macro MagSafe connector slides toward a laptop port, connects with a gold flash, camera cranes up to the closed laptop, which then cracks with glowing seams and bursts over a molten core.",
+      "layout": "No narrator. Dark warm ground (luma ~24). Product fills stage 0.26-0.72 H and bleeds full width. Caption at 18.6% H.",
+      "elements": ["magsafe-connector-3d", "laptop-3d-closed", "gold-dust-particles", "molten-crack-shell"],
+      "caption_style": "keyword-box (first word 'Stop' boxed, dark theme)",
+      "animations": [
+        {"what": "connector track toward port", "type": "lateral camera truck", "from": "left", "start": 0.0, "end": 1.3, "easing": "linear-ish drift", "basis": "measured: f0-39", "notes": "port enters frame right at f21 (0.70 s)"},
+        {"what": "plug contact", "type": "1-frame gold bloom then decay", "start": 1.333, "end": 1.5, "easing": "instant attack, ~5 f decay", "basis": "measured: f40-45", "notes": "= FX-CONTACT-BLOOM; flagged as hard change 1.333 but it is a flash, not a cut"},
+        {"what": "crane up to laptop lid", "type": "continuous camera crane/pull-back", "start": 1.4, "end": 2.27, "easing": "ease-out", "basis": "measured: f42-68"},
+        {"what": "laptop cracks and bursts", "type": "orange wash + glowing Voronoi cracks from the plug corner, shards lift", "start": 2.3, "end": 3.5, "easing": "cracks race in ~5 f (f70-74), shards drift slowly", "basis": "measured: f69-76; later frames from sheet", "notes": "lands on 'destroying'"}
+      ],
+      "transition_out": {"type": "myth-undo restore + theme flip dark->light (TRN-MYTH-UNDO-RESTORE)", "duration": 0.13, "basis": "measured: f106-110"},
+      "sfx_guess": "unverifiable (transient 1.39 sits 0.03 s from 'charger'; 0.18 and 0.96 weak candidates)",
+      "pattern_ids": ["CAP-KEYWORD-SELECT-BOX", "CAP-WORD-BLUR-IN", "CAM-TRUCK-PAN", "FX-CONTACT-BLOOM", "CAM-CRANE-TILT", "FX-HEAT-CRACK-BURST", "FX-MOLTEN-CRACK-SHATTER"]
+    },
+    {
+      "id": 2, "start": 3.63, "end": 8.63,
+      "narration": "Nope, that's completely outdated. To know what really wears a battery out, you need to see how it works.",
+      "visual_concept": "Rebuttal on white: the intact laptop returns (the explosion is 'undone'), flips to its underside, screws pop out, the battery pack lifts out, then the camera dives into the pack edge and rolls until the electrode layers become a vertical photo-real cross-section.",
+      "layout": "Light theme #FAFAFA. Narrator rises into the bottom zone at f113-116. Object centred ~0.30-0.55 H.",
+      "elements": ["laptop-3d-silver", "laptop-underside", "screws", "battery-pack", "sem-layer-section"],
+      "caption_style": "keyword-box, light palette (CAP-LIGHT-BG-INVERT)",
+      "animations": [
+        {"what": "wreckage replaced by intact laptop", "type": "ghost fade-in of intact object + vertical push-up blur of the old scene + white ground rising", "start": 3.53, "end": 3.67, "easing": "4 frames", "basis": "measured: f106-110"},
+        {"what": "laptop flips to underside", "type": "180 deg flip", "start": 4.3, "end": 5.0, "easing": "ease-in-out (est.)", "basis": "estimated: sheets 4.0/5.0 + burst 3.5-5.33"},
+        {"what": "screws spin out, back panel off, pack lifts", "type": "teardown", "start": 5.9, "end": 7.5, "easing": "ease-out (est.)", "basis": "estimated: sheets 6.0/7.0, bursts 6.13-6.83, 7.0-8.03"},
+        {"what": "dive into pack edge, roll to vertical section", "type": "push-in + ~45 deg roll + zoom", "start": 7.67, "end": 8.17, "easing": "ease-in then settle", "basis": "measured: f230-245", "notes": "layers go from horizontal sheets to diagonal stripes to vertical columns over ~10 f"}
+      ],
+      "transition_out": {"type": "theme flip light->dark with photo-real section swapping to illustrated cell", "duration": 0.1, "basis": "measured: f258-261"},
+      "sfx_guess": "unverifiable (5.07 candidate, 0.31 s from any word start; coincides with the flip-over)",
+      "pattern_ids": ["TRN-MYTH-UNDO-RESTORE", "TRN-THEME-FLIP-CHAPTER", "CAP-LIGHT-BG-INVERT", "OBJ-FLIP-REVEAL-UNDERSIDE", "DIA-TEARDOWN-SEQUENCE", "OBJ-COMPONENT-LIFT-OUT", "CAM-DIVE-ROLL-TO-SECTION"]
+    },
+    {
+      "id": 3, "start": 8.63, "end": 15.5,
+      "narration": "Inside, lithium ions travel from one side, the anode, to the other, the cathode. Their electrons can't go through the inside,",
+      "visual_concept": "Illustrated cell cross-section: copper (-) collector rod, gold graphite flakes (anode), wavy white separator, grey sphere cathode, aluminium (+) rod. Gold ions glow and travel left to right; 'lithium ion' and 'electron' tags, 'anode'/'cathode' labels.",
+      "layout": "Dark #101010. Section is a full-width panel ~0.47-0.72 H, title-like 'Battery' label under it at ~0.71 H; narrator overlaps the bottom edge.",
+      "elements": ["cell-cross-section", "collector-rods", "ion-particles", "leader-tag-lithium-ion", "electrode-labels"],
+      "caption_style": "standard + keyword-box ('cathode', 'electrons')",
+      "animations": [
+        {"what": "ions migrate anode->cathode", "type": "particle drift with glow", "start": 10.0, "end": 14.0, "easing": "linear (est.)", "basis": "estimated: sheets"},
+        {"what": "anode/cathode labels", "type": "small label blur-in under each electrode on its word", "start": 11.2, "end": 12.7, "easing": "n/a", "basis": "estimated: sheets 12-13"}
+      ],
+      "transition_out": {"type": "continuous: camera tilts up, laptop load enters from top", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable (13.66 weak candidate)",
+      "pattern_ids": ["DIA-CROSS-SECTION-STACK", "TXT-LEADER-CALLOUT", "FX-PARTICLE-STREAM"]
+    },
+    {
+      "id": 4, "start": 15.5, "end": 19.23,
+      "narration": "so they take a detour through your laptop. That detour is your electric current.",
+      "visual_concept": "Laptop outline descends above the cell; wires arc from each collector to it; a labelled 'electron' dot rides the left wire, leaving it glowing blue-white, through the laptop base; screen powers on.",
+      "layout": "Dark. Laptop ~0.30-0.45 H, cell below, wires frame both sides.",
+      "elements": ["laptop-outline", "wire-arcs", "electron-dot-label", "cell-cross-section"],
+      "caption_style": "keyword-box ('detour', 'laptop', 'current')",
+      "animations": [
+        {"what": "laptop descends, wires draw", "type": "drop-in + wire draw", "start": 15.43, "end": 16.0, "easing": "ease-out", "basis": "measured: f463-480"},
+        {"what": "electron rides wire", "type": "labelled dot along path, wire lights behind it", "start": 15.67, "end": 16.33, "easing": "roughly linear", "basis": "measured: f470-490"},
+        {"what": "screen powers on", "type": "fade-up wallpaper", "start": 16.53, "end": 16.67, "easing": "4 frames", "basis": "measured: f496-500"}
+      ],
+      "transition_out": {"type": "vertical cell morphs into horizontal tank + theme flip dark->light", "duration": 0.13, "basis": "measured: f575-578"},
+      "sfx_guess": "candidate at 15.89 (0.13 s from a word start, electron departs) and 17.72 (strength 1.89, 0.22 s off)",
+      "pattern_ids": ["DIA-CIRCUIT-LOAD-CONNECT", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 5, "start": 19.23, "end": 24.43,
+      "narration": "Once nearly every ion has made the trip, the battery is at zero. Plug it in, and they all go back.",
+      "visual_concept": "Battery as a glass tank of particles wired to a laptop: gold (ions on the anode side) drains as a ragged red front rises; at zero the laptop screen goes black; the charger plug slides in, a red empty-battery glyph appears and the tank refills red then gold, screen wakes.",
+      "layout": "Light #FAFAFA with faint lab-shelf backdrop. Laptop ~0.30-0.36 H, tank ~0.38-0.70 H; 'Battery' label at ~0.71 H hidden by the narrator.",
+      "elements": ["particle-tank", "laptop-redraw", "charger-plug", "battery-empty-glyph", "copper-wires"],
+      "caption_style": "keyword-box light palette ('zero', 'Plug')",
+      "animations": [
+        {"what": "discharge front", "type": "ragged fill-level drain", "start": 19.6, "end": 22.4, "easing": "linear (est.)", "basis": "measured start f588-610, end from sheet"},
+        {"what": "screen dies on 'zero'", "type": "1-frame swap to black", "start": 22.53, "end": 22.53, "easing": "instant", "basis": "measured: f676"},
+        {"what": "plug slides in", "type": "slide from left", "start": 23.13, "end": 23.27, "easing": "ease-out", "basis": "measured: f694-698"},
+        {"what": "refill", "type": "red then gold rising front", "start": 23.87, "end": 24.33, "easing": "fast, ease-out (est.)", "basis": "measured: f716-730"}
+      ],
+      "transition_out": {"type": "zoom-dive into the tank + theme flip light->dark", "duration": 0.13, "basis": "measured: f730-734"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-FILL-TANK-LEVEL", "UI-REDRAWN-INTERFACE", "TRN-THEME-FLIP-CHAPTER", "CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 6, "start": 24.43, "end": 30.9,
+      "narration": "In practice, it's messier. Small chemical side reactions grab some of the lithium on the anode side and lock it there for good.",
+      "visual_concept": "Molecular view: graphite layers (left) holding gold lithium dots, electrolyte molecules (pink/white ring structures) drifting in; side-reaction molecules glow, grab a lithium and freeze into grey rocks lodged at the anode edge.",
+      "layout": "Dark. Full-bleed panel 0.26-0.70 H.",
+      "elements": ["graphite-layers", "lithium-dots", "electrolyte-molecules", "lodged-rock-deposits"],
+      "caption_style": "keyword-box ('side', 'lock')",
+      "animations": [
+        {"what": "reaction flare and capture", "type": "glow pulse on molecule, lithium pulled, rock pops in", "start": 26.3, "end": 30.6, "easing": "ease-out (est.)", "basis": "estimated: sheets + burst 26.27-29.43"}
+      ],
+      "transition_out": {"type": "dissolve to macro of gold particles (est.)", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-LATTICE-TRACE"]
+    },
+    {
+      "id": 7, "start": 30.9, "end": 34.5,
+      "narration": "Less lithium that can move means fewer ions and a smaller battery.",
+      "visual_concept": "3D macro of gold graphite flakes with lithium beads, which grey out ('less that can move'); then back to the tank on a grey ground: the full charge only fills to a lower line, a black dead band stays at the top.",
+      "layout": "Dark/grey. Tank scene reused from shot 5 at the same framing.",
+      "elements": ["graphite-flakes-3d", "particle-tank", "laptop-redraw"],
+      "caption_style": "keyword-box ('fewer', 'smaller')",
+      "animations": [
+        {"what": "flakes desaturate to black", "type": "colour drain", "start": 31.0, "end": 32.0, "easing": "est.", "basis": "estimated: sheets 31-32"}
+      ],
+      "transition_out": {"type": "push-in with vertical blur, white flash, slit panel opens downward (TRN-SLIT-PANEL-EXPAND) + theme flip", "duration": 0.6, "basis": "measured: f1032-1052"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-FILL-TANK-LEVEL", "FX-FOCUS-DIM"]
+    },
+    {
+      "id": 8, "start": 34.5, "end": 39.93,
+      "narration": "On top of that, those reactions build a thin crust that grows over time and slows the ions down.",
+      "visual_concept": "Micrograph-style view: grey layered electrode on the left, gold ion streams flowing right; a bubbly grey crust (SEI) grows along the boundary and the ion streams thin and slow. 20 nm scale bar.",
+      "layout": "Light ground; stage panel full width, opens as a strip at ~0.30 H and extends to ~0.72 H.",
+      "elements": ["electrode-micrograph", "ion-streams", "crust-layer", "scale-bar-20nm"],
+      "caption_style": "keyword-box light palette ('crust', 'slows')",
+      "animations": [
+        {"what": "panel opens", "type": "thin full-width slit at top of stage grows downward", "start": 34.53, "end": 35.07, "easing": "ease-out", "basis": "measured: f1036-1052"},
+        {"what": "crust grows", "type": "bubble layer thickens along boundary", "start": 35.6, "end": 39.0, "easing": "linear (est.)", "basis": "estimated: sheets 35-39"}
+      ],
+      "transition_out": {"type": "red-tinted crossfade into thermal view + theme flip light->dark", "duration": 0.13, "basis": "measured: f1196-1199"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-SLIT-PANEL-EXPAND", "TRN-THEME-FLIP-CHAPTER", "DIA-SCALE-REFERENCE"]
+    },
+    {
+      "id": 9, "start": 39.93, "end": 42.7,
+      "narration": "And the hotter it gets, the more often those reactions happen.",
+      "visual_concept": "Laptop logic board through a thermal camera: crosshair spot reading counts 22.7 to 35.0 degC while the false-colour image brightens red to orange; vertical colour scale with a 35 degC tick. Then dissolves into the reaction field rendered in thermal colours, molecules multiplying.",
+      "layout": "Dark. Thermal panel full width 0.26-0.70 H; readout right of centre, scale bar at right edge.",
+      "elements": ["thermal-image", "spot-temp-readout", "crosshair", "colour-scale-bar", "reaction-molecules"],
+      "caption_style": "keyword-box ('hotter')",
+      "animations": [
+        {"what": "temperature counter", "type": "linear count 22.7 -> 35.0 degC, one decimal", "start": 39.93, "end": 40.8, "easing": "linear (~0.47 degC/frame)", "basis": "measured: f1198 22.7, f1206 23.4, f1223 34.2, f1224 35.0 then hold"},
+        {"what": "heat palette ramp", "type": "image brightens red->orange in sync with the count", "start": 39.93, "end": 40.8, "easing": "linear", "basis": "measured"},
+        {"what": "dissolve to reaction field", "type": "crossfade", "start": 41.07, "end": 41.17, "easing": "3 frames", "basis": "measured: f1231-1233"}
+      ],
+      "transition_out": {"type": "fade through white to the first heat scenario", "duration": 0.2, "basis": "estimated: 5 fps strip"},
+      "sfx_guess": "unverifiable (42.09 weak)",
+      "pattern_ids": ["UI-THERMAL-CAM-READOUT", "TXT-LIVE-COUNTER", "TRN-CROSS-DISSOLVE"]
+    },
+    {
+      "id": 10, "start": 42.7, "end": 49.9,
+      "narration": "A laptop baking in the sun, sitting in a hot car all summer, or on a duvet with its fans covered, that's how you age a battery fast.",
+      "visual_concept": "Three illustrated heat scenarios, each switched into thermal-camera colours: laptop on a sunlit deck (leaf shadow sweeps across), on a car seat, sunk into a duvet with its fans covered. Ends on the battery cell in thermal colours with a dark spiky crust growing around a hot core.",
+      "layout": "Dark ground, full-width panel 0.26-0.70 H.",
+      "elements": ["laptop-on-deck", "car-interior", "laptop-on-duvet", "thermal-scale-bar", "hot-cell-blob"],
+      "caption_style": "standard + keyword-box",
+      "animations": [
+        {"what": "sun shadow sweep", "type": "foliage shadow slides across the lid", "start": 43.4, "end": 44.0, "easing": "est.", "basis": "estimated: 5 fps strip"},
+        {"what": "scene -> thermal / next scene", "type": "hard vertical wipe edge sweeping L->R", "start": 44.6, "end": 44.8, "easing": "~4-6 f", "basis": "estimated: 5 fps strip (44.6, 46.2, 47.6 caught mid-wipe)"},
+        {"what": "laptop sinks into duvet", "type": "bedding rises round the base", "start": 46.4, "end": 47.4, "easing": "ease-out (est.)", "basis": "estimated"},
+        {"what": "crust grows round hot core", "type": "dark spiky ring expands", "start": 48.6, "end": 49.8, "easing": "est.", "basis": "estimated: 5 fps strip"}
+      ],
+      "transition_out": {"type": "light scene wipes down from top with blur + theme flip dark->light", "duration": 0.17, "basis": "measured: f1495-1499"},
+      "sfx_guess": "candidates 43.25 / 43.55 (0.13-0.17 s from word starts; sun scene)",
+      "pattern_ids": ["FX-THERMAL-VIEW-WIPE", "UI-THERMAL-CAM-READOUT", "FX-ALARM-TINT"]
+    },
+    {
+      "id": 11, "start": 49.9, "end": 61.33,
+      "narration": "The second thing that hurts it is the extremes, 0% or 100%. At either end, nearly all the ions are crammed on one side, and the damage speeds up. Somewhere around 20% to 80% is where it's happiest.",
+      "visual_concept": "Rendered 3D crystal lattices (gold-tinted graphite anode, separator, grey layered cathode) wired to a small laptop above; ions migrate and the laptop's menubar battery % counts with them (60 -> 42 -> 0 -> 100). At 100% the camera pushes into the cathode grains and a crack opens with side-reaction molecules seeping in. Ends back at the lattice at ~23-80%.",
+      "layout": "Light #FAFAFA. Mini laptop ~0.44-0.48 H, lattice ~0.48-0.70 H.",
+      "elements": ["crystal-lattice-3d", "mini-laptop-menubar-percent", "wire-frame", "grain-cluster", "crack"],
+      "caption_style": "keyword-box light palette ('extremes', 'crammed', 'speeds', 'happiest')",
+      "animations": [
+        {"what": "menubar % tracks ions", "type": "integer counter in UI", "start": 50.0, "end": 61.0, "easing": "linear per beat", "basis": "measured: 60% f1495 -> 42% f1530; others from sheets"},
+        {"what": "push into grains", "type": "zoom with blur, lattice resolves to spheres", "start": 57.17, "end": 57.37, "easing": "ease-in, ~6 f", "basis": "measured: f1715-1721"},
+        {"what": "crack opens", "type": "jagged fracture draws top-down, molecules seep in and glow orange", "start": 57.43, "end": 57.97, "easing": "crack 4 f, seep ~12 f", "basis": "measured: f1723-1739", "notes": "lands on 'damage'"}
+      ],
+      "transition_out": {"type": "mini laptop grows into the hero laptop on a desk (shared-object match) + theme flip light->dark", "duration": 0.13, "basis": "measured: f1838-1841"},
+      "sfx_guess": "unverifiable (58.44 weak)",
+      "pattern_ids": ["DIA-LATTICE-LINKED-GAUGE", "DIA-MATERIAL-CRACK-SEEP", "CAM-ZOOM-DIVE", "TRN-SHARED-OBJECT-MATCH"]
+    },
+    {
+      "id": 12, "start": 61.33, "end": 67.23,
+      "narration": "So if it's always on the charger, it sits at 100% all day, and I'm wrecking it? Not on most recent laptops.",
+      "visual_concept": "Laptop on a night-city desk, charger cable with a travelling spark; the menubar clock skips an hour per frame at 100%. Push-in, then a bright scan bar sweeps the keyboard deck to x-ray the cells, which overheat red and crack on 'wrecking'. On 'Not' they turn back to gold and the camera pulls out to three laptops.",
+      "layout": "Dark. Desk panel full width ~0.27-0.72 H.",
+      "elements": ["desk-scene", "laptop-redraw", "menubar-clock", "cable-spark", "xray-cells", "three-laptop-lineup"],
+      "caption_style": "keyword-box ('100%', 'wrecking', 'Not')",
+      "animations": [
+        {"what": "cable spark", "type": "white spark travels along charger cable", "start": 62.2, "end": 62.5, "easing": "linear", "basis": "measured: f1866-1874"},
+        {"what": "clock time-lapse", "type": "menubar time jumps each frame, 100% fixed", "start": 64.4, "end": 64.8, "easing": "stepped", "basis": "measured: f1932-1944"},
+        {"what": "x-ray scan", "type": "bright vertical bar sweeps L->R revealing cells", "start": 65.0, "end": 65.33, "easing": "linear", "basis": "measured: f1950-1960"},
+        {"what": "cells overheat and crack", "type": "gold->orange->red with crack lines", "start": 65.33, "end": 65.67, "easing": "~6 f", "basis": "measured: f1960-1970"},
+        {"what": "cells restore on 'Not'", "type": "colour snaps back to gold", "start": 65.73, "end": 65.8, "easing": "2 f", "basis": "measured: f1972-1974"}
+      ],
+      "transition_out": {"type": "push-in blur dissolve to Battery Health UI + theme flip dark->light", "duration": 0.17, "basis": "measured: f2015-2020"},
+      "sfx_guess": "candidate 66.75 (strength 1.53, 0.25 s from any word; pull-out to three laptops)",
+      "pattern_ids": ["UI-MENUBAR-CLOCK-SKIP", "FX-NERVE-PULSE-GLOW", "FX-SCAN-RING-CUTAWAY", "FX-ALARM-TINT", "CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 13, "start": 67.23, "end": 74.37,
+      "narration": "Once it notices you're always plugged in, it stops around 80% by itself. After that, it stops charging and runs straight off the cable.",
+      "visual_concept": "Redrawn macOS Battery Health panel: green battery-level bars draw left to right, a highlight band scans them, the chart zooms to show the line held at 80% with plug icons. Then dive into the menubar battery glyph ('80% Charging On Hold') and come out on the logic board, current streaming from the cable straight to the board, bypassing the gold cell.",
+      "layout": "Light. UI panel full width ~0.31-0.72 H with feathered edges.",
+      "elements": ["macos-battery-health-panel", "bar-chart", "menubar-battery-popover", "logic-board", "battery-cell-gold"],
+      "caption_style": "keyword-box light palette ('plugged', '80%', 'cable')",
+      "animations": [
+        {"what": "bar chart draws", "type": "bars grow in L->R", "start": 67.5, "end": 68.0, "easing": "ease-out", "basis": "measured: f2025-2034"},
+        {"what": "scan highlight on bars", "type": "soft white band sweeps", "start": 68.33, "end": 68.6, "easing": "linear", "basis": "measured: f2050-2058"},
+        {"what": "dive into battery glyph", "type": "accelerating zoom into the icon until its interior fills frame, emerge inside board", "start": 70.33, "end": 70.8, "easing": "ease-in, ~14 f", "basis": "measured: f2110-2124"}
+      ],
+      "transition_out": {"type": "board slides up with vertical blur revealing Settings + theme flip light->dark", "duration": 0.17, "basis": "measured: f2229-2234"},
+      "sfx_guess": "unverifiable (69.34, 71.25 near word starts)",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "DIA-BAR-COUNT", "TRN-GLYPH-ZOOM-THROUGH", "FX-PARTICLE-STREAM", "TRN-PUSH-UP-BLUR"]
+    },
+    {
+      "id": 14, "start": 74.37, "end": 79.93,
+      "narration": "On a Mac, that's optimized battery charging, already on, or set the charge limit to 80%.",
+      "visual_concept": "macOS System Settings > Battery redrawn. A cursor glides to the Charging info button and clicks; the Charge Limit sheet springs out of it, Optimized Battery Charging toggle shown on, cursor drags the limit slider to 80%, then the sheet dismisses.",
+      "layout": "Dark ground, UI panel full width ~0.31-0.72 H.",
+      "elements": ["macos-settings-battery", "cursor", "charge-limit-sheet", "toggle", "slider"],
+      "caption_style": "keyword-box ('Mac', 'Optimized', '80%')",
+      "animations": [
+        {"what": "push into Settings window", "type": "zoom", "start": 74.43, "end": 74.73, "easing": "ease-out", "basis": "measured: f2233-2242"},
+        {"what": "sheet opens from button", "type": "scale-up from click point", "start": 75.37, "end": 75.53, "easing": "ease-out, ~5 f", "basis": "measured: f2261-2266"},
+        {"what": "sheet dismiss", "type": "scale-down + fade", "start": 79.43, "end": 79.53, "easing": "3-4 f", "basis": "measured: f2383-2386"}
+      ],
+      "transition_out": {"type": "3D turn of the screen to a Windows laptop (cube-turn-like)", "duration": 0.2, "basis": "measured: f2397-2403"},
+      "sfx_guess": "candidate 79.54 (0.28 s from words, on sheet dismiss)",
+      "pattern_ids": ["UI-CURSOR-WALKTHROUGH", "UI-REDRAWN-INTERFACE", "TRN-CUBE-TURN"]
+    },
+    {
+      "id": 15, "start": 79.93, "end": 83.63,
+      "narration": "On a PC, open your brand's battery app. Some ship with it off.",
+      "visual_concept": "Windows laptop with red bloom wallpaper; the Lenovo Vantage 'Conservation mode' panel fades in, then MyASUS 'Battery Care Mode' with its toggle Off; cursor hovers it.",
+      "layout": "Dark. Screen panel full width ~0.28-0.72 H.",
+      "elements": ["windows-desktop", "lenovo-vantage-panel", "myasus-panel", "cursor"],
+      "caption_style": "keyword-box ('PC', 'off')",
+      "animations": [
+        {"what": "OEM app window in", "type": "fade/blur in", "start": 80.33, "end": 80.4, "easing": "3 f", "basis": "measured: f2410-2412"}
+      ],
+      "transition_out": {"type": "theme flip dark->light with UI held", "duration": 0.13, "basis": "measured: f2509-2513"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "UI-CURSOR-WALKTHROUGH"]
+    },
+    {
+      "id": 16, "start": 83.63, "end": 86.2,
+      "narration": "Switch it on and keep it plugged in, no stress.",
+      "visual_concept": "Cursor clicks the Battery Care toggle On; window closes to the desktop, 'Fully Smart charged' tray toast; pull-back to the three-laptop desk, all plugged in.",
+      "layout": "Light. Desk panel ~0.31-0.70 H.",
+      "elements": ["myasus-toggle", "windows-toast", "three-laptop-desk"],
+      "caption_style": "keyword-box light palette ('stress')",
+      "animations": [
+        {"what": "toggle flips on", "type": "click + switch", "start": 84.57, "end": 84.7, "easing": "~3 f", "basis": "measured (15 fps): f2537-2541"},
+        {"what": "pull-back to desk", "type": "zoom out", "start": 85.5, "end": 85.77, "easing": "ease-out", "basis": "measured (15 fps)"}
+      ],
+      "transition_out": {"type": "share sheet slides up over held scene", "duration": 0.3, "basis": "measured (10 fps)"},
+      "sfx_guess": "unverifiable (83.98 strong but on 'Switch')",
+      "pattern_ids": ["UI-CURSOR-WALKTHROUGH", "TRN-THEME-FLIP-CHAPTER", "CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 17, "start": 86.2, "end": 89.9,
+      "narration": "Send this to the friend who unplugs at 100% every time.",
+      "visual_concept": "CTA: Instagram-style share sheet (contact avatars, Add to story / Copy link / Share) rises over the desk; cursor picks 'Lucas', Send button, then 'Sent'.",
+      "layout": "Light. Sheet ~0.52-0.62 H over the desk, overlapping the narrator zone top.",
+      "elements": ["share-sheet", "contact-avatars", "send-button", "cursor"],
+      "caption_style": "keyword-box light palette ('Send', '100%')",
+      "animations": [
+        {"what": "sheet rises", "type": "slide up from bottom", "start": 86.2, "end": 86.5, "easing": "ease-out (est.)", "basis": "measured (10 fps)"},
+        {"what": "contact pick -> Send -> Sent", "type": "state flips on cursor clicks", "start": 87.5, "end": 89.6, "easing": "n/a", "basis": "measured (10 fps)"}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable (88.88 near words)",
+      "pattern_ids": ["UI-SHARE-SHEET-SEND", "UI-CURSOR-WALKTHROUGH"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "TRN-MYTH-UNDO-RESTORE", "name": "Myth undo: wreckage replaced by the intact object", "time_range": "3.53-3.67",
+      "description": "On the rebuttal word the destroyed myth scene is undone: a translucent ghost of the intact object fades in over the wreckage, the wreckage streaks upward with vertical motion blur, and a white ground rises from below, leaving the intact object on light.",
+      "sequence": ["f106: ghost laptop at ~40% over burning shards", "f107: laptop solid, wreckage still behind", "f108: wreckage smears upward, lower half already pale grey", "f109: grey wash", "f110: clean white ground, intact laptop"],
+      "duration_s": 0.13, "easing": "4 frames, near-linear",
+      "visual_requirements": "same object rendered destroyed and intact in the same pose",
+      "reproduction": "Remotion: intact layer opacity 0.4->1 over 2 f; old scene translateY(-15%) + vertical blur 0->40px over 2 f; background colour interpolate #101010->#FAFAFA over frames 2-4",
+      "measurements": {"colors": ["#101010", "#FAFAFA"], "position": "object stays at ~0.40-0.55 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-FILL-TANK-LEVEL", "name": "Battery as a two-colour particle tank", "time_range": "19.23-24.43, 32.5-34.5",
+      "description": "Charge drawn as a glass tank of glittering particles wired to a laptop: gold drains as a ragged red front rises (discharge); at zero the screen goes black; plugging in shows a red empty glyph and the tank refills. Reused later with a permanent dark band at the top to show lost capacity.",
+      "sequence": ["f588: full gold", "f600-610: red front climbs", "f676: screen black on 'zero'", "f694-698: plug slides in", "f716-730: red then gold refill, screen wakes"],
+      "duration_s": 5.2, "easing": "drain linear (est.), refill fast ease-out",
+      "visual_requirements": "particle texture fill, metal tank frame, laptop redraw above",
+      "reproduction": "Two particle layers masked by a noisy horizontal boundary whose y = level(frame); laptop screen opacity keyed to level>0",
+      "measurements": {"position": "tank ~0.38-0.70 H, full stage width ~0.85 W"},
+      "basis": "measured"
+    },
+    {
+      "id": "TRN-SLIT-PANEL-EXPAND", "name": "Stage panel opens from a thin slit", "time_range": "34.53-35.07",
+      "description": "After a push-in blur and a white flash, the next scene appears as a thin full-width strip at the top of the stage and extends downward to full panel height.",
+      "sequence": ["f1035: grey blurred push", "f1036: white, ~20 px strip at ~0.30 H", "f1044: strip ~40% height", "f1052: full panel ~0.30-0.55 H"],
+      "duration_s": 0.53, "easing": "ease-out",
+      "visual_requirements": "full-width scene panel with feathered edges",
+      "reproduction": "clip-path inset(0 0 calc(100% - h) 0) with h = interpolate(frame,[0,16],[2%,100%], easeOutCubic)",
+      "measurements": {"position": "top edge ~0.30 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-THERMAL-CAM-READOUT", "name": "Thermal camera with live spot temperature", "time_range": "39.93-41.0",
+      "description": "Object seen in false-colour thermal; a crosshair spot readout counts up linearly with one decimal while the whole palette brightens in sync; vertical colour scale on the right with a threshold tick (35 degC). Holds when it hits the threshold.",
+      "sequence": ["f1198: 22.7 degC dark red", "f1206: 23.4", "f1223: 34.2", "f1224: 35.0, image orange, hold"],
+      "duration_s": 0.87, "easing": "linear, ~0.47 degC/frame",
+      "visual_requirements": "thermal-palette render of the object, scale bar, crosshair glyph",
+      "reproduction": "temp = interpolate(frame,[0,26],[22.7,35]); palette via CSS filter or LUT keyed to temp",
+      "measurements": {"colors": ["#87110C", "#A74D14", "#FCEF8D"], "position": "readout ~0.58 W, 0.33 H; scale bar at right edge"},
+      "basis": "measured"
+    },
+    {
+      "id": "FX-THERMAL-VIEW-WIPE", "name": "Vertical wipe into thermal view", "time_range": "44.6-48.0",
+      "description": "Each heat scenario is switched between normal and thermal rendering (and to the next scenario) by a hard vertical wipe edge sweeping left to right.",
+      "sequence": ["44.6: car (normal) left of edge, thermal deck right", "46.2: duvet wipes over thermal car", "47.6: thermal duvet wipes over normal duvet"],
+      "duration_s": 0.2, "easing": "est. linear",
+      "visual_requirements": "each scene rendered twice (normal + thermal)",
+      "reproduction": "clipPath inset(0 calc(100% - x) 0 0) on the incoming layer, x = interpolate(frame,[0,6],[0,100%])",
+      "measurements": {}, "basis": "estimated (5 fps strip)"
+    },
+    {
+      "id": "DIA-LATTICE-LINKED-GAUGE", "name": "Electrode lattices wired to a laptop battery %", "time_range": "49.9-61.33",
+      "description": "Rendered 3D crystal lattices of anode and cathode, wired to a small laptop above whose menubar battery % counts in step with where the ions are; the extremes (0/100%) and the happy band (20-80%) are shown by the ion distribution and the number together.",
+      "sequence": ["f1495: 60%", "f1530: 42%", "54 s: 100%, all gold on one side", "60 s: 80%"],
+      "duration_s": 11.4, "easing": "linear counts per beat",
+      "visual_requirements": "two lattice renders + mini laptop with legible menubar",
+      "reproduction": "share one 'charge' value between ion layout interpolation and the menubar text",
+      "measurements": {"position": "laptop ~0.44-0.48 H, lattice 0.48-0.70 H"},
+      "basis": "measured (counts), estimated (ion motion)"
+    },
+    {
+      "id": "DIA-MATERIAL-CRACK-SEEP", "name": "Grain crack with seeping reaction molecules", "time_range": "57.17-57.97",
+      "description": "Push into a particle grain cluster; a jagged dark crack opens top to bottom, then side-reaction molecules seep into it and glow orange = damage accelerating.",
+      "sequence": ["f1715-1721: zoom into grains", "f1723: hairline", "f1727: full crack", "f1734-1739: molecules seep, orange glow"],
+      "duration_s": 0.8, "easing": "crack 4 f ease-out",
+      "visual_requirements": "sphere-cluster render, crack mask path",
+      "reproduction": "stroke-dashoffset reveal of a jagged path at 8-12 px width + dark fill; molecule sprites along it with orange glow",
+      "measurements": {}, "basis": "measured"
+    },
+    {
+      "id": "UI-MENUBAR-CLOCK-SKIP", "name": "In-world menubar clock time-lapse", "time_range": "64.4-64.8",
+      "description": "'All day' shown by the laptop's own menubar clock jumping about an hour per frame while the battery reads a constant 100%, room light shifting.",
+      "sequence": ["f1932: 8:42 PM", "f1934: 10:42 PM", "f1936: 11:42 PM ... ~1 h per frame"],
+      "duration_s": 0.4, "easing": "stepped",
+      "visual_requirements": "redrawn menubar at legible size",
+      "reproduction": "clock string from Math.floor(frame) * 1 h; keep battery text fixed",
+      "measurements": {}, "basis": "measured"
+    },
+    {
+      "id": "TRN-GLYPH-ZOOM-THROUGH", "name": "Dive into a UI glyph to reach the real part", "time_range": "70.33-70.8",
+      "description": "Camera accelerates into a UI icon (menubar battery glyph and its popover) until the glyph's interior fills the frame, then emerges inside the physical component it stands for (the board and cell).",
+      "sequence": ["f2110: Settings + popover", "f2113: popover large", "f2119: battery glyph huge", "f2121: glyph interior fills frame", "f2124: logic board appears"],
+      "duration_s": 0.47, "easing": "ease-in (accelerating)",
+      "visual_requirements": "vector glyph that scales cleanly; target scene",
+      "reproduction": "scale = interpolate(frame,[0,12],[1,40],{easing: Easing.in(Easing.exp)}) with transformOrigin at the glyph; cut to target when the glyph fill covers the frame",
+      "measurements": {}, "basis": "measured"
+    },
+    {
+      "id": "UI-CURSOR-WALKTHROUGH", "name": "Cursor-driven settings walkthrough", "time_range": "74.4-84.7",
+      "description": "Redrawn OS or OEM settings with a real pointer that glides to the control named in the VO and clicks; a sheet springs from the click point, toggles and sliders change on their spoken words.",
+      "sequence": ["75.2: cursor on info button", "75.37-75.53: sheet scales out", "78.x: slider to 80%", "84.57: toggle On"],
+      "duration_s": 0.17, "easing": "sheet ease-out ~5 f",
+      "visual_requirements": "macOS/Windows pointer sprite, redrawn panels",
+      "reproduction": "cursor position spring between waypoints; sheet scale 0.9->1 + opacity from click point",
+      "measurements": {}, "basis": "measured"
+    }
+  ]
+}

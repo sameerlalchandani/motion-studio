@@ -1,0 +1,89 @@
+{
+  "code": "j4rcoucy",
+  "title": "5-Card Spread Animation Vintage Tarot-Style Reveal for 3 Key Concepts",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "an ornate engraved card deck rises, fans into a five-card spread on a tilted table, then the view steps along the spread with a label printed on the table under each group",
+    "purpose": "reveal three key concepts with a fortune-telling flavour",
+    "audience": "explainer, history and mystery viewers",
+    "genre": ["educational-explainer", "cinematic-narrative"],
+    "use_case": ["list-reveal", "feature-showcase"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic", "premium-luxury"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; deck rises from bottom centre; spread lies across the upper-middle on a perspective table plane; labels sit on the table below the cards, foreshortened",
+    "palette_note": "warm greige linen with heavy dark vignette; sepia-gold engraved card backs; muted brick-red label type",
+    "lighting": "soft top spotlight with strong falloff to dark corners",
+    "depth": "true-3d",
+    "texture": "linen table, engraved card art, soft card shadows",
+    "hierarchy": "card spread > label on table"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans semibold (est.)",
+    "weights_scale": "labels ~7% W, laid flat in perspective",
+    "placement": "on the table plane under the cards",
+    "line_breaks": "one label per stop",
+    "kinetic": ["blur-in", "other:baseline-settle", "other:on-surface-type"],
+    "readability": "high; each label holds ~1.5 s"
+  },
+  "motion": {
+    "summary": "A single card back rises from the bottom, multiplies into a small deck, and fans out into a spread as the camera tilts down onto the table. The view then snaps sideways to each group of cards, and a label fades up on the tabletop beneath it, word by word.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "other:card-fan-spread"],
+    "easing": "rise ease-out; fan spread ease-in-out; sideways snaps very fast (single-frame flow spikes) (est.)",
+    "timing": "rise 0.1–1.3 s; fan + tilt 1.3–2.2 s; snaps ~2.25, ~4.85, ~6.75 s (strip spikes, measured); labels 3.3–4.0, 5.0–5.4, 6.7–7.4 s; holds 4.83–6.73 and 6.77–10.1 s (measured)",
+    "principles": "anticipation: single card before the spread; overlap: cards fan while the camera is still tilting",
+    "relationships": "labels live on the same 3D plane as the cards, so they move with the table on each snap"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.25, "type": "other:snap-reframe", "duration": 0.05, "basis": "measured", "note": "instant reframe to first group"},
+      {"t": 4.85, "type": "other:snap-reframe", "duration": 0.05, "basis": "measured"},
+      {"t": 6.75, "type": "other:snap-reframe", "duration": 0.05, "basis": "measured"}
+    ],
+    "rhythm": "one flowing intro, then three snapped stops of ~2 s"
+  },
+  "camera_3d": {"moves": ["tilt", "pan"], "perspective": "perspective 3D table plane", "parallax": "cards at slightly different heights", "lighting_materials": "matte card stock, linen"},
+  "graphics": ["other:playing-cards", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 2.0, "role": "setup", "what": "spread laid out"},
+      {"t": 4.0, "role": "explanation", "what": "concept 1 label"},
+      {"t": 5.37, "role": "explanation", "what": "concept 2 label"},
+      {"t": 7.37, "role": "explanation", "what": "concept 3 label"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D card layers with rotation offsets, 3D camera tilt and hold-keyframe jumps, text as 3D layers on the floor plane",
+    "remotion_approach": "R3F planes with card texture on a ground plane; camera position switched by step index (no interpolation for snaps); Text from drei lying flat",
+    "assets_needed": "ornate card-back art",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Snap-cut stops along a laid-out spread with on-surface labels",
+      "technique_tags": ["zoom-snap", "other:on-surface-type"],
+      "t_start": 2.2, "t_end": 7.4,
+      "what": "After objects are laid out on a perspective surface, the camera jumps instantly to each section, and a label fades up printed on the surface itself beneath it.",
+      "why_it_works": "Instant jumps keep pace without travel time, and surface-printed labels feel part of the world instead of an overlay.",
+      "sequence": ["full spread visible", "snap to group 1", "label fades/settles on table", "hold", "snap to group 2", "repeat"],
+      "timing_easing": "snap in 1–2 frames (measured); label ~0.6 s ease-out (est.)",
+      "requirements": "3D surface, objects spread along it",
+      "suitable_for": "lists, concepts, product line-ups",
+      "unsuitable_for": "content needing an overview after each step",
+      "variations": "dolly instead of snap; label engraved or embossed",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "rich engraved art and spotlight mood; title promises a reveal but cards never flip, and snaps feel abrupt",
+  "notable": false
+}

@@ -1,0 +1,73 @@
+{
+  "code": "ed94mosx",
+  "title": "Futuristic 3D To-Do List Animation Interactive Click Effect",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.60 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a neon-edged checklist card with four toggles; the camera tilts into 3D and follows a cursor that switches each toggle from red to green",
+    "purpose": "checklist/steps explainer where each item is 'ticked off' on camera",
+    "audience": "productivity, business and tutorial creators",
+    "genre": ["ui-ux-walkthrough", "2d-motion-graphics"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "small card centred; during clicks the card fills and overflows the frame at a steep tilt, list running diagonally",
+    "palette_note": "black ground; card black with violet inner glow and border; toggles red when off, green when on; white italic labels; violet 3D cursor",
+    "lighting": "neon edge glow on the card and toggle rings",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "active toggle + cursor > item label > other items"
+  },
+  "typography": {"present": true, "faces": "bold italic sans (est.)", "weights_scale": "labels ~2% W flat, ~5% W when zoomed", "placement": "left column of the card", "line_breaks": "one item per row", "kinetic": ["static"], "readability": "high when zoomed; tiny in the wide shots"},
+  "motion": {
+    "summary": "The card drops in flat, then the camera swings in to a steep 3D angle and a cursor glides to each toggle and clicks it from red to green. After each click the camera slides down to the next row; finally it pulls back and the card rights itself with every toggle green.",
+    "techniques": ["cursor-click-sim", "ease-out-entrance", "glow-pulse"],
+    "easing": "camera moves ease in and out between rows (smooth bell-shaped flow peaks on strip)",
+    "timing": "card in ~0.8–1.2 s; hold 2.17–2.93 s (measured); push into 3D ~3.4–4.6 s; four click beats roughly every 1.6–1.8 s (flow peaks ~5.8, 7.8, 9.5, 11.3 s on strip); pull-back ~11.3–12.4 s; hold 12.57–14.63 s (measured)",
+    "principles": "anticipation: cursor slows over each toggle before the click; staging: one item fills the frame at a time",
+    "relationships": "camera follows the cursor down the list; toggles change state in a fixed order"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 3.4, "type": "zoom-through", "duration": 1.2, "basis": "estimated", "note": "camera pushes from flat wide into a tilted close-up"}], "rhythm": "regular click beats like a metronome, bookended by calm wides"},
+  "camera_3d": {"moves": ["push-in", "dolly-3d", "pull-out"], "perspective": "3D perspective on a flat card (3D layer)", "parallax": "cursor sits on a separate plane above the card (est.)", "lighting_materials": "emissive neon edges, no shading"},
+  "graphics": ["ui-cards", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "list with all items off"},
+      {"t": 5.8, "role": "explanation", "what": "first item switched on"},
+      {"t": 11.3, "role": "explanation", "what": "last item switched on"},
+      {"t": 12.6, "role": "payoff", "what": "wide shot, all green"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer card with an AE camera keyed per row, cursor 3D layer, toggle precomps with colour/position keys, glow effect",
+    "remotion_approach": "card div with CSS perspective + rotateX/rotateY/translateZ interpolated per row; cursor div path; toggle state from frame thresholds; box-shadow glow",
+    "assets_needed": "none beyond labels",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Tilted camera walks a checklist toggle by toggle",
+      "technique_tags": ["cursor-click-sim", "dolly-3d"],
+      "t_start": 3.4, "t_end": 12.4,
+      "what": "A flat list card tips into steep perspective and fills the frame. A cursor clicks each toggle on in turn while the camera glides down one row per click, then pulls back to show the finished list.",
+      "why_it_works": "Each item gets its own close-up and a satisfying state change, and the wide-close-wide shape frames the list as done.",
+      "sequence": ["wide: all items off", "camera pushes and tilts into row 1", "cursor glides, click, red to green", "camera eases to the next row", "repeat per item", "pull back flat, all on"],
+      "timing_easing": "~1.7 s per item; camera ease-in-out (measured peak spacing on strip, curve est.)",
+      "requirements": "list of 3–5 items, toggle component, cursor asset",
+      "suitable_for": "checklists, onboarding steps, feature toggles",
+      "unsuitable_for": "long lists (gets repetitive)",
+      "variations": "checkboxes instead of toggles; progress bar fills alongside; items strike through",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good camera choreography and a clear interaction story; the neon glow and chunky cursor are generic",
+  "notable": false
+}

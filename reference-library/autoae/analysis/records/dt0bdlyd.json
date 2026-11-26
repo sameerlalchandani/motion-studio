@@ -1,0 +1,79 @@
+{
+  "code": "dt0bdlyd",
+  "title": "Blur-to-Clear Text with 3D Camera Movement",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single headline that drifts out of focus through a slow 3D camera move, then snaps sharp",
+    "purpose": "moody build-up to a title reveal",
+    "audience": "creators, trailer-style intros",
+    "genre": ["kinetic-typography", "cinematic-narrative"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one line of type centred, ~55% frame width",
+    "palette_note": "pure black; type grey while blurred, white when sharp",
+    "lighting": "none",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "single line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy grotesk, all caps (est.)",
+    "weights_scale": "black, ~12% H",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["blur-in"],
+    "readability": "low for ~5 s by design, then high"
+  },
+  "motion": {
+    "summary": "The title starts sharp, immediately drops into heavy blur and dims, then a slow camera orbit tilts and swings it in 3D. Late in the clip the camera swings back and the title snaps sharp and white.",
+    "techniques": ["other:defocus-orbit", "ease-out-entrance"],
+    "easing": "orbit slow and continuous; final focus snap near-instant (est.)",
+    "timing": "sharp 0–0.3 s; blurred orbit 0.4–5.3 s (strip shows a single spike ~0.3 s then low drift, rising swing ~4.4–5.2 s); sharp 5.5–6.53 s (holds 0.43–1.8 and 5.53–6.53 s measured)",
+    "principles": "anticipation: long blurred build before the payoff focus",
+    "relationships": "focus is tied to camera angle: sharp only when frontal"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "flash, long blurred drift, snap to focus"},
+  "camera_3d": {"moves": ["orbit", "rack-focus"], "perspective": "3D text layer with moderate perspective", "parallax": "none (single layer)", "lighting_materials": "n/a"},
+  "graphics": [],
+  "audio": {"present": true, "notes": "not listened; track has measurable audio (mean -26.7 dB)"},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "title goes out of focus"},
+      {"t": 5.5, "role": "reveal", "what": "title snaps sharp"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D text layer with camera orbit and depth of field; focus distance keyframed",
+    "remotion_approach": "CSS perspective with rotateX/rotateY interpolate; filter blur interpolated by angle; snap to 0 blur at the end",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Defocused orbit that resolves to a frontal sharp title",
+      "technique_tags": ["orbit", "rack-focus", "blur-in"],
+      "t_start": 0.4, "t_end": 5.6,
+      "what": "The title floats out of focus while the camera slowly orbits; when the camera returns to frontal, focus snaps in.",
+      "why_it_works": "Withholding legibility builds tension; the sudden focus is the payoff.",
+      "sequence": ["brief sharp flash", "drop into blur and dim", "slow 3D orbit", "swing to frontal", "focus snap to white"],
+      "timing_easing": "~5 s build, ~0.2 s snap (est.)",
+      "requirements": "short title",
+      "suitable_for": "trailer intros, dramatic reveals",
+      "unsuitable_for": "fast social edits (too slow)",
+      "variations": "shorten to ~2 s; add light streak at the snap",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "moody idea, but the build is too long and type is plain",
+  "notable": false
+}

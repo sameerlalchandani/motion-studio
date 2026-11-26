@@ -1,0 +1,104 @@
+{
+  "code": "7kcyutuc",
+  "title": "YouTube Logo Animation with Final Text Reveal",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.00 s) + motion strip + 1 strip 3.7–4.8 s @20fps (17 frames)",
+  "content": {
+    "subject": "a neon play-button outline draws itself, three labelled dots drop in above it, then each dot dives in and becomes a chunk of one final word",
+    "purpose": "logo sting that resolves into a payoff word",
+    "audience": "creators, social channels",
+    "genre": ["logo-brand-ident", "kinetic-typography"],
+    "use_case": ["logo-reveal", "intro", "list-reveal"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one centred badge; dots in a row above it",
+    "palette_note": "pure black, one saturated red with neon glow, white type",
+    "lighting": "red outer glow on strokes",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "badge > final word > dot labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded/geometric sans for the word; bold sans labels (est.)",
+    "weights_scale": "final word black weight ~8% W across the badge; labels ~3% W",
+    "placement": "labels above dots; final word centred over the play glyph",
+    "line_breaks": "one word",
+    "kinetic": ["scale-pop", "blur-in", "split-reveal"],
+    "readability": "high; labels hold ~1 s, word holds ~0.5 s before end"
+  },
+  "motion": {
+    "summary": "A single red point grows into a stroke that traces the rounded-rectangle outline, and the play triangle pops in. Dots fall in one at a time with labels, then dive into the badge one by one, each landing as a fragment of the final word (left, right, then middle) before the badge drifts up.",
+    "techniques": ["path-draw-stroke", "physics-drop", "stagger-cascade", "glow-pulse"],
+    "easing": "linear-ish stroke draw; dots drop with gravity ease-in; fragments pop in with blur (est. from strip)",
+    "timing": "stroke draw 0.1–1.6 s; triangle ~1.6 s; dots drop 2.0, 2.5, 3.0 s (~0.5 s apart); dives into badge 3.83 s (left), 4.1 s (right), 4.3 s (middle); word complete ~4.43 s; badge drifts upward 4.5–4.8 s (measured from strip)",
+    "principles": "anticipation: dots sit in a row before the dive; overlap: next dive starts as the previous fragment settles",
+    "relationships": "each label maps to a position in the word (first→left chunk, third→right chunk, second→centre), so the order of assembly is not left-to-right"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow draw, metronomic drops every 0.5 s, quick three-hit assembly at the end"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.6, "role": "setup", "what": "badge outline complete"},
+      {"t": 3.0, "role": "explanation", "what": "three labelled ingredients lined up"},
+      {"t": 4.43, "role": "payoff", "what": "ingredients fuse into one word"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-paths stroke with glow; dot layers with position keyframes; text fragments revealed per dot with scale and blur",
+    "remotion_approach": "SVG rect with strokeDasharray/offset; dots as absolutely positioned circles with gravity interpolate; word split into three spans with Sequence delays and scale/blur entrance",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Labelled tokens dive into a container and become fragments of one word",
+      "technique_tags": ["physics-drop", "split-reveal", "stagger-cascade"],
+      "t_start": 2.0, "t_end": 4.45,
+      "what": "Small labelled dots line up above a container, then dive in one at a time; where each lands, a chunk of the final word pops out, out of reading order, until the word is whole.",
+      "why_it_works": "It literally shows 'these things add up to this', and the out-of-order assembly keeps the viewer guessing until the last chunk lands.",
+      "sequence": ["tokens drop in one by one with labels", "brief hold in a row", "token A dives, left chunk pops", "token C dives, right chunk pops", "token B dives, centre chunk completes the word"],
+      "timing_easing": "drops 0.5 s apart; dives ~0.2–0.27 s apart; fragments pop with blur in ~0.1 s (measured from strip)",
+      "requirements": "a container shape, 2–4 labels, a word that splits into chunks",
+      "suitable_for": "'ingredients of success', feature sums, brand values into tagline",
+      "unsuitable_for": "long words or sentences",
+      "variations": "icons instead of dots; tokens dive into a number that counts up",
+      "basis": "measured"
+    },
+    {
+      "family": "LOGO",
+      "name": "Single point grows into a traced outline, glyph pops in at close",
+      "technique_tags": ["path-draw-stroke", "scale-pop"],
+      "t_start": 0.1, "t_end": 1.7,
+      "what": "A glowing point extends into a stroke that travels around a rounded rectangle; once closed, the inner glyph pops in.",
+      "why_it_works": "Drawing from nothing builds suspense cheaply; the pop is the release.",
+      "sequence": ["dot appears off-centre", "stroke extends and turns corners", "outline closes", "inner glyph scale-pops"],
+      "timing_easing": "draw ~1.5 s near-linear, glyph pop ~0.15 s (est.)",
+      "requirements": "a simple outline-able mark",
+      "suitable_for": "logo stings, icon intros",
+      "unsuitable_for": "complex multi-path marks",
+      "variations": "two strokes meet from opposite corners",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "neon look is stock, but the token-to-word assembly is a genuinely clever and reusable idea",
+  "notable": true
+}

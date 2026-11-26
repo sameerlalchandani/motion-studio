@@ -1,0 +1,76 @@
+{
+  "code": "1kvyfk5r",
+  "title": "Scrolling Logo Selector with Highlighted Text",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a horizontal strip of icon tiles slides under a pointer, decelerates and lands on one tile that turns green, then a headline appears above",
+    "purpose": "'and the pick is...' selector reveal",
+    "audience": "creators, tool reviewers",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "announcement"],
+    "tone": ["playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; a pale horizontal band across the middle holding evenly spaced tiles; dashed green line with a triangle pointer above it; headline later above",
+    "palette_note": "dark olive-grey ground with soft vignette; pale grey band; violet tiles; lime-green pointer line and selected-tile tint; pale yellow glowing headline",
+    "lighting": "soft centre light; glow on headline",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "selected tile > pointer > headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk regular (est.)",
+    "weights_scale": "~6% H",
+    "placement": "centred above the band",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in", "scale-pop"],
+    "readability": "high from ~3.6 s"
+  },
+  "motion": {
+    "summary": "Tiles scroll sideways under a fixed pointer, slowing like a prize wheel until one tile stops dead centre and turns green. The view then pulls back and the band drops slightly as a headline scales in above.",
+    "techniques": ["carousel-wheel", "ease-out-entrance", "glow-pulse"],
+    "easing": "long exponential ease-out on the scroll; headline ease-out with a slight overshoot (est.)",
+    "timing": "scroll 0–2.5 s, fastest ~0.5 s (strip peak), coasting to stop ~2.6 s; selection tint ~2.9 s; pull-back + headline 3.0–3.6 s (strip peak ~3.3 s); hold 4.43–5.0 s (measured). Alternating diff/flow suggests animation on twos (estimated)",
+    "principles": "anticipation: the long slow-down builds suspense before the pick",
+    "relationships": "pointer is fixed; only the strip moves, so the eye stays at centre"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "spin, slow suspense, pick, title"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["icons", "arrows-callouts", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [{"t": 0.5, "role": "setup", "what": "selector scrolling"}, {"t": 2.9, "role": "reveal", "what": "tile selected"}, {"t": 3.6, "role": "payoff", "what": "headline names the pick"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) strip precomp with position keyframe and long ease-out; tile colour switch; scale on parent; posterize time",
+    "remotion_approach": "translateX = distance * Easing.out(Easing.cubic)(p); modulo wrap for a looping strip; selected index tint at stop; headline spring",
+    "assets_needed": "icon tiles",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Prize-wheel strip that decelerates onto the chosen item",
+      "technique_tags": ["carousel-wheel", "anticipation"],
+      "t_start": 0.0, "t_end": 2.9,
+      "what": "A row of options scrolls fast under a fixed marker and slows gradually until one option stops at the marker and lights up.",
+      "why_it_works": "The decelerating scroll creates suspense like a slot reel; the stop and colour change is a clean payoff.",
+      "sequence": ["strip moves fast under a fixed pointer", "long ease-out", "stops with one tile centred", "tile changes colour"],
+      "timing_easing": "~2.5 s exponential ease-out; tint ~0.2 s (est.)",
+      "requirements": "repeating tile strip, fixed pointer",
+      "suitable_for": "picks, giveaways, 'which tool wins', random topic selectors",
+      "unsuitable_for": "information that needs every option read",
+      "variations": "vertical slot reels; small overshoot back before stopping",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the selector mechanic is clear and reusable; muddy palette and repeated identical tiles make it look placeholder",
+  "notable": false
+}

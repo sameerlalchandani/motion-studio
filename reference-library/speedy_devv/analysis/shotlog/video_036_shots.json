@@ -1,0 +1,469 @@
+{
+  "video": "video_036",
+  "topic": "Is Alexa recording you? The Echo's self-erasing audio loop, wake-word matching, false wakes and how to delete/mute",
+  "sampling": "5 contact sheets at 1 fps (97 frames) + 19 frame_strip close-ups at 30 fps (714 frames, ~23.8 s frame by frame: 0.0-1.3, 3.6-6.2, 9.0-11.9, 15.4-18.6, 22.3-23.6, 32.9-34.2, 38.9-41.5, 43.6-44.4, 47.95-48.75, 56.9-60.2, 66.8-68.1, 77.95-78.75, 81.6-82.9, 89.9-91.2) + measure_frame on 3 frames (662, 690, 1260). Shots 13-15, 18, 20-21, 25 internals from sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 5.13,
+      "narration": "Your Alexa hears every word you say at home, and forgets almost all of it seconds later.",
+      "visual_concept": "Echo Dot hero with 'ECHO DOT 4th gen' leader label; on 'hears' it x-rays into an exploded stack (mic board up top, speaker, mainboard below, orange ribbon cable). Under it a live waveform tape is written at a right-edge playhead, transcript words alternating above/below, scrolling left into a dashed ERASED box where it shreds and falls away.",
+      "layout": "No narrator 0-5.1 s. Device centred ~0.30-0.48 H, tape full width (~0.05-0.95 W) at ~0.55-0.62 H. Caption band 0.19 H.",
+      "elements": ["echo-dot-3d-render", "leader-label", "exploded-device-stack", "ribbon-cable", "live-waveform-tape", "erased-box", "sound-wave-arcs"],
+      "caption_style": "keyword-box ('Alexa', 'every', 'seconds')",
+      "animations": [
+        {"what": "frame 0 already populated (device, label, empty tape)", "type": "cold open, no entrance", "from": "-", "start": 0.0, "end": 0.0, "easing": "-", "basis": "measured: f0", "notes": "first caption word 'Your' at f2"},
+        {"what": "sheen across sphere", "type": "diagonal specular sweep", "from": "left", "start": 0.13, "end": 0.3, "easing": "linear (est.)", "basis": "measured: f4-f9", "notes": "cyan ring glow appears at the base on 'Alexa' (f6)"},
+        {"what": "x-ray explode", "type": "body turns translucent, mic board lifts up, mainboard slides down, cable draws", "from": "in place", "start": 0.667, "end": 0.8, "easing": "ease-out (est.)", "basis": "measured: f20-f24", "notes": "'MICROPHONES' leader label blurs in f23; RAM label later (2 s)"},
+        {"what": "waveform tape", "type": "continuous linear scroll left, written at right playhead", "from": "right", "start": 0.067, "end": 5.13, "easing": "linear, ~200 px/s (est. from word displacement f108-f147)", "basis": "measured: frames", "notes": "words appear at playhead in mono white; left edge shreds into falling scribble debris inside dashed ERASED box"}
+      ],
+      "transition_out": {"type": "push-up: new PCB rises from bottom in perspective (flat ellipse tilting to face-on) while old scene drifts up and fades", "duration": 0.53, "basis": "measured: f153-f169"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "FX-SHEEN-SWEEP", "FX-XRAY-CUTAWAY", "DIA-EXPLODED-LAYERS", "TXT-LEADER-CALLOUT", "DIA-ROLLING-WAVEFORM-TAPE", "TRN-PUSH-UP-BLUR"]
+    },
+    {
+      "id": 2, "start": 5.13, "end": 8.97,
+      "narration": "So is it recording you? It isn't really recording,",
+      "visual_concept": "Top-down Echo mainboard photo. The hypothesis is drawn as a mono file row under a FLASH chip icon: 'kitchen_2026-10-23.wav - writing to flash' with a KB counter ticking up; it flips to 'deleting', then is replaced by the sourced quote \"no audio is ever recorded to any on-device storage\".",
+      "layout": "Board centred ~0.28-0.50 H (~300 px dia), file row left-aligned ~0.53 H, narrator returns at bottom.",
+      "elements": ["pcb-photo-topdown", "flash-chip-icon", "mono-file-row", "kb-counter", "sourced-quote"],
+      "caption_style": "keyword-box ('recording')",
+      "animations": [
+        {"what": "file row", "type": "blur-in, then size counter +1 KB per frame", "from": "in place", "start": 5.9, "end": 6.2, "easing": "linear counter", "basis": "measured: f177-f186 (2->13 KB)", "notes": "tape icon + filename + timecode"},
+        {"what": "file row to quote", "type": "status 'deleting', row replaced by grey quote + footnote", "from": "in place", "start": 7.4, "end": 8.0, "easing": "est.", "basis": "estimated: sheets 7-8 s", "notes": "hypothesis-then-refute device"}
+      ],
+      "transition_out": {"type": "component lift-out (RAM chip leaves board)", "duration": 0.27, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-FILE-WRITE-REFUTE", "TXT-SOURCE-FOOTNOTE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 3, "start": 8.97, "end": 10.83,
+      "narration": "it's a tiny memory that keeps erasing itself.",
+      "visual_concept": "The SK hynix RAM chip lifts off the board, rotates square to camera and enlarges into a magnified die whose interior is the same scrolling waveform tape with ERASE box. Footnote 'SK hynix 4Gb LPDDR4, magnified illustration'.",
+      "layout": "Magnified chip card ~0.85 W centred on stage, board ghosted behind.",
+      "elements": ["ram-chip", "magnified-die-card", "live-waveform-tape", "erased-box", "source-footnote"],
+      "caption_style": "keyword-box ('tiny', 'erasing itself')",
+      "animations": [
+        {"what": "chip lift-out", "type": "lift + rotate (~35 deg to 0) + scale ~6x, chip face dissolves into die interior", "from": "its slot on the board", "start": 9.0, "end": 9.27, "easing": "ease-in-out (est.)", "basis": "measured: f270-f278", "notes": "label 'SK hynix H9HCNNN4GUML' visible while lifting"},
+        {"what": "ERASE box", "type": "dashed box fades in at left end, debris starts", "from": "-", "start": 9.6, "end": 9.67, "easing": "-", "basis": "measured: f288-f290", "notes": ""}
+      ],
+      "transition_out": {"type": "reverse lift (card shrinks back into board) + truck pan left to the Echo in the kitchen", "duration": 0.37, "basis": "measured: f322-f333"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-COMPONENT-LIFT-OUT", "DIA-ROLLING-WAVEFORM-TAPE", "TXT-SOURCE-FOOTNOTE", "CAM-TRUCK-PAN"]
+    },
+    {
+      "id": 4, "start": 10.83, "end": 15.43,
+      "narration": "Imagine you're in the kitchen, telling a friend something you really shouldn't, right next to your echo.",
+      "visual_concept": "Echo on a dim kitchen counter between two mugs (stand-ins for two people). Dialogue arrives as dark speech bubbles whose tails point off-frame: 'My left testicle is hurting so much today.' / 'Wait,' / 'Wait, what?'",
+      "layout": "Echo centred ~0.36-0.50 H, mugs left/right, bubbles at lower-right and upper-left of the stage.",
+      "elements": ["echo-3d-render", "mug-props", "speech-bubbles", "warm-backdrop"],
+      "caption_style": "keyword-box ('Echo')",
+      "animations": [
+        {"what": "mug slides in", "type": "slide from right edge, ease-out", "from": "right", "start": 11.57, "end": 11.67, "easing": "ease-out", "basis": "measured: f347-f350", "notes": "second mug at 12.9 s (est.)"},
+        {"what": "speech bubbles", "type": "bubble pops, text types in", "from": "tail anchor", "start": 12.9, "end": 15.0, "easing": "est.", "basis": "estimated: sheets", "notes": "bubble text grows word by word"}
+      ],
+      "transition_out": {"type": "crane up over the top of the sphere with blur, top surface dissolves to x-ray of mic board", "duration": 0.37, "basis": "measured: f463-f474"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-OFFSTAGE-SPEECH-BUBBLE", "DIA-LITERAL-METAPHOR-INSERT", "CAM-CRANE-TILT"]
+    },
+    {
+      "id": 5, "start": 15.43, "end": 17.4,
+      "narration": "Your words hit the microphones on top,",
+      "visual_concept": "Top-down x-ray of the mic board (teardown photo, credited). Four mic pads glow and get MK1-MK4 leader labels; signal traces draw from each mic to the centre.",
+      "layout": "Board centred ~0.30-0.50 H, footnote under it.",
+      "elements": ["mic-board-photo", "leader-labels", "signal-traces", "source-footnote"],
+      "caption_style": "keyword-box with inline mic icon ('microphones')",
+      "animations": [
+        {"what": "MK labels", "type": "leader line draws, label blurs in, 2-frame stagger MK1>MK2>MK3>MK4", "from": "pad", "start": 16.23, "end": 16.43, "easing": "ease-out (est.)", "basis": "measured: f487-f493", "notes": ""},
+        {"what": "traces converge", "type": "white lines draw from mics to centre chip", "from": "4 pads", "start": 17.33, "end": 17.43, "easing": "est.", "basis": "measured: f520-f523", "notes": ""}
+      ],
+      "transition_out": {"type": "camera follows the ribbon cable down to the mainboard, then zoom-dive into RAM", "duration": 0.5, "basis": "measured: f524-f537"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["FX-XRAY-CUTAWAY", "TXT-LEADER-CALLOUT", "CAP-INLINE-EMOJI-ICON", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 6, "start": 17.4, "end": 18.6,
+      "narration": "and go into a short loop of memory,",
+      "visual_concept": "Travel along the orange ribbon cable to the mainboard, push into the RAM chip; the chip die darkens into a screen on which the ring buffer appears.",
+      "layout": "Full stage; green PCB surround fades to black, leaving the slot row at ~0.48 H.",
+      "elements": ["ribbon-cable", "pcb", "ram-chip", "ring-buffer-slots"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "cable follow", "type": "vertical camera travel along cable with motion blur", "from": "mic board", "start": 17.47, "end": 17.67, "easing": "ease-in-out (est.)", "basis": "measured: f524-f530", "notes": "events.json hard changes 17.6/17.7/17.87 are this move, not cuts"},
+        {"what": "zoom-dive", "type": "push into chip, blur", "from": "-", "start": 17.7, "end": 17.9, "easing": "ease-in", "basis": "measured: f531-f537", "notes": ""},
+        {"what": "slots fade up", "type": "slot row fades in, then chip surround fades out", "from": "-", "start": 18.07, "end": 18.47, "easing": "linear (est.)", "basis": "measured: f542-f554", "notes": "'write' pointer appears f549"}
+      ],
+      "transition_out": {"type": "continuous (same set)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-FOLLOW-WIRE", "CAM-ZOOM-DIVE", "DIA-RING-BUFFER-SLOTS"]
+    },
+    {
+      "id": 7, "start": 18.6, "end": 24.6,
+      "narration": "written over again and again, so the oldest sound is always erased to make room for the newest.",
+      "visual_concept": "Ring buffer: six slots 0x00-0x05 each with a waveform glyph and the mono word, a 'write' pointer above and a loop-back bracket from 0x05 to 0x00. Ambient sounds ('Hey. Coffee? Sure, thanks. [clink]') get overwritten by the secret ('My left testicle is hurting so'). OLDEST / NEWEST tags under the slots.",
+      "layout": "Row spans x 51-1028 (0.05-0.95 W), centred 0.48 H (measured f690). Footnote 'Buffer length not published - illustrative, sped up'.",
+      "elements": ["ring-buffer-slots", "write-pointer", "loop-bracket", "oldest-newest-tags", "source-footnote"],
+      "caption_style": "keyword-box ('loop', 'again', 'oldest', 'newest')",
+      "animations": [
+        {"what": "oldest slot erase", "type": "outline brightens, word glitches ('My' > 'y' > '//'), waveform collapses vertically to a flat line", "from": "-", "start": 22.6, "end": 22.83, "easing": "ease-in (est.)", "basis": "measured: f678-f685", "notes": "empty slot holds ~0.5 s, then greys up ready for write (f700)"},
+        {"what": "pointer write", "type": "pointer steps slot to slot, new waveform+word replaces old", "from": "-", "start": 18.6, "end": 24.6, "easing": "step", "basis": "estimated: sheets + close-ups", "notes": "~2-3 frames per slot when sped up (see shot 9)"}
+      ],
+      "transition_out": {"type": "row shrinks and docks to top of stage as the neural net builds below", "duration": 0.6, "basis": "estimated: burst 24.8-25.47"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-RING-BUFFER-SLOTS", "TXT-SOURCE-FOOTNOTE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 8, "start": 24.6, "end": 30.8,
+      "narration": "While it loops, a small neural network inside listens for one thing only, the shape of the word Alexa.",
+      "visual_concept": "Buffer docked at top; under it an isometric wireframe 'on-device model' (input node, node column, growing layer slabs). A compare card appears: spectrogram of the heard word vs an 'Alexa' stencil grid with a score bar.",
+      "layout": "Buffer ~0.30 H, network 0.36-0.55 H, compare card ~0.58-0.65 H.",
+      "elements": ["ring-buffer-slots", "iso-neural-net", "spectrogram-compare-card", "illustrative-footnote"],
+      "caption_style": "keyword-box ('one', 'Alexa')",
+      "animations": [
+        {"what": "network builds", "type": "layer slabs extrude left to right", "from": "input node", "start": 27.1, "end": 30.6, "easing": "est.", "basis": "estimated: burst 27.13-30.67", "notes": ""}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-RING-BUFFER-SLOTS", "DIA-SHAPE-OVERLAY-COMPARE", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 9, "start": 30.8, "end": 35.6,
+      "narration": "Your secret doesn't match, so it slides out of the loop and it's gone. It never left the kitchen.",
+      "visual_concept": "Compare card fails; the write pointer sweeps on and every secret word crumbles, replaced by ambient tags [hum] [tap] [steps] [fridge] [clink]; a dot runs back along the loop bracket and wraps.",
+      "layout": "As shot 8.",
+      "elements": ["ring-buffer-slots", "iso-neural-net", "compare-card"],
+      "caption_style": "keyword-box ('match', 'gone')",
+      "animations": [
+        {"what": "slot overwrite sweep", "type": "pointer moves ~2-3 frames/slot, old word crumbles into falling glyphs, new tag written", "from": "0x02", "start": 32.93, "end": 33.27, "easing": "linear step", "basis": "measured: f988-f998", "notes": ""},
+        {"what": "wrap dot", "type": "dot travels the loop bracket right to left", "from": "0x05", "start": 33.27, "end": 33.47, "easing": "linear (est.)", "basis": "measured: f998-f1004", "notes": "then 0x00 'much' is overwritten f1006-f1014"}
+      ],
+      "transition_out": {"type": "scene swap to Echo hero (est. dissolve)", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-RING-BUFFER-SLOTS", "OBJ-PIXEL-DISINTEGRATE"]
+    },
+    {
+      "id": 10, "start": 35.6, "end": 40.4,
+      "narration": "But the second you say Alexa, it matches, the ring turns blue,",
+      "visual_concept": "Big Echo hero on the counter ('RING OFF' callout). Speech bubble 'Okay. Alexa, what's the weather?', buffer row above the sphere fills, compare card turns blue (match). LED ring lights: x-ray shows 12 LED dots ('12 RGB LEDs'), glow pools on the table, solid cyan ring.",
+      "layout": "Sphere fills ~0.80 W, 0.30-0.55 H; buffer row overlaps top; bubble upper-left.",
+      "elements": ["echo-3d-render", "led-ring", "glow-pool", "speech-bubble", "ring-buffer-slots", "compare-card", "leader-label"],
+      "caption_style": "keyword-box ('Alexa,', 'matches,')",
+      "animations": [
+        {"what": "slots tint blue", "type": "sequential colour fill left to right", "from": "0x01", "start": 38.93, "end": 39.17, "easing": "step, ~2 f/slot", "basis": "measured: f1168-f1175", "notes": "#3878E8-ish blue"},
+        {"what": "ring light", "type": "LED dots visible through x-ray, glow pool spreads on surface, x-ray off", "from": "base", "start": 39.03, "end": 39.33, "easing": "ease-out (est.)", "basis": "measured: f1171-f1180", "notes": ""},
+        {"what": "buffer lifts", "type": "row scales up toward camera above sphere", "from": "top of sphere", "start": 39.8, "end": 40.0, "easing": "ease-out (est.)", "basis": "measured: f1194-f1201", "notes": "bubble fades f1190-f1194"}
+      ],
+      "transition_out": {"type": "truck pan left to data-centre photo; buffer row stays docked across (payload carried)", "duration": 0.27, "basis": "measured: f1212-f1220"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["FX-DEVICE-RING-STATE", "DIA-RING-BUFFER-SLOTS", "CAM-TRUCK-PAN", "DIA-PAYLOAD-THREAD", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 11, "start": 40.4, "end": 43.73,
+      "narration": "and the echo streams to Amazon, plus about half a second from before you said it.",
+      "visual_concept": "Data-centre photo (credited 'Amazon data center (AWS photo)') with vignette; blue buffer row on top. A dashed '0.5 s before' slot attaches to the left (pre-roll), then a code snippet 'PREROLL_DURATION = std::chrono::milliseconds(500)' cites the SDK.",
+      "layout": "Photo 0.30-0.62 H, buffer row ~0.40 H, code card under it.",
+      "elements": ["datacentre-photo", "ring-buffer-slots", "preroll-slot", "code-snippet", "source-footnote"],
+      "caption_style": "keyword-box ('streams', 'before')",
+      "animations": [
+        {"what": "pre-roll slot", "type": "dashed outline slot draws in at left", "from": "-", "start": 41.4, "end": 41.5, "easing": "est.", "basis": "measured: f1242-f1245", "notes": ""}
+      ],
+      "transition_out": {"type": "push left to rack close-up; buffer row shrinks and flies into a rack slot", "duration": 0.33, "basis": "measured: f1311-f1322"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PAYLOAD-THREAD", "TXT-SOURCE-FOOTNOTE", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 12, "start": 43.73, "end": 48.1,
+      "narration": "There, a much bigger model checks the word again and works out what you asked.",
+      "visual_concept": "Rack close-up; buffer absorbed as a blue-highlighted rack unit. 'IN THE CLOUD' big model vs 'ON THE ECHO' small model wireframes, compare card again, then a mono text field types 'alexa what's the weather'.",
+      "layout": "Rack photo fills stage, vignette edges; text field at ~0.62 H.",
+      "elements": ["rack-photo", "rack-slot-highlight", "iso-neural-net", "compare-card", "mono-text-field"],
+      "caption_style": "keyword-box ('bigger', 'again')",
+      "animations": [
+        {"what": "buffer absorb", "type": "row shrinks into a rack slot, slot glows blue", "from": "centre", "start": 43.8, "end": 44.07, "easing": "ease-in (est.)", "basis": "measured: f1313-f1322", "notes": ""},
+        {"what": "ASR typing", "type": "mono text typed with cursor", "from": "-", "start": 46.5, "end": 47.6, "easing": "per character", "basis": "estimated: sheets 46-47", "notes": ""}
+      ],
+      "transition_out": {"type": "horizontal push with heavy blur to two-model diagram", "duration": 0.47, "basis": "measured: f1444-f1458"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-ABSORB-INTO", "UI-PROMPT-TYPING", "DIA-SCALE-REFERENCE"]
+    },
+    {
+      "id": 13, "start": 48.1, "end": 52.3,
+      "narration": "But there's another problem. The model in the echo is small, and it makes mistakes.",
+      "visual_concept": "Side-by-side wireframe models: ON THE ECHO (small) vs IN THE CLOUD (large, in a rack frame). Small Echo icon under the small one. White quote card with highlighter on 'small memory footprints' (Amazon Science). Then a fork: one branch 'WAKES' (blue) vs 'STAYS ASLEEP'.",
+      "layout": "Two models across 0.30-0.50 H, quote card ~0.58 H.",
+      "elements": ["iso-neural-net-pair", "tracked-uppercase-labels", "quote-card-highlight", "wake-fork"],
+      "caption_style": "keyword-box ('problem.', 'small,', 'mistakes.')",
+      "animations": [],
+      "transition_out": {"type": "scene swap (est.)", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-SCALE-REFERENCE", "UI-PAPER-HIGHLIGHT", "TXT-SPEC-LABEL-FADE"]
+    },
+    {
+      "id": 14, "start": 52.3, "end": 54.9,
+      "narration": "A word that sounds like Alexa,",
+      "visual_concept": "Three dashed syllable tiles 'A / LEX / A' with hex addresses over waveforms, the near-miss words 'I care about' below; a white citation card lists near-miss phrases (Dubois et al., PETS 2020) with a highlighter.",
+      "layout": "Tiles centred ~0.35-0.45 H, citation card ~0.52 H.",
+      "elements": ["syllable-tiles", "waveform-glyph", "citation-card"],
+      "caption_style": "keyword-box ('sounds')",
+      "animations": [],
+      "transition_out": {"type": "est. cross-fade to TV scene", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PHONEME-NEAR-MISS", "UI-PAPER-HIGHLIGHT", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 15, "start": 54.9, "end": 57.0,
+      "narration": "a line on TV, and it wakes up on its own.",
+      "visual_concept": "TV (bokeh scene, subtitle 'I messed up.') beside the Echo. Syllable tiles under it fill blue on 'I messed up' and the ring glows blue: a false wake.",
+      "layout": "TV left 0.30-0.42 H, Echo right, tiles below ~0.45-0.52 H.",
+      "elements": ["tv-frame", "in-world-subtitle", "echo-3d-render", "syllable-tiles", "led-ring"],
+      "caption_style": "keyword-box with inline TV icon ('TV,')",
+      "animations": [
+        {"what": "tiles blue", "type": "colour fill on match", "from": "-", "start": 56.5, "end": 56.9, "easing": "est.", "basis": "estimated: sheets 56-57", "notes": ""}
+      ],
+      "transition_out": {"type": "the TV screen shows the source paper, which lifts out of the TV and scales to fill the stage", "duration": 0.27, "basis": "measured: f1710-f1718"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PHONEME-NEAR-MISS", "FX-DEVICE-RING-STATE", "CAP-INLINE-EMOJI-ICON"]
+    },
+    {
+      "id": 16, "start": 57.0, "end": 59.07,
+      "narration": "Researchers played 134 hours of Netflix",
+      "visual_concept": "Redrawn paper 'When Speakers Are All Ears' (PETS). Sheen sweeps, camera zooms into the abstract, the phrase '134 hours of content from 12 TV shows' is boxed white while the rest dims.",
+      "layout": "Paper fills stage width 0.30-0.72 H.",
+      "elements": ["paper-page", "highlight-box", "focus-dim"],
+      "caption_style": "standard ('134' greyed while counting?) est.",
+      "animations": [
+        {"what": "paper extract", "type": "screen content scales from TV to full stage, ease-out", "from": "TV screen", "start": 57.0, "end": 57.27, "easing": "ease-out (est.)", "basis": "measured: f1710-f1718", "notes": ""},
+        {"what": "sheen", "type": "diagonal light sweep over page", "from": "left", "start": 57.47, "end": 57.57, "easing": "linear", "basis": "measured: f1724-f1726", "notes": ""},
+        {"what": "zoom into abstract", "type": "push-in", "from": "-", "start": 57.73, "end": 57.97, "easing": "ease-in-out (est.)", "basis": "measured: f1732-f1739", "notes": "events hard changes 57.27-57.93 = this extract + zoom"}
+      ],
+      "transition_out": {"type": "white table card pushes in from right, paper exits left", "duration": 0.13, "basis": "measured: f1771-f1775"},
+      "sfx_guess": "weak candidate transient 58.4 (0.14 s from nearest word)",
+      "pattern_ids": ["TRN-CARD-TO-FULLSCREEN", "UI-PAPER-HIGHLIGHT", "FX-SHEEN-SWEEP", "CAM-ZOOM-DIVE", "FX-FOCUS-DIM"]
+    },
+    {
+      "id": 17, "start": 59.07, "end": 60.0,
+      "narration": "to smart",
+      "visual_concept": "The highlighted phrase becomes its data: white 'TV Show' table, 12 show names tick in, SUM row, and a mono '134 h' total counts up beside '12 SHOWS'.",
+      "layout": "Table ~0.35 W left-centre, total at its bottom-right.",
+      "elements": ["white-table-card", "mono-total-counter", "tracked-label"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "total counter", "type": "count-up 39 > 67 > 87 > 101 > 110 ... 134", "from": "-", "start": 59.17, "end": 59.7, "easing": "expo-out (remaining shrinks ~0.7x per frame)", "basis": "measured: f1775-f1791", "notes": ""},
+        {"what": "rows", "type": "one show name per ~2 frames, blur-in", "from": "top", "start": 59.2, "end": 59.83, "easing": "step", "basis": "measured: f1776-f1795", "notes": ""}
+      ],
+      "transition_out": {"type": "push left to lab photo", "duration": 0.07, "basis": "measured: f1799-f1801"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-CITED-TABLE-TALLY", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 18, "start": 60.0, "end": 66.97,
+      "narration": "speakers, and they woke up by mistake up to about once an hour, some for 10 seconds or more, almost always sent to the cloud.",
+      "visual_concept": "Real photo of the test rig (labelled HOMEPOD, ECHO DOT V2, GOOGLE HOME MINI). A 0-1 hour axis with a tick 'up to about once an hour'; a blue progress bar fills to '10+ s'; quote card 'almost all activations ... are also sent to the cloud' (Northeastern / Mon(IoT)r Lab).",
+      "layout": "Photo 0.30-0.55 H, axis/bar under it ~0.58 H.",
+      "elements": ["lab-photo", "leader-labels", "timeline-axis", "progress-bar", "quote-card-highlight"],
+      "caption_style": "keyword-box ('once', 'ten', 'cloud.')",
+      "animations": [],
+      "transition_out": {"type": "push left (photo row slides out, TV scene in)", "duration": 0.13, "basis": "measured: f2005-f2010"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-TIMELINE-AXIS", "TXT-LEADER-CALLOUT", "UI-PAPER-HIGHLIGHT", "TXT-SOURCE-FOOTNOTE"]
+    },
+    {
+      "id": 19, "start": 66.97, "end": 70.9,
+      "narration": "So if that happens mid-secret, that part leaves the kitchen.",
+      "visual_concept": "TV + Echo above the ring buffer. The TV subtitle builds 'I messed up.' word by word while the buffer writes the same words; on 'messed up' three slots turn blue and the ring glows; the secret slots stream off to the right toward the data centre.",
+      "layout": "TV left/Echo right 0.30-0.42 H, buffer 0.46 H.",
+      "elements": ["tv-frame", "in-world-subtitle", "echo-3d-render", "ring-buffer-slots", "led-ring"],
+      "caption_style": "keyword-box ('kitchen.')",
+      "animations": [
+        {"what": "subtitle + slot write", "type": "TV subtitle word and buffer slot written on the same frame", "from": "-", "start": 67.7, "end": 68.0, "easing": "step", "basis": "measured: f2031-f2040", "notes": ""},
+        {"what": "false-wake trigger", "type": "3 slots tint blue + ring glow", "from": "-", "start": 68.03, "end": 68.07, "easing": "instant", "basis": "measured: f2041-f2042", "notes": ""},
+        {"what": "stream out", "type": "row slides right to data centre", "from": "-", "start": 69.3, "end": 71.0, "easing": "ease-out", "basis": "estimated: burst 69.3-71.77", "notes": ""}
+      ],
+      "transition_out": {"type": "truck pan to data centre", "duration": 0.5, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-RING-BUFFER-SLOTS", "DIA-PAYLOAD-THREAD", "FX-DEVICE-RING-STATE", "CAM-TRUCK-PAN"]
+    },
+    {
+      "id": 20, "start": 70.9, "end": 74.2,
+      "narration": "The cloud can call it a false alarm, but only after the audio arrived.",
+      "visual_concept": "Server rack at right; a cloud log card 'Today - Kitchen Echo Dot / ...left testicle is hurting so much today. / audio stored / cloud check: false alarm'. The payload sentence is now a stored record.",
+      "layout": "Card left 0.36-0.50 H, rack right edge.",
+      "elements": ["rack-photo", "log-card", "blue-waveform-strip"],
+      "caption_style": "keyword-box ('alarm,', 'arrived.')",
+      "animations": [],
+      "transition_out": {"type": "card becomes the Alexa voice-history list (est. morph)", "duration": 0.3, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-PAYLOAD-THREAD", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 21, "start": 74.2, "end": 80.9,
+      "narration": "You can hear every clip it sent, in the Alexa app, more, Alexa privacy, review Alexa history, and delete them.",
+      "visual_concept": "Redrawn Alexa app voice-history list ('Audio was not intended for Alexa'), then a phone walkthrough Home > More > Alexa Privacy > Review Alexa History > delete, driven by a rendered finger.",
+      "layout": "Phone ~0.45 W centred 0.30-0.70 H; narrator partly covered by the hand.",
+      "elements": ["voice-history-cards", "phone-frame", "rendered-finger", "ios-push-nav"],
+      "caption_style": "keyword-box ('app,', 'History,', 'delete')",
+      "animations": [
+        {"what": "tap row then push nav", "type": "row highlight on tap frame, next page slides in from right over the old", "from": "right", "start": 78.07, "end": 78.23, "easing": "ease-out", "basis": "measured: f2342-f2347", "notes": "finger slides out and back for the next tap"}
+      ],
+      "transition_out": {"type": "scene swap to Echo top-down (est.)", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-TAP-DEMO", "UI-REDRAWN-INTERFACE"]
+    },
+    {
+      "id": 22, "start": 80.9, "end": 85.6,
+      "narration": "Or press the mic button, the microphones lose power, and the ring turns red.",
+      "visual_concept": "Top-down Echo with 'mic off' label; finger presses the button and a red LED appears; the mic board lifts out of the top with MK1-MK4 labels 'hearing' that flip to 'no power'; then the Echo from the side with a red ring glow pool.",
+      "layout": "Echo 0.30-0.50 H; narrator sinks out of frame 83-85 s, so the stage is alone.",
+      "elements": ["echo-topdown", "rendered-finger", "red-led", "mic-board-photo", "leader-labels", "led-ring"],
+      "caption_style": "keyword-box ('mic') + inline red-dot icon ('red.')",
+      "animations": [
+        {"what": "press", "type": "red LED on the contact frame; finger retracts right ease-in", "from": "right", "start": 82.03, "end": 82.5, "easing": "ease-in", "basis": "measured: f2461-f2475", "notes": ""},
+        {"what": "board lift-out", "type": "x-ray flash, board rises out of the top, leader labels stagger 2 f", "from": "inside sphere", "start": 82.57, "end": 82.83, "easing": "ease-out (est.)", "basis": "measured: f2477-f2485", "notes": ""}
+      ],
+      "transition_out": {"type": "scene swap to exploded recap (est.)", "duration": 0.2, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-TAP-DEMO", "OBJ-COMPONENT-LIFT-OUT", "TXT-LEADER-CALLOUT", "FX-DEVICE-RING-STATE", "CAP-INLINE-EMOJI-ICON"]
+    },
+    {
+      "id": 23, "start": 85.6, "end": 90.2,
+      "narration": "So your Alexa isn't recording you all the time, it's hearing you all the time, and",
+      "visual_concept": "Bookend: the opening exploded Echo returns with a RAM leader label and the ring buffer below, now writing the narration itself ('So your Alexa isn't recording... it's hearing you').",
+      "layout": "Device 0.30-0.50 H, buffer 0.52 H.",
+      "elements": ["exploded-device-stack", "ring-buffer-slots", "leader-label"],
+      "caption_style": "keyword-box ('recording')",
+      "animations": [
+        {"what": "collapse", "type": "exploded stack fades back to solid sphere", "from": "-", "start": 90.17, "end": 90.27, "easing": "linear", "basis": "measured: f2705-f2708", "notes": ""}
+      ],
+      "transition_out": {"type": "zoom-out: buffer row shrinks into the 'now, RAM' end of a day axis", "duration": 0.27, "basis": "measured: f2709-f2716"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TRN-LOOP-BOOKEND", "DIA-EXPLODED-LAYERS", "DIA-RING-BUFFER-SLOTS"]
+    },
+    {
+      "id": 24, "start": 90.2, "end": 93.7,
+      "narration": "only keeping what comes after its name, or something that sounds like it.",
+      "visual_concept": "ONE DAY axis 00:00-now with the RAM buffer as a sliver at the end. Blue clip pins pop at 08:12 'after its name - sent <alexa what's the weather>' and 21:12 'false wake - sent <my left testicle...>'.",
+      "layout": "Echo above 0.30-0.45 H, axis full width ~0.55 H.",
+      "elements": ["day-timeline-axis", "now-ram-endcap", "clip-pins", "mono-annotations"],
+      "caption_style": "keyword-box ('name,', 'sounds')",
+      "animations": [
+        {"what": "clip pin", "type": "blue block pops on axis, label blurs in below", "from": "-", "start": 91.07, "end": 91.17, "easing": "ease-out (est.)", "basis": "measured: f2732-f2735", "notes": ""}
+      ],
+      "transition_out": {"type": "share sheet slides up from bottom (est.)", "duration": 0.3, "basis": "estimated: burst 93.7-94.0"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-WINDOW-TO-TIMELINE-SLIVER", "DIA-TIMELINE-AXIS"]
+    },
+    {
+      "id": 25, "start": 93.7, "end": 96.92,
+      "narration": "Send this to the friend who tells their Alexa everything.",
+      "visual_concept": "Echo above an Instagram-style share sheet ('Your Alexa hears every word', 4 contact avatars); a chip 'Alexa, tell me a joke.' and a contact gets selected ('Sent'), ring glows blue.",
+      "layout": "Echo 0.30-0.45 H, sheet 0.50-0.75 H overlapping the narrator zone.",
+      "elements": ["echo-3d-render", "share-sheet", "avatar-row", "command-chip"],
+      "caption_style": "keyword-box ('Send', 'everything.')",
+      "animations": [],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-SHARE-SHEET-SEND", "UI-COMMAND-CHIP", "FX-DEVICE-RING-STATE"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "DIA-ROLLING-WAVEFORM-TAPE", "name": "Rolling waveform tape with erase box", "time_range": "0.07-5.13, 9.27-10.83",
+      "description": "Horizontal audio tape written at a right-edge playhead: white waveform bars plus each spoken word in mono, alternating above/below. Tape scrolls left at constant speed; at the left edge a dashed 'ERASED' box shreds the waveform into falling scribble debris.",
+      "sequence": ["f2: first word appears at the playhead", "steady linear scroll", "left edge: bars fragment and fall inside the dashed box"],
+      "duration_s": 5.0, "easing": "linear scroll ~200 px/s (est.)",
+      "visual_requirements": "waveform from VO audio, word timestamps, mono font, black bg",
+      "reproduction": "Remotion: render bars from audio amplitude (useAudioData), translateX = -frame*speed; words placed at word.start*speed; clipPath at erase box x, falling particles for bars crossing it",
+      "measurements": {"position": "tape 0.05-0.95 W at ~0.55-0.62 H", "colors": ["#F8F8F8 bars/text", "#111111 bg"]},
+      "basis": "measured (scroll from frames), speed est."
+    },
+    {
+      "id": "DIA-RING-BUFFER-SLOTS", "name": "Ring-buffer slot row with write pointer", "time_range": "18.0-35.6, 38.9-44, 66.97-70.9, 85.6-90.3",
+      "description": "Six addressed slots (0x00-0x05), each a waveform glyph over a mono word, a 'write' pointer above and a loop-back bracket from the last slot to the first. Overwrite: target slot outline brightens, word glitches, waveform collapses vertically to a flat line, new content is written. The same row is the payload carried across scenes (tinted blue when it matches or is sent).",
+      "sequence": ["f678: oldest slot outline brightens", "f680-684: word glitches, bars collapse", "f685: flat empty slot", "f700: slot greys up, ready for write"],
+      "duration_s": 0.23, "easing": "ease-in collapse (est.), step pointer ~2-3 f/slot",
+      "visual_requirements": "mono font, waveform glyph component, dark slot cards with 1 px outline",
+      "reproduction": "Remotion: array of 6 slot components keyed by write index = floor(frame/stepFrames)%6; collapse via scaleY interpolate; pointer translateX; blue state via colour interpolate staggered 2 f",
+      "measurements": {"size_px": "row 978 x ~140 px", "position": "x 51-1028, centre y 0.484 H (f690)", "colors": ["#DFDFDD bars", "#121316 slot fill", "~#3878E8 matched/sent"]},
+      "basis": "measured"
+    },
+    {
+      "id": "OBJ-COMPONENT-LIFT-OUT", "name": "Internal component lifts out and enlarges", "time_range": "9.0-9.27, 82.57-82.83",
+      "description": "A part inside a device (RAM chip on the board, mic board inside the sphere) lifts out, rotates square to camera and scales up; its face then dissolves into a magnified interior or gains leader labels. Reverses to put it back.",
+      "sequence": ["f270: chip in slot", "f273: lifted, rotated ~35 deg", "f276: square to camera, face dissolving", "f278: magnified card settled"],
+      "duration_s": 0.27, "easing": "ease-in-out (est.)",
+      "visual_requirements": "cut-out of the component with transparent bg, interior view asset",
+      "reproduction": "Remotion: spring({damping: 200}) on translate/rotate/scale from slot rect to target rect; crossfade face -> interior over last 3 frames",
+      "measurements": {"size_px": "~90 px chip -> ~900 px card", "position": "card centred on stage"},
+      "basis": "measured"
+    },
+    {
+      "id": "UI-FILE-WRITE-REFUTE", "name": "Hypothetical file write, then refuted", "time_range": "5.9-8.0",
+      "description": "To voice the viewer's fear, a mono file row appears ('kitchen_2026-10-23.wav - writing to flash') with a size counter ticking +1 KB per frame; it switches to 'deleting' and is replaced by a sourced quote that refutes it.",
+      "sequence": ["f177-180: row blurs in", "f180-186: 2 -> 13 KB", "~7.4 s: 'deleting'", "~8 s: quote + footnote"],
+      "duration_s": 2.1, "easing": "linear counter",
+      "visual_requirements": "flash chip icon, mono font, quote source",
+      "reproduction": "Remotion: row component with KB = startKB + frame; status string swap; crossfade to quote",
+      "measurements": {"position": "left-aligned ~0.53 H"},
+      "basis": "measured (counter), est. (refute timing)"
+    },
+    {
+      "id": "CAM-FOLLOW-WIRE", "name": "Camera follows a cable to the next component", "time_range": "17.47-17.9",
+      "description": "Instead of cutting between two parts, the camera travels along the physical ribbon cable that connects them (mic board -> mainboard) with motion blur, then dives into the target chip.",
+      "sequence": ["f524: cable appears under the board", "f526-529: travel down with blur", "f530: mainboard arrives", "f531-537: zoom-dive into RAM"],
+      "duration_s": 0.43, "easing": "ease-in-out travel, ease-in dive (est.)",
+      "visual_requirements": "one tall continuous set (board, cable, board)",
+      "reproduction": "Remotion: single tall composition, translateY interpolated with easeInOut + blur proportional to velocity, then scale for the dive",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "FX-DEVICE-RING-STATE", "name": "Device status ring light", "time_range": "39.03-39.33, 56.5, 68.03, 85.0, 96",
+      "description": "Device state shown by its own light ring: x-ray briefly shows the LED dots ('12 RGB LEDs' callout), a coloured glow pool spreads on the surface, then the solid ring holds. Blue = listening/sent, red = mic off.",
+      "sequence": ["f1171: LED dots lit through x-ray", "f1172-1178: glow pool spreads", "f1179-1180: x-ray off, solid cyan ring"],
+      "duration_s": 0.3, "easing": "ease-out (est.)",
+      "visual_requirements": "device render with separable ring mask, x-ray layer",
+      "reproduction": "Remotion: ring mask with colour + box-shadow / radial gradient ellipse under the device, opacity interpolate",
+      "measurements": {"colors": ["cyan-blue ~#3AA0FF (est.)", "red ~#E03030 (est.)"]},
+      "basis": "measured (timing), colours est."
+    },
+    {
+      "id": "DIA-CITED-TABLE-TALLY", "name": "Cited phrase expands into its table and total", "time_range": "59.07-59.9",
+      "description": "After a paper phrase is highlighted, a white table card pushes in with the underlying rows (12 TV shows) ticking in, while a mono total counts up expo-out to the cited figure (134 h).",
+      "sequence": ["f1771-1774: card pushes in from right", "f1775: total 39", "f1779: 110", "f1791: 134 locked", "f1797: SUM row"],
+      "duration_s": 0.8, "easing": "expo-out counter (remaining x0.7 per frame)",
+      "visual_requirements": "white card, serif/sans table, mono total",
+      "reproduction": "Remotion: value = target*(1-Math.pow(0.7, frame)); rows revealed every 2 frames",
+      "measurements": {"colors": ["#FFFFFF card", "#111 text"]},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-WINDOW-TO-TIMELINE-SLIVER", "name": "Live window zooms out into a sliver of the day", "time_range": "90.27-91.2",
+      "description": "The buffer row shrinks into the 'now, RAM' end-cap of a ONE DAY axis, showing how small the kept window is; then blue pins mark the only clips actually sent (after the wake word, a false wake).",
+      "sequence": ["f2709: buffer row full", "f2712: shrinking toward right end", "f2716: axis with end-cap", "f2732-2735: blue pin + label"],
+      "duration_s": 0.27, "easing": "ease-in-out (est.)",
+      "visual_requirements": "mono axis labels 00:00-now",
+      "reproduction": "Remotion: scale/translate row into end-cap rect, axis fades in; pins spring in",
+      "measurements": {"position": "axis ~0.55 H full width"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-PHONEME-NEAR-MISS", "name": "Syllable tiles over near-miss words", "time_range": "52.3-57.0",
+      "description": "Dashed tiles labelled A / LEX / A (with hex addresses) sit over waveform glyphs of an innocent phrase ('I care about', 'I messed up'); on a false match they fill blue.",
+      "sequence": ["tiles + words shown", "on match: fill blue, device ring lights"],
+      "duration_s": 0.4, "easing": "est.",
+      "visual_requirements": "mono labels, dashed outlines",
+      "reproduction": "Remotion: three slot components reusing DIA-RING-BUFFER-SLOTS styling with a dashed border variant",
+      "measurements": {},
+      "basis": "estimated"
+    },
+    {
+      "id": "DIA-OFFSTAGE-SPEECH-BUBBLE", "name": "Speech bubbles from off-frame speakers", "time_range": "12.9-15.43",
+      "description": "Dark rounded bubbles with tails pointing off-frame voice an imagined conversation next to the device (props stand in for the people); text grows word by word.",
+      "sequence": ["bubble pops at tail", "text types in", "reply bubble appears opposite side"],
+      "duration_s": 2.5, "easing": "est.",
+      "visual_requirements": "bubble component, props",
+      "reproduction": "Remotion: spring scale from tail anchor, words revealed by timestamp",
+      "measurements": {},
+      "basis": "estimated"
+    }
+  ]
+}

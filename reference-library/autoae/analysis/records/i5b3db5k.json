@@ -1,0 +1,85 @@
+{
+  "code": "i5b3db5k",
+  "title": "Animated Financial Metric Reveal with 1 Key Number",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single money figure on a dark glass card with a jagged sparkline",
+    "purpose": "spotlight one financial number",
+    "audience": "finance, crypto and business social content",
+    "genre": ["business-finance", "data-viz-infographic"],
+    "use_case": ["stat-highlight"],
+    "tone": ["premium-luxury", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one card centred at mid-height, ~80% W, coin icon and figure top-left, sparkline bottom",
+    "palette_note": "pure black ground, near-black card with thin grey rim, amber-gold glow bleeding in from the top-right corner, gold coin icon outline, white figure and line",
+    "lighting": "amber corner glow on the card; rim-light edge",
+    "depth": "layered-2.5d",
+    "texture": "faint grid inside the card",
+    "hierarchy": "figure > sparkline > coin icon"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (est.)",
+    "weights_scale": "regular; huge in the opening close-up, ~6% W on the settled card",
+    "placement": "top-left inside card",
+    "line_breaks": "single line",
+    "kinetic": ["static"],
+    "readability": "high once the card settles"
+  },
+  "motion": {
+    "summary": "Opens tight and tilted on the card's corner as a white line draws across the chart and the camera accelerates sideways. A cut lands on the whole card in a slight 3D tilt that slowly eases flat while the amber glow sits in the corner.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance"],
+    "easing": "ease-in ramp on the opening camera move (strip rises steadily to the cut); gentle ease-out tilt settle after (est.)",
+    "timing": "close-up line draw and camera ramp 0.1–2.1 s; cut ~2.1 s (measured); card tilt settles 2.1–3.1 s; hold 3.1–7.0 s",
+    "principles": "anticipation: the accelerating close-up builds into the cut",
+    "relationships": "the line draws left to right while the camera travels the same way"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 2.1, "type": "hard-cut", "duration": 0, "basis": "measured", "note": "close-up to full card"}],
+    "rhythm": "accelerating build into one cut, then a calm hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "pull-out"],
+    "perspective": "slight 3D tilt on the card",
+    "parallax": "none",
+    "lighting_materials": "glass card with corner glow"
+  },
+  "graphics": ["kpi-card", "line-chart", "coin-badge", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 0.1, "role": "hook", "what": "giant figure and chart line close-up"}, {"t": 2.1, "role": "reveal", "what": "full metric card"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layer card with camera, Trim Paths sparkline, gradient glow solid",
+    "remotion_approach": "card with CSS perspective rotateX/rotateY interpolating to 0; SVG polyline dashoffset; radial-gradient glow pseudo-element",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Tilted close-up build, then cut to the full metric card",
+      "technique_tags": ["path-draw-stroke", "other:close-to-wide-reveal"],
+      "t_start": 0.1, "t_end": 3.1,
+      "what": "The opening frames sit tight and tilted on the number and a drawing sparkline while the camera speeds up; a cut shows the whole card, which eases from a slight tilt to flat.",
+      "why_it_works": "The partial view and accelerating move build tension; the cut gives a clean read of the one number.",
+      "sequence": ["tight tilted framing, number cropped", "line draws, camera accelerates", "hard cut to full card", "card untilts and holds"],
+      "timing_easing": "~2 s ease-in build, ~1 s ease-out settle (est.)",
+      "requirements": "one card with a figure and a line chart",
+      "suitable_for": "revenue, price, follower-count highlights",
+      "unsuitable_for": "multi-metric comparisons",
+      "variations": "count-up on the figure during the build; glow colour per brand",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "moody black-and-amber look is premium-leaning; the held card is static for 4 s and the figure never counts",
+  "notable": false
+}

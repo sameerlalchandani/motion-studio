@@ -1,0 +1,73 @@
+{
+  "code": "n6ps31au",
+  "title": "Swinging Light Typography Reveal Illuminated Headline Animation",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–5.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single bare bulb on a wire swings over a dark condensed wordmark, then switches on and lights the letters beneath it with falloff",
+    "purpose": "moody logo or title reveal driven by a practical light source",
+    "audience": "brands, filmmakers, event titles",
+    "genre": ["logo-brand-ident", "kinetic-typography"],
+    "use_case": ["logo-reveal", "title-card", "intro"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; wordmark across the middle ~70% W; wire from the top edge, bulb just above the letters",
+    "palette_note": "pure black, near-black unlit letters, warm pale-yellow lit letters and halo",
+    "lighting": "point light with radial falloff; letters nearest the bulb brightest, ends stay dark",
+    "depth": "flat-2d",
+    "texture": "soft glow bloom",
+    "hierarchy": "lit letters > bulb > dark letters"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold grotesk caps (Bebas-like) (est.)",
+    "weights_scale": "~14% W",
+    "placement": "centred",
+    "line_breaks": "one word",
+    "kinetic": ["static"],
+    "readability": "high once lit; ends fade into dark by design"
+  },
+  "motion": {
+    "summary": "The wire and bulb swing wide across the dim word like a pendulum, the arc shrinking each pass. On settling it flickers on and a warm halo lights the letters under it, then the bulb keeps a slight sway so the light gently breathes across the word.",
+    "techniques": ["physics-drop", "glow-pulse", "follow-through-overlap", "light-sweep"],
+    "easing": "damped pendulum: wide swings decaying to near rest (est.); light-on flicker spikes at ~1.6, 2.1, 2.3, 3.0 s (measured strip spikes)",
+    "timing": "swing 0–1.8 s; flicker on 1.6–2.3 s; lit with gentle sway 2.5–5.1 s (measured hold from 2.5 s)",
+    "principles": "follow-through and damping on the pendulum; anticipation: the word sits unlit until the light earns it",
+    "relationships": "letter brightness is driven by distance from the bulb"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "restless start, flicker accents, calm lit hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "point-light falloff on type, bloom"},
+  "graphics": ["logo", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 0.33, "role": "setup", "what": "bulb swinging over dark word"}, {"t": 1.97, "role": "reveal", "what": "bulb lights the word"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) wire as a bezier path with rotation on a parent null (damped expression), radial gradient light used as a luma/track matte on a bright copy of the text, flicker via opacity keys",
+    "remotion_approach": "angle = A*exp(-k t)*sin(w t); bulb at end of a quadratic SVG path; lit text layer masked by radial-gradient mask-image centred on bulb x; flicker by stepped opacity",
+    "assets_needed": "wordmark",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Swinging bulb lights the word by distance",
+      "technique_tags": ["physics-drop", "light-sweep", "glow-pulse"],
+      "t_start": 0.0, "t_end": 5.1,
+      "what": "A pendulum bulb settles over a dark word and switches on; a radial mask reveals a bright copy of the text so letters glow by proximity, and slight sway keeps the light moving.",
+      "why_it_works": "A practical light source motivates the reveal, so it feels cinematic and physical rather than a fade-up.",
+      "sequence": ["dim word, bulb swings wide", "swings damp down", "bulb flickers on", "halo lights nearby letters", "gentle sway keeps light alive"],
+      "timing_easing": "~1.8 s damped swing, ~0.7 s flicker (est. + measured spikes)",
+      "requirements": "a short word, black ground",
+      "suitable_for": "logo reveals, film titles, dramatic hooks",
+      "unsuitable_for": "light themes, long text",
+      "variations": "flashlight beam sweeps instead; several bulbs light different words; colour temperature shifts",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "simple, physical and atmospheric; the motivated light source is reference-worthy, letters are a stock condensed face",
+  "notable": true
+}

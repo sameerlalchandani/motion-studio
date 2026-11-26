@@ -1,0 +1,83 @@
+{
+  "code": "xbt2rau3",
+  "title": "Dynamic Light Focus 3 Image Shift",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three image cards with coloured glow rims shuffled so each takes the front in turn",
+    "purpose": "show three images or clips in a short deck-shuffle sequence",
+    "audience": "social creators, slideshow users",
+    "genre": ["slideshow-photo-montage", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "three rounded cards in a loose diagonal stack; front card centred, back cards peek top-left and bottom-right",
+    "palette_note": "charcoal radial ground with faint concentric rings; each card owns a rim glow colour (blue, green, red)",
+    "lighting": "coloured outer glow per card acts as the 'light focus'; back cards dimmed",
+    "depth": "layered-2.5d",
+    "texture": "faint ring pattern in the background",
+    "hierarchy": "front card > two dimmed back cards"
+  },
+  "typography": {
+    "present": false,
+    "faces": "placeholder text only inside cards",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The first card rises in blurred and the other two fan out behind it. Cards then slide and swap depth positions in quick blurred moves, each followed by a calm drift, before the stack collapses back to one card.",
+    "techniques": ["carousel-wheel", "trail-motion-blur", "glow-pulse", "ease-out-entrance"],
+    "easing": "fast ease-in-out on swaps with motion blur; slow linear drift between (est.)",
+    "timing": "entry 0.1–0.8 s; fan-out 0.8–1.2 s; shift 2.3–2.8 s; fast swaps ~3.8–4.0 s and ~4.4 s (strip peaks, flagged as cuts); collapse 5.2–6.0 s (estimated from sheet)",
+    "principles": "overlap: back cards move while the front one settles",
+    "relationships": "cards move on opposite diagonals; depth order rotates like a deck"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 3.9, "type": "blur-transition", "duration": 0.2, "basis": "estimated", "note": "fast blurred card swap, detected as a cut"},
+      {"t": 4.4, "type": "push-slide", "duration": 0.2, "basis": "estimated", "note": "stack slides to frame edge"}
+    ],
+    "rhythm": "drift, burst, drift, burst; ends on a held single card"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "2D with scale-implied depth", "parallax": "subtle: back cards move less", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "ending"],
+    "beats": [{"t": 0.4, "role": "setup", "what": "first card rises"}, {"t": 2.6, "role": "reveal", "what": "second card takes focus"}, {"t": 4.4, "role": "reveal", "what": "third card shuffles forward"}, {"t": 5.9, "role": "ending", "what": "single card holds"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D layers with position/scale keyframes, motion blur on, glow effect per card",
+    "remotion_approach": "array of cards with z-index driven by a step index; spring() positions per depth slot; box-shadow coloured glow; CSS blur during fast moves",
+    "assets_needed": "three images or clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Colour-keyed card deck with rotating focus",
+      "technique_tags": ["carousel-wheel", "glow-pulse"],
+      "t_start": 0.8, "t_end": 5.6,
+      "what": "Three cards sit in a fanned stack, each with its own rim-glow colour. On each beat a blurred swap moves a different card to the front slot, and the glow colour of the front card dominates the frame.",
+      "why_it_works": "A per-card colour lets the viewer track which item is in focus even when cards overlap, and the deck shape shows there are more items coming.",
+      "sequence": ["front card rises with blur", "back cards fan to opposite diagonals", "drift", "fast blurred swap of depth slots", "drift", "collapse to one card"],
+      "timing_easing": "swaps ~0.2–0.4 s with blur; rests ~1 s (est.)",
+      "requirements": "3 images, one glow colour each",
+      "suitable_for": "3-feature lists, mini galleries, plan tiers",
+      "unsuitable_for": "dense text cards, more than 4 items",
+      "variations": "depth slots on a vertical axis; glow colour also tints the background",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "decent depth staging, but the glow rims are generic and the fast swaps are too blurred to read",
+  "notable": false
+}

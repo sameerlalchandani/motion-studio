@@ -1,0 +1,80 @@
+{
+  "code": "zpzdwdt9",
+  "title": "Dynamic 3-Image Carousels howtoai-style",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three image cards where the next card slides over the front from the right, under a title that exits letter by letter",
+    "purpose": "show three images under a short title",
+    "audience": "creators, explainer channels",
+    "genre": ["slideshow-photo-montage", "social-creator"],
+    "use_case": ["feature-showcase"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "title top-centre; front card centred with prior card peeking left and next card peeking right",
+    "palette_note": "black ground with faint orange grid; golden yellow title; violet/indigo placeholder cards",
+    "lighting": "none",
+    "depth": "layered-2.5d",
+    "texture": "faint grid",
+    "hierarchy": "front card > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric bold sans (est.)",
+    "weights_scale": "~4% H",
+    "placement": "top, centred",
+    "line_breaks": "single line",
+    "kinetic": ["letter-stagger"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The next card slides in from the right and lands on top of the current one, which shifts left and back. After the third card lands, the title letters exit one by one from left to right.",
+    "techniques": ["carousel-wheel", "stagger-cascade"],
+    "easing": "slide ease-in-out (est.)",
+    "timing": "slides ~1.0–1.6 s and ~2.4–3.0 s (strip plateaus); title letters exit ~3.5–4.2 s; holds 2.87–3.57 and 4.0–4.5 s measured",
+    "principles": "overlap: front card starts moving back as the next arrives",
+    "relationships": "incoming card always covers the previous"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.0, "type": "push-slide", "duration": 0.6, "basis": "estimated"}, {"t": 2.4, "type": "push-slide", "duration": 0.6, "basis": "estimated"}], "rhythm": "two card slides, then a title exit"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "title + card 1"},
+      {"t": 2.9, "role": "explanation", "what": "card 3 front"},
+      {"t": 4.2, "role": "ending", "what": "title gone"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomps with position/scale keyframes; text animator with per-character opacity offset for the exit",
+    "remotion_approach": "slot-based card positions; per-letter opacity with stagger for exit",
+    "assets_needed": "three images",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Title exits letter by letter as a scene closer",
+      "technique_tags": ["letter-stagger"],
+      "t_start": 3.5, "t_end": 4.2,
+      "what": "Once the content has finished, the title disappears one letter at a time in reading order, while the content stays.",
+      "why_it_works": "A tidy, low-energy exit that tells the viewer this section is done without cutting away.",
+      "sequence": ["content settled", "title letters fade/shift out left to right", "content holds alone"],
+      "timing_easing": "~0.7 s total, ~0.05–0.07 s per letter (est.)",
+      "requirements": "short title",
+      "suitable_for": "section closes, hand-offs to the next scene",
+      "unsuitable_for": "long headlines",
+      "variations": "letters drop down; exit right to left to mirror entry",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "basic slide carousel; plain styling",
+  "notable": false
+}

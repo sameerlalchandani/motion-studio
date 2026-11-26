@@ -1,0 +1,85 @@
+{
+  "code": "q8arhz2n",
+  "title": "Engaging Question Hook",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a question builds word by word above a floating glossy 3D question mark, then cuts to a one-line CTA",
+    "purpose": "vertical hook card that asks a question, then points to a destination",
+    "audience": "social viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["hook-opener", "outro-cta"],
+    "tone": ["techy-futuristic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; question line top-third centred, 3D glyph centred below with a faint floor glow; CTA alone at mid-height",
+    "palette_note": "pure black ground; glyph rim-lit with a violet-to-mint gradient; faint violet floor haze; white type",
+    "lighting": "rim light on the glyph edges, subtle floor bounce",
+    "depth": "true-3d",
+    "texture": "glossy glass-like glyph",
+    "hierarchy": "3D glyph > question line; CTA alone in shot 2"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neo-grotesk sans (est.)",
+    "weights_scale": "regular ~6% W",
+    "placement": "centred, top-third then mid-height",
+    "line_breaks": "1 line each",
+    "kinetic": ["word-by-word", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Words of the question fade in grey and brighten while a 3D question mark turns slowly on its axis. Near the end the glyph and line drop down out of frame with blur, and a hard cut brings a CTA line that fades up from grey.",
+    "techniques": ["continuous-loop", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "slow constant rotation; exit is an ease-in drop (est.)",
+    "timing": "question words 0.1–0.8 s; glyph idle rotation 0–3.4 s; exit drop ~3.4–4.0 s (strip peak ~3.8 s); cut 4.03 s (measured); CTA fades 4.1–4.4 s, holds to 6.0 s",
+    "principles": "anticipation-free idle loop; exit has slight follow-through blur",
+    "relationships": "text and glyph exit together as one group"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 4.03, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "cut to black CTA card"}
+    ],
+    "rhythm": "long idle hook, quick drop, short CTA hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "perspective 3D object, locked camera", "parallax": "none", "lighting_materials": "glossy rim-lit gradient material"},
+  "graphics": ["3d-object"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "cta"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "question completes over the 3D glyph"},
+      {"t": 4.4, "role": "cta", "what": "destination line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-rendered or Element 3D question mark with Y rotation, text opacity animator, position keys for the drop",
+    "remotion_approach": "R3F extruded '?' glyph with a gradient physical material and slow Y rotation; text with per-word opacity; drop via translateY + blur; Sequence cut to CTA",
+    "assets_needed": "3D glyph (TextGeometry)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Idle-rotating 3D glyph under a question",
+      "technique_tags": ["continuous-loop", "word-by-word"],
+      "t_start": 0.1, "t_end": 3.8,
+      "what": "A single large 3D symbol turns slowly beneath a one-line question while the words brighten in.",
+      "why_it_works": "The symbol carries the meaning instantly and its slow rotation keeps the frame alive during a read-hold without distracting.",
+      "sequence": ["question words fade in grey to white", "glyph rotates slowly on Y", "both drop out together"],
+      "timing_easing": "rotation ~20°/s constant; drop ~0.5 s ease-in (est.)",
+      "requirements": "one 3D symbol",
+      "suitable_for": "question hooks, quiz openers",
+      "unsuitable_for": "information-heavy cards",
+      "variations": "exclamation mark, number, product icon",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the glossy gradient glyph is nice, but the rest is bare and the CTA cut is abrupt",
+  "notable": false
+}

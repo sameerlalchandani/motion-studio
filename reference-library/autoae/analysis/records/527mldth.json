@@ -1,0 +1,79 @@
+{
+  "code": "527mldth",
+  "title": "6-Image Reveal with Blurred Depth Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a tilted pile of six image cards rises from the bottom out of focus and sharpens, as a headline grows above",
+    "purpose": "vertical collage opener with a title",
+    "audience": "short-form creators, photographers",
+    "genre": ["social-creator", "slideshow-photo-montage"],
+    "use_case": ["hook-opener", "title-card"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; cards fill lower two-thirds in a tilted, overlapping layer stack; headline upper third",
+    "palette_note": "violet gradient ground; blue/white striped placeholders; white glowing headline",
+    "lighting": "soft glow on headline",
+    "depth": "true-3d",
+    "texture": "depth-of-field blur",
+    "hierarchy": "headline > card pile"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy geometric sans caps (est.)",
+    "weights_scale": "2 lines ~8% H",
+    "placement": "upper centre",
+    "line_breaks": "2 lines",
+    "kinetic": ["scale-pop", "blur-in"],
+    "readability": "high from ~1.8 s"
+  },
+  "motion": {
+    "summary": "A layered pile of cards rises from below on a 3D tilt, heavily blurred as if too close to the lens. As it settles the focus pulls in to sharpen the cards, while the headline scales up from small and blurred to large and crisp.",
+    "techniques": ["ease-out-entrance", "parallax-layers"],
+    "easing": "fast ease-out rise; smooth focus pull (est.)",
+    "timing": "rise 0.2–0.7 s (flow peak ~0.5 s); headline 0.6–2.2 s; second settle 1.6–2.4 s; hold to 3.03 s (from strip)",
+    "principles": "overlap: headline grows while the pile is still settling",
+    "relationships": "cards at different depths move at slightly different rates"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one rise, one focus pull, short hold"},
+  "camera_3d": {"moves": ["rack-focus", "tilt"], "perspective": "3D perspective, low angle onto tilted cards", "parallax": "between card layers", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 0.37, "role": "hook", "what": "card pile rises"},
+      {"t": 2.2, "role": "reveal", "what": "headline sharp"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers with camera depth of field and focus distance keyframes",
+    "remotion_approach": "R3F planes with DepthOfField postprocessing and focusDistance animation, or CSS blur per layer driven by depth",
+    "assets_needed": "six images/clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Rack focus pulls a near-lens card stack into sharpness",
+      "technique_tags": ["other:rack-focus-reveal", "parallax-layers"],
+      "t_start": 0.2, "t_end": 2.4,
+      "what": "A pile of tilted cards enters very close to the camera and out of focus; focus then pulls onto them while a headline sharpens above.",
+      "why_it_works": "Focus change is a cinematic cue; the blur-to-sharp moment acts as the reveal without any wipe.",
+      "sequence": ["cards rise from bottom, blurred", "settle at a low tilted angle", "focus pulls to the cards", "headline scales and sharpens"],
+      "timing_easing": "~0.5 s rise, ~1.5 s focus (est.)",
+      "requirements": "3D layer stack with depth of field",
+      "suitable_for": "photo collages, portfolio openers",
+      "unsuitable_for": "flat UI content",
+      "variations": "focus racks from headline to cards; slow push during the focus pull",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "depth cue is nice but the composition is cramped and the glow on type is cheap",
+  "notable": false
+}

@@ -1,0 +1,118 @@
+{
+  "code": "97fa1k78",
+  "title": "Fast-Flash 3D Text Animation Dynamic Camera Movement & Retro Film Look",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip + 1 strip 0.0–2.2 s @15fps (34 frames)",
+  "content": {
+    "subject": "rapid one-word cards in changing typefaces on a film-strip frame, a negative-flash photo collage, then a tilted band with the main line",
+    "purpose": "punchy vertical opener with an analogue film feel",
+    "audience": "social creators, fashion/editorial brands",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "intro", "title-card"],
+    "tone": ["energetic", "retro-nostalgic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "mixed",
+    "composition": "portrait; film-strip edge markings (frame numbers, edge code) at both sides; one word centred per card; later a full-width band tilted ~30°",
+    "palette_note": "near-black first half, white second half; warm grey/taupe band and collage ground; type in warm grey or near-black",
+    "lighting": "flat",
+    "depth": "layered-2.5d",
+    "texture": "film-strip borders, light scratches, inverted-negative flash frames",
+    "hierarchy": "single flashing word > film border details; later band text > collage"
+  },
+  "typography": {
+    "present": true,
+    "faces": "mixed per card: condensed italic grotesk, transitional serif, serif italic, then a light sans for the band (est.)",
+    "weights_scale": "flash words ~14% W; band text ~10% W",
+    "placement": "centred",
+    "line_breaks": "one word or two per card",
+    "kinetic": ["swap-replace", "word-by-word", "3d-extrude-flip"],
+    "readability": "low for the flash words by design (~4 frames each); band text high"
+  },
+  "motion": {
+    "summary": "Words swap every few frames, each in a different typeface, inside a film-strip frame that jitters slightly. A whip slide to white brings a small photo collage with a one-frame negative flash, the collage pushes up and a taupe band slides in; the band then tilts into perspective and keeps slowly rotating.",
+    "techniques": ["trail-motion-blur", "collage-pop", "light-sweep"],
+    "easing": "flash cards are hard swaps; slides are fast ease-out; band tilt is an ease-in-out 3D rotation (est.)",
+    "timing": "word cards every ~4 frames (0.13 s) from 0.0 to 0.8 s (measured on strip); whip to white 0.80–0.87 s; collage 0.93–1.33 s with negative flash ~1.2 s; band arrives 1.40 s; 'Main Text' 1.47–1.80 s; tilt 1.87–2.0 s; slow drift to 3.0 s (measured on strip)",
+    "principles": "rhythm over easing: fixed frame-count cadence; follow-through: band keeps rotating after the tilt",
+    "relationships": "each section exits on the same upward vector the next one enters from"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 0.83, "type": "whip-pan", "duration": 0.07, "basis": "measured", "note": "last word card whips left into white"},
+      {"t": 1.2, "type": "flash-white", "duration": 0.07, "basis": "measured", "note": "one-frame inverted negative of the collage"},
+      {"t": 1.87, "type": "rotate-3d-cube", "duration": 0.15, "basis": "measured", "note": "flat band tips into a 3D tilt"}
+    ],
+    "rhythm": "machine-gun word cadence, then three fast sections, then one slow drifting hold"
+  },
+  "camera_3d": {"moves": ["dutch-roll", "dolly-3d"], "perspective": "perspective tilt on the band", "parallax": "slight between band and white ground", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "reveal"],
+    "beats": [
+      {"t": 0.0, "role": "hook", "what": "flashing word cards"},
+      {"t": 0.93, "role": "setup", "what": "photo collage with subtitle"},
+      {"t": 1.8, "role": "reveal", "what": "main line on the band, tilting"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers sequenced at 4-frame intervals with different fonts, film-border overlay, invert effect on one frame, 3D layer band with camera rotation",
+    "remotion_approach": "array of words mapped to Sequence of 4 frames each with font cycling; film border as a static SVG overlay with tiny random offset; one frame of CSS invert; band with CSS perspective rotateX/rotateZ interpolated",
+    "assets_needed": "film-strip border art, 3 portrait photos",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Typeface-cycling word flash at a fixed frame cadence",
+      "technique_tags": ["swap-replace", "other:font-cycling"],
+      "t_start": 0.0, "t_end": 0.8,
+      "what": "One word per card, swapped every 4 frames, each in a different typeface and weight, inside a fixed frame border.",
+      "why_it_works": "Font change on every beat creates energy without any motion, and the fixed border keeps it from feeling chaotic.",
+      "sequence": ["word A condensed italic", "word B condensed", "word C serif", "word D serif italic", "last word whips off"],
+      "timing_easing": "hard cuts, 4 frames each at 30 fps (measured)",
+      "requirements": "3–4 contrasting typefaces, short words",
+      "suitable_for": "hooks, fashion/editorial openers, beat-synced intros",
+      "unsuitable_for": "information that must be read",
+      "variations": "cycle colour instead of font; sync cadence to music BPM",
+      "basis": "measured"
+    },
+    {
+      "family": "FX",
+      "name": "One-frame negative flash on a photo collage",
+      "technique_tags": ["flash-white", "collage-pop"],
+      "t_start": 0.93, "t_end": 1.33,
+      "what": "A small photo collage holds for a few frames, flips to its photographic negative for one frame, then pushes up.",
+      "why_it_works": "The negative frame feels like a film-lab glitch and adds a subliminal punch without a white flash.",
+      "sequence": ["collage appears", "~8 frames hold", "1 frame inverted", "collage pushes up out of frame"],
+      "timing_easing": "1-frame invert; push ~0.15 s ease-in (measured)",
+      "requirements": "photos",
+      "suitable_for": "retro, fashion, music edits",
+      "unsuitable_for": "corporate clean tones",
+      "variations": "invert only the type; two negative frames on beat",
+      "basis": "measured"
+    },
+    {
+      "family": "CAM",
+      "name": "Flat band tips into a 3D tilt and keeps drifting",
+      "technique_tags": ["other:perspective-tilt", "follow-through-overlap"],
+      "t_start": 1.4, "t_end": 3.0,
+      "what": "A horizontal colour band with the main line slides in flat, then quickly rotates into a steep diagonal perspective and keeps slowly turning.",
+      "why_it_works": "The snap from flat to angled gives the end card energy, and the slow residual drift stops it from feeling frozen.",
+      "sequence": ["band slides in flat", "text types on", "band snaps to ~30° tilt with perspective", "slow continued rotation"],
+      "timing_easing": "tilt ~0.15 s ease-out, then linear drift (measured on strip)",
+      "requirements": "one band, a 3D-capable layer",
+      "suitable_for": "titles, end cards",
+      "unsuitable_for": "long text",
+      "variations": "tilt the opposite way on the beat; two crossing bands",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "confident editorial pacing and the film-strip framing work; very short and the sections feel stitched rather than connected",
+  "notable": false
+}

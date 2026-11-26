@@ -1,0 +1,89 @@
+{
+  "code": "5do135wa",
+  "title": "Sub-Sequential Flowchart Video Additional Branch Clip",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one glowing node in a horizontal chain sprouts curved sub-branches with labels, first above, then below",
+    "purpose": "zoom into one step of a process and list its sub-points",
+    "audience": "creator / educational social viewers",
+    "genre": ["educational-explainer", "data-viz-infographic"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "central rounded box on a dashed-arrow chain; three labels fan out above (shot 1) and three below (shot 2), each joined by a short curved orange connector",
+    "palette_note": "black ground with drifting yellow specks; white-outlined box with aqua-teal label and soft glow; orange-red connectors; white labels; opening burst of orange/red light",
+    "lighting": "glow on box; a bright light burst behind the node at the start",
+    "depth": "flat-2d",
+    "texture": "floating yellow particle specks",
+    "hierarchy": "central node > sub-labels > chain arrows"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (est.)",
+    "weights_scale": "node label ~3.5% H, sub-labels ~2% H",
+    "placement": "node centred; sub-labels in an arc around it",
+    "line_breaks": "one short label each",
+    "kinetic": ["blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The clip opens on a tilted chain with a light burst behind the central node, which straightens and moves up as the camera pans. Curved connectors grow out of the node's top and labels fade in one by one; then a blurred camera move swings below the node where three more branches grow.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "particle-burst", "ease-out-entrance"],
+    "easing": "camera moves ease-out; connectors draw ease-out; labels fade with slight blur (est.)",
+    "timing": "burst + straighten 0–0.8 s; camera rises 0.8–1.2 s; upper labels ~1.1, 2.0, 2.6 s; cut/whip at 3.27 s (measured); lower labels ~4.1, 4.5, 5.2 s",
+    "principles": "overlap: connectors start before the camera settles",
+    "relationships": "the chain stays fixed to the node while the camera moves above and below it"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 3.27, "type": "whip-pan", "duration": 0.3, "basis": "estimated", "note": "blurred vertical move from the upper branches to the lower ones"}],
+    "rhythm": "one label every ~0.5–0.8 s, with a move between the two halves"
+  },
+  "camera_3d": {
+    "moves": ["tilt", "push-in"],
+    "perspective": "flat 2D",
+    "parallax": "particles drift independently (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["flow-diagram", "arrows-callouts", "network-graph"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.1, "role": "setup", "what": "node lit up in the chain"},
+      {"t": 2.6, "role": "explanation", "what": "three sub-points above"},
+      {"t": 5.6, "role": "explanation", "what": "three sub-points below"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp of the chain with camera/null moves, Trim Paths connectors, particle layer, light burst footage",
+    "remotion_approach": "AbsoluteFill camera wrapper translated in Y; SVG curve connectors with dash animation staggered; particles as random dots with slow drift",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Node sprouts sub-branches above, then below",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.8, "t_end": 5.6,
+      "what": "The camera centres on one node of a chain; curved connectors grow out of it with labels at their tips, first a fan above, then the camera swings below for a second fan.",
+      "why_it_works": "Keeps the parent node on screen as an anchor while expanding detail, and splitting the fan in two halves keeps each frame uncluttered.",
+      "sequence": ["node centred on the chain", "connector 1 grows up-left, label fades in", "connectors 2 and 3 follow", "blurred move below", "three lower connectors and labels"],
+      "timing_easing": "~0.5–0.8 s per branch, ease-out (est.)",
+      "requirements": "a parent step with 4–6 sub-points",
+      "suitable_for": "drill-down explainers, feature breakdowns, mind maps",
+      "unsuitable_for": "top-level overviews",
+      "variations": "branches radiate in a full circle; sub-labels become small nodes that branch again",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful drill-down structure; particle specks and light burst are stock decoration",
+  "notable": false
+}

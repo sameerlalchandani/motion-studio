@@ -1,0 +1,80 @@
+{
+  "code": "ii361ntt",
+  "title": "Dynamic 3 Text Highlights with Icon Animations",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a three-line title stack builds with two glowing pictogram icons, then dashed callout lines draw out to three small labels",
+    "purpose": "talking-point overlay: headline with supporting icons and three notes",
+    "audience": "commentary, finance and self-help YouTubers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "list-reveal"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "centred title stack; kneeling pictogram lower-left; banknote icon upper-right; three dashed leaders to labels around the stack",
+    "palette_note": "dark charcoal ground with faint grid and dust specks; cyan main line and icons with glow; white secondary lines and dashes",
+    "lighting": "cyan glow on icons and main line",
+    "depth": "flat-2d",
+    "texture": "dust specks, faint grid",
+    "hierarchy": "cyan main line > white other line > mid line > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (Impact-like) (est.)",
+    "weights_scale": "main ~6% H; other ~6% H; mid ~4% H; labels ~2% H",
+    "placement": "centred stack",
+    "line_breaks": "3 lines, mixed sizes",
+    "kinetic": ["slide-in", "stretch-squash", "letter-stagger"],
+    "readability": "medium; busy layout, small labels"
+  },
+  "motion": {
+    "summary": "Lines warp and stretch in as they slide into the stack, one by one. Two icons pop in with glow (the banknote flutters continuously), then three dashed curved leaders draw out from the stack to small labels.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "continuous-loop", "glow-pulse"],
+    "easing": "snappy, warped entries; stepped on alternate frames (est.)",
+    "timing": "first line 0.1–0.8 s; mid line + icon 1.2–1.5 s; main line 1.8–2.4 s; banknote 2.2 s; leaders 2.8–5.2 s; flutter loops to 6.03 s (from sheet + strip)",
+    "principles": "secondary motion: the fluttering note keeps the hold alive",
+    "relationships": "leaders radiate from the text stack toward the labels"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "constant small beats every ~0.5 s"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["icons", "arrows-callouts", "hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "first title line"},
+      {"t": 2.4, "role": "emphasis", "what": "main line + icons"},
+      {"t": 5.2, "role": "explanation", "what": "three labels connected"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text with bulge/warp on entry, icon PNGs with glow, banknote with wave-warp loop, trim-path dashed strokes, posterize time",
+    "remotion_approach": "lines with skew/scaleX spring; SVG paths with dashoffset draw; banknote rotate/skew via sin(frame)",
+    "assets_needed": "two pictogram icons",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Title stack with pictogram anchors and dashed note leaders",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.2, "t_end": 5.2,
+      "what": "A centred multi-line title gets icons at opposite corners, then dashed curved leaders draw outward to short side notes.",
+      "why_it_works": "Icons give instant meaning; leaders let side notes attach without cluttering the title.",
+      "sequence": ["title lines stack", "icon pops lower-left", "icon pops upper-right and loops", "leaders draw out one by one, labels at ends"],
+      "timing_easing": "~0.6 s per leader (est.)",
+      "requirements": "short title, two icons, up to three notes",
+      "suitable_for": "talking points, video chapters",
+      "unsuitable_for": "minimal or premium looks",
+      "variations": "leaders point at footage; icons animate in loops",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "lively but cluttered; Impact-like type, glow and dust read as stock YouTube",
+  "notable": false
+}

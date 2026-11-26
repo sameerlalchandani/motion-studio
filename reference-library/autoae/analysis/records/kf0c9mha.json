@@ -1,0 +1,92 @@
+{
+  "code": "kf0c9mha",
+  "title": "Google Search Animation – Realistic Mockup for Topic Reveal & Keyword Hook",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "search page filmed off a monitor: query types in, camera pans to the search button, cursor clicks",
+    "purpose": "topic reveal by 'searching' for the keyword",
+    "audience": "YouTube explainers and documentaries",
+    "genre": ["ui-ux-walkthrough", "educational-explainer", "social-creator"],
+    "use_case": ["hook-opener", "title-card", "app-demo"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; logo and search bar start centred and small, framing tightens until the bar fills the lower half; later only the bar's right end and button",
+    "palette_note": "light grey screen with visible RGB pixel grid, logo colours, dark grey outlines",
+    "lighting": "flat screen light with vignette",
+    "depth": "layered-2.5d",
+    "texture": "LCD subpixel mesh, chromatic fringing, depth-of-field blur on moves",
+    "hierarchy": "typed query > search bar > logo"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (Arial-like) at real interface size",
+    "weights_scale": "query ~4% W, grows with the push-in",
+    "placement": "inside the search field, left-aligned",
+    "line_breaks": "1 line",
+    "kinetic": ["typewriter"],
+    "readability": "high; query held ~2 s with blinking caret"
+  },
+  "motion": {
+    "summary": "The query types character by character while the camera creeps in and drifts right across a monitor's pixel grid. Then a blurred fast pan slides to the search button, and a cursor glides up and clicks it.",
+    "techniques": ["cursor-click-sim", "device-mockup-scroll"],
+    "easing": "slow constant push during typing; ease-in-out whip on the pan (est.)",
+    "timing": "typing 0.3–2.3 s with slow push; hold with blinking caret 2.3–3.9 s (hold 3.27–3.84); pan 3.9–5.1 s (flow peak ~4.6 s); cursor enters ~5.6 s, clicks ~6.9 s (cuts measured, rest est.)",
+    "principles": "anticipation: blinking caret hold before the pan; follow-through in the pan's blurred settle",
+    "relationships": "camera follows the caret during typing, then follows intent to the button"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 1.1, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "push-in steps read as soft cuts"},
+      {"t": 3.9, "type": "whip-pan", "duration": 1.2, "basis": "estimated", "note": "defocused pan to the button"}
+    ],
+    "rhythm": "slow type, held beat, one fast move, small click payoff"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pan", "rack-focus"],
+    "perspective": "flat screen filmed with a virtual camera",
+    "parallax": "none",
+    "lighting_materials": "simulated monitor subpixels"
+  },
+  "graphics": ["search-bar", "browser-window", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "reveal"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "query starts typing"},
+      {"t": 2.3, "role": "setup", "what": "full keyword holds"},
+      {"t": 6.9, "role": "reveal", "what": "cursor clicks search"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) UI comp with source-text typewriter, 3D camera dolly with DOF, CC Ball Action / Venetian-style pixel overlay for the monitor mesh, cursor PNG",
+    "remotion_approach": "UI div with substring typing; parent transform for camera push/pan; CSS filter blur during pan; repeating-linear-gradient RGB mesh overlay",
+    "assets_needed": "search UI recreation (generic, not a real brand), cursor icon",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Typed query on a filmed-screen with camera that follows the caret",
+      "technique_tags": ["typewriter", "cursor-click-sim"],
+      "t_start": 0.3, "t_end": 6.97,
+      "what": "A search field is shown as if filmed off a monitor (subpixel mesh, fringing). The camera creeps in as the query types, holds on a blinking caret, then pans with blur to the submit button where a cursor clicks.",
+      "why_it_works": "The screen texture makes a flat UI feel documentary-real, and following the caret makes typing feel like action.",
+      "sequence": ["wide UI, empty field", "type query while pushing in", "hold on blinking caret", "blurred pan to button", "cursor glides in and clicks"],
+      "timing_easing": "type ~2 s, hold ~1.5 s, pan ~1.2 s ease-in-out (est.)",
+      "requirements": "a recreated UI; a short keyword",
+      "suitable_for": "topic reveals, 'everyone is searching for' hooks",
+      "unsuitable_for": "long queries",
+      "variations": "autocomplete dropdown appears; results page scrolls after click",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "monitor texture and camera language sell it; relies on a real brand UI and ends abruptly on the click",
+  "notable": false
+}

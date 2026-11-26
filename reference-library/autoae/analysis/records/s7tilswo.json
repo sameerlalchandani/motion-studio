@@ -1,0 +1,94 @@
+{
+  "code": "s7tilswo",
+  "title": "3D Circular Footage Showcase",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.77 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a question line circled by flying footage tiles that collapse into a tiny ring, a reel icon with tagline, a tilted info card with a numbered thumbnail list, then a cut-out person closing shot",
+    "purpose": "product promo that frames many clips around a question, then explains the product",
+    "audience": "video creators",
+    "genre": ["saas-software-demo", "social-creator", "3d-motion-product-viz"],
+    "use_case": ["hook-opener", "feature-showcase", "list-reveal"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred question with tiles orbiting around it; later a left-weighted card with a right-side numbered list; ends on a centred cut-out figure",
+    "palette_note": "black ground with a magenta-violet glow corner; violet footage tiles; vivid purple icon and headline; dark grey glass card; greyscale cut-out photo",
+    "lighting": "purple bloom from one corner; soft card shadows",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "question / headline > tiles or card > supporting copy"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "question ~2.5% W; headline ~3% W purple; card body ~1.5% W (small)",
+    "placement": "centred, then top-centre headline over the card",
+    "line_breaks": "single-line question; card body paragraph",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "question medium; card body low (paragraph too small)"
+  },
+  "motion": {
+    "summary": "Footage tiles swirl in from around the frame and orbit a question, then the camera pulls far back so the ring shrinks to a dot and vanishes. A reel icon and tagline type on, a tilted card slides up with a numbered list, and a cut-out figure dissolves in for the close.",
+    "techniques": ["orbit-rotation", "ease-out-entrance", "stagger-cascade"],
+    "easing": "ease-out on tile entry, ease-in on the collapse; card slides with ease-out (est.)",
+    "timing": "tiles fly in 0.2–1.0 s (flow peak ~0.6 s); orbit 1.0–2.2 s; collapse 2.2–2.8 s; icon+tagline 3.0–4.2 s; holds 3.43–4.03 and 5.37–5.93 s (measured); card slides up 4.2–4.9 s (flow spike ~4.4 s); figure dissolve 6.0–6.7 s (peak ~6.5 s); hold 6.73–9.8 s (measured)",
+    "principles": "follow-through: tiles keep orbiting while settling; overlap of headline typing and card slide",
+    "relationships": "tiles share one orbit centre around the question"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "zoom-through", "duration": 0.6, "basis": "estimated", "note": "ring of tiles pulled back to a point"},
+      {"t": 4.2, "type": "push-slide", "duration": 0.7, "basis": "estimated", "note": "info card slides up from bottom"},
+      {"t": 6.0, "type": "dissolve-crossfade", "duration": 0.7, "basis": "estimated", "note": "card dissolves into the closing figure"}
+    ],
+    "rhythm": "fast opening swirl, then slower informational beats and a long end hold"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "orbit"],
+    "perspective": "perspective 3D on the tile ring and tilted card",
+    "parallax": "tiles at different depths move at different speeds",
+    "lighting_materials": "flat-shaded rounded tiles; glassy dark card"
+  },
+  "graphics": ["video-footage-frames", "ui-cards", "icons", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "explanation", "ending"],
+    "beats": [
+      {"t": 0.6, "role": "hook", "what": "question surrounded by clips"},
+      {"t": 3.2, "role": "reveal", "what": "icon and promise"},
+      {"t": 4.9, "role": "explanation", "what": "info card + list"},
+      {"t": 7.0, "role": "ending", "what": "cut-out figure hold"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers parented to a rotating null for the ring, camera z pull, text typewriter preset, 3D card with position/rotation keyframes",
+    "remotion_approach": "R3F or CSS 3D: tiles placed on a circle with rotating group; camera z interpolate; card div with rotateX/Y and translateY spring",
+    "assets_needed": "footage thumbnails, product copy, cut-out photo",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Orbiting clip ring collapses to a point",
+      "technique_tags": ["orbit-rotation", "zoom-through"],
+      "t_start": 0.2, "t_end": 2.8,
+      "what": "Many content tiles fly in and orbit around a central line of text in 3D; then the camera pulls back fast so the whole ring shrinks into a tiny cluster and disappears.",
+      "why_it_works": "Shows abundance quickly, then clears the stage in one gesture that leads into the next idea.",
+      "sequence": ["question appears", "tiles fly in from frame edges", "tiles orbit at varied depths", "camera pulls back; ring shrinks to a dot", "dot fades"],
+      "timing_easing": "~0.8 s in, ~1.2 s orbit, ~0.6 s collapse, ease-in on exit (est.)",
+      "requirements": "6–10 tiles, a centre text",
+      "suitable_for": "content libraries, portfolios, 'so many options' hooks",
+      "unsuitable_for": "single-product stories",
+      "variations": "ring collapses into a logo; tiles fan out into a grid instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic opening but generic purple glow, tiny card copy and a disjointed stock-photo ending",
+  "notable": false
+}

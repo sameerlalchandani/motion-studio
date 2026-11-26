@@ -1,0 +1,111 @@
+{
+  "code": "0nhbfwiv",
+  "title": "Dynamic Music App Launch Video",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–11.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "floating track cards around a question, an app icon with a pulsing colour ring, a glassy toggle switch beside large text, track cards with an avatar, and a URL pill end card",
+    "purpose": "launch promo for a music or playlist app",
+    "audience": "music listeners, app users",
+    "genre": ["product-ad", "ui-ux-walkthrough", "saas-software-demo"],
+    "use_case": ["app-demo", "logo-reveal", "outro-cta"],
+    "tone": ["energetic", "playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; centred hero element per beat; track cards float at varied depths around the edges",
+    "palette_note": "near-black green ground with scanline texture; neon spring-green accents; crimson app icon and full-frame crimson beat; pink glow toggle knob; final white with a green corner glow",
+    "lighting": "neon glows, radial ring bloom around the icon",
+    "depth": "layered-2.5d",
+    "texture": "fine horizontal scanlines",
+    "hierarchy": "hero element > big copy > floating cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk (Inter-like) (est.)",
+    "weights_scale": "question ~3% W green; big statement ~7% W light; URL ~2.5% W",
+    "placement": "centred; statement wraps around the toggle",
+    "line_breaks": "statement split across two lines around the toggle",
+    "kinetic": ["word-by-word", "blur-in", "slide-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Track cards drift in depth around a question that blurs in. Hard cuts move to an app icon that pops as a bright green ring expands outward and the frame flips to crimson. A glassy toggle slides on between words of a big statement, track cards return with an avatar and progress ring, and a URL scrolls inside a pill on white.",
+    "techniques": ["parallax-layers", "scale-burst", "glow-pulse", "ease-out-entrance"],
+    "easing": "snappy pops with slight overshoot; smooth drift on cards (est.)",
+    "timing": "cuts at 0.73, 1.83, 2.27, 3.67, 5.63, 9.23 s (measured); question 0.8–1.5 s; icon + ring burst 1.85–2.3 s; crimson hold 2.4–3.53 s (measured); toggle slide ~3.8–4.4 s; statement words 4.0–5.0 s; cards + avatar 5.7–8.0 s, hold 8.0–8.67 s (measured); URL pill 9.3–11.0 s",
+    "principles": "follow-through: ring keeps expanding after the icon lands; overlap between toggle and words",
+    "relationships": "toggle sits inside the sentence like a word"
+  },
+  "editing": {
+    "shot_count": 7,
+    "transitions": [
+      {"t": 1.83, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "to icon"},
+      {"t": 2.27, "type": "flash-white", "duration": 0.1, "basis": "estimated", "note": "colour flip to crimson (detected as cut)"},
+      {"t": 3.67, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 5.63, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 9.23, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "to white end card"}
+    ],
+    "rhythm": "beat-cut feel, 1–2 s per scene, longer end"
+  },
+  "camera_3d": {
+    "moves": ["pan", "static"],
+    "perspective": "2.5D floating cards",
+    "parallax": "cards at multiple depths drift at different speeds",
+    "lighting_materials": "glassy toggle knob, glowing icon"
+  },
+  "graphics": ["ui-cards", "logo", "app-screen", "progress-ring", "social-ui"],
+  "audio": {"present": false, "notes": "cut rhythm suggests it was cut to music"},
+  "story": {
+    "structure": ["hook", "reveal", "explanation", "cta"],
+    "beats": [
+      {"t": 1.2, "role": "hook", "what": "question among tracks"},
+      {"t": 2.0, "role": "reveal", "what": "app icon"},
+      {"t": 4.6, "role": "explanation", "what": "toggle statement"},
+      {"t": 10.1, "role": "cta", "what": "URL pill"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers for cards with camera drift, radial gradient ring scale-up, toggle shape layers, scanline overlay",
+    "remotion_approach": "Sequences per beat; cards with depth-based translate; radial-gradient circle scale burst; toggle div with knob translateX; repeating-linear-gradient scanlines",
+    "assets_needed": "app icon, track artwork, avatar",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "App icon pop with an expanding colour ring that floods the frame",
+      "technique_tags": ["scale-burst", "glow-pulse"],
+      "t_start": 1.85, "t_end": 2.4,
+      "what": "The app icon pops at centre while a thick bright ring expands outward behind it; as the ring passes, the whole background switches to the icon's colour.",
+      "why_it_works": "A single shockwave both emphasises the logo and performs the scene's colour change.",
+      "sequence": ["icon pops in", "bright ring grows from behind", "ring reaches edges", "ground flips to brand colour"],
+      "timing_easing": "~0.5 s, ease-out (est.)",
+      "requirements": "icon, two colours",
+      "suitable_for": "app launches, logo stings",
+      "unsuitable_for": "calm brands",
+      "variations": "multiple rings on beat; ring in gradient",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "UI toggle used as a word inside a statement",
+      "technique_tags": ["word-by-word", "other:ui-element-in-sentence"],
+      "t_start": 3.7, "t_end": 5.0,
+      "what": "A glossy toggle switch sits in the middle of a big two-line statement; it flips on as the words around it appear.",
+      "why_it_works": "Merges product UI and copy; the flip literally performs the 'on' moment the copy describes.",
+      "sequence": ["toggle appears off", "first words blur in", "knob slides to on with glow", "remaining words follow"],
+      "timing_easing": "~0.5 s knob slide, ease-in-out (est.)",
+      "requirements": "toggle component, short statement",
+      "suitable_for": "app features, settings, 'switch to' messages",
+      "unsuitable_for": "long copy",
+      "variations": "slider or checkbox in place of toggle",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "energetic cuts and nice UI-in-copy idea; scenes are disjointed and floating cards are busy",
+  "notable": false
+}

@@ -1,0 +1,3600 @@
+[
+ {
+  "id": "U-DIA-SUBJECT-CALLOUT-TETHERS",
+  "name": "Leader lines grow from a subject to its callouts",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 8,
+   "instances": 8
+  },
+  "sources": [
+   {
+    "code": "v0c0xi5k",
+    "t": [
+     6.3,
+     8.3
+    ],
+    "craft": 2,
+    "note": "curved leader lines draw from a hero object to side labels"
+   },
+   {
+    "code": "yb20hal2",
+    "t": [
+     1.1,
+     2.9
+    ],
+    "craft": 2,
+    "note": "card turns toward each callout as its arrow draws"
+   },
+   {
+    "code": "2ynn3ju8",
+    "t": [
+     1.3,
+     3.6
+    ],
+    "craft": 2,
+    "note": "centre-first callout fan"
+   },
+   {
+    "code": "45b0b85m",
+    "t": [
+     1.6,
+     2.3
+    ],
+    "craft": 2,
+    "note": "compass callouts: squiggle leaders sprout from all four sides of a card"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "educational-explainer",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "comparison",
+   "product-hero"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "hand-drawn-doodle",
+   "ease-out-entrance",
+   "card-flip"
+  ],
+  "communicates": "These labels are facts about this one thing, and each points at the exact part it describes.",
+  "why_it_works": "A drawn line is a pointing gesture: the eye follows the growing tip from the subject to the label, so reading order and attribution are both set by motion instead of by layout alone.",
+  "visual_elements": "A hero subject (photo, card, icon, person or presenter) plus 2-5 short labels or small media cards; thin leader lines (hairline, dotted, elbow or loose loop/squiggle).",
+  "layout": "Subject centred or slightly off-centre; labels in the free space around it, never crossing the subject. Landscape: labels left and right. Portrait: labels above and below, max 3, leaders short and mostly vertical.",
+  "sequence": [
+   "Subject lands and settles",
+   "Optional: frame pushes toward one side or the subject yaws a few degrees toward the next callout",
+   "Leader line draws out from an anchor point on the subject",
+   "Label or card fades/blurs or pops in at the tip as the line finishes",
+   "Repeat for the next callout, alternating sides or fanning symmetrically from the centre one",
+   "Hold the full annotated frame"
+  ],
+  "timing": {
+   "duration_s": "0.4-0.8 per callout; 1.4-2.6 total",
+   "pacing": "Callouts 0.3-0.8 s apart; leave the final frame up for at least 1 s so all labels can be read."
+  },
+  "easing": "Line draw C.land or LIB['out.cubic'] (fast leave, soft arrival); label entrance C.reveal; optional subject yaw LIB['inOut.sine']. Hand-drawn loops read better near-linear (LIB['inOut.quad']).",
+  "motion_character": "Light and precise; the line is the actor, the subject stays still apart from a tiny yaw or breathe. No overshoot on lines; small overshoot allowed on card pops.",
+  "typography": "Short labels (1-3 words) in a small weight; they appear only after their line arrives.",
+  "camera_3d": "Optional small yaw of the subject (5-12 deg) toward each new callout; optional push to the side being annotated.",
+  "audio": "Recommendation only (clips were not listened to): a soft tick or pen-scratch at each label arrival; keep it quiet so it reads as annotation.",
+  "suitable_for": "Feature callouts on a product or screenshot, person intros (what I do), anatomy of an object, pointing at parts of a photo.",
+  "unsuitable_for": "Dense specs (more than 5 callouts), anything where labels would cover the subject, precise engineering drawings when loose squiggles are used.",
+  "complexity": 2,
+  "requirements": "A subject with clear anchor points and 2-5 short labels.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CalloutTethers",
+   "props": {
+    "subject": "ReactNode",
+    "callouts": "{anchor:[x,y], label:[x,y], text, style:'hairline'|'elbow'|'loop'|'dotted'}[]",
+    "stagger": "seconds between callouts",
+    "yawToward": "boolean"
+   },
+   "build": [
+    "Place the subject; define anchor and label points in stage coordinates so they adapt per aspect.",
+    "Build each leader as a cubic/elbow path from anchor to label; Draw strokes with @remotion/paths (evolvePath / getLength) so strokeDashoffset is a pure function of frame; for dashed lines animate a clip/mask along the path instead of the dash offset so dashes do not crawl.",
+    "Start callout i at start + react(i) offsets so the rhythm is not mechanical; draw over dur(lengthPx, 0.7).",
+    "Trigger the label at 85% of its line's progress with a MaskRise or blur-to-sharp entrance.",
+    "If yawToward, tween the subject's rotateY toward the side of the active callout with LIB['inOut.sine']."
+   ]
+  },
+  "variations": [
+   "Centre callout first in a close-up, then pull back and fan the others symmetrically",
+   "Compass: short zig-zag leaders on all four sides, nearly simultaneous",
+   "Last leader is a loose squiggle ending on a big question mark",
+   "Leaders start from objects inside a photo and lead to cards at the frame edges",
+   "A presenter's pointing hand is the anchor, arrows sweep to list slots"
+  ],
+  "combines_with": [
+   "U-DIA-BRUSH-FLICK-CALLOUT",
+   "U-DIA-REBALANCING-FRAME",
+   "U-DIA-ONE-NODE-TO-WHOLE-MAP"
+  ],
+  "aliases": [
+   "v0c0xi5k#0",
+   "yb20hal2#0",
+   "2ynn3ju8#0",
+   "45b0b85m#0",
+   "v9vaavku#0",
+   "ezsrow7i#0",
+   "07kxc1e1#0",
+   "mi84eckv#1"
+  ],
+  "basis": "estimated",
+  "notes": "Merged straight hairline, elbow, dotted and loop-style leaders: same structure (anchor -> line -> label at tip). Stroke style is a variation, not a new pattern.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-BRUSH-FLICK-CALLOUT",
+  "name": "Tapered brush flick carries a label off an image edge",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "l7qme9mz",
+    "t": [
+     1.0,
+     3.6
+    ],
+    "craft": 2,
+    "note": "brush-flick callout with camera push and pull"
+   },
+   {
+    "code": "qi1wyno3",
+    "t": [
+     2.0,
+     3.2
+    ],
+    "craft": 2,
+    "note": "fanned brush callouts from one origin"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "product-hero",
+   "lower-third"
+  ],
+  "tones": [
+   "energetic",
+   "warm-friendly"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "letter-stagger",
+   "stagger-cascade"
+  ],
+  "communicates": "A quick, confident aside about this image, written by a human hand.",
+  "why_it_works": "A tapered stroke has speed built into its shape (thick start, thin tail), so even a short flick feels gestural and editorial; the camera push makes the annotation feel discovered rather than placed.",
+  "visual_elements": "A photo or framed image; one or two tapered calligraphic strokes in a single accent colour; short labels at the stroke tips.",
+  "layout": "Strokes leave from the image edge into empty margin. Landscape: side margin. Portrait: above or below the image.",
+  "sequence": [
+   "Camera eases close to one edge of the image",
+   "A tapered stroke flicks out fast, curving toward the label spot",
+   "Label flickers or types on at the tip",
+   "Second stroke (optional) leaves from the same origin to a different height",
+   "Camera backs out to show image and labels together"
+  ],
+  "timing": {
+   "duration_s": "stroke 0.2-0.4; full cycle 1.2-2.6",
+   "pacing": "Strokes are the fastest thing on screen; the camera move around them is slow."
+  },
+  "easing": "Stroke LIB['out.expo'] (almost all length in the first third); camera C.heavy in and out.",
+  "motion_character": "Snappy stroke against a slow, weighty camera; no overshoot.",
+  "typography": "Small label with a brief flicker or letter stagger on arrival.",
+  "camera_3d": "2D push toward the edge being annotated, then pull back.",
+  "audio": "Recommendation only (clips were not listened to): a short brush swish per stroke.",
+  "suitable_for": "Editorial, documentary, portfolio and premium explainers that annotate photography.",
+  "unsuitable_for": "Technical diagrams, many callouts, UI-heavy screens.",
+  "complexity": 2,
+  "requirements": "An image and a tapered-stroke shape (variable-width path or a filled outline revealed by a mask).",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "BrushFlickCallout",
+   "props": {
+    "origin": "[x,y] on the image edge",
+    "targets": "{to:[x,y], text}[]",
+    "color": "accent token"
+   },
+   "build": [
+    "Build each stroke as a filled tapered outline (offset the centreline by a width that falls from w to 0).",
+    "Reveal it with a mask path drawn along the centreline using evolvePath, progress eased LIB['out.expo'] over ~0.3 s.",
+    "Label: TypeOn or flicker (opacity keyed to rand(frame) for 4-6 frames) starting at 80% stroke progress.",
+    "Wrap the scene in Camera keyframes: push in with C.heavy before the first stroke, pull out after the last."
+   ]
+  },
+  "variations": [
+   "Two strokes fanned from one origin at different heights",
+   "Stroke draws back from the label to the image",
+   "Colour per label category"
+  ],
+  "combines_with": [
+   "U-DIA-SUBJECT-CALLOUT-TETHERS"
+  ],
+  "aliases": [
+   "l7qme9mz#0",
+   "qi1wyno3#0"
+  ],
+  "basis": "estimated",
+  "notes": "Kept apart from leader-line callouts because the stroke's speed and taper, plus the push/pull camera, are the whole effect.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-SOURCE-TO-DESTINATION-LINK",
+  "name": "Source makes room, a connector draws, the destination lands on arrival",
+  "family": "DIA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 8,
+   "instances": 8
+  },
+  "sources": [
+   {
+    "code": "42d1wdbj",
+    "t": [
+     3.8,
+     5.2
+    ],
+    "craft": 3,
+    "note": "hand-drawn arrow ties the reveal to a caption"
+   },
+   {
+    "code": "lpge2i70",
+    "t": [
+     1.5,
+     3.3
+    ],
+    "craft": 2,
+    "note": "content card steps aside and links to a destination icon"
+   },
+   {
+    "code": "1b38fpyq",
+    "t": [
+     0.0,
+     1.4
+    ],
+    "craft": 2,
+    "note": "colour-shift A-to-B connector draw"
+   },
+   {
+    "code": "wj4r42cg",
+    "t": [
+     3.5,
+     4.3
+    ],
+    "craft": 2,
+    "note": "hand-drawn arrow scribbles from one mark to another"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "process-steps",
+   "feature-showcase",
+   "hook-opener",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "calm"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "scale-burst",
+   "hand-drawn-doodle",
+   "pan",
+   "push-slide"
+  ],
+  "communicates": "A leads to B: this causes, links to or becomes that.",
+  "why_it_works": "The destination appears exactly when the line touches it, so cause and effect are fused in one beat; moving the source aside first tells the viewer something else is coming and where to look.",
+  "visual_elements": "A source element (card, icon, label, ring) and a destination (icon, image, node, stacked cards); one connector (straight, curved, dashed or wobbly hand-drawn arrow).",
+  "layout": "Source shifts to one third, destination appears in the opposite third. Landscape: left-to-right. Portrait: top-to-bottom or a short diagonal.",
+  "sequence": [
+   "Source holds centre-frame",
+   "Source shrinks/slides aside (or the whole frame reframes) to open space",
+   "Connector draws from the source edge",
+   "Destination pops, fades or scales in at the exact frame the tip arrives",
+   "Optional: payload builds at the destination (cards pile in on a diagonal offset)",
+   "Optional idle: the linked pair breathes slowly while held"
+  ],
+  "timing": {
+   "duration_s": "0.8-2.0 total",
+   "pacing": "Reframe 0.5-0.6 s, draw 0.6-1.3 s, pop 0.2-0.3 s. One link per idea; chain several with U-DIA-CAMERA-TOURS-CHAIN-THEN-WIDE."
+  },
+  "easing": "Reframe C.heavy; connector LIB['inOut.quad'] for hand-drawn or C.land for clean lines; destination pop spring({response:0.35, damping:0.6}) or withBounce(C.land, 0.3).",
+  "motion_character": "Two-beat: a weighty shift, then a quick line with a bouncy landing. The colour of the line can blend from source colour to destination colour as it travels.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a whoosh rising with the draw and a pop on the destination's landing.",
+  "suitable_for": "Cause-effect, 'this goes to there', linking content to a channel or platform, before-to-after, simple two-node relations.",
+  "unsuitable_for": "Many-to-many relations; anything where the destination must be visible before the link is explained.",
+  "complexity": 1,
+  "requirements": "Two elements and a short connector.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LinkPop",
+   "props": {
+    "from": "ReactNode",
+    "to": "ReactNode",
+    "path": "'straight'|'arc'|'loop'|'wobble'",
+    "colorFrom": "token",
+    "colorTo": "token",
+    "payload": "optional ReactNode[] stacked at the destination"
+   },
+   "build": [
+    "Tween the source's x/scale aside with C.heavy over 0.5 s.",
+    "Path from source edge to destination centre; for 'wobble' add noise1-based offsets baked per point (seeded, frame-independent shape). Draw strokes with @remotion/paths (evolvePath / getLength) so strokeDashoffset is a pure function of frame; for dashed lines animate a clip/mask along the path instead of the dash offset so dashes do not crawl.",
+    "Interpolate stroke colour between colorFrom and colorTo by draw progress.",
+    "Destination scale via springTo starting at the frame where draw progress hits 1.",
+    "Payload cards: stagger by react(i), each offset diagonally, spring with light overshoot.",
+    "Optional idle breathe: scale 1 +/- 0.015 on a 2.4 s sine after the build."
+   ]
+  },
+  "variations": [
+   "Hand-drawn wobbly arrow, destination pops as the arrowhead lands",
+   "Loop in the connector for a playful tone",
+   "Destination is a stack of cards that pile in behind each other",
+   "Empty rings draw around both labels first, then the dashed link appears, then the pair breathes",
+   "Each node carries a small media card that pops with it"
+  ],
+  "combines_with": [
+   "U-DIA-CAMERA-TOURS-CHAIN-THEN-WIDE",
+   "U-DIA-CAMERA-CHASES-DRAWING-TIP"
+  ],
+  "aliases": [
+   "lpge2i70#0",
+   "1b38fpyq#0",
+   "wj4r42cg#0",
+   "2ab8qstx#0",
+   "swaan7j0#0",
+   "42d1wdbj#1",
+   "mmcjm9w5#0",
+   "3lvr9l2d#0"
+  ],
+  "basis": "estimated",
+  "notes": "Most basic and most reused diagram beat in the family; varied only by stroke style and what lands at the end.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-CAMERA-CHASES-DRAWING-TIP",
+  "name": "Camera chases the tip of a drawing line to the next idea",
+  "family": "DIA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "wd6g6ese",
+    "t": [
+     1.0,
+     6.4
+    ],
+    "craft": 3,
+    "note": "camera chases a drawing stroke from one concept to the other, then pulls back to the closed loop"
+   },
+   {
+    "code": "1og6y97p",
+    "t": [
+     1.8,
+     4.3
+    ],
+    "craft": 3,
+    "note": "camera follows a looping dashed path from idea to outcome"
+   },
+   {
+    "code": "oz0vu6bh",
+    "t": [
+     0.9,
+     3.3
+    ],
+    "craft": 3,
+    "note": "arrow-tip camera follow from cause to effect"
+   },
+   {
+    "code": "cskvgzqx",
+    "t": [
+     0.8,
+     2.4
+    ],
+    "craft": 2,
+    "note": "camera rides a drawn branch to the next node"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "data-viz-infographic",
+   "2d-motion-graphics",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "process-steps",
+   "comparison",
+   "logo-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "follow",
+   "camera-follow-tip",
+   "camera-follow-path",
+   "camera-tour"
+  ],
+  "communicates": "Follow this thought: one idea leads physically to the next.",
+  "why_it_works": "Keeping the growing tip near frame centre turns a static diagram into a journey; the destination stays hidden until the line reaches it, giving each node a small reveal. The final pull-back pays off with the whole route at once.",
+  "visual_elements": "Start label/icon, one continuous gradient or dashed stroke (with optional loops), one or more destination labels; optional faint guide track.",
+  "layout": "Diagram is wider (landscape) or taller (portrait) than the frame; the camera window travels along the path. Portrait favours vertical routes.",
+  "sequence": [
+   "Start node appears close-up",
+   "Stroke begins drawing; camera starts following with a slight lag",
+   "Tip arrives at the next node; text appears beside each passed segment",
+   "Repeat or split into branches at the end",
+   "Camera pulls back to reveal the whole route; a closing stroke can complete a loop/infinity shape during the pull-back"
+  ],
+  "timing": {
+   "duration_s": "draw 0.5-1.7 per segment; pull-back 0.5-3",
+   "pacing": "Draw and camera share one eased progress so they arrive together; hold 0.3-0.5 s on each node."
+  },
+  "easing": "Shared progress LIB['inOut.cubic']; camera offset via drag() so it trails the tip by a few frames; pull-back C.heavy.",
+  "motion_character": "Smooth, continuous travel with camera inertia; nothing pops hard. Loops in the stroke add play without breaking flow.",
+  "typography": "Labels appear as the tip passes (fade/blur in), never before.",
+  "camera_3d": "2D camera translate following the tip, then scale-out reveal.",
+  "audio": "Recommendation only (clips were not listened to): a sustained riser or soft whoosh under the draw; a gentle settle tone when the full route is revealed.",
+  "suitable_for": "Idea-to-outcome stories, cause-effect chains, process narration with voice-over, 'how we got here'.",
+  "unsuitable_for": "Comparisons that need everything visible at once; very short beats (<1.5 s).",
+  "complexity": 3,
+  "requirements": "A path defined in world space and node positions along it.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TipChaseDiagram",
+   "props": {
+    "path": "SVG path d in world coords",
+    "nodes": "{at: 0-1 along path, label}[]",
+    "segments": "draw ranges per beat",
+    "finalFrame": "world rect for the pull-back"
+   },
+   "build": [
+    "Compute draw progress p(frame) per segment with LIB['inOut.cubic'].",
+    "Get the tip with getPointAtLength(path, p*len) from @remotion/paths.",
+    "Camera centre = drag(tip) (lag 2-4 frames) clamped inside world bounds; apply as a translate on the world group.",
+    "Reveal node labels when p passes their 'at' value.",
+    "Final beat: interpolate camera scale/translate to finalFrame with C.heavy while any closing stroke finishes."
+   ]
+  },
+  "variations": [
+   "Stroke closes into an infinity/loop symbol during the pull-back",
+   "Line forks into two outcomes at the end",
+   "Arrow tip pans from cause icon to effect icon, then recentres on both",
+   "Dashed path with decorative loops between two words"
+  ],
+  "combines_with": [
+   "U-DIA-CYCLE-CLOSES-ON-LAST-EDGE",
+   "U-DIA-ONE-NODE-TO-WHOLE-MAP",
+   "U-DIA-PATH-REVEALS-MILESTONES-ON-CONTACT"
+  ],
+  "aliases": [
+   "wd6g6ese#0",
+   "1og6y97p#0",
+   "oz0vu6bh#0",
+   "cskvgzqx#0",
+   "yyvxyi15#0"
+  ],
+  "basis": "estimated",
+  "notes": "Craft-3 sources share the same camera grammar; follow-cam lag is what separates good from mechanical.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-HUB-RADIAL-BRANCH-GROW",
+  "name": "Branches grow out of a hub, one by one, ending in labels or media",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "io92dxln",
+    "t": [
+     0.7,
+     2.9
+    ],
+    "craft": 2,
+    "note": "mind-map burst: hand-drawn arrows radiate to colour-coded corner labels"
+   },
+   {
+    "code": "ld9zl061",
+    "t": [
+     1.6,
+     4.3
+    ],
+    "craft": 2,
+    "note": "hub branches to media nodes via drawn dashed elbows"
+   },
+   {
+    "code": "d5z0ypri",
+    "t": [
+     0.7,
+     2.7
+    ],
+    "craft": 2,
+    "note": "dotted loop tethers pop-out cards to a hub"
+   },
+   {
+    "code": "57na5oc9",
+    "t": [
+     1.0,
+     2.4
+    ],
+    "craft": 2,
+    "note": "dashed branches grow from behind a person to icons around them"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics",
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "feature-showcase",
+   "process-steps",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "scale-burst",
+   "stagger-cascade",
+   "line-boil",
+   "ease-out-entrance"
+  ],
+  "communicates": "Everything here comes from (or feeds) this one centre.",
+  "why_it_works": "Sequential branches give each satellite its own moment, while the shared origin keeps the relationship obvious. Colour per branch makes categories legible.",
+  "visual_elements": "A central hub (phrase, character, headline, circle) and 3-6 branches (curved, dashed elbow, dotted loop, hand-drawn arrows) ending in labels, icons or circular media thumbnails.",
+  "layout": "Hub centred; branches spread to the corners or along one side. Landscape: radial or corner spread. Portrait: branches drop downward or fan above/below (one fan at a time).",
+  "sequence": [
+   "Hub lands",
+   "Branch 1 draws out (from the hub edge or from behind it)",
+   "Its end item pops or writes on",
+   "Next branches follow with overlap",
+   "Optional second fan on the other side after a camera swing",
+   "Optional pull-back to show the full map with the hub tethered to its sources"
+  ],
+  "timing": {
+   "duration_s": "0.4-0.8 per branch; 1.5-3 total",
+   "pacing": "Overlap branches by ~50% so the burst feels organic; end items pop with overshoot."
+  },
+  "easing": "Branch draw C.land; end-item pop spring({response:0.35, damping:0.6}); camera swing C.heavy.",
+  "motion_character": "Organic growth with overlapping timing; optional line-boil jitter (redraw the wobble every 2-3 frames) for a hand-drawn feel.",
+  "typography": "Labels at branch tips, each in its category colour; hub text is the largest.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): pen or pop sounds per branch, pitch rising slightly across the set.",
+  "suitable_for": "Mind maps, topic overviews, 'what we cover', one person/product and its outputs, a headline and its sources.",
+  "unsuitable_for": "Sequential processes (use a path), more than ~6 satellites at once.",
+  "complexity": 2,
+  "requirements": "Hub content plus 3-6 labelled satellites.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HubBranches",
+   "props": {
+    "hub": "ReactNode",
+    "items": "{angle or pos, label|media, color}[]",
+    "lineStyle": "'curve'|'elbow'|'dotted-loop'|'hand'",
+    "boil": "boolean"
+   },
+   "build": [
+    "Lay out satellites by angle (landscape) or by rows below the hub (portrait) from the theme's stage rect.",
+    "Branch i starts at start + i*0.6*branchDur + react(i). Draw strokes with @remotion/paths (evolvePath / getLength) so strokeDashoffset is a pure function of frame; for dashed lines animate a clip/mask along the path instead of the dash offset so dashes do not crawl.",
+    "If boil, pick one of 3 pre-jittered path variants by floor(frame/3)%3.",
+    "End item: springTo scale 0->1 at draw completion.",
+    "Branches that emerge from behind the hub sit below it in z-order."
+   ]
+  },
+  "variations": [
+   "Hand-drawn arrows to colour-coded corner labels",
+   "Dashed elbows dropping to circular thumbnails",
+   "Dotted loops ending in pop-out cards",
+   "Halo of glowing icons growing from behind a person",
+   "Sub-branches above a chain node, then a camera swing to a second fan below"
+  ],
+  "combines_with": [
+   "U-DIA-REBALANCING-FRAME",
+   "U-DIA-ONE-NODE-TO-WHOLE-MAP",
+   "U-DIA-SPRING-SATELLITE-BURST"
+  ],
+  "aliases": [
+   "io92dxln#0",
+   "ld9zl061#0",
+   "d5z0ypri#0",
+   "57na5oc9#0",
+   "5do135wa#0",
+   "e1hqngfc#0"
+  ],
+  "basis": "estimated",
+  "notes": "Branches that draw from the hub (this pattern) vs satellites that are thrown with a spring (U-DIA-SPRING-SATELLITE-BURST) are split by motion structure.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-REBALANCING-FRAME",
+  "name": "Frame recentres on the cluster each time a node is added",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "lqdoabju",
+    "t": [
+     2.3,
+     4.6
+    ],
+    "craft": 2,
+    "note": "rebalancing frame as branches are added"
+   },
+   {
+    "code": "by6pbp8b",
+    "t": [
+     0.9,
+     3.93
+    ],
+    "craft": 2,
+    "note": "ideas spawn from behind the core, frame rebalances each time"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "path-draw-stroke",
+   "ease-out-entrance"
+  ],
+  "communicates": "The idea is growing, and it stays whole and balanced as it grows.",
+  "why_it_works": "Recentring on the bounding box keeps composition balanced at every step, so the viewer never sees a lopsided half-diagram; the shift itself is a subtle 'something was added' cue.",
+  "visual_elements": "A root node and children that appear one at a time (cards, nodes, ideas), linked or not.",
+  "layout": "The group's bounding box stays centred in the safe area; scale also eases down if the cluster outgrows it. Works the same in both aspects.",
+  "sequence": [
+   "Root alone, centred",
+   "Child appears (draws a branch or slides from behind the root)",
+   "Whole group glides so its new bounding box is centred",
+   "Repeat per child"
+  ],
+  "timing": {
+   "duration_s": "0.7-0.9 per added node",
+   "pacing": "Start the rebalance as the child lands, not after; let both moves overlap."
+  },
+  "easing": "Group glide C.land or LIB['out.cubic']; children ease-out, slight spring on cards.",
+  "motion_character": "Calm and self-correcting; the group has gentle weight.",
+  "typography": null,
+  "camera_3d": "2D translate/scale of the whole group (or camera).",
+  "audio": "Recommendation only (clips were not listened to): soft pop per new node; no sound for the rebalance itself.",
+  "suitable_for": "Brainstorm builds, branching options, gradually assembled ecosystems, any diagram built step by step on a centred stage.",
+  "unsuitable_for": "Layouts where element positions carry meaning (maps, timelines with fixed positions).",
+  "complexity": 2,
+  "requirements": "Final positions of every node in group space.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "RebalancingGroup",
+   "props": {
+    "nodes": "{pos, appearAt}[]",
+    "safeRect": "stage rect from useStage",
+    "fitScale": "boolean"
+   },
+   "build": [
+    "For each frame, compute the bounding box of nodes whose appearAt <= frame (target box).",
+    "Tween the group offset from the previous box centre to the new one starting at each appearAt, with C.land over ~0.6 s (frame-pure: evaluate from the step list, not from state).",
+    "If fitScale, tween scale = min(1, safe/boxSize) the same way.",
+    "Children enter from behind the root (z below) with ease-out translate."
+   ]
+  },
+  "variations": [
+   "Children branch upward from a root label with drawn connectors",
+   "Ideas slide out from behind the core and drift to orbit-like positions",
+   "Scale-to-fit when the cluster outgrows the frame"
+  ],
+  "combines_with": [
+   "U-DIA-HUB-RADIAL-BRANCH-GROW",
+   "U-DIA-SUBJECT-CALLOUT-TETHERS"
+  ],
+  "aliases": [
+   "lqdoabju#0",
+   "by6pbp8b#0"
+  ],
+  "basis": "estimated",
+  "notes": "Small but strongly reusable layout behaviour; pair with almost any incremental build.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-ONE-NODE-TO-WHOLE-MAP",
+  "name": "Start close on one node, pull back to reveal the whole map",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "12bn4zp6",
+    "t": [
+     0.1,
+     4.2
+    ],
+    "craft": 3,
+    "note": "camera rides a UI card, then cuts wide to reveal its labelled callouts"
+   },
+   {
+    "code": "shhq67ri",
+    "t": [
+     0.0,
+     10.9
+    ],
+    "craft": 2,
+    "note": "mind-map out, then push back to the hub"
+   },
+   {
+    "code": "3scmaydt",
+    "t": [
+     0.0,
+     2.8
+    ],
+    "craft": 2,
+    "note": "hub sprouts squiggly radial branches during a pull-back"
+   },
+   {
+    "code": "xtx6r8yn",
+    "t": [
+     0.0,
+     1.8
+    ],
+    "craft": 2,
+    "note": "pull back from one node to a cluster, then wire the edges"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "kinetic-typography",
+   "data-viz-infographic",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "feature-showcase",
+   "process-steps",
+   "title-card"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "pull-out",
+   "push-in",
+   "scramble-decode"
+  ],
+  "communicates": "This one thing sits inside a bigger picture.",
+  "why_it_works": "Opening tight establishes the subject without competition; the pull-back is a scale reveal that answers 'what is this connected to?' in one move. Returning to the hub afterwards restates the main point.",
+  "visual_elements": "A central node or card that first fills the frame, satellites/edges that are revealed or drawn as the frame widens.",
+  "layout": "Map designed at full stage size; the opening frame is a 3-6x scaled crop of the hub. Portrait suits a tall cluster.",
+  "sequence": [
+   "Hub fills the frame (optionally with a decode/blur-in)",
+   "Camera pulls back (or hard-cuts wide) as satellites/branches appear",
+   "Edges draw between nodes one after another",
+   "Hold the whole map",
+   "Optional: push back into the hub so the main term ends the shot"
+  ],
+  "timing": {
+   "duration_s": "pull-out 0.8-2; full build 1.8-7; return 0.9",
+   "pacing": "Fast pull with a hard ease-out for energy, or slow 5-7 s build under narration; edges 0.15 s apart."
+  },
+  "easing": "Pull-out LIB['out.expo'] (fast start, long settle) or C.heavy for slow builds; return push LIB['in.cubic'] with motion blur.",
+  "motion_character": "Big scale change with a long settle; satellites ride the zoom rather than having their own entrances.",
+  "typography": "Hub term large and readable at both zoom levels; satellites small.",
+  "camera_3d": "2D scale/translate camera; optional rack-focus blur on the first frames.",
+  "audio": "Recommendation only (clips were not listened to): a whoosh on the pull-back and a soft low hit when the full map settles.",
+  "suitable_for": "Topic intros, ecosystem overviews, 'part of something bigger', mind maps under narration.",
+  "unsuitable_for": "Content where the satellites matter more than the hub.",
+  "complexity": 2,
+  "requirements": "A map designed at full size with a clear hub.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PullBackMap",
+   "props": {
+    "hub": "ReactNode",
+    "map": "ReactNode",
+    "startScale": "number (3-6)",
+    "edges": "{from,to}[]",
+    "returnToHub": "boolean"
+   },
+   "build": [
+    "Render the map in world space; wrap in a Camera with scale tween startScale -> 1 around the hub point.",
+    "Satellites fade/scale in during the first 60% of the pull.",
+    "Edges draw after the pull settles, each 0.15 s apart, with evolvePath.",
+    "If returnToHub, add a final camera keyframe back to hub scale with LIB['in.cubic'] and a 4-frame blur."
+   ]
+  },
+  "variations": [
+   "Hard cut from a close camera ride to the wide labelled diagram",
+   "Squiggly branches grow during the pull-back",
+   "Pull-out then push back so the hub ends the shot",
+   "Pull-out first, then wire edges between nodes"
+  ],
+  "combines_with": [
+   "U-DIA-HUB-RADIAL-BRANCH-GROW",
+   "U-DIA-OVERVIEW-THEN-FOCUS-STEP",
+   "U-DIA-CAMERA-CHASES-DRAWING-TIP"
+  ],
+  "aliases": [
+   "shhq67ri#0",
+   "3scmaydt#0",
+   "xtx6r8yn#0",
+   "12bn4zp6#0"
+  ],
+  "basis": "estimated",
+  "notes": "Camera grammar pattern; the inverse (overview then push to one step) is U-DIA-OVERVIEW-THEN-FOCUS-STEP.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-OVERVIEW-THEN-FOCUS-STEP",
+  "name": "Flash the whole map, then push in on one step while the rest blurs",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "mzfdpnuv",
+    "t": [
+     0.0,
+     0.8
+    ],
+    "craft": 3,
+    "note": "process hub overview then zoom-and-defocus to one step"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "push-in",
+   "rack-focus",
+   "path-draw-stroke"
+  ],
+  "communicates": "Here is the whole process; now we zoom into this part.",
+  "why_it_works": "A quick overview gives orientation; the push plus depth-of-field isolates one step without removing context.",
+  "visual_elements": "A hub-and-spoke or stepped process map; one step as the focus target.",
+  "layout": "Full map fits the safe area; target step anywhere. Portrait: keep the map compact so the overview frame is still legible.",
+  "sequence": [
+   "Whole map shown for a beat",
+   "Camera pushes toward one step",
+   "Other nodes defocus and dim",
+   "The focused step becomes the next scene"
+  ],
+  "timing": {
+   "duration_s": "overview 0.4-1; push 0.4-0.8",
+   "pacing": "Use as a chapter opener; repeat per step."
+  },
+  "easing": "Push C.heavy; blur ramps with the same progress.",
+  "motion_character": "Decisive push, soft falloff on the unfocused nodes.",
+  "typography": null,
+  "camera_3d": "Push-in plus simulated depth-of-field (CSS blur by distance from target).",
+  "audio": "Recommendation only (clips were not listened to): a short whoosh into the step.",
+  "suitable_for": "Chaptered explainers, multi-step product tours.",
+  "unsuitable_for": "Single-idea scenes.",
+  "complexity": 2,
+  "requirements": "A process map.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "FocusStep",
+   "props": {
+    "map": "ReactNode",
+    "target": "node id",
+    "holdOverview": "seconds"
+   },
+   "build": [
+    "Hold the map for holdOverview.",
+    "Camera keyframe to the target's rect with C.heavy.",
+    "Blur each non-target node by mix(0, 8px, p) scaled by distance; dim opacity to 0.4."
+   ]
+  },
+  "variations": [
+   "Return to overview between steps",
+   "Focus with a ring highlight instead of blur"
+  ],
+  "combines_with": [
+   "U-DIA-ONE-NODE-TO-WHOLE-MAP"
+  ],
+  "aliases": [
+   "mzfdpnuv#0"
+  ],
+  "basis": "estimated",
+  "notes": "Single source; kept because the overview-to-focus move is a reusable chaptering device.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-SPRING-SATELLITE-BURST",
+  "name": "Hub throws its members out on springs (and can reabsorb them)",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "qnaaca17",
+    "t": [
+     1.0,
+     3.2
+    ],
+    "craft": 3,
+    "note": "hub releases its members, then reabsorbs them (loopable ecosystem)"
+   },
+   {
+    "code": "q3j0aee7",
+    "t": [
+     0.7,
+     1.8
+    ],
+    "craft": 2,
+    "note": "hub bursts satellites past their orbit then recoils"
+   },
+   {
+    "code": "gh6cmkyh",
+    "t": [
+     1.8,
+     5.5
+    ],
+    "craft": 2,
+    "note": "tethered tiles launched from a hub"
+   },
+   {
+    "code": "2s2ihhq1",
+    "t": [
+     0.4,
+     4.4
+    ],
+    "craft": 2,
+    "note": "main card spawns linked examples, then reabsorbs them"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "social-creator",
+   "tech-ai-explainer",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "process-steps",
+   "list-reveal",
+   "logo-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "playful"
+  ],
+  "tags": [
+   "scale-burst",
+   "spring-overshoot",
+   "path-draw-stroke",
+   "continuous-loop",
+   "follow-through-overlap"
+  ],
+  "communicates": "One core contains or powers many parts.",
+  "why_it_works": "Satellites overshooting their orbit and recoiling feel physically ejected, which reads as energy and connection. Pulling them back in makes the loop seamless and says 'they all belong to the core'.",
+  "visual_elements": "A central hub (orb, card, logo) and 4-6 smaller satellites (icons, cards); optional orbit line or trailing curved cables.",
+  "layout": "Satellites evenly spaced on a circle around the hub (landscape: wider ellipse; portrait: circle sized to width). Cables keep attachment visible.",
+  "sequence": [
+   "Hub settles",
+   "Satellites burst out from behind the hub past their final radius",
+   "They recoil inward and settle evenly spaced (cables settle with follow-through)",
+   "Brief drift/hold",
+   "Optional: satellites are pulled back one by one, returning to the opening frame for a loop; or the hub regrows as they tuck behind it"
+  ],
+  "timing": {
+   "duration_s": "burst 0.3-0.5; recoil/settle 0.3-0.6; return 0.4-0.7 staggered",
+   "pacing": "Whole cycle 2-3.5 s; loopable."
+  },
+  "easing": "Out: spring({response:0.45, damping:0.55}) for visible overshoot; return LIB['in.cubic'] staggered with react(i).",
+  "motion_character": "Elastic, energetic; follow-through on cables (drag()) lagging the tiles by a few frames.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft burst on release, small ticks as satellites settle, a reverse suck on return.",
+  "suitable_for": "Ecosystems, integrations, 'one app, many features', loopable logo/brand stingers.",
+  "unsuitable_for": "Ordered steps; serious or sombre tones.",
+  "complexity": 2,
+  "requirements": "Hub plus 4-6 satellite assets.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SatelliteBurst",
+   "props": {
+    "hub": "ReactNode",
+    "items": "ReactNode[]",
+    "radius": "px",
+    "reabsorb": "boolean",
+    "cables": "boolean"
+   },
+   "build": [
+    "Angle_i = i * 2PI/n (+ offset); radius r_i(frame) = springTo(frame, start + i*1, 0, radius, {damping:0.55}).",
+    "Satellites render below the hub in z-order so they appear from behind it.",
+    "Cables: quadratic curve from hub to satellite with control point = drag(satellite position) for follow-through.",
+    "If reabsorb: second keyframe radius -> 0 with LIB['in.cubic'] starting at start+hold+react(i).",
+    "The hub can shrink to ~0.85 while satellites are out and return to 1 as they come back."
+   ]
+  },
+  "variations": [
+   "Tiles launched with trailing cables that stay attached",
+   "Hero card shrinks, three examples slide out above with dashed links, then snap back behind it",
+   "Settle onto a visible orbit line",
+   "Loop variant that ends on the opening frame"
+  ],
+  "combines_with": [
+   "U-DIA-ORBITING-FACTORS",
+   "U-DIA-HUB-RADIAL-BRANCH-GROW"
+  ],
+  "aliases": [
+   "qnaaca17#0",
+   "q3j0aee7#0",
+   "gh6cmkyh#0",
+   "2s2ihhq1#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-ORBITING-FACTORS",
+  "name": "Labels or tiles orbit a central subject",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "11p6feq3",
+    "t": [
+     2.6,
+     5.7
+    ],
+    "craft": 3,
+    "note": "factor labels orbit a central subject in 3D"
+   },
+   {
+    "code": "8hhpont9",
+    "t": [
+     1.4,
+     3.3
+    ],
+    "craft": 3,
+    "note": "feature tiles orbit a labelled core on concentric rings"
+   },
+   {
+    "code": "5kod09qp",
+    "t": [
+     0.0,
+     3.5
+    ],
+    "craft": 2,
+    "note": "rotating hub-and-spoke wheel revealed by a pull-back"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "3d-motion-product-viz",
+   "saas-software-demo",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "premium-luxury"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "stagger-cascade",
+   "rack-focus",
+   "carousel-wheel",
+   "pull-out"
+  ],
+  "communicates": "These factors all act on, or belong to, this core.",
+  "why_it_works": "Continuous orbit keeps a static concept alive; passing in front of and behind the subject adds depth, and different ring speeds suggest a system of parts.",
+  "visual_elements": "A central subject or label; label pills, icon tiles or media circles on tilted elliptical orbits or concentric rings; optional spokes.",
+  "layout": "Ellipse tilt gives depth in landscape; in portrait use a narrower, taller-tilted ring so labels stay inside the safe width.",
+  "sequence": [
+   "Subject in place (optionally after a pull-back from an overscaled start)",
+   "Orbiting items enter one at a time onto their path",
+   "Items circle at constant speed, swapping depth as they pass behind",
+   "Optional rack focus settles the scene"
+  ],
+  "timing": {
+   "duration_s": "one revolution 3-8 s; entries 0.3 s apart",
+   "pacing": "Constant angular speed; slower outer rings."
+  },
+  "easing": "Orbit linear (C.linear); entrances C.land; focus pull LIB['out.cubic'].",
+  "motion_character": "Steady, hypnotic; depth sorting and a slight scale/blur for far-side items sell 3D.",
+  "typography": "Short pill labels; keep text horizontal (counter-rotate) so it stays readable.",
+  "camera_3d": "Tilted orbit plane (fake 3D via ellipse + z-sort) or true 3D in R3F.",
+  "audio": "Recommendation only (clips were not listened to): a low ambient bed; no hits needed.",
+  "suitable_for": "Factors around a subject, feature sets, integration ecosystems, background loops.",
+  "unsuitable_for": "Ordered sequences, data that needs reading at a fixed position.",
+  "complexity": 2,
+  "requirements": "Subject plus 3-8 labels or tiles.",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "OrbitRing",
+   "props": {
+    "items": "ReactNode[]",
+    "rings": "{rx, ry, speedDegPerS}[]",
+    "tiltDeg": "number",
+    "spokes": "boolean"
+   },
+   "build": [
+    "theta_i(frame) = theta0_i + speed * frame/fps.",
+    "x = rx cos(theta), y = ry sin(theta); depth = sin(theta).",
+    "zIndex and scale (0.85-1) from depth; items with depth < 0 render behind the subject and get 1-2 px blur.",
+    "Counter-rotate labels so text stays upright.",
+    "Optional opener: Camera scale from 2.5 -> 1 with LIB['out.expo']."
+   ]
+  },
+  "variations": [
+   "Concentric rings with different speeds",
+   "Rotating hub-and-spoke wheel of media circles with glowing spokes",
+   "Labels on a tilted ellipse passing behind a 3D object"
+  ],
+  "combines_with": [
+   "U-DIA-SPRING-SATELLITE-BURST",
+   "U-DIA-ONE-NODE-TO-WHOLE-MAP"
+  ],
+  "aliases": [
+   "11p6feq3#0",
+   "8hhpont9#0",
+   "5kod09qp#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-CHAOS-SETTLES-INTO-STRUCTURE",
+  "name": "Loose nodes swirl, link up and lock into a shape",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "694ruhzf",
+    "t": [
+     0.1,
+     3.6
+    ],
+    "craft": 3,
+    "note": "loose nodes swirl into a linked triangle, then get labelled"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "path-draw-stroke",
+   "scale-burst"
+  ],
+  "communicates": "Scattered parts come together into one working system.",
+  "why_it_works": "A decaying spin turns randomness into order in front of the viewer; edges drawing during the swirl make the connection feel earned before the labels name it.",
+  "visual_elements": "3-5 loose dots/nodes, dashed edges, labels at the final corners; a colour change marking 'locked'.",
+  "layout": "Final shape centred (triangle, square, pentagon). Same in both aspects.",
+  "sequence": [
+   "Nodes drift on a shared orbit",
+   "Edges draw between them one by one while they spin",
+   "Spin decays until the shape locks",
+   "Nodes recolour and labels pop at each corner"
+  ],
+  "timing": {
+   "duration_s": "swirl 2-2.5 decaying; labels ~0.6",
+   "pacing": "Lock just before the narration names the system."
+  },
+  "easing": "Angular velocity decays exponentially (ramp with LIB['ramp.slowDown']); label pops spring with light overshoot.",
+  "motion_character": "Loose and floaty becoming crisp; the lock is the beat.",
+  "typography": "Corner labels pop after the lock.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a swirling whoosh that resolves into a click on lock.",
+  "suitable_for": "Teams, frameworks, triads (people/process/tools), integration stories.",
+  "unsuitable_for": "Large networks.",
+  "complexity": 2,
+  "requirements": "Final polygon positions and labels.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SwirlLock",
+   "props": {
+    "nodes": "final positions",
+    "spinDeg": "total extra rotation",
+    "edgesOrder": "pairs"
+   },
+   "build": [
+    "Rotation(frame) = spinDeg * (1 - ease(progress)) using LIB['ramp.slowDown'] or out.expo; radius also eases from scattered to final.",
+    "Edges are drawn between current node positions (path rebuilt per frame) with a dash-length progress.",
+    "At lock frame tween node fill colour and spring in labels."
+   ]
+  },
+  "variations": [
+   "Nodes fly in from off-frame instead of orbiting",
+   "Final shape is a pentagon with a centre mark"
+  ],
+  "combines_with": [
+   "U-DIA-CYCLE-CLOSES-ON-LAST-EDGE"
+  ],
+  "aliases": [
+   "694ruhzf#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-PACKETS-FLOW-ALONG-EDGES",
+  "name": "Dots stream along the connectors of a drawn network",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ecf7abl8",
+    "t": [
+     0.6,
+     3.6
+    ],
+    "craft": 3,
+    "note": "value dots flowing along spokes into a hub with live total"
+   },
+   {
+    "code": "x4lox86e",
+    "t": [
+     0.5,
+     8.5
+    ],
+    "craft": 2,
+    "note": "circuit-trace hub with two-way data dots"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "data-viz-infographic",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "stat-highlight",
+   "process-steps"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "continuous-loop",
+   "counter-roll"
+  ],
+  "communicates": "Value, data or money is moving through this system right now.",
+  "why_it_works": "Moving dots turn static lines into live pipes; direction of flow tells you who gives and who receives, and a live counter ties the motion to a concrete result.",
+  "visual_elements": "Hub and nodes joined by curved spokes or right-angle circuit traces; small dots travelling along them; optional counter under the hub.",
+  "layout": "Hub centre, nodes around or along the sides. Portrait: nodes above and below, traces vertical.",
+  "sequence": [
+   "Network draws itself (nodes stagger in, edges draw)",
+   "Dots begin travelling along each edge (toward the hub, or both ways)",
+   "Counter rolls up while dots arrive (optional)",
+   "Flow loops indefinitely under the rest of the scene"
+  ],
+  "timing": {
+   "duration_s": "build 0.6-1; flow continuous",
+   "pacing": "Node stagger ~0.25 s; dot speed constant, spacing even."
+  },
+  "easing": "Dots linear along the path (constant speed reads as flow); build C.land.",
+  "motion_character": "Steady, mechanical, alive. Two-way shuttling reads as communication, one-way as accumulation.",
+  "typography": "Counter uses tabular numerals and rolls (Counter).",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft continuous data/whirr bed; optional tick per arriving packet kept very low.",
+  "suitable_for": "Payments, data sync, integrations, aggregation into a total, network effects.",
+  "unsuitable_for": "One-off cause-effect beats.",
+  "complexity": 2,
+  "requirements": "Edge paths and a direction per edge.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PacketFlow",
+   "props": {
+    "edges": "{d, direction:'in'|'out'|'both'}[]",
+    "dotsPerEdge": "number",
+    "speedPxPerS": "number",
+    "counter": "{from,to} optional"
+   },
+   "build": [
+    "Draw the network with evolvePath first.",
+    "For each edge, dot k position = getPointAtLength(d, ((frame*speed/fps + k*len/n) % len)); reverse for 'out'.",
+    "'both' = two dot sets with opposite directions and a small lateral offset.",
+    "Fade dots in/out at path ends (opacity by distance to ends).",
+    "Counter: tween value with C.land over the flow window; render with tabular numerals."
+   ]
+  },
+  "variations": [
+   "Circuit-board right-angle traces with two-way dots",
+   "Curved spokes feeding a live total",
+   "Dots change colour when they pass a node"
+  ],
+  "combines_with": [
+   "U-DIA-HUB-RADIAL-BRANCH-GROW",
+   "U-DIA-CONVERGE-AND-IGNITE"
+  ],
+  "aliases": [
+   "ecf7abl8#0",
+   "x4lox86e#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-CONVERGE-AND-IGNITE",
+  "name": "Inputs converge on one point and the result ignites there",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "b8gmuv7v",
+    "t": [
+     2.0,
+     4.6
+    ],
+    "craft": 3,
+    "note": "converging curves ignite the result at the merge point"
+   },
+   {
+    "code": "qo467z6k",
+    "t": [
+     2.2,
+     5.5
+    ],
+    "craft": 3,
+    "note": "inputs wire into one action node, which blooms"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics",
+   "tech-ai-explainer",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "process-steps",
+   "comparison",
+   "feature-showcase",
+   "app-demo"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "premium-luxury",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "scale-burst",
+   "gradient-blob",
+   "pan"
+  ],
+  "communicates": "These inputs combine to create this result.",
+  "why_it_works": "Lines bending inward build anticipation; the glow burst at the merge point is the release, so the result feels produced by its inputs.",
+  "visual_elements": "Two or more source nodes/cards, curved connectors (bezier wires), a result node or action button; a white glow or soft colour bloom.",
+  "layout": "Sources across the top (or left), result below (or right) at the convergence point. Portrait: sources on top, result low-centre.",
+  "sequence": [
+   "Sources are on screen",
+   "Curved wires grow from each source and bend toward one point",
+   "Wires meet; result node bursts in with a glow",
+   "Glow fades; result settles and may grow slightly"
+  ],
+  "timing": {
+   "duration_s": "draw 0.8-1.8; burst 0.5-0.6",
+   "pacing": "Draw accelerates into the merge; burst is the fastest moment."
+  },
+  "easing": "Wire draw LIB['in.cubic'] (accelerate into impact); burst scale withBounce(C.land, 0.5); glow opacity out.expo decay.",
+  "motion_character": "Build-up then release; slight overshoot on the result.",
+  "typography": null,
+  "camera_3d": "Optional slow pan across many input cards before the wires draw.",
+  "audio": "Recommendation only (clips were not listened to): a rising tone under the draw and a bright hit/shimmer on ignition.",
+  "suitable_for": "A + B = C, many inputs one action, merging data, 'Run' or 'Generate' moments.",
+  "unsuitable_for": "Branching outcomes (use U-DIA-SIGNAL-FAN-OUT).",
+  "complexity": 2,
+  "requirements": "Source positions and a merge point.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ConvergeIgnite",
+   "props": {
+    "sources": "[x,y][]",
+    "merge": "[x,y]",
+    "result": "ReactNode",
+    "glowColor": "token"
+   },
+   "build": [
+    "Cubic paths from each source curving inward to merge; draw all together with LIB['in.cubic'].",
+    "At draw end: result scale 0 -> 1 with withBounce; a radial-gradient glow behind it scales 0.6 -> 1.6 while opacity falls 1 -> 0 (out.expo).",
+    "Bloom variant: blurred colour blob behind the result grows and drifts."
+   ]
+  },
+  "variations": [
+   "Many cards wire into a single pill button that blooms colour",
+   "Two curves meet and the result flashes white"
+  ],
+  "combines_with": [
+   "U-DIA-SIGNAL-FAN-OUT",
+   "U-DIA-PACKETS-FLOW-ALONG-EDGES"
+  ],
+  "aliases": [
+   "b8gmuv7v#0",
+   "qo467z6k#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-SIGNAL-FAN-OUT",
+  "name": "One signal travels, then fans into many labelled outputs",
+  "family": "DIA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "kdsdars9",
+    "t": [
+     2.5,
+     4.9
+    ],
+    "craft": 4,
+    "note": "one signal fans into many labelled outputs"
+   }
+  ],
+  "genres": [
+   "tech-ai-explainer",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "feature-showcase",
+   "app-demo",
+   "logo-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "premium-luxury"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "glow-pulse",
+   "scale-burst"
+  ],
+  "communicates": "One input becomes many results.",
+  "why_it_works": "Collapsing a word into a dot makes the input abstract and portable; the travelling pulse shows transmission, and the sudden fan of curves is a satisfying one-to-many release.",
+  "visual_elements": "A word that collapses into a glowing dot, a line carrying a small sine pulse, many curved lines bursting out, labels writing on at the line ends.",
+  "layout": "Origin reframed to the left edge (landscape) so the fan fills the frame; in portrait, origin at the top and the fan opens downward.",
+  "sequence": [
+   "Word smears horizontally into a dot",
+   "Dot travels along a line that carries a travelling wave",
+   "From the dot, many curved lines burst out and fan across the frame",
+   "Frame reframes so the origin sits at the edge",
+   "Labels type on at line ends"
+  ],
+  "timing": {
+   "duration_s": "smear 0.25; travel ~0.7; fan ~0.4; labels ~0.4",
+   "pacing": "Measured: the whole beat is about 2 s; the fan is the fastest part."
+  },
+  "easing": "Smear LIB['in.expo']; travel C.land; fan LIB['out.expo'] staggered by tiny react(i) offsets; labels TypeOn.",
+  "motion_character": "Compressed energy then explosive spread; lines vary slightly in length and timing so the fan feels organic.",
+  "typography": "Input word smears (horizontal scale + blur) into the dot; outputs type on small.",
+  "camera_3d": "2D reframe pushing the origin to the edge.",
+  "audio": "Recommendation only (clips were not listened to): a short zap on the smear, a travelling hum, a bright burst on the fan.",
+  "suitable_for": "One prompt to many outputs, a broadcast, one feature touching many use cases.",
+  "unsuitable_for": "Calm or serious tones; fewer than 4 outputs.",
+  "complexity": 3,
+  "requirements": "Input word and 5-12 output labels.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SignalFan",
+   "props": {
+    "word": "string",
+    "outputs": "string[]",
+    "origin": "[x,y]",
+    "spreadDeg": "number"
+   },
+   "build": [
+    "Smear: scaleX 1 -> 3, scaleY 1 -> 0.1, blur 0 -> 8 px over 0.25 s, then swap to a glowing dot.",
+    "Travel line: path drawn behind the dot; add a sine displacement y = A sin(k x - w t) windowed around the dot position.",
+    "Fan: n cubic paths from origin to label points spread over spreadDeg; draw with LIB['out.expo'] starting at react(i)*0.3.",
+    "Camera: tween translate so origin moves to the edge as the fan opens.",
+    "Labels: TypeOn at 90% of their line."
+   ]
+  },
+  "variations": [
+   "Lines converge instead (many to one)",
+   "Each line carries a pulse to its label",
+   "Colour-coded lines per category"
+  ],
+  "combines_with": [
+   "U-DIA-CONVERGE-AND-IGNITE",
+   "U-DIA-HUB-RADIAL-BRANCH-GROW"
+  ],
+  "aliases": [
+   "kdsdars9#0"
+  ],
+  "basis": "measured",
+  "notes": "Craft-4 single source with measured timing; the text-smear opener overlaps with type-effect patterns.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-DIA-DIRECT-VS-DETOUR-PATH",
+  "name": "Straight path races a scribbled detour between the same points",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "gr1e4jov",
+    "t": [
+     1.3,
+     10.0
+    ],
+    "craft": 3,
+    "note": "straight vs scribble race between shared milestones"
+   },
+   {
+    "code": "jj0oe72q",
+    "t": [
+     2.5,
+     7.5
+    ],
+    "craft": 2,
+    "note": "glow-led zigzag draw against a straight reference"
+   },
+   {
+    "code": "vq8cljvy",
+    "t": [
+     0.4,
+     7.0
+    ],
+    "craft": 2,
+    "note": "single path splits into a straight and a zigzag row"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "comparison",
+   "process-steps"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "calm"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "glow-pulse",
+   "element-carry-over"
+  ],
+  "communicates": "Our way is direct; the other way wanders and wastes time.",
+  "why_it_works": "Same endpoints, different routes: the viewer compares shape and duration directly. Drawing both at honest speeds lets the time gap itself make the argument.",
+  "visual_elements": "Shared endpoints/milestones; one clean straight line (often glowing, brand colour) and one loopy or zig-zag scribble (grey), optional glow riding the leading point, node pings on arrival.",
+  "layout": "Side-by-side columns in portrait, stacked rows in landscape. Keep endpoints aligned so the comparison is fair.",
+  "sequence": [
+   "Endpoints/milestones appear",
+   "Straight line draws (or is already drawn) quickly",
+   "Scribble/zig-zag draws between the same points, visibly slower",
+   "Each milestone pings when reached",
+   "Optional: the row duplicates downward first so both paths share endpoints exactly"
+  ],
+  "timing": {
+   "duration_s": "straight 1.2-1.8; detour 2.5-4",
+   "pacing": "Detour ~2-3x the straight time; run both together for a race or straight first as reference."
+  },
+  "easing": "Straight C.land; detour near-linear (LIB['inOut.sine']) so it feels laborious; ping out.expo.",
+  "motion_character": "Confident vs meandering; glow rides the detour's tip and fades on arrival.",
+  "typography": "Minimal; optional labels for each route.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a clean tone for the direct path, a scratchy pen loop for the detour, pings on milestones.",
+  "suitable_for": "Efficiency comparisons, old vs new workflow, product vs competitor, shortcut stories.",
+  "unsuitable_for": "Neutral comparisons where neither side should look bad.",
+  "complexity": 2,
+  "requirements": "Shared endpoints and a pre-baked scribble path.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PathRace",
+   "props": {
+    "points": "[x,y][] shared milestones",
+    "detour": "'scribble'|'zigzag'",
+    "directDur": "s",
+    "detourDur": "s",
+    "layout": "'columns'|'rows'"
+   },
+   "build": [
+    "Generate the scribble once from seeded noise1 loops between each pair of points (fixed shape).",
+    "Draw both paths with evolvePath; per-segment timing so each milestone gets its own ping.",
+    "Glow head: radial gradient at getPointAtLength(progress).",
+    "Ping: ring scale 1 -> 2, opacity 1 -> 0 when a path reaches a milestone."
+   ]
+  },
+  "variations": [
+   "Race with both drawing at once",
+   "Straight drawn first as reference, then detour under it",
+   "Single row duplicates downward before the detour draws"
+  ],
+  "combines_with": [
+   "U-DIA-PATH-REVEALS-MILESTONES-ON-CONTACT"
+  ],
+  "aliases": [
+   "gr1e4jov#0",
+   "jj0oe72q#0",
+   "vq8cljvy#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-SET-RELATION-RINGS",
+  "name": "Rings move and resize to show overlap or containment",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "f25azqoz",
+    "t": [
+     1.4,
+     2.4
+    ],
+    "craft": 2,
+    "note": "peer rings resolve into a container and a subset"
+   },
+   {
+    "code": "4qwifvv2",
+    "t": [
+     1.6,
+     2.4
+    ],
+    "craft": 2,
+    "note": "separate rings slide into a Venn overlap"
+   },
+   {
+    "code": "175nw848",
+    "t": [
+     0.4,
+     6.0
+    ],
+    "craft": 2,
+    "note": "mutual containment by alternating swell"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "data-viz-infographic",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "comparison",
+   "stat-highlight"
+  ],
+  "tones": [
+   "playful",
+   "minimal-editorial",
+   "warm-friendly"
+  ],
+  "tags": [
+   "scale-burst",
+   "shape-morph",
+   "path-draw-stroke"
+  ],
+  "communicates": "How two ideas relate: overlapping, one inside the other, or each containing the other.",
+  "why_it_works": "Set relations are spatial; animating from separate rings into the final arrangement shows the relation forming instead of asking the viewer to decode a static Venn diagram.",
+  "visual_elements": "Two outline or filled rings with labels; colour change marking the container or the overlap.",
+  "layout": "Centred pair; side by side in landscape, can stack in portrait before merging.",
+  "sequence": [
+   "Two equal rings draw on apart, each with its label",
+   "Rings grow and slide toward each other into overlap, or one grows over the other while the other shrinks inside it",
+   "Colour shifts to mark the container/overlap",
+   "Optional: alternate swells (each ring inflates to swallow the other, then returns)"
+  ],
+  "timing": {
+   "duration_s": "0.8-1 per move; hold ~1",
+   "pacing": "One relation per beat; hold long enough to read labels."
+  },
+  "easing": "LIB['inOut.cubic'] with a few frames of motion blur on the move; ring draw C.land.",
+  "motion_character": "Smooth geometric morphs; labels stay in their exclusive regions.",
+  "typography": "Labels stay upright and inside their own region; container label grows with its ring.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a soft swell on each move.",
+  "suitable_for": "Venn relations, subset/superset, 'X is part of Y', mutual dependence.",
+  "unsuitable_for": "More than three sets.",
+  "complexity": 1,
+  "requirements": "Two labels and the target relation.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SetRings",
+   "props": {
+    "relation": "'overlap'|'contain'|'mutual'",
+    "labels": "[string,string]",
+    "colors": "tokens"
+   },
+   "build": [
+    "Ring draw: circle path evolvePath.",
+    "Tween centres and radii to the relation's target geometry with LIB['inOut.cubic'].",
+    "Directional blur during the move (filter blur 0 -> 4 -> 0).",
+    "Colour: interpolate stroke/fill at the end of the move.",
+    "'mutual': sequence two swells, each ring scaling ~1.8x from its own centre and back."
+   ]
+  },
+  "variations": [
+   "Separate rings slide into a Venn overlap",
+   "Peer rings resolve into container and subset",
+   "Alternating swell for mutual containment"
+  ],
+  "combines_with": [
+   "U-DIA-SOURCE-TO-DESTINATION-LINK"
+  ],
+  "aliases": [
+   "f25azqoz#0",
+   "4qwifvv2#0",
+   "175nw848#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-PATH-REVEALS-MILESTONES-ON-CONTACT",
+  "name": "A path draws through nodes and each node wakes up as it is reached",
+  "family": "DIA",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "89ex5nkc",
+    "t": [
+     0.7,
+     2.4
+    ],
+    "craft": 3,
+    "note": "wave path with milestones on alternating crests and troughs"
+   },
+   {
+    "code": "7svc4ate",
+    "t": [
+     1.97,
+     14.2
+    ],
+    "craft": 2,
+    "note": "narration-paced dashed path that grows node by node"
+   },
+   {
+    "code": "pvzwqtge",
+    "t": [
+     0.5,
+     2.4
+    ],
+    "craft": 2,
+    "note": "dashed path draws through pre-placed nodes, labels triggered as it passes"
+   },
+   {
+    "code": "zbi8bp6u",
+    "t": [
+     3.2,
+     4.0
+    ],
+    "craft": 2,
+    "note": "numbered wavy connector between two states"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics",
+   "data-viz-infographic",
+   "business-finance"
+  ],
+  "use_cases": [
+   "process-steps",
+   "timeline",
+   "map-route",
+   "stat-highlight"
+  ],
+  "tones": [
+   "calm",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "text-on-path"
+  ],
+  "communicates": "A sequence of steps, revealed in order as we get to them.",
+  "why_it_works": "The draw head acts as a cursor: each label appears only on contact, so the viewer reads in the intended order and nothing is revealed early. Pausing between bursts gives narration room.",
+  "visual_elements": "A dashed, wavy, zig-zag or U-shaped path; bare dots or numbered nodes; labels placed outside the curve; optional completion colour flip.",
+  "layout": "Landscape: left-to-right with labels alternating above and below (crests/troughs). Portrait: top-to-bottom or a gentle S.",
+  "sequence": [
+   "Start label or bare nodes appear",
+   "Path draws to node 1; node pops and its label appears",
+   "Optional hold while the narration speaks",
+   "Draw to the next node; repeat",
+   "All nodes change colour together to mark completion"
+  ],
+  "timing": {
+   "duration_s": "segments 0.1-0.7 each; total 0.8-14",
+   "pacing": "Measured narration-paced version: short 0.1-0.7 s bursts separated by 2-3 s holds. Fast version: one continuous ~1-1.7 s draw with ~0.2 s label pops."
+  },
+  "easing": "Per-segment C.land (burst then settle); continuous version LIB['inOut.quad']; node pops spring with light overshoot.",
+  "motion_character": "Crisp bursts and still holds; or a single smooth sweep.",
+  "typography": "Labels outside the path, small; numbered dots when order matters.",
+  "camera_3d": "Optional pan to keep the tip centred on long paths.",
+  "audio": "Recommendation only (clips were not listened to): a short pop or tick per node, aligned to the narration word.",
+  "suitable_for": "Roadmaps, step lists, process explainers under voice-over, timelines, numbered sub-points.",
+  "unsuitable_for": "Non-linear relationships.",
+  "complexity": 2,
+  "requirements": "Path, node positions (as path lengths) and labels; voice-over timestamps for the narration-paced version.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "MilestonePath",
+   "props": {
+    "d": "path",
+    "nodes": "{at: px along path, label, side}[]",
+    "beats": "frames when each segment starts (from words.json via timeline.ts)",
+    "completeColor": "token"
+   },
+   "build": [
+    "Use t.at(word) from lib/timeline.ts to schedule each segment start.",
+    "Draw length L(frame) = segment start length + C.land(progress) * segment length. Draw strokes with @remotion/paths (evolvePath / getLength) so strokeDashoffset is a pure function of frame; for dashed lines animate a clip/mask along the path instead of the dash offset so dashes do not crawl.",
+    "Node i appears when L >= nodes[i].at: springTo scale, label MaskRise.",
+    "Completion: after the last node, interpolate all node fills to completeColor over 0.2 s."
+   ]
+  },
+  "variations": [
+   "Wave path with dots on alternating crests and troughs",
+   "Dot rides a U-shaped ramp, drawing an arc with sub-points set along it",
+   "Numbered dots pop along a wavy connector between two states",
+   "Pre-placed bare dots that get labels as the line passes"
+  ],
+  "combines_with": [
+   "U-DIA-CAMERA-CHASES-DRAWING-TIP",
+   "U-DIA-PROGRESS-FILL-UNLOCKS-NODES",
+   "U-DIA-DIRECT-VS-DETOUR-PATH"
+  ],
+  "aliases": [
+   "7svc4ate#0",
+   "pvzwqtge#0",
+   "89ex5nkc#1",
+   "zbi8bp6u#0",
+   "9hjqtlmo#0"
+  ],
+  "basis": "measured",
+  "notes": "Basis measured from the narration-paced source (bursts and holds).",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-PROGRESS-FILL-UNLOCKS-NODES",
+  "name": "A fill travels along a pre-drawn path and unlocks each node",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "z4veo3v8",
+    "t": [
+     1.17,
+     11.7
+    ],
+    "craft": 3,
+    "note": "progress crawl unlocks pixelated nodes"
+   },
+   {
+    "code": "abnu0ps5",
+    "t": [
+     0.1,
+     4.8
+    ],
+    "craft": 3,
+    "note": "receding road fills toward a goal flag"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "timeline",
+   "feature-showcase"
+  ],
+  "tones": [
+   "playful",
+   "techy-futuristic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "scramble-decode",
+   "forced-perspective-path"
+  ],
+  "communicates": "Progress toward a goal, step by step.",
+  "why_it_works": "Showing the whole route first sets expectations; a bright fill climbing it is a progress bar with a story, and each node changing state (blurred to sharp, dim to lit) rewards every step. A locked goal opening at the end gives closure.",
+  "visual_elements": "A winding dashed path (flat serpentine or forced-perspective road into the distance), milestone nodes (pixelated/blurred or dim), a goal (flag, lock).",
+  "layout": "Landscape: serpentine rows or a road receding to a horizon flag. Portrait: a vertical winding road suits well.",
+  "sequence": [
+   "Whole path and dimmed nodes visible",
+   "Fill starts from the viewer's side / start node",
+   "Each node resolves (sharpens, lights, labels) as the fill reaches it",
+   "Final goal unlocks or the flag lights"
+  ],
+  "timing": {
+   "duration_s": "~1-1.3 per node; resolve ~0.3",
+   "pacing": "Steady crawl, constant per node; total 5-12 s."
+  },
+  "easing": "Fill linear within each segment (LIB['inOut.sine'] per step for stepwise variants); node resolve LIB['out.cubic'].",
+  "motion_character": "Patient and steady; a soft glow leads the fill.",
+  "typography": "Step labels appear or sharpen at each node.",
+  "camera_3d": "Forced-perspective variant: path narrows toward a vanishing point; labels scale down with distance.",
+  "audio": "Recommendation only (clips were not listened to): a rising tone per step and a chime/unlock sound on the goal.",
+  "suitable_for": "Roadmaps, onboarding progress, course modules, journeys to a goal.",
+  "unsuitable_for": "Short beats under 3 s; non-linear processes.",
+  "complexity": 3,
+  "requirements": "Path, node positions, goal element; pixelate filter or blur for locked nodes.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "UnlockPath",
+   "props": {
+    "d": "path",
+    "nodes": "{at, icon, label}[]",
+    "goal": "ReactNode",
+    "perspective": "boolean"
+   },
+   "build": [
+    "Render the dashed base path at low contrast.",
+    "Overlay a solid bright copy masked by evolvePath progress.",
+    "Node state s_i = clamp01((L - at_i)/resolveLen); blur(8*(1-s)) or pixelate via an SVG feComponentTransfer/scale trick; opacity mix(0.4,1,s).",
+    "Glow head at getPointAtLength(L).",
+    "Goal: icon swap (lock -> open) with a small spring at the end.",
+    "Perspective: draw the path in a 3D-projected space or pre-distort points by 1/z."
+   ]
+  },
+  "variations": [
+   "Forced-perspective road climbing to a flag",
+   "Serpentine route with pixelated tool icons that sharpen"
+  ],
+  "combines_with": [
+   "U-DIA-PATH-REVEALS-MILESTONES-ON-CONTACT",
+   "U-DIA-SERPENTINE-STEP-LAYOUT"
+  ],
+  "aliases": [
+   "z4veo3v8#0",
+   "abnu0ps5#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-SPINE-WITH-SIDE-LABELS",
+  "name": "A spine grows and labels extend sideways from it, alternating",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "a57a787e",
+    "t": [
+     1.2,
+     4.2
+    ],
+    "craft": 2,
+    "note": "alternating branches stretch out of a growing trunk"
+   },
+   {
+    "code": "cfyc8bqy",
+    "t": [
+     0.3,
+     2.4
+    ],
+    "craft": 2,
+    "note": "zig-zag avatar staircase with labels growing out of each node"
+   },
+   {
+    "code": "lp2fx2or",
+    "t": [
+     3.3,
+     4.6
+    ],
+    "craft": 2,
+    "note": "rail markers that each extend a brush-stroke label"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "educational-explainer",
+   "social-creator"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "timeline",
+   "comparison"
+  ],
+  "tones": [
+   "corporate-clean",
+   "energetic",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "mask-reveal",
+   "reveal-by-shape-wipe"
+  ],
+  "communicates": "An ordered list or timeline, built one entry at a time.",
+  "why_it_works": "The spine is the single axis of order; labels stretching out of it read as entries belonging to that axis, and alternating sides keeps density even while doubling the space for text.",
+  "visual_elements": "A central vertical line or rail (or a zig-zag of avatars); markers on it; label containers or brush bars that stretch out of each marker; small relation icons between pairs.",
+  "layout": "Vertical spine centred, labels alternating left/right: ideal for portrait. Landscape: same structure, or put the rail at one side.",
+  "sequence": [
+   "Spine/rail begins to grow",
+   "At each step a marker appears",
+   "A label container stretches sideways out of the spine (mask reveal), the text resolves on it",
+   "Alternate sides; continue down the spine"
+  ],
+  "timing": {
+   "duration_s": "0.3-0.4 per stretch; 0.2-0.6 between entries",
+   "pacing": "Rhythmic, even spacing; 4-6 entries in about 2-4 s."
+  },
+  "easing": "Stretch LIB['out.quart'] (fast extension, soft stop); spine growth linear or C.land per segment.",
+  "motion_character": "Clean and rhythmic; containers feel like they slide out of the line.",
+  "typography": "Label text revealed after its container opens (MaskRise or Wipe).",
+  "camera_3d": "Optional slow upward drift to follow a long spine.",
+  "audio": "Recommendation only (clips were not listened to): a short swipe per label.",
+  "suitable_for": "Timelines, step lists, team lists, agenda, history.",
+  "unsuitable_for": "Non-ordered sets; long label text.",
+  "complexity": 1,
+  "requirements": "3-6 short entries.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SpineList",
+   "props": {
+    "entries": "{text, side?:'l'|'r', icon?}[]",
+    "orientation": "'vertical'|'horizontal'",
+    "barStyle": "'pill'|'brush'"
+   },
+   "build": [
+    "Spine length grows to the next marker's position per entry (C.land).",
+    "Container: clip-path inset from the spine side, width 0 -> full with LIB['out.quart'].",
+    "Text: Wipe or MaskRise from TextFx, starting 0.1 s after the container.",
+    "Brush style: use a rough-edged mask image for the bar reveal.",
+    "Stagger entries by react(i) on top of the base interval."
+   ]
+  },
+  "variations": [
+   "Zig-zag staircase of avatars with bands that extend into labels",
+   "Arrow-shaped markers on a rail with rough brush bars wiping outward",
+   "Alternating labels out of a growing trunk"
+  ],
+  "combines_with": [
+   "U-DIA-REBALANCING-FRAME",
+   "U-DIA-TREE-DROPS-FROM-PARENT"
+  ],
+  "aliases": [
+   "a57a787e#0",
+   "cfyc8bqy#0",
+   "lp2fx2or#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-SERPENTINE-STEP-LAYOUT",
+  "name": "Many steps snake in rows joined by one line with U-turns",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "4wuv3jes",
+    "t": [
+     12.6,
+     14.0
+    ],
+    "craft": 3,
+    "note": "serpentine two-column step layout"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "process-steps",
+   "timeline",
+   "list-reveal"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "path-draw-stroke"
+  ],
+  "communicates": "A long process with a single continuous thread.",
+  "why_it_works": "Reading left-right then right-left with rounded U-turns fits 8-12 steps on one screen without losing the sense of one continuous path.",
+  "visual_elements": "Numbered nodes in two or more rows, a single connector with rounded turns at row ends.",
+  "layout": "Landscape: 2 rows of 4-5. Portrait: 4-6 rows of 2.",
+  "sequence": [
+   "Layout is revealed whole by a camera pull-out",
+   "Optional: connector draws through rows in reading order"
+  ],
+  "timing": {
+   "duration_s": "static layout; reveal 1-1.5",
+   "pacing": "Use after the steps have been introduced individually."
+  },
+  "easing": "Pull-out C.heavy; optional draw LIB['inOut.quad'].",
+  "motion_character": "Calm; the layout does the work.",
+  "typography": "Numbers inside nodes, short labels beside them.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): none needed beyond the reveal whoosh.",
+  "suitable_for": "Recaps of many steps, 'the whole journey' summary.",
+  "unsuitable_for": "Introducing each step for the first time.",
+  "complexity": 1,
+  "requirements": "8-12 short step labels.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SerpentineSteps",
+   "props": {
+    "steps": "string[]",
+    "perRow": "number"
+   },
+   "build": [
+    "Lay out rows; reverse every other row's x order.",
+    "Build one path through all nodes with arc U-turns at row ends.",
+    "Reveal via Camera pull-out or draw the path with evolvePath."
+   ]
+  },
+  "variations": [
+   "Combine with a progress fill (U-DIA-PROGRESS-FILL-UNLOCKS-NODES)"
+  ],
+  "combines_with": [
+   "U-DIA-PROGRESS-FILL-UNLOCKS-NODES",
+   "U-DIA-ONE-NODE-TO-WHOLE-MAP"
+  ],
+  "aliases": [
+   "4wuv3jes#1"
+  ],
+  "basis": "estimated",
+  "notes": "Layout principle more than motion; kept because it solves the many-steps-on-one-screen problem.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-STEP-ROW-TILTS-TO-FLOOR",
+  "name": "A readable step row tilts back onto a floor plane",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "spw8uegb",
+    "t": [
+     0.4,
+     4.0
+    ],
+    "craft": 2,
+    "note": "flat step row tilts onto a floor plane"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "perspective-tilt"
+  ],
+  "communicates": "These steps form a path we are about to walk.",
+  "why_it_works": "Building flat keeps text legible; tilting afterwards turns the list into a physical road with depth, a scene change without a cut.",
+  "visual_elements": "Numbered step cards in a row; a perspective floor.",
+  "layout": "Landscape row receding to one side. Portrait: column receding upward.",
+  "sequence": [
+   "Steps build flat one by one",
+   "The whole row rotates back into perspective as if laid on a floor",
+   "Optional: camera travels along it"
+  ],
+  "timing": {
+   "duration_s": "0.5 per step; tilt ~0.8",
+   "pacing": "Tilt after the last step has been read."
+  },
+  "easing": "Tilt LIB['inOut.cubic']; steps C.land.",
+  "motion_character": "Weighty single rotation of a rigid plane.",
+  "typography": "Text stays on the plane and foreshortens.",
+  "camera_3d": "CSS 3D rotateX/rotateY of the row container with perspective, or R3F plane.",
+  "audio": "Recommendation only (clips were not listened to): a low whoosh on the tilt.",
+  "suitable_for": "Roadmaps, transitions from list to journey.",
+  "unsuitable_for": "Text-heavy steps (unreadable after tilt).",
+  "complexity": 2,
+  "requirements": "Step cards.",
+  "tools": [
+   "remotion",
+   "css-3d"
+  ],
+  "recipe": {
+   "component": "TiltRow",
+   "props": {
+    "steps": "string[]",
+    "tiltDeg": "number",
+    "axis": "'x'|'y'"
+   },
+   "build": [
+    "Build cards with stagger.",
+    "Wrap in a container with perspective 1200px; tween rotateX (and slight rotateZ) to tiltDeg with LIB['inOut.cubic'].",
+    "Optionally travel a Camera along the floor afterwards."
+   ]
+  },
+  "variations": [
+   "Tilt onto a wall instead of a floor"
+  ],
+  "combines_with": [
+   "U-DIA-PROGRESS-FILL-UNLOCKS-NODES"
+  ],
+  "aliases": [
+   "spw8uegb#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-TREE-DROPS-FROM-PARENT",
+  "name": "A tree drops from its parent: stem, crossbar, threads, children",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "3u94fjs2",
+    "t": [
+     0.0,
+     2.3
+    ],
+    "craft": 2,
+    "note": "top-down tree draw: stem, bar, drops, then node outlines"
+   },
+   {
+    "code": "1cw9dzrp",
+    "t": [
+     2.6,
+     4.4
+    ],
+    "craft": 2,
+    "note": "logo tree hangs from a parent mark like a mobile"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "logo-reveal",
+   "feature-showcase"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "premium-luxury"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade"
+  ],
+  "communicates": "This parent contains or leads to these children.",
+  "why_it_works": "Drawing in the order stem -> crossbar -> drops mirrors how we read hierarchies top-down; children arriving at staggered heights or swaying like a mobile adds life to a rigid org chart.",
+  "visual_elements": "Parent title/logo, stem, horizontal crossbar, vertical drops, child nodes (labels, logos) with outlines.",
+  "layout": "Top-down; landscape fits 4-6 children across. Portrait: 3 across or a two-level tree.",
+  "sequence": [
+   "Parent appears",
+   "Stem draws down, splits along a crossbar",
+   "Threads drop to each child; children lower in (staggered heights)",
+   "Labels appear, then outlines draw around each child",
+   "Optional gentle sway on the hanging children"
+  ],
+  "timing": {
+   "duration_s": "1.8-2.3 total; outlines ~0.2 s stagger",
+   "pacing": "Single continuous build, no holds until the end."
+  },
+  "easing": "Lines C.land; children lowering LIB['out.cubic']; sway wiggle() with small amplitude.",
+  "motion_character": "Orderly and connected; the mobile variant adds a pendulum sway.",
+  "typography": "Parent large; child labels small, appear before their outlines.",
+  "camera_3d": null,
+  "audio": "Recommendation only (clips were not listened to): a short line-draw sound and small ticks per child.",
+  "suitable_for": "Org charts, product families, brand architecture, categories and subcategories.",
+  "unsuitable_for": "Deep trees (>2 levels) in one shot.",
+  "complexity": 2,
+  "requirements": "Parent and 3-6 children.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "DropTree",
+   "props": {
+    "parent": "ReactNode",
+    "children": "ReactNode[]",
+    "sway": "boolean"
+   },
+   "build": [
+    "Stem, crossbar and drops as one path set; draw stem, then crossbar from centre outward, then drops with react(i) stagger.",
+    "Children translate down from the crossbar to their (optionally staggered) y with LIB['out.cubic'].",
+    "Outlines: rect paths drawn with evolvePath 0.2 s apart.",
+    "Sway: rotate each child around its thread top by wiggle({rot: 2})."
+   ]
+  },
+  "variations": [
+   "Mobile: children hang at different heights and sway",
+   "Outlines draw around children after labels"
+  ],
+  "combines_with": [
+   "U-DIA-SPINE-WITH-SIDE-LABELS",
+   "U-DIA-GRAVITY-STACKED-HIERARCHY"
+  ],
+  "aliases": [
+   "3u94fjs2#0",
+   "1cw9dzrp#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-CAMERA-TOURS-CHAIN-THEN-WIDE",
+  "name": "Camera steps along a chain beat by beat, then widens to the whole",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "gvpzz68b",
+    "t": [
+     0.3,
+     8.6
+    ],
+    "craft": 2,
+    "note": "pan-reveal a pipeline, then draw the feedback loop"
+   },
+   {
+    "code": "6f80323d",
+    "t": [
+     1.9,
+     6.5
+    ],
+    "craft": 2,
+    "note": "narrated chain with a tracking camera"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics",
+   "business-finance",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "process-steps",
+   "feature-showcase",
+   "stat-highlight"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "camera-pan-reveal",
+   "stagger-cascade",
+   "physics-drop"
+  ],
+  "communicates": "Step by step, this is how it flows, and here is the whole system.",
+  "why_it_works": "Showing one link per narrated clause keeps attention local; the final wide shot (often with a feedback loop drawing back to the start) gives the big picture and the cycle at once.",
+  "visual_elements": "A horizontal chain of objects/nodes joined by arrows; optional dashed return line; optional payoff (items stacking at the end).",
+  "layout": "Chain wider than the frame in landscape; in portrait the camera slides horizontally across a row or vertically down a column.",
+  "sequence": [
+   "First node centred",
+   "With each clause, an arrow draws and the camera slides to centre the next node",
+   "At the end, camera pulls back to the whole chain",
+   "A dashed line draws from the end back to the start (feedback loop) or a payoff happens at the last node"
+  ],
+  "timing": {
+   "duration_s": "0.6 per move; loop draw ~1.6; total 4-9",
+   "pacing": "Move on each narration clause; holds fill the gaps."
+  },
+  "easing": "Camera C.heavy per move; arrows C.land; loop draw LIB['inOut.cubic'].",
+  "motion_character": "Deliberate, stepwise; one move per idea.",
+  "typography": "Captions or narration-synced labels per node.",
+  "camera_3d": "2D pan per step then scale-out.",
+  "audio": "Recommendation only (clips were not listened to): a soft whoosh per camera move; a resolving tone when the loop closes.",
+  "suitable_for": "Pipelines, supply chains, funding stories, 'how money/data moves'.",
+  "unsuitable_for": "Short 2-node relations (use U-DIA-SOURCE-TO-DESTINATION-LINK).",
+  "complexity": 2,
+  "requirements": "Chain nodes and narration timestamps.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ChainTour",
+   "props": {
+    "nodes": "ReactNode[]",
+    "beats": "frames per step from words.json",
+    "feedbackLoop": "boolean",
+    "payoff": "ReactNode optional"
+   },
+   "build": [
+    "Place nodes on a world row.",
+    "Camera keyframes: centre node i at beats[i] with C.heavy.",
+    "Arrow i draws over the same window.",
+    "Final keyframe: fit all nodes; draw the return path (arc below the row) with a dashed mask reveal.",
+    "Payoff: stacked items drop in at the last node with a light bounce."
+   ]
+  },
+  "variations": [
+   "Feedback loop drawn back from end to start",
+   "Final node triggers a pile of items dropping in"
+  ],
+  "combines_with": [
+   "U-DIA-SOURCE-TO-DESTINATION-LINK",
+   "U-DIA-CAMERA-CHASES-DRAWING-TIP"
+  ],
+  "aliases": [
+   "gvpzz68b#0",
+   "6f80323d#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-OBJECT-ASSEMBLES-PER-STEP",
+  "name": "A central object gains one fragment per step until complete",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "x7o07za4",
+    "t": [
+     0.5,
+     8.4
+    ],
+    "craft": 2,
+    "note": "object assembles one fragment per step as the camera visits each step"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "follow-through-overlap",
+   "ease-out-entrance"
+  ],
+  "communicates": "Each step contributes one part of the whole.",
+  "why_it_works": "Tying every step to a visible fragment makes progress cumulative; the final pull-out shows the complete object surrounded by the steps that built it.",
+  "visual_elements": "An incomplete central object, quadrants/positions for each step's label, fragments that snap into place.",
+  "layout": "Object centre, steps in quadrants around it. Portrait: steps above/below.",
+  "sequence": [
+   "Incomplete object shown",
+   "Camera pans to step 1's quadrant; label appears; a fragment snaps into the object",
+   "Repeat per step",
+   "Pull-out reveals the whole object and every step"
+  ],
+  "timing": {
+   "duration_s": "~1.5 per step; pull-out ~1.4",
+   "pacing": "One step per narrated point."
+  },
+  "easing": "Camera LIB['inOut.cubic']; fragment snap spring({damping:0.7}) with drag() follow-through.",
+  "motion_character": "Building, satisfying clicks.",
+  "typography": "Step labels in each quadrant.",
+  "camera_3d": "2D pans; object can be 2.5D layered.",
+  "audio": "Recommendation only (clips were not listened to): a click per fragment.",
+  "suitable_for": "Frameworks with 3-5 pillars, 'what makes X', product anatomy builds.",
+  "unsuitable_for": "Unrelated lists.",
+  "complexity": 3,
+  "requirements": "An object split into fragments.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "AssembleObject",
+   "props": {
+    "fragments": "{shape, from:[x,y]}[]",
+    "steps": "string[]"
+   },
+   "build": [
+    "Each fragment travels from its step's quadrant to its slot with springTo.",
+    "Camera keyframes per step quadrant, then fit-all."
+   ]
+  },
+  "variations": [
+   "Fragments fly from the step label into the object"
+  ],
+  "combines_with": [
+   "U-DIA-CAMERA-TOURS-CHAIN-THEN-WIDE"
+  ],
+  "aliases": [
+   "x7o07za4#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-CYCLE-STEP-TRAVELLER",
+  "name": "A single traveller steps around a closed loop, stage by stage",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "nqqyas9n",
+    "t": [
+     0.1,
+     7.5
+    ],
+    "craft": 3,
+    "note": "node traces a dashed polygon with a following camera, then pull-back"
+   },
+   {
+    "code": "85zgcrfo",
+    "t": [
+     0.1,
+     10.6
+    ],
+    "craft": 2,
+    "note": "cycle shown by one dot stepping around a ring"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "calm",
+   "corporate-clean"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "trail-motion-blur",
+   "path-draw-stroke",
+   "follow",
+   "pull-out"
+  ],
+  "communicates": "This is a repeating cycle; here is each stage in order.",
+  "why_it_works": "One moving token gives the eye a single focus; each stop reveals one stage label, so the cycle is read in order and its closure is felt when the traveller returns home.",
+  "visual_elements": "A ring or dashed polygon around a core idea; one glowing dot/node travelling it; stage labels or badges at each stop; trailing arc that lights the travelled segment.",
+  "layout": "Centred ring; in portrait keep the ring at ~70% width with labels inside the safe area.",
+  "sequence": [
+   "Ring/polygon outline and core label visible",
+   "Traveller sits at stage 1 with its label",
+   "Glides a quarter (or one edge) with a bright trailing arc; the travelled edge turns solid",
+   "Previous label fades, next label blurs in; badge stamps at the corner",
+   "Repeat; final pull-back shows the closed shape and the centre mark"
+  ],
+  "timing": {
+   "duration_s": "glide ~1.2-1.5; rest ~1.5 per stage",
+   "pacing": "Measured: ~1.2 s glide, ~1.5 s rest. Rests carry narration."
+  },
+  "easing": "Glide LIB['inOut.cubic'] (measured ease-in-out peaks); camera follow drag() with lag; pull-back C.heavy.",
+  "motion_character": "Calm, rhythmic, inevitable; trail fades behind the traveller.",
+  "typography": "One stage label visible at a time (or badges accumulate around the polygon).",
+  "camera_3d": "Optional close follow-cam on the traveller, then pull-back.",
+  "audio": "Recommendation only (clips were not listened to): a soft whoosh per glide and a gentle tick at each stop.",
+  "suitable_for": "Lifecycles, feedback loops, habit loops, iterative processes.",
+  "unsuitable_for": "Linear processes with a definite end.",
+  "complexity": 2,
+  "requirements": "Stage labels (3-6) and a closed path.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CycleTraveller",
+   "props": {
+    "stages": "string[]",
+    "shape": "'circle'|'polygon'",
+    "glide": "s",
+    "rest": "s",
+    "followCam": "boolean"
+   },
+   "build": [
+    "Stage i occupies [i*(glide+rest), ...]; traveller arc-length = (i + LIB['inOut.cubic'](glideProgress)) * L/n.",
+    "Position via getPointAtLength on the closed path.",
+    "Trail: draw a solid copy of the path from (pos - trailLen) to pos with an opacity gradient; polygon variant leaves travelled edges solid.",
+    "Labels: outgoing fades, incoming blur-in at arrival.",
+    "followCam: Camera centred on drag(traveller) then final fit."
+   ]
+  },
+  "variations": [
+   "Ring segment lights up behind the dot",
+   "Dashed polygon turns solid edge by edge with badges stamped at corners",
+   "Stage cards expand at each stop"
+  ],
+  "combines_with": [
+   "U-DIA-CYCLE-CLOSES-ON-LAST-EDGE",
+   "U-DIA-CAMERA-CHASES-DRAWING-TIP"
+  ],
+  "aliases": [
+   "85zgcrfo#0",
+   "nqqyas9n#0"
+  ],
+  "basis": "measured",
+  "notes": "Basis measured (glide/rest peaks measured on the ring source).",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-CYCLE-CLOSES-ON-LAST-EDGE",
+  "name": "A ring is built node by node and the last edge closes it",
+  "family": "DIA",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "fcl9ce6u",
+    "t": [
+     0.8,
+     4.7
+    ],
+    "craft": 3,
+    "note": "click-built node ring around a central object"
+   },
+   {
+    "code": "rq5gpfec",
+    "t": [
+     0.0,
+     4.9
+    ],
+    "craft": 2,
+    "note": "arc-delivered cycle nodes"
+   },
+   {
+    "code": "vwbvbsbg",
+    "t": [
+     4.9,
+     7.1
+    ],
+    "craft": 2,
+    "note": "closing the shape during the pull-back"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "data-viz-infographic",
+   "2d-motion-graphics",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "hook-opener",
+   "comparison"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "techy-futuristic",
+   "calm"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "stagger-cascade",
+   "cursor-click-sim",
+   "pull-out"
+  ],
+  "communicates": "These steps form a loop: the end feeds the beginning.",
+  "why_it_works": "Each node arriving with its own arc builds sequence; holding back the final edge makes the closure a payoff. Drawing it while the camera pulls back lets the viewer see the shape complete as it comes into full view.",
+  "visual_elements": "3-6 nodes around a centre (optionally a central object), arcs or straight edges between them, optional cursor that clicks nodes on.",
+  "layout": "Ring centred; portrait sized to width. Node labels outside the ring.",
+  "sequence": [
+   "First node appears",
+   "An arc draws from it; the next node appears only as the arc reaches it",
+   "Repeat around the ring (or a cursor clicks each empty outline node to fill it)",
+   "The last arc closes back to node 1, ideally during a camera pull-back",
+   "Centre mark/object appears once the loop is closed"
+  ],
+  "timing": {
+   "duration_s": "~0.7-1.2 per node; arcs ~0.5",
+   "pacing": "Even step rhythm; closing edge slightly longer and overlapped with the pull-back (~1.1 s)."
+  },
+  "easing": "Arcs linear or C.land; node pops spring with light overshoot; pull-back LIB['inOut.cubic'].",
+  "motion_character": "Steady build, satisfying click of closure.",
+  "typography": "Node labels inside nodes or beside them.",
+  "camera_3d": "Pull-back overlapped with the final edge.",
+  "audio": "Recommendation only (clips were not listened to): a pop per node and a fuller chord when the ring closes.",
+  "suitable_for": "Cycles, flywheels, closed-loop processes, team rituals.",
+  "unsuitable_for": "Open-ended processes.",
+  "complexity": 2,
+  "requirements": "Node labels and ring geometry.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ClosingRing",
+   "props": {
+    "nodes": "string[]",
+    "cursor": "boolean",
+    "pullBack": "boolean",
+    "centre": "ReactNode optional"
+   },
+   "build": [
+    "Arc i from node i to i+1 drawn with evolvePath; node i+1 springs in at arc completion.",
+    "Cursor variant: cursor arc()-moves to the next node, clicks (scale 0.9 dip), fills icon + label, then the edge draws back to the previous node.",
+    "Final arc draws while the Camera scale tweens out.",
+    "Centre element fades/scales in after closure."
+   ]
+  },
+  "variations": [
+   "Arc-delivered nodes",
+   "Cursor clicks build a node ring around a central object",
+   "Last edge draws during the pull-back"
+  ],
+  "combines_with": [
+   "U-DIA-CYCLE-STEP-TRAVELLER",
+   "U-DIA-CHAOS-SETTLES-INTO-STRUCTURE"
+  ],
+  "aliases": [
+   "rq5gpfec#0",
+   "fcl9ce6u#1",
+   "vwbvbsbg#0"
+  ],
+  "basis": "estimated",
+  "notes": "Cursor-click variant overlaps with UI-family click simulations.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-ARC-GAUGE-COLLECTOR",
+  "name": "A semicircular gauge collects list items around a flipping centre coin",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "7dc04jos",
+    "t": [
+     4.5,
+     7.6
+    ],
+    "craft": 3,
+    "note": "arc gauge that collects list items around a flipping centre coin"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "business-finance",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "intro",
+   "list-reveal",
+   "stat-highlight"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "corporate-clean"
+  ],
+  "tags": [
+   "card-flip",
+   "stagger-cascade"
+  ],
+  "communicates": "A set of items, each named in turn, all belonging to one centre.",
+  "why_it_works": "Positions around the arc give order and a sense of filling up; the centre coin flipping edge-on to swap its icon makes each new item a small event without moving the layout.",
+  "visual_elements": "A semicircular arc, a centre coin/disc, labels placed clockwise on the rim, an icon per item on the coin face.",
+  "layout": "Portrait-first: arc above the centre coin across the width. Landscape: arc with labels at wider spacing.",
+  "sequence": [
+   "Arc draws, first label at the left base",
+   "Next label fades in at the next angle",
+   "Coin squashes to edge-on in X, swaps icon, expands",
+   "Repeat to the right base"
+  ],
+  "timing": {
+   "duration_s": "~0.8-1.0 per item; flip ~0.17",
+   "pacing": "Measured: about one item per second; flip is very short."
+  },
+  "easing": "Flip LIB['inOut.quad'] on scaleX 1 -> 0 -> 1; labels C.reveal.",
+  "motion_character": "Neat and mechanical; the flip is a quick wink.",
+  "typography": "Labels follow the rim, upright.",
+  "camera_3d": "Fake flip via scaleX; true rotateY optional.",
+  "audio": "Recommendation only (clips were not listened to): a coin flip tick per item.",
+  "suitable_for": "Lists of 4-7 features or benefits, 'everything included'.",
+  "unsuitable_for": "Long labels.",
+  "complexity": 2,
+  "requirements": "Item labels and icons.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "ArcGauge",
+   "props": {
+    "items": "{label, icon}[]",
+    "arcDeg": "180|360"
+   },
+   "build": [
+    "Label i at angle = -180 + i*arcDeg/(n-1).",
+    "Coin: scaleX keyframes per item (0.085 s down, 0.085 s up) swapping icon at scaleX=0.",
+    "Optional arc fill: stroke progress = i/(n-1)."
+   ]
+  },
+  "variations": [
+   "Full circle for a cycle",
+   "Arc fills with colour as items add",
+   "Numbers instead of icons"
+  ],
+  "combines_with": [
+   "U-DIA-CYCLE-STEP-TRAVELLER"
+  ],
+  "aliases": [
+   "7dc04jos#0"
+  ],
+  "basis": "measured",
+  "notes": "Basis measured.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-FLOW-THROUGH-STAGES",
+  "name": "Objects fall through staged containers that react as they pass",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ds0hxgap",
+    "t": [
+     0.3,
+     10.6
+    ],
+    "craft": 2,
+    "note": "objects pour through staged containers as a flow metaphor"
+   },
+   {
+    "code": "yqadhrt8",
+    "t": [
+     0.1,
+     3.3
+    ],
+    "craft": 2,
+    "note": "funnel tiers light up as items fall through"
+   }
+  ],
+  "genres": [
+   "business-finance",
+   "2d-motion-graphics",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "process-steps",
+   "chart-story",
+   "list-reveal"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "physics-drop",
+   "continuous-loop",
+   "glow-pulse"
+  ],
+  "communicates": "How things move through a process (a funnel, a pipeline of accounts or stages).",
+  "why_it_works": "Gravity is an intuitive flow model: items visibly passing each stage, and stages flashing as they pass, make throughput and order obvious without any arrows.",
+  "visual_elements": "Labelled containers or funnel tiers stacked downward; tokens (coins, dots, items) falling through openings; tier flashes.",
+  "layout": "Vertical flow suits portrait; in landscape stagger containers diagonally and let the camera follow downstream.",
+  "sequence": [
+   "Containers/tiers build (dropped in one by one)",
+   "Items start falling from the top",
+   "Each item drops through openings from stage to stage",
+   "Stages flash or glow as items pass",
+   "Camera follows the stream downstream (optional)"
+  ],
+  "timing": {
+   "duration_s": "build ~1; stream continuous at ~3-4 items/s; tier flash ~0.3",
+   "pacing": "Continuous, loopable stream under narration."
+  },
+  "easing": "Fall LIB['in.quad'] (gravity), small bounce on landing via withBounce; tier flash out.expo decay.",
+  "motion_character": "Physical, playful, steady.",
+  "typography": "Container labels on each stage.",
+  "camera_3d": "2D follow downstream; 2.5D layered funnel rings.",
+  "audio": "Recommendation only (clips were not listened to): coin/drop ticks with randomised pitch, soft and continuous.",
+  "suitable_for": "Funnels, money flow between accounts, conversion stages, filtering.",
+  "unsuitable_for": "Abstract relations without direction.",
+  "complexity": 3,
+  "requirements": "Stage geometry and an item sprite.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "GravityStages",
+   "props": {
+    "stages": "{label, rect, opening}[]",
+    "rate": "items per second",
+    "item": "ReactNode"
+   },
+   "build": [
+    "Pre-compute each item's path as keyframes (spawn time = i/rate): fall to stage k opening, slide along floor, fall to next.",
+    "Evaluate position per frame from those keyframes (frame-pure; no simulation state).",
+    "Each stage flash intensity = sum of exp decays from item pass times.",
+    "Randomise x offsets with rand(i)."
+   ]
+  },
+  "variations": [
+   "Funnel built from dropped rings, tiers flash as items pass",
+   "Coins pouring through a chain of labelled containers"
+  ],
+  "combines_with": [
+   "U-DIA-BINARY-VERDICT-BY-PHYSICS",
+   "U-DIA-GRAVITY-STACKED-HIERARCHY"
+  ],
+  "aliases": [
+   "ds0hxgap#0",
+   "yqadhrt8#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-BINARY-VERDICT-BY-PHYSICS",
+  "name": "Items are judged physically: attracted, absorbed or bounced off",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "s3h9g21u",
+    "t": [
+     2.0,
+     4.0
+    ],
+    "craft": 3,
+    "note": "magnet poles pull labelled tokens into two piles"
+   },
+   {
+    "code": "61oxwws0",
+    "t": [
+     0.9,
+     4.3
+    ],
+    "craft": 2,
+    "note": "same input, opposite reaction (bounce-off vs absorb)"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "history-documentary",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "comparison",
+   "list-reveal"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "playful",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "physics-drop",
+   "stagger-cascade",
+   "glow-pulse"
+  ],
+  "communicates": "One side accepts or attracts this; the other rejects or repels it.",
+  "why_it_works": "Physical reactions (snap, absorb, ricochet) carry an instant emotional verdict; using the same input for both sides makes the comparison fair and the difference undeniable.",
+  "visual_elements": "Two receivers (magnet poles, two options/platforms), labelled tokens or one identical object, pulse ring on absorption.",
+  "layout": "Two receivers side by side (landscape) or close together centred (portrait).",
+  "sequence": [
+   "Two receivers in place",
+   "Token falls toward one side",
+   "It snaps on and stacks / is absorbed with a pulse, or ricochets off",
+   "Repeat for the other side or for more tokens, building two piles"
+  ],
+  "timing": {
+   "duration_s": "falls 0.3-0.4; ricochet ~0.5; pulse ~0.4; drop series ~2",
+   "pacing": "Alternate sides so the contrast is clear; repeat the same input."
+  },
+  "easing": "Fall LIB['in.cubic']; snap with a hard stop (no overshoot) for attraction; ricochet arc() with gravity; pulse out.expo.",
+  "motion_character": "Weighty and physical; contrast between a clean snap and a bouncy reject.",
+  "typography": "Small labels on tokens.",
+  "camera_3d": "2.5D or real 3D props on a surface.",
+  "audio": "Recommendation only (clips were not listened to): a magnetic clunk on snap, a boing on reject, a soft thump on absorb.",
+  "suitable_for": "Us vs them, good vs bad fit, what attracts customers, sorting.",
+  "unsuitable_for": "Neutral comparisons.",
+  "complexity": 2,
+  "requirements": "Two receivers and tokens.",
+  "tools": [
+   "remotion",
+   "svg",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "PhysicsVerdict",
+   "props": {
+    "receivers": "{pos, behaviour:'attract'|'absorb'|'reject'}[]",
+    "tokens": "{label, target}[]"
+   },
+   "build": [
+    "Token fall: y with LIB['in.cubic'] to the receiver's contact point.",
+    "attract: x/y snap to the stack slot (stackIndex * h) in 3 frames.",
+    "absorb: scale down into receiver + ring pulse scale 1 -> 2, opacity 1 -> 0.",
+    "reject: arc() bounce away with rotation, then fall off frame.",
+    "Stagger tokens by react(i)."
+   ]
+  },
+  "variations": [
+   "Magnet poles building two stacks of labelled tokens",
+   "Same object dropped on two options: one ricochets, one absorbs and pulses"
+  ],
+  "combines_with": [
+   "U-DIA-FLOW-THROUGH-STAGES",
+   "U-DIA-DIRECT-VS-DETOUR-PATH"
+  ],
+  "aliases": [
+   "s3h9g21u#0",
+   "61oxwws0#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-DOMINO-ESCALATION",
+  "name": "Labelled blocks of growing size knock each other over",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "jduqxkn4",
+    "t": [
+     1.4,
+     7.0
+    ],
+    "craft": 3,
+    "note": "escalating domino chain with tracking camera"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "physics-drop",
+   "follow-through-overlap"
+  ],
+  "communicates": "Small actions compound into big results.",
+  "why_it_works": "Dominoes are a universal metaphor for chain reaction; growing sizes make the escalation literal, and following the impact point keeps tension before the wide reveal of the whole fallen chain.",
+  "visual_elements": "Labelled blocks increasing in size; a floor; optional final wide shot.",
+  "layout": "Chain runs left to right (landscape) or diagonally into depth (portrait).",
+  "sequence": [
+   "First small block tips",
+   "Each fall hits the next, bigger block; frame tracks the impact point",
+   "Camera widens to reveal the whole fallen chain"
+  ],
+  "timing": {
+   "duration_s": "1.0-1.4 per fall; total 4-6",
+   "pacing": "Falls can accelerate slightly; abrupt stops on impact."
+  },
+  "easing": "Rotation LIB['in.cubic'] then hard stop; camera follow C.heavy.",
+  "motion_character": "Heavy, compounding, abrupt impacts.",
+  "typography": "Labels on block faces.",
+  "camera_3d": "2.5D blocks or R3F boxes; follow-cam then wide.",
+  "audio": "Recommendation only (clips were not listened to): wooden knocks growing deeper with block size.",
+  "suitable_for": "Compounding growth, habit stacking, chain reactions.",
+  "unsuitable_for": "Cycles or parallel factors.",
+  "complexity": 3,
+  "requirements": "Block sizes and labels.",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "DominoChain",
+   "props": {
+    "blocks": "{label, h}[]",
+    "perFall": "s"
+   },
+   "build": [
+    "Block i rotates around its base edge 0 -> ~75 deg starting when block i-1 reaches contact angle.",
+    "Camera x follows the active impact point with drag(); final keyframe fits all."
+   ]
+  },
+  "variations": [
+   "Equal blocks for plain chain reactions"
+  ],
+  "combines_with": [
+   "U-DIA-CAMERA-TOURS-CHAIN-THEN-WIDE"
+  ],
+  "aliases": [
+   "jduqxkn4#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-DIA-GRAVITY-STACKED-HIERARCHY",
+  "name": "Hierarchy tiers drop onto each other, then focus climbs to the top",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "g1bqtoj8",
+    "t": [
+     0.2,
+     2.4
+    ],
+    "craft": 2,
+    "note": "stacked tiers drop in, focus climbs to the top"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "data-viz-infographic"
+  ],
+  "use_cases": [
+   "process-steps",
+   "list-reveal"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "physics-drop",
+   "stagger-cascade",
+   "path-draw-stroke"
+  ],
+  "communicates": "These levels build on each other, and the top is what matters.",
+  "why_it_works": "Dropping largest-first builds a stable base the eye accepts as foundation; climbing to the apex with a callout points at the goal.",
+  "visual_elements": "Stacked tiers (pyramid/blocks), callout line and label at the top.",
+  "layout": "Centred stack; tall stacks suit portrait.",
+  "sequence": [
+   "Base tier drops in",
+   "Smaller tiers drop on top, largest to smallest",
+   "Camera rises to the top tier",
+   "Callout labels it"
+  ],
+  "timing": {
+   "duration_s": "~0.35 between drops; push ~0.7",
+   "pacing": "Quick build, slower climb."
+  },
+  "easing": "Drops LIB['in.quad'] with withBounce on landing; push C.heavy.",
+  "motion_character": "Weighty stacking, satisfying landings.",
+  "typography": "Callout at apex.",
+  "camera_3d": "2.5D layered tiers.",
+  "audio": "Recommendation only (clips were not listened to): thuds per tier.",
+  "suitable_for": "Maslow-style hierarchies, foundations-to-goal stories.",
+  "unsuitable_for": "Equal-weight lists.",
+  "complexity": 2,
+  "requirements": "Tier shapes and labels.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "DropStack",
+   "props": {
+    "tiers": "{label, w}[]",
+    "apexCallout": "string"
+   },
+   "build": [
+    "Tier i falls from above frame to its slot at start + 0.35*i with LIB['in.quad'] + withBounce.",
+    "Camera keyframe to the apex; draw a callout with U-DIA-SUBJECT-CALLOUT-TETHERS."
+   ]
+  },
+  "variations": [
+   "Inverted stack for funnels"
+  ],
+  "combines_with": [
+   "U-DIA-SUBJECT-CALLOUT-TETHERS",
+   "U-DIA-FLOW-THROUGH-STAGES"
+  ],
+  "aliases": [
+   "g1bqtoj8#0"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-DIA-EVIDENCE-BOARD",
+  "name": "Investigator board: marker rings and string link a hub to evidence",
+  "family": "DIA",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "6zxjkd0g",
+    "t": [
+     1.2,
+     5.4
+    ],
+    "craft": 3,
+    "note": "investigator board: marker circles and arrows link a hub to photo nodes"
+   },
+   {
+    "code": "tx4l5r70",
+    "t": [
+     0.4,
+     8.6
+    ],
+    "craft": 3,
+    "note": "red-string network between pinned prints"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "educational-explainer",
+   "cinematic-narrative",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "chart-story",
+   "list-reveal",
+   "intro"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "retro-nostalgic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "hand-drawn-annotation",
+   "string-network",
+   "photo-frames"
+  ],
+  "communicates": "We are connecting the dots: these clues all point to one conclusion.",
+  "why_it_works": "The detective-board look borrows an instantly recognised visual language for investigation; marker circles and strings drawn on top of photos give urgency and a sense of discovery.",
+  "visual_elements": "Grid paper or corkboard background, pinned photos/prints, red marker rings around a title and faces, red string or arrows between them.",
+  "layout": "Hub title centre or top-left; photos around it. Landscape is natural; in portrait stack photos vertically with strings zig-zagging.",
+  "sequence": [
+   "Board and photos in place (or pinned in)",
+   "A marker ring is scribbled around the hub title",
+   "Arrows/strings draw from the hub to each photo",
+   "A second ring circles the key detail in each photo",
+   "Camera drifts or cuts between connections"
+  ],
+  "timing": {
+   "duration_s": "0.3-0.5 per stroke; total 3-8",
+   "pacing": "Stroke-by-stroke write-on; camera does slow drifts between."
+  },
+  "easing": "Marker write-on near-linear (LIB['inOut.sine']); camera C.drift.",
+  "motion_character": "Urgent, handmade; slight line jitter.",
+  "typography": "Hand-lettered or marker-style title; small captions under photos.",
+  "camera_3d": "Layered 2.5D board; slow drift and push.",
+  "audio": "Recommendation only (clips were not listened to): marker squeaks, a pin push, a low tense bed.",
+  "suitable_for": "Investigations, true-story explainers, 'why did this happen', mystery hooks.",
+  "unsuitable_for": "Upbeat product marketing, clean corporate tones.",
+  "complexity": 2,
+  "requirements": "Photos, a hub title, texture background.",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "EvidenceBoard",
+   "props": {
+    "hub": "string",
+    "photos": "{src, pos, circleAt?}[]",
+    "links": "'string'|'arrow'"
+   },
+   "build": [
+    "Marker ring: a slightly overlapping ellipse path (start and end overshoot) drawn with evolvePath and wiggle-jittered points.",
+    "Strings: straight lines from pin to pin drawn in order; arrows as hand-drawn curves.",
+    "Photos pin in with a small drop + rotation settle.",
+    "Camera: slow C.drift moves between links."
+   ]
+  },
+  "variations": [
+   "Red string between pinned prints, rectangle with diagonals",
+   "Marker rings and arrows on grid paper"
+  ],
+  "combines_with": [
+   "U-DIA-SUBJECT-CALLOUT-TETHERS",
+   "U-DIA-CAMERA-TOURS-CHAIN-THEN-WIDE"
+  ],
+  "aliases": [
+   "6zxjkd0g#0",
+   "tx4l5r70#1"
+  ],
+  "basis": "estimated",
+  "notes": null,
+  "tier_proposed": "signature",
+  "max_craft": 3
+ }
+]

@@ -1,0 +1,88 @@
+{
+  "code": "4zq39n5q",
+  "title": "YouTube Style Subscribe Animation with Like Button Clean Channel UI",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a channel bar builds itself: line, pill, avatar, name, subscriber count, subscribe button and bell",
+    "purpose": "subscribe call-to-action overlay or end card",
+    "audience": "video creators",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["outro-cta", "lower-third"],
+    "tone": ["corporate-clean", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single white pill bar centred; round avatar overlapping its left end; button + bell at the right end",
+    "palette_note": "black-to-deep-red diagonal gradient, white pill, navy avatar, red subscribe chip, black text",
+    "lighting": "none, flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "avatar + name > button > count"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans, semibold name + regular count (est.)",
+    "weights_scale": "name ~2% W semibold, count ~1.3% W",
+    "placement": "inside the pill, left of centre",
+    "line_breaks": "name line + count line",
+    "kinetic": ["typewriter", "slide-in"],
+    "readability": "medium; small at 720p but held ~5 s"
+  },
+  "motion": {
+    "summary": "A vertical white tick stretches sideways into a pill, an avatar pops onto its left end and the name types in. The count, button and bell arrive in turn and the bar floats gently while the button pulses.",
+    "techniques": ["shape-morph", "stagger-cascade", "spring-overshoot", "continuous-loop"],
+    "easing": "pill stretch ease-out; avatar pop with overshoot (est.)",
+    "timing": "tick 0.1 s; pill 0.3–0.8 s; avatar 1.0–1.3 s; name 1.5–2.6 s; count ~3.0 s; button + bell 3.5–4.6 s; float to 10 s with holds 3.8–5.4, 6.4–7.0, 8.0–9.4 s (measured holds, rest estimated)",
+    "principles": "overlap: each element enters before the previous settles; follow-through in the idle float",
+    "relationships": "the whole bar drifts as one unit; button pulses independently"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "steady 4.5 s build at ~0.6 s per element, then idle"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["social-ui", "ui-cards", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "cta"],
+    "beats": [
+      {"t": 1.3, "role": "setup", "what": "avatar identifies the channel"},
+      {"t": 4.0, "role": "cta", "what": "subscribe button and bell appear"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer rect with animated size and roundness, scale pops, typewriter animator",
+    "remotion_approach": "div with interpolated width/height and border-radius; spring() for avatar and button; staggered Sequences",
+    "assets_needed": "avatar image",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Cursor tick stretches into a container that fills itself",
+      "technique_tags": ["shape-morph", "stagger-cascade"],
+      "t_start": 0.1, "t_end": 4.6,
+      "what": "A thin vertical bar like a text cursor widens into a rounded pill; then its contents arrive left to right in reading order.",
+      "why_it_works": "Starting from a cursor hints 'something is being written', and filling in reading order keeps the eye on track.",
+      "sequence": ["vertical tick appears", "tick stretches horizontally into a pill", "avatar pops on the left end", "title types, subline fades", "action button and icon pop on the right"],
+      "timing_easing": "stretch ~0.5 s ease-out; ~0.6 s between elements; pops with overshoot (est.)",
+      "requirements": "a bar-shaped UI with 3–5 parts",
+      "suitable_for": "profile cards, lower thirds, CTA bars",
+      "unsuitable_for": "complex multi-row UI",
+      "variations": "tick grows vertically into a card; contents drop in right to left for RTL",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "tidy build order, but generic UI mock and long idle on a red gradient",
+  "notable": false
+}

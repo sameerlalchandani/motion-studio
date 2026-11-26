@@ -1,0 +1,72 @@
+{
+  "code": "y0ii454j",
+  "title": "Dynamic Center Split Animation Revealing a 3-Footage Layout",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.17 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one full-frame image pulls back into the centre panel of a three-panel row over a scenic backdrop",
+    "purpose": "opener that turns a single hero shot into a three-item gallery",
+    "audience": "social viewers, automotive / product showcase",
+    "genre": ["slideshow-photo-montage", "2d-motion-graphics"],
+    "use_case": ["intro", "feature-showcase", "list-reveal"],
+    "tone": ["energetic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; hero image full frame, ends as three equal white-bordered panels in a centred row at mid-height over a desert-dune backdrop",
+    "palette_note": "slate grey-teal sky, dusky rose-brown dunes, peach highlights; white 3–4 px frame borders tie the panels together",
+    "lighting": "baked in footage; backdrop has a soft warm horizon glow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "centre panel > flanking panels > backdrop"
+  },
+  "typography": {"present": false, "faces": "n/a", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": [], "readability": "n/a"},
+  "motion": {
+    "summary": "The full-frame hero image shrinks into a white-bordered panel while two more panels slide in from the sides, and the whole row keeps scaling down until a backdrop landscape appears around it. Everything decelerates into a static three-panel hold.",
+    "techniques": ["ease-out-entrance", "follow-through-overlap"],
+    "easing": "long ease-out (motion peaks ~0.6–1.0 s and decays over ~2 s), no overshoot (est. from strip)",
+    "timing": "scale-down starts ~0.2 s; side panels enter 0.7–1.2 s; row settles ~3.3 s (hold 3.33–6.2 s measured)",
+    "principles": "follow-through: the pull-back continues slowly after the panels are placed; overlap: panels enter while the scale is still running",
+    "relationships": "side panels ride the same scale as the centre, so the row reads as one camera pull-out"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 0.2, "type": "element-carry-over", "duration": 3.1, "basis": "estimated", "note": "the hero frame itself becomes the centre panel of the grid"}],
+    "rhythm": "fast first second, long decelerating settle, half-clip hold"
+  },
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat 2D scale (no perspective)", "parallax": "slight: backdrop scales less than the panels (est.)", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 0.1, "role": "hook", "what": "single hero image full frame"}, {"t": 1.2, "role": "reveal", "what": "neighbouring panels appear"}, {"t": 3.3, "role": "payoff", "what": "three-panel row settles over backdrop"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) three precomps with stroke in a null-parented row, scale keyframes on the null with long ease-out; backdrop layer behind",
+    "remotion_approach": "row container with interpolate() scale 1→~0.3 (cubic ease-out); panels as Img/Video with border; side panels offset x slightly to emphasise the split",
+    "assets_needed": "three images or clips, one backdrop",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Hero frame pulls back into the centre of a panel row",
+      "technique_tags": ["element-carry-over", "ease-out-entrance"],
+      "t_start": 0.2, "t_end": 3.3,
+      "what": "A full-frame image shrinks and gains a border, revealing it was the middle tile of a row; neighbours slide in from the sides as the row keeps pulling back over a new backdrop.",
+      "why_it_works": "The first shot earns attention alone, then the pull-out reframes it as one of several, so the gallery feels discovered rather than presented.",
+      "sequence": ["hero full frame", "scale down, border appears", "side panels enter from the frame edges", "row keeps shrinking, backdrop shows", "settle and hold"],
+      "timing_easing": "~3 s total, heavy ease-out with most travel in the first 1 s (est.)",
+      "requirements": "3 media slots, a backdrop image or gradient",
+      "suitable_for": "galleries, product lines, three-option intros",
+      "unsuitable_for": "text-led openers; single-item stories",
+      "variations": "vertical stack in portrait; 5 panels; row continues into a carousel",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clean, legible move with a nice long settle, but it is a single stock move with no type or secondary detail",
+  "notable": false
+}

@@ -1,0 +1,106 @@
+{
+  "code": "3jm3rzfi",
+  "title": "2-Line Mission Story Animation Vintage Newspaper Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "four numbered geometric badges become a list index beside a title, an engraved-style portrait of a person (sample content) rises, then a second panel with the portrait over an orange chevron and an engraved rocket",
+    "purpose": "biographical/mission story card that sets up a numbered breakdown of a person's goals",
+    "audience": "documentary and business-story short-form viewers",
+    "genre": ["history-documentary", "social-creator", "2d-motion-graphics"],
+    "use_case": ["hook-opener", "list-reveal", "title-card"],
+    "tone": ["retro-nostalgic", "minimal-editorial", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; badges first centred in a row, then shrink into a top-left index under the title; portrait cut-out fills the lower two thirds; scene 2 portrait bottom-left, rocket top-right, big dark/orange chevron behind",
+    "palette_note": "light grey graph-paper ground with vignette, B/W engraved illustration, single orange accent on badges and chevron, black thin hand-drawn arrows",
+    "lighting": "flat with a soft centre vignette",
+    "depth": "layered-2.5d",
+    "texture": "grid paper + engraving/etching line texture on illustrations",
+    "hierarchy": "portrait > title > numbered badges > doodle arrows"
+  },
+  "typography": {
+    "present": true,
+    "faces": "light geometric sans (est.) for title; handwritten numerals inside badges",
+    "weights_scale": "title light ~8% W; subtext ~4% W; badge numerals ~6% W",
+    "placement": "top-left aligned",
+    "line_breaks": "title + subtext two lines",
+    "kinetic": ["scale-pop", "blur-in", "slide-in"],
+    "readability": "high; scene 2 label holds ~6 s"
+  },
+  "motion": {
+    "summary": "Numbered badges in different shapes pop in one by one across the centre, then glide up and shrink into a compact index under a fading-in title while a hand-drawn arrow scribbles in and an engraved portrait rises from the bottom. The whole scene pushes left to a second panel where the portrait, a big chevron and a rocket sit layered for a long hold.",
+    "techniques": ["stagger-cascade", "scale-burst", "path-draw-stroke", "ease-out-entrance"],
+    "easing": "pops with slight overshoot on badges; smooth ease-in-out on the push (est.)",
+    "timing": "badges pop 0.1–1.7 s; badges travel to index 2.0–3.0 s; portrait rises 3.0–3.6 s; hold 4.17–4.73 s (measured); push to scene 2 5.2–6.0 s (flow peak ~5.6 s); hold 6.17–13.0 s (measured)",
+    "principles": "overshoot on badge pops; overlap between badge travel and portrait rise",
+    "relationships": "badges are carried from hero element to supporting index, so the list survives into the next layout"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 5.2, "type": "push-slide", "duration": 0.8, "basis": "estimated", "note": "scene pushes left, portrait swaps for a second pose"}
+    ],
+    "rhythm": "playful pop build, one push, then a ~7 s static hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "slight: chevron, portrait and rocket offset during the push (est.)",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes", "illustration-character", "hand-drawn-doodle", "grid-background", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "explanation"],
+    "beats": [
+      {"t": 0.8, "role": "hook", "what": "numbered badges announce a list"},
+      {"t": 3.4, "role": "setup", "what": "the subject's portrait rises under the title"},
+      {"t": 6.0, "role": "explanation", "what": "point 1 panel with symbolic prop"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers for badges with scale overshoot, position/scale keyframes into the index, trim-path doodle arrows, engraving-filtered PNG cut-outs",
+    "remotion_approach": "badge array with staggered spring(); a second interpolate moves each badge to its index slot (FLIP-style); SVG arrow with dashoffset; scene container translateX",
+    "assets_needed": "engraving-style cut-out portraits and a symbolic prop",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Hero badges shrink into a list index",
+      "technique_tags": ["element-carry-over", "stagger-cascade", "scale-burst"],
+      "t_start": 0.1, "t_end": 3.0,
+      "what": "Numbered badges in varied shapes pop in large across the centre, then travel together into a small row beside the title where they serve as the list's index.",
+      "why_it_works": "The viewer sees the count first as a big promise, then keeps it as navigation, so no element is thrown away.",
+      "sequence": ["badge 1 fades/pops in", "badges 2–4 pop with overshoot, ~0.3 s apart", "row glides up and scales to ~50%", "title fades in above the row"],
+      "timing_easing": "pops ~0.3 s each with overshoot; travel ~1 s ease-in-out (est.)",
+      "requirements": "2–6 numbered shapes, a title slot",
+      "suitable_for": "listicles, step breakdowns, agenda openers",
+      "unsuitable_for": "single-point stories",
+      "variations": "badges later highlight one at a time as each point plays; vertical index",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Engraved cut-out over a bold accent chevron",
+      "technique_tags": ["parallax-layers", "ease-out-entrance"],
+      "t_start": 5.2, "t_end": 6.2,
+      "what": "A B/W etched-style cut-out sits in front of a large two-tone chevron, with a symbolic prop in the same engraving style behind; one orange accent ties it to the list badges.",
+      "why_it_works": "Monochrome illustration plus one loud accent shape reads as newspaper editorial and keeps faces and props stylistically unified.",
+      "sequence": ["scene pushes in from the right", "chevron arrives slightly behind the portrait", "prop and label settle"],
+      "timing_easing": "~0.8 s, ease-in-out (est.)",
+      "requirements": "engraving-filtered cut-outs, one accent colour",
+      "suitable_for": "biographies, documentary explainers",
+      "unsuitable_for": "bright playful brands",
+      "variations": "arrow or circle instead of chevron; duotone instead of B/W",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong editorial art direction (etching + single orange); motion is basic and the 7 s final hold is filler",
+  "notable": false
+}

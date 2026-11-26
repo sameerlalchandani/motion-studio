@@ -1,0 +1,152 @@
+[
+  {
+    "id": "AUD-CUT-ON-PHRASE",
+    "name": "Picture cuts on a phrase's first word; the caption leads by 1–2 frames",
+    "family": "AUD",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 1,
+      "uses": 4
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "010",
+        "time_range": "6.25 / 9.80 / 16.55 / 17.27–17.95",
+        "note": "cuts within ±0.1 s of phrase-initial word onsets; caption starts 1–2 f (60 fps) before the cut"
+      }
+    ],
+    "description": "In narrated montages, picture cuts are placed on the onset of a phrase-initial word ('Or', 'You', 'With'), within about ±0.1 s. The new caption word starts its blur-in 1–2 frames before the cut, so text leads image and the cut feels driven by the voice rather than arbitrary.",
+    "when_to_use": "Any narrated reel with frequent hard cuts (showreels, montages of outputs). The default rule for placing cuts when there is a voiceover and no music grid.",
+    "animation_sequence": [
+      "wordOnset(phraseFirstWord) − 2 f: caption word mounts at blur (CAP-WORD-BLUR-IN)",
+      "wordOnset: picture cut (new <Sequence> starts)"
+    ],
+    "duration_s": "0.033 (lead of 1–2 frames)",
+    "easing": "n/a",
+    "visual_requirements": "Word-timed transcript and a clip list.",
+    "reproduction": "Remotion: compute phrase-first-word onsets from whisper timestamps; snap each clip boundary to round(onset*fps); start the caption word at boundary - 2 (60 fps) or boundary - 1 (30 fps). If a clip must end elsewhere, move it to the nearest phrase onset within ±0.1 s.",
+    "parameters": {
+      "toleranceS": 0.1,
+      "captionLeadFrames": "1–2",
+      "anchor": "phrase-first-word onset"
+    },
+    "measurements": {
+      "offsets_s": "cut vs word onset: 6.25/6.26, 7.683/7.70, 9.80/9.80, 11.033/11.10, 16.55/16.60, 17.267/17.28, 17.95/17.96"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Measured in one reel only, but it is the timing glue between captions and cuts and applies to every narrated format."
+  },
+  {
+    "id": "AUD-BEAT-GRID-SYNC",
+    "name": "Cuts and reveals locked to the music beat grid",
+    "family": "AUD",
+    "aliases": [],
+    "tier": "common",
+    "frequency": {
+      "videos": 3,
+      "uses": 8
+    },
+    "formats": [
+      "F5-MUSIC-TEMPLATE-DEMO"
+    ],
+    "references": [
+      {
+        "video": "011",
+        "time_range": "0.00–35.01",
+        "note": "~124 BPM (beat 0.484 s); pull-backs, cuts, CTA lines within ~0.1 s after transients; green wave lands on the drop (19.94)"
+      },
+      {
+        "video": "022",
+        "time_range": "0.00–2.30",
+        "note": "usage log, shot 1 (F5-MUSIC-TEMPLATE-DEMO)"
+      },
+      {
+        "video": "023",
+        "time_range": "19.57–23.63",
+        "note": "usage log, shot 9 (F5-MUSIC-TEMPLATE-DEMO)"
+      }
+    ],
+    "description": "In music-only reels every visual event (cuts, camera pull-backs, status waves, CTA lines) starts on or within ~0.1 s after a beat transient, montage clips are whole multiples of the beat (often exactly 2 beats), and the biggest visual change lands on the drop. Replaces the voice as the timing source.",
+    "when_to_use": "F5 music-only template demos, and any section without voiceover.",
+    "animation_sequence": [
+      "precompute the beat grid (BPM + offset, or detected transients)",
+      "snap each scene start / reveal to the nearest beat frame (0 to +0.1 s after)",
+      "clip lengths = n × beat (n = 2 typical in montages)",
+      "place the main reveal on the drop"
+    ],
+    "duration_s": "0 (timing rule); beat 0.484 s at 124 BPM",
+    "easing": "n/a",
+    "visual_requirements": "A beat map of the track.",
+    "reproduction": "Remotion: const beatF = 60/bpm*fps; beatFrames = Array.from({length}, (_, i) => Math.round(offsetF + i*beatF)); snap(f) = beatFrames.find(b => b >= f - 1); clip durations = n*beatF. Or detect onsets offline and feed an array.",
+    "parameters": {
+      "bpm": "100–124",
+      "offsetS": "first downbeat",
+      "beatsPerClip": 2,
+      "lagToleranceS": "0–0.1",
+      "dropS": "number?"
+    },
+    "measurements": {
+      "events": "8.32 transient → pull-back 8.30; 19.94 drop → wave 20.07; 21.87 → zoom 21.80; 25.74/26.71/27.68 → cuts 25.80/26.77/27.73; 32.52/33.00/33.48 → CTA lines 32.63/33.03/33.50 (011)",
+      "bpm": "~124 (011); ~100–124 across F5"
+    },
+    "variants": [
+      "beat grid (011, 022, 023)",
+      "fixed slot grid of identical 130-frame slots (020, 027) — see formats F5"
+    ],
+    "basis": "mixed",
+    "notes": "Audio transients vs frame times measured; musical intent estimated."
+  },
+  {
+    "id": "AUD-SILENT-BEAT-REVEAL",
+    "name": "Narration pauses while a wordless visual build plays",
+    "family": "AUD",
+    "aliases": [],
+    "tier": "signature",
+    "frequency": {
+      "videos": 2,
+      "uses": 3
+    },
+    "formats": [
+      "F4-UI-PRODUCT-PROMO"
+    ],
+    "references": [
+      {
+        "video": "004",
+        "time_range": "20.80–22.92",
+        "note": "2.12 s silence after '18 million views.'; flash, second card, VS, tabs, winner glow"
+      },
+      {
+        "video": "010",
+        "time_range": "6.25–7.68",
+        "note": "usage log, shot 4 (F4-UI-PRODUCT-PROMO)"
+      }
+    ],
+    "description": "The voice deliberately stops for about two seconds and a comparison or reveal is built in silence; speech resumes only once the layout is complete. The pause makes the viewer look instead of listen, and gives the build room without narration racing it.",
+    "when_to_use": "One key reveal per reel (a comparison, a before/after, a result) that needs to be seen, not described. Don't use more than once or twice.",
+    "animation_sequence": [
+      "0.00: last word of the line ends",
+      "0.23–1.08: visual build runs (flash, second element, VS, highlight)",
+      "2.12: next line begins"
+    ],
+    "duration_s": "~2.1",
+    "easing": "n/a",
+    "visual_requirements": "A multi-step build that reads without words.",
+    "reproduction": "Script: leave a ~2 s gap in the VO track; in Remotion, schedule the reveal <Sequence> inside the gap (start ~7 f after the last word, end ≥ 0.3 s before speech resumes). Caption band stays empty through the gap.",
+    "parameters": {
+      "gapS": "1.5–2.5",
+      "buildStartOffsetS": 0.23
+    },
+    "measurements": {
+      "gap": "2.12 s (004)",
+      "build": "21.03–21.88 within the 20.80–22.92 gap"
+    },
+    "variants": [],
+    "basis": "measured",
+    "notes": "Also seen in excluded F6 skit reels (004). Only the text/caption mechanics are kept, nothing character-specific."
+  }
+]

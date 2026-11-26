@@ -1,0 +1,88 @@
+{
+  "code": "ff0qcelj",
+  "title": "SaaS Headline Reveal Sequence 7 Dynamic Text Cards",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.12–2.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a big dark glass panel rises to reveal a crowd of glossy avatar figures below it, with a two-part benefit headline swapping above",
+    "purpose": "short vertical benefit statement (more X, less Y) with an 'audience' visual",
+    "audience": "SaaS marketers on vertical social",
+    "genre": ["saas-software-demo", "kinetic-typography"],
+    "use_case": ["hook-opener", "feature-showcase"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; headline top-centre; rounded glass panel upper-middle ~70% W; rows of avatar busts fill the bottom half",
+    "palette_note": "pure black, charcoal gradient panel, glossy grey spheres with ice-blue rim light on shoulders, single cyan dot accent",
+    "lighting": "rim light from below-back on avatars, soft sheen on panel",
+    "depth": "layered-2.5d",
+    "texture": "glossy plastic shading",
+    "hierarchy": "headline > panel > avatar crowd"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) medium (est.)",
+    "weights_scale": "~5% W, short phrase with full stop",
+    "placement": "top centre",
+    "line_breaks": "single short line",
+    "kinetic": ["swap-replace", "blur-in"],
+    "readability": "high; each line ~1.2 s"
+  },
+  "motion": {
+    "summary": "The frame starts filled by a dark panel; it shrinks and lifts while a single avatar rises from below, then a whole crowd pops up in rows. A cyan dot starts tracing a line inside the panel as the headline swaps from the gain to the saving.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "path-draw-stroke"],
+    "easing": "smooth ease-in-out on panel scale; crowd pops with ease-out (est.)",
+    "timing": "panel shrink 0.1–1.5 s; first avatar rises 0.4–1.2 s; crowd 1.3–1.8 s; line 1.5–3.0 s; headline swap ~2.4 s (flow peak ~2.0 s on strip)",
+    "principles": "staging: one figure first, then many; overlap of panel lift and crowd rise",
+    "relationships": "panel and crowd move in opposite directions (up vs rising in), making space for each other"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "single build, swap on the second half"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat with shaded 3D-look avatars", "parallax": "slight between avatar rows", "lighting_materials": "glossy spheres, rim-lit"},
+  "graphics": ["illustration-character", "ui-cards", "line-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "emphasis"], "beats": [{"t": 0.96, "role": "hook", "what": "first benefit line"}, {"t": 1.5, "role": "setup", "what": "crowd appears"}, {"t": 2.54, "role": "emphasis", "what": "second benefit line"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers with gradient + inner glow for avatars, staggered position keys, trim-path line with a dot",
+    "remotion_approach": "SVG avatar component (circle head + half-ellipse body with radial gradients); staggered spring y; panel scale interpolate; text swap via keyed AnimatePresence-like crossfade",
+    "assets_needed": "none beyond copy",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Single figure then a crowd rises (audience build)",
+      "technique_tags": ["stagger-cascade", "ease-out-entrance"],
+      "t_start": 0.4, "t_end": 1.8,
+      "what": "One generic avatar rises into view, then rows of identical avatars pop up behind and around it to fill the lower frame.",
+      "why_it_works": "One-to-many reads instantly as 'scale' or 'audience' with no text; identical glossy figures keep it abstract and brand-safe.",
+      "sequence": ["empty bottom area", "one avatar rises", "second and third rows pop in staggered", "crowd settles"],
+      "timing_easing": "first figure ~0.8 s; crowd stagger ~0.05 s per figure (est.)",
+      "requirements": "a simple avatar glyph",
+      "suitable_for": "reach, audience, community, team-size claims",
+      "unsuitable_for": "real testimonials (needs real faces)",
+      "variations": "crowd turns toward a central screen; avatars light up one by one as a counter rises",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Two-beat benefit headline: gain then saving",
+      "technique_tags": ["swap-replace"],
+      "t_start": 0.9, "t_end": 3.0,
+      "what": "A short gain statement holds, then is replaced in the same slot by its paired saving statement.",
+      "why_it_works": "Pairs ('more X / less Y') are memorable; the same slot makes the contrast obvious.",
+      "sequence": ["line A fades/blur in", "holds ~1.3 s", "line B replaces it"],
+      "timing_easing": "~0.2 s swap (est.)",
+      "requirements": "two parallel phrases of similar length",
+      "suitable_for": "benefit hooks, value props",
+      "unsuitable_for": "complex claims",
+      "variations": "only the changing word swaps; colour flips on the second line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean, moody 3D-ish avatars and nice restraint; panel content is empty and the piece is very short",
+  "notable": false
+}

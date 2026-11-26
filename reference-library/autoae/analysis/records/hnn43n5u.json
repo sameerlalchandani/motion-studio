@@ -1,0 +1,84 @@
+{
+  "code": "hnn43n5u",
+  "title": "Neon Highlighted 4-Point List Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–10.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a numbered neon diamond badge with a caption, glitch-swapped through four list items",
+    "purpose": "count through four points one at a time",
+    "audience": "explainer and listicle creators",
+    "genre": ["educational-explainer", "social-creator"],
+    "use_case": ["list-reveal", "process-steps"],
+    "tone": ["techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; single dashed diamond centred with a big numeral inside and a small caption below",
+    "palette_note": "charcoal ground with faint grid and dust specks; magenta-to-violet dashed neon outline; white numeral and caption",
+    "lighting": "neon glow on the outline and numeral",
+    "depth": "flat-2d",
+    "texture": "dust specks, faint grid",
+    "hierarchy": "numeral > diamond > caption"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy numerals; condensed bold caption (est.)",
+    "weights_scale": "numeral ~12% H; caption ~2% H (very small)",
+    "placement": "centred",
+    "line_breaks": "one caption line",
+    "kinetic": ["swap-replace", "scale-pop"],
+    "readability": "numeral high; caption low (tiny)"
+  },
+  "motion": {
+    "summary": "The diamond pops on with its first number and caption. Every two seconds it glitches: horizontal scan stripes and blur sweep it while the number and caption swap to the next item, then it snaps clean.",
+    "techniques": ["glow-pulse", "other:glitch-swap", "continuous-loop"],
+    "easing": "swap is a stepped glitch, ~0.3 s; pops ease-out (est.)",
+    "timing": "item 1 in ~0.5 s; swaps at ~1.85, ~3.85, ~5.85 s (strip spikes, measured); smaller spikes ~0.6 s after each swap as the caption settles; item 4 holds ~6.3–10.0 s",
+    "principles": "none strong; mechanical even rhythm",
+    "relationships": "container persists across items; only content swaps"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.85, "type": "glitch", "duration": 0.3, "basis": "measured", "note": "item 1 → 2"},
+      {"t": 3.85, "type": "glitch", "duration": 0.3, "basis": "measured", "note": "item 2 → 3"},
+      {"t": 5.85, "type": "glitch", "duration": 0.3, "basis": "measured", "note": "item 3 → 4"}
+    ],
+    "rhythm": "metronomic 2 s per item, then a 4 s hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["geometric-shapes", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [{"t": 0.6, "role": "setup", "what": "item 1"}, {"t": 3.9, "role": "explanation", "what": "items 2–3"}, {"t": 6.3, "role": "ending", "what": "item 4 holds"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one badge precomp with source-text keys per item; glitch preset (displacement + venetian blinds + blur) at each swap",
+    "remotion_approach": "Sequence per item; at boundaries overlay repeating-linear-gradient stripes + blur for ~9 frames while swapping text",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Persistent badge, glitch-swapped content",
+      "technique_tags": ["other:glitch-swap", "swap-replace"],
+      "t_start": 1.85, "t_end": 6.2,
+      "what": "One container stays put while its number and label swap via a short scan-stripe glitch at a fixed interval.",
+      "why_it_works": "The constant frame lets the viewer focus on the changing number; the glitch marks each step without a layout change.",
+      "sequence": ["badge holds item N", "stripes + blur sweep the badge", "number/label change mid-glitch", "badge snaps clean"],
+      "timing_easing": "~0.3 s glitch every 2 s (measured from strip)",
+      "requirements": "a badge shape",
+      "suitable_for": "countdowns, top-N lists, steps",
+      "unsuitable_for": "items needing comparison side by side",
+      "variations": "swap via card flip; swap via counter roll",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and repeatable; caption is far too small and the 4 s end hold drags",
+  "notable": false
+}

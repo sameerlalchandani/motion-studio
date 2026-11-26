@@ -1,0 +1,88 @@
+{
+  "code": "xt3a5lig",
+  "title": "Yellow Dotted Line Animation with Year Points",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a horizontal dashed timeline with a photo pin over each year marker",
+    "purpose": "quick then-vs-now or year-to-year jump",
+    "audience": "YouTube and documentary viewers",
+    "genre": ["maps-timelines-geo", "2d-motion-graphics"],
+    "use_case": ["timeline", "comparison"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "dashed line across lower-middle; square photo pin with yellow border and pointer sits centred above a red dot; year label under the dot",
+    "palette_note": "charcoal ground with faint grid; yellow dashed line and pin border, red dot and year label",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "faint grid + dust specks",
+    "hierarchy": "photo pin > year > line"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy rounded sans for years (est.)",
+    "weights_scale": "bold, ~4% W",
+    "placement": "centred under each marker",
+    "line_breaks": "single token",
+    "kinetic": ["static"],
+    "readability": "high while held"
+  },
+  "motion": {
+    "summary": "A small pin pops up and scales to full size over the first year marker, then the whole timeline whips sideways to the next year where an identical pin waits. The move is heavily blurred and the new pin settles in the centre.",
+    "techniques": ["scale-burst", "trail-motion-blur", "spring-overshoot"],
+    "easing": "pin pop with slight overshoot; slide strongly ease-in-out (est.)",
+    "timing": "pin pops 0.1–0.4 s; hold ~0.4–1.1 s; slide 1.2–1.8 s; hold to 3.05 s (estimated from sheet; strip peaks ~1.2–1.9 s)",
+    "principles": "overshoot on the pin pop; nothing else",
+    "relationships": "line, dot, pin and label all move as one world layer"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.2, "type": "whip-pan", "duration": 0.6, "basis": "estimated", "note": "timeline slides to the next year"}],
+    "rhythm": "pop, hold, whip, hold"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["timeline", "photo-frames", "arrows-callouts"],
+  "audio": {"present": true, "notes": "not listened; whip move likely carries a whoosh"},
+  "story": {
+    "structure": ["setup", "comparison"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "first year pin shown"},
+      {"t": 1.8, "role": "comparison", "what": "later year pin lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) one wide precomp slid with position keyframes and motion blur; pin scale keyframes with overshoot",
+    "remotion_approach": "flex row of year stops inside a translated container; spring() pin scale; CSS blur or motion-blur trail during the slide",
+    "assets_needed": "one image per year",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Pin-on-axis whip between timeline stops",
+      "technique_tags": ["scale-burst", "trail-motion-blur"],
+      "t_start": 0.1, "t_end": 1.8,
+      "what": "A photo pin pops above a dot on a dashed axis, then the axis whips sideways so the next stop's pin lands in the same screen spot.",
+      "why_it_works": "Keeping the focal spot fixed lets the viewer compare two images without searching; the whip says 'time passed'.",
+      "sequence": ["pin scales up from small with overshoot", "short hold", "axis slides one stop with blur", "next pin rests at centre"],
+      "timing_easing": "pop ~0.3 s, slide ~0.6 s ease-in-out (est.)",
+      "requirements": "one image per stop",
+      "suitable_for": "then vs now, year jumps, version history",
+      "unsuitable_for": "many stops in a row (gets repetitive)",
+      "variations": "vertical axis; zoom-out at the end to show all stops",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "functional and readable, but generic pin styling and grungy specks keep it stock",
+  "notable": false
+}

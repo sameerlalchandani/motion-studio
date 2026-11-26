@@ -1,0 +1,88 @@
+{
+  "code": "43bvd32w",
+  "title": "Glowing Text with Bold Red Underline",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 12 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one short CTA phrase in glowing yellow over a thick red bar that wipes in under it",
+    "purpose": "call-to-action or emphasis card with a highlighter-bar accent",
+    "audience": "short-form social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["outro-cta", "title-card"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred line; red bar sits behind the lower half of the letters and spans the phrase width plus margin",
+    "palette_note": "black ground, saturated yellow type with warm glow, coral-red bar",
+    "lighting": "glow on type and bar",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "phrase > bar"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded grotesk sans (est.)",
+    "weights_scale": "bold, ~5% H cap height",
+    "placement": "centred",
+    "line_breaks": "1 line, 3 words",
+    "kinetic": ["highlight-box", "static"],
+    "readability": "high; holds ~3 s"
+  },
+  "motion": {
+    "summary": "The phrase is already on screen; a thick red bar grows from the left edge behind the lower half of the text until it spans the phrase. After it lands the text and bar gently breathe with small scale and position wobbles.",
+    "techniques": ["reveal-by-shape-wipe", "ease-out-entrance", "continuous-loop"],
+    "easing": "bar width ease-out, landing ~1.0 s; later wobble is soft sine-like (est.)",
+    "timing": "bar grows 0.1–1.0 s; hold 1.0–2.53 s and 2.7–4.03 s (measured holds); small motion bump ~2.6–3.2 s (strip)",
+    "principles": "follow-through: slight settle wobble after the bar lands",
+    "relationships": "bar is layered behind text, not over it, so letters stay readable"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one wipe, long hold with a light breath"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["cta"],
+    "beats": [
+      {"t": 0.1, "role": "cta", "what": "phrase visible"},
+      {"t": 1.0, "role": "emphasis", "what": "bar fully under phrase"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layer rectangle with scale X anchored left, Glow on text",
+    "remotion_approach": "absolutely positioned div behind text; scaleX 0→1 with transform-origin left and Easing.out; subtle sin() breathing after",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Half-height highlighter bar grows behind a line",
+      "technique_tags": ["highlight-box", "reveal-by-shape-wipe"],
+      "t_start": 0.1, "t_end": 1.0,
+      "what": "A thick bar covering roughly the lower half of the letters grows from the left behind a phrase, like a marker highlight.",
+      "why_it_works": "Covering only the lower half keeps letter tops crisp against black while the bar adds weight and colour contrast.",
+      "sequence": ["text on screen", "bar starts as a sliver at left", "bar extends past the last letter", "settle and breathe"],
+      "timing_easing": "~0.9 s, ease-out (est.)",
+      "requirements": "one line of bold text, an accent colour that contrasts with the type",
+      "suitable_for": "CTAs, key phrases, end cards",
+      "unsuitable_for": "multi-line paragraphs",
+      "variations": "bar grows from centre; bar skewed; bar under one word only",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear, but yellow-on-red with glow is loud and generic",
+  "notable": false
+}

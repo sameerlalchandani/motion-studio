@@ -1,0 +1,106 @@
+{
+  "code": "vn9anubh",
+  "title": "Smartphone Notification Flow",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.90 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a relatable line, a phone swinging in with notification chips around it, then a task checklist that ticks itself off as the camera pushes in",
+    "purpose": "problem-to-solution teaser: notification overload, then tasks done",
+    "audience": "productivity and SaaS audiences",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["hook-opener", "app-demo", "list-reveal"],
+    "tone": ["warm-friendly", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; small centred line; phone centred with chips floating left and right; then a left-aligned checklist that grows to fill the frame",
+    "palette_note": "sky-blue to white gradient; dark phone; white chips with blue labels; then white page with violet check circles and dark grey text",
+    "lighting": "soft gradient, phone shadow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "line > phone + chips > checklist"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) (est.)",
+    "weights_scale": "hook ~2% H; checklist title ~4% H bold, items ~2.5% H growing with zoom",
+    "placement": "centred, then left-aligned list",
+    "line_breaks": "one item per line",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "medium early (small), high once zoomed"
+  },
+  "motion": {
+    "summary": "A short line types with a swoosh drawn over it, then a phone swings in from the left edge and rotates upright while notification chips pop in around it. The scene blurs to a checklist whose items type in and tick one by one as the camera keeps pushing in and scrolling down.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "stagger-cascade", "device-mockup-scroll"],
+    "easing": "ease-out on the phone swing; long ease-in-out push (est.)",
+    "timing": "line + swoosh 0.1–0.6 s; phone swing 0.8–1.6 s (peaks ~0.8 and 1.1 s); chips 1.4–2.0 s; blur cut to list ~2.6 s (peak); items type 3.0–4.1 s; push-in 4.3–5.3 s (peak ~4.8 s); scroll and zoom 5.5–6.3 s (peak ~6.0 s); hold 6.17–6.93 s (measured)",
+    "principles": "overlap: chips pop while the phone is still settling",
+    "relationships": "chips orbit the phone; camera follows list progress"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.5, "type": "blur-transition", "duration": 0.4, "basis": "estimated", "note": "phone scene blurs out to the checklist"}
+    ],
+    "rhythm": "three beats, accelerating push at the end"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "tilt"],
+    "perspective": "2D with a rotating phone",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["phone-mockup", "notification", "illustration-character", "other:checklist"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "problem", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "relatable line"},
+      {"t": 1.8, "role": "problem", "what": "phone surrounded by notifications"},
+      {"t": 4.6, "role": "payoff", "what": "tasks ticked off"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) phone PNG with rotation keys, chip precomps, checkbox shape layers, camera null scale/position",
+    "remotion_approach": "phone Img with rotate/translate spring; chips stagger; list items with checkbox fill on frame offsets; container scale/translate for push",
+    "assets_needed": "phone mockup, avatars",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Checklist ticks itself as the camera pushes in",
+      "technique_tags": ["stagger-cascade", "push-in"],
+      "t_start": 3.0, "t_end": 6.3,
+      "what": "A task list types in line by line, and checkboxes fill one after another while the camera pushes closer and scrolls, until the ticked items fill the frame.",
+      "why_it_works": "Progress made visible; the push adds momentum, so finishing tasks feels satisfying.",
+      "sequence": ["title and first items type", "first checks fill", "camera pushes in", "scroll to lower items as they tick"],
+      "timing_easing": "~3.3 s; checks ~0.3 s apart (est.)",
+      "requirements": "list UI",
+      "suitable_for": "productivity, onboarding, to-do features",
+      "unsuitable_for": "non-task content",
+      "variations": "strike-through on completion; progress bar at the top",
+      "basis": "estimated"
+    },
+    {
+      "family": "OBJ",
+      "name": "Phone swings upright with notification chips around it",
+      "technique_tags": ["ease-out-entrance", "stagger-cascade"],
+      "t_start": 0.8, "t_end": 2.0,
+      "what": "A phone enters from the frame edge tilted, rotates upright to centre, and small notification chips with avatars pop out around it.",
+      "why_it_works": "Shows 'too many pings' instantly; the swing gives the phone weight.",
+      "sequence": ["phone enters tilted from left", "rotates upright", "chips pop left and right"],
+      "timing_easing": "~1.2 s, ease-out (est.)",
+      "requirements": "phone mockup, chip UI",
+      "suitable_for": "notification, communication, problem setups",
+      "unsuitable_for": "desktop products",
+      "variations": "chips multiply until they cover the phone",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear narrative arc, but small hook text with a typo-style placeholder, generic mockups and a blank end",
+  "notable": false
+}

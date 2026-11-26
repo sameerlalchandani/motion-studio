@@ -1,0 +1,65 @@
+{
+  "code": "4m4n5klk",
+  "title": "Rotating Footage Showcase Pt.1 · 8 Card Ring",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "scattered footage cards fly together into a horizontal 3D ring that spins and slows to a front-facing card",
+    "purpose": "gallery opener that gathers loose media into one spinning carousel",
+    "audience": "creators, studios, product teams showing a set of clips",
+    "genre": ["slideshow-photo-montage", "3d-motion-product-viz"],
+    "use_case": ["feature-showcase", "intro"],
+    "tone": ["calm", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; ring centred, ~55% W, cards roughly square",
+    "palette_note": "grainy off-white ground with soft pastel blue and faint coral swirls; colour comes only from the footage",
+    "lighting": "flat, no shadows",
+    "depth": "true-3d",
+    "texture": "fine film grain over a blurred pastel swirl",
+    "hierarchy": "front card > side cards > background"
+  },
+  "typography": {"present": false, "faces": "n/a (placeholder labels on cards only)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "Small cards drift in scattered space, then rush toward the centre with motion blur and snap into a ring. The ring spins quickly and decelerates over about four seconds until one card faces the camera.",
+    "techniques": ["carousel-wheel", "orbit-rotation", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "fast gather then long exponential ease-out on the spin (flow peak ~1.0 s, decaying to ~5 s on strip)",
+    "timing": "scattered drift 0–0.6 s; gather 0.6–1.2 s; spin 1.2–5.0 s; hold 5.1–6.07 s (measured hold)",
+    "principles": "follow-through: the spin bleeds off slowly after the gather; slow-out dominates",
+    "relationships": "all cards share one ring pivot, so they read as a single object once assembled"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one burst then long deceleration to a hold"},
+  "camera_3d": {"moves": ["static", "pull-out"], "perspective": "perspective camera slightly above ring centre", "parallax": "natural from ring depth", "lighting_materials": "unlit footage planes"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 0.1, "role": "setup", "what": "loose cards scattered"}, {"t": 1.2, "role": "reveal", "what": "cards lock into a ring"}, {"t": 5.1, "role": "payoff", "what": "ring stops on a front card"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers parented to a null rotating on Y, position keys from scattered to ring, motion blur on",
+    "remotion_approach": "R3F group with N planes placed by angle; lerp each plane from random start to ring slot; group rotation.y = spin * (1 - easeOutExpo(t))",
+    "assets_needed": "8 clips or images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Scatter-to-ring gather with decelerating spin",
+      "technique_tags": ["carousel-wheel", "trail-motion-blur"],
+      "t_start": 0.6, "t_end": 5.1,
+      "what": "Loose cards rush inward and lock into a horizontal ring that spins fast, then bleeds speed until a single card faces front.",
+      "why_it_works": "The gather turns chaos into order, and the long slow-out lets the eye land on a chosen hero item.",
+      "sequence": ["cards drift scattered", "all accelerate toward ring slots", "ring spins at max speed", "exponential slow-down to front card"],
+      "timing_easing": "gather ~0.6 s, spin ~3.8 s, expo ease-out (est. from strip)",
+      "requirements": "6–12 images or clips",
+      "suitable_for": "gallery intros, 'pick of the week' reveals",
+      "unsuitable_for": "anything that needs the cards read during motion",
+      "variations": "ring tilts while slowing; stop card scales up into full frame",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean 3D carousel with a nice slow-out; generic pastel grain look and no typography",
+  "notable": false
+}

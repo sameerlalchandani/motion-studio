@@ -1,0 +1,95 @@
+{
+  "code": "32e02s6s",
+  "title": "Text and 3-Image Animation with Audience Engagement",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–4.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a two-line headline with a scribble accent, three image cards sliding in beside it, then a silhouetted crowd rising in the foreground",
+    "purpose": "present a title and three images as if on a stage to an audience",
+    "audience": "event promos, creators, talks",
+    "genre": ["event-promo", "2d-motion-graphics"],
+    "use_case": ["title-card", "feature-showcase", "announcement"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "headline centred first, then right-aligned with three landscape cards in a row to its left; crowd silhouettes across the bottom third",
+    "palette_note": "charcoal radial ground; white heavy type; violet hand-drawn scribble; placeholder cards in pink, violet, blue; black crowd silhouettes",
+    "lighting": "stage-like centre lift; silhouettes in front read as backlit",
+    "depth": "layered-2.5d",
+    "texture": "hand-drawn scribble stroke",
+    "hierarchy": "headline > image row > crowd"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed grotesk caps (est.)",
+    "weights_scale": "~6% W first, ~3.5% W after the reflow",
+    "placement": "centre, then right end of the row",
+    "line_breaks": "2 lines, words stacked",
+    "kinetic": ["word-by-word", "scale-pop", "underline-draw"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "Words slam in one by one and a scribble loop draws beside the last word. The headline then shrinks right as three image cards whip in from the left into a row, and finally a crowd of head silhouettes pops up from the bottom edge as if watching.",
+    "techniques": ["stagger-cascade", "path-draw-stroke", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "punchy pops; strong ease-out on the card slide with blur (est.)",
+    "timing": "black 0.0–0.37 s (cut at ~0.37 s); words 0.6–1.2 s; scribble 1.0–1.6 s; reflow and cards 1.7–2.4 s (strip plateau); crowd rises ~2.9–3.05 s (strip spike); hold 3.04–4.04 s (measured)",
+    "principles": "overlap: headline shrinks while cards arrive",
+    "relationships": "the headline makes room for the cards; the crowd frames everything as on-stage"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [{"t": 1.8, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "cards push in from the left, headline reflows right"}],
+    "rhythm": "slams, scribble, slide, crowd pop, hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "crowd foreground vs stage", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "hand-drawn-doodle", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "proof"],
+    "beats": [{"t": 1.07, "role": "hook", "what": "headline built"}, {"t": 2.4, "role": "setup", "what": "three images in a row"}, {"t": 3.0, "role": "proof", "what": "audience silhouettes appear"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers with scale pops, hand-drawn stroke with trim paths, card pre-comps sliding with motion blur, silhouette PNG rising",
+    "remotion_approach": "staggered spring scale for words; SVG scribble dashoffset; flex row with spring translateX; crowd PNG translateY from below",
+    "assets_needed": "three images, crowd-silhouette PNG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Foreground crowd silhouettes turn a slide into a stage",
+      "technique_tags": ["ease-out-entrance"],
+      "t_start": 2.9, "t_end": 3.1,
+      "what": "Once the content is laid out, a row of black head-and-shoulder silhouettes pops up along the bottom edge, overlapping the content slightly.",
+      "why_it_works": "One added layer reframes the whole layout as a live presentation and implies social proof without any text.",
+      "sequence": ["content row settles", "silhouette strip rises from below in ~3 frames", "holds overlapping the lower content"],
+      "timing_easing": "~0.15 s pop (est. from strip spike)",
+      "requirements": "crowd-silhouette asset",
+      "suitable_for": "event promos, talk announcements, launch reveals",
+      "unsuitable_for": "dense lower-third content",
+      "variations": "crowd bobs to the beat; phone screens light up in the crowd",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Headline yields to an incoming image row",
+      "technique_tags": ["push-slide", "kinetic-stack"],
+      "t_start": 1.7, "t_end": 2.4,
+      "what": "A centred headline shrinks and slides to one end while a row of cards whips in from the other side to fill the space.",
+      "why_it_works": "The headline stays on screen as a label for the images, so the viewer keeps context while new content arrives.",
+      "sequence": ["headline centred and large", "headline scales down toward the right", "cards slide in from the left with blur", "row settles"],
+      "timing_easing": "~0.7 s, ease-out (est.)",
+      "requirements": "short headline, 2–4 images",
+      "suitable_for": "feature sets, gallery intros",
+      "unsuitable_for": "long headlines",
+      "variations": "headline moves to the top; cards rise from below",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the crowd layer is a clever cheap reframing; the rest is competent stock",
+  "notable": false
+}

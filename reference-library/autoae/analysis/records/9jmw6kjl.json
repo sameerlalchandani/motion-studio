@@ -1,0 +1,89 @@
+{
+  "code": "9jmw6kjl",
+  "title": "Hand-Drawn Red Strike-Through Text",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.47 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three-line list where items get struck through in red and a correction is typed beside each",
+    "purpose": "show an edit: cross out wrong options and annotate the replacement",
+    "audience": "educational / creator social viewers",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["list-reveal", "comparison"],
+    "tone": ["minimal-editorial", "playful"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "small centred 3-line block; annotations sit offset above-right of line 1 and below-right of line 3",
+    "palette_note": "pure white ground, black type, red hand-drawn strike lines",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "list lines > annotations > strike marks"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans semibold (Poppins-like) (est.)",
+    "weights_scale": "semibold, small ~2% H after the initial shrink; annotations same face",
+    "placement": "centred block",
+    "line_breaks": "one item per line",
+    "kinetic": ["scale-pop", "typewriter", "underline-draw"],
+    "readability": "medium; type ends small in frame"
+  },
+  "motion": {
+    "summary": "The list shrinks in from a larger size and settles. Then a red hand-drawn line strikes through line 1 and a note types on above it with a cursor; the same happens to line 3 with a note below.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance"],
+    "easing": "shrink is a fast ease-out (flow spike ~0.4 s); strike draw ~linear (est.)",
+    "timing": "shrink 0.2–0.7 s; strike 1 ~2.0–2.2 s, note 1 types ~2.5–3.0 s; strike 2 ~3.9–4.4 s, note 2 types ~4.4–4.8 s; holds measured 0.77–2.5, 2.57–4.4, 4.47–6.5 s",
+    "principles": "none beyond clean ease-out",
+    "relationships": "each strike is immediately followed by its annotation, forming a cause-effect pair"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "long read-friendly holds between two identical edit beats"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["hand-drawn-doodle"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "payoff"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "list settles"},
+      {"t": 2.1, "role": "comparison", "what": "item 1 struck, replacement typed"},
+      {"t": 4.4, "role": "payoff", "what": "item 3 struck, replacement typed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) Trim Paths on hand-drawn shape layers, typewriter text animator with cursor",
+    "remotion_approach": "SVG path strokeDashoffset for strike; slice text by frame for typewriter with blinking '_' cursor",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Strike-through then typed margin correction",
+      "technique_tags": ["path-draw-stroke", "typewriter"],
+      "t_start": 2.0, "t_end": 4.8,
+      "what": "A red pen line crosses out one list item, then a short replacement types on in the margin next to it with a cursor. Repeated for another item.",
+      "why_it_works": "Mimics editing a draft; the viewer sees what's wrong and what replaces it in one glance.",
+      "sequence": ["red strike draws across line", "short pause", "annotation types beside it with cursor", "hold, repeat on next item"],
+      "timing_easing": "strike ~0.3 s, typing ~0.5 s, hold ~1.5 s between edits (est.)",
+      "requirements": "list of short lines, accent colour",
+      "suitable_for": "myth vs fact, before/after wording, 'don't do X, do Y'",
+      "unsuitable_for": "dense lists, fast cuts",
+      "variations": "replacement slides in over the struck line; scribble-out instead of a strike; checkmark on the survivor",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear idea and clean, but the type is tiny in frame and the placement of annotations feels loose",
+  "notable": false
+}

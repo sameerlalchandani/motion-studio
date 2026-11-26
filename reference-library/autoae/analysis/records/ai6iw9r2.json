@@ -1,0 +1,72 @@
+{
+  "code": "ai6iw9r2",
+  "title": "Futuristic Dashboard Gauge Animation",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a money figure under a rain of footage cards, then a semicircular gauge that fills to a percentage with a label",
+    "purpose": "stat beat: show the context clips, then dial in a key percentage",
+    "audience": "finance and business creators",
+    "genre": ["data-viz-infographic", "social-creator"],
+    "use_case": ["stat-highlight", "chart-story"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "big figure centred low; footage cards pile in the upper half at angles; gauge arc centred over the figure with percentage inside",
+    "palette_note": "black ground; white figure; arc gradient green to yellow to red; percentage in hot red-pink with a red radial glow behind it",
+    "lighting": "radial red glow behind the gauge",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "percentage > gauge > money figure > background cards"
+  },
+  "typography": {"present": true, "faces": "heavy sans (est.)", "weights_scale": "figure ~6% W; percentage ~8% W; label ~2.5% W", "placement": "centred stack", "line_breaks": "one item per line", "kinetic": ["counter-roll", "blur-in"], "readability": "high"},
+  "motion": {
+    "summary": "A money figure sits alone, then footage cards fall in from the top and pile up at angles. The pile dims, a gauge arc sweeps around, the percentage fades up in the middle and a label blurs in beneath.",
+    "techniques": ["physics-drop", "collage-pop", "path-draw-stroke", "glow-pulse"],
+    "easing": "cards drop with a slight bounce; arc sweep ease-out (est.)",
+    "timing": "hold 0–1.1 s (measured); cards fall 1.3–3.4 s; dim at ~4.0 s (scene detector flags ~4.1 s); arc draws 4.3–5.4 s; label 6.1–7.2 s; hold 8.27–10.23 s (measured)",
+    "principles": "overlap: cards land while the next ones are falling; staging: dimming the pile pushes the gauge forward",
+    "relationships": "cards become a dimmed backdrop for the gauge; figure stays fixed throughout"
+  },
+  "editing": {"shot_count": 2, "transitions": [{"t": 4.1, "type": "other:dim-to-background", "duration": 0.4, "basis": "estimated", "note": "pile darkens to become the gauge's backdrop"}], "rhythm": "quiet open, busy pile, calm data beat, long hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["progress-ring", "counter-number", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof", "emphasis"],
+    "beats": [
+      {"t": 0.7, "role": "setup", "what": "money figure appears"},
+      {"t": 2.0, "role": "proof", "what": "context clips pile in"},
+      {"t": 5.4, "role": "emphasis", "what": "gauge reads the percentage"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage precomps with position/rotation keys and bounce, adjustment layer darkening, shape-layer arc with gradient stroke and Trim Paths",
+    "remotion_approach": "card divs with gravity spring; overlay div opacity for the dim; SVG arc with conic/linear gradient and dashoffset; radial-gradient glow",
+    "assets_needed": "3–5 clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Media pile dims into a backdrop for a gauge reading",
+      "technique_tags": ["collage-pop", "path-draw-stroke", "progress-ring"],
+      "t_start": 1.3, "t_end": 7.2,
+      "what": "Footage cards rain down and pile up, then the pile darkens and a half-ring gauge sweeps on in front with a big percentage.",
+      "why_it_works": "The clips give context and the dimming hands attention to the number without removing that context.",
+      "sequence": ["cards fall in from the top at angles", "pile settles", "pile darkens", "arc sweeps left to right with green-to-red gradient", "percentage and label appear"],
+      "timing_easing": "pile ~2 s; arc ~1.1 s ease-out (est.)",
+      "requirements": "several clips, a gradient arc",
+      "suitable_for": "risk/score stats, 'X% of people' beats",
+      "unsuitable_for": "precise multi-value data",
+      "variations": "needle instead of fill; counter rolls with the arc; pile blurs instead of darkens",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear stat delivery; traffic-light gradient and emoji label are cheap, and the pile is cluttered",
+  "notable": false
+}

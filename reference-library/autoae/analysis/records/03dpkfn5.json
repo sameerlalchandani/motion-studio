@@ -1,0 +1,106 @@
+{
+  "code": "03dpkfn5",
+  "title": "Car Drive Text Reveal Animation 2 Headline Statements",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–3.97 s) + motion strip + 1 strip 0.87–1.47 s @29.97fps (19 frames)",
+  "content": {
+    "subject": "a top-down car drives up the frame over coloured road-marking stripes, revealing two vertical lines of text in its wake, with a jittery stop-motion feel",
+    "purpose": "kinetic headline reveal with a vehicle as the 'pen'",
+    "audience": "social viewers, automotive or delivery brands",
+    "genre": ["kinetic-typography", "2d-motion-graphics", "product-ad"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["energetic", "playful", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; car centred and moving up; text runs vertically (rotated 90°) up the centre behind it; stripe columns on the left",
+    "palette_note": "light grey ground with a soft vignette; lime, cobalt and magenta stripe blocks; red and blue headline lines; car photo in deep blue",
+    "lighting": "flat top-down, slight paper texture around the car",
+    "depth": "flat-2d",
+    "texture": "paper texture and frame jitter",
+    "hierarchy": "car > two text lines > stripes"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed grotesk caps (Roboto Condensed-like) (est.)",
+    "weights_scale": "line 1 ~6% W red, line 2 ~4.5% W blue, both caps",
+    "placement": "vertical, centre column, reading bottom-to-top",
+    "line_breaks": "two parallel lines",
+    "kinetic": ["other:wake-mask-reveal", "slide-in"],
+    "readability": "medium; vertical text and jitter slow reading"
+  },
+  "motion": {
+    "summary": "A car drops into the lane from the top after quick flash-cuts, then drives upward while the camera follows; the headline is unmasked behind its tail as if laid down by the car. Everything is animated on twos with random positional jitter, giving a hand-made stop-motion wobble, and the stripes scroll past to sell speed.",
+    "techniques": ["mask-reveal", "other:stop-motion-jitter", "continuous-loop"],
+    "easing": "roughly constant speed; motion is stepped rather than eased (measured from strip)",
+    "timing": "flash cuts at 0.27 and 0.43 s (measured); car drives 0.4–2.0 s; text revealed 0.5–2.2 s; text scrolls out 2.2–3.7 s; stripes continue to 4.0 s; car and stripes shift on alternate frames with sideways jitter of a few % W (measured from strip @29.97fps)",
+    "principles": "secondary action: jitter and stripe scroll give energy while the main move is simple",
+    "relationships": "text mask edge is tied to the car's rear bumper"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.27, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "quick flash-cut intro"},
+      {"t": 0.43, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "into the drive"}
+    ],
+    "rhythm": "staccato on-twos rhythm throughout"
+  },
+  "camera_3d": {
+    "moves": ["follow", "shake"],
+    "perspective": "top-down orthographic",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["3d-object", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 0.4, "role": "hook", "what": "car enters"},
+      {"t": 1.8, "role": "reveal", "what": "both lines fully written"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) car PNG with position keyframes, text with a track matte parented to the car, Posterize Time at 15fps and wiggle() on position/rotation",
+    "remotion_approach": "compute a stepped frame (Math.floor(frame/2)*2) for all motion; random(seed) offsets per step for jitter; text clip-path height tied to car y",
+    "assets_needed": "top-down vehicle cut-out",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Moving object unmasks the headline in its wake",
+      "technique_tags": ["mask-reveal", "other:object-as-pen"],
+      "t_start": 0.5, "t_end": 2.2,
+      "what": "An object travels along the text direction and the copy is revealed only behind it, as if written by the object's passage.",
+      "why_it_works": "Links product and message physically; the reveal speed equals the object's speed so it reads as cause and effect.",
+      "sequence": ["object enters at one end of the text line", "travels along it", "mask edge follows its trailing edge", "full line visible after it passes"],
+      "timing_easing": "~1.7 s, constant speed (measured)",
+      "requirements": "a cut-out vehicle or object, text aligned to its path",
+      "suitable_for": "automotive, delivery, sports, travel brands",
+      "unsuitable_for": "long headlines",
+      "variations": "object leaves a coloured trail that becomes a highlight bar",
+      "basis": "measured"
+    },
+    {
+      "family": "FX",
+      "name": "On-twos stop-motion jitter",
+      "technique_tags": ["other:stop-motion-jitter"],
+      "t_start": 0.4, "t_end": 4.0,
+      "what": "All elements update every second frame and get small random position offsets each step, so smooth motion becomes a handmade, boiling wobble.",
+      "why_it_works": "Adds texture and energy to simple moves and makes digital assets feel crafted and analogue.",
+      "sequence": ["hold each pose 2 frames", "offset x/rotation randomly a few px per step", "keep main path continuous"],
+      "timing_easing": "15 steps/s inside a 29.97 fps container (measured)",
+      "requirements": "none",
+      "suitable_for": "playful, retro, collage or zine styles",
+      "unsuitable_for": "premium smooth product work",
+      "variations": "on threes for rougher feel; jitter only on accents",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "fun object-as-pen idea with deliberate stop-motion texture; vertical text hurts reading and the car photo is generic",
+  "notable": false
+}

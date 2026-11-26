@@ -1,0 +1,80 @@
+{
+  "code": "b7pqdexy",
+  "title": "Golden Text Flip with Explanation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.50 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a big money figure types on, blurs away, and is replaced by a footage card with an explanation line over it",
+    "purpose": "number hook followed by its context, for social explainers",
+    "audience": "finance and story-time creators",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["stat-highlight", "hook-opener"],
+    "tone": ["bold-loud", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; giant figure centred, then a portrait card centred with a one-line caption crossing it at mid-height",
+    "palette_note": "dark violet ground with faint grid; saturated yellow figure; caption yellow with an orange-red glow; teal placeholder card",
+    "lighting": "glow on type; card dims behind the caption",
+    "depth": "layered-2.5d",
+    "texture": "faint warped grid",
+    "hierarchy": "figure (beat 1) > caption > card (beat 2)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans for the figure; rounded heavy sans for the caption (est.)",
+    "weights_scale": "figure ~20% H; caption ~5% H",
+    "placement": "centred",
+    "line_breaks": "one line each",
+    "kinetic": ["typewriter", "blur-in", "swap-replace"],
+    "readability": "high; figure holds ~1.3 s, caption ~1.5 s"
+  },
+  "motion": {
+    "summary": "The figure types on character by character and holds, then smears out with a horizontal blur. A footage card flips in, the caption types across it and the card darkens so the caption reads on top.",
+    "techniques": ["trail-motion-blur", "card-flip", "ease-out-entrance"],
+    "easing": "blur exit ease-in; card entry ease-out with slight rotation settle (est.)",
+    "timing": "figure 0.1–0.6 s; hold 0.67–1.57 s (measured); blur-out ~1.8–2.0 s; card flips in ~2.0–2.4 s; caption 2.6–3.0 s; card dims 3.3–3.9 s; hold to 4.5 s",
+    "principles": "follow-through: the card keeps a slight tilt drift after landing",
+    "relationships": "card dims exactly when the caption completes, handing focus to the text"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.8, "type": "blur-transition", "duration": 0.5, "basis": "estimated", "note": "figure blurs out as the card flips in"}],
+    "rhythm": "two beats: the number, then the explanation"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "2D with a 3D-rotating card", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation"],
+    "beats": [{"t": 0.6, "role": "hook", "what": "big figure complete"}, {"t": 3.0, "role": "explanation", "what": "caption over footage card"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) source text typewriter; directional blur keyframes; 3D layer card with Y-rotation; caption with glow; card opacity/brightness drop",
+    "remotion_approach": "slice() typewriter; filter: blur() keyed on exit; card with rotateY spring and perspective; brightness() filter ramp",
+    "assets_needed": "one portrait clip",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "STORY",
+      "name": "Number hook, then dimmed footage under the explanation line",
+      "technique_tags": ["swap-replace", "card-flip"],
+      "t_start": 0.1, "t_end": 3.9,
+      "what": "A single big figure owns the screen first, then blurs away into a footage card with a caption laid across it. The card darkens once the caption lands so the line reads cleanly.",
+      "why_it_works": "The number grabs attention alone; the footage then gives context without competing, because it dims behind the words.",
+      "sequence": ["figure types on and holds", "figure blurs out", "card flips in", "caption types across the card", "card dims"],
+      "timing_easing": "~1.3 s per beat; transitions ~0.4 s (est.)",
+      "requirements": "one figure, one clip, one caption",
+      "suitable_for": "salary, price, stat hooks with a reveal",
+      "unsuitable_for": "multi-number comparisons",
+      "variations": "figure counts up instead of typing; card slides up from bottom",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful two-beat structure; yellow-on-violet glow styling and placeholder skull card are cheap",
+  "notable": false
+}

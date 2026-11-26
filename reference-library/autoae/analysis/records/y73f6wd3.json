@@ -1,0 +1,73 @@
+{
+  "code": "y73f6wd3",
+  "title": "Sliding Image Set with Stretch Text Reveal",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.00 s) + motion strip + 1 strip 1.5–2.7 s @10fps (13 frames)",
+  "content": {
+    "subject": "a long train of image cards that races across the frame, with a headline riding in on its tail",
+    "purpose": "fast montage flick that resolves to a title",
+    "audience": "creator and social viewers",
+    "genre": ["social-creator", "kinetic-typography"],
+    "use_case": ["section-transition", "title-card"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "horizontal band of cards across mid-frame; headline centred after",
+    "palette_note": "near-black ground with vignette; cards from media; warm-yellow headline with soft glow",
+    "lighting": "glow on headline",
+    "depth": "flat-2d",
+    "texture": "strong horizontal motion blur on the cards",
+    "hierarchy": "headline after cards pass"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans caps (est.)",
+    "weights_scale": "~5% H",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["slide-in", "stretch-squash"],
+    "readability": "high once settled"
+  },
+  "motion": {
+    "summary": "A strip of cards streaks in from the right and races leftward across the frame with heavy blur, accelerating and decelerating in waves. As the last card leaves, the headline enters right behind it from the right edge and glides to centre.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "card train moves in surges (multiple flow peaks); text decelerates to rest (measured on strip)",
+    "timing": "train enters 0.5 s; surges ~1.0, 1.4, 1.8 s; last card exits ~2.3 s; headline enters 1.95 s at right edge, reaches centre ~2.7 s (measured on strip); hold 2.97–4.03 s (measured)",
+    "principles": "follow-through: the headline is towed by the train and keeps sliding after it leaves",
+    "relationships": "headline shares the train's direction and speed, so it reads as the final car"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 1.95, "type": "element-carry-over", "duration": 0.8, "basis": "measured", "note": "headline rides in on the tail of the card train"}], "rhythm": "fast surging flick, then a calm title hold"},
+  "camera_3d": {"moves": ["pan"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["photo-frames", "video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "reveal"], "beats": [{"t": 1.0, "role": "setup", "what": "montage streaks past"}, {"t": 2.7, "role": "reveal", "what": "title settles"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) row of image layers parented to a null with position keyframes and motion blur; text parented to trail the last card",
+    "remotion_approach": "flex row of cards inside a translateX wrapper (multi-key interpolate for surges); text placed after the last card in the same row, so it arrives naturally; CSS blur ∝ velocity",
+    "assets_needed": "6–10 images",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Title rides in as the last car of an image train",
+      "technique_tags": ["element-carry-over", "trail-motion-blur", "push-slide"],
+      "t_start": 0.5, "t_end": 2.7,
+      "what": "A long strip of images whips across the frame in surges, and the title sits at the end of the same strip, so it slides in behind the last image and decelerates to centre.",
+      "why_it_works": "One continuous motion does both the montage and the title entrance; nothing has to cut.",
+      "sequence": ["strip enters from right edge", "races left in 2–3 surges with blur", "last image exits left", "title, attached at the tail, glides to centre", "hold"],
+      "timing_easing": "~2.2 s; final ~0.7 s ease-out on the title (measured)",
+      "requirements": "image set, motion blur",
+      "suitable_for": "montage openers, recap flicks, chapter titles",
+      "unsuitable_for": "slow reflective pieces",
+      "variations": "vertical train for portrait; logo as the last car",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple but clever continuity between montage and title; blur hides the images entirely",
+  "notable": false
+}

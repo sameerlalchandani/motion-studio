@@ -1,0 +1,105 @@
+{
+  "code": "bb7og5f3",
+  "title": "Number Counter Promo Stacked Photo Cards & Logo Reveal",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.37 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a user-count figure counting up as it rises into place between two card stacks, a repeated wordmark echo stack with an image band through its middle, a landscape card with a typed tagline, a scrolling column of footage cards, and a dark logo card",
+    "purpose": "social-proof promo: big user number, brand name, tagline, sample work, logo",
+    "audience": "creators and marketers",
+    "genre": ["logo-brand-ident", "kinetic-typography", "saas-software-demo"],
+    "use_case": ["stat-highlight", "logo-reveal", "feature-showcase", "outro-cta"],
+    "tone": ["minimal-editorial", "premium-luxury", "calm"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; centred throughout; counter at mid-height with card stacks above and below; wordmark repeated in 5 rows; tagline card centred, later shifted right beside a vertical card column; logo card full-bleed with margin",
+    "palette_note": "warm off-white ground, charcoal type, one violet accent (mark, small icons); dusk purple-pink landscape card; near-black teal logo card",
+    "lighting": "flat; soft card shadows",
+    "depth": "layered-2.5d",
+    "texture": "heavy vertical motion blur on echo rows",
+    "hierarchy": "number > label; centre wordmark > echoes; tagline > cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesque sans (large, regular) + italic serif tagline + small sans (est.)",
+    "weights_scale": "counter ~10% W; wordmark rows ~6% W; tagline ~4% W",
+    "placement": "centred",
+    "line_breaks": "single lines; tagline 2 lines",
+    "kinetic": ["counter-roll", "kinetic-stack", "typewriter", "slide-in"],
+    "readability": "high; each beat holds 1–2 s"
+  },
+  "motion": {
+    "summary": "The big figure rises from the bottom edge while its digits count up, settling between two stacks of photo cards that peek in from top and bottom. The wordmark then appears as a vertical echo stack with motion blur, and a photo band slides in behind the middle row; this zooms into a landscape card where the tagline types in an italic serif, which slides right as a column of footage cards scrolls on the left, ending on a dark logo card.",
+    "techniques": ["ease-out-entrance", "stagger-cascade", "trail-motion-blur", "mask-reveal", "device-mockup-scroll"],
+    "easing": "counter rise ease-out; echo rows settle with blur; card column scroll steady (est.)",
+    "timing": "counter rises 0.1–2.0 s; card stacks 1.8–2.9 s; cut 3.5 s (measured); echo stack 3.5–4.1 s with ticks ~3.6–4.5 s; band 4.1 s; tagline card 5.0 s (cut), typing 5.2–6.4 s; hold 6.87–7.67 s; card column 7.7–10.5 s; cut to logo 10.7 s; logo holds 12.7–14.4 s (holds measured)",
+    "principles": "overlap: card stacks arrive while the counter is still settling",
+    "relationships": "elements always enter on a vertical axis, giving the piece one consistent direction"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 3.5, "type": "hard-cut", "duration": 0.0, "basis": "measured"},
+      {"t": 4.1, "type": "mask-wipe", "duration": 0.3, "basis": "estimated", "note": "image band opens behind the centre wordmark row"},
+      {"t": 5.0, "type": "zoom-through", "duration": 0.3, "basis": "estimated", "note": "into the band image, which becomes the tagline card"},
+      {"t": 10.7, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "even 2–3 s beats, calm and corporate"
+  },
+  "camera_3d": {"moves": ["static", "push-in"], "perspective": "flat", "parallax": "slight between card stacks and counter", "lighting_materials": "n/a"},
+  "graphics": ["counter-number", "photo-frames", "video-footage-frames", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof", "reveal", "explanation", "cta"],
+    "beats": [
+      {"t": 2.0, "role": "proof", "what": "user count lands"},
+      {"t": 4.1, "role": "reveal", "what": "brand wordmark with band"},
+      {"t": 6.37, "role": "explanation", "what": "tagline typed"},
+      {"t": 13.53, "role": "cta", "what": "logo card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) slider-driven number with Y position; echo via repeated text layers with directional blur; band as a masked image layer; card column precomp moving on Y",
+    "remotion_approach": "counter = Math.round(interpolate(frame,…)); echo rows mapped with y offset and blur by |row-centre|; band with clip-path inset; tagline slice; column translateY",
+    "assets_needed": "6–8 photos/footage cards, a landscape plate, logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Wordmark echo stack with an image band through the centre row",
+      "technique_tags": ["kinetic-stack", "mask-reveal", "trail-motion-blur"],
+      "t_start": 3.5, "t_end": 5.0,
+      "what": "A word repeats in several rows with increasing blur away from the centre; then an image strip slides in behind only the middle row, making it the hero.",
+      "why_it_works": "Repetition gives presence and rhythm; the band picks one instance and doubles as the doorway into the next scene.",
+      "sequence": ["rows of the word settle vertically with blur", "centre row sharpens", "image band slides in behind the centre row", "camera pushes into the band image"],
+      "timing_easing": "~1.5 s; settle ease-out, band ~0.3 s (est.)",
+      "requirements": "a short wordmark; one wide image",
+      "suitable_for": "brand reveals, event names, chapter titles",
+      "unsuitable_for": "long names",
+      "variations": "echo rows scroll like a slot reel before locking; band is a video",
+      "basis": "estimated"
+    },
+    {
+      "family": "DATA",
+      "name": "Counter rises into place between card stacks",
+      "technique_tags": ["counter-roll", "ease-out-entrance"],
+      "t_start": 0.1, "t_end": 2.9,
+      "what": "A big number rises from below the frame while counting up, then stacks of photo cards slide in from top and bottom edges to frame it.",
+      "why_it_works": "Movement and counting together make the number feel like it is growing; the cards hint at the many users or works behind it.",
+      "sequence": ["number enters from the bottom, cropped", "digits count up as it rises", "label appears above", "card stacks peek in from top and bottom"],
+      "timing_easing": "~2 s rise ease-out; stacks ~0.5 s (est.)",
+      "requirements": "one big figure; a few photos",
+      "suitable_for": "user counts, milestones, social proof",
+      "unsuitable_for": "small or precise numbers",
+      "variations": "stacks fan open on landing; number overshoots and settles",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tasteful warm-neutral palette and good echo-stack device; long, flat holds and a generic logo end",
+  "notable": false
+}

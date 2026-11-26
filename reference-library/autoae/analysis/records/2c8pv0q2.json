@@ -1,0 +1,87 @@
+{
+  "code": "2c8pv0q2",
+  "title": "1-to-3 Branching Flowchart",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.53 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a tilted 3D flowchart where the camera travels from a main node down each branch, then pulls back to show the whole tree",
+    "purpose": "series or day-by-day plan overview: one topic splitting into three parts",
+    "audience": "YouTubers announcing a series, course creators",
+    "genre": ["2d-motion-graphics", "educational-explainer"],
+    "use_case": ["process-steps", "list-reveal", "announcement"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "main node left, three child nodes stacked right, joined by white elbow connectors; seen at a steep 3D angle",
+    "palette_note": "black ground with a dark woven-fabric texture and vignette; deep purple gradient node cards; bright violet numerals; white connectors and labels",
+    "lighting": "vignette; slight shading across cards",
+    "depth": "true-3d",
+    "texture": "woven fabric ground",
+    "hierarchy": "main node > child nodes > step numbers"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold italic rounded sans for labels; italic numerals (est.)",
+    "weights_scale": "label bold ~6% H in close shots; small eyebrow text above each label",
+    "placement": "inside node cards, numeral right-aligned",
+    "line_breaks": "eyebrow + label",
+    "kinetic": ["blur-in"],
+    "readability": "high in close shots, low in the final wide"
+  },
+  "motion": {
+    "summary": "The camera starts close on the main node, then flies along the connectors to each child in turn, each node blurring into focus as it arrives. It ends with a pull-back that reveals the full 1-to-3 tree at an angle.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "ease-out-entrance"],
+    "easing": "ease-in-out camera legs; stepped on alternate frames (est.)",
+    "timing": "main node 0.5–1.7 s; child 1 ~2.1 s; child 2 ~2.8 s; child 3 ~4.0 s; pull-back 5.2–6.2 s; hold to 7.57 s (from sheet ticks + strip)",
+    "principles": "overlap: the next connector draws while the camera is still moving",
+    "relationships": "camera follows the connector path, so nodes appear in reading order"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 2.0, "type": "whip-pan", "duration": 0.3, "basis": "estimated", "note": "detected cuts are fast camera moves between nodes"},
+      {"t": 5.3, "type": "other:pull-back-reveal", "duration": 0.8, "basis": "estimated"}
+    ],
+    "rhythm": "beat per node (~0.7–1.2 s), then a wide payoff"
+  },
+  "camera_3d": {"moves": ["follow", "pan", "pull-out"], "perspective": "3D perspective, steep yaw/tilt", "parallax": "node cards sit slightly off the ground plane", "lighting_materials": "flat cards over fabric texture"},
+  "graphics": ["flow-diagram", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "main node"},
+      {"t": 2.5, "role": "explanation", "what": "branches visited one by one"},
+      {"t": 6.0, "role": "payoff", "what": "whole tree revealed"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D camera animated along node positions, shape-layer connectors with trim paths, posterize time",
+    "remotion_approach": "nodes in a CSS 3D plane; camera = transform on the plane interpolated between per-node focus targets; connectors as SVG with dash draw",
+    "assets_needed": "none",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera walks the diagram node by node, then pulls back to the whole",
+      "technique_tags": ["other:camera-follow-path", "path-draw-stroke"],
+      "t_start": 0.5, "t_end": 6.2,
+      "what": "A close camera travels along the connectors of a tree diagram, framing each node as it appears, and finishes with a pull-back showing the full structure.",
+      "why_it_works": "Each node gets full-screen attention and readable type; the final wide gives the mental map, so detail comes before overview.",
+      "sequence": ["close on root", "connector draws, camera follows to child 1", "repeat for child 2, 3", "pull back to frame the full tree"],
+      "timing_easing": "~0.7–1.2 s per node, ease-in-out legs; ~0.8 s pull-back (est.)",
+      "requirements": "a small tree (1–5 nodes) laid out on one plane",
+      "suitable_for": "series outlines, process overviews, org charts",
+      "unsuitable_for": "large diagrams (too many legs)",
+      "variations": "flat orthographic version; reverse (wide first, then dive)",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong camera idea and readable nodes; fabric texture and italic purple styling feel stock",
+  "notable": false
+}

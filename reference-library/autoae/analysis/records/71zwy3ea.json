@@ -1,0 +1,88 @@
+{
+  "code": "71zwy3ea",
+  "title": "Door Reveal Text Entrance Effect",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a pair of doors swing open and a headline rushes out through them at the camera, then swaps for a final line",
+    "purpose": "playful 'opening' title, e.g. grand opening or new chapter",
+    "audience": "YouTube and social viewers",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "announcement", "intro"],
+    "tone": ["playful", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "small white double door centred ~17% W; text erupts to full width then settles centred ~25% W",
+    "palette_note": "near-black ground with soft vignette; white doors; saturated yellow (#F3DE09) heavy type with a thin dark edge",
+    "lighting": "dark doorway interior",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "text > doors"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed black grotesk (est.)",
+    "weights_scale": "full-bleed at peak, settles ~5% W cap height",
+    "placement": "centred, slightly drifting",
+    "line_breaks": "single line",
+    "kinetic": ["scale-pop", "3d-extrude-flip", "swap-replace"],
+    "readability": "medium; first line only fully readable ~0.4 s"
+  },
+  "motion": {
+    "summary": "Doors swing open on a tiny line of text inside, which then rushes forward through the doorway, filling the frame with a 3D tilt. It shrinks back and slides off to the right, and the final line swings in with a slight 3D wobble and holds.",
+    "techniques": ["scale-burst", "trail-motion-blur", "spring-overshoot"],
+    "easing": "very fast forward rush then ease-out shrink; final line settles with a wobble (est.)",
+    "timing": "doors open 0–0.2 s; rush to camera 0.2–0.5 s (flow peak ~0.35 s); shrink and drift 0.5–1.2 s; swap to final line ~1.3–1.6 s; hold 1.73–3.0 s (measured)",
+    "principles": "anticipation: tiny text inside the doorway before the rush",
+    "relationships": "text appears to come from inside the door frame toward the viewer"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.3, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "first line exits right, final line enters"}],
+    "rhythm": "instant burst, quick swap, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "3D text layers toward a static camera",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "doors open"},
+      {"t": 1.77, "role": "payoff", "what": "final line holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) door illustration with 3D Y-rotation; text 3D layer with z-position rush; motion blur",
+    "remotion_approach": "doors as two divs rotating on outer hinges with perspective; text translateZ/scale from 0.1 to 3 then back with spring; Sequence swap",
+    "assets_needed": "door illustration",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Text bursts out of an opening at the camera",
+      "technique_tags": ["scale-burst", "other:portal-burst"],
+      "t_start": 0.0, "t_end": 1.2,
+      "what": "A small opening (doors, box, portal) reveals tiny text that then rushes toward the camera, overshooting to fill the frame before settling.",
+      "why_it_works": "The opening gives a physical source for the text, and the rush-past-the-viewer makes a short title feel loud.",
+      "sequence": ["opening appears and opens", "tiny text visible inside", "text rushes forward to full-bleed", "text settles back to readable size"],
+      "timing_easing": "rush ~0.3 s, settle ~0.6 s ease-out (est.)",
+      "requirements": "an opening object",
+      "suitable_for": "openings, launches, 'new' announcements",
+      "unsuitable_for": "calm or premium tones",
+      "variations": "gift box lid pops; laptop lid opens",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun concept, but the door is clip-art and the first line is barely readable",
+  "notable": false
+}

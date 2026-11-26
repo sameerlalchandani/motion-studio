@@ -1,0 +1,109 @@
+{
+  "code": "esj7gohe",
+  "title": "Radar Grid Animation with 1 Bold Text Houston Kold Style Opener",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.30 s) + motion strip; no close-up",
+  "content": {
+    "subject": "red-on-black HUD: grid, sweeping radar dials, a dashed selection frame, a rising 3D bar, then a vertical measurement ruler with a caption",
+    "purpose": "aggressive tech/data hook opener with one headline then one stat line",
+    "audience": "creator explainers, finance and tech channels",
+    "genre": ["kinetic-typography", "data-viz-infographic", "social-creator"],
+    "use_case": ["hook-opener", "stat-highlight", "title-card"],
+    "tone": ["techy-futuristic", "urgent", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; tight crops that jump between HUD elements; final frame a ruler down the left edge with caption mid-left",
+    "palette_note": "black and deep red only, white headline type; red numerals on the ruler",
+    "lighting": "flat; red glow in radar sweeps",
+    "depth": "layered-2.5d",
+    "texture": "grid lines, tick marks",
+    "hierarchy": "headline > radar/bar > grid"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans headline; italic sans caption; condensed red numerals (est.)",
+    "weights_scale": "headline ~8–12% W (scales with zoom); caption ~6% W",
+    "placement": "upper area then mid-left beside the ruler",
+    "line_breaks": "1 line each",
+    "kinetic": ["scale-pop", "slide-in"],
+    "readability": "medium; headline seen in jumps; final caption holds 2.6 s"
+  },
+  "motion": {
+    "summary": "A red grid with radar dials is framed by a dashed selection box that snaps and zooms in step-cuts while the headline grows. A 3D bar rises out of the floor, the camera rides up its face, and the frame settles on a vertical ruler that slides to a reading beside the caption.",
+    "techniques": ["orbit-rotation", "scale-burst", "other:stepped-on-twos", "continuous-loop"],
+    "easing": "zoom snaps; ruler slide eases out (est.)",
+    "timing": "dashed frame + headline 0.3–0.9 s; zoom-snap cuts 0.87, 1.33 s; bar rises 1.3–2.1 s; cut 2.13 s into bar face; cut 2.6 s to ruler; ruler slides 2.6–3.4 s; hold 2.7–5.33 s (cuts/holds measured); strip shows alternating spikes = animated on twos",
+    "principles": "anticipation: dashed frame 'targets' before the zoom; staging through crops",
+    "relationships": "each cut zooms further into the previous element, chaining the shots"
+  },
+  "editing": {
+    "shot_count": 5,
+    "transitions": [
+      {"t": 0.87, "type": "zoom-through", "duration": 0.1, "basis": "measured", "note": "snap zoom cut into the targeted area"},
+      {"t": 1.33, "type": "zoom-through", "duration": 0.1, "basis": "measured"},
+      {"t": 2.13, "type": "zoom-through", "duration": 0.1, "basis": "measured", "note": "into the bar face"},
+      {"t": 2.6, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "rapid snap-zoom cuts for 2.6 s, then a long still hold"
+  },
+  "camera_3d": {
+    "moves": ["zoom-snap", "tilt", "push-in"],
+    "perspective": "flat HUD plus one isometric 3D bar",
+    "parallax": "none",
+    "lighting_materials": "flat-shaded bar faces"
+  },
+  "graphics": ["grid-background", "progress-ring", "bar-chart", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis", "proof"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "headline inside targeting frame"},
+      {"t": 1.5, "role": "emphasis", "what": "bar rises"},
+      {"t": 3.2, "role": "proof", "what": "ruler reading + caption"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer HUD with radial wipes for radar sweeps, dashed stroke rectangle, extruded bar, step cuts with scale keys, posterize time 15 fps",
+    "remotion_approach": "SVG grid + conic-gradient radar sweeps rotating; dashed rect; Sequences with scale jumps; ruler as SVG ticks translated with interpolate; render on twos via Math.floor(frame/2)",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Target box then snap-zoom cut chain",
+      "technique_tags": ["zoom-snap", "zoom-through"],
+      "t_start": 0.3, "t_end": 2.6,
+      "what": "A dashed selection box snaps around a region, then the next shot is a hard zoomed-in crop of that region; this repeats a few times into ever closer HUD details.",
+      "why_it_works": "Each box tells the viewer where the next cut will land, so very fast cuts stay readable and feel like scanning.",
+      "sequence": ["dashed box draws/snaps around area", "cut to 2–3x zoom on it", "new detail animates", "repeat"],
+      "timing_easing": "~0.45 s per step (measured cuts)",
+      "requirements": "a busy HUD-like scene with sub-elements",
+      "suitable_for": "tech hooks, data investigations, 'zoom in on this' moments",
+      "unsuitable_for": "calm or warm tones",
+      "variations": "crosshair instead of box; box labels with coordinates",
+      "basis": "measured"
+    },
+    {
+      "family": "DATA",
+      "name": "Ruler slide to a reading",
+      "technique_tags": ["slide-in"],
+      "t_start": 2.6, "t_end": 3.4,
+      "what": "A vertical tick ruler runs down the frame edge and slides until a value aligns with the caption, like a gauge settling.",
+      "why_it_works": "Implies measurement and precision with almost no graphics.",
+      "sequence": ["ruler fast-scrolls", "decelerates", "locks with the value beside the caption", "hold"],
+      "timing_easing": "~0.8 s ease-out (est.)",
+      "requirements": "numeric scale",
+      "suitable_for": "stats, scores, temperature, rankings",
+      "unsuitable_for": "non-numeric content",
+      "variations": "horizontal ruler; overshoot and settle",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "committed red HUD look and readable cut logic, but placeholder-heavy, on-twos stutter and a long empty hold",
+  "notable": false
+}

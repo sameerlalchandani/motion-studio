@@ -1,0 +1,73 @@
+{
+  "code": "poxsv5dc",
+  "title": "SaaS Glass Button Click Animation Blue Dot Ripple",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–5.97 s) + motion strip + 1 strip 1.9–3.1 s @15fps (19 frames)",
+  "content": {
+    "subject": "a cursor clicks the send button of a glass prompt bar and a halftone-dot shockwave ring expands across the frame",
+    "purpose": "micro-interaction beat that makes 'submit' feel powerful",
+    "audience": "SaaS / AI product marketers",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; glass prompt bar centred-right ~50% W, send button at its right end; scenic plate full-bleed",
+    "palette_note": "deep navy/ice-blue canyon plate, frosted glass bar, bright blue send button, blue dot ripple",
+    "lighting": "plate-driven, cold moonlight",
+    "depth": "layered-2.5d",
+    "texture": "halftone dots in the ripple; glass blur",
+    "hierarchy": "send button > prompt text > background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans UI text (est.)",
+    "weights_scale": "~1.5% W",
+    "placement": "inside bar",
+    "line_breaks": "one line",
+    "kinetic": ["static"],
+    "readability": "low; UI-size"
+  },
+  "motion": {
+    "summary": "A hand cursor glides in and presses the send button. A ring made of halftone dots bursts out from the button and races to the frame edges, thinning as it goes, then the scene sits still.",
+    "techniques": ["cursor-click-sim", "scale-burst", "ease-out-entrance"],
+    "easing": "ripple radius strong ease-out: most of the growth in the first ~0.2 s (measured from strip)",
+    "timing": "cursor enters ~0.6 s, reaches button ~1.6 s; click ~1.97 s; ripple 2.0–2.95 s; still 3.4–6.0 s (measured strip and hold)",
+    "principles": "anticipation: cursor hovers before click; follow-through: ripple keeps travelling after the press",
+    "relationships": "ripple originates exactly at the click point"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow approach, one burst, long still tail"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "frosted glass"},
+  "graphics": ["search-bar", "app-screen", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["setup", "emphasis"], "beats": [{"t": 0.7, "role": "setup", "what": "cursor approaches"}, {"t": 1.97, "role": "emphasis", "what": "click fires dot ripple"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse stroke with a halftone/CC Ball Action or dotted stroke, scale keyed with strong ease, opacity fade",
+    "remotion_approach": "SVG circle with radial dot pattern (pattern fill or mask) at click point; r = interpolate eased out; opacity falls with r; cursor SVG on eased path",
+    "assets_needed": "background plate, cursor icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Halftone shockwave ring from a button press",
+      "technique_tags": ["scale-burst", "cursor-click-sim"],
+      "t_start": 1.9, "t_end": 2.95,
+      "what": "On click, a thick ring of small dots expands from the button to beyond the frame edges, fading as it grows.",
+      "why_it_works": "A textured shockwave reads as 'energy sent' and gives a tiny UI action a cinematic payoff without covering the UI.",
+      "sequence": ["cursor presses button", "dot ring appears at button", "ring races outward, most growth in first 0.2 s", "ring thins and exits frame"],
+      "timing_easing": "~0.95 s, expo ease-out on radius (measured from strip)",
+      "requirements": "a clickable element and a dotted ring",
+      "suitable_for": "submit/send moments, generate buttons, CTA clicks",
+      "unsuitable_for": "busy light scenes where dots vanish",
+      "variations": "two staggered rings; ring distorts the background (refraction); dots inherit brand colour",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the dotted ripple is a nice textural touch; the rest is a static plate and tiny UI",
+  "notable": false
+}

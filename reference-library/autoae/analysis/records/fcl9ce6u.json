@@ -1,0 +1,107 @@
+{
+  "code": "fcl9ce6u",
+  "title": "5-Step Roadmap to Success Animation",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip + 1 strip 5.0–7.0 s @10fps (21 frames)",
+  "content": {
+    "subject": "a night/day toggle switch ringed by five empty nodes; a cursor clicks each node to reveal an icon + label and draw a connecting edge, then clicks the toggle to switch from night to day and a rocket lands in the knob",
+    "purpose": "five-factor 'roadmap to success' explainer with a switch-on payoff",
+    "audience": "business / productivity / AI-tools viewers",
+    "genre": ["educational-explainer", "2d-motion-graphics", "tech-ai-explainer"],
+    "use_case": ["process-steps", "list-reveal", "hook-opener"],
+    "tone": ["minimal-editorial", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; title top-centre; toggle pill at the centre of a pentagon of five outline circles; labels outside each node; later the toggle alone, centred and larger",
+    "palette_note": "near-black ground, thin white outlines, mustard-gold icons, pale grey moon knob with white star dots, switching to an orange sun knob with white clouds",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "toggle > nodes with icons > title > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesk sans (Inter-like, est.)",
+    "weights_scale": "title regular ~6% W; labels ~2% W",
+    "placement": "title top-centre; labels next to nodes",
+    "line_breaks": "1 line each",
+    "kinetic": ["blur-in"],
+    "readability": "low for labels at phone size; title high"
+  },
+  "motion": {
+    "summary": "A cursor visits each empty node; on click an icon fills in, a label appears and a thin edge draws to the previous node until a pentagon closes around the toggle. The view pushes in, the nodes fade, the cursor clicks the toggle and the knob slides across as stars give way to clouds and the knob turns orange; a rocket then flies up into the knob.",
+    "techniques": ["cursor-click-sim", "path-draw-stroke", "stagger-cascade", "shape-morph"],
+    "easing": "knob slide ease-in-out ~0.35 s with colour cross-fade; rocket enters fast and decelerates into place (measured on strip)",
+    "timing": "node clicks ~1.0, 1.6, 2.3, 3.2, 4.2 s (est.); hold 0.83–4.7 s on flow (measured, motion is tiny); push-in + node fade 4.8–5.3 s; click ~5.5 s; knob travel 5.55–5.9 s; rocket rises 6.5–6.9 s (measured on strip); hold 6.83–8.0 s (measured)",
+    "principles": "cause and effect: every change is triggered by a visible click; secondary action: clouds slide in with the knob",
+    "relationships": "edges always draw from the newly clicked node to the previous one, building the shape in click order"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 4.8, "type": "zoom-through", "duration": 0.5, "basis": "measured", "note": "push into the toggle while the node ring fades"}
+    ],
+    "rhythm": "slow, quiet click-by-click build, then a quick switch payoff"
+  },
+  "camera_3d": {
+    "moves": ["push-in"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["icons", "flow-diagram", "network-graph", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "title + empty nodes around an 'off' switch"},
+      {"t": 2.3, "role": "explanation", "what": "nodes filled one by one"},
+      {"t": 5.6, "role": "payoff", "what": "switch flips night to day"},
+      {"t": 6.8, "role": "payoff", "what": "rocket docks in the knob"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape layers for nodes and toggle, trim paths for edges, cursor PNG keyframed between nodes, toggle knob position + fill colour keyframes",
+    "remotion_approach": "array of node positions; cursor position interpolated between them with click scale dips; SVG lines with dashoffset; toggle as a pill with knob translateX + interpolateColors; Sequence for rocket spring",
+    "assets_needed": "five icons, cursor, rocket glyph",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Toggle switch flip as the payoff metaphor",
+      "technique_tags": ["cursor-click-sim", "shape-morph"],
+      "t_start": 5.5, "t_end": 6.9,
+      "what": "A clicked toggle slides its knob across while the track's decoration swaps (stars to clouds) and the knob changes colour; a symbol then flies into the knob.",
+      "why_it_works": "Everyone knows what a toggle means: off to on. Using it as the final beat makes 'apply these steps and things switch on' instantly legible.",
+      "sequence": ["cursor arrives on the knob", "click (cursor dips)", "knob slides ~0.35 s, colour cross-fades", "new decoration slides in behind", "symbol docks into the knob"],
+      "timing_easing": "knob 0.35 s ease-in-out; symbol ~0.4 s ease-out (measured on strip)",
+      "requirements": "pill + circle shapes, two decoration sets",
+      "suitable_for": "before/after, 'turn on growth', feature activation, dark/light themes",
+      "unsuitable_for": "stories without a binary change",
+      "variations": "toggle flips the whole background theme; haptic bounce on the knob; multiple toggles in a list",
+      "basis": "measured"
+    },
+    {
+      "family": "DIA",
+      "name": "Click-built node ring around a central object",
+      "technique_tags": ["cursor-click-sim", "path-draw-stroke", "stagger-cascade"],
+      "t_start": 0.8, "t_end": 4.7,
+      "what": "Empty outline nodes surround a central object; a cursor clicks each in turn, filling an icon and label and drawing an edge back to the previous node until the polygon closes.",
+      "why_it_works": "The cursor gives the build a reason and a pace, and the closing polygon signals 'the set is complete'.",
+      "sequence": ["empty nodes appear", "cursor clicks node 1, icon fills", "cursor to node 2, edge draws 1→2", "repeat to node 5", "edge closes the loop"],
+      "timing_easing": "~0.7–1 s per node, ease-out (est.)",
+      "requirements": "3–6 icons, a central hero element",
+      "suitable_for": "frameworks, pillars, ecosystems",
+      "unsuitable_for": "fast hooks (build is slow)",
+      "variations": "no cursor, nodes pulse instead; edges glow on close",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clever toggle metaphor and tidy line work; labels are too small for portrait and the node build drags",
+  "notable": true
+}

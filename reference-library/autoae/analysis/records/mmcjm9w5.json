@@ -1,0 +1,89 @@
+{
+  "code": "mmcjm9w5",
+  "title": "YouTube Mockup Flowchart – 4 Footage Triggered from 1 Text",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one label branches via a dashed arc into a stacked deck of four video-player cards",
+    "purpose": "show that one idea or prompt produces several videos",
+    "audience": "creators, content agencies, AI video tools",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["process-steps", "feature-showcase"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "label right of centre; dashed arc curves from the label up and left to a diagonal stack of four cards on the left",
+    "palette_note": "black ground, faint light grid with a deep red radial glow, slate player cards, white caps label and white dashed line",
+    "lighting": "red centre glow, soft card shadows",
+    "depth": "layered-2.5d",
+    "texture": "square grid",
+    "hierarchy": "card stack > label > connector"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans caps (est.)",
+    "weights_scale": "label ~5% W bold",
+    "placement": "right of centre, slightly below mid",
+    "line_breaks": "single short line",
+    "kinetic": ["letter-stagger"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The label builds letter by letter, then a dashed arc draws out from it and a player card pops out at its far end. Three more cards cascade in behind on a diagonal offset to form a deck that gently floats for the rest of the clip.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "continuous-loop"],
+    "easing": "cards pop with a light overshoot (est.)",
+    "timing": "label 0.3–1.0 s; arc draws 1.0–1.6 s; first card 1.6–2.0 s; cards 2–4 stagger ~0.3 s to ~3.0 s; idle float 3.0–10.0 s with a short hold ~3.0–3.7 s (measured hold, rest estimated)",
+    "principles": "follow-through: the stack keeps bobbing after landing; overlap between card entries",
+    "relationships": "connector direction leads the eye from cause (text) to result (cards)"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "a 3 s build in three beats (label, line, cards), then a long idle"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "flow-diagram", "arrows-callouts", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "label builds"},
+      {"t": 1.3, "role": "explanation", "what": "connector draws out"},
+      {"t": 3.0, "role": "payoff", "what": "four-card deck complete"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator per character, Trim Paths on a dashed stroke, card precomps with staggered position offsets and wiggle",
+    "remotion_approach": "SVG dashed path revealed with a mask; cards mapped with Sequence delays and small sin() float",
+    "assets_needed": "four clips or thumbnails",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "One source fans into a stacked deck via a single connector",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.0, "t_end": 3.0,
+      "what": "A dashed curve draws from a label to an empty spot; cards then pile in there one behind another on a diagonal offset.",
+      "why_it_works": "One line for many outputs says 'this one thing made all of these' more compactly than four arrows.",
+      "sequence": ["label settles", "dashed arc draws toward the target", "front card pops at the arc end", "three more cards slot in behind with diagonal offset"],
+      "timing_easing": "arc ~0.6 s ease-out; cards ~0.3 s apart with light overshoot (est.)",
+      "requirements": "a source label, 3–5 repeated cards",
+      "suitable_for": "one-to-many, batch generation, repurposing",
+      "unsuitable_for": "outputs that each need their own label",
+      "variations": "deck fans open into a row later; connector pulses to show flow",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear one-to-many diagram, but dim cards, placeholder caps and a jittery idle",
+  "notable": false
+}

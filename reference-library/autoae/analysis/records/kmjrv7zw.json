@@ -1,0 +1,88 @@
+{
+  "code": "kmjrv7zw",
+  "title": "7-Bar Progress Chart Animation Percentage Data Visual",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "seven vertical pill-shaped progress tubes on a pill baseline, filling with blue to different heights",
+    "purpose": "compare seven percentages in a clean UI style",
+    "audience": "business, SaaS and survey viewers",
+    "genre": ["data-viz-infographic", "saas-software-demo"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["corporate-clean", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "landscape; seven grey rounded tubes in a row standing on a long grey pill that holds the category labels; 0/50/100 axis numbers at left",
+    "palette_note": "white centre fading to grey edges (strong vignette); light grey tubes and base; single azure blue fill; dark grey small labels",
+    "lighting": "soft studio vignette",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "blue fill heights > tubes > axis numbers > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small sans (est.)",
+    "weights_scale": "axis ~1.5% W; labels ~0.8% W inside chips",
+    "placement": "axis left; labels in chips on the base pill",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "low for labels"
+  },
+  "motion": {
+    "summary": "A thin line stretches into the base pill, then the tubes rise one by one from the base with a blue dot sitting at the bottom of each. Blue fills then shoot up to their values in a quick left-to-right cascade with a little overshoot, and the chart drifts slightly for the rest.",
+    "techniques": ["stagger-cascade", "spring-overshoot", "ease-out-entrance", "continuous-loop"],
+    "easing": "tubes ease-out; fills spring with mild overshoot (est.)",
+    "timing": "base 0.3–1.3 s; tubes 1.6–4.0 s, stagger ~0.3 s; fills 4.0–5.9 s, stagger ~0.25 s; settles ~6.5 s; constant low drift (no measured holds)",
+    "principles": "overlap via stagger; slight follow-through on fills",
+    "relationships": "tubes and fills share the base pill as origin"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow structural build, quick value burst, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 4.0, "role": "setup", "what": "all empty tubes in place"},
+      {"t": 5.9, "role": "proof", "what": "all values filled"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rect tubes with scale Y; fills with scale Y and overshoot expression; staggered layer offsets",
+    "remotion_approach": "flex row of tubes; tube height spring with delay; fill height spring with lower damping; labels in chips",
+    "assets_needed": "seven values",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Empty tubes first, then a fast value burst",
+      "technique_tags": ["stagger-cascade", "spring-overshoot"],
+      "t_start": 1.6, "t_end": 5.9,
+      "what": "Rounded tube containers rise to full height one by one, empty, and only then do the values shoot up inside them in a quick cascade.",
+      "why_it_works": "The empty tubes establish 100% so the fills read as proportions; the fast fill after a slow build gives the chart a single climax.",
+      "sequence": ["base pill stretches out", "tubes rise one by one, empty", "beat", "fills spring up left to right"],
+      "timing_easing": "tubes ~0.3 s stagger ease-out; fills ~0.25 s stagger spring (est.)",
+      "requirements": "values on a 0–100 scale",
+      "suitable_for": "UI dashboards, survey percentages, capacity",
+      "unsuitable_for": "absolute values without a max",
+      "variations": "counters at tube tops; highest bar changes colour",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean UI look with good build hierarchy; tiny labels and heavy vignette keep it stock",
+  "notable": false
+}

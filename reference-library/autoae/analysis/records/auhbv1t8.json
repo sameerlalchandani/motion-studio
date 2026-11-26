@@ -1,0 +1,91 @@
+{
+  "code": "auhbv1t8",
+  "title": "3D Pan with Center Focus",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a website screenshot pulls back into a tilted slab, then the camera dives into the headline, sweeps across it with heavy blur, and settles back to the full page",
+    "purpose": "draw attention to a page's headline inside a showcase move",
+    "audience": "SaaS marketers",
+    "genre": ["saas-software-demo", "ui-ux-walkthrough"],
+    "use_case": ["app-demo", "feature-showcase"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "full-frame page, then a tilted slab ~65% W, then an extreme close-up of the hero headline filling the frame",
+    "palette_note": "dark surround; light page with purple accents (sample content)",
+    "lighting": "rim glow on the slab",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "headline (in close-up) > page"
+  },
+  "typography": {
+    "present": false,
+    "faces": "only the sample page",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "headline legible in close-up; blurred during the sweep"
+  },
+  "motion": {
+    "summary": "After a gentle pull-back to a tilted slab, the camera rushes in to a tight crop of the headline, then whips sideways across the page at a steep angle with strong motion and depth blur before snapping back to a flat full page.",
+    "techniques": ["trail-motion-blur", "parallax-layers"],
+    "easing": "soft ease on the pull-back; aggressive ease-in-out on the dive and whip (est.)",
+    "timing": "pull-back 0.1–1.0 s; slow drift 1.0–2.0 s; dive into headline 2.0–2.7 s; angled whip 2.9–4.0 s (flow peak ~3.1 s); return 4.3–4.9 s (estimated); no holds",
+    "principles": "anticipation: slow drift before the dive; contrast in speed",
+    "relationships": "focus plane tracks the headline; everything else blurs"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 3.1, "type": "whip-pan", "duration": 0.6, "basis": "estimated", "note": "angled whip across the page; detector splits at 3.1 and 4.8 s"}
+    ],
+    "rhythm": "calm, then a fast dive-and-whip, then reset"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "push-in", "pan", "rack-focus"],
+    "perspective": "3D plane, steep angles in the whip",
+    "parallax": "none (single plane)",
+    "lighting_materials": "rim glow"
+  },
+  "graphics": ["browser-window"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "loop"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "page as a tilted slab"},
+      {"t": 2.64, "role": "emphasis", "what": "close-up on headline"},
+      {"t": 4.97, "role": "loop", "what": "back to flat page"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) AE camera with DoF focusing on the headline area, position/rotation keys, motion blur",
+    "remotion_approach": "CSS 3D transform keyframes; scale to ~3× around the headline's origin; CSS blur interpolated with speed; or R3F plane with DoF",
+    "assets_needed": "one high-res screenshot",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Dive to the key line, whip across at an angle, reset to the full page",
+      "technique_tags": ["push-in", "whip-pan", "rack-focus"],
+      "t_start": 2.0, "t_end": 4.9,
+      "what": "The camera pushes from an overview to an extreme close-up of the most important line, then whips off at a steep angle with heavy blur and resolves back on the full page.",
+      "why_it_works": "The close-up reads as 'this is the point'; the whip and reset keep it from feeling like a static zoom.",
+      "sequence": ["overview drift", "fast push to the headline", "short hold", "angled whip with blur", "settle on full page"],
+      "timing_easing": "push ~0.6 s, whip ~1 s, reset ~0.5 s, sharp ease-in-out (est.)",
+      "requirements": "a high-res screen with one key line",
+      "suitable_for": "SaaS hero callouts, landing-page reviews",
+      "unsuitable_for": "low-res screenshots",
+      "variations": "dive to a button and simulate a click; two dives to two features",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the dive-and-whip has energy and real focus intent; blur is heavy-handed",
+  "notable": false
+}

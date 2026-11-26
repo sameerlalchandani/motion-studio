@@ -1,0 +1,91 @@
+{
+  "code": "dwugvsl7",
+  "title": "Button Click Mockup with Exploding Reveal",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–6.73 s) + motion strip + 1 strip 2.5–3.4 s @18fps (14 frames)",
+  "content": {
+    "subject": "a yellow button pops up, a cursor glides in and clicks it, the button disintegrates into a burst of particles that fills the frame, and a headline appears in the empty space",
+    "purpose": "turn a click into a payoff reveal",
+    "audience": "creators, app and SaaS promos",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["hook-opener", "announcement", "outro-cta"],
+    "tone": ["energetic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "one centred pill button; then a full-frame particle cloud; then a centred two-line headline",
+    "palette_note": "charcoal vignette; button and particles in yellow-to-amber; headline yellow with glow",
+    "lighting": "glow on button and headline",
+    "depth": "flat-2d",
+    "texture": "particle debris",
+    "hierarchy": "button > cursor; then headline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (est.)",
+    "weights_scale": "button label ~5% H; headline ~4% H",
+    "placement": "centre",
+    "line_breaks": "headline two lines",
+    "kinetic": ["blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The button grows from a sliver, drifts slightly, then a cursor glides in and rests on it. On click the button shrinks a touch, then breaks into hundreds of yellow fragments that blow outward to fill the frame and fade. The headline fades and blurs in where the button was.",
+    "techniques": ["cursor-click-sim", "particle-burst", "scale-burst"],
+    "easing": "button pop ease-out; cursor glide ease-in-out; particles burst fast then decelerate while fading (measured from strip)",
+    "timing": "button pop 0.1–0.4 s; cursor arrives ~2.2–2.5 s; press 2.83 s; disintegration starts 2.9 s, cloud fills frame by 3.3 s (measured from strip); cloud fades 3.4–3.9 s; headline 4.2–4.5 s; hold 4.37–6.77 s (measured)",
+    "principles": "anticipation: cursor hover and a tiny press before the burst",
+    "relationships": "particles inherit the button's colour and spread from its footprint"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.9, "type": "other:particle-dissolve", "duration": 1.0, "basis": "measured", "note": "button explodes into particles that clear the frame; detector cuts at 3.07 and 3.77 s"}
+    ],
+    "rhythm": "slow setup, sudden burst, calm payoff"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["ui-cards", "other:cursor"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "payoff"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "button appears"},
+      {"t": 2.83, "role": "reveal", "what": "click and burst"},
+      {"t": 4.5, "role": "payoff", "what": "headline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cursor layer with position keys; button shattered with a particle plug-in (Particular/Shatter-like) using the button as emitter",
+    "remotion_approach": "cursor component with interpolated path and click scale; button replaced at click frame by a canvas of N particles seeded from its rect, velocity outward with drag, opacity fade; headline Sequence after",
+    "assets_needed": "cursor graphic",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Click shatters the button into a frame-filling particle burst",
+      "technique_tags": ["cursor-click-sim", "particle-burst"],
+      "t_start": 2.5, "t_end": 3.9,
+      "what": "A cursor hovers and presses a button; the button breaks into small fragments of its own colour that blow outward to fill the frame and then fade, clearing the stage.",
+      "why_it_works": "It exaggerates the satisfying moment of a click and doubles as a full-frame transition to the payoff.",
+      "sequence": ["cursor arrives and rests", "button dips slightly (press)", "button disintegrates from the cursor point", "fragments expand to fill frame", "fragments fade", "payoff text appears"],
+      "timing_easing": "press ~0.07 s; burst ~0.4 s to fill, ~0.5 s fade (measured from strip)",
+      "requirements": "a button-like shape; particle system",
+      "suitable_for": "CTAs, launches, 'unlock' moments",
+      "unsuitable_for": "minimal or premium styles",
+      "variations": "fragments re-form into the headline; confetti in brand colours",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "satisfying, well-timed click payoff; yellow glow styling is generic",
+  "notable": false
+}

@@ -1,0 +1,100 @@
+{
+  "code": "yshrhc3r",
+  "title": "Vintage Parchment Paper Title Animation",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a torn sheet of paper lands on a sunlit table carrying a two-line title",
+    "purpose": "tactile, nostalgic title card",
+    "audience": "documentary, history and personal-story creators",
+    "genre": ["kinetic-typography", "history-documentary"],
+    "use_case": ["title-card", "intro"],
+    "tone": ["retro-nostalgic", "warm-friendly", "calm"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "centred paper card ~55% W, title centred on it; table fills frame",
+    "palette_note": "warm parchment off-white card, khaki-grey table, olive-brown bold sans title, sunlight-yellow wash top-right",
+    "lighting": "window-blind light stripes raking diagonally across table and card; soft cast shadow right of card",
+    "depth": "layered-2.5d",
+    "texture": "paper (torn deckled edges), dust specks on table",
+    "hierarchy": "title on card > paper object > ambient light"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold rounded grotesk (Roboto-like) (est.)",
+    "weights_scale": "single bold weight, ~7% W after settle",
+    "placement": "centred on the card",
+    "line_breaks": "2 lines, one word each",
+    "kinetic": ["static"],
+    "readability": "high; text static on card from 0.4 s"
+  },
+  "motion": {
+    "summary": "Starts overexposed and close, then the paper drops back onto the table with a damped settle while the frame pulls out. After landing, a corner curls and uncurls gently and dust drifts, keeping the still card alive.",
+    "techniques": ["physics-drop", "ease-out-entrance", "continuous-loop"],
+    "easing": "damped oscillation on landing, several decaying wobbles (motion strip shows ~8 decaying peaks 0.2–1.3 s) (est.)",
+    "timing": "white-out to card 0.1–0.4 s; drop/pull-out and settle 0.4–1.4 s; corner curl swells ~2.3 s and ~3.7–4.3 s (estimated from sheet and strip)",
+    "principles": "follow-through: card wobbles after landing; secondary motion: corner curl and dust",
+    "relationships": "text is locked to the card; light stripes stay fixed in world space so the card slides under them"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 0.1, "type": "flash-white", "duration": 0.3, "basis": "estimated", "note": "opens from an overexposed white frame"}],
+    "rhythm": "one fast settle, then a long ambient hold"
+  },
+  "camera_3d": {
+    "moves": ["pull-out"],
+    "perspective": "top-down onto a table, slight 2.5D",
+    "parallax": "none",
+    "lighting_materials": "fixed light-stripe overlay over a paper texture"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "ending"],
+    "beats": [{"t": 0.4, "role": "reveal", "what": "card and title emerge from white"}, {"t": 1.4, "role": "ending", "what": "card settles, ambient hold"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) paper texture plate with CC Page Turn on a corner, scale keyframes with bounce expression, light-leak/blind-shadow overlay",
+    "remotion_approach": "card div with torn-edge mask PNG; spring() scale from 1.6 to 1 with low damping; stripe gradient overlay in mix-blend multiply; small SVG corner curl looped",
+    "assets_needed": "torn paper PNG, table texture, blind-shadow gradient",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Card drops onto a surface with a damped wobble under fixed window light",
+      "technique_tags": ["physics-drop", "spring-overshoot"],
+      "t_start": 0.1, "t_end": 1.4,
+      "what": "A paper card falls from near the lens onto a table, scaling down and wobbling a few times before resting. Window-blind shadows stay put in world space, so the card visibly passes under them.",
+      "why_it_works": "Fixed light against a moving object sells physical depth with zero 3D. The decaying wobble reads as weight.",
+      "sequence": ["white overexposed frame", "card large and close, scaling down", "lands, wobble decays over ~1 s", "rests under raking stripes"],
+      "timing_easing": "~1 s settle, underdamped spring, 6–8 visible oscillations of falling amplitude (est. from strip)",
+      "requirements": "a card texture, a ground texture, a stripe-shadow overlay",
+      "suitable_for": "title cards, letters, notes, archival reveals",
+      "unsuitable_for": "clean corporate or tech pieces",
+      "variations": "photo print instead of paper; polaroid with handwritten caption",
+      "basis": "estimated"
+    },
+    {
+      "family": "FX",
+      "name": "Idle corner curl as ambient life on a held card",
+      "technique_tags": ["continuous-loop"],
+      "t_start": 2.0, "t_end": 5.0,
+      "what": "Once settled, one corner of the card lifts and falls slowly, like a breeze, while dust specks sit on the table.",
+      "why_it_works": "A long text hold stays alive without moving the text itself.",
+      "sequence": ["corner lifts ~2.3 s", "drops back", "lifts again ~3.7–4.3 s"],
+      "timing_easing": "~1 s per lift, ease-in-out sine (est.)",
+      "requirements": "page-curl effect or a skewed corner overlay",
+      "suitable_for": "held titles, end cards",
+      "unsuitable_for": "fast-cut edits",
+      "variations": "flutter on two corners; slight card drift",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing light and paper materiality for a simple title; generic type and stock textures keep it at competent",
+  "notable": false
+}

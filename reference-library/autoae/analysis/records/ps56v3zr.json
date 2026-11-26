@@ -1,0 +1,85 @@
+{
+  "code": "ps56v3zr",
+  "title": "Animated World Map to Title Reveal Transition",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.12–4.96 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a gold world map whips in, pans east as location badges pop on, whips out, and a title types on in the empty frame",
+    "purpose": "global-reach opener that hands off to a title",
+    "audience": "business, news and travel content",
+    "genre": ["maps-timelines-geo", "business-finance"],
+    "use_case": ["map-route", "title-card", "intro"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; map band across upper third, cropped wider than frame; title centred at mid-height after the map exits",
+    "palette_note": "charcoal ground with teal concentric ripple glow lower-left, mustard-gold continents with soft shadow, small silver coin badges, white title",
+    "lighting": "drop shadow under the map; radial ripple glow",
+    "depth": "layered-2.5d",
+    "texture": "concentric ripple rings",
+    "hierarchy": "map + badges > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like) regular (est.)",
+    "weights_scale": "regular ~6% W",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["typewriter"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The map whips in from the left with heavy motion blur, then pans right while round badges pop onto cities. It whips out to the upper left, the frame sits empty for a beat, and the title types on letter by letter.",
+    "techniques": ["trail-motion-blur", "collage-pop", "ease-out-entrance"],
+    "easing": "whip moves with fast ease-in/ease-out and directional blur; badges pop with quick scale (est.)",
+    "timing": "whip-in 0.0–0.6 s; badges 0.9–1.9 s with pan; whip-out ~2.0–2.5 s (strip peak ~1.6 s and ~2.6 s); title types 2.9–3.6 s; hold to 5.0 s (estimated from sheet and strip)",
+    "principles": "anticipation: map drifts before whipping out; exaggeration via motion blur",
+    "relationships": "badges ride with the map; the title occupies the space the map vacated"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.1, "type": "whip-pan", "duration": 0.4, "basis": "estimated", "note": "map exits with blur, empty frame, title types on"}],
+    "rhythm": "whip, tour, whip, then a calm typed title"
+  },
+  "camera_3d": {
+    "moves": ["pan", "zoom-snap"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["map", "coin-badge", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [{"t": 1.0, "role": "setup", "what": "locations mark the map"}, {"t": 3.6, "role": "reveal", "what": "title complete"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) position keyframes on the map layer with Directional Blur / motion blur, scale-pop badges, typewriter text preset",
+    "remotion_approach": "map SVG translateX with steep easing and CSS blur proportional to velocity; badges spring scale; text sliced by frame",
+    "assets_needed": "world map SVG, badge icons",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Map whips through frame, collecting location pins, and clears the stage for a title",
+      "technique_tags": ["whip-pan", "trail-motion-blur", "collage-pop"],
+      "t_start": 0.0, "t_end": 3.6,
+      "what": "A world map enters on a blurred whip, travels sideways while location markers pop on, then whips away leaving an empty frame where the title types in.",
+      "why_it_works": "The map sets context in two seconds, and its exit doubles as the transition so the title gets a clean stage.",
+      "sequence": ["blurred whip-in", "slow pan as pins pop", "blurred whip-out", "brief empty beat", "title types"],
+      "timing_easing": "whips ~0.4–0.5 s, pan ~1.3 s (est.)",
+      "requirements": "wide map asset, pin/badge icons",
+      "suitable_for": "global presence, offices, shipping, travel intros",
+      "unsuitable_for": "precise route explanation",
+      "variations": "pins drop with stems; map zooms into one city instead of exiting",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "energetic but the mustard map and coin badges look dated; the typed title is plain",
+  "notable": false
+}

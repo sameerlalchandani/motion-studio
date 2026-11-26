@@ -1,0 +1,103 @@
+{
+  "code": "vbgx8h2p",
+  "title": "0X100x Style Dynamic Question Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–2.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a question about standing out typed as a scrolling line while a crowd of neon orbs swells up from the bottom",
+    "purpose": "hook question for a marketing or branding explainer",
+    "audience": "founders, marketers, creators",
+    "genre": ["kinetic-typography", "business-finance"],
+    "use_case": ["hook-opener"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; single line in the upper-middle; orb crowd grows as a mound filling the lower half",
+    "palette_note": "violet-to-near-black vertical gradient; orbs in hot pink, violet, green, grey and gold with dark cores; white bold type",
+    "lighting": "each orb has an inner dark core and bright rim, like lit bubbles",
+    "depth": "layered-2.5d",
+    "texture": "tiny floating dust specks early",
+    "hierarchy": "question line > orb mass"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans bold (est.)",
+    "weights_scale": "single bold line ~5% W",
+    "placement": "upper-middle; line scrolls left so the newest word stays near centre",
+    "line_breaks": "one long line that overflows the frame",
+    "kinetic": ["word-by-word", "other:scrolling-line", "other:baseline-settle"],
+    "readability": "low-medium; the full sentence is never on screen at once"
+  },
+  "motion": {
+    "summary": "Words arrive one at a time, each popping slightly above the baseline, while the whole line slides left like a ticker. Below, rounded orb-heads rise and multiply until they pack the bottom half, then everything drops away leaving the empty gradient.",
+    "techniques": ["stagger-cascade", "scale-burst", "other:crowd-swell"],
+    "easing": "words ease-out to baseline; orbs pop with slight overshoot (est.)",
+    "timing": "first word ~0.37 s; ~0.25 s per word to ~1.8 s; crowd grows 0.3–1.8 s; exit drop ~2.2–2.6 s (flow peak ~2.5 s); hold 2.47–3.0 s empty (measured hold from metrics; rest estimated)",
+    "principles": "overlap: orbs keep spawning while words arrive",
+    "relationships": "crowd density grows in step with the question, so the 'crowded market' idea is literal"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.3, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "text and crowd drop out downward"}],
+    "rhythm": "steady word cadence, quick exit, empty hold as a pause"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "problem"],
+    "beats": [
+      {"t": 0.37, "role": "hook", "what": "first word of question"},
+      {"t": 1.77, "role": "problem", "what": "full crowd under 'crowded market'"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator per word with Y offset, line position keyframed left, shape-layer orbs with scale and random offsets",
+    "remotion_approach": "words in a flex row inside a translateX container keyed to word index; orbs as SVG circles spawned on a seeded schedule with spring scale",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Ticker-scroll word build (newest word stays centred)",
+      "technique_tags": ["word-by-word", "other:scrolling-line"],
+      "t_start": 0.37, "t_end": 1.8,
+      "what": "Words are appended one at a time, and the whole line slides left so the newest word lands near centre; old words fall off the left edge.",
+      "why_it_works": "It gives large type without line breaks and keeps the eye on one spot, like hearing the question spoken.",
+      "sequence": ["word appears slightly raised", "drops onto baseline", "line shifts left by that word's width", "repeat"],
+      "timing_easing": "~0.25 s per word; shift ease-out (est.)",
+      "requirements": "one-line question",
+      "suitable_for": "spoken-style hooks, questions",
+      "unsuitable_for": "text the viewer must reread",
+      "variations": "vertical ticker; final frame zooms out to show the whole line",
+      "basis": "estimated"
+    },
+    {
+      "family": "OBJ",
+      "name": "Crowd swell that literalises the copy",
+      "technique_tags": ["other:crowd-swell", "scale-burst"],
+      "t_start": 0.3, "t_end": 1.8,
+      "what": "Rounded head shapes pop up from the bottom in growing numbers and colours until they form a packed mound.",
+      "why_it_works": "Density rising with the words turns 'crowded' into a visual, with no illustration needed.",
+      "sequence": ["a few outlines appear", "more spawn, larger and coloured", "mass fills lower half"],
+      "timing_easing": "~1.5 s, pops with slight overshoot (est.)",
+      "requirements": "simple shape set",
+      "suitable_for": "competition, noise, crowd metaphors",
+      "unsuitable_for": "calm or premium tones",
+      "variations": "one orb glows brighter to stand out",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun literal metaphor, but the sentence is never fully readable and orbs look generic",
+  "notable": false
+}

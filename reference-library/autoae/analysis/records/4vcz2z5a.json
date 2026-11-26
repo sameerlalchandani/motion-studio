@@ -1,0 +1,89 @@
+{
+  "code": "4vcz2z5a",
+  "title": "Pink Ball Dragging Glowing Purple Panel",
+  "folder": "autoae-templates-09",
+  "variant_of": "u9kn7q1t",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing ball on a dotted tether tows a thin underline and a bold word in from the right edge, then yanks free and flies off, leaving the word centred",
+    "purpose": "playful title reveal for a single word or short phrase",
+    "audience": "social creators",
+    "genre": ["kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["title-card", "hook-opener"],
+    "tone": ["playful", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; ball upper-left of the text, tethered diagonally to the left end of an underline; text sits on the line and ends centred",
+    "palette_note": "charcoal ground with faint radial lift; pink-magenta glowing ball, magenta underline and condensed display type; soft magenta halo at the end",
+    "lighting": "glow on ball and final text",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "ball > text > underline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed display sans, caps (est.)",
+    "weights_scale": "one line ~7% W",
+    "placement": "starts cropped at right edge, ends centred",
+    "line_breaks": "one line",
+    "kinetic": ["slide-in"],
+    "readability": "high at end; cropped while being towed"
+  },
+  "motion": {
+    "summary": "A glowing ball pulls an underline and word into frame from the right in three separate tugs, each a quick pull and settle. On the last tug the ball snaps away to the left with motion blur, the underline whips out after it, and the word is left alone with a glow.",
+    "techniques": ["follow-through-overlap", "spring-overshoot", "trail-motion-blur", "glow-pulse"],
+    "easing": "each tug a sharp ease-in-out with a small settle; final yank strongly accelerated (est.)",
+    "timing": "tug 1 ~0.4–0.9 s; tug 2 ~2.3–2.9 s; long final pull ~3.9–5.0 s peaking ~4.9 s; line whips out 5.0–5.4 s; hold 5.67–8.0 s (holds measured, tugs est. from strip humps)",
+    "principles": "anticipation: three small tugs build to the big one; follow-through: line trails the departing ball",
+    "relationships": "ball leads, tether, line and text follow with lag"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "tug, pause, tug, pause, big yank, held result"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "ball appears towing a line"},
+      {"t": 4.9, "role": "reveal", "what": "ball yanks free, word settles"},
+      {"t": 5.7, "role": "ending", "what": "word holds with glow"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ball position keys; text and line parented to a null with delayed position (lag expression); dotted stroke between ball and line end",
+    "remotion_approach": "ball x/y via keyframed interpolate; text group follows with a spring() on ball position for lag; tether as SVG dashed line between the two; motion blur via CSS blur during the yank",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Tethered leader tows the title into place, then lets go",
+      "technique_tags": ["slide-in", "follow-through-overlap"],
+      "t_start": 0.4, "t_end": 5.4,
+      "what": "A small object linked by a tether drags a word in from off-frame in a few short tugs, then snaps the tether and exits, leaving the word in position.",
+      "why_it_works": "Personifies the reveal: the viewer watches effort, and the release gives a satisfying snap that lands the title.",
+      "sequence": ["leader enters attached to the line", "short tug, settle", "second tug, settle", "big pull to centre", "leader yanks away, line whips off", "word holds"],
+      "timing_easing": "tugs ~0.5 s, final pull ~1 s, ease-in-out with settle (est.)",
+      "requirements": "one short word or phrase",
+      "suitable_for": "titles, hooks, product names",
+      "unsuitable_for": "long lines that stay cropped too long",
+      "variations": "leader is a cursor, hook or icon; tug count matched to beats",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun physical idea; long pauses between tugs drag and the condensed magenta type with glow looks generic",
+  "notable": false
+}

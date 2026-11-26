@@ -1,0 +1,79 @@
+{
+  "code": "jd9r3ch0",
+  "title": "3D Youtube Backend Growth Mockup",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a channel analytics dashboard in perspective whose KPI numbers count up",
+    "purpose": "show creator growth proof (views, subs, revenue)",
+    "audience": "creator-economy and course viewers",
+    "genre": ["social-creator", "data-viz-infographic", "business-finance"],
+    "use_case": ["stat-highlight", "app-demo"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "dashboard screenshot tilted in 3D, overscaled so the right edge bleeds off frame; KPI row and area chart in the centre",
+    "palette_note": "white UI on white/grey; black text; light blue-grey area chart; purple logo dot",
+    "lighting": "flat UI",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "headline stat > KPI row > chart > sidebar"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (Roboto-like) (est.)",
+    "weights_scale": "UI scale; headline bold ~3% H, KPIs small",
+    "placement": "inside the UI",
+    "line_breaks": "UI layout",
+    "kinetic": ["counter-roll"],
+    "readability": "medium; UI numbers are small"
+  },
+  "motion": {
+    "summary": "A perspective-tilted analytics screen drifts slowly while every KPI counts up in sync. Counting stops at ~2.0 s and the shot holds.",
+    "techniques": ["other:kpi-countup", "device-mockup-scroll"],
+    "easing": "counters roughly linear to ease-out; camera drift linear (est.)",
+    "timing": "counters run 0–2.0 s; hold 2.03–3.03 s measured",
+    "principles": "none notable",
+    "relationships": "all counters share one timeline"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one count-up, one hold"},
+  "camera_3d": {"moves": ["dolly-3d"], "perspective": "3D tilted plane (Y rotation)", "parallax": "none", "lighting_materials": "flat"},
+  "graphics": ["app-screen", "kpi-card", "counter-number", "line-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["proof", "payoff"],
+    "beats": [
+      {"t": 0.1, "role": "proof", "what": "low numbers start counting"},
+      {"t": 2.0, "role": "payoff", "what": "numbers land at round targets"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) UI rebuilt as layers in a 3D precomp, slider-control expressions for counters",
+    "remotion_approach": "HTML dashboard in a rotateY container; counters via interpolate + Intl.NumberFormat; chart via SVG path",
+    "assets_needed": "UI recreation (not a branded screenshot)",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Synced KPI count-up inside a tilted dashboard",
+      "technique_tags": ["counter-roll", "other:kpi-countup"],
+      "t_start": 0.0, "t_end": 2.0,
+      "what": "A dashboard sits at a 3D angle while all of its metrics roll up together to big round numbers.",
+      "why_it_works": "The real-UI context makes numbers feel like proof; the tilt adds depth so a static screenshot doesn't feel flat.",
+      "sequence": ["tilted dashboard visible with low values", "all counters roll up together", "land on round targets", "hold"],
+      "timing_easing": "~2 s count, ease-out landing (est.)",
+      "requirements": "rebuilt UI with live text fields",
+      "suitable_for": "growth proof, case studies, results slides",
+      "unsuitable_for": "precise financial reporting",
+      "variations": "counters land in sequence with highlight pulses; chart line draws alongside",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "convincing and clean; tiny UI numbers and no focus device weaken the stat",
+  "notable": false
+}

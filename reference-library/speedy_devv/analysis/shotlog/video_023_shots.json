@@ -1,0 +1,637 @@
+{
+  "video": "video_023",
+  "topic": "Making-of: a finger-vs-pen touchscreen explainer (glass, wires, charge; gloves fail; the hidden wire grid) shown as its rendered output on top and its scene source code typing underneath, ending on a 'Comment FOLDER' CTA",
+  "sampling": "2 contact sheets at 1 fps (24 frames) + 10 frame_strip close-ups: 8 at 30 fps (0-1.0, 3.5-4.5, 9.3-10.6, 11.6-12.9, 14.4-15.4, 16.0-17.3, 19.0-20.3, 20.6-21.9) and 2 at 15 fps (5.0-7.6, 17.3-19.9); about 350 frames, ~16 s of the 23.6 s frame by frame (most at 30 fps) + measure_frame on frames 15, 30, 105, 300, 650. No voiceover: the transcript is a Whisper hallucination ('Thanks for watching guys!'), so sync was read against the audio-transient grid, not words. Audio not listened to.",
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 3.6,
+      "narration": "(none: music only; transcript is a hallucination)",
+      "visual_concept": "Render: side cut-away of a touchscreen (glass slab over a lattice of gold field arcs and an RGB subpixel row) with a fingertip upper-left and a ballpoint pen upper-right. The finger presses and the field arcs under it flare gold. Editor: the scene's source file (HookX3) types from a blank line 1.",
+      "layout": "No caption band and no narrator. Split screen: render panel 0-1140 px (0-0.594 H), code editor 1140-1920 px (0.594-1.0 H), full width. Cross-section sits at ~0.38-0.50 H of the frame, hands/pen above it.",
+      "elements": [
+        "touchscreen-cross-section",
+        "gold-field-arcs",
+        "rgb-subpixel-row",
+        "fingertip-render",
+        "ballpoint-pen-render",
+        "leader-callout-label",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none (no captions in the reel)",
+      "animations": [
+        {
+          "what": "GLASS callout",
+          "type": "leader line draws up, then label blurs in",
+          "from": "glass surface",
+          "start": 0.2,
+          "end": 0.3,
+          "easing": "n/a (2 + 2 frames)",
+          "basis": "measured: f6-f7 leader, f8-f9 text",
+          "notes": "White #F3F5FC uppercase, ~28 px tall incl. leader gap, 139 px wide (measured f15). CHARGE and WIRES labels join by 2.0 s (sheet)."
+        },
+        {
+          "what": "Arcs flare under the fingertip",
+          "type": "glow ramp",
+          "from": "contact point",
+          "start": 0.77,
+          "end": 0.87,
+          "easing": "ease-out (est.)",
+          "basis": "measured: f23 first gold, f26 full",
+          "notes": "Only the arcs under the contact brighten; the rest of the lattice stays dim gold."
+        },
+        {
+          "what": "Editor types HookX3 file",
+          "type": "burst typing",
+          "from": "line 1",
+          "start": 0.0,
+          "end": 1.0,
+          "easing": "linear",
+          "basis": "measured: f0 blank cursor, ~12 lines by f30",
+          "notes": "About 20-30 characters per frame, so long lines land in 3-4 frames. Pink block cursor at the insertion point, maroon active-line band (est. colours)."
+        }
+      ],
+      "transition_out": {
+        "type": "camera push-in (in-render)",
+        "duration": 0.37,
+        "basis": "measured: f107-f118"
+      },
+      "sfx_guess": "unverifiable (music bed; transients at 0.80 and 1.98 are beat onsets)",
+      "pattern_ids": [
+        "UI-CODE-RENDER-SPLIT",
+        "DIA-CROSS-SECTION-STACK",
+        "DIA-FIELD-ARCS",
+        "TXT-LEADER-CALLOUT"
+      ]
+    },
+    {
+      "id": 2,
+      "start": 3.6,
+      "end": 6.33,
+      "narration": "(none)",
+      "visual_concept": "Camera snaps in toward the pen tip; labels are gone. Small white charge dots rise above the glass. The finger presses again at ~5.2 s with a short camera jolt and the arcs under it flare.",
+      "layout": "Render top 59%, editor bottom 41%. Pen tip at ~0.6 W, glass line at ~0.43 H of the frame after the push.",
+      "elements": [
+        "ballpoint-pen-render",
+        "fingertip-render",
+        "charge-particles",
+        "gold-field-arcs",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Push-in to pen tip",
+          "type": "camera dolly, already at speed on frame 1",
+          "from": "wide",
+          "start": 3.57,
+          "end": 3.93,
+          "easing": "strong ease-out, no overshoot",
+          "basis": "measured: f107 wide, f108 big jump, settled ~f118",
+          "notes": "events.json flags 3.767 as a hard change; it is this push, not a cut. Flow peak 4101 px/s."
+        },
+        {
+          "what": "Editor line-walk",
+          "type": "active-line highlight steps down with auto-scroll",
+          "from": "line 20",
+          "start": 3.5,
+          "end": 4.5,
+          "easing": "stepped",
+          "basis": "measured: active line 20 at f105, 21 at f111, 22 at f115, 25 at f130",
+          "notes": "One line per ~4-6 frames. Code below the cursor is already present, so this reads as code playback; the viewport scrolls so the active line sits ~3-5 rows from the top."
+        },
+        {
+          "what": "Press jolt",
+          "type": "small camera shake",
+          "from": "",
+          "start": 5.1,
+          "end": 5.43,
+          "easing": "ease-out (est.)",
+          "basis": "estimated: 15 fps strip f154-f158",
+          "notes": "Burst 5.1-5.43 peak 976 px/s."
+        }
+      ],
+      "transition_out": {
+        "type": "editor file switch + in-render object swap (finger lifts out)",
+        "duration": 0.0,
+        "basis": "measured: editor blank at f190"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "CAM-ZOOM-DIVE",
+        "UI-CODE-RENDER-SPLIT",
+        "DIA-FIELD-ARCS"
+      ]
+    },
+    {
+      "id": 3,
+      "start": 6.33,
+      "end": 11.9,
+      "narration": "(none)",
+      "visual_concept": "Pen vs finger comparison on the same glass. The finger lifts away and the pen touches the glass alone: no arcs flare (a pen carries no charge). The pen then lifts out and the finger comes back down; the arcs flare under it again and the finger takes on a warm gold tint.",
+      "layout": "Same split. Objects enter and leave the render panel through its top edge.",
+      "elements": [
+        "ballpoint-pen-render",
+        "fingertip-render",
+        "gold-field-arcs",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Editor switches to PenVersusFinger",
+          "type": "clear to blank line 1, path updates, retype",
+          "from": "",
+          "start": 6.33,
+          "end": 7.0,
+          "easing": "linear typing",
+          "basis": "measured: f190 blank, ~14 lines by f210 (15 fps strip)",
+          "notes": "The switch lands on the frame the finger starts lifting out."
+        },
+        {
+          "what": "Finger exits",
+          "type": "lift out up-left",
+          "from": "glass",
+          "start": 6.33,
+          "end": 6.5,
+          "easing": "ease-in (est.)",
+          "basis": "estimated: 15 fps frames f190-f194",
+          "notes": ""
+        },
+        {
+          "what": "Slow push-in on pen tip",
+          "type": "camera drift",
+          "from": "",
+          "start": 6.67,
+          "end": 7.6,
+          "easing": "ease-out",
+          "basis": "estimated: 15 fps strip; burst 6.67-7.67 ease-out",
+          "notes": ""
+        },
+        {
+          "what": "Pen exits, finger enters",
+          "type": "vertical swap: lift out then drop in",
+          "from": "top edge",
+          "start": 9.33,
+          "end": 10.6,
+          "easing": "pen ease-in out (f280-f289), finger ease-out in (f305-f318)",
+          "basis": "measured: frames 279-318",
+          "notes": "~0.5 s of empty glass between (f289-f305). Bursts 9.17-9.67 ease-in and 10.0-10.83 ease-out agree."
+        },
+        {
+          "what": "Finger gold tint",
+          "type": "colour tint on the object",
+          "from": "",
+          "start": 11.4,
+          "end": 11.6,
+          "easing": "est.",
+          "basis": "estimated: sheet 11.0 normal skin, strip f348 fully gold",
+          "notes": "Charge made visible on the conductor."
+        }
+      ],
+      "transition_out": {
+        "type": "camera pull-back (in-render)",
+        "duration": 0.33,
+        "basis": "measured: f357-f367"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "UI-CODE-RENDER-SPLIT",
+        "OBJ-LIFT-SWAP",
+        "FX-CHARGE-TINT",
+        "DIA-FIELD-ARCS",
+        "CAM-ZOOM-DIVE"
+      ]
+    },
+    {
+      "id": 4,
+      "start": 11.9,
+      "end": 12.43,
+      "narration": "(none)",
+      "visual_concept": "Pull-back from the gold fingertip to the whole hand pressing a small glass slab in black space; the slab and hand are now small and low in the panel.",
+      "layout": "Render panel only; slab at ~0.35-0.40 H.",
+      "elements": [
+        "hand-render",
+        "glass-slab",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Pull-back",
+          "type": "camera dolly out, at speed on first frame",
+          "from": "macro",
+          "start": 11.9,
+          "end": 12.23,
+          "easing": "strong ease-out",
+          "basis": "measured: f357 macro, f360 mostly out, settled ~f367",
+          "notes": "Flow peak 3443 px/s at 11.9. events caption_changes 11.9 is this move (no caption exists)."
+        }
+      ],
+      "transition_out": {
+        "type": "object rise-over (new prop rises from below over the old scene)",
+        "duration": 0.3,
+        "basis": "measured: f372-f381"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "CAM-ZOOM-DIVE"
+      ]
+    },
+    {
+      "id": 5,
+      "start": 12.43,
+      "end": 14.7,
+      "narration": "(none)",
+      "visual_concept": "Winter scene: a phone held in a knitted grey glove rises into frame showing a lock screen (7:42), with soft snow drifting. Editor switches to WinterCall.",
+      "layout": "Phone fills ~70% of the render panel width, tilted ~-8 deg; glove occupies the lower right of the panel.",
+      "elements": [
+        "phone-render",
+        "knit-glove-render",
+        "ios-lockscreen",
+        "snow-particles",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Phone in glove rises in",
+          "type": "fly-in from bottom-right with motion blur, over the previous scene",
+          "from": "bottom-right",
+          "start": 12.4,
+          "end": 12.7,
+          "easing": "ease-out, no overshoot",
+          "basis": "measured: f372 first edge, f377 near final, settled ~f381",
+          "notes": "The old hand/slab scene is still visible behind it for 3-4 frames, then gone."
+        },
+        {
+          "what": "Editor switches to WinterCall",
+          "type": "clear + retype",
+          "from": "",
+          "start": 12.67,
+          "end": 13.0,
+          "easing": "linear typing",
+          "basis": "measured: f380 old file, f381 'export const Winter', ~8 lines by f387",
+          "notes": "Lags the render change by ~0.3 s here."
+        },
+        {
+          "what": "Snow",
+          "type": "ambient drifting particles",
+          "from": "",
+          "start": 12.5,
+          "end": 16.2,
+          "easing": "linear",
+          "basis": "estimated: sheets 13-14 s, strip d",
+          "notes": ""
+        }
+      ],
+      "transition_out": {
+        "type": "in-place UI state swap",
+        "duration": 0.0,
+        "basis": "measured: f440 lock screen, f441 call screen"
+      },
+      "sfx_guess": "unverifiable (transient 13.74 is a beat onset)",
+      "pattern_ids": [
+        "OBJ-FLYIN-BLUR",
+        "UI-REDRAWN-INTERFACE",
+        "FX-AMBIENT-SNOW",
+        "UI-CODE-RENDER-SPLIT"
+      ]
+    },
+    {
+      "id": 6,
+      "start": 14.7,
+      "end": 16.2,
+      "narration": "(none)",
+      "visual_concept": "Incoming call from 'Sofia' (redrawn iOS call screen, slide to answer). The phone buzzes and the gloved thumb drags on the slider without effect: gloves don't register.",
+      "layout": "Same framing as shot 5.",
+      "elements": [
+        "phone-render",
+        "ios-incoming-call-screen",
+        "knit-glove-render",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Call screen appears",
+          "type": "1-frame screen swap",
+          "from": "",
+          "start": 14.7,
+          "end": 14.73,
+          "easing": "none",
+          "basis": "measured: f440 -> f441",
+          "notes": "events.json hard change 14.7 = this swap; the phone itself does not move."
+        },
+        {
+          "what": "Phone buzz",
+          "type": "small rotational jitter of phone + glove",
+          "from": "",
+          "start": 14.73,
+          "end": 15.8,
+          "easing": "oscillating",
+          "basis": "estimated: strip f441-f462, amplitude about +-2 deg",
+          "notes": "Burst 15.1-15.8 (1984 px/s) is this shake plus thumb motion."
+        }
+      ],
+      "transition_out": {
+        "type": "editor file switch + snap push-in to screen",
+        "duration": 0.13,
+        "basis": "measured: f486-f490"
+      },
+      "sfx_guess": "unverifiable (ringtone/buzz likely but not separable from music)",
+      "pattern_ids": [
+        "UI-REDRAWN-INTERFACE",
+        "OBJ-BUZZ-SHAKE"
+      ]
+    },
+    {
+      "id": 7,
+      "start": 16.2,
+      "end": 19.2,
+      "narration": "(none)",
+      "visual_concept": "Camera pushes into the phone screen until its beige call wallpaper fills the panel. A soft vertical light band sweeps across and, only inside it, reveals a fine diamond lattice: the screen's hidden sensing wires. The band passes and the lattice fades out. Editor shows WireGrid.",
+      "layout": "Screen fills the render panel edge to edge with dark bezel slivers left and right.",
+      "elements": [
+        "phone-screen-macro",
+        "diamond-wire-lattice",
+        "light-band",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Editor switches to WireGrid",
+          "type": "clear + retype",
+          "from": "",
+          "start": 16.2,
+          "end": 16.7,
+          "easing": "linear typing",
+          "basis": "measured: f486 blank, f487 first line",
+          "notes": "Same frame as the render push starts."
+        },
+        {
+          "what": "Snap push into screen",
+          "type": "camera dolly, at speed, then slow drift",
+          "from": "phone",
+          "start": 16.2,
+          "end": 16.33,
+          "easing": "strong ease-out, then linear drift to ~17.3",
+          "basis": "measured: f486-f490",
+          "notes": "Flow peak 3676 px/s. Second push 16.8-17.4 (peak 4086) drives the slider pill out of frame."
+        },
+        {
+          "what": "Reveal band",
+          "type": "lattice visible only inside a sweeping soft light band",
+          "from": "left",
+          "start": 17.7,
+          "end": 18.4,
+          "easing": "ease-in-out (est.)",
+          "basis": "estimated: 15 fps strip f531-f553",
+          "notes": "Lattice is white diamonds at ~1/14 W pitch (est.)."
+        }
+      ],
+      "transition_out": {
+        "type": "dissolve to dark x-ray view",
+        "duration": 0.07,
+        "basis": "measured: f575-f577"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "CAM-ZOOM-DIVE",
+        "FX-REVEAL-BAND",
+        "UI-CODE-RENDER-SPLIT"
+      ]
+    },
+    {
+      "id": 8,
+      "start": 19.2,
+      "end": 19.567,
+      "narration": "(none)",
+      "visual_concept": "The screen goes dark and the lattice shows as a dim grid over it, with a tiny grey note bottom-left: 'The wires are transparent in a real phone'.",
+      "layout": "Note at ~0.05 W, ~0.47 H of the frame (bottom-left of the render panel).",
+      "elements": [
+        "diamond-wire-lattice",
+        "disclosure-note",
+        "code-editor-panel"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Disclosure note",
+          "type": "fade in",
+          "from": "",
+          "start": 19.23,
+          "end": 19.3,
+          "easing": "est.",
+          "basis": "measured: absent f577, present f579",
+          "notes": ""
+        }
+      ],
+      "transition_out": {
+        "type": "hard cut to end card",
+        "duration": 0.0,
+        "basis": "measured: f586 -> f587, no blend"
+      },
+      "sfx_guess": "unverifiable (transient 19.62 is a beat onset next to the cut)",
+      "pattern_ids": [
+        "FX-XRAY-CUTAWAY",
+        "TXT-DISCLOSURE-NOTE"
+      ]
+    },
+    {
+      "id": 9,
+      "start": 19.567,
+      "end": 23.63,
+      "narration": "(none; Whisper 'Thanks for watching guys!' at 22.26 is a hallucination)",
+      "visual_concept": "CTA end card on warm near-black: orange Claude-style asterisk, 'Comment' / huge orange quoted “FOLDER” / 'to get the link', then a cover-flow row of the creator's earlier reels with play-count pills drifting left.",
+      "layout": "Full frame, no split. Asterisk 120x120 at y 240-359 (0.156 H centre); 'Comment' y 412-480; FOLDER y 518-661; 'to get the link' y 698-788; card row from ~y 972 to ~y 1300+ (0.51-0.68 H). Lower ~30% empty.",
+      "elements": [
+        "brand-asterisk",
+        "cta-headline",
+        "reel-card-carousel",
+        "views-pill"
+      ],
+      "caption_style": "other: none",
+      "animations": [
+        {
+          "what": "Comment + FOLDER",
+          "type": "blur-in with dim-to-full",
+          "from": "",
+          "start": 19.567,
+          "end": 19.633,
+          "easing": "ease-out",
+          "basis": "measured: f587 blurred/dim, f588 near sharp, f589 sharp",
+          "notes": "Asterisk is already sharp on f587."
+        },
+        {
+          "what": "'to get the link'",
+          "type": "blur-in",
+          "from": "",
+          "start": 19.733,
+          "end": 19.8,
+          "easing": "ease-out",
+          "basis": "measured: f592 blurred, f594 sharp",
+          "notes": "~5-frame stagger after the headline."
+        },
+        {
+          "what": "Reel cards",
+          "type": "fade in + pixel/mosaic resolve",
+          "from": "",
+          "start": 19.767,
+          "end": 20.2,
+          "easing": "est.",
+          "basis": "measured: first ghost f593, mosaic f597-f604, clean ~f606",
+          "notes": ""
+        },
+        {
+          "what": "Carousel drift",
+          "type": "linear marquee leftward, centre card larger",
+          "from": "right",
+          "start": 20.2,
+          "end": 23.63,
+          "easing": "linear",
+          "basis": "estimated: ~145 px/s from 20.6-21.9 strip",
+          "notes": "Cards keep playing their reels; pills read 13.3M, 9.9M, 358K, 115K, 1.4M."
+        }
+      ],
+      "transition_out": {
+        "type": "end of reel",
+        "duration": 0.0,
+        "basis": "measured"
+      },
+      "sfx_guess": "unverifiable",
+      "pattern_ids": [
+        "TXT-CTA-KEYWORD-ENDCARD",
+        "FX-PIXEL-RESOLVE",
+        "UI-REEL-CAROUSEL-MARQUEE",
+        "AUD-BEAT-GRID-SYNC"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "UI-CODE-RENDER-SPLIT",
+      "name": "Making-of split: render on top, its source code below",
+      "time_range": "0.00–19.57",
+      "description": "The whole body of the reel is a fixed split screen. Top 59% plays the finished animation; bottom 41% is a dark code editor showing the scene file that produces it. When the render moves to a new scene, the editor opens that scene's file (HookX3 -> PenVersusFinger -> WinterCall -> WireGrid). No captions, no narrator, no voiceover: the code is the commentary. Editor behaviour: On each file switch the editor clears to a lone cursor on line 1 and the file appears at ~20-30 characters per frame (a long line in 3-4 frames). Once enough is on screen, the rest of the file is present and a maroon active-line band with a pink block cursor at the line end steps down one line every ~4-6 frames, auto-scrolling so it stays 3-5 rows from the top.",
+      "sequence": [
+        "f0: both panels live, editor blank",
+        "f190: editor switch = render object swap",
+        "f381: switch lags render by 9 frames",
+        "f486: switch and render push land together",
+        "f587: hard cut to full-frame end card",
+        "per switch: switch frame: blank + cursor",
+        "per switch: +1 f: first line",
+        "per switch: +20 f: ~12-14 lines",
+        "per switch: then line-walk 1 line / 4-6 f"
+      ],
+      "duration_s": 19.57,
+      "easing": "n/a",
+      "visual_requirements": "Rendered scene clips, the real (or plausible) source files, monospace font, editor chrome with traffic-light dots and file path. Syntax-highlighted mono code (JetBrains Mono-like ~22-24 px, line pitch 37.6 px), gutter numbers, header path.",
+      "reproduction": "Remotion: two stacked <AbsoluteFill>s, render <Sequence> in the top 1140 px; editor component fed {file, text, startFrame} per scene; switch files from the same scene table that drives the render so they stay in sync. Typing/walk: Remotion: chars = Math.floor((frame - start) * 25); slice text; after typing, activeLine = baseLine + Math.floor((frame - walkStart) / 5); translateY = -(activeLine - 4) * 37.6.",
+      "measurements": {
+        "size_px": "render 1080x1140 (0-0.594 H), editor 1080x780 (0.594-1.0 H); editor title bar dots ~17 px at y 1168, x 26-77; line pitch 37.6 px (measured f300), text rows ~24 px",
+        "colors": [
+          "#0F141A editor bg",
+          "#12151B title bar",
+          "#CCCFD6 code text",
+          "#26292D render floor at the seam",
+          "pink block cursor ~#E0386A (est.)",
+          "maroon line band ~#3A1424 (est.)"
+        ],
+        "position": "full width, seam at y 1140"
+      },
+      "basis": "measured (layout, speeds, pitch); cursor/band colours estimated",
+      "notes": "Existing ID from video_022 (which measured the render panel at 57.5% H; here the seam is at 59.4%, measured)."
+    },
+    {
+      "id": "OBJ-LIFT-SWAP",
+      "name": "A/B swap by lifting one object out and dropping the other in",
+      "time_range": "6.33–6.50, 9.33–10.60",
+      "description": "To compare two tools on the same set (pen vs finger), the camera stays put: the current object lifts out through the top edge with ease-in, the set holds empty for ~0.5 s, then the other descends with ease-out to the same contact point. The set's reaction (arcs flare or not) is the payoff.",
+      "sequence": [
+        "f280: pen starts rising",
+        "f289: pen gone",
+        "f289-f305: empty glass",
+        "f305: fingertip enters top",
+        "f318: finger near contact"
+      ],
+      "duration_s": 1.3,
+      "easing": "exit ease-in, entry ease-out",
+      "visual_requirements": "Two hero objects that share one contact point on a persistent set.",
+      "reproduction": "Remotion: interpolate(frame,[0,9],[0,-600],{easing: Easing.in(Easing.cubic)}) for exit; spring({damping: 200}) from -600 to 0 for entry, 15-frame hold between.",
+      "measurements": {
+        "size_px": "exit ~10 f, hold ~16 f, entry ~13 f",
+        "colors": [],
+        "position": "contact point ~0.45 W, ~0.40 H"
+      },
+      "basis": "measured"
+    },
+    {
+      "id": "OBJ-BUZZ-SHAKE",
+      "name": "Device buzz jitter on an incoming event",
+      "time_range": "14.73–15.80",
+      "description": "The phone screen swaps to an incoming call in 1 frame and the phone + hand jitter with small rotations (about +-2 deg) for ~1 s, selling a vibrating ring without sound design.",
+      "sequence": [
+        "f441: call UI in",
+        "f442-f462: jitter"
+      ],
+      "duration_s": 1.1,
+      "easing": "oscillation (est.)",
+      "visual_requirements": "Device render with a separable screen layer.",
+      "reproduction": "Remotion: rotate = 2 * Math.sin(frame * 2.6) * decay, translateX = 3 * Math.sin(frame * 3.1); keep the screen UI parented to the device.",
+      "measurements": {
+        "size_px": "~+-2 deg (est.)",
+        "colors": [],
+        "position": "phone centre ~0.55 W, ~0.30 H"
+      },
+      "basis": "estimated"
+    },
+    {
+      "id": "FX-CHARGE-TINT",
+      "name": "Conductor tints gold to show it carries charge",
+      "time_range": "11.40–11.90",
+      "description": "The fingertip, which triggers the gold field arcs, takes on the same warm gold as the arcs while pressing, linking cause and effect through colour before the pull-back.",
+      "sequence": [
+        "11.0: normal skin (sheet)",
+        "f348: finger fully gold",
+        "f357: pull-back starts"
+      ],
+      "duration_s": 0.5,
+      "easing": "est.",
+      "visual_requirements": "Object render with a tintable layer; legend colour shared with the effect it causes.",
+      "reproduction": "Remotion: overlay the object with mix-blend-mode: color / multiply in the arc gold, opacity interpolated 0->0.8 over ~6 f.",
+      "measurements": {
+        "size_px": "",
+        "colors": [
+          "arc gold ~#E8B040 (est.)"
+        ],
+        "position": "fingertip"
+      },
+      "basis": "estimated"
+    },
+    {
+      "id": "FX-AMBIENT-SNOW",
+      "name": "Ambient snow particles set the context",
+      "time_range": "12.50–16.20",
+      "description": "Soft out-of-focus snow drifts across the dark background of the glove scene so 'winter' (why gloves are on) is told without text.",
+      "sequence": [
+        "from the phone's entry until the push into the screen"
+      ],
+      "duration_s": 3.7,
+      "easing": "linear drift",
+      "visual_requirements": "Particle layer behind and in front of the hero, low opacity.",
+      "reproduction": "Remotion: N seeded particles, y = (y0 + frame * v) % H, slight sine x sway, blur 2-6 px by depth.",
+      "measurements": {
+        "size_px": "",
+        "colors": [
+          "white at low opacity"
+        ],
+        "position": "whole render panel"
+      },
+      "basis": "estimated"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "code": "ucf3mt5l",
+  "title": "Tech-Style Chapter Animation 4 Key Points for Summary or Intro",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–12.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "big extruded number and a title; four icon tiles with labels added one by one under a camera that follows each addition, then pulls out to show the set",
+    "purpose": "chapter card / summary of N key points",
+    "audience": "YouTube educators and course creators",
+    "genre": ["educational-explainer", "kinetic-typography", "2d-motion-graphics"],
+    "use_case": ["list-reveal", "title-card", "section-transition"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; number above title, row of square icon tiles below; camera framing tighter than the layout until the end",
+    "palette_note": "black ground with a violet floor glow and faint rings, violet tiles with white icons, white title, violet 3D numeral",
+    "lighting": "violet underglow; soft glow on tiles",
+    "depth": "layered-2.5d",
+    "texture": "faint concentric rings in the floor glow",
+    "hierarchy": "number > title > tiles > labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy geometric sans caps for title; extruded bold numeral; small labels (est.)",
+    "weights_scale": "numeral ~10% W; title ~5% W; labels ~1.5% W",
+    "placement": "centred stack",
+    "line_breaks": "number / title / tile labels",
+    "kinetic": ["scale-pop", "3d-extrude-flip", "letter-stagger"],
+    "readability": "high for title; labels small"
+  },
+  "motion": {
+    "summary": "The numeral and title build at small scale, then the camera snaps closer and steps sideways each time a new icon tile pops in, keeping the newest tile in view. After the fourth tile the camera pulls back to frame the whole row and holds.",
+    "techniques": ["scale-burst", "stagger-cascade", "other:follow-cam-list"],
+    "easing": "camera steps are fast snaps (1–2 frame spikes); tile pops with overshoot (est.)",
+    "timing": "title builds 0.8–2.0 s; tiles at ~2.0, ~3.4, ~5.0, ~6.0 s with camera snaps (strip spikes ~1.5, ~2.9, ~4.4, ~5.9 s); pull-out ~7.9–8.4 s (burst of spikes, on-twos); hold 9.0–13.0 s (measured holds and strip)",
+    "principles": "staging: camera always frames the newest item; final reveal gives the overview",
+    "relationships": "camera position is driven by the latest item; earlier items exit frame left"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 7.9, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "pull-out to show all four"}
+    ],
+    "rhythm": "one beat per item (~1–1.5 s), then a long hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "pull-out", "zoom-snap"],
+    "perspective": "flat with extruded numeral",
+    "parallax": "none",
+    "lighting_materials": "glossy violet tiles"
+  },
+  "graphics": ["icons", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.7, "role": "setup", "what": "number + title"},
+      {"t": 3.4, "role": "explanation", "what": "items added one by one"},
+      {"t": 8.4, "role": "payoff", "what": "pull-out shows all four"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 2D layout under a camera/null with stepped position keys, icon precomps with scale pops, extruded text for the numeral",
+    "remotion_approach": "layout div; wrapper transform keyed to item index (snap via short interpolate), final interpolate to fit-all scale; tiles spring in; numeral with layered text-shadow extrusion",
+    "assets_needed": "4 icons",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Follow-cam list build, then pull out to the full set",
+      "technique_tags": ["pan", "pull-out", "stagger-cascade"],
+      "t_start": 1.5, "t_end": 8.4,
+      "what": "Instead of showing the whole list layout, the camera is framed tight and steps sideways as each item pops in, so the newest item is always prominent. After the last item the camera pulls back to reveal the full row.",
+      "why_it_works": "Each item gets solo attention, and the final pull-out delivers a satisfying overview of everything learned.",
+      "sequence": ["title in tight frame", "item 1 pops, camera centres on it", "camera snaps right, item 2 pops", "repeat", "pull back to show all"],
+      "timing_easing": "~1–1.5 s per item; ~0.5 s pull-out (est.)",
+      "requirements": "a horizontal row of 3–6 items",
+      "suitable_for": "chapter cards, agendas, summaries, step overviews",
+      "unsuitable_for": "items that need comparing side by side early",
+      "variations": "vertical list with tilt; smooth pans instead of snaps",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful structure for chapter cards, but snappy camera feels jerky, labels are tiny and the title has a typo-style placeholder",
+  "notable": false
+}

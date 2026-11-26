@@ -1,0 +1,80 @@
+{
+  "code": "qy74tpx6",
+  "title": "Dynamic Calculation Animation",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.40 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a one-line equation that builds term by term: amount, times a percentage, equals the result",
+    "purpose": "walk viewers through a simple money calculation",
+    "audience": "finance / business creators",
+    "genre": ["business-finance", "kinetic-typography", "data-viz-infographic"],
+    "use_case": ["stat-highlight", "process-steps"],
+    "tone": ["energetic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "single centred equation line that re-centres and shrinks as terms are added",
+    "palette_note": "pure black; bright yellow numbers; bright blue operators (× and =)",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "numbers (yellow) > operators (blue)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric heavy sans (est.)",
+    "weights_scale": "black weight; starts ~8% H, shrinks to ~5% H as the line grows",
+    "placement": "centred",
+    "line_breaks": "single line",
+    "kinetic": ["letter-stagger", "scale-pop"],
+    "readability": "very high"
+  },
+  "motion": {
+    "summary": "The first number types on one character at a time, each glyph popping up from small. The operator and percentage join, the whole line slides left and scales down to fit, and the equals sign plus result type on the same way.",
+    "techniques": ["stagger-cascade", "scale-burst"],
+    "easing": "per-character pop ease-out; line re-centring ease-in-out (est.)",
+    "timing": "first term 0.3–1.2 s; hold 1.23–1.93 s; × and % 2.8–3.5 s; hold 3.57–4.8 s; = and result 4.9–5.9 s; hold 5.87–7.43 s (holds measured)",
+    "principles": "overlap: re-centring happens while new glyphs arrive",
+    "relationships": "line acts as one centred container that rescales as it grows"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three build beats separated by read holds"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["counter-number"],
+  "audio": {"present": true, "notes": "not listened; track measured silent (-91 dB); per-character spikes suggest tick SFX would fit"},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.2, "role": "setup", "what": "base amount"},
+      {"t": 3.5, "role": "explanation", "what": "times a rate"},
+      {"t": 5.9, "role": "payoff", "what": "result"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text animator with per-character scale/opacity offsets; parent null scale/position keyframes for re-centring",
+    "remotion_approach": "flex row of term components; each term's chars spring-scale in staggered; wrapper scale = min(1, maxWidth/width) animated",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Equation that builds term by term and refits itself",
+      "technique_tags": ["letter-stagger", "scale-pop"],
+      "t_start": 0.3, "t_end": 5.9,
+      "what": "A calculation is written out one term at a time. Numbers type on per character, operators in a contrasting colour, and the line shrinks and re-centres to stay in frame.",
+      "why_it_works": "Viewers follow the arithmetic in order, and colour-coding operators separates inputs from logic.",
+      "sequence": ["first number types on", "hold", "operator + second number", "line rescales and re-centres", "hold", "= and result", "hold"],
+      "timing_easing": "~0.08 s per character; ~1.2 s holds between terms (holds measured)",
+      "requirements": "one bold numeric face, two colours",
+      "suitable_for": "pricing, ROI, commissions, quick maths in explainers",
+      "unsuitable_for": "multi-line formulas",
+      "variations": "result counts up instead of typing; highlight box on the result",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clear, legible and well-paced for its job; visually plain",
+  "notable": false
+}

@@ -1,0 +1,91 @@
+{
+  "code": "bktp9n0s",
+  "title": "5-Image Board Animation Seamless Documentary-Style Photo Reveal",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five pinned photo cards on a dark grid board, linked by dotted strings; the camera travels from pin to pin along the strings",
+    "purpose": "documentary 'evidence board' walk through five images",
+    "audience": "documentary, true-crime and history viewers",
+    "genre": ["history-documentary", "slideshow-photo-montage", "cinematic-narrative"],
+    "use_case": ["timeline", "feature-showcase", "list-reveal"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one card at a time framed slightly off-centre, each with a red push-pin at the top-right corner; dotted strings leave the pin toward the next card off-frame",
+    "palette_note": "near-black board with a faint grid, placeholder cards in violet/indigo/slate, red pins, white dotted strings",
+    "lighting": "flat; subtle board vignette",
+    "depth": "true-3d",
+    "texture": "grid board",
+    "hierarchy": "current card > pin and string > board"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none (placeholder text inside cards only)",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "The camera holds on the first pinned card, pulls toward it, then glides along a dotted string to the next card, which rotates in perspective as the camera arrives. This repeats for all five cards, each arrival tilting the board slightly differently.",
+    "techniques": ["path-draw-stroke", "parallax-layers", "ease-out-entrance"],
+    "easing": "ease-in-out travel between cards with a soft settle (est.)",
+    "timing": "slow push on card 1 0.1–1.9 s; travel 1→2 ~1.9–2.6 s (flow peak ~2.3 s); 2→3 ~3.4–4.2 s; 3→4 ~4.6–5.4 s; 4→5 ~6.0–6.8 s; hold 7.27–10.0 s (measured); ~1.3 s per stop",
+    "principles": "follow-through: card perspective keeps easing after the camera stops",
+    "relationships": "the strings are the camera's path, so the motion explains the link between images"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 1.9, "type": "element-carry-over", "duration": 0.7, "basis": "estimated", "note": "camera follows the string to the next pinned card (repeats at ~3.4, 4.6, 6.0 s)"}
+    ],
+    "rhythm": "steady stops ~1.3 s apart, final 2.7 s hold"
+  },
+  "camera_3d": {
+    "moves": ["follow", "dolly-3d", "dutch-roll"],
+    "perspective": "3D perspective over a flat board",
+    "parallax": "cards at slightly different depths/tilts",
+    "lighting_materials": "unlit"
+  },
+  "graphics": ["photo-frames", "grid-background", "arrows-callouts"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "first piece of evidence"},
+      {"t": 2.6, "role": "explanation", "what": "string leads to the next card (x4)"},
+      {"t": 7.3, "role": "ending", "what": "last card held"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D image layers on a board, dashed strokes between pins, camera with position keyframes along the string path",
+    "remotion_approach": "lay cards in a large CSS-3D or R3F plane; dashed SVG/line between pins; camera position interpolated between card coordinates with easeInOut; slight random rotateZ/rotateX per card",
+    "assets_needed": "5 images, pin graphic",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera follows the string from pin to pin on an evidence board",
+      "technique_tags": ["follow", "path-draw-stroke", "dolly-3d"],
+      "t_start": 1.9, "t_end": 7.3,
+      "what": "Images are pinned across a large board and joined by dotted strings; the camera travels along each string to frame the next image, tilting gently as it lands.",
+      "why_it_works": "The string is both the narrative link and the motion path, so every transition explains a connection between ideas.",
+      "sequence": ["frame card N with its pin", "camera drifts toward the string exit", "glide along the string", "card N+1 rotates into a framed position", "short hold, repeat"],
+      "timing_easing": "~0.7 s travel, ~0.6 s hold per card; ease-in-out (est.)",
+      "requirements": "board coordinates for each image, a dashed line between pins",
+      "suitable_for": "investigations, timelines, cause-and-effect chains, case studies",
+      "unsuitable_for": "upbeat product promos",
+      "variations": "red yarn instead of dots; handwritten notes beside each card; pull back to the full board at the end",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the string-as-camera-path idea is strong and reusable; board is bare and there's no final pull-back to show the full web",
+  "notable": true
+}

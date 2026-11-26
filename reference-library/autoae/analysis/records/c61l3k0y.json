@@ -1,0 +1,91 @@
+{
+  "code": "c61l3k0y",
+  "title": "6 Logo Pop-Up Animation with Final Logo Reveal Clean App Intro Effect",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a chain of glowing app-icon tiles, each one rushing past the camera to reveal the next, ending on one hero logo",
+    "purpose": "fast app or platform montage that lands on the main brand",
+    "audience": "creators and app marketers",
+    "genre": ["logo-brand-ident", "social-creator"],
+    "use_case": ["logo-reveal", "intro", "feature-showcase"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; current tile centre-frame, the next tile peeking out from behind it; final logo centred alone",
+    "palette_note": "near-black ground that briefly takes on each tile's colour as it fills the frame; tiles are saturated brand-colour squircles with strong outer glow",
+    "lighting": "heavy coloured bloom from each tile",
+    "depth": "true-3d",
+    "texture": "bloom",
+    "hierarchy": "front tile > next tile > background tint"
+  },
+  "typography": {
+    "present": false,
+    "faces": "n/a",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A small pair of tiles grows toward camera; the front one swells past the lens, washing the frame in its colour, and reveals the next tile which was hiding behind it. This repeats every ~0.8 s through several tiles, then the last tile pops in small, grows to its resting size and holds with a glow.",
+    "techniques": ["scale-burst", "glow-pulse", "stagger-cascade"],
+    "easing": "accelerating ease-in as each tile passes camera; final logo ease-out (est.)",
+    "timing": "tile passes at ~1.0, 1.7, 2.4, 3.0, 3.6 s (flow peaks); final logo 4.0–4.7 s; hold 4.7–10 s (measured hold); detector cuts at ~3.6 and ~4.3 s are fast zoom passes",
+    "principles": "overlap: the next tile is already visible behind the current one; slight Y rotation on tiles adds parallax",
+    "relationships": "each tile is the doorway to the next"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 1.0, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "front tile flies past camera to reveal the next; repeats"},
+      {"t": 4.3, "type": "zoom-through", "duration": 0.3, "basis": "estimated", "note": "last pass into the hero logo"}
+    ],
+    "rhythm": "rapid ~0.7 s pulses, then a long hold on the hero"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "z-space-flythrough"],
+    "perspective": "3D layers with a perspective camera",
+    "parallax": "between front and next tile",
+    "lighting_materials": "glossy flat tiles with bloom"
+  },
+  "graphics": ["logo", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [
+      {"t": 1.0, "role": "hook", "what": "first tile flies past"},
+      {"t": 4.6, "role": "reveal", "what": "hero logo lands"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D tile layers staggered in Z, camera dollying forward, glow effect; background tinted by tile opacity",
+    "remotion_approach": "tiles at decreasing Z; camera z interpolate forward; when a tile crosses near plane it scales past 4x and fades; background colour interpolates to the passing tile's colour",
+    "assets_needed": "icon set and a hero logo",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Each object flies past the lens to reveal the next",
+      "technique_tags": ["zoom-through", "scale-burst"],
+      "t_start": 0.3, "t_end": 4.7,
+      "what": "Objects are queued in depth. The front one grows until it passes the camera, briefly flooding the frame with its colour, and the one behind it becomes the new front.",
+      "why_it_works": "It chains many items without cuts, and the colour wash on each pass works like a beat accent.",
+      "sequence": ["two items visible, one behind the other", "front item scales up past the frame", "frame flashes its colour", "next item settles as the new front", "repeat; last item is the hero"],
+      "timing_easing": "~0.7 s per pass, ease-in acceleration (est.)",
+      "requirements": "4–8 items with strong colours",
+      "suitable_for": "integration lists, platform montages, app intros",
+      "unsuitable_for": "items that need to be read or compared",
+      "variations": "items pass to the side instead of through; final hero gets a title line",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "punchy rhythm and colour-wash passes work well; heavy bloom and a 5 s empty hold cheapen it",
+  "notable": false
+}

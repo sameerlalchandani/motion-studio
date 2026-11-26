@@ -1,0 +1,90 @@
+{
+  "code": "32xfi4fs",
+  "title": "Documentary Style Newspaper Opener Animation With Images",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–4.63 s) + motion strip + motion CSV diff spikes; no close-up",
+  "content": {
+    "subject": "a rapid strobe of newspaper front-page layouts, each with the same headline slot set in a different typeface and a moody photo above",
+    "purpose": "documentary/news-story title opener with a 'headlines everywhere' feel",
+    "audience": "documentary, true-crime and news-explainer viewers",
+    "genre": ["history-documentary", "cinematic-narrative", "kinetic-typography"],
+    "use_case": ["title-card", "intro", "hook-opener"],
+    "tone": ["dramatic-cinematic", "urgent", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; each frame is a newspaper page crop at a different scale and angle, headline centred, dark photo band above, columns of body text around; heavy vignette",
+    "palette_note": "greyscale newsprint with a dark warm-lit photo band; no accent colours",
+    "lighting": "strong vignette; some frames slightly blown-out paper",
+    "depth": "layered-2.5d",
+    "texture": "newsprint, slight blur/defocus on some frames",
+    "hierarchy": "headline > photo > columns"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rotating set: serif italic, transitional serif, condensed grotesk caps, light sans (est.)",
+    "weights_scale": "headline ~6–10% W depending on page crop",
+    "placement": "centre, under the photo band",
+    "line_breaks": "1-line headline",
+    "kinetic": ["swap-replace", "static"],
+    "readability": "medium: headline repeats so it reads despite the strobe"
+  },
+  "motion": {
+    "summary": "Every third of a second the frame hard-cuts to a different newspaper layout with the same headline in a new typeface and crop, sometimes tilted or slightly defocused. Within each held page there is a gentle drift, so the strobe has texture without becoming chaotic.",
+    "techniques": ["stagger-cascade", "parallax-layers"],
+    "easing": "no easing between pages (hard cuts); slow drift within pages (est.)",
+    "timing": "page changes every 0.333 s (10 frames) from 0.33 to 4.33 s (measured from CSV diff spikes > 6); 14 pages in 4.67 s",
+    "principles": "rhythm: strictly metronomic cut interval; variety comes from type and framing, not timing",
+    "relationships": "headline position is roughly constant across pages, so the eye stays locked while everything around it changes"
+  },
+  "editing": {
+    "shot_count": 8,
+    "transitions": [
+      {"t": 0.333, "type": "hard-cut", "duration": 0.0, "basis": "measured", "note": "repeats every 0.333 s to 4.33 s; detector only flags 8 of them"}
+    ],
+    "rhythm": "metronomic 10-frame cuts, ~3 per second"
+  },
+  "camera_3d": {
+    "moves": ["static", "dutch-roll"],
+    "perspective": "2.5D page crops at varied angles",
+    "parallax": "slight drift per page",
+    "lighting_materials": "paper"
+  },
+  "graphics": ["photo-frames", "table"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "emphasis"],
+    "beats": [
+      {"t": 0.1, "role": "hook", "what": "first page with headline"},
+      {"t": 2.0, "role": "emphasis", "what": "headline repeated across many papers"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 10–14 newspaper precomps sequenced 10 frames each, each with a headline text layer in a different font, slight position/rotation drift",
+    "remotion_approach": "Series of <Sequence durationInFrames={10}> pages mapped from a fonts array; per-page small translate/rotate interpolate; vignette overlay",
+    "assets_needed": "newspaper layout templates, a photo, 4–6 fonts",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Same headline, many typefaces: metronomic newspaper strobe",
+      "technique_tags": ["swap-replace", "hard-cut"],
+      "t_start": 0.33, "t_end": 4.33,
+      "what": "The same headline is shown on a rapid series of differently designed front pages, cutting every 10 frames, each with a new typeface, crop and angle.",
+      "why_it_works": "Repetition across many 'publications' says the story is everywhere; locking the headline position keeps it readable through the strobe.",
+      "sequence": ["page 1 with headline", "hard cut every 0.333 s to a new layout + font", "keep headline near frame centre", "end on a clean, held page"],
+      "timing_easing": "10-frame cuts at 30 fps, no transitions (measured)",
+      "requirements": "several page layouts, 4–6 fonts, one photo",
+      "suitable_for": "documentary openers, viral-story hooks, 'breaking news' intros",
+      "unsuitable_for": "viewers sensitive to flashing; calm brand pieces",
+      "variations": "cut on music beats; headline word changes on the last page; pages in colour",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "effective, well-textured news montage with disciplined timing; real-looking sample newsprint needs replacing and the end is abrupt",
+  "notable": false
+}

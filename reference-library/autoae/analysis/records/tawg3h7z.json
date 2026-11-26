@@ -1,0 +1,76 @@
+{
+  "code": "tawg3h7z",
+  "title": "Logo Pop-Up with Subtitle Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "app-icon logo pops in large, then shrinks up to make room for a title and a typed subtitle",
+    "purpose": "simple brand title card for vertical video",
+    "audience": "apps, small brands",
+    "genre": ["logo-brand-ident"],
+    "use_case": ["logo-reveal", "title-card"],
+    "tone": ["minimal-editorial", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; centred icon above a centred title and smaller subtitle, block sits in the upper half",
+    "palette_note": "white speckled-paper ground; violet gradient icon; near-black title, grey subtitle",
+    "lighting": "soft drop shadow under the icon",
+    "depth": "flat-2d",
+    "texture": "speckled grain",
+    "hierarchy": "icon > title > subtitle"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans, semibold title + regular subtitle (est.)",
+    "weights_scale": "title ~8% W, subtitle ~3.5% W",
+    "placement": "centred below the icon",
+    "line_breaks": "one line each",
+    "kinetic": ["word-by-word", "typewriter"],
+    "readability": "high; settled from ~3.7 s"
+  },
+  "motion": {
+    "summary": "The icon spins up from a dot, overshoots past full size and settles. It then shrinks and lifts with motion blur while the title words drop in under it, and the subtitle types out.",
+    "techniques": ["spring-overshoot", "scale-burst", "stagger-cascade"],
+    "easing": "pop with clear overshoot and ~10° rotation settle; shrink ease-in-out (est.)",
+    "timing": "pop 0.1–0.5 s (flow peak ~0.3 s); hold 0.53–1.03 s (measured); shrink/lift ~1.1–1.6 s; title words 1.6–2.0 s; subtitle 2.2–3.6 s; hold 1.97–5.03 s by motion (measured)",
+    "principles": "overshoot on the pop; overlap: title starts before the icon finishes moving",
+    "relationships": "icon vacates the centre for the text, then sits above it as a lockup"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "pop, pause, rearrange, slow type"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "explanation"],
+    "beats": [{"t": 0.3, "role": "reveal", "what": "logo pops"}, {"t": 1.8, "role": "explanation", "what": "name and tagline"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) scale/rotation keyframes with overshoot easing; position+scale move with motion blur; text animators",
+    "remotion_approach": "spring({damping: 10}) scale+rotate; second spring to the lockup position; word stagger and slice() typewriter",
+    "assets_needed": "logo icon",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Big pop, then retreat into a lockup",
+      "technique_tags": ["spring-overshoot", "scale-burst"],
+      "t_start": 0.1, "t_end": 2.0,
+      "what": "The logo gets a solo moment at large size with an overshooting pop, then shrinks and moves up to form a lockup with the name underneath.",
+      "why_it_works": "Two scales do two jobs: the large pop is the 'hello', the shrink into a lockup is the 'this is who we are'.",
+      "sequence": ["icon spins up from a point with overshoot", "brief hold", "icon shrinks and lifts with blur", "name words drop in below", "tagline types out"],
+      "timing_easing": "pop ~0.4 s spring; hold ~0.5 s; retreat ~0.5 s ease-in-out (est.)",
+      "requirements": "square logo mark",
+      "suitable_for": "app intros, outro sign-offs",
+      "unsuitable_for": "wordmark-only logos",
+      "variations": "icon slides left into a horizontal lockup",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "competent but generic logo pop; long empty hold and flat layout",
+  "notable": false
+}

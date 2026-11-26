@@ -1,0 +1,104 @@
+{
+  "code": "oz0vu6bh",
+  "title": "0X100x Style Minimalist Causal Flow Animation",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a faceless figure; a flame icon appears, an arrow draws from it to a bottle icon, then a huge gradient phrase rises behind the row",
+    "purpose": "show cause-to-effect (A leads to B) with a correction punchline",
+    "audience": "explainer viewers on short-form",
+    "genre": ["educational-explainer", "2d-motion-graphics"],
+    "use_case": ["process-steps", "hook-opener"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; figure centred mid-lower; icon-arrow-icon row above its head; giant two-word phrase spans the full width behind the row",
+    "palette_note": "black ground; violet-lavender glows on figure rim, flame and bottle; giant type in lavender fading to transparent at its base",
+    "lighting": "violet rim light under the head; flame glow",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "giant phrase > icon-arrow-icon > figure"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy grotesk display (Helvetica Bold-like) (est.)",
+    "weights_scale": "bold, ~45% W per word, bleeding off frame edges",
+    "placement": "horizontal band at the icon row, behind icons",
+    "line_breaks": "single line, two words",
+    "kinetic": ["line-mask-rise"],
+    "readability": "high despite edge bleed"
+  },
+  "motion": {
+    "summary": "A flame pops in at the left and an arrow draws to the right while the camera pans with it to reveal a bottle at the end. The camera recentres and a giant phrase rises from below the row, fading at its base, as the figure's expression changes.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "mask-reveal"],
+    "easing": "ease-in-out camera pan; text rises with ease-out (est.)",
+    "timing": "flame 0.9–1.3 s; arrow draws 1.3–2.4 s with pan (flow peak ~2.2 s); recentre ~2.8–3.3 s; phrase rises 3.0–3.7 s (flow peaks ~3.0–3.5 s); hold 4.13–5.0 s (measured)",
+    "principles": "follow: camera tracks the arrow tip; secondary action in the figure's face change",
+    "relationships": "arrow links the two icons; type sits behind icons as a backdrop"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow open, pan, single punch, hold"
+  },
+  "camera_3d": {
+    "moves": ["pan"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["illustration-character", "icons", "arrows-callouts", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.9, "role": "setup", "what": "cause icon appears"},
+      {"t": 2.4, "role": "explanation", "what": "arrow reaches effect icon"},
+      {"t": 3.4, "role": "payoff", "what": "giant correction phrase"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) trim-path arrow, camera null x keyframes, text with linear-wipe/gradient matte rising",
+    "remotion_approach": "SVG arrow dashoffset; scene translateX to follow tip; big text in overflow:hidden with translateY and a mask-image gradient",
+    "assets_needed": "two icons",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Arrow-tip camera follow from cause to effect",
+      "technique_tags": ["path-draw-stroke", "other:camera-follow-tip"],
+      "t_start": 0.9, "t_end": 3.3,
+      "what": "One icon appears, then an arrow draws out of it and the frame pans along with the arrow tip until the second icon is revealed; the camera then recentres on both.",
+      "why_it_works": "Hiding the effect until the arrow reaches it creates a tiny reveal inside a simple diagram.",
+      "sequence": ["icon A pops in", "arrow begins drawing", "camera pans with the tip", "icon B revealed at the end", "camera recentres on A→B"],
+      "timing_easing": "~1.5 s draw+pan, ease-in-out (est.)",
+      "requirements": "two icons, one arrow",
+      "suitable_for": "cause→effect, input→output, before→after",
+      "unsuitable_for": "complex multi-node diagrams",
+      "variations": "chain of three; arrow curves; effect icon reacts on arrival",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Giant backdrop phrase rising with fade-out base",
+      "technique_tags": ["line-mask-rise"],
+      "t_start": 3.0, "t_end": 3.7,
+      "what": "A two-word phrase so large it bleeds off both sides rises behind the diagram, its lower half fading to transparent.",
+      "why_it_works": "Makes the punchline the environment instead of a caption; the fade keeps foreground icons legible.",
+      "sequence": ["text rises from below", "settles behind icons", "gradient fade on its lower half"],
+      "timing_easing": "~0.6 s, ease-out (est.)",
+      "requirements": "heavy display face, short phrase",
+      "suitable_for": "corrections, punchlines, myth-busting",
+      "unsuitable_for": "long copy",
+      "variations": "phrase scrolls slowly sideways; outline instead of fill",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "strong giant-type punch and clean diagram; figure is stock and icons are generic",
+  "notable": false
+}

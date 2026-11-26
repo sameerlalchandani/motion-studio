@@ -1,0 +1,89 @@
+{
+  "code": "u75273i4",
+  "title": "Vertical Process Showcase Animation (5 Steps from Beginning to End)",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "five footage panels stacked as a vertical strip, scrolled from a 'beginning' label to an 'ending' label",
+    "purpose": "fast montage that shows a process or journey as an ordered stack of clips",
+    "audience": "social viewers (portrait), creators showing a before-to-after process",
+    "genre": ["slideshow-photo-montage", "social-creator"],
+    "use_case": ["process-steps", "timeline", "social-post"],
+    "tone": ["energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; full-width landscape panels stacked edge to edge; panels first enter offset to the right in a stair-step, then align into a column",
+    "palette_note": "placeholder panels in navy, violet and slate; labels in saturated yellow then orange",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "start/end labels > panel content > panel numbers"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded bold sans for the labels; placeholder slab serif inside panels is filler (est.)",
+    "weights_scale": "labels bold ~8% W, sitting on panel edges",
+    "placement": "labels pinned to the seam above the first and below the last panel",
+    "line_breaks": "single word labels",
+    "kinetic": ["slide-in"],
+    "readability": "medium; labels ride on moving panels for most of the clip"
+  },
+  "motion": {
+    "summary": "Panels slide in from the right one after another in a stair-step, then the whole stack scrolls upward fast so the viewer travels from the first clip to the last. It settles on the last three panels with the ending label and holds.",
+    "techniques": ["stagger-cascade", "ease-out-entrance", "trail-motion-blur"],
+    "easing": "ease-in-out scroll with a soft landing (est.)",
+    "timing": "panel stagger 0.1–0.9 s; stack scroll ~0.9–1.7 s (flow peak ~1.3 s); hold 1.7–4.0 s (measured holds)",
+    "principles": "overlap: panels are still settling horizontally while the vertical scroll starts",
+    "relationships": "panels share one scroll vector; the labels are glued to the first and last panel"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [{"t": 0.9, "type": "push-slide", "duration": 0.8, "basis": "estimated", "note": "the whole stack scrolls up; detector cuts are motion false positives"}],
+    "rhythm": "one fast move then a long hold; very short piece"
+  },
+  "camera_3d": {
+    "moves": ["tilt"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "start label and first panels appear"},
+      {"t": 1.3, "role": "explanation", "what": "stack scrolls through the middle steps"},
+      {"t": 1.8, "role": "ending", "what": "end label lands on the last panel"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) precomp panels in a column, position keyframes with stagger, one parent null scrolled in y with motion blur on",
+    "remotion_approach": "flex column of OffthreadVideo panels; per-panel translateX spring with stagger; parent translateY interpolate with bezier ease",
+    "assets_needed": "five short landscape clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Stacked clip column scrolled from start label to end label",
+      "technique_tags": ["stagger-cascade", "trail-motion-blur"],
+      "t_start": 0.1, "t_end": 1.8,
+      "what": "Panels slide in on a diagonal stair-step, align into one column, and the column scrolls up past the frame so the viewer passes every step. A label is pinned to the first and last panel.",
+      "why_it_works": "The scroll direction itself says 'from here to there', so the order is clear without numbers.",
+      "sequence": ["panels enter from the right with ~0.15 s stagger", "column aligns", "column scrolls up ~2 panel heights", "lands with the end label in view"],
+      "timing_easing": "~1.7 s total, ease-in-out scroll (est.)",
+      "requirements": "3–6 clips or images of the same aspect",
+      "suitable_for": "process recaps, before/after journeys, portrait social",
+      "unsuitable_for": "content needing time to read each step",
+      "variations": "horizontal scroll for landscape; a progress line runs down the gutter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "simple and readable idea; the move is rushed and the hold is long and dead, labels feel tacked on",
+  "notable": false
+}

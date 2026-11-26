@@ -1,0 +1,76 @@
+{
+  "code": "2hm711gy",
+  "title": "Smartphone Mockup with 4-Point Story Reveal",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.80 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a column of line-drawn phones scrolls and stops on one, a red progress bar fills, then four curved arrows sprout labels around it",
+    "purpose": "call out four features or story points of an app or video",
+    "audience": "app marketers, creators explaining a post",
+    "genre": ["ui-ux-walkthrough", "social-creator"],
+    "use_case": ["feature-showcase", "list-reveal", "app-demo"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one phone outline centred; two labels each side at upper and lower thirds, connected by curved hand-drawn arrows",
+    "palette_note": "charcoal ground with faint grid and dust specks; white line-art phone and arrows; red progress bar and red condensed labels; green-striped placeholder disc on screen",
+    "lighting": "none",
+    "depth": "flat-2d",
+    "texture": "dust specks",
+    "hierarchy": "phone > labels > arrows"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy sans (est.)",
+    "weights_scale": "labels ~3% H, red",
+    "placement": "at arrow tips, two left two right",
+    "line_breaks": "one short line each",
+    "kinetic": ["scale-pop"],
+    "readability": "medium; small labels"
+  },
+  "motion": {
+    "summary": "Phone outlines slide down through the frame like a reel and settle on one with content on its screen. A red bar fills along its bottom edge like a video progress bar, then four curved arrows draw out from its sides and labels pop at their tips.",
+    "techniques": ["carousel-wheel", "path-draw-stroke", "stagger-cascade"],
+    "easing": "reel ease-out to a stop; bar fill linear; arrow draws ease-out (est.)",
+    "timing": "reel scroll 0–1.4 s; bar fills 1.5–2.4 s; arrows + labels 2.6–3.4 s; idle with dust to 5.85 s. Strip alternates frame to frame, consistent with animation on twos (estimated)",
+    "principles": "anticipation: the progress bar builds to the callout moment",
+    "relationships": "arrows radiate symmetrically from the phone, so labels frame it"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "scroll, fill, burst of callouts, idle"},
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["phone-mockup", "arrows-callouts", "hand-drawn-doodle"],
+  "audio": {"present": true, "notes": "not listened"},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [{"t": 1.4, "role": "setup", "what": "phone lands"}, {"t": 3.2, "role": "explanation", "what": "four callouts"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer phone outline repeated vertically with position keyframe; trim-path arrows; rectangle scale for the bar; posterize time",
+    "remotion_approach": "column of phone SVGs translateY to stop; div width interpolate for the bar; four SVG paths with strokeDashoffset staggered; labels spring at path ends",
+    "assets_needed": "none (outline drawn in code)",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Progress bar fill as the cue for callouts",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.5, "t_end": 3.4,
+      "what": "A playback-style bar fills along the bottom of a device; when it completes, curved arrows draw out of the device sides and labels pop at their tips.",
+      "why_it_works": "The filling bar is a built-in countdown, so the callouts land as a payoff rather than appearing randomly.",
+      "sequence": ["device settled", "bottom bar fills left to right", "arrows draw outward, staggered", "labels pop at the arrow ends"],
+      "timing_easing": "bar ~0.9 s linear; arrows ~0.3 s each, ~0.1 s stagger (est.)",
+      "requirements": "device outline, 2–6 short labels",
+      "suitable_for": "'what happens when you watch this', feature callouts",
+      "unsuitable_for": "long descriptions",
+      "variations": "labels appear one per bar quarter; arrows hand-drawn wobble",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "useful callout layout; line-art phone and red labels are basic and the end idles",
+  "notable": false
+}

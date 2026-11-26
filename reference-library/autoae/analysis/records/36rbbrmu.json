@@ -1,0 +1,72 @@
+{
+  "code": "36rbbrmu",
+  "title": "Hand-Drawn Timeline Animation with Text Breakthrough",
+  "folder": "autoae-templates-07",
+  "variant_of": "53xyvnfr",
+  "variant_note": "structurally different",
+  "sampling": "sheet 17 frames (0.10–6.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a pencil timeline line with a dot head drawing left to right past labelled points, ending by slicing through the final label",
+    "purpose": "short milestone timeline that ends on a 'breakthrough' moment",
+    "audience": "explainers, storytellers",
+    "genre": ["maps-timelines-geo", "2d-motion-graphics"],
+    "use_case": ["timeline", "process-steps"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "horizontal line across mid-frame; labels alternate above and below with small icon dots; final label at the right end",
+    "palette_note": "vignetted off-white paper; black line and dot; graphite labels; faint grey icon badges",
+    "lighting": "flat",
+    "depth": "flat-2d",
+    "texture": "paper grain",
+    "hierarchy": "final label > line head > milestone labels"
+  },
+  "typography": {"present": true, "faces": "italic sans (est.)", "weights_scale": "~2.5% W, final ~3% W bold", "placement": "alternating above/below the line", "line_breaks": "one line each", "kinetic": ["typewriter", "split-reveal"], "readability": "high"},
+  "motion": {
+    "summary": "A line with a dot at its head draws rightward while the camera tracks along, labels typing on as it passes each point. At the end it reaches the final label and punches straight through it, splitting the text into top and bottom halves that drift apart.",
+    "techniques": ["path-draw-stroke", "other:slice-split"],
+    "easing": "line draw steady; camera pan eases in toward the end; slice is fast with small drift (est.)",
+    "timing": "line and first label 0.1–0.9 s; second label ~1.4 s; final label 2.2–2.8 s; hold 2.23–3.07 s (measured); camera push and breakthrough 3.9–4.6 s (flow peak ~4.3 s on strip); hold 4.57–7.0 s (measured)",
+    "principles": "anticipation: the line pauses just before the final label",
+    "relationships": "camera follows the line head; the slice is caused by the line itself"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "steady march, pause, a single hit"},
+  "camera_3d": {"moves": ["follow", "push-in"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["timeline", "hand-drawn-doodle", "icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "first milestone"},
+      {"t": 2.5, "role": "explanation", "what": "final label waits at the end"},
+      {"t": 4.3, "role": "payoff", "what": "line breaks through the label"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape line with Trim Paths and a dot on the trim end, camera null, final text duplicated with top/bottom masks offset vertically",
+    "remotion_approach": "SVG line + circle at the draw head; container translateX; final label rendered twice with clip-path top/bottom halves translating apart",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Moving line slices through the final word",
+      "technique_tags": ["split-reveal", "path-draw-stroke"],
+      "t_start": 3.9, "t_end": 4.6,
+      "what": "The line that has been drawing a timeline reaches the last label and continues straight through it, cutting the word into upper and lower halves that slide a little apart.",
+      "why_it_works": "It turns the end of a timeline into an event, giving 'breakthrough' a literal visual.",
+      "sequence": ["line pauses before the final word", "frame pushes in", "line shoots through", "top half shifts up, bottom half down", "hold on the split word"],
+      "timing_easing": "~0.6 s; fast ease-out (est.)",
+      "requirements": "a line on the same baseline as the word's middle",
+      "suitable_for": "breakthroughs, 'breaking the limit', disruption beats",
+      "unsuitable_for": "text that must stay legible afterwards",
+      "variations": "halves fall away; slice reveals a new word between them",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "simple, clever payoff that ties motion to meaning; layout is otherwise plain",
+  "notable": false
+}

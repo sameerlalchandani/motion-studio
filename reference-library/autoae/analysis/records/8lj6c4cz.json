@@ -1,0 +1,94 @@
+{
+  "code": "8lj6c4cz",
+  "title": "4-Step Countdown Animation with Bold Highlights",
+  "folder": "autoae-templates-09",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 18 frames (0.10–7.60 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a row of four neon numbered tiles; the camera steps along the row, revealing a label for each number in turn, then pulls back to show all four",
+    "purpose": "numbered list or steps intro for a video",
+    "audience": "YouTube list and tutorial viewers",
+    "genre": ["social-creator", "educational-explainer"],
+    "use_case": ["list-reveal", "process-steps", "countdown"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "horizontal row of rounded square tiles at mid-height; labels alternate above (odd) and below (even) the tiles",
+    "palette_note": "charcoal grid ground with dust; neon red outlined tiles with red numerals; acid-yellow labels",
+    "lighting": "red glow on tiles",
+    "depth": "flat-2d",
+    "texture": "faint grid, dust specks",
+    "hierarchy": "active number > its label > other tiles"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy sans numerals; condensed bold caps labels (est.)",
+    "weights_scale": "numerals ~10% H at close framing; labels ~2.5% H",
+    "placement": "labels alternate above and below the row",
+    "line_breaks": "one line",
+    "kinetic": ["typewriter", "blur-in"],
+    "readability": "high at close framing; small in the final overview"
+  },
+  "motion": {
+    "summary": "The row slides in and the camera frames tile 1 while its label types on above. Then the camera slides right to the next tile with motion blur, and a new label types on, alternating top and bottom. After tile 4, the camera pulls back to show the whole row with all labels. Motion is stepped (saw-tooth flow).",
+    "techniques": ["stagger-cascade", "trail-motion-blur", "other:frame-stepping"],
+    "easing": "ease-in-out on each camera step (est.)",
+    "timing": "row in 0.2–1.0 s; steps at ~2.2, 3.6, 5.2 s (flow bursts on strip, ~1.5 s apart); pull-out 6.8–7.4 s; final hold to 8.0 s (estimated)",
+    "principles": "staging: one item per framing; overview payoff at the end",
+    "relationships": "camera pans; tiles fixed; labels alternate sides to avoid crowding"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "push-slide", "duration": 0.4, "basis": "estimated", "note": "camera steps to the next tile; detector reports cuts at each step"},
+      {"t": 6.9, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "pull-out to overview"}
+    ],
+    "rhythm": "even ~1.5 s per step, likely cut to music"
+  },
+  "camera_3d": {
+    "moves": ["pan", "pull-out"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["counter-number", "geometric-shapes"],
+  "audio": {"present": true, "notes": "not listened; even step cadence suggests beat-synced cuts"},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.9, "role": "setup", "what": "tile 1 with label"},
+      {"t": 3.7, "role": "explanation", "what": "tile 2"},
+      {"t": 5.3, "role": "explanation", "what": "tile 3"},
+      {"t": 6.2, "role": "explanation", "what": "tile 4"},
+      {"t": 7.6, "role": "payoff", "what": "overview of all four"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) row precomp moved by a camera null with position keys; text typewriter animators; posterize time",
+    "remotion_approach": "wide row in a container whose translateX steps to each tile index with Easing.inOut; final scale-down to fit; labels as Sequences with typewriter",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Camera steps along a numbered row, one label per stop, then pulls back to all",
+      "technique_tags": ["pan", "pull-out", "stagger-cascade"],
+      "t_start": 0.2, "t_end": 7.4,
+      "what": "Numbered tiles sit in a long row wider than the frame; the camera stops on each tile in order while its label writes on, alternating above and below, then zooms out to show the full list.",
+      "why_it_works": "One item per stop keeps focus, and the final overview gives a summary the viewer can screenshot.",
+      "sequence": ["row enters, framed on tile 1", "label 1 writes above", "pan to tile 2, label below", "repeat for 3 and 4", "pull back to show all"],
+      "timing_easing": "~1.5 s per stop, ~0.4 s pans with ease-in-out (est.)",
+      "requirements": "3–6 numbered items with short labels",
+      "suitable_for": "top-N lists, step guides, agendas",
+      "unsuitable_for": "long labels or more than ~6 items",
+      "variations": "vertical row; tiles light up as the camera arrives",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "solid list structure with a satisfying overview; neon red + yellow glow and dust overlays look dated",
+  "notable": false
+}

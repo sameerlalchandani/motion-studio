@@ -1,0 +1,87 @@
+{
+  "code": "othpjsd8",
+  "title": "3 Slide Film Burn Process Steps",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.12–7.72 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three numbered step cards slide past one at a time over a film-burn light-leak background framed by film-edge markings",
+    "purpose": "count through three steps or points",
+    "audience": "creators, tutorial and listicle viewers",
+    "genre": ["kinetic-typography", "educational-explainer"],
+    "use_case": ["process-steps", "list-reveal"],
+    "tone": ["dramatic-cinematic", "energetic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; one square dark card centred mid-frame with a huge numeral and a label under it; red/rainbow light leak top-left and a white-hot streak bottom",
+    "palette_note": "black-navy card, chromatic film-burn leaks (red, orange, yellow, cyan), white numerals, thin coloured card rim (purple then cyan)",
+    "lighting": "light leaks act as the lighting; numerals have a soft inner glow",
+    "depth": "layered-2.5d",
+    "texture": "film-edge sprocket text and markings down both sides, leak glow",
+    "hierarchy": "numeral > label > leak background"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans light numerals + regular label (est.)",
+    "weights_scale": "numeral ~25% W, label ~4% W",
+    "placement": "centred on the card",
+    "line_breaks": "one label line under numeral",
+    "kinetic": ["blur-in", "slide-in", "other:baseline-settle"],
+    "readability": "high; each card holds ~1.5–3 s"
+  },
+  "motion": {
+    "summary": "A card slides in from the right with motion blur and settles; its label words settle under the numeral. Each next card pushes the previous one off left in a fast blurred slide, while the film-burn background flickers gently.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance", "carousel-wheel"],
+    "easing": "fast ease-in-out slides with heavy blur in the middle (est.)",
+    "timing": "card 1 in 0.3–1.0 s; slide to 2 ~2.2–2.6 s (flow peak ~2.4 s); slide to 3 ~4.0–4.5 s (peak ~4.3 s); holds 1.0–2.08, 3.24–3.88, 4.68–5.36, 7.04–7.76 s (measured from metrics)",
+    "principles": "overlap: incoming card arrives as outgoing leaves",
+    "relationships": "cards travel as a row; background stays put"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 2.2, "type": "push-slide", "duration": 0.4, "basis": "estimated"},
+      {"t": 4.0, "type": "push-slide", "duration": 0.5, "basis": "estimated"}
+    ],
+    "rhythm": "even three-beat count, ~1.8 s per card, last held longest"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["ui-cards", "counter-number", "other:film-burn-leak"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "payoff"],
+    "beats": [
+      {"t": 1.0, "role": "setup", "what": "step 1"},
+      {"t": 3.08, "role": "explanation", "what": "step 2"},
+      {"t": 5.12, "role": "payoff", "what": "step 3"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) stock film-burn plate, card precomps with position keys and CC Force Motion Blur / pixel motion blur",
+    "remotion_approach": "background video/image; row of cards translateX by step with spring; CSS filter blur keyed to velocity",
+    "assets_needed": "film-burn / light-leak footage",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Blurred card push between numbered steps",
+      "technique_tags": ["push-slide", "trail-motion-blur"],
+      "t_start": 2.2, "t_end": 4.5,
+      "what": "Each step card shoves the last off-screen in a quick horizontal slide with heavy motion blur, then sharpens and settles in the centre.",
+      "why_it_works": "Velocity blur makes a simple slide feel energetic, and one centred card at a time keeps counting easy.",
+      "sequence": ["card N holds", "card N+1 enters from right blurred", "card N exits left", "N+1 settles and sharpens, label settles"],
+      "timing_easing": "~0.4 s, sharp ease-in-out (est.)",
+      "requirements": "card per step",
+      "suitable_for": "step lists, top-3s, countdowns",
+      "unsuitable_for": "long labels",
+      "variations": "vertical push; card flips instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the leak plate gives instant mood, but the cards are generic and the film-edge clutter is decorative only",
+  "notable": false
+}

@@ -1,0 +1,125 @@
+{
+  "code": "reip4xai",
+  "title": "Historical Event News Report",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dated historical moment told through a warm study, a held newspaper, a staged photo scene and a vintage TV being watched",
+    "purpose": "documentary-style 'on this day' story opener built from AI-style stills",
+    "audience": "history and news-explainer channels",
+    "genre": ["history-documentary", "cinematic-narrative"],
+    "use_case": ["hook-opener", "intro", "announcement"],
+    "tone": ["dramatic-cinematic", "retro-nostalgic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; date text centred right of a globe; newspaper fills frame held by two hands; final wide shows two silhouetted viewers in front of a small TV",
+    "palette_note": "deep amber wood interiors with striped window light; cream newsprint; near-black suited scene; white date type",
+    "lighting": "venetian-blind window light, warm lamps, low-key interiors",
+    "depth": "layered-2.5d",
+    "texture": "photographic stills, newsprint",
+    "hierarchy": "date > headline > photo scene > viewing context"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans for the year, small tracked sans for the date line; blackletter masthead and sans headline on the newspaper (est.)",
+    "weights_scale": "year ~9% H bold; date line ~1.5% H; newspaper headline set in the prop",
+    "placement": "right of centre over the study shot",
+    "line_breaks": "small date line above a big year",
+    "kinetic": ["typewriter", "scale-pop"],
+    "readability": "high; date holds ~1 s, headline ~2 s"
+  },
+  "motion": {
+    "summary": "A small dot opens into a warm study where a date line types and the year pops in, then the newspaper rises into frame in hands and the camera pushes onto its headline. The story photo follows and the camera pulls back through a TV bezel into a room where two people watch it.",
+    "techniques": ["ease-out-entrance", "reveal-by-shape-wipe", "parallax-layers"],
+    "easing": "smooth ease-in-out on all camera moves; no overshoot (est.)",
+    "timing": "iris from dot 0.1–0.9 s; date 0.9–2.0 s; newspaper rise ~3.3–4.7 s (flow peak ~3.5 s); newspaper exits and photo scene ~6.5–7.6 s (flow peak ~6.8 s); TV pull-back 10.0–12.4 s with cuts at 10.0 and 10.63 s (measured); hold 12.07–14.23 s (measured from strip/CSV, beats estimated)",
+    "principles": "overlap: newspaper starts rising while the study is still settling; slow-in/slow-out on the pull-back",
+    "relationships": "each layer is nested in the next: the photo becomes the TV image, the TV sits in the room"
+  },
+  "editing": {
+    "shot_count": 3,
+    "transitions": [
+      {"t": 0.1, "type": "iris-circle", "duration": 0.8, "basis": "estimated", "note": "tiny dot opens to the first scene"},
+      {"t": 3.3, "type": "push-slide", "duration": 1.3, "basis": "estimated", "note": "newspaper prop rises over the study"},
+      {"t": 6.5, "type": "push-slide", "duration": 1.0, "basis": "estimated", "note": "paper slides away revealing the photo scene"},
+      {"t": 10.0, "type": "zoom-through", "duration": 2.4, "basis": "mixed", "note": "reverse zoom: the scene shrinks into a TV screen (cut 10.0 s), then into a room (cut 10.63 s); cuts measured"}
+    ],
+    "rhythm": "slow documentary pace, three long movements each followed by a held read"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pull-out"],
+    "perspective": "2D stills with scale moves; nested frames fake depth",
+    "parallax": "light, hands and paper ride above the background during the rise",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "other:newspaper-prop", "other:tv-mockup"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "setup", "reveal", "ending"],
+    "beats": [
+      {"t": 0.9, "role": "hook", "what": "date line and year appear"},
+      {"t": 4.7, "role": "setup", "what": "newspaper headline read"},
+      {"t": 7.6, "role": "reveal", "what": "the event photo itself"},
+      {"t": 12.4, "role": "ending", "what": "pulled back to people watching it on TV"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) generated stills as 2D layers, scale/position keyframes, nested precomps so the photo sits inside the TV screen, text animators for the date",
+    "remotion_approach": "sequence of Img layers; nested AbsoluteFill for frame-within-frame; interpolate scale with Easing.inOut; typewriter for date line",
+    "assets_needed": "study still, newspaper-with-hands still (headline layer editable), event photo, TV-in-room still with screen corner-pinned",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "CAM",
+      "name": "Pull-back reveals the footage is on a screen being watched",
+      "technique_tags": ["zoom-through", "pull-out"],
+      "t_start": 10.1, "t_end": 12.4,
+      "what": "The full-frame story image shrinks into a vintage TV bezel, then the camera keeps pulling back to show viewers in silhouette watching it.",
+      "why_it_works": "It reframes the content as an event people witnessed, adding a period and an audience without new copy.",
+      "sequence": ["image full frame", "TV bezel appears around it as scale drops", "room and silhouettes revealed", "settle and hold"],
+      "timing_easing": "~2.3 s, ease-in-out (est.)",
+      "requirements": "a screen-in-room plate with a trackable screen area",
+      "suitable_for": "history, news recaps, 'everyone saw this' moments",
+      "unsuitable_for": "brand or UI content with no period",
+      "variations": "phone in a hand; cinema screen; monitor wall",
+      "basis": "estimated"
+    },
+    {
+      "family": "OBJ",
+      "name": "Held newspaper rises into frame as the headline carrier",
+      "technique_tags": ["push-slide", "push-in"],
+      "t_start": 3.3, "t_end": 5.7,
+      "what": "A newspaper held by two hands rises from below over the previous scene, and the camera eases onto its headline and photo.",
+      "why_it_works": "A physical prop makes the headline feel like a found record instead of a title card.",
+      "sequence": ["paper enters low, blurred", "rises to fill frame", "slow push on headline", "slides out downward to reveal next shot"],
+      "timing_easing": "rise ~1.3 s, push ~1 s, ease-out (est.)",
+      "requirements": "newspaper-in-hands still with replaceable headline/photo slots",
+      "suitable_for": "news recaps, history explainers, 'it made headlines' beats",
+      "unsuitable_for": "modern tech stories",
+      "variations": "phone with a news app; magazine cover; telegram",
+      "basis": "estimated"
+    },
+    {
+      "family": "TXT",
+      "name": "Small date line, then a big year pops below it",
+      "technique_tags": ["typewriter", "scale-pop"],
+      "t_start": 0.9, "t_end": 2.0,
+      "what": "A small tracked date line types on, then a heavy year appears below it at about six times the size.",
+      "why_it_works": "The size jump puts the year first as the anchor, and the small line gives it context.",
+      "sequence": ["date line types", "year pops in under it", "both hold over the scene"],
+      "timing_easing": "~1 s total (est.)",
+      "requirements": "one sans family, two weights",
+      "suitable_for": "timelines, 'on this day', chapter dates",
+      "unsuitable_for": "long titles",
+      "variations": "the year counts up to its value",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "good nested-frame storytelling and warm lighting; generic AI stills with real public figures as sample content and filler slots cheapen it",
+  "notable": false
+}

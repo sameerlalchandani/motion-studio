@@ -1,0 +1,88 @@
+{
+  "code": "a7ewfe1p",
+  "title": "80 20 Progress Bar Transition",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a single horizontal bar that fills to ~80% in yellow, then the last ~20% fills in orange, each part labelled inside",
+    "purpose": "explain an 80/20 split or a two-part share",
+    "audience": "YouTube and educational viewers",
+    "genre": ["data-viz-infographic", "educational-explainer"],
+    "use_case": ["stat-highlight", "chart-story", "comparison"],
+    "tone": ["energetic", "corporate-clean"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "headline centred top-third; full-width rounded bar ~90% W at mid-height; labels inside each segment",
+    "palette_note": "near-black ground with soft vignette; grey empty track; saturated yellow (#F8FC0A) main segment with glow; orange minor segment; white headline",
+    "lighting": "soft glow on the yellow fill",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "bar split > headline > segment labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed sans headline; wide-tracked small caps inside the bar (est.)",
+    "weights_scale": "headline ~3.5% W; bar labels ~1.2% W, wide tracking",
+    "placement": "headline centred above; labels centred within each segment",
+    "line_breaks": "single lines",
+    "kinetic": ["static"],
+    "readability": "headline high; bar labels small"
+  },
+  "motion": {
+    "summary": "The yellow fill sweeps across the track with a soft glowing leading edge and slows as it nears 80%. Then an orange segment grows from that point into the remaining 20% and its label appears.",
+    "techniques": ["ease-out-entrance", "glow-pulse"],
+    "easing": "long ease-out on the main fill; minor segment quicker ease-out (est.)",
+    "timing": "main fill 0–1.5 s, decelerating; hold 1.47–2.3 s (measured); orange segment 2.3–3.1 s; hold 3.17–4.0 s (measured)",
+    "principles": "none beyond ease-out",
+    "relationships": "second segment starts exactly where the first stopped"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow fill, pause, short fill, hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["bar-chart"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [
+      {"t": 1.47, "role": "setup", "what": "majority share filled"},
+      {"t": 3.17, "role": "emphasis", "what": "minority share completes the bar"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangle shape layers with trim/scale-X keys from left anchor; glow effect",
+    "remotion_approach": "two divs inside a track; widths interpolate with Easing.out; second starts at first's end; label opacity tied to width",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Two-stage split bar with a pause between shares",
+      "technique_tags": ["ease-out-entrance", "other:split-bar-fill"],
+      "t_start": 0.0, "t_end": 3.1,
+      "what": "One bar fills in two stages: the majority share in a bright colour with a slow decelerating sweep, a pause, then the minority share in a contrasting colour.",
+      "why_it_works": "The pause makes the viewer feel the size of the first share before the remainder is named, which is the whole point of an 80/20 story.",
+      "sequence": ["empty track appears", "share A sweeps in, slowing near its value", "hold ~0.8 s", "share B grows into the rest", "both labels hold"],
+      "timing_easing": "A ~1.5 s ease-out, B ~0.8 s ease-out (mixed: holds measured)",
+      "requirements": "two shares that sum to 100%",
+      "suitable_for": "Pareto points, budget splits, survey results",
+      "unsuitable_for": "more than three categories",
+      "variations": "percentage counters ride the fill edge; vertical bar",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear data story; tiny wide-tracked labels and stock glow keep it basic",
+  "notable": false
+}

@@ -1,0 +1,79 @@
+{
+  "code": "1j2hx0no",
+  "title": "Speedometer Performance Gauge",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–5.63 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a glowing semicircle gauge's needle sweeps up over a blue text panel, then the gauge completes into a circle that splits in half to reveal a closing line",
+    "purpose": "make a 'speed/performance boost' claim visual",
+    "audience": "SaaS/productivity viewers",
+    "genre": ["data-viz-infographic", "saas-software-demo"],
+    "use_case": ["stat-highlight", "feature-showcase"],
+    "tone": ["techy-futuristic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; gauge upper-middle sitting on top of a blue panel; later a full ring centred, split into left and right halves",
+    "palette_note": "pure black ground; cyan-blue glowing gauge rim with white ticks; blue gradient panel; magenta arc segment for the boosted part",
+    "lighting": "outer glow on the rim",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "needle/gauge > claim line"
+  },
+  "typography": {"present": true, "faces": "humanist sans bold (Open Sans-like) (est.)", "weights_scale": "bold ~4% W", "placement": "left in the panel; later centred between ring halves", "line_breaks": "2 lines, then 3 short lines", "kinetic": ["word-by-word", "blur-in"], "readability": "high"},
+  "motion": {
+    "summary": "The needle swings from zero up past the midpoint while the claim builds word by word in the blue panel. The panel drops away, the gauge completes into a full ring with a magenta segment, and the ring splits vertically into two halves that slide apart to frame the closing line, before everything pushes out.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "reveal-by-shape-wipe", "glow-pulse"],
+    "easing": "needle ease-out with a small settle; split ease-in-out (est.)",
+    "timing": "needle sweep 0.3–1.9 s; words 1.8–2.6 s; panel drops 2.9–3.2 s; ring completes 3.1–3.7 s (strip peaks ~3.2 and ~3.6 s); split 3.8–4.3 s; hold 3.77–4.97 s (measured); exit + cut ~5.3 s (measured)",
+    "principles": "follow-through: needle settles after the sweep; staging: claim first, then visual payoff",
+    "relationships": "ring halves move apart on mirrored vectors, framing the text"
+  },
+  "editing": {
+    "shot_count": 2,
+    "transitions": [
+      {"t": 3.8, "type": "split-panels", "duration": 0.5, "basis": "estimated", "note": "ring splits into halves that slide apart"},
+      {"t": 5.3, "type": "hard-cut", "duration": 0.0, "basis": "measured"}
+    ],
+    "rhythm": "slow sweep, quick conversion, short hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D", "parallax": "none", "lighting_materials": "glow rims"},
+  "graphics": ["progress-ring", "kpi-card", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "payoff"],
+    "beats": [
+      {"t": 1.9, "role": "setup", "what": "needle up"},
+      {"t": 2.6, "role": "emphasis", "what": "speed claim"},
+      {"t": 4.3, "role": "payoff", "what": "split ring frames the closing line"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ellipse with trim paths and glow, needle rotation keys, rectangle panel with position keys, ring halves via masks",
+    "remotion_approach": "SVG arcs with stroke-dash; needle rotate with spring; ring halves as two clipPath'd copies translated apart",
+    "assets_needed": "none",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Gauge ring splits open to frame the claim",
+      "technique_tags": ["split-panels", "path-draw-stroke"],
+      "t_start": 3.1, "t_end": 4.3,
+      "what": "A gauge arc completes into a full ring, then cleaves down the middle and the two halves slide apart, leaving the key line standing in the opening.",
+      "why_it_works": "The metric visual turns into the frame for the message, so the data and the claim feel like one object.",
+      "sequence": ["half gauge completes to a full ring", "accent segment lights", "ring splits vertically", "halves slide apart; text fades in the gap"],
+      "timing_easing": "complete ~0.6 s; split ~0.5 s ease-in-out (est.)",
+      "requirements": "a ring/gauge graphic",
+      "suitable_for": "performance stats, before/after speed",
+      "unsuitable_for": "multi-metric dashboards",
+      "variations": "horizontal split; halves become brackets around a number",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the split-ring idea is good; the glowing gauge and gradient panel look dated",
+  "notable": false
+}

@@ -1,0 +1,79 @@
+{
+  "code": "45b0b85m",
+  "title": "YouTube Channel Mockup with 4 Glowing Highlights",
+  "folder": "autoae-templates-07",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a channel card swoops in and four squiggly callout lines sprout from its sides with short labels",
+    "purpose": "annotate a channel card with up to four talking points",
+    "audience": "YouTubers, creator coaches",
+    "genre": ["social-creator", "2d-motion-graphics"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "card centred; four callouts radiate left, right, up, down like a compass",
+    "palette_note": "charcoal ground with faint wavy grid; dark-grey card; violet avatar; amber-yellow dashed lines and labels",
+    "lighting": "drop shadow under card",
+    "depth": "layered-2.5d",
+    "texture": "faint distorted grid",
+    "hierarchy": "card > callout labels"
+  },
+  "typography": {
+    "present": true,
+    "faces": "small sans labels in the accent colour (est.)",
+    "weights_scale": "labels ~2.5% H, bold",
+    "placement": "at the end of each callout line",
+    "line_breaks": "one word each",
+    "kinetic": ["static"],
+    "readability": "low; labels are tiny"
+  },
+  "motion": {
+    "summary": "The card swings in on an arc and settles with a tilt. Four dashed zig-zag lines sprout from its sides with labels at their ends, then the whole group sways slowly for the rest of the clip.",
+    "techniques": ["ease-out-entrance", "path-draw-stroke", "continuous-loop"],
+    "easing": "ease-out swoop; gentle sinusoidal sway after (est.)",
+    "timing": "swoop 0.3–1.5 s (flow peak ~0.6 s); callouts ~1.6–2.3 s; slow drift/tilt 2.5–10.0 s (estimated from sheet + strip)",
+    "principles": "secondary motion: constant slow sway keeps a static layout alive",
+    "relationships": "callouts are parented to the card and rotate with it"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "one entry burst, then 8 s of near-static sway"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat 2D with Z rotation", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["social-ui", "ui-cards", "arrows-callouts", "hand-drawn-doodle"],
+  "audio": {"present": true, "notes": "not listened; audio track present"},
+  "story": {
+    "structure": ["reveal", "explanation"],
+    "beats": [
+      {"t": 0.4, "role": "reveal", "what": "card swoops in"},
+      {"t": 1.97, "role": "explanation", "what": "four callouts appear"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape-layer zig-zag paths with trim paths and dashes, parented to a card null with wiggle/slow rotation",
+    "remotion_approach": "SVG polylines with stroke-dasharray + animated dashoffset/clip for draw; group rotate via Math.sin(frame)",
+    "assets_needed": "avatar image",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Compass callouts: squiggle leaders sprout from all four sides of a card",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 1.6, "t_end": 2.3,
+      "what": "Short dashed zig-zag lines grow out of each side of a central object, each ending in a label, so the object is annotated on all sides at once.",
+      "why_it_works": "Hand-drawn squiggles feel casual and point clearly; four directions frame the object symmetrically.",
+      "sequence": ["object settles", "leaders draw outward from each side", "labels appear at line ends"],
+      "timing_easing": "~0.5 s draw, near-simultaneous (est.)",
+      "requirements": "one central object, up to four short labels",
+      "suitable_for": "feature annotation, profile highlights, product callouts",
+      "unsuitable_for": "long labels; more than four points",
+      "variations": "staggered one by one; straight leaders with dots",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the squiggle leaders have character, but labels are tiny and 8 s of idle sway is padding",
+  "notable": false
+}

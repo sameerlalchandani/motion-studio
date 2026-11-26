@@ -1,0 +1,73 @@
+{
+  "code": "gr82qwuv",
+  "title": "SaaS Launch Video Minimal 3D Card Logo Reveal",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–10.93 s) + motion strip + 1 strip 2.3–3.9 s @15fps (25 frames)",
+  "content": {
+    "subject": "four thick 3D logo cards take turns: each swings in edge-on from the left, faces camera, holds, then drifts and tilts out to the right as the next arrives",
+    "purpose": "present a sequence of partner/client logos one at a time",
+    "audience": "SaaS/agency prospects",
+    "genre": ["logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["logo-reveal", "list-reveal"],
+    "tone": ["techy-futuristic", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; one card at a time, centred, roughly 12% of frame width",
+    "palette_note": "navy-to-periwinkle gradient ground with faint concentric circle lines; cards in violet, indigo, teal and green",
+    "lighting": "bright corner hotspot on the ground; cards lit with visible edge thickness",
+    "depth": "true-3d",
+    "texture": "faint concentric line grid",
+    "hierarchy": "single card"
+  },
+  "typography": {"present": false, "faces": "n/a (logo placeholders)", "weights_scale": "n/a", "placement": "n/a", "line_breaks": "n/a", "kinetic": ["static"], "readability": "n/a"},
+  "motion": {
+    "summary": "A card enters edge-on from the left, rotating on Y until it faces camera at centre, and idles with a tiny drift. It then starts drifting right while tilting on several axes and accelerates out of frame, overlapping with the next card swinging in from the left; a dark out-of-focus shape sweeps past in the foreground on each swap.",
+    "techniques": ["card-flip", "follow-through-overlap", "parallax-layers", "continuous-loop"],
+    "easing": "swing-in ease-out into the face-on pose; exit ease-in with accelerating tilt (measured shape on strip)",
+    "timing": "four cycles of ~2.4 s: card 1 in 0.4–1.4 s; swaps peak ~2.9, ~5.4, ~7.7, ~10.2 s; on the strip the outgoing card drifts 2.3–2.9 s, the incoming card is edge-on at 2.97 s and face-on by ~3.3 s, then holds; holds between swaps ~0.6 s (measured)",
+    "principles": "overlap: the next card enters while the previous is still leaving; follow-through: tilt keeps growing on exit",
+    "relationships": "outgoing and incoming cards travel the same left-to-right vector, like a conveyor"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 2.9, "type": "element-carry-over", "duration": 0.5, "basis": "measured", "note": "card hand-off; repeats each cycle"}], "rhythm": "even metronome, ~2.4 s per logo"},
+  "camera_3d": {"moves": ["static"], "perspective": "perspective 3D cards", "parallax": "out-of-focus foreground shape on swaps", "lighting_materials": "solid cards with lit edge thickness"},
+  "graphics": ["logo", "3d-object", "grid-background"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["reveal", "loop"],
+    "beats": [
+      {"t": 1.4, "role": "reveal", "what": "logo 1"},
+      {"t": 3.3, "role": "reveal", "what": "logo 2"},
+      {"t": 5.8, "role": "reveal", "what": "logo 3"},
+      {"t": 8.0, "role": "reveal", "what": "logo 4"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) extruded 3D layers (C4D Lite or Element) with Y/Z rotation and position keys, defocused foreground plate",
+    "remotion_approach": "R3F RoundedBox cards with a logo texture; per-card timeline: rotation.y from -90° to 0 while x from -4 to 0, idle, then x to +4 with rotation easing in; blurred foreground plane",
+    "assets_needed": "logo textures",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Conveyor of 3D cards swinging in edge-on",
+      "technique_tags": ["card-flip", "follow-through-overlap"],
+      "t_start": 0.4, "t_end": 10.3,
+      "what": "Thick logo cards enter one at a time from the left, rotating from edge-on to face-on at centre, then tilt and drift out right as the next one swings in.",
+      "why_it_works": "The edge-on entry hides the logo until the turn, so each one is a small reveal; the shared direction makes the series feel like one flow.",
+      "sequence": ["card edge-on at left", "rotates face-on while moving to centre", "brief idle", "starts drifting right with growing tilt", "next card enters as it exits"],
+      "timing_easing": "~0.4 s swing ease-out; ~0.6 s hold; ~0.6 s exit ease-in; ~2.4 s per card (measured)",
+      "requirements": "3–6 logos, 3D-capable cards",
+      "suitable_for": "client logos, partner rolls, integrations",
+      "unsuitable_for": "one logo, or logos that need side-by-side comparison",
+      "variations": "vertical conveyor; cards stack instead of leaving",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smooth, calm 3D hand-offs with nice overlap; long and repetitive for four placeholders",
+  "notable": false
+}

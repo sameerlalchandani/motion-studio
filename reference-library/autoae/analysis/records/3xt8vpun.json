@@ -1,0 +1,73 @@
+{
+  "code": "3xt8vpun",
+  "title": "Vintage Newspaper History Reveal Animation - 3 Footage 1 Text",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–6.20 s) + motion strip; no close-up",
+  "content": {
+    "subject": "camera pulls back and rotates off a newspaper page to reveal a dark desk of scattered papers, while a row of years scrolls backwards across the top",
+    "purpose": "history / 'looking back' opener that rewinds time to a year",
+    "audience": "history, documentary and anniversary content",
+    "genre": ["history-documentary", "maps-timelines-geo"],
+    "use_case": ["intro", "timeline", "title-card"],
+    "tone": ["retro-nostalgic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "landscape; newspapers frame the left and right edges at angles, dark empty desk centre; year ticker across the upper third; title centred",
+    "palette_note": "sepia-toned newsprint, dark brown desk; cream/white type with soft shadow",
+    "lighting": "warm vignette, darker centre where the title sits",
+    "depth": "layered-2.5d",
+    "texture": "newsprint, sepia grade",
+    "hierarchy": "title > year ticker > newspapers"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral sans, semibold (est.)",
+    "weights_scale": "title ~6% W; years ~5% W",
+    "placement": "title centred; years in a single row at the upper third",
+    "line_breaks": "one line each; years joined by dashes",
+    "kinetic": ["counter-roll", "blur-in"],
+    "readability": "high for title; years readable once the scroll slows"
+  },
+  "motion": {
+    "summary": "The shot starts tight on a newspaper photo and pulls back with a rotation, the page sliding away to reveal a desk framed by other papers. Simultaneously a row of years slides from left to right so earlier years enter, decelerating until it settles on the target year region.",
+    "techniques": ["ease-out-entrance", "parallax-layers"],
+    "easing": "long ease-out on both pull-back and ticker (flow peaks ~0.4–1.0 s, decays to ~2.5 s, measured from strip shape)",
+    "timing": "pull-back + rotate 0.0–1.5 s; title blur-in ~0.8–1.4 s; year ticker scrolls 0.8–4.4 s, settles ~4.5 s; hold 4.47–6.23 s (measured)",
+    "principles": "follow-through: the ticker keeps creeping after the camera settles",
+    "relationships": "ticker moves rightward (backwards in time) while the camera pulls out, reinforcing 'going back'"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 0.0, "type": "zoom-through", "duration": 1.5, "basis": "estimated", "note": "opens inside a newspaper and pulls out"}], "rhythm": "one long decelerating move, then hold"},
+  "camera_3d": {"moves": ["pull-out", "dutch-roll"], "perspective": "overhead 2D with rotation", "parallax": "papers at different scales move at different rates", "lighting_materials": "sepia paper"},
+  "graphics": ["timeline", "other:newspaper-pages", "photo-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "setup"], "beats": [{"t": 0.1, "role": "hook", "what": "close on a news photo"}, {"t": 1.4, "role": "setup", "what": "title over the desk"}, {"t": 4.5, "role": "emphasis", "what": "years settle on the target era"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) 2D camera null scale/rotation over a newspaper collage; text layer of years with position slide and ease; sepia grade adjustment",
+    "remotion_approach": "collage container interpolate scale 2.5→1, rotate -12°→0 with Easing.out(cubic); years as a flex row translated by interpolate with long ease-out; sepia via CSS filter",
+    "assets_needed": "3+ newspaper page images, background desk",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "MAP",
+      "name": "Backward-scrolling year ticker over a pull-back",
+      "technique_tags": ["counter-roll", "other:year-ticker"],
+      "t_start": 0.8, "t_end": 4.5,
+      "what": "A row of years separated by dashes slides so that earlier years keep entering, easing to a stop on the target era while the camera pulls out of an archive image.",
+      "why_it_works": "Physical direction (older years entering) plus deceleration feels like rewinding to a date, which sets a history segment without a voiceover.",
+      "sequence": ["tight on archive image", "pull back and rotate", "year row begins sliding toward older years", "row decelerates", "settles with target year left-of-centre", "title holds centre"],
+      "timing_easing": "~3.6 s ticker, long ease-out (est.)",
+      "requirements": "a sequence of years, archival backdrop",
+      "suitable_for": "history openers, 'X years ago' anniversaries, timelines",
+      "unsuitable_for": "future-facing or product launches (reverse the direction instead)",
+      "variations": "forward scroll for 'the future'; highlight the landing year; vertical year drum",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "atmospheric sepia collage and a meaningful ticker; title type is plain and the newsprint filler is busy",
+  "notable": false
+}

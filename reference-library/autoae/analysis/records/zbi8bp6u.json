@@ -1,0 +1,76 @@
+{
+  "code": "zbi8bp6u",
+  "title": "Vertical Footage Connection with 1-2-3 Flow",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "one portrait clip card with a decoding caption, joined by a second card, then a wavy red path with numbered steps draws between them",
+    "purpose": "show how to get from A to B in three steps",
+    "audience": "creators, how-to explainers",
+    "genre": ["educational-explainer", "social-creator"],
+    "use_case": ["process-steps", "comparison"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; first a single centred portrait card; final layout two cards at left and right thirds with captions above, a wavy connector between them carrying three numbered dots",
+    "palette_note": "charcoal ground with faint grid and dust specks; olive and teal cards; bright yellow captions and number dots; red connector",
+    "lighting": "soft glow on card edges and captions",
+    "depth": "flat-2d",
+    "texture": "dust specks, faint grid",
+    "hierarchy": "cards > connector numbers > captions"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed heavy caps (est.)",
+    "weights_scale": "captions ~3% H; numbers small inside dots",
+    "placement": "captions above each card",
+    "line_breaks": "one line each",
+    "kinetic": ["scramble-decode"],
+    "readability": "medium; captions are small and scramble before settling"
+  },
+  "motion": {
+    "summary": "A card fades and scales up at centre while its caption decodes from random characters. The view pulls back, the card slides left and a second card decodes in on the right. A red wavy line then draws from A to B and numbered dots pop on along it.",
+    "techniques": ["path-draw-stroke", "stagger-cascade", "scale-burst"],
+    "easing": "card moves ease-in-out; line draw ease-out; dot pops with overshoot (est.)",
+    "timing": "card 1 + decode 0.3–1.0 s; pull-back + slide 2.0–2.5 s; card 2 decodes 2.5–3.0 s; connector draws 3.2–4.0 s with dots at ~3.6, 3.8, 4.0 s (strip peak ~3.9 s); hold to 5.0 s. Strip alternates frame to frame, consistent with animation on twos (estimated)",
+    "principles": "overlap: dots pop while the line is still drawing",
+    "relationships": "the connector literally links the two cards, so the numbers read as steps between states"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "slow A, B arrives, quick 1-2-3"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames", "flow-diagram", "counter-number"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "comparison", "explanation"],
+    "beats": [{"t": 1.0, "role": "setup", "what": "state A"}, {"t": 3.0, "role": "comparison", "what": "state B"}, {"t": 4.0, "role": "explanation", "what": "three steps between them"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) card precomps; source-text random character expression; trim-path wave path; dots with scale keys",
+    "remotion_approach": "cards with interpolate position; scramble via seeded chars until lock frame; SVG wave with strokeDashoffset; dots positioned at getPointAtLength(t_i)",
+    "assets_needed": "two clips",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DIA",
+      "name": "Numbered wavy connector between two states",
+      "technique_tags": ["path-draw-stroke", "stagger-cascade"],
+      "t_start": 3.2, "t_end": 4.0,
+      "what": "Once A and B are on screen, a wavy line draws from A to B and numbered dots pop on along it in order.",
+      "why_it_works": "The before/after pair plus a numbered path packages a whole how-to into one frame.",
+      "sequence": ["A and B placed", "line draws from A", "dot 1 pops", "dots 2 and 3 pop as the line passes", "line reaches B"],
+      "timing_easing": "~0.8 s draw; dots ~0.2 s apart (est.)",
+      "requirements": "two endpoint visuals",
+      "suitable_for": "before → after, beginner → pro, problem → solution",
+      "unsuitable_for": "non-sequential content",
+      "variations": "dots expand into tooltips; path loops between more than two cards",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear A→B storytelling; small text, dust overlay and placeholders cheapen it",
+  "notable": false
+}

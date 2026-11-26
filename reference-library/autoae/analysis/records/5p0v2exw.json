@@ -1,0 +1,89 @@
+{
+  "code": "5p0v2exw",
+  "title": "Step-by-Step Progress Animation Bouncing Ball with 4 Stages",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a ball bounces across four stage tabs above a progress track; each landing lights the tab, presses it into the track and extends the fill",
+    "purpose": "show progress through stages with a playful physical driver",
+    "audience": "explainer, onboarding and creator viewers",
+    "genre": ["2d-motion-graphics", "data-viz-infographic"],
+    "use_case": ["process-steps", "timeline"],
+    "tone": ["playful", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; heading top-third; row of four tabs on a long track at mid-height (~90% W); mark lower-centre",
+    "palette_note": "charcoal ground with soft radial lift; grey tabs and track; magenta fill and active tab; white ball; magenta heading",
+    "lighting": "soft glow on ball",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "ball > active tab/fill > heading"
+  },
+  "typography": {
+    "present": true,
+    "faces": "regular geometric sans caps (est.)",
+    "weights_scale": "heading ~6% W; tab labels ~1% W",
+    "placement": "heading centred top; labels on tabs and track",
+    "line_breaks": "one line each",
+    "kinetic": ["static"],
+    "readability": "heading high, tabs low"
+  },
+  "motion": {
+    "summary": "A ball drops in from the left edge and lands on the first tab, which turns magenta and sinks into the track as the fill extends. It bounces to the second and third tabs with progressively lower arcs, and comes to rest on the third.",
+    "techniques": ["physics-drop", "elastic-bounce", "squash-stretch"],
+    "easing": "parabolic hops; each landing is the motion peak (sharp spikes at ~1.0, ~1.7, ~2.3 s on strip) (measured spike times)",
+    "timing": "ball enters ~0.7 s; landings ~1.0, ~1.7, ~2.35 s (measured from strip peaks); tabs sink and fill extends within ~0.2 s of each landing; hold 2.37–4.0 s (measured)",
+    "principles": "decaying bounce height; follow-through as tabs sink after impact",
+    "relationships": "ball contact drives tab state and fill length"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three accelerating hops, then rest"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["timeline", "geometric-shapes", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 1.0, "role": "explanation", "what": "stage 1 reached"},
+      {"t": 1.7, "role": "explanation", "what": "stage 2 reached"},
+      {"t": 2.35, "role": "emphasis", "what": "ball rests on stage 3"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) ball position with bounce expression; tab layers with position Y and fill keyed at contact frames",
+    "remotion_approach": "ball x linear between tab centres, y = parabola per hop with decaying height; tab translateY + colour flip at contact frames; fill width interpolate",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Bouncing ball stamps each stage on a progress track",
+      "technique_tags": ["physics-drop", "elastic-bounce"],
+      "t_start": 0.7, "t_end": 2.4,
+      "what": "A ball hops from stage tab to stage tab; each landing lights the tab, presses it down and extends the progress fill underneath.",
+      "why_it_works": "The ball gives progress a body and a rhythm; the landing as the trigger makes cause and effect obvious.",
+      "sequence": ["ball drops in", "lands on tab 1: lights, sinks, fill grows", "hops to tab 2", "hops to tab 3, rests"],
+      "timing_easing": "~0.65 s per hop, parabolic (measured landing spacing)",
+      "requirements": "3–6 stage tabs on a track",
+      "suitable_for": "onboarding steps, 'where we are', course progress",
+      "unsuitable_for": "non-linear processes",
+      "variations": "ball squashes on each landing; final landing triggers a burst",
+      "basis": "mixed"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "cute and quick; elements are tiny in portrait and the tabs are hard to read",
+  "notable": false
+}

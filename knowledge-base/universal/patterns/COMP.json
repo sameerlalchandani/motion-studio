@@ -1,0 +1,5549 @@
+[
+ {
+  "id": "U-COMP-FRAME-BREAKOUT",
+  "name": "Subject breaks out of its own frame",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "cbjzi0r2",
+    "t": [
+     1.3,
+     1.7
+    ],
+    "craft": 3,
+    "note": "Subject breaks out of its frame over the headline"
+   },
+   {
+    "code": "yvu0ekaw",
+    "t": [
+     2.2,
+     3.4
+    ],
+    "craft": 3,
+    "note": "Head breaks out of the colour box"
+   },
+   {
+    "code": "bkaiefqx",
+    "t": [
+     0.1,
+     1.2
+    ],
+    "craft": 3,
+    "note": "Cut-out breaks out of the top of its card"
+   },
+   {
+    "code": "34s2prw9",
+    "t": [
+     1.05,
+     2.0
+    ],
+    "craft": 3,
+    "note": "Triple clone of one subject inside a tilted frame"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "personal-intro-portfolio",
+   "kinetic-typography",
+   "educational-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "team-intro",
+   "hook-opener",
+   "intro",
+   "title-card",
+   "outro-cta"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "bold-loud",
+   "playful"
+  ],
+  "tags": [
+   "other:out-of-bounds-pop",
+   "mask-reveal",
+   "scale-burst",
+   "ease-out-entrance",
+   "parallax-layers"
+  ],
+  "communicates": "The person is bigger than the box they were put in: presence, confidence, a step toward the viewer.",
+  "why_it_works": "A mask that clips three sides but not the top makes the head read as in front of the frame plane, so a flat layout suddenly has depth. The broken edge is the most surprising pixel on screen, so the eye lands on the face.",
+  "visual_elements": "A cut-out portrait, a coloured card or outline frame, usually a headline the head overlaps.",
+  "layout": "Card in the lower 2/3, head crossing the top edge and into the headline zone. Portrait: card ~70% width; landscape: card on one third with text on the other.",
+  "sequence": [
+   "Frame (card, box or tilted outline) builds or unfolds first",
+   "Cut-out rises or scales up inside it, masked by the card's bottom and side edges only",
+   "Head and shoulders cross the top border and overlap the headline type",
+   "Optional: card grows slightly while the head keeps going, exaggerating the break"
+  ],
+  "timing": {
+   "duration_s": "0.3–1.1",
+   "pacing": "Lands in the first second of a title or intro beat, then holds while copy reads."
+  },
+  "easing": "C.land for the rise; spring damping ~0.7 (one small overshoot) on the scale-up so the break feels like a pop, not a slide.",
+  "motion_character": "Light and quick; the subject leads, the frame follows a few frames later. One overshoot on the head, none on the frame.",
+  "typography": "Headline sits behind the head layer but in front of the card, so the break visibly covers letters.",
+  "camera_3d": "2.5D only: three layers (card, type, cut-out) with z-order card < type < subject top half.",
+  "audio": "Soft whoosh on the rise and a short pop when the head clears the border. (recommendation; clips were not listened to)",
+  "suitable_for": "creator intros, speaker cards, testimonials, profile and team intros",
+  "unsuitable_for": "content without a clean cut-out; product shots with no natural 'top' to break",
+  "complexity": 2,
+  "requirements": "background-removed portrait (PNG with alpha), card colour from theme",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "FrameBreakout",
+   "props": {
+    "subject": "cut-out image src",
+    "frame": "rect|outline|tilted-outline",
+    "breakEdge": "top|side",
+    "headline": "string placed behind the head"
+   },
+   "build": [
+    "Render card, then headline, then the cut-out in one AbsoluteFill stack.",
+    "Clip the cut-out with a clipPath polygon = card rect extended upward to the frame top (only the top is open).",
+    "Animate cut-out translateY with tween(frame, s, dur(400), 120, 0, C.land) and scale with springTo(..., {damping: 0.7}).",
+    "Delay the card's own scale by react(1) frames so the subject arrives first."
+   ]
+  },
+  "variations": [
+   "side breakout: an arm or prop crosses the card's side edge",
+   "triple clone: one large centre copy plus two smaller behind, all breaking the same edge",
+   "perspective outline frame instead of a filled card"
+  ],
+  "combines_with": [
+   "U-COMP-TYPE-BEHIND-SUBJECT",
+   "U-COMP-HALO-BEHIND-SUBJECT",
+   "U-COMP-MONO-CUTOUT-ONE-ACCENT"
+  ],
+  "aliases": [
+   "cbjzi0r2#0",
+   "yvu0ekaw#0",
+   "bkaiefqx#0",
+   "34s2prw9#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-TYPE-BEHIND-SUBJECT",
+  "name": "Headline sandwiched behind the subject",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "s5bb1ypy",
+    "t": [
+     6.37,
+     13.0
+    ],
+    "craft": 3,
+    "note": "Headline tucked behind the subject's head"
+   },
+   {
+    "code": "phd394z5",
+    "t": [
+     0.1,
+     3.5
+    ],
+    "craft": 3,
+    "note": "Labels orbit a cut-out subject, passing behind it"
+   },
+   {
+    "code": "wq30t21p",
+    "t": [
+     0.2,
+     1.6
+    ],
+    "craft": 2,
+    "note": "Headline sandwiched behind the host cut-out"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "intro",
+   "team-intro",
+   "feature-showcase"
+  ],
+  "tones": [
+   "bold-loud",
+   "dramatic-cinematic",
+   "retro-nostalgic",
+   "playful"
+  ],
+  "tags": [
+   "other:depth-sorted-type",
+   "other:text-behind-subject",
+   "stagger-cascade",
+   "text-on-path",
+   "parallax-layers",
+   "orbit-rotation"
+  ],
+  "communicates": "The subject and the word are one image: this person IS the idea.",
+  "why_it_works": "Depth-sorting type between background and subject creates a magazine-cover lock-up. The partial occlusion forces the viewer to complete the word, which makes them read it harder, and it proves the subject is a real layer in space.",
+  "visual_elements": "Huge single word or short line, a cut-out figure, a plain or atmospheric background.",
+  "layout": "Word spans the frame width at head height; subject centred. Portrait favours one giant word; landscape allows two lines either side of the head.",
+  "sequence": [
+   "Subject enters or is already placed",
+   "Type rises or appears in the layer behind the subject (often on a cut)",
+   "Hold long enough to read the word through the occlusion",
+   "Variation: labels travel on arcs that pass in front of and behind the body"
+  ],
+  "timing": {
+   "duration_s": "0.3–1.4 build, then long hold (measured ~6.6 s on the strongest source)",
+   "pacing": "A finale or hook frame; works best as the last held image of a section."
+  },
+  "easing": "Type rise on C.reveal (most travel early); arc labels on C.drift so the pass-behind is readable.",
+  "motion_character": "Still and monumental for the single-word version; orbiting labels are light and continuous.",
+  "typography": "Heavy condensed caps, tight tracking, sized so the head covers 1–2 letters but the word stays legible.",
+  "camera_3d": "Three z-layers; for orbiting labels, compute depth per frame and switch the label between front and back layers at the subject's centre line.",
+  "audio": "Low hit or bass drop on the frame where the word appears. (recommendation; clips were not listened to)",
+  "suitable_for": "hooks, name reveals, quote cards, motivational and sport content",
+  "unsuitable_for": "small screens where the word would be cut to illegibility; busy footage backgrounds",
+  "complexity": 2,
+  "requirements": "cut-out subject with alpha; short word (≤8 letters ideal)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "TypeBehindSubject",
+   "props": {
+    "word": "string",
+    "subject": "cut-out src",
+    "mode": "static|orbit",
+    "labels": "string[] for orbit mode"
+   },
+   "build": [
+    "Stack: background, word layer, subject layer.",
+    "Word: MaskRise from TextFx or tween translateY with C.reveal.",
+    "Orbit mode: for each label angle a = a0 + frame*speed, x = cx + R cos a, depth = sin a; render in the back layer when depth < 0, else in front.",
+    "Keep the head's bounding box over letters that the word survives without (check legibility at portrait)."
+   ]
+  },
+  "variations": [
+   "labels on arcs wrapping the body",
+   "word scales slowly while subject is still (depth breath)",
+   "word appears on a glitch cut"
+  ],
+  "combines_with": [
+   "U-COMP-FRAME-BREAKOUT",
+   "U-COMP-HALO-BEHIND-SUBJECT",
+   "U-COMP-LOWER-FRAME-RISE"
+  ],
+  "aliases": [
+   "s5bb1ypy#0",
+   "wq30t21p#0",
+   "phd394z5#0"
+  ],
+  "basis": "measured",
+  "notes": "Some timing measured from motion strips; rest estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-HALO-BEHIND-SUBJECT",
+  "name": "Graphic halo pops in behind the subject",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "06nckq6p",
+    "t": [
+     9.0,
+     12.3
+    ],
+    "craft": 3,
+    "note": "Glow-rimmed illustrated figure with a giant logo halo"
+   },
+   {
+    "code": "anyt39x4",
+    "t": [
+     0.0,
+     1.6
+    ],
+    "craft": 3,
+    "note": "Pull-out from a face into a shape-collage halo"
+   },
+   {
+    "code": "f7d0t2zj",
+    "t": [
+     0.1,
+     1.0
+    ],
+    "craft": 2,
+    "note": "Keyword halo around the host"
+   },
+   {
+    "code": "g6xp3mgj",
+    "t": [
+     0.3,
+     3.2
+    ],
+    "craft": 1,
+    "note": "Sticker cut-out with icons popping up behind the head"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "history-documentary",
+   "tech-ai-explainer",
+   "logo-brand-ident",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "timeline",
+   "announcement",
+   "social-post",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "dramatic-cinematic",
+   "bold-loud"
+  ],
+  "tags": [
+   "collage-pop",
+   "scale-burst",
+   "glow-pulse",
+   "elastic-bounce",
+   "stagger-cascade"
+  ],
+  "communicates": "Here is the person and here is what surrounds them: their topic, brand or attributes.",
+  "why_it_works": "Elements placed behind the head borrow the subject's attention and read as belonging to them. Radial placement around the head forms a natural frame that points back at the face.",
+  "visual_elements": "Cut-out subject; behind it an oversized mark, a cluster of icons, flat shapes or short keyword labels.",
+  "layout": "Halo centred on the head, radius about 1–1.5 head widths; keep the face clear. Portrait: halo above shoulders; landscape: halo can extend sideways into empty thirds.",
+  "sequence": [
+   "Subject rises or the camera pulls out from a close-up",
+   "Halo items pop one by one into positions around the head",
+   "Optional: one item keeps orbiting slowly, or the whole scene regrades to a single colour"
+  ],
+  "timing": {
+   "duration_s": "0.9–1.6",
+   "pacing": "Fast build at the start of an intro beat, then idle drift."
+  },
+  "easing": "Pops on spring damping 0.55–0.65 (visible bounce); pull-out on C.heavy.",
+  "motion_character": "Bouncy, playful; items overshoot and settle while the subject stays solid.",
+  "typography": "Short labels (1–2 words) in pills or plain caps when keywords are used.",
+  "camera_3d": "Optional pull-out from extreme close-up for the shape-collage variant.",
+  "audio": "Pop or bubble sound per item, slightly pitched up through the sequence. (recommendation; clips were not listened to)",
+  "suitable_for": "creator intros, about-me, team members, keyword summaries of a person",
+  "unsuitable_for": "serious corporate or sombre topics; when the subject is not a person or object with a clear head",
+  "complexity": 2,
+  "requirements": "cut-out subject, 3–7 icons, shapes or keywords",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SubjectHalo",
+   "props": {
+    "subject": "cut-out src",
+    "items": "ReactNode[] or strings",
+    "radius": "px",
+    "orderStart": "angle in degrees"
+   },
+   "build": [
+    "Place items at angles spread over ~240° above the shoulders.",
+    "Item i starts at f0 + react(i) frames; scale with springTo(damping 0.6).",
+    "Add wiggle() to each item for idle life.",
+    "Pull-out variant: scale the whole group from 4x to 1x with C.heavy before items pop."
+   ]
+  },
+  "variations": [
+   "keyword labels instead of icons",
+   "a single giant logo mark as the halo",
+   "flat geometric shapes for a poster look",
+   "sticker-outlined subject"
+  ],
+  "combines_with": [
+   "U-COMP-FRAME-BREAKOUT",
+   "U-COMP-TYPE-BEHIND-SUBJECT",
+   "U-COMP-HUB-AND-SATELLITES"
+  ],
+  "aliases": [
+   "06nckq6p#1",
+   "g6xp3mgj#0",
+   "anyt39x4#0",
+   "f7d0t2zj#0"
+  ],
+  "basis": "measured",
+  "notes": "Some timing measured from motion strips; rest estimated.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-LOWER-FRAME-RISE",
+  "name": "Anchor rises into the lower frame under the message",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "7dc04jos",
+    "t": [
+     0.13,
+     2.1
+    ],
+    "craft": 3,
+    "note": "Name title over a rising cut-out in a faded context scene"
+   },
+   {
+    "code": "o4uuexvz",
+    "t": [
+     0.1,
+     0.7
+    ],
+    "craft": 2,
+    "note": "Host rises, backdrop zooms up behind (staggered two-layer entry)"
+   },
+   {
+    "code": "5zrc9p38",
+    "t": [
+     2.3,
+     4.5
+    ],
+    "craft": 2,
+    "note": "Glowing globe crest as the 'worldwide' proof stage"
+   }
+  ],
+  "genres": [
+   "data-viz-infographic",
+   "educational-explainer",
+   "business-finance",
+   "social-creator",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "stat-highlight",
+   "intro",
+   "list-reveal",
+   "hook-opener",
+   "outro-cta"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "corporate-clean",
+   "playful"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "word-by-word",
+   "scale-burst",
+   "glow-pulse"
+  ],
+  "communicates": "Who or what this is about, grounded under the words that describe it.",
+  "why_it_works": "Rising from the bottom edge reads as 'arriving on stage'. Putting the anchor low and the text high gives a clean two-zone layout where neither competes.",
+  "visual_elements": "A cut-out person or a large object (globe crest, product) and a short text block above; optionally a faded context backdrop.",
+  "layout": "Anchor occupies the bottom 40–60% and is cropped by the bottom edge; text in the upper third. Strongest in portrait.",
+  "sequence": [
+   "Text block builds first (or backdrop panel scales in)",
+   "Anchor rises from below the frame",
+   "Backdrop is desaturated and faded at the bottom so the anchor pops",
+   "Hold"
+  ],
+  "timing": {
+   "duration_s": "0.6–2.0",
+   "pacing": "Opens a section or names a person/place; the rise is the main move of the beat."
+  },
+  "easing": "C.land for the rise; backdrop scale on C.heavy; offset foreground and backdrop by ~0.25 s (measured-style stagger estimate).",
+  "motion_character": "Slow, dignified rise; no overshoot for people, gentle settle for objects.",
+  "typography": "Two-weight name title (light first name, bold surname) or a short proof line.",
+  "camera_3d": "Two layers with different start times give a cheap depth cue.",
+  "audio": "Low swell under the rise; soft tick when the text lands. (recommendation; clips were not listened to)",
+  "suitable_for": "name titles, location or reach claims, speaker intros",
+  "unsuitable_for": "busy footage where the bottom of frame is already used by captions",
+  "complexity": 1,
+  "requirements": "cut-out or object render, optional context photo",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "LowerFrameRise",
+   "props": {
+    "anchor": "src",
+    "title": "string|string[]",
+    "backdrop": "optional src",
+    "riseFrom": "px below frame"
+   },
+   "build": [
+    "Backdrop: grayscale filter + linear-gradient mask fading to the bottom.",
+    "Anchor translateY = tween(frame, s, dur(600, 1.4), riseFrom, 0, C.land).",
+    "Text: TextFx TrackIn or word-by-word with react(i) offsets.",
+    "Keep the anchor clear of the caption safe area from theme ASPECTS."
+   ]
+  },
+  "variations": [
+   "host rises first and the backdrop panel scales up behind a few frames later",
+   "glowing globe crest as a 'worldwide' stage"
+  ],
+  "combines_with": [
+   "U-COMP-TYPE-BEHIND-SUBJECT",
+   "U-COMP-MONO-CUTOUT-ONE-ACCENT",
+   "U-COMP-BACKDROP-RECEDE"
+  ],
+  "aliases": [
+   "7dc04jos#1",
+   "o4uuexvz#0",
+   "5zrc9p38#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-BACKDROP-RECEDE",
+  "name": "Backdrop recedes so a foreground card can speak",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "1k5w3mn4",
+    "t": [
+     0.4,
+     4.8
+    ],
+    "craft": 2,
+    "note": "Defocus the plate, then stack callout and inset clip on top"
+   },
+   {
+    "code": "62c53kl7",
+    "t": [
+     0.33,
+     1.8
+    ],
+    "craft": 2,
+    "note": "Flash-to-defocus: host drops back, text takes the front"
+   },
+   {
+    "code": "db7q2t98",
+    "t": [
+     0.1,
+     1.5
+    ],
+    "craft": 2,
+    "note": "Backdrop blurs back while a detail card pops forward"
+   },
+   {
+    "code": "mg49zzr4",
+    "t": [
+     0.1,
+     1.0
+    ],
+    "craft": 2,
+    "note": "Progressive backdrop blur to lift foreground type"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "section-transition",
+   "title-card",
+   "hook-opener",
+   "list-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "bold-loud"
+  ],
+  "tags": [
+   "rack-focus",
+   "scale-burst",
+   "flash-white",
+   "underline-draw",
+   "other:backdrop-blur-recede",
+   "spring-overshoot"
+  ],
+  "communicates": "Keep the context, but listen to this now.",
+  "why_it_works": "Blur and dimming push the plate back optically (depth-of-field cue) without cutting away, so the viewer keeps orientation while the foreground wins contrast.",
+  "visual_elements": "Full-frame footage or screenshot, then a smaller media card, headline or callout on top.",
+  "layout": "Foreground card centred or slightly off-centre at 50–70% frame width; plate stays full-bleed.",
+  "sequence": [
+   "Plate blurs (and darkens) over ~0.4–0.9 s",
+   "Foreground card or headline springs toward the viewer",
+   "Optional underline or scribble marks the key line",
+   "Exit: foreground leaves and the plate sharpens back"
+  ],
+  "timing": {
+   "duration_s": "0.4–1.4",
+   "pacing": "An aside inside a talking or footage section; hand back to the plate afterwards."
+  },
+  "easing": "Blur ramp on LIB inOut.quad; card on spring damping ~0.75 (one overshoot); a white flash (2–4 f) can hide the switch.",
+  "motion_character": "Plate moves slowly and continuously; card is quick and springy, creating a clear speed contrast.",
+  "typography": "Headline on the foreground layer; scribble underline drawn after it lands.",
+  "camera_3d": "Rack-focus style; optionally a tiny scale-up of the plate (1.0→1.04) as it blurs.",
+  "audio": "Muffle/low-pass the music bed while the plate is blurred; pop on the card. (recommendation; clips were not listened to)",
+  "suitable_for": "callouts over talking heads, quotes over b-roll, highlighting one detail",
+  "unsuitable_for": "when the plate itself carries the information",
+  "complexity": 1,
+  "requirements": "plate footage, card media or text",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "BackdropRecede",
+   "props": {
+    "plate": "src",
+    "foreground": "ReactNode",
+    "blurPx": "number",
+    "dim": "0..1"
+   },
+   "build": [
+    "Plate: CSS filter blur(tween(frame, s, 20, 0, blurPx, LIB['inOut.quad'])) brightness(1-dim*p).",
+    "Foreground: springTo scale 0.85→1 and translateZ-like scale, start ~8 f after blur begins.",
+    "Optional 3-frame white flash at the switch point.",
+    "Reverse on exit with exitDur()."
+   ]
+  },
+  "variations": [
+   "flash-to-defocus to switch from host to text",
+   "defocused topic flanked by two option chips",
+   "screenshot behind a title blurs while text types"
+  ],
+  "combines_with": [
+   "U-COMP-MIRRORED-FLANKS",
+   "U-COMP-OCCLUDER-ON-KEYWORD",
+   "U-COMP-FULLFRAME-SHRINKS-INTO-LAYOUT"
+  ],
+  "aliases": [
+   "1k5w3mn4#0",
+   "62c53kl7#0",
+   "db7q2t98#0",
+   "mg49zzr4#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-AUDIENCE-FOREGROUND",
+  "name": "Silhouette audience in the foreground turns content into a stage",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "32e02s6s",
+    "t": [
+     2.9,
+     3.1
+    ],
+    "craft": 3,
+    "note": "Foreground crowd silhouettes turn a slide into a stage"
+   },
+   {
+    "code": "7yejyib3",
+    "t": [
+     0.1,
+     3.4
+    ],
+    "craft": 3,
+    "note": "Silhouette audience frames a screen-in-scene"
+   },
+   {
+    "code": "i8vk3gl2",
+    "t": [
+     0.3,
+     6.0
+    ],
+    "craft": 2,
+    "note": "Frozen glowing crowd as a stage for one rising card"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator",
+   "event-promo",
+   "3d-motion-product-viz",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "title-card",
+   "announcement",
+   "hook-opener",
+   "social-post"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "techy-futuristic",
+   "energetic",
+   "playful"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "other:screen-in-scene",
+   "glow-pulse",
+   "stagger-cascade",
+   "continuous-loop"
+  ],
+  "communicates": "People are watching this: social proof and event energy without any real crowd footage.",
+  "why_it_works": "A row of dark heads at the bottom edge is the universal cinema/stage cue; it puts the viewer in the audience and frames the content as a show.",
+  "visual_elements": "Black or outline head-and-shoulder silhouettes, a screen or card above them, optional rim light on one head.",
+  "layout": "Silhouettes occupy the bottom 15–30% and overlap the content slightly; content sits in the upper 2/3. Works in both aspects; in portrait use 2–3 rows.",
+  "sequence": [
+   "Content or screen is placed",
+   "Silhouette row pops up along the bottom edge (or lights up from centre outward)",
+   "Optional: crowd freezes and a single card rises in front of it and rocks slowly",
+   "One head can catch a coloured rim light for life"
+  ],
+  "timing": {
+   "duration_s": "0.15–0.8",
+   "pacing": "A quick framing beat added once content is laid out."
+  },
+  "easing": "Pop on C.land with a 2–3 f stagger from centre outward; card sway on a sine via wiggle().",
+  "motion_character": "Crowd is static once placed; any motion lives on the content.",
+  "typography": null,
+  "camera_3d": "Screen-in-scene: the user's clip plays inside a screen in the upper frame.",
+  "audio": "Crowd murmur or applause swell under the pop. (recommendation; clips were not listened to)",
+  "suitable_for": "event promos, launches, webinars, 'everyone is talking about' beats",
+  "unsuitable_for": "intimate one-to-one messages; minimal brand pieces",
+  "complexity": 1,
+  "requirements": "silhouette vector (one shape reused with small scale/offset variations)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "AudienceRow",
+   "props": {
+    "rows": "number",
+    "count": "number per row",
+    "rimIndex": "optional index",
+    "stagger": "frames"
+   },
+   "build": [
+    "Generate silhouettes from one SVG path with rand(seed) scale ±8% and x jitter.",
+    "Each head i: translateY tween from +H to 0 starting at f0 + |i-mid|*2.",
+    "Place above caption safe area or hide captions during this beat.",
+    "Optional rim light: a coloured radial gradient behind one head's edge."
+   ]
+  },
+  "variations": [
+   "outline figures that light up from centre then freeze",
+   "screen-in-scene with the clip playing above the crowd"
+  ],
+  "combines_with": [
+   "U-COMP-ONE-MULTIPLIES",
+   "U-COMP-LOWER-FRAME-RISE"
+  ],
+  "aliases": [
+   "32e02s6s#0",
+   "7yejyib3#0",
+   "i8vk3gl2#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-MONO-CUTOUT-ONE-ACCENT",
+  "name": "Greyscale cut-outs with a single accent colour",
+  "family": "COMP",
+  "tier": "signature",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "iwyudhw2",
+    "t": [
+     0.4,
+     2.1
+    ],
+    "craft": 4,
+    "note": "Editorial poster: B&W portrait with bold colour headline"
+   },
+   {
+    "code": "3jm3rzfi",
+    "t": [
+     5.2,
+     6.2
+    ],
+    "craft": 3,
+    "note": "Engraved cut-out over a bold accent chevron"
+   },
+   {
+    "code": "4ielmada",
+    "t": [
+     0.0,
+     3.0
+    ],
+    "craft": 2,
+    "note": "Desaturated props so one accent colour owns the frame"
+   },
+   {
+    "code": "3gm27aub",
+    "t": [
+     1.0,
+     2.0
+    ],
+    "craft": 2,
+    "note": "Torn-strip peek of a symbolic face above the key number"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "product-ad",
+   "history-documentary",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "title-card",
+   "feature-showcase",
+   "outro-cta",
+   "list-reveal"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic",
+   "minimal-editorial",
+   "premium-luxury"
+  ],
+  "tags": [
+   "typewriter",
+   "collage-pop",
+   "parallax-layers",
+   "ease-out-entrance",
+   "other:selective-colour",
+   "mask-reveal"
+  ],
+  "communicates": "Editorial seriousness; the one coloured thing is the one thing that matters.",
+  "why_it_works": "Desaturating every photographic element removes competing colour, so a single saturated hue (headline, chevron, number) carries the whole hierarchy. Engraved or B&W imagery also signals print-quality editorial.",
+  "visual_elements": "B&W or engraved-style cut-outs and props, soft grey or paper ground, one bold accent colour on type or a big shape, small plus-sign or tick accents.",
+  "layout": "Poster layout: subject centred or on one third, heavy one-word headline above or beside, tiny body copy. Portrait-first.",
+  "sequence": [
+   "Ground and subject in greyscale settle (often a short pull-back)",
+   "Accent shape or headline types or slides in",
+   "Small accents and body copy last",
+   "Optional: a torn strip peeks at part of the face above a big rolling number"
+  ],
+  "timing": {
+   "duration_s": "0.7–1.0 per element",
+   "pacing": "Poster beats that hold 2–3 s each."
+  },
+  "easing": "C.land for subject; headline TypeOn or TrackIn; pull-back C.heavy.",
+  "motion_character": "Restrained, slow; no bounce. The stillness is part of the look.",
+  "typography": "Heavy grotesk or condensed one-word headline in the accent colour; micro body copy.",
+  "camera_3d": null,
+  "audio": "Paper or camera-shutter foley; avoid busy music hits. (recommendation; clips were not listened to)",
+  "suitable_for": "editorial social posts, finance and history topics, personal-brand posters",
+  "unsuitable_for": "playful kids content; brands whose identity is multi-colour",
+  "complexity": 1,
+  "requirements": "subjects/props (grayscale filter is fine), one theme accent",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MonoAccentPoster",
+   "props": {
+    "subject": "src",
+    "headline": "string",
+    "accent": "theme token",
+    "props": "src[] (desaturated)"
+   },
+   "build": [
+    "Apply CSS filter grayscale(1) contrast(1.1) to every photo layer.",
+    "Only the headline and one shape get the accent colour from theme.",
+    "Headline with TextFx TypeOn; subject with tween scale 1.08→1 on C.heavy.",
+    "Torn-strip variant: SVG mask with a jagged path revealing a band of the portrait."
+   ]
+  },
+  "variations": [
+   "engraved cut-out over a two-tone chevron",
+   "torn strip revealing just the eyes above a counter",
+   "desaturated themed props (money, tools)"
+  ],
+  "combines_with": [
+   "U-COMP-FRAME-BREAKOUT",
+   "U-COMP-EDITORIAL-NEWS-CARD",
+   "U-COMP-SURREAL-JUXTAPOSITION"
+  ],
+  "aliases": [
+   "iwyudhw2#1",
+   "3jm3rzfi#1",
+   "4ielmada#1",
+   "3gm27aub#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-COMP-SINGLE-HUE-WORLD",
+  "name": "One hue family for the whole world",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "gjc39njy",
+    "t": [
+     0.0,
+     4.5
+    ],
+    "craft": 3,
+    "note": "Single-hue glow world"
+   },
+   {
+    "code": "vbg4np35",
+    "t": [
+     0.1,
+     6.8
+    ],
+    "craft": 2,
+    "note": "One-hue silhouette storyboard"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "social-creator",
+   "cinematic-narrative",
+   "business-finance"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "section-transition",
+   "intro",
+   "list-reveal",
+   "title-card"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "warm-friendly",
+   "bold-loud"
+  ],
+  "tags": [
+   "glow-pulse",
+   "parallax-layers"
+  ],
+  "communicates": "A coherent mood and a series identity: every scene belongs to the same world.",
+  "why_it_works": "Restricting every object to one hue ramp (plus black) unifies unrelated illustrations and makes light itself the subject. Value contrast does the hierarchy instead of colour.",
+  "visual_elements": "Silhouettes or objects on black, drawn in one hue ramp (e.g. violet or amber) with inner glows and light pulses.",
+  "layout": "Any; scenes can change freely because the palette holds them together.",
+  "sequence": [
+   "Pick one hue and build a 5-step ramp from near-black to near-white",
+   "Draw every element from the ramp only",
+   "Add inner glows and slow light pulses between scenes"
+  ],
+  "timing": {
+   "duration_s": "1.5–4.5 per scene",
+   "pacing": "Storyboard-like scene sequence; light pulses mark scene changes."
+  },
+  "easing": "C.drift for glow breathing; scene changes on C.whip.",
+  "motion_character": "Calm, atmospheric; motion is mostly light, not position.",
+  "typography": "Type in the lightest step of the ramp only.",
+  "camera_3d": "Parallax between silhouette layers for depth.",
+  "audio": "Ambient pad; swell on light pulses. (recommendation; clips were not listened to)",
+  "suitable_for": "narrative explainers, mood pieces, series openers",
+  "unsuitable_for": "data-heavy or comparison scenes that need categorical colour",
+  "complexity": 2,
+  "requirements": "silhouette or icon art that can be recoloured",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HueWorld",
+   "props": {
+    "hue": "0–360",
+    "ramp": "generated 5 steps",
+    "scenes": "ReactNode[]"
+   },
+   "build": [
+    "Generate the ramp in OKLCH from the theme accent hue; expose as CSS vars.",
+    "Silhouettes use only ramp vars; glows via filter drop-shadow in the top step.",
+    "Light pulse: radial gradient opacity driven by wiggle() or a sine.",
+    "Use Environment tint pools in the same hue."
+   ]
+  },
+  "variations": [
+   "amber/orange world with inner glows",
+   "violet silhouette storyboard"
+  ],
+  "combines_with": [
+   "U-COMP-AUDIENCE-FOREGROUND",
+   "U-COMP-LOWER-FRAME-RISE"
+  ],
+  "aliases": [
+   "gjc39njy#1",
+   "vbg4np35#1"
+  ],
+  "basis": "estimated",
+  "notes": "Check contrast of type against the darker ramp steps. Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-OVERSIZED-EDGE-CROP",
+  "name": "Oversized subject cropped by the frame edge",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "i6fmyzk1",
+    "t": [
+     2.0,
+     4.3
+    ],
+    "craft": 3,
+    "note": "Giant cropped gauge as a scene-filling metaphor"
+   },
+   {
+    "code": "d31sndi5",
+    "t": [
+     0.0,
+     4.0
+    ],
+    "craft": 2,
+    "note": "Oversized spinning mark cropped at the frame edge"
+   },
+   {
+    "code": "e0oqreau",
+    "t": [
+     0.5,
+     7.3
+    ],
+    "craft": 2,
+    "note": "Meme cut-out character oversized against clean type"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "logo-brand-ident",
+   "saas-software-demo",
+   "social-creator",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "feature-showcase",
+   "title-card",
+   "logo-reveal",
+   "social-post"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "playful",
+   "calm",
+   "energetic"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "continuous-loop",
+   "other:oversized-crop",
+   "collage-pop",
+   "physics-drop"
+  ],
+  "communicates": "This thing is too big to fit: scale, drama, and a confident brand presence.",
+  "why_it_works": "Cropping an object past the frame edge implies it continues beyond the screen, so it feels huge. The leftover open space becomes a calm, obvious slot for the message.",
+  "visual_elements": "A giant logo, gauge, dial or exaggerated cut-out figure; one short bold line of type.",
+  "layout": "Object bleeds off one edge or corner (30–60% visible); type in the opposite open area. Landscape: crop on a side; portrait: crop at top or bottom.",
+  "sequence": [
+   "Object enters already oversized (or scales up past the edge)",
+   "Continuous motion on the object: slow spin, needle ticking, figure acting",
+   "Message builds in the open space",
+   "Hold with the object still moving"
+  ],
+  "timing": {
+   "duration_s": "2–4 (continuous)",
+   "pacing": "Background hero of a whole beat; the type changes, the object keeps going."
+  },
+  "easing": "Linear rotation (~10–15°/s) for marks; stepped ticks with C.whip for gauge needles; C.land for type.",
+  "motion_character": "Heavy and slow; the size makes even slow motion feel powerful.",
+  "typography": "One short bold line, set small relative to the object for contrast.",
+  "camera_3d": "Optional slight perspective tilt on the object.",
+  "audio": "Mechanical ticks for gauges; low drone for spinning marks. (recommendation; clips were not listened to)",
+  "suitable_for": "brand statements, metrics with a gauge metaphor, punchy creator posts",
+  "unsuitable_for": "when the object must be recognised in full (first logo reveal)",
+  "complexity": 1,
+  "requirements": "large vector mark or object",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "EdgeCropHero",
+   "props": {
+    "object": "ReactNode",
+    "crop": "left|right|top|bottom|corner",
+    "spinDegPerSec": "number",
+    "message": "string"
+   },
+   "build": [
+    "Position the object at 150–250% of frame height with its centre outside the frame.",
+    "rotate = frame / fps * spinDegPerSec (frame-pure linear).",
+    "Gauge: needle angle steps every N frames, each step eased with C.whip.",
+    "Message: TextFx Cut or TrackIn in the free area."
+   ]
+  },
+  "variations": [
+   "giant cropped gauge with a ticking needle",
+   "oversized meme-style figure acting out the line",
+   "spinning logo bleeding off one edge"
+  ],
+  "combines_with": [
+   "U-COMP-MONO-CUTOUT-ONE-ACCENT",
+   "U-COMP-CORNER-FRAMING-PROPS"
+  ],
+  "aliases": [
+   "d31sndi5#0",
+   "i6fmyzk1#0",
+   "e0oqreau#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-SURREAL-JUXTAPOSITION",
+  "name": "Surreal object juxtaposition as a metaphor",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "j0o76v0u",
+    "t": [
+     0.4,
+     4.8
+    ],
+    "craft": 3,
+    "note": "Classical sculpture as a modern-tech mascot"
+   },
+   {
+    "code": "ynna92r0",
+    "t": [
+     0.3,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Cut-out lid flips open to reveal a hidden symbol"
+   },
+   {
+    "code": "50r3b78s",
+    "t": [
+     0.0,
+     4.1
+    ],
+    "craft": 2,
+    "note": "Surreal collage inside a retro screen"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "logo-brand-ident",
+   "kinetic-typography",
+   "history-documentary",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "intro",
+   "feature-showcase"
+  ],
+  "tones": [
+   "playful",
+   "retro-nostalgic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "collage-pop",
+   "push-in",
+   "ease-out-entrance",
+   "push-slide",
+   "other:lid-flip-reveal"
+  ],
+  "communicates": "An idea, not a literal scene: old meets new, hidden meaning inside the familiar.",
+  "why_it_works": "Placing a recognisable object in an unexpected pairing (statue with a laptop, vintage computer outdoors, an object hinging open to reveal a symbol) creates a small puzzle that holds attention and makes the metaphor memorable.",
+  "visual_elements": "Photographic cut-outs (classical statues, vintage devices, everyday objects), short captions, a clean or atmospheric ground.",
+  "layout": "Object pair centred or on one third, caption alongside. Both aspects.",
+  "sequence": [
+   "Main object settles into frame",
+   "Unexpected partner object or setting appears (or a part hinges open)",
+   "Caption names the idea",
+   "Slow push-in hold"
+  ],
+  "timing": {
+   "duration_s": "0.6–1.5 per move",
+   "pacing": "One idea per shot; 2–3 s holds."
+  },
+  "easing": "C.land for entries; lid/hinge with a small bounce (withBounce on C.land).",
+  "motion_character": "Calm, deliberate, slightly theatrical.",
+  "typography": "Short tech or idea phrases; neutral sans.",
+  "camera_3d": "Slow push-in (scale 1→1.05 on C.drift).",
+  "audio": "Soft mechanical click on a hinge; ambient bed. (recommendation; clips were not listened to)",
+  "suitable_for": "thought-leadership posts, tech explainers with a cultural twist, campaign hooks",
+  "unsuitable_for": "literal product demos; data content",
+  "complexity": 2,
+  "requirements": "high-quality cut-outs of the paired objects",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MetaphorPair",
+   "props": {
+    "object": "src",
+    "partner": "src",
+    "caption": "string",
+    "mode": "pair|hinge|screen"
+   },
+   "build": [
+    "Compose two cut-outs with shared contact shadow (ContactShadow from Environment).",
+    "Hinge mode: split the object image into base and lid layers; rotate the lid around its hinge edge with C.land + withBounce.",
+    "Screen mode: a flat collage clipped into the device's screen rect.",
+    "Caption with TextFx TrackIn."
+   ]
+  },
+  "variations": [
+   "statue posed with modern tools",
+   "device placed in an outdoor scene with a collage on screen",
+   "object lid opens to reveal a symbol"
+  ],
+  "combines_with": [
+   "U-COMP-MONO-CUTOUT-ONE-ACCENT",
+   "U-COMP-HAND-PRESENTS-OBJECT"
+  ],
+  "aliases": [
+   "50r3b78s#0",
+   "j0o76v0u#0",
+   "ynna92r0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-HAND-PRESENTS-OBJECT",
+  "name": "A hand presents the content as a physical object",
+  "family": "COMP",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "zva70xy1",
+    "t": [
+     0.4,
+     1.6
+    ],
+    "craft": 3,
+    "note": "Hand presents media against a spotlight disc"
+   },
+   {
+    "code": "ah71jy6j",
+    "t": [
+     0.2,
+     2.4
+    ],
+    "craft": 3,
+    "note": "Object hovering over a palm in a spotlight"
+   },
+   {
+    "code": "cp8l3wqm",
+    "t": [
+     0.2,
+     2.5
+    ],
+    "craft": 3,
+    "note": "Held-object collage on grain paper"
+   },
+   {
+    "code": "o82tk5av",
+    "t": [
+     8.4,
+     10.3
+    ],
+    "craft": 3,
+    "note": "Hand cursor drags a card across a 3D content wall"
+   },
+   {
+    "code": "aazzh7e3",
+    "t": [
+     0.4,
+     2.5
+    ],
+    "craft": 2,
+    "note": "Cut-out presenter pops up holding the content"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "history-documentary",
+   "cinematic-narrative",
+   "logo-brand-ident",
+   "abstract-experimental"
+  ],
+  "use_cases": [
+   "intro",
+   "feature-showcase",
+   "hook-opener",
+   "social-post",
+   "logo-reveal"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "playful",
+   "retro-nostalgic",
+   "premium-luxury"
+  ],
+  "tags": [
+   "hand-gesture-prop",
+   "collage-pop",
+   "scale-burst",
+   "physics-drop",
+   "elastic-bounce",
+   "parallax-layers"
+  ],
+  "communicates": "Here, take this: the content is offered, tangible, handed to you.",
+  "why_it_works": "A hand is the strongest attention pointer after a face. Holding flat media like a photo or card makes digital content feel physical and gives it human scale.",
+  "visual_elements": "Greyscale or photo hand (or full cut-out person) holding a card, photo, disc or clip; optional spotlight disc or grain paper ground.",
+  "layout": "Hand enters from a lower corner; the held object lands at the frame's optical centre, often on a spotlight disc. Both aspects.",
+  "sequence": [
+   "Spotlight disc or ground settles",
+   "Hand swings or rises in from a corner holding the media",
+   "Object lands at the centre; may bob gently",
+   "Variation: a hand cursor picks a card off a wall and drags it"
+  ],
+  "timing": {
+   "duration_s": "0.4–1.5 (rise ~0.6, settle up to ~1.5 measured on one source)",
+   "pacing": "A presentation beat; the held object then becomes the focus for 2+ s."
+  },
+  "easing": "Arc path via arc() on C.land; held object can lag the hand slightly with drag(); bobbing via wiggle().",
+  "motion_character": "Natural, slightly weighted; the object follows the hand with a small delay.",
+  "typography": null,
+  "camera_3d": "Flat 2.5D; a top spotlight gradient adds a stage.",
+  "audio": "Paper slide or soft whoosh on the swing. (recommendation; clips were not listened to)",
+  "suitable_for": "showing a clip, product, card or offer; tutorials; creator collages",
+  "unsuitable_for": "cases where hands look stock-cheesy against a premium brand",
+  "complexity": 2,
+  "requirements": "hand cut-out (open, holding or pointing), media to hold",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HandPresents",
+   "props": {
+    "hand": "src",
+    "media": "ReactNode",
+    "from": "corner",
+    "stage": "disc|paper|none"
+   },
+   "build": [
+    "Hand + media share a group; group follows arc(frame, s, from, centre).",
+    "Media gets drag() lag of 2–3 frames for weight.",
+    "Disc: scale 0→1 with C.land before the hand enters.",
+    "Idle: wiggle({y: 4, rotate: 1})."
+   ]
+  },
+  "variations": [
+   "object floating above an open palm under a spotlight",
+   "cut-out presenter springs up holding a card",
+   "hand cursor drags a card across a 3D wall"
+  ],
+  "combines_with": [
+   "U-COMP-SURREAL-JUXTAPOSITION",
+   "U-COMP-TACTILE-PAPER-ASSEMBLY",
+   "U-COMP-PRESENTER-CONTENT-PINGPONG"
+  ],
+  "aliases": [
+   "zva70xy1#0",
+   "ah71jy6j#1",
+   "cp8l3wqm#1",
+   "aazzh7e3#0",
+   "o82tk5av#1"
+  ],
+  "basis": "measured",
+  "notes": "Some timing measured from motion strips; rest estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-PRESENTER-CONTENT-PINGPONG",
+  "name": "Presenter and content trade sides",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "f44gj8tb",
+    "t": [
+     0.4,
+     3.4
+    ],
+    "craft": 2,
+    "note": "Host slides across to point at the next word"
+   },
+   {
+    "code": "zto1sxcc",
+    "t": [
+     0.0,
+     1.3
+    ],
+    "craft": 2,
+    "note": "Mirrored pointer-and-caption flip across a hard cut"
+   },
+   {
+    "code": "iingnjod",
+    "t": [
+     2.14,
+     4.95
+    ],
+    "craft": 2,
+    "note": "Media tile orbits a fixed presenter between parking slots"
+   },
+   {
+    "code": "amzkuyxm",
+    "t": [
+     0.1,
+     0.9
+    ],
+    "craft": 2,
+    "note": "Presenter + value pill whip in under a red alert flash"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "announcement",
+   "feature-showcase",
+   "team-intro",
+   "section-transition"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "retro-nostalgic",
+   "bold-loud"
+  ],
+  "tags": [
+   "scale-pop",
+   "element-carry-over",
+   "hard-cut",
+   "other:stepped-frame-rate",
+   "card-flip",
+   "scale-burst"
+  ],
+  "communicates": "Look at this, now this: the presenter guides attention from point to point.",
+  "why_it_works": "A pointing figure is a vector; moving it to the other side and popping new content where it points re-aims attention without any camera move. Mirroring keeps the frame balanced.",
+  "visual_elements": "Pointing cut-out host, a word or media tile, optional parking slots in corners.",
+  "layout": "Host on one third, content on the opposite third; swap sides each beat. Landscape preferred.",
+  "sequence": [
+   "Host and content share the frame",
+   "Content leaves (or flies to a corner slot)",
+   "Host slides or cuts to the other side",
+   "New content pops where the finger now points",
+   "Variation: host and a value pill whip in together as one unit"
+  ],
+  "timing": {
+   "duration_s": "0.3–0.6 per move; holds ~1.3 s",
+   "pacing": "Rhythmic beats of a list or argument."
+  },
+  "easing": "Slides on LIB inOut.cubic; pops on spring damping 0.7; choppy variant holds every pose on 3s.",
+  "motion_character": "Snappy and conversational; the host moves first, content answers.",
+  "typography": "Single words or short claims at large size.",
+  "camera_3d": null,
+  "audio": "Pop or click per new word; whoosh for host slide. (recommendation; clips were not listened to)",
+  "suitable_for": "lists, tips, educational creator content",
+  "unsuitable_for": "slow emotional content",
+  "complexity": 2,
+  "requirements": "pointing cut-out (mirror for other side), words or media",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PresenterPingPong",
+   "props": {
+    "host": "src",
+    "items": "ReactNode[]",
+    "beat": "frames per item",
+    "stepped": "boolean (animate on 3s)"
+   },
+   "build": [
+    "Host x alternates between left and right third each beat; scaleX(-1) to mirror the point.",
+    "Item pops at the side opposite the host after the host settles.",
+    "Stepped mode: quantise frame to floor(frame/3)*3 before computing tweens.",
+    "Media tile variant: flip (rotateY) while flying between a corner slot and the main slot."
+   ]
+  },
+  "variations": [
+   "mirrored pointer-and-caption flip on a hard cut",
+   "media tile flying between parking slots",
+   "host + value pill whip in under a colour flash"
+  ],
+  "combines_with": [
+   "U-COMP-SHIFT-ASIDE-FOR-PARTNER",
+   "U-COMP-FIXED-ANCHOR-SWAP"
+  ],
+  "aliases": [
+   "f44gj8tb#0",
+   "zto1sxcc#0",
+   "iingnjod#0",
+   "amzkuyxm#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-FIXED-ANCHOR-SWAP",
+  "name": "Fixed anchor, swapping everything else",
+  "family": "COMP",
+  "tier": "signature",
+  "frequency": {
+   "clips": 6,
+   "instances": 6
+  },
+  "sources": [
+   {
+    "code": "tuvphfce",
+    "t": [
+     0.0,
+     2.8
+    ],
+    "craft": 3,
+    "note": "Stop-motion surface swap under a constant label"
+   },
+   {
+    "code": "4jzc01jj",
+    "t": [
+     0.0,
+     6.03
+    ],
+    "craft": 3,
+    "note": "Fixed disc anchor that everything passes through"
+   },
+   {
+    "code": "ejh5zc8f",
+    "t": [
+     0.7,
+     4.3
+    ],
+    "craft": 2,
+    "note": "Fixed host, swapping backdrop"
+   },
+   {
+    "code": "xrwo22rz",
+    "t": [
+     0.2,
+     3.2
+    ],
+    "craft": 2,
+    "note": "Fixed pointer frame with a swapping colour-coded slot"
+   },
+   {
+    "code": "buvyf25w",
+    "t": [
+     0.0,
+     3.33
+    ],
+    "craft": 2,
+    "note": "Rapid swap montage under one continuous push-and-tilt"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "kinetic-typography",
+   "ui-ux-walkthrough",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "feature-showcase",
+   "list-reveal",
+   "comparison",
+   "title-card"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "retro-nostalgic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "hard-cut",
+   "scale-burst",
+   "card-flip",
+   "push-slide",
+   "other:persistent-foreground",
+   "other:stop-motion-swap"
+  ],
+  "communicates": "Continuity through change: one constant (person, label, frame) while the world around it changes.",
+  "why_it_works": "A locked element gives the eye a stable reference, so rapid background or slot swaps read as rhythm, not chaos. The constant becomes the subject; the swaps become its context.",
+  "visual_elements": "A host cut-out, a text label, a pair of pointer marks or a plain disc; behind or inside it, a sequence of images, surfaces or cards.",
+  "layout": "Anchor at a fixed spot (usually centre); swaps fill the full frame or a defined slot. Both aspects.",
+  "sequence": [
+   "Anchor is placed and never moves",
+   "Backgrounds, surfaces or slot cards swap on a beat (push, hard cut or knock-out)",
+   "Optional: a single slow camera move runs across all swaps",
+   "Piece starts and ends on the anchor alone"
+  ],
+  "timing": {
+   "duration_s": "0.2 per swap (measured stop-motion) to ~2 per image",
+   "pacing": "Beat-driven; swaps land on beats, anchor holds across the whole section."
+  },
+  "easing": "Instant cuts or very short pushes (C.whip, 4–6 f); continuous push on C.drift or linear.",
+  "motion_character": "Anchor perfectly still; everything else jumps. The contrast is the effect.",
+  "typography": "Constant label stays in exactly the same place and size.",
+  "camera_3d": "Optional one continuous push-in and small roll across all swaps.",
+  "audio": "Hit per swap on the beat; works with stop-motion foley clicks. (recommendation; clips were not listened to)",
+  "suitable_for": "montages, before/after, product variants, creator 'my week' cuts, list of examples",
+  "unsuitable_for": "content that needs the viewer to study each swapped image",
+  "complexity": 1,
+  "requirements": "a set of images or surfaces; anchor asset",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "AnchoredSwap",
+   "props": {
+    "anchor": "ReactNode",
+    "items": "src[]",
+    "framesPerItem": "number",
+    "mode": "cut|push|knock",
+    "cameraPush": "boolean"
+   },
+   "build": [
+    "index = floor((frame - s) / framesPerItem); render items[index] full-bleed or in the slot.",
+    "Push mode: translateX tween over 5 f on C.whip from 100% to 0.",
+    "Camera: wrap the item layer (not the anchor) in a scale 1→1.08 linear push for the whole section.",
+    "Anchor layer rendered last and untouched."
+   ]
+  },
+  "variations": [
+   "stop-motion surface swap under a constant torn-paper label",
+   "fixed pointer marks with colour-coded cards knocked out sideways",
+   "plain disc that every card flies over",
+   "rapid hard-cut montage under one continuous push",
+   "before/after card flip behind a fixed narrator"
+  ],
+  "combines_with": [
+   "U-COMP-PRESENTER-CONTENT-PINGPONG",
+   "U-COMP-STEPPED-TIME-COLLAGE"
+  ],
+  "aliases": [
+   "ejh5zc8f#0",
+   "tuvphfce#0",
+   "xrwo22rz#0",
+   "4jzc01jj#0",
+   "buvyf25w#0",
+   "74e4xowp#0"
+  ],
+  "basis": "measured",
+  "notes": "Some timing measured from motion strips; rest estimated.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-SHIFT-ASIDE-FOR-PARTNER",
+  "name": "Hero shifts aside to make room for its partner",
+  "family": "COMP",
+  "tier": "signature",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "ranxk7fw",
+    "t": [
+     1.1,
+     2.0
+    ],
+    "craft": 3,
+    "note": "Hero slides aside for a rolling companion badge"
+   },
+   {
+    "code": "38cm6qud",
+    "t": [
+     1.5,
+     2.6
+    ],
+    "craft": 2,
+    "note": "Hero group slides aside to make room for the tagline"
+   },
+   {
+    "code": "hant70s5",
+    "t": [
+     0.4,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Single subject shrinks to make room for its comparison"
+   },
+   {
+    "code": "i0gmj409",
+    "t": [
+     0.1,
+     2.1
+    ],
+    "craft": 2,
+    "note": "Build at centre, shift aside, build the partner"
+   },
+   {
+    "code": "ckrw8d76",
+    "t": [
+     0.2,
+     2.0
+    ],
+    "craft": 2,
+    "note": "Presenter clears the stage after introducing the panel"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "logo-brand-ident",
+   "tech-ai-explainer",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "intro",
+   "comparison",
+   "feature-showcase",
+   "logo-reveal",
+   "stat-highlight"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "minimal-editorial",
+   "playful",
+   "calm"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "follow-through-overlap",
+   "stagger-cascade",
+   "path-draw-stroke",
+   "mask-reveal",
+   "scale-burst"
+  ],
+  "communicates": "First this, and now it relates to that: pairing, comparison, or a tagline joining its brand.",
+  "why_it_works": "Building the first item in the centre uses full attention; sliding it to its final half preserves that attention and opens an obvious empty slot, so the second item is expected before it arrives.",
+  "visual_elements": "A hero object, logo group, presenter or player; a partner item, tagline or badge.",
+  "layout": "Centre → one half or third; partner enters into the freed half. Landscape: left/right halves. Portrait: top/bottom halves.",
+  "sequence": [
+   "Item A builds at the centre",
+   "A slides (and often scales slightly) to its final side",
+   "Partner B enters into the freed space, from the far edge or by fading in word by word",
+   "Both settle on a shared baseline"
+  ],
+  "timing": {
+   "duration_s": "0.4–0.8 per move",
+   "pacing": "Two-step beat: A alone, then A + B."
+  },
+  "easing": "Shift on LIB inOut.cubic (both ends eased because A starts at rest); B enters on C.land; B starts 3–6 f before A finishes (overlap).",
+  "motion_character": "Smooth and polite; follow-through overlap between A settling and B arriving.",
+  "typography": "Tagline words fade in one by one into the freed space when B is text.",
+  "camera_3d": null,
+  "audio": "Single soft whoosh on the shift; tick on B landing. (recommendation; clips were not listened to)",
+  "suitable_for": "brand + tagline, versus comparisons, presenter introducing a panel, before/after pairs",
+  "unsuitable_for": "single-message frames; more than two items (use a row build)",
+  "complexity": 1,
+  "requirements": "two items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ShiftAside",
+   "props": {
+    "a": "ReactNode",
+    "b": "ReactNode",
+    "axis": "x|y",
+    "split": "0.5|0.33"
+   },
+   "build": [
+    "A: x = tween(frame, s1, dur(dist), 0, -W*split/2, LIB['inOut.cubic']).",
+    "B: starts at s1 + dur - 4 f, x from +W to target with C.land.",
+    "Align both to a shared baseline from theme stage.",
+    "Portrait: same logic on y."
+   ]
+  },
+  "variations": [
+   "presenter slides to a corner so the panel is fully visible",
+   "badge rolls in (rotate + translate) as the hero shifts",
+   "headline pushes a card to the opposite side"
+  ],
+  "combines_with": [
+   "U-COMP-TILT-BACK-TO-FLOOR",
+   "U-COMP-HEADER-DOCKS",
+   "U-COMP-PRESENTER-CONTENT-PINGPONG"
+  ],
+  "aliases": [
+   "38cm6qud#0",
+   "hant70s5#1",
+   "i0gmj409#0",
+   "ranxk7fw#1",
+   "ckrw8d76#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "common",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-TILT-BACK-TO-FLOOR",
+  "name": "Finished content tips back into a floor",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "fvpv58cc",
+    "t": [
+     1.5,
+     2.4
+    ],
+    "craft": 2,
+    "note": "Row swings back into perspective to make room for the featured item"
+   },
+   {
+    "code": "qqavv16e",
+    "t": [
+     2.8,
+     4.0
+    ],
+    "craft": 2,
+    "note": "Content panel tips back into a floor so a headline row can sit above"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "stat-highlight"
+  ],
+  "tones": [
+   "energetic",
+   "minimal-editorial",
+   "bold-loud",
+   "playful"
+  ],
+  "tags": [
+   "parallax-layers",
+   "ease-out-entrance",
+   "other:tilt-back-to-floor",
+   "stagger-cascade"
+  ],
+  "communicates": "That was the foundation; now here is what stands on it.",
+  "why_it_works": "Rotating a finished panel back on X turns it from a message into ground. It stays visible (no information lost) but stops competing, and it literally becomes the base for the next element.",
+  "visual_elements": "A row of items or a content panel; a new headline row or featured item.",
+  "layout": "Old content rotates away and moves down (or up) into perspective; new content takes the freed upper or lower half. Both aspects.",
+  "sequence": [
+   "Panel or row finishes building flat",
+   "It rotates back on X (≈50–70°) into perspective and shifts down or up",
+   "A featured item or headline row appears in the freed space"
+  ],
+  "timing": {
+   "duration_s": "0.9–1.0",
+   "pacing": "Section hand-off inside one continuous shot."
+  },
+  "easing": "LIB inOut.quart for the tilt (heavy object, both ends at rest); new content on C.land.",
+  "motion_character": "Heavy and architectural; no bounce.",
+  "typography": "New headline row typically larger and flat to camera.",
+  "camera_3d": "CSS perspective ~1200 px on the parent; rotateX on the old panel.",
+  "audio": "Low whoosh on the tilt. (recommendation; clips were not listened to)",
+  "suitable_for": "agenda → detail, features → hero feature, multi-step explainers",
+  "unsuitable_for": "content that must remain readable after the tilt",
+  "complexity": 2,
+  "requirements": "any panel content",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "TiltToFloor",
+   "props": {
+    "panel": "ReactNode",
+    "next": "ReactNode",
+    "angle": "deg",
+    "direction": "down|up"
+   },
+   "build": [
+    "Parent: perspective 1200px.",
+    "Panel: rotateX = tween(frame, s, 28, 0, angle, LIB['inOut.quart']); translateY to the bottom third.",
+    "Next content enters at s + 16 f with C.land.",
+    "Add Environment shadow under the floor panel for grounding."
+   ]
+  },
+  "variations": [
+   "row swings back and up to free the lower half",
+   "panel tips down to become a floor under a headline row"
+  ],
+  "combines_with": [
+   "U-COMP-SHIFT-ASIDE-FOR-PARTNER",
+   "U-COMP-HEADER-DOCKS"
+  ],
+  "aliases": [
+   "fvpv58cc#0",
+   "qqavv16e#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-HEADER-DOCKS",
+  "name": "Header docks to the edge while content rises beneath",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "07sujx2r",
+    "t": [
+     2.0,
+     3.8
+    ],
+    "craft": 3,
+    "note": "Brand line scrolls away and devices rise under a fixed headline"
+   },
+   {
+    "code": "cn5fcq6h",
+    "t": [
+     0.4,
+     8.3
+    ],
+    "craft": 2,
+    "note": "Logo docks to the top, footage cards carousel beneath"
+   },
+   {
+    "code": "kqvdrjd3",
+    "t": [
+     2.1,
+     3.2
+    ],
+    "craft": 2,
+    "note": "Header lifts to make room as a card row rises beneath it"
+   }
+  ],
+  "genres": [
+   "logo-brand-ident",
+   "slideshow-photo-montage",
+   "social-creator",
+   "product-ad",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "logo-reveal",
+   "outro-cta",
+   "list-reveal",
+   "product-hero"
+  ],
+  "tones": [
+   "techy-futuristic",
+   "energetic",
+   "premium-luxury"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "scale-pop",
+   "carousel-wheel",
+   "ease-out-entrance",
+   "push-slide"
+  ],
+  "communicates": "This brand or title frames everything that follows.",
+  "why_it_works": "Moving the header up and shrinking it turns a title into persistent navigation. The rising content then reads as 'inside' that section, like a scrolling page.",
+  "visual_elements": "Logo or headline; a card row, device fan or carousel of media below.",
+  "layout": "Header docks to the top 10–20%; content occupies the rest. Portrait especially.",
+  "sequence": [
+   "Header arrives large at centre",
+   "Header shrinks and moves to the top",
+   "Content rises from below into the vacated space (staggered)",
+   "Optional: lower area runs a horizontal carousel while the header stays docked"
+  ],
+  "timing": {
+   "duration_s": "0.7–1.2",
+   "pacing": "Opens a section and then persists for its whole length."
+  },
+  "easing": "Header on LIB inOut.cubic; content rows on C.land with react(i) stagger ~0.15 s and a small overshoot.",
+  "motion_character": "Orderly, page-like; slight overshoot on the rising cards.",
+  "typography": "Header scales to roughly 40–60% of its entry size.",
+  "camera_3d": null,
+  "audio": "Whoosh on the dock; ticks on each card. (recommendation; clips were not listened to)",
+  "suitable_for": "app/product promos, creator channel intros, playlists of clips",
+  "unsuitable_for": "single-image messages",
+  "complexity": 1,
+  "requirements": "header, 3+ content items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DockedHeader",
+   "props": {
+    "header": "ReactNode",
+    "items": "ReactNode[]",
+    "carousel": "boolean"
+   },
+   "build": [
+    "Header: scale 1→0.5 and y centre→top with LIB['inOut.cubic'].",
+    "Items: y from +H to row position, start at s + react(i).",
+    "Carousel: item x = (i - frame/framesPerItem) * pitch, eased per step with C.land.",
+    "Scroll-off variant: intro stack translates up out of frame while content rises."
+   ]
+  },
+  "variations": [
+   "logo docks then portrait clips carousel beneath",
+   "brand line scrolls off while a fan of devices rises under a fixed headline"
+  ],
+  "combines_with": [
+   "U-COMP-SHIFT-ASIDE-FOR-PARTNER",
+   "U-COMP-RECENTERING-ROW-BUILD",
+   "U-COMP-POSITIONAL-MAGNIFY"
+  ],
+  "aliases": [
+   "cn5fcq6h#0",
+   "kqvdrjd3#0",
+   "07sujx2r#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-CLEAR-A-LANE",
+  "name": "Existing layout parts to open a slot for the key item",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "9p1ytxvm",
+    "t": [
+     1.07,
+     2.0
+    ],
+    "craft": 3,
+    "note": "Row parts to open a slot, the key item drops in"
+   },
+   {
+    "code": "6qe9dyuq",
+    "t": [
+     3.7,
+     5.4
+    ],
+    "craft": 2,
+    "note": "Content wall clears a lane for a featured tile"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "comparison",
+   "feature-showcase",
+   "section-transition"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "techy-futuristic"
+  ],
+  "tags": [
+   "other:layout-reflow",
+   "ease-out-entrance",
+   "grid-tile-cascade",
+   "spring-overshoot",
+   "light-sweep"
+  ],
+  "communicates": "Make way: this one is special.",
+  "why_it_works": "Moving existing items apart before anything arrives creates an empty gap the eye fixates on. The pause builds expectation so the arriving item feels important.",
+  "visual_elements": "A row or wall of items; one featured item that drops or pops into the gap; optional glow and glint.",
+  "layout": "Gap at the centre or in one column; featured item usually larger. Both aspects.",
+  "sequence": [
+   "Row or wall is established",
+   "Items slide apart from the middle (or a column empties into a glow)",
+   "Short pause with the gap empty",
+   "Featured item drops or pops into the gap",
+   "Row closes around it; optional glint sweeps across"
+  ],
+  "timing": {
+   "duration_s": "0.85–1.3 (measured: gap ~0.25 s, pause ~0.25 s, drop ~0.35 s)",
+   "pacing": "A single accent beat inside a list or wall."
+  },
+  "easing": "Gap open on LIB inOut.cubic; drop on C.land; pop with spring damping ~0.65; glint linear.",
+  "motion_character": "Mechanical, precise; the pause is the key timing choice.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Silence or a riser during the pause; impact on the drop. (recommendation; clips were not listened to)",
+  "suitable_for": "highlighting a featured product, the winning option, the new feature in a lineup",
+  "unsuitable_for": "lists where all items have equal weight",
+  "complexity": 2,
+  "requirements": "row or grid of items, featured item",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ClearALane",
+   "props": {
+    "items": "ReactNode[]",
+    "featured": "ReactNode",
+    "gapIndex": "number",
+    "pauseFrames": "number"
+   },
+   "build": [
+    "Items left of gapIndex shift -gap/2, right shift +gap/2 over 8 f.",
+    "Hold pauseFrames (~8 at 30 fps).",
+    "Featured: y from -H to 0 over 10 f on C.land (measured proportions).",
+    "Optional glint: a skewed white gradient translating across in 7 f."
+   ]
+  },
+  "variations": [
+   "content wall clears a column into a glow and a larger tile pops in",
+   "row closes back tight around the dropped item"
+  ],
+  "combines_with": [
+   "U-COMP-FORMATION-REFLOW",
+   "U-COMP-ACCENT-AMONG-IDENTICALS",
+   "U-COMP-RECENTERING-ROW-BUILD"
+  ],
+  "aliases": [
+   "9p1ytxvm#0",
+   "6qe9dyuq#0"
+  ],
+  "basis": "measured",
+  "notes": "Some timing measured from motion strips; rest estimated.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-FORMATION-REFLOW",
+  "name": "Same items reflow through several formations",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "9p1ytxvm",
+    "t": [
+     2.3,
+     4.6
+    ],
+    "craft": 3,
+    "note": "Same set of items tweened through several layouts"
+   },
+   {
+    "code": "cl7y4df4",
+    "t": [
+     0.0,
+     4.7
+    ],
+    "craft": 2,
+    "note": "Formation morph: ring to stack to column to grid"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "process-steps",
+   "comparison",
+   "feature-showcase",
+   "social-post"
+  ],
+  "tones": [
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "other:layout-reflow",
+   "stagger-cascade",
+   "grid-tile-cascade",
+   "orbit-rotation"
+  ],
+  "communicates": "These are the same things seen in different ways: order, groupings, relationships.",
+  "why_it_works": "Object permanence: because nothing leaves the screen, the viewer tracks identity across layouts and understands each new formation as a re-sorting of known items.",
+  "visual_elements": "A fixed set of labelled cards or objects.",
+  "layout": "Formations move from ring → stack → column → grid or row → reordered row → 2D cluster. Both aspects; pick formations that fit the aspect.",
+  "sequence": [
+   "Show items in formation A",
+   "One smooth group move into formation B (each item interpolates its own position)",
+   "Hold",
+   "Repeat; end in the most readable formation (grid or row)"
+  ],
+  "timing": {
+   "duration_s": "0.5–0.9 per change",
+   "pacing": "Several changes in sequence with short holds."
+  },
+  "easing": "LIB inOut.cubic per item with small react(i) offsets so the group moves as a flock, not a block.",
+  "motion_character": "Fluid, choreographed; items overlap paths briefly.",
+  "typography": "Labels stay upright and readable during moves.",
+  "camera_3d": null,
+  "audio": "Soft whoosh per reflow; tick when the final formation locks. (recommendation; clips were not listened to)",
+  "suitable_for": "ranking, sorting, categorising, showing a process re-ordering",
+  "unsuitable_for": "large item counts (>16) where paths become noise",
+  "complexity": 2,
+  "requirements": "item set and a list of formations (position arrays)",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "FormationReflow",
+   "props": {
+    "items": "ReactNode[]",
+    "formations": "{x,y,rot,scale}[][]",
+    "changeFrames": "number",
+    "holdFrames": "number"
+   },
+   "build": [
+    "Each formation is an array of target transforms per item.",
+    "For change k: p = progress(frame, s_k + react(i), changeFrames, LIB['inOut.cubic']); mix positions.",
+    "Keep z-order stable or sort by y to avoid popping.",
+    "End on a grid for readability."
+   ]
+  },
+  "variations": [
+   "row → reorder → 2D formation",
+   "ring → stack → column → grid"
+  ],
+  "combines_with": [
+   "U-COMP-CLEAR-A-LANE",
+   "U-COMP-ROTATING-CARD-WHEEL",
+   "U-COMP-NEAREST-EDGE-CONVERGE"
+  ],
+  "aliases": [
+   "9p1ytxvm#1",
+   "cl7y4df4#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-RECENTERING-ROW-BUILD",
+  "name": "Row grows item by item and stays centred",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "ib0o9r8g",
+    "t": [
+     3.5,
+     9.0
+    ],
+    "craft": 3,
+    "note": "Card row grows one card at a time and re-centres"
+   },
+   {
+    "code": "bkaiefqx",
+    "t": [
+     3.3,
+     5.1
+    ],
+    "craft": 3,
+    "note": "Three icon tiles rise in a staggered row"
+   },
+   {
+    "code": "hpehl8h0",
+    "t": [
+     0.8,
+     1.7
+    ],
+    "craft": 2,
+    "note": "Centre-first triptych pop after a band wipe"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "2d-motion-graphics",
+   "educational-explainer",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "stat-highlight",
+   "hook-opener",
+   "feature-showcase",
+   "comparison"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "retro-nostalgic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "reveal-by-shape-wipe",
+   "elastic-bounce"
+  ],
+  "communicates": "One, then another, then another: accumulation, a count building up.",
+  "why_it_works": "Re-centring after each addition keeps the composition balanced at every frame, so the row always looks finished and each new item gets its own beat.",
+  "visual_elements": "Cards or icon tiles of equal size.",
+  "layout": "Single horizontal row at frame centre; landscape ideal; portrait limits to 3 items or wraps to a second row.",
+  "sequence": [
+   "First item rises in at centre",
+   "On each beat a new item rises in at the end while existing items shift to keep the row centred",
+   "Variation: centre item first, outer pair together just after",
+   "Hold the full row"
+  ],
+  "timing": {
+   "duration_s": "0.6–1.0 per addition",
+   "pacing": "One addition per beat."
+  },
+  "easing": "Shift on LIB inOut.cubic; rise on C.land with a small wobble (withBounce) or on twos for a handmade feel.",
+  "motion_character": "Rhythmic and stable; small wobble on landing.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Tick or pluck per addition, rising in pitch. (recommendation; clips were not listened to)",
+  "suitable_for": "feature lists, step counts, team members, trio of options",
+  "unsuitable_for": "long lists (use a carousel or grid)",
+  "complexity": 1,
+  "requirements": "N equal-size items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "CenteredRow",
+   "props": {
+    "items": "ReactNode[]",
+    "beat": "frames",
+    "gap": "px",
+    "order": "sequential|centre-first"
+   },
+   "build": [
+    "n(f) = items visible at frame f; target x_i = (i - (n-1)/2) * pitch.",
+    "Each existing item tweens to its new x when n changes (LIB['inOut.cubic']).",
+    "New item: y from +H to 0 with withBounce(C.land, 0.6s).",
+    "Centre-first: order indices [mid, mid-1 & mid+1 together]."
+   ]
+  },
+  "variations": [
+   "three icon tiles rising in a staggered row",
+   "centre-first triptych pop after a wipe",
+   "stepped on twos"
+  ],
+  "combines_with": [
+   "U-COMP-ACCENT-AMONG-IDENTICALS",
+   "U-COMP-EMERGE-FROM-BEHIND",
+   "U-COMP-CLEAR-A-LANE"
+  ],
+  "aliases": [
+   "ib0o9r8g#0",
+   "bkaiefqx#1",
+   "hpehl8h0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-ACCENT-AMONG-IDENTICALS",
+  "name": "One accented item among identical siblings",
+  "family": "COMP",
+  "tier": "signature",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "snm48ntg",
+    "t": [
+     0.3,
+     3.2
+    ],
+    "craft": 4,
+    "note": "Row of identical options, then one is chosen"
+   },
+   {
+    "code": "aj7nrruf",
+    "t": [
+     2.6,
+     3.3
+    ],
+    "craft": 1,
+    "note": "Accent item first, neutral siblings pop in rapid succession"
+   },
+   {
+    "code": "tctpcd2b",
+    "t": [
+     0.1,
+     2.8
+    ],
+    "craft": 1,
+    "note": "One tinted item among neutral siblings; row re-centres as items join"
+   }
+  ],
+  "genres": [
+   "ui-ux-walkthrough",
+   "tech-ai-explainer",
+   "logo-brand-ident",
+   "2d-motion-graphics",
+   "cinematic-narrative"
+  ],
+  "use_cases": [
+   "comparison",
+   "list-reveal",
+   "feature-showcase",
+   "logo-reveal",
+   "title-card"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "calm",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "other:active-tint",
+   "ease-out-entrance",
+   "other:choose-one"
+  ],
+  "communicates": "Out of all of these, this one: choice, uniqueness, the selected option.",
+  "why_it_works": "Identical neutral siblings create a pattern; the one item that breaks it in colour or state pops out pre-attentively. Showing the accent first (or activating it last) makes the selection the story.",
+  "visual_elements": "A row of identical shapes or icons, one tinted or lit.",
+  "layout": "Row at centre, accent kept at or moved to the focal point. Both aspects.",
+  "sequence": [
+   "Accent item shown alone first (or the full neutral row builds)",
+   "Neutral copies pop in beside it in quick succession, row re-centring each time",
+   "Or: one item in the row activates (lights up, opens) while the others fade away"
+  ],
+  "timing": {
+   "duration_s": "0.2–0.3 per pop; activation ~0.8–1",
+   "pacing": "Quick triple-beat build, then a held choice."
+  },
+  "easing": "Pops on C.land with react(i) offsets; activation on C.heavy; fades on C.leave.",
+  "motion_character": "Neutral items are quick and light; the accent move is slower and heavier.",
+  "typography": null,
+  "camera_3d": "Activation variant can open into depth (a lit doorway with perspective light spill).",
+  "audio": "Neutral ticks then a distinct tonal hit on the accent. (recommendation; clips were not listened to)",
+  "suitable_for": "'the one tool you need', choosing a plan, standing out from competitors",
+  "unsuitable_for": "comparisons where all options must look fair",
+  "complexity": 1,
+  "requirements": "one shape, two colour states (neutral/accent) from theme",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "OneOfMany",
+   "props": {
+    "count": "number",
+    "accentIndex": "number",
+    "mode": "accent-first|activate-last"
+   },
+   "build": [
+    "Render count copies; the accent gets the theme accent colour, others neutral.",
+    "accent-first: accent at f0, others pop at f0 + k*8 f, row recentres (see CenteredRow).",
+    "activate-last: all build, then accent scales/brightens on C.heavy while others fade to 0 on C.leave.",
+    "Optional light spill: a skewed gradient polygon below the accent."
+   ]
+  },
+  "variations": [
+   "one tinted icon among grey copies",
+   "row of identical doors, one opens to light"
+  ],
+  "combines_with": [
+   "U-COMP-RECENTERING-ROW-BUILD",
+   "U-COMP-CLEAR-A-LANE"
+  ],
+  "aliases": [
+   "aj7nrruf#0",
+   "tctpcd2b#0",
+   "snm48ntg#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 4
+ },
+ {
+  "id": "U-COMP-EMERGE-FROM-BEHIND",
+  "name": "Next item slides out from behind the current one",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "xbc10add",
+    "t": [
+     3.1,
+     4.3
+    ],
+    "craft": 2,
+    "note": "Stacked cards fan out sideways into a row"
+   },
+   {
+    "code": "dxi0n5xr",
+    "t": [
+     1.6,
+     2.4
+    ],
+    "craft": 2,
+    "note": "Next item slides out from behind the current one"
+   },
+   {
+    "code": "apw5mj2w",
+    "t": [
+     1.1,
+     5.6
+    ],
+    "craft": 2,
+    "note": "Each card emerges from behind the last; row recentres; second row rises in front"
+   }
+  ],
+  "genres": [
+   "educational-explainer",
+   "social-creator",
+   "ui-ux-walkthrough",
+   "tech-ai-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "testimonial-quote",
+   "process-steps",
+   "comparison"
+  ],
+  "tones": [
+   "energetic",
+   "corporate-clean",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "other:emerge-from-behind",
+   "mask-reveal",
+   "other:layout-reflow"
+  ],
+  "communicates": "There is more where that came from: continuation and series.",
+  "why_it_works": "Hiding the next item directly behind the current one means it is 'born' from it, so the relationship (same kind, next step) is implied without explanation.",
+  "visual_elements": "Same-size cards, optional small direction arrow.",
+  "layout": "Cards side by side or overlapping; whole row recentres. Second row can rise in front of a shrunk first row.",
+  "sequence": [
+   "Card A centred",
+   "Card B slides out sideways from directly behind A (fading up)",
+   "Row recentres; repeat",
+   "When the row is full it shrinks and lifts; a second row rises in front, overlapping"
+  ],
+  "timing": {
+   "duration_s": "0.4–0.8 per card",
+   "pacing": "Steady beat per item."
+  },
+  "easing": "C.land for the emerge; LIB inOut.cubic for recentring and the row lift.",
+  "motion_character": "Clean and modular; slight overlap between emerge and recentre.",
+  "typography": null,
+  "camera_3d": "Z-order: the emerging card is behind until it clears, then can stay behind or overlap slightly.",
+  "audio": "Soft slide per card. (recommendation; clips were not listened to)",
+  "suitable_for": "series, episodes, step-by-step cards, product variants",
+  "unsuitable_for": "unrelated items (the reveal implies they are the same kind)",
+  "complexity": 1,
+  "requirements": "uniform cards",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "EmergeRow",
+   "props": {
+    "items": "ReactNode[]",
+    "beat": "frames",
+    "maxPerRow": "number"
+   },
+   "build": [
+    "Card i starts at the x of card i-1 with zIndex lower, then tweens to its slot on C.land with opacity 0→1.",
+    "Row x offset recentres as count grows.",
+    "On overflow: scale previous row to 0.8 and move up; new row starts in front (higher zIndex)."
+   ]
+  },
+  "variations": [
+   "two cards fan out left and right from one",
+   "single next card with an arrow cue",
+   "two overlapping rows"
+  ],
+  "combines_with": [
+   "U-COMP-RECENTERING-ROW-BUILD",
+   "U-COMP-FAN-STACK-SHUFFLE"
+  ],
+  "aliases": [
+   "xbc10add#0",
+   "dxi0n5xr#0",
+   "apw5mj2w#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-FAN-STACK-SHUFFLE",
+  "name": "Fanned stack that shuffles a new card to the front",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "mlgquur4",
+    "t": [
+     4.4,
+     6.4
+    ],
+    "craft": 3,
+    "note": "Fan stack of three options"
+   },
+   {
+    "code": "4363ot4u",
+    "t": [
+     1.4,
+     4.0
+    ],
+    "craft": 2,
+    "note": "Three-card fanned stack that shuffles to the next card"
+   },
+   {
+    "code": "g52n0mg9",
+    "t": [
+     2.0,
+     4.4
+    ],
+    "craft": 2,
+    "note": "Stacked card pair: one pushes forward to hero, then the order swaps"
+   },
+   {
+    "code": "xbt2rau3",
+    "t": [
+     0.8,
+     5.6
+    ],
+    "craft": 2,
+    "note": "Colour-keyed card deck with rotating focus"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "social-creator",
+   "2d-motion-graphics",
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "comparison",
+   "product-hero"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "techy-futuristic",
+   "corporate-clean"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "other:card-shuffle",
+   "other:z-push-card-shuffle",
+   "ease-out-entrance",
+   "glow-pulse",
+   "stagger-cascade"
+  ],
+  "communicates": "Options, one at a time: several choices with a clear current focus.",
+  "why_it_works": "A fan shows the set size at a glance while only one card is fully readable, so the viewer gets both overview and focus. The shuffle gesture is familiar from real cards.",
+  "visual_elements": "2–3 overlapping cards with offsets and slight rotations; optional per-card rim-glow colour.",
+  "layout": "Stack centred; front card ~60–70% frame height. Both aspects.",
+  "sequence": [
+   "Cards land as an offset fan",
+   "On each beat the front card moves out to the side (or toward camera) and back behind",
+   "Next card takes the front slot",
+   "Optional: front card's colour floods the frame glow"
+  ],
+  "timing": {
+   "duration_s": "~0.6 per shuffle with ~1.4 s holds (measured on one source); whip variants 0.2–0.4",
+   "pacing": "Beat per option."
+  },
+  "easing": "LIB inOut.cubic for the out-and-back; arc() path; whip variant C.whip with motion blur.",
+  "motion_character": "Tactile, card-like; front card lifts slightly (scale 1.05) while moving.",
+  "typography": null,
+  "camera_3d": "Z-push variant: the front card grows toward the viewer to near full frame, then falls back.",
+  "audio": "Card flick sound per shuffle. (recommendation; clips were not listened to)",
+  "suitable_for": "plan tiers, multiple testimonials, colour variants, portfolio pieces",
+  "unsuitable_for": "more than ~5 items",
+  "complexity": 2,
+  "requirements": "2–5 cards",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ShuffleStack",
+   "props": {
+    "cards": "ReactNode[]",
+    "beat": "frames",
+    "style": "side|z-push|whip",
+    "glow": "optional colour per card"
+   },
+   "build": [
+    "Slot transforms: slot0 front (0,0,0°), slot1 (+24px, -16px, 4°), slot2 (+48, -32, 8°).",
+    "On shuffle k: front card follows arc to the side and back to the last slot; others advance one slot.",
+    "Swap zIndex at the midpoint of the arc.",
+    "Glow: Environment tint pool colour = front card's colour."
+   ]
+  },
+  "variations": [
+   "colour-keyed deck with rotating focus",
+   "pair that takes turns pushing toward camera",
+   "whip in, settle as fan, whip out as one"
+  ],
+  "combines_with": [
+   "U-COMP-EMERGE-FROM-BEHIND",
+   "U-COMP-ROTATING-CARD-WHEEL"
+  ],
+  "aliases": [
+   "4363ot4u#0",
+   "g52n0mg9#0",
+   "xbt2rau3#0",
+   "mlgquur4#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-ONE-MULTIPLIES",
+  "name": "One item multiplies into a grid or crowd",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "oin631za",
+    "t": [
+     0.1,
+     2.4
+    ],
+    "craft": 3,
+    "note": "One item multiplies into a grid"
+   },
+   {
+    "code": "ff0qcelj",
+    "t": [
+     0.4,
+     1.8
+    ],
+    "craft": 3,
+    "note": "Single figure then a crowd rises (audience build)"
+   },
+   {
+    "code": "mg7tdjxf",
+    "t": [
+     1.9,
+     3.5
+    ],
+    "craft": 2,
+    "note": "One card splits into a wall of copies to show scale"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "saas-software-demo"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "feature-showcase",
+   "stat-highlight",
+   "social-post"
+  ],
+  "tones": [
+   "energetic",
+   "playful",
+   "bold-loud",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "grid-tile-cascade",
+   "stagger-cascade",
+   "scale-burst",
+   "ease-out-entrance"
+  ],
+  "communicates": "Scale: from one to many. One post becomes a library; one person becomes an audience.",
+  "why_it_works": "Starting from a single readable instance lets the viewer understand the unit; spreading copies from it makes quantity feel like growth of that same unit rather than a new image.",
+  "visual_elements": "One card, thumbnail or avatar; copies of it.",
+  "layout": "Single item centred, then an even grid covering the frame or rows of figures filling the lower frame. Both aspects.",
+  "sequence": [
+   "Single item appears large",
+   "It shrinks into its grid position",
+   "Copies spread out from it to fill the grid (or rows rise behind)",
+   "Hold on the full grid"
+  ],
+  "timing": {
+   "duration_s": "0.5–2.3",
+   "pacing": "One idea beat; the spread is the payoff."
+  },
+  "easing": "Shrink on C.heavy; spread on C.land with stagger by distance from the source (≈0.03–0.05 s per step).",
+  "motion_character": "Quick ripple outward; copies feel like they are 'dealt' from the source.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Rapid ticks or a granular riser across the spread. (recommendation; clips were not listened to)",
+  "suitable_for": "content volume, reach, many users, asset libraries",
+  "unsuitable_for": "when each copy must be distinct and readable",
+  "complexity": 1,
+  "requirements": "one item (copies can be identical or slightly varied)",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MultiplyGrid",
+   "props": {
+    "item": "ReactNode",
+    "cols": "number",
+    "rows": "number",
+    "source": "index"
+   },
+   "build": [
+    "Source: scale from 2.5 to 1 into its cell over 15 f (C.heavy).",
+    "Copy j: start at source position, delay = distance(j, source) * 1.5 f, tween to cell with C.land.",
+    "Optionally vary copies with rand(seed) tint.",
+    "Crowd variant: copies are avatars rising from below in rows."
+   ]
+  },
+  "variations": [
+   "one portrait card fans into ten copies",
+   "single avatar then rows of identical avatars"
+  ],
+  "combines_with": [
+   "U-COMP-AUDIENCE-FOREGROUND",
+   "U-COMP-NEAREST-EDGE-CONVERGE"
+  ],
+  "aliases": [
+   "mg7tdjxf#0",
+   "oin631za#1",
+   "ff0qcelj#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-SLOT-THEN-FILL",
+  "name": "Empty slots first, content fills them after",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "hyx447n0",
+    "t": [
+     1.9,
+     4.2
+    ],
+    "craft": 3,
+    "note": "Black placeholder blocks flip into images around a question"
+   },
+   {
+    "code": "4p9yqqrm",
+    "t": [
+     0.4,
+     3.6
+    ],
+    "craft": 2,
+    "note": "Empty twin frames, then a simultaneous fill"
+   },
+   {
+    "code": "2lb1hss5",
+    "t": [
+     0.3,
+     3.6
+    ],
+    "craft": 2,
+    "note": "Trace the slot, then fill it, one slot per camera stop"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "logo-brand-ident",
+   "slideshow-photo-montage",
+   "saas-software-demo",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "logo-reveal",
+   "comparison",
+   "feature-showcase",
+   "list-reveal",
+   "hook-opener"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "calm",
+   "techy-futuristic",
+   "energetic"
+  ],
+  "tags": [
+   "mask-reveal",
+   "stagger-cascade",
+   "path-draw-stroke",
+   "card-flip"
+  ],
+  "communicates": "Here is the structure; now here is what goes in it.",
+  "why_it_works": "Showing the empty layout first sets up anticipation and teaches the structure; the fill is then a reward. Simultaneous fills make a comparison feel fair.",
+  "visual_elements": "Outline frames or black placeholder blocks; images or clips that fill them.",
+  "layout": "Twin frames side by side, or scattered placeholders around a central question, or a large canvas with slots the camera visits. Both aspects.",
+  "sequence": [
+   "Empty frames tumble in, draw as outlines or pop as solid blocks",
+   "Short wait (labels may appear)",
+   "Fill: side wipe, mask reveal or card flip to the image",
+   "Variation: camera moves slot to slot, trace then fill each"
+  ],
+  "timing": {
+   "duration_s": "0.5–1.1 per slot",
+   "pacing": "Two-phase beat: structure, then reveal."
+  },
+  "easing": "Frames on C.land; outline draw linear or C.reveal; wipes on LIB out.quart; flips on LIB inOut.cubic.",
+  "motion_character": "Crisp, structured; fills are faster than the frame builds.",
+  "typography": "Labels under frames appear with the empty state.",
+  "camera_3d": "Camera tour variant pans/pushes between slots on C.heavy.",
+  "audio": "Tick per placeholder; reveal swoosh on fills. (recommendation; clips were not listened to)",
+  "suitable_for": "comparisons, galleries, quizzes ('which one?'), portfolio layouts",
+  "unsuitable_for": "single-image messages",
+  "complexity": 2,
+  "requirements": "frame geometry and the media",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SlotFill",
+   "props": {
+    "slots": "{x,y,w,h}[]",
+    "media": "src[]",
+    "fill": "wipe|mask|flip",
+    "simultaneous": "boolean"
+   },
+   "build": [
+    "Phase 1: frames enter with rotation settling to 0 (C.land) or SVG stroke-dashoffset draw.",
+    "Phase 2: media clipped to slot with clip-path inset() wipe, or rotateY flip with backface swap at 90°.",
+    "Simultaneous: same start frame for all fills; sequential: react(i).",
+    "Camera tour: translate a world container between slot centres with C.heavy."
+   ]
+  },
+  "variations": [
+   "twin frames fill at the same moment",
+   "black blocks flip into images around a question",
+   "glowing outline traces each slot before it fills"
+  ],
+  "combines_with": [
+   "U-COMP-MIRRORED-FLANKS",
+   "U-COMP-SCATTER-AROUND-ANCHOR"
+  ],
+  "aliases": [
+   "4p9yqqrm#0",
+   "2lb1hss5#0",
+   "hyx447n0#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-DEALT-CARD-PILE",
+  "name": "Cards dealt into an overlapping pile",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 5,
+   "instances": 5
+  },
+  "sources": [
+   {
+    "code": "a1puftzi",
+    "t": [
+     3.2,
+     5.3
+    ],
+    "craft": 2,
+    "note": "Tumbling cards land in a slightly skewed row over the title"
+   },
+   {
+    "code": "ir3yg21p",
+    "t": [
+     2.37,
+     4.6
+    ],
+    "craft": 2,
+    "note": "Evidence cards slammed onto a fan"
+   },
+   {
+    "code": "hogydpwl",
+    "t": [
+     0.6,
+     5.5
+    ],
+    "craft": 2,
+    "note": "Card pile that lands on a hero frame and clears back to it"
+   },
+   {
+    "code": "nrkohg70",
+    "t": [
+     0.5,
+     7.0
+    ],
+    "craft": 2,
+    "note": "Cards dealt onto a 3D pile on the beat"
+   },
+   {
+    "code": "sfmmhc7z",
+    "t": [
+     0.8,
+     2.6
+    ],
+    "craft": 2,
+    "note": "Info cards drop into an overlapping fan under a headline"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "kinetic-typography",
+   "cinematic-narrative",
+   "educational-explainer"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "title-card",
+   "hook-opener",
+   "social-post"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "techy-futuristic",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "collage-pop",
+   "stagger-cascade",
+   "physics-drop",
+   "follow-through-overlap"
+  ],
+  "communicates": "A stack of evidence, examples or memories: abundance with a casual, human feel.",
+  "why_it_works": "Residual rotation and overlap make the layout feel physically placed rather than generated. Each landing is a beat, so a list becomes a rhythm.",
+  "visual_elements": "Photo or info cards with borders, landing at small angles; often over a title.",
+  "layout": "Pile centred or slightly low, cards 30–45% frame width, each rotated ±3–10°. Both aspects.",
+  "sequence": [
+   "Optional hero card lands first",
+   "Cards fly in from different edges (or from below) one at a time",
+   "Each lands with a small residual skew, overlapping the last",
+   "Hold or idle drift; optional: pile flies off to reveal the hero again"
+  ],
+  "timing": {
+   "duration_s": "0.25–0.7 per card, 0.3–0.5 s apart",
+   "pacing": "Beat-synced; one card per beat."
+  },
+  "easing": "C.land with slight overshoot (spring damping ~0.7) or a hard slam (0.25 s, no overshoot); exit on C.leave.",
+  "motion_character": "Weighted and tactile; slams have impact, drops have a small settle.",
+  "typography": "Card titles on info cards; the pile often covers a big title behind.",
+  "camera_3d": "Optional 3D tilt (rotateX/Y) on entry that flattens on landing.",
+  "audio": "Card slap or paper thud per landing, on the beat. (recommendation; clips were not listened to)",
+  "suitable_for": "testimonials, case studies, news/evidence montages, photo dumps",
+  "unsuitable_for": "precise data comparisons",
+  "complexity": 1,
+  "requirements": "3–8 cards",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "DealtPile",
+   "props": {
+    "cards": "ReactNode[]",
+    "beat": "frames",
+    "entry": "edges|below",
+    "hero": "optional ReactNode"
+   },
+   "build": [
+    "Card i: from = rand(i)-chosen edge offscreen; rot0 = ±25°, rotEnd = (rand(i)-0.5)*14°.",
+    "Tween position with C.land over dur(distance, 0.8); rotation with springTo damping 0.7.",
+    "zIndex = i; add Environment shadow() for contact.",
+    "Clear-off: all cards exit on C.leave with react(i) offsets."
+   ]
+  },
+  "variations": [
+   "tumbling cards land in a skewed row over the title",
+   "evidence slammed onto a three-card fan",
+   "pile lands on a hero frame and clears back to it"
+  ],
+  "combines_with": [
+   "U-COMP-NEAREST-EDGE-CONVERGE",
+   "U-COMP-DEPTH-FLY-TO-CLUSTER",
+   "U-COMP-TACTILE-PAPER-ASSEMBLY"
+  ],
+  "aliases": [
+   "a1puftzi#0",
+   "ir3yg21p#1",
+   "hogydpwl#0",
+   "nrkohg70#0",
+   "sfmmhc7z#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "common",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-NEAREST-EDGE-CONVERGE",
+  "name": "Items enter from their nearest edge and pack into a cluster",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "k7dj80x1",
+    "t": [
+     0.5,
+     3.3
+    ],
+    "craft": 3,
+    "note": "Edge-entry image collage that packs into a tight cluster"
+   },
+   {
+    "code": "660hi6sh",
+    "t": [
+     1.9,
+     3.4
+    ],
+    "craft": 2,
+    "note": "Four cards converge from their nearest edges into a 2x2 grid"
+   },
+   {
+    "code": "sbofsulw",
+    "t": [
+     0.1,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Crowd converges into a cluster, then condenses to a featured few"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "social-creator",
+   "history-documentary",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "team-intro",
+   "feature-showcase",
+   "hook-opener",
+   "title-card",
+   "stat-highlight"
+  ],
+  "tones": [
+   "bold-loud",
+   "energetic",
+   "dramatic-cinematic",
+   "playful"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "collage-pop",
+   "grid-tile-cascade",
+   "morph"
+  ],
+  "communicates": "Everything comes together: a collection assembling around one centre.",
+  "why_it_works": "Entering from the closest edge gives each item the shortest, most natural path, so the convergence feels inevitable rather than random, and the frame fills evenly.",
+  "visual_elements": "Images, cards or circles; slight tilt and blur during flight.",
+  "layout": "Dense cluster or 2x2 grid at centre. Both aspects (portrait clusters are taller).",
+  "sequence": [
+   "Compute each item's final slot",
+   "Each item starts beyond the frame edge closest to its slot",
+   "Items fly in staggered, tilted and blurred, straightening as they land",
+   "Optional: cluster condenses into a neat row of a featured few"
+  ],
+  "timing": {
+   "duration_s": "0.4–0.5 per item, ~0.2 s stagger",
+   "pacing": "A quick build beat; often the opening of a collage."
+  },
+  "easing": "C.land (fast ease-out); tilt and blur decay with the same progress.",
+  "motion_character": "Fast, centripetal, slightly chaotic but even.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Whoosh per item, layered; impact when the cluster locks. (recommendation; clips were not listened to)",
+  "suitable_for": "galleries, community, 'all your content in one place'",
+  "unsuitable_for": "orderly step-by-step lists",
+  "complexity": 1,
+  "requirements": "4–20 items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "EdgeConverge",
+   "props": {
+    "items": "ReactNode[]",
+    "slots": "{x,y,rot}[]",
+    "stagger": "frames"
+   },
+   "build": [
+    "For each slot, pick the nearest frame edge and start position just outside it on the same line.",
+    "Position tween with C.land; rotation from ±20° to slot.rot; blur 8px→0.",
+    "Stagger by react(i).",
+    "Condense variant: a second FormationReflow step to a short row."
+   ]
+  },
+  "variations": [
+   "2x2 grid assembling from four edges",
+   "many circles pack then condense to a featured few"
+  ],
+  "combines_with": [
+   "U-COMP-DEALT-CARD-PILE",
+   "U-COMP-FULLFRAME-SHRINKS-INTO-LAYOUT",
+   "U-COMP-FORMATION-REFLOW"
+  ],
+  "aliases": [
+   "k7dj80x1#0",
+   "660hi6sh#0",
+   "sbofsulw#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-DEPTH-FLY-TO-CLUSTER",
+  "name": "Cards fly out of depth into a cluster",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "2g1c1xmn",
+    "t": [
+     0.1,
+     7.5
+    ],
+    "craft": 3,
+    "note": "Depth-of-field card cloud that gathers into a cluster"
+   },
+   {
+    "code": "bfb6z5y2",
+    "t": [
+     0.3,
+     1.5
+    ],
+    "craft": 2,
+    "note": "Cards fly out of depth onto a skewed plane"
+   },
+   {
+    "code": "yqfya8lv",
+    "t": [
+     3.4,
+     5.6
+    ],
+    "craft": 2,
+    "note": "Reaction cards fly in from camera and cluster around a hero"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "ui-ux-walkthrough"
+  ],
+  "use_cases": [
+   "social-post",
+   "title-card",
+   "hook-opener",
+   "testimonial-quote",
+   "feature-showcase"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "bold-loud",
+   "dramatic-cinematic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "ease-out-entrance",
+   "collage-pop",
+   "parallax-layers"
+  ],
+  "communicates": "Things arriving from a space beyond the screen: discovery, curation, picking from a cloud.",
+  "why_it_works": "Motion along the z-axis uses scale and blur as depth cues, which feels more cinematic than edge entries. Blurred far or near cards then snapping into focus mimic a lens pulling focus.",
+  "visual_elements": "Media cards at varied depths, depth-of-field blur, a skewed or tilted landing plane, optional central hero.",
+  "layout": "Cluster centred or around a hero item. Both aspects.",
+  "sequence": [
+   "Cards start tiny and far back (or huge and blurred in front of the lens)",
+   "They rush toward their slots on a slightly rotated plane",
+   "Focus sharpens as each lands, overlapping neighbours",
+   "Cloud variant: in bursts, chosen cards fly forward from a blurred cloud into a cluster above a caption"
+  ],
+  "timing": {
+   "duration_s": "0.6–1.0 per card or burst, ~0.3 s stagger",
+   "pacing": "Opening build or recurring bursts."
+  },
+  "easing": "Scale/position on C.land; blur tied to the same progress; plane rotation fixed.",
+  "motion_character": "Fast and cinematic; strong deceleration on landing.",
+  "typography": "Caption sits below the cluster.",
+  "camera_3d": "True z-motion: use scale ∝ 1/z or R3F planes; blur = |z - focus| * k.",
+  "audio": "Rising whooshes, doppler-like, with soft impacts. (recommendation; clips were not listened to)",
+  "suitable_for": "highlights reels, curated picks, reaction compilations",
+  "unsuitable_for": "flat graphic brands that avoid depth",
+  "complexity": 2,
+  "requirements": "5–15 media cards",
+  "tools": [
+   "remotion",
+   "r3f"
+  ],
+  "recipe": {
+   "component": "DepthCluster",
+   "props": {
+    "cards": "ReactNode[]",
+    "from": "far|near",
+    "plane": "{rotX, rotZ}",
+    "focusZ": "number"
+   },
+   "build": [
+    "Model each card with z from start (far 2000 or near -400) to 0.",
+    "Screen scale = f / (f + z); blur = clamp(|z| * 0.01, 0, 12) px.",
+    "Wrap all in a container with rotateZ(-6deg) rotateX(10deg) perspective for the skewed plane.",
+    "R3F option: planes in Studio with depth-of-field."
+   ]
+  },
+  "variations": [
+   "cards from deep space onto a skewed plane",
+   "reaction cards shrink in from in front of the lens around a hero",
+   "depth-of-field cloud gathering into a cluster"
+  ],
+  "combines_with": [
+   "U-COMP-DEALT-CARD-PILE",
+   "U-COMP-NEAREST-EDGE-CONVERGE",
+   "U-COMP-SCATTER-AROUND-ANCHOR"
+  ],
+  "aliases": [
+   "bfb6z5y2#0",
+   "yqfya8lv#0",
+   "2g1c1xmn#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-SCATTER-AROUND-ANCHOR",
+  "name": "Items scatter-pop around a central anchor",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "huawr20t",
+    "t": [
+     5.1,
+     7.6
+    ],
+    "craft": 3,
+    "note": "Thumbnails pop around a typed tagline into a loose collage"
+   },
+   {
+    "code": "y79fj9ok",
+    "t": [
+     2.2,
+     4.4
+    ],
+    "craft": 3,
+    "note": "Tilted glass tile flood around a headline"
+   },
+   {
+    "code": "55rfs4zw",
+    "t": [
+     0.3,
+     1.1
+    ],
+    "craft": 2,
+    "note": "Data cards orbit a minimal presenter figure"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "personal-intro-portfolio",
+   "saas-software-demo",
+   "tech-ai-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "title-card",
+   "section-transition",
+   "stat-highlight"
+  ],
+  "tones": [
+   "calm",
+   "techy-futuristic",
+   "minimal-editorial",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "collage-pop",
+   "ease-out-entrance"
+  ],
+  "communicates": "Lots going on around one idea: a loose, energetic board of examples or data.",
+  "why_it_works": "A strong centre (tagline, headline, figure) keeps the read stable while scattered items add volume and energy. Overlap and random angles look curated by hand.",
+  "visual_elements": "Thumbnails, glass tiles or data cards popping at varied sizes and angles, some cropped by the frame.",
+  "layout": "Anchor at centre; items around and partly over it, some bleeding off edges. Landscape favoured.",
+  "sequence": [
+   "Anchor (typed tagline or figure) is established",
+   "Items pop in one at a time or in waves at scattered positions",
+   "Some overlap or overrun the anchor",
+   "Hold or slow drift"
+  ],
+  "timing": {
+   "duration_s": "0.35–0.8, items ~0.1–0.4 s apart",
+   "pacing": "Fast energy build after a calm anchor."
+  },
+  "easing": "Scale pops with spring damping ~0.6; waves on C.land.",
+  "motion_character": "Playful, a bit messy on purpose.",
+  "typography": "Anchor type stays readable: keep items off its central letters or let them overrun only at the end.",
+  "camera_3d": null,
+  "audio": "Rapid pops; a whoosh per wave. (recommendation; clips were not listened to)",
+  "suitable_for": "portfolio boards, data-rich claims, social collages",
+  "unsuitable_for": "minimal premium brands",
+  "complexity": 1,
+  "requirements": "anchor + 6–15 items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "ScatterBoard",
+   "props": {
+    "anchor": "ReactNode",
+    "items": "ReactNode[]",
+    "seed": "number",
+    "wave": "number per wave"
+   },
+   "build": [
+    "Positions: Poisson-like scatter via rand(seed), rejecting points inside an anchor safe ellipse until the final wave.",
+    "Each item: scale 0→1 springTo damping 0.6, rotate rand ±12°.",
+    "Some items placed partly off-frame for bleed.",
+    "Idle: wiggle() small drift."
+   ]
+  },
+  "variations": [
+   "work thumbnails around a typed tagline",
+   "glass tiles flooding around a headline",
+   "data cards settling around a minimal figure"
+  ],
+  "combines_with": [
+   "U-COMP-DEPTH-FLY-TO-CLUSTER",
+   "U-COMP-HUB-AND-SATELLITES",
+   "U-COMP-SLOT-THEN-FILL"
+  ],
+  "aliases": [
+   "huawr20t#1",
+   "y79fj9ok#1",
+   "55rfs4zw#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-HUB-AND-SATELLITES",
+  "name": "Hub with a radial ring of satellites",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "hqrhndop",
+    "t": [
+     4.3,
+     6.9
+    ],
+    "craft": 3,
+    "note": "Credential chips orbiting a logo hub with camera tour"
+   },
+   {
+    "code": "qos83if0",
+    "t": [
+     2.2,
+     2.7
+    ],
+    "craft": 2,
+    "note": "Hero card with a radial ring of satellites"
+   },
+   {
+    "code": "5xvmq4ti",
+    "t": [
+     1.6,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Numbered wedges fan out around a hub"
+   },
+   {
+    "code": "q5u94okz",
+    "t": [
+     4.0,
+     5.4
+    ],
+    "craft": 2,
+    "note": "Diamond of clips blooms outward around a centre title"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "personal-intro-portfolio",
+   "ui-ux-walkthrough",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "intro",
+   "team-intro",
+   "hook-opener",
+   "announcement"
+  ],
+  "tones": [
+   "energetic",
+   "techy-futuristic",
+   "urgent",
+   "warm-friendly"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "scale-burst",
+   "push-in",
+   "carousel-wheel"
+  ],
+  "communicates": "One core and its parts: a brand with its credentials, a topic with its sub-points.",
+  "why_it_works": "Radial symmetry makes the hub's importance unambiguous and gives each satellite equal status. A ring reads as a complete set.",
+  "visual_elements": "Central card, logo disc or title; tiles, chips, wedges or clips around it.",
+  "layout": "Hub centred; satellites on a ring (hexagon, wedge fan or diamond). Landscape gives a wider ring; portrait uses a taller ellipse.",
+  "sequence": [
+   "Hub appears",
+   "Satellites pop out one after another around it (or wedges unfold like a fan)",
+   "Optional: camera pushes to each satellite and pulls back",
+   "Optional: whole group scales up so satellites move outward and the hub dominates"
+  ],
+  "timing": {
+   "duration_s": "0.25–2.5 (fast pop rings ~0.5 s; camera tours ~2.5 s)",
+   "pacing": "Summary or overview beat."
+  },
+  "easing": "Pops: spring damping ~0.6 with ~0.08 s stagger; wedges on C.land; group bloom on LIB inOut.cubic (measured ~1 s on one source).",
+  "motion_character": "Tight and clockwork; satellites overshoot slightly.",
+  "typography": "Satellite labels short; hub carries the main word.",
+  "camera_3d": "Camera tour variant uses push-ins on C.heavy.",
+  "audio": "Rising arpeggio of ticks around the ring. (recommendation; clips were not listened to)",
+  "suitable_for": "credential cards, feature overviews, ecosystem diagrams",
+  "unsuitable_for": "linear processes",
+  "complexity": 2,
+  "requirements": "hub + 4–8 satellites",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "HubRing",
+   "props": {
+    "hub": "ReactNode",
+    "satellites": "ReactNode[]",
+    "radius": "px",
+    "shape": "ring|wedges|diamond",
+    "tour": "boolean"
+   },
+   "build": [
+    "Angle_i = start + i * 360/n; position = hub + R(cos, sin).",
+    "Satellite i: scale springTo from 0 at s + i*2.5 f.",
+    "Wedges: SVG arc paths, each rotating open from the previous wedge's angle.",
+    "Tour: Camera keyframes to each satellite and back to wide."
+   ]
+  },
+  "variations": [
+   "hexagonal ring of tiles around a hero card",
+   "numbered wedges fanning around a hub disc",
+   "credential chips around a logo with a camera tour",
+   "diamond of clips blooms outward around a title"
+  ],
+  "combines_with": [
+   "U-COMP-ROTATING-CARD-WHEEL",
+   "U-COMP-SCATTER-AROUND-ANCHOR",
+   "U-COMP-OCCLUDER-ON-KEYWORD"
+  ],
+  "aliases": [
+   "qos83if0#0",
+   "hqrhndop#1",
+   "5xvmq4ti#0",
+   "q5u94okz#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-ROTATING-CARD-WHEEL",
+  "name": "Cards bloom into a rotating wheel",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "e6yhd5gj",
+    "t": [
+     0.5,
+     5.0
+    ],
+    "craft": 3,
+    "note": "Cards rise from behind a curved horizon and fan into a wheel"
+   },
+   {
+    "code": "tsgh7er1",
+    "t": [
+     1.3,
+     10.8
+    ],
+    "craft": 3,
+    "note": "One card blooms into a rotating wreath"
+   },
+   {
+    "code": "6azry26o",
+    "t": [
+     2.0,
+     5.4
+    ],
+    "craft": 3,
+    "note": "Row bends into a ring threaded on a line, then spins to rest"
+   },
+   {
+    "code": "2llii8a5",
+    "t": [
+     0.2,
+     3.9
+    ],
+    "craft": 2,
+    "note": "Rotating pinwheel of options with a hero card rising in front"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "slideshow-photo-montage",
+   "social-creator",
+   "personal-intro-portfolio"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "list-reveal",
+   "announcement",
+   "intro",
+   "process-steps"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "retro-nostalgic",
+   "calm"
+  ],
+  "tags": [
+   "orbit-rotation",
+   "stagger-cascade",
+   "carousel-wheel",
+   "continuous-loop",
+   "spring-overshoot",
+   "scale-burst"
+  ],
+  "communicates": "A full, living collection; endless options in motion.",
+  "why_it_works": "Continuous rotation keeps a static set alive without new information. Blooming from one card into a ring shows the set's origin and size; a still hero card in front of the turning ring stands out by stillness.",
+  "visual_elements": "Cards on a ring, wreath, pinwheel or arc; optional curved horizon shape; optional hero card in front.",
+  "layout": "Ring centred, often partly cropped; hero card centred in front. Landscape gives more ring; portrait crops it.",
+  "sequence": [
+   "One card (or a straight row)",
+   "It fans into a stack, then spreads into a ring (or the row curls into an arc, threaded on a line)",
+   "Ring rotates continuously; radius may grow or the camera retreats",
+   "Optional: a brighter hero card rises in front and holds while the ring keeps turning"
+  ],
+  "timing": {
+   "duration_s": "0.7–2.6 to form (measured ~0.7 curl + ~2.6 settle on one source); rotation continuous",
+   "pacing": "Background system for a whole section."
+  },
+  "easing": "Bloom on LIB inOut.cubic; rotation linear; camera retreat on C.heavy; cards rising from behind a horizon pop with slight overshoot.",
+  "motion_character": "Smooth, hypnotic; the hero is still, the ring never stops.",
+  "typography": null,
+  "camera_3d": "Optional tilt of the ring plane (rotateX 50–60°) for a carousel-in-depth look.",
+  "audio": "Continuous shimmer pad; impact when the hero lands. (recommendation; clips were not listened to)",
+  "suitable_for": "content libraries, portfolio overviews, option spaces",
+  "unsuitable_for": "content that must be read card by card",
+  "complexity": 2,
+  "requirements": "8–24 cards",
+  "tools": [
+   "remotion",
+   "r3f?"
+  ],
+  "recipe": {
+   "component": "CardWheel",
+   "props": {
+    "cards": "ReactNode[]",
+    "radius": "px",
+    "degPerSec": "number",
+    "hero": "optional ReactNode",
+    "bloomFrames": "number"
+   },
+   "build": [
+    "Angle_i(f) = i*360/n + f/fps*degPerSec; card rotated to face outward (tangent).",
+    "Bloom: radius = tween(0→R) and spread angles from 0 to full over bloomFrames.",
+    "Horizon variant: clip cards below a large circle edge so they rise from behind it.",
+    "Hero: separate layer, C.land rise, no rotation."
+   ]
+  },
+  "variations": [
+   "pinwheel with a hero card rising in front",
+   "cards rise from behind a curved horizon and fan into a wheel",
+   "wreath that folds and re-blooms at a smaller radius",
+   "row curls into a ring threaded on a line"
+  ],
+  "combines_with": [
+   "U-COMP-POSITIONAL-MAGNIFY",
+   "U-COMP-HUB-AND-SATELLITES",
+   "U-COMP-FORMATION-REFLOW"
+  ],
+  "aliases": [
+   "2llii8a5#0",
+   "e6yhd5gj#0",
+   "tsgh7er1#0",
+   "6azry26o#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-POSITIONAL-MAGNIFY",
+  "name": "Size follows distance to a focus point",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "wzjby7mv",
+    "t": [
+     0.0,
+     10.0
+    ],
+    "craft": 3,
+    "note": "Wheel carousel with dock-style magnification on one side"
+   },
+   {
+    "code": "5nqif9o1",
+    "t": [
+     2.4,
+     7.8
+    ],
+    "craft": 2,
+    "note": "Distance-to-centre scaling in a sliding card row"
+   }
+  ],
+  "genres": [
+   "saas-software-demo",
+   "logo-brand-ident",
+   "personal-intro-portfolio",
+   "2d-motion-graphics",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "logo-reveal",
+   "product-hero",
+   "list-reveal"
+  ],
+  "tones": [
+   "corporate-clean",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "carousel-wheel",
+   "continuous-loop",
+   "other:positional-magnify",
+   "trail-motion-blur"
+  ],
+  "communicates": "Focus flows from item to item: browse a set while always knowing which one is current.",
+  "why_it_works": "Mapping scale to distance from a focus point (like a dock magnifier) gives a continuous, smooth hierarchy; the eye rides the largest item as the set moves.",
+  "visual_elements": "Thumbnails on a circle or a horizontal row; optional central label.",
+  "layout": "Focus at frame centre (row) or at one side of a circle; items shrink to dots far from it. Both aspects.",
+  "sequence": [
+   "Items placed on a path",
+   "Path moves (row slides, wheel rotates)",
+   "Each item's scale = curve(distance to focus)",
+   "Large items overlap neighbours"
+  ],
+  "timing": {
+   "duration_s": "~0.8 per step (row) or continuous rotation",
+   "pacing": "Continuous or stepping per beat."
+  },
+  "easing": "Row steps on LIB inOut.cubic with motion blur; magnification curve is a smooth Gaussian of distance, not an ease.",
+  "motion_character": "Fluid; every frame has one clear focus.",
+  "typography": "Central label stays fixed on the wheel variant.",
+  "camera_3d": null,
+  "audio": "Soft continuous whoosh; tick per step. (recommendation; clips were not listened to)",
+  "suitable_for": "galleries, product ranges, channel catalogues",
+  "unsuitable_for": "sets under 4 items",
+  "complexity": 2,
+  "requirements": "many uniform thumbnails",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MagnifyTrack",
+   "props": {
+    "items": "ReactNode[]",
+    "path": "row|circle",
+    "focus": "x or angle",
+    "sigma": "falloff",
+    "maxScale": "number"
+   },
+   "build": [
+    "Compute each item's position along the path at frame f.",
+    "d = distance to focus; scale = minS + (maxS-minS)*exp(-(d/sigma)^2).",
+    "zIndex by scale so large items overlap.",
+    "Row: step offset every beat with LIB['inOut.cubic']; circle: linear rotation."
+   ]
+  },
+  "variations": [
+   "dock-style magnification on one side of a wheel",
+   "sliding card row with distance-to-centre scaling"
+  ],
+  "combines_with": [
+   "U-COMP-ROTATING-CARD-WHEEL",
+   "U-COMP-HEADER-DOCKS"
+  ],
+  "aliases": [
+   "wzjby7mv#0",
+   "5nqif9o1#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-FULLFRAME-SHRINKS-INTO-LAYOUT",
+  "name": "Full-frame shot shrinks into a slot of a layout",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "y0ii454j",
+    "t": [
+     0.2,
+     3.3
+    ],
+    "craft": 2,
+    "note": "Hero frame pulls back into the centre of a panel row"
+   },
+   {
+    "code": "v3wyzwzk",
+    "t": [
+     0.13,
+     1.0
+    ],
+    "craft": 2,
+    "note": "Footage recedes as corner tiles converge into a frame"
+   },
+   {
+    "code": "9uwbsd14",
+    "t": [
+     1.1,
+     1.5
+    ],
+    "craft": 2,
+    "note": "Hero collapses as satellites converge (1-to-many reveal)"
+   },
+   {
+    "code": "102qkomy",
+    "t": [
+     0.1,
+     1.9
+    ],
+    "craft": 2,
+    "note": "Full-frame image spins down to a card, headline pushes in beside it"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "2d-motion-graphics",
+   "social-creator",
+   "logo-brand-ident",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "title-card",
+   "hook-opener",
+   "intro",
+   "list-reveal"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "dramatic-cinematic",
+   "playful"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "trail-motion-blur",
+   "element-carry-over",
+   "pull-out",
+   "collage-pop",
+   "scale-burst"
+  ],
+  "communicates": "What you were watching is one piece of something bigger.",
+  "why_it_works": "The pull-back reveal recontextualises the current image: the viewer keeps tracking it as it shrinks, then discovers its neighbours. Continuity of the tracked object makes the scene change effortless.",
+  "visual_elements": "Full-frame image or footage; bordered card; neighbouring tiles or satellites; optional new backdrop.",
+  "layout": "Shot ends as the centre tile of a row, the centre of a frame of corner tiles, or a tilted card. Both aspects.",
+  "sequence": [
+   "Footage fills the frame",
+   "It shrinks toward a slot and gains a border/radius (optionally spinning)",
+   "Neighbours slide in from sides or corners, or satellites converge",
+   "Row keeps pulling back over a new backdrop; optional headline pushes the card aside"
+  ],
+  "timing": {
+   "duration_s": "0.4–3.0 (heavy pull-backs ~3 s with most travel in the first second; snaps ~0.4 s)",
+   "pacing": "Bridges an opening clip into a structured layout."
+  },
+  "easing": "C.heavy or LIB out.expo for the shrink (measured strong ease-out on one source); neighbours on C.land.",
+  "motion_character": "Big decisive move with a long settle; neighbours overlap the end of the shrink.",
+  "typography": null,
+  "camera_3d": "Reads as a camera pull-back; can be done as a real z move.",
+  "audio": "Reverse whoosh or air pull on the shrink. (recommendation; clips were not listened to)",
+  "suitable_for": "opening hooks into galleries, reels into portfolios, one example into a set",
+  "unsuitable_for": "when the first shot needs time to be watched",
+  "complexity": 2,
+  "requirements": "opening media + neighbour media",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PullBackToSlot",
+   "props": {
+    "hero": "src",
+    "slot": "{x,y,w,h}",
+    "neighbours": "ReactNode[]",
+    "spin": "deg"
+   },
+   "build": [
+    "Hero rect tweens from full frame to slot with C.heavy; border radius and border width ramp in.",
+    "Neighbours start offscreen on the row line and arrive with C.land at s + 0.4×dur.",
+    "Continue a slow scale-down of the whole row (world container) for the 'keeps pulling back' feel.",
+    "Spin variant: rotate 0→-8° during the shrink."
+   ]
+  },
+  "variations": [
+   "hero becomes the middle of a panel row",
+   "footage recedes as corner tiles converge into a frame",
+   "frame-filling card snaps to centre as satellites fly in",
+   "full-frame image spins down into a tilted card"
+  ],
+  "combines_with": [
+   "U-COMP-NEAREST-EDGE-CONVERGE",
+   "U-COMP-BACKDROP-RECEDE",
+   "U-COMP-SHIFT-ASIDE-FOR-PARTNER"
+  ],
+  "aliases": [
+   "y0ii454j#0",
+   "v3wyzwzk#0",
+   "9uwbsd14#0",
+   "102qkomy#0"
+  ],
+  "basis": "estimated",
+  "notes": "Overlaps transition patterns (element carry-over); here the emphasis is the resulting layout. Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-OCCLUDER-ON-KEYWORD",
+  "name": "An occluder parks on the key word, then swaps it",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "50p8q6cm",
+    "t": [
+     0.0,
+     2.1
+    ],
+    "craft": 2,
+    "note": "Shrinking clip occludes the headline, then leaves to reveal it"
+   },
+   {
+    "code": "krzdkvev",
+    "t": [
+     2.3,
+     2.8
+    ],
+    "craft": 2,
+    "note": "Badge rises to cover the hub word"
+   },
+   {
+    "code": "ttf7d2ug",
+    "t": [
+     0.1,
+     1.9
+    ],
+    "craft": 2,
+    "note": "Cut-out presenter flings a card over their own face"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography",
+   "tech-ai-explainer",
+   "2d-motion-graphics"
+  ],
+  "use_cases": [
+   "title-card",
+   "section-transition",
+   "comparison",
+   "product-hero",
+   "hook-opener"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud",
+   "techy-futuristic",
+   "playful"
+  ],
+  "tags": [
+   "spring-overshoot",
+   "scale-burst",
+   "mask-reveal",
+   "other:cover-swap",
+   "collage-pop"
+  ],
+  "communicates": "Wait for it: the reveal or replacement of the most important element.",
+  "why_it_works": "Covering the key spot with another object creates a held tension (what is under it?) and lets the layout build around it. Removing or replacing the cover is a clean reveal with no extra transition.",
+  "visual_elements": "A card, badge or flung object parked exactly over a word or face; surrounding lines or tethered icons.",
+  "layout": "Occluder sits on the focal word or face at centre; supporting elements build around it. Both aspects.",
+  "sequence": [
+   "Opening clip collapses into a card (or a badge rises, or a presenter flings a card)",
+   "It parks exactly over the key word or face while supporting lines build",
+   "It drops away to reveal the word at full size, or stays and becomes the replacement (fills with text)"
+  ],
+  "timing": {
+   "duration_s": "0.4–1.8",
+   "pacing": "A reveal beat with a short hold before the payoff."
+  },
+  "easing": "Arrival on spring damping ~0.75 (small overshoot); exit on C.leave (accelerating drop); flung card on arc().",
+  "motion_character": "Deliberate placement; the exit is fast and gravity-like.",
+  "typography": "The covered word is set at full size so the reveal has weight.",
+  "camera_3d": null,
+  "audio": "Hit on the reveal; whoosh on the fling. (recommendation; clips were not listened to)",
+  "suitable_for": "hooks, reveals of a brand name or price, hub word replacements",
+  "unsuitable_for": "content where the hidden word must be read early",
+  "complexity": 2,
+  "requirements": "occluder media, key word",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "Occluder",
+   "props": {
+    "target": "rect of the word",
+    "occluder": "ReactNode",
+    "mode": "reveal|replace",
+    "holdFrames": "number"
+   },
+   "build": [
+    "Measure the word's box; occluder tweens to cover it exactly (+8% padding).",
+    "Hold holdFrames while siblings build.",
+    "reveal: occluder y += H with C.leave; replace: occluder content cross-fades to the new word.",
+    "Keep tethers (lines) attached to the occluder centre if present."
+   ]
+  },
+  "variations": [
+   "shrinking clip covers the headline and drops away",
+   "badge rises to cover the hub word among tethered icons",
+   "presenter flings a card over their own face that fills with text"
+  ],
+  "combines_with": [
+   "U-COMP-HUB-AND-SATELLITES",
+   "U-COMP-BACKDROP-RECEDE",
+   "U-COMP-FULLFRAME-SHRINKS-INTO-LAYOUT"
+  ],
+  "aliases": [
+   "50p8q6cm#0",
+   "krzdkvev#0",
+   "ttf7d2ug#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-LINKED-BY-LINE",
+  "name": "A drawn line links items and guides the tour",
+  "family": "COMP",
+  "tier": "signature",
+  "frequency": {
+   "clips": 7,
+   "instances": 7
+  },
+  "sources": [
+   {
+    "code": "29xak5io",
+    "t": [
+     0.3,
+     1.6
+    ],
+    "craft": 3,
+    "note": "Evidence-board string links two pinned media"
+   },
+   {
+    "code": "4lj8q18b",
+    "t": [
+     0.0,
+     2.4
+    ],
+    "craft": 3,
+    "note": "Evidence-board pull-back (close clue to linked cluster)"
+   },
+   {
+    "code": "beyoejk5",
+    "t": [
+     0.0,
+     6.5
+    ],
+    "craft": 3,
+    "note": "Print-by-print string tour that pulls back into a layered collage"
+   },
+   {
+    "code": "gdma0jek",
+    "t": [
+     0.1,
+     2.5
+    ],
+    "craft": 3,
+    "note": "Evidence-board collage with marker callouts"
+   },
+   {
+    "code": "fq68b77d",
+    "t": [
+     0.3,
+     2.4
+    ],
+    "craft": 3,
+    "note": "Halftone collage with a red marker circle"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "cinematic-narrative",
+   "2d-motion-graphics",
+   "social-creator",
+   "slideshow-photo-montage"
+  ],
+  "use_cases": [
+   "feature-showcase",
+   "hook-opener",
+   "list-reveal",
+   "title-card",
+   "intro"
+  ],
+  "tones": [
+   "dramatic-cinematic",
+   "retro-nostalgic",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "path-draw-stroke",
+   "collage-pop",
+   "parallax-layers",
+   "other:pull-back-reveal",
+   "other:follow-the-string",
+   "ribbon-flow"
+  ],
+  "communicates": "These things are connected: a case being built, a journey, cause and effect.",
+  "why_it_works": "A line is a visible path for the eye; following it (with the camera or by drawing it) turns a set of items into a sequence with an implied story. String and pins borrow the investigation-board trope; glowing tubes read as a journey.",
+  "visual_elements": "Pinned photos or cards, a taut string or glowing tube, paper tags, stamps, marker circles and arrows.",
+  "layout": "Items scattered on a textured wall or desk; line runs between them. Portrait suits vertical string runs; landscape suits pans.",
+  "sequence": [
+   "Open tight on one item (or a title)",
+   "Line draws or camera follows the line to the next item, and the next",
+   "Annotations land: marker circle around a key word, hand-drawn arrow, stamp",
+   "Pull back to reveal the whole linked cluster; final label filled in last"
+  ],
+  "timing": {
+   "duration_s": "0.3–1.5 per hop (pans ~1–1.3 s, strokes ~0.3–0.8 s)",
+   "pacing": "Tour across a section, one hop per beat."
+  },
+  "easing": "Camera hops on C.heavy; line draw on C.reveal; marker strokes linear with slight ease-out; final pull-back C.heavy.",
+  "motion_character": "Investigative, deliberate; slight parallax between pinned items and the wall.",
+  "typography": "Labels on paper tags; marker scribbles in red.",
+  "camera_3d": "Camera tour along the line with parallax layers; pull-back reveal at the end.",
+  "audio": "Pin taps, string twang, marker squeak (recommended foley). (recommendation; clips were not listened to)",
+  "suitable_for": "investigations, case studies, timelines, 'connect the dots' explainers",
+  "unsuitable_for": "upbeat product launches",
+  "complexity": 3,
+  "requirements": "paper textures, pinned media, line path",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "LinkedBoard",
+   "props": {
+    "items": "{src, x, y, rot}[]",
+    "path": "SVG path through item pins",
+    "hops": "item indices in order",
+    "annotations": "marker shapes"
+   },
+   "build": [
+    "World container larger than the frame; Camera keyframes from item to item (C.heavy).",
+    "Line: SVG path with stroke-dashoffset tied to camera progress so it draws ahead of the camera.",
+    "Parallax: items translate 1.1x the wall rate.",
+    "Marker circle: rough ellipse path with dash draw; stamp: scale 1.4→1 with C.whip.",
+    "End: pull-back to fit all items."
+   ]
+  },
+  "variations": [
+   "evidence-board string tour that pulls back to a collage",
+   "press collage with a red marker ellipse",
+   "glowing tube looping behind a card feed",
+   "neon loops spiralling out with logo tiles"
+  ],
+  "combines_with": [
+   "U-COMP-TACTILE-PAPER-ASSEMBLY",
+   "U-COMP-DEALT-CARD-PILE",
+   "U-COMP-MONO-CUTOUT-ONE-ACCENT"
+  ],
+  "aliases": [
+   "29xak5io#0",
+   "4lj8q18b#0",
+   "beyoejk5#0",
+   "gdma0jek#0",
+   "fq68b77d#0",
+   "6btq5tks#1",
+   "1tnma1w9#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-TACTILE-PAPER-ASSEMBLY",
+  "name": "Physical paper pieces assemble on a surface",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 3,
+   "instances": 3
+  },
+  "sources": [
+   {
+    "code": "8ku0v10m",
+    "t": [
+     1.0,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Paper stack assembles and is clipped together"
+   },
+   {
+    "code": "frk0rxmi",
+    "t": [
+     0.8,
+     3.0
+    ],
+    "craft": 3,
+    "note": "Taped print slides onto a lit tabletop"
+   },
+   {
+    "code": "oiyaw2m7",
+    "t": [
+     3.8,
+     4.4
+    ],
+    "craft": 2,
+    "note": "Criss-cross tape strips slide in front of a subject"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "slideshow-photo-montage",
+   "social-creator"
+  ],
+  "use_cases": [
+   "title-card",
+   "feature-showcase",
+   "social-post",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "minimal-editorial",
+   "warm-friendly",
+   "playful"
+  ],
+  "tags": [
+   "collage-pop",
+   "stagger-cascade",
+   "ease-out-entrance",
+   "other:animated-on-twos"
+  ],
+  "communicates": "Handmade, real, crafted: something put together by a person.",
+  "why_it_works": "Paper textures, tape, clips and light stripes are cues of the physical world; assembling them in layers mimics a real desk and gives digital content warmth and authenticity.",
+  "visual_elements": "Backing cards, label strips, tabs, photo prints with tape corners, paper clips, crossing tape strips, dusty surface with light stripes.",
+  "layout": "Stack or print centred, slightly rotated. Both aspects.",
+  "sequence": [
+   "Surface with light stripes is set",
+   "Pieces slide in one by one (backing, label, tab, photo)",
+   "A clip or tape ties them",
+   "Whole stack rotates into a slight tilt as one object",
+   "Variation: tape strips slide across a subject at opposing angles"
+  ],
+  "timing": {
+   "duration_s": "0.6–2.0",
+   "pacing": "Calm build at the start of a scene, then hold."
+  },
+  "easing": "C.land with long settle; optional animated-on-twos for a stop-motion feel.",
+  "motion_character": "Gentle, weighted, slightly imperfect.",
+  "typography": "Typewriter or label-maker type on strips.",
+  "camera_3d": "Light stripes (gobo) fixed while paper moves for depth.",
+  "audio": "Paper slides, tape rips, clip snap (recommended). (recommendation; clips were not listened to)",
+  "suitable_for": "personal brands, crafts, editorial stories, scrapbook intros",
+  "unsuitable_for": "high-tech or minimal UI brands",
+  "complexity": 2,
+  "requirements": "paper/tape/clip textures (original or CC0)",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "PaperStack",
+   "props": {
+    "pieces": "{src, from, rot}[]",
+    "tie": "clip|tape|none",
+    "stepped": "boolean"
+   },
+   "build": [
+    "Each piece slides from an edge with C.land; small rand rotation.",
+    "Group rotation tween after the tie lands.",
+    "Stepped: quantise frame to twos.",
+    "Light stripes: fixed overlay gradient (see GOBO-LIGHT-PATTERN)."
+   ]
+  },
+  "variations": [
+   "paper stack clipped together",
+   "taped print sliding onto a lit tabletop",
+   "criss-cross tape strips over a subject"
+  ],
+  "combines_with": [
+   "U-COMP-LINKED-BY-LINE",
+   "U-COMP-GOBO-LIGHT-PATTERN",
+   "U-COMP-CORNER-FRAMING-PROPS"
+  ],
+  "aliases": [
+   "8ku0v10m#0",
+   "frk0rxmi#0",
+   "oiyaw2m7#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-CORNER-FRAMING-PROPS",
+  "name": "Props from the corners frame a centred word",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "05ttdx1b",
+    "t": [
+     0.1,
+     2.8
+    ],
+    "craft": 3,
+    "note": "Opposite-corner cut-outs frame a centred word"
+   },
+   {
+    "code": "jmsnna61",
+    "t": [
+     0.1,
+     2.9
+    ],
+    "craft": 3,
+    "note": "Scrapbook title card: ghost glyph + sticker + prop around a centred title"
+   },
+   {
+    "code": "txetu8he",
+    "t": [
+     0.77,
+     9.2
+    ],
+    "craft": 3,
+    "note": "Metaphor object parked over the headline centre"
+   },
+   {
+    "code": "wkhjyfrj",
+    "t": [
+     1.4,
+     2.4
+    ],
+    "craft": 2,
+    "note": "Themed props swing in on arcs to frame the key line"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "2d-motion-graphics",
+   "social-creator",
+   "educational-explainer",
+   "history-documentary"
+  ],
+  "use_cases": [
+   "title-card",
+   "hook-opener",
+   "section-transition",
+   "intro",
+   "announcement"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "minimal-editorial",
+   "warm-friendly",
+   "energetic"
+  ],
+  "tags": [
+   "parallax-layers",
+   "ease-out-entrance",
+   "orbit-rotation",
+   "collage-pop"
+  ],
+  "communicates": "The topic, illustrated, around one clear title.",
+  "why_it_works": "Props on diagonals or corners leave the centre empty for the word and visually point toward it; they supply the topic without extra copy.",
+  "visual_elements": "Cut-out props, stickers, faint giant glyphs, construction lines, or copies of a themed 3D object.",
+  "layout": "Title centred; props in 2–4 corners on a shared diagonal axis or symmetric. Both aspects.",
+  "sequence": [
+   "Centred word blurs or builds in",
+   "Prop clusters slide or swing in from opposite corners (second slightly delayed)",
+   "Construction lines draw behind or a giant faint glyph fades up",
+   "Long slow drift, each piece at its own rate"
+  ],
+  "timing": {
+   "duration_s": "0.6–2.8",
+   "pacing": "Title-card beat with a long drift hold."
+  },
+  "easing": "Entries on C.land; swing-ins via arc() with rotation; drift linear or C.drift.",
+  "motion_character": "Calm and balanced; parallax drift gives life.",
+  "typography": "Centred two-line title; props never cover it.",
+  "camera_3d": "Props at different depths and blur levels.",
+  "audio": "Soft whooshes; paper or object foley. (recommendation; clips were not listened to)",
+  "suitable_for": "topic title cards, editorial social posts, section openers",
+  "unsuitable_for": "dense information slides",
+  "complexity": 1,
+  "requirements": "2–6 props",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "CornerFrame",
+   "props": {
+    "title": "string",
+    "props": "{src, corner, depth}[]",
+    "lines": "boolean"
+   },
+   "build": [
+    "Each prop: from just outside its corner to an inset position with C.land; second cluster +6 f.",
+    "Drift: x += depth * frame * 0.05 (linear) per layer.",
+    "Construction lines: SVG lines with dash draw.",
+    "Metaphor-object variant: one large spinning object over the headline centre, small copies at the corners."
+   ]
+  },
+  "variations": [
+   "opposite-corner cut-out clusters",
+   "themed props swinging in on arcs",
+   "scrapbook title card with sticker and ghost glyph",
+   "metaphor object parked over the headline centre"
+  ],
+  "combines_with": [
+   "U-COMP-TACTILE-PAPER-ASSEMBLY",
+   "U-COMP-OVERSIZED-EDGE-CROP",
+   "U-COMP-MIRRORED-FLANKS"
+  ],
+  "aliases": [
+   "05ttdx1b#0",
+   "wkhjyfrj#0",
+   "jmsnna61#1",
+   "txetu8he#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-EDITORIAL-NEWS-CARD",
+  "name": "Editorial news card lock-up",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "k4s8zviu",
+    "t": [
+     0.5,
+     8.6
+    ],
+    "craft": 2,
+    "note": "Editorial news card: tag, headline, source rule, side portrait"
+   }
+  ],
+  "genres": [
+   "history-documentary",
+   "educational-explainer",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "intro",
+   "title-card",
+   "lower-third"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "typewriter",
+   "underline-draw",
+   "highlight-box"
+  ],
+  "communicates": "This is news: credible, sourced, reported.",
+  "why_it_works": "The news grammar (date tag, two-line bold headline, body, source rule, portrait) is instantly recognised and lends authority; marker highlights then direct attention to the key phrase.",
+  "visual_elements": "Coloured date tag, bold headline, short body, rule to a source masthead, cut-out person, marker highlights.",
+  "layout": "Text block top-left, person bottom-right, rule along the bottom. Landscape primary; portrait stacks vertically.",
+  "sequence": [
+   "Date tag pops",
+   "Headline and body type in",
+   "Person rises bottom-right",
+   "Rule draws out to the source",
+   "Marker highlights land on key phrases"
+  ],
+  "timing": {
+   "duration_s": "~8 total build",
+   "pacing": "Slow, reading-paced build; holds for reading."
+  },
+  "easing": "Type on with TypeOn; rise on C.land; rule draw linear; highlights on C.reveal.",
+  "motion_character": "Measured and orderly.",
+  "typography": "Serif or strong grotesk headline; small sans body; highlights behind words.",
+  "camera_3d": null,
+  "audio": "Typing clicks optional; low bed. (recommendation; clips were not listened to)",
+  "suitable_for": "news recaps, commentary, finance and tech updates",
+  "unsuitable_for": "fast-paced hooks",
+  "complexity": 2,
+  "requirements": "headline copy, source name (original), portrait cut-out",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "NewsCard",
+   "props": {
+    "tag": "string",
+    "headline": "string",
+    "body": "string",
+    "source": "string",
+    "person": "src",
+    "highlights": "string[]"
+   },
+   "build": [
+    "Grid: 12 columns; text cols 1–7, person cols 8–12.",
+    "TextFx TypeOn for headline; react(i) for lines.",
+    "Highlight: rect behind phrase width tween on C.reveal."
+   ]
+  },
+  "variations": [
+   "no portrait; quote instead",
+   "dark theme with accent tag"
+  ],
+  "combines_with": [
+   "U-COMP-MONO-CUTOUT-ONE-ACCENT",
+   "U-COMP-LOWER-FRAME-RISE"
+  ],
+  "aliases": [
+   "k4s8zviu#0"
+  ],
+  "basis": "estimated",
+  "notes": "Never imitate a real publication's masthead. Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-MIRRORED-FLANKS",
+  "name": "Mirrored elements flank a central subject",
+  "family": "COMP",
+  "tier": "common",
+  "frequency": {
+   "clips": 4,
+   "instances": 4
+  },
+  "sources": [
+   {
+    "code": "rwr5hdnl",
+    "t": [
+     0.0,
+     8.0
+    ],
+    "craft": 3,
+    "note": "Twin stepping stacks framing an empty centre lane"
+   },
+   {
+    "code": "gx6nlvby",
+    "t": [
+     0.6,
+     1.5
+    ],
+    "craft": 2,
+    "note": "Vertical clip framed by mirrored side captions"
+   },
+   {
+    "code": "etx0dqcl",
+    "t": [
+     3.5,
+     4.5
+    ],
+    "craft": 2,
+    "note": "Defocused topic flanked by opposing coloured options"
+   },
+   {
+    "code": "bto5xn58",
+    "t": [
+     0.3,
+     2.9
+    ],
+    "craft": 2,
+    "note": "Bookend logos with a gallery fanning out between them"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "slideshow-photo-montage",
+   "2d-motion-graphics",
+   "3d-motion-product-viz",
+   "logo-brand-ident"
+  ],
+  "use_cases": [
+   "title-card",
+   "feature-showcase",
+   "social-post",
+   "comparison",
+   "logo-reveal"
+  ],
+  "tones": [
+   "playful",
+   "energetic",
+   "warm-friendly",
+   "bold-loud"
+  ],
+  "tags": [
+   "ease-out-entrance",
+   "stagger-cascade",
+   "slide-in",
+   "blur-transition",
+   "continuous-loop",
+   "other:fan-spread-stack"
+  ],
+  "communicates": "Balance and choice: two sides of one thing, or a frame for the centre.",
+  "why_it_works": "Bilateral symmetry centres attention and makes the middle feel important; mirrored motion (opposite directions, same timing) reads as one designed gesture.",
+  "visual_elements": "Central clip or topic; mirrored captions, option chips, logos or card stacks on both sides.",
+  "layout": "Centre item at ~40–60% width; flanks fill the side space. Ideal for portrait clips in a landscape frame.",
+  "sequence": [
+   "Centre item set (vertical clip, topic label, gallery)",
+   "Flanking elements enter on mirrored paths (from opposite edges or diagonals)",
+   "Optional: centre blurs back while two coloured options pin its ends",
+   "Optional: side stacks tick down one slot per beat around an empty centre lane"
+  ],
+  "timing": {
+   "duration_s": "0.5–0.8 entries; ~0.55 s steps (measured on one source)",
+   "pacing": "Framing beat or a continuous loop."
+  },
+  "easing": "C.land, identical timing on both sides (or ≤2 f offset); slight overshoot for option chips.",
+  "motion_character": "Balanced and calm; both sides move as one.",
+  "typography": "Side captions short and same length for symmetry.",
+  "camera_3d": null,
+  "audio": "Stereo-panned whooshes left and right. (recommendation; clips were not listened to)",
+  "suitable_for": "vertical clips in landscape, A/B options, bookended galleries",
+  "unsuitable_for": "asymmetric storytelling",
+  "complexity": 1,
+  "requirements": "centre item, two flank items",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "MirroredFlanks",
+   "props": {
+    "centre": "ReactNode",
+    "left": "ReactNode",
+    "right": "ReactNode",
+    "path": "edge|diagonal",
+    "loopStacks": "boolean"
+   },
+   "build": [
+    "Left: x from -W to target; right: mirrored formula from +W.",
+    "Share the same progress() so they land on the same frame.",
+    "Stacks variant: two columns with y offset stepping every beat (C.land per step) and wrap-around.",
+    "Bookend variant: two marks roll in to far edges, then a gallery fans between."
+   ]
+  },
+  "variations": [
+   "mirrored side captions around a vertical clip",
+   "colour-coded options pin both ends of a blurred topic",
+   "twin stepping stacks around an empty lane",
+   "bookend logos with a fanned gallery"
+  ],
+  "combines_with": [
+   "U-COMP-SLOT-THEN-FILL",
+   "U-COMP-BACKDROP-RECEDE",
+   "U-COMP-CORNER-FRAMING-PROPS"
+  ],
+  "aliases": [
+   "gx6nlvby#0",
+   "etx0dqcl#1",
+   "rwr5hdnl#0",
+   "bto5xn58#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-COLOUR-PANEL-DIVISION",
+  "name": "Frame divided into coloured, labelled regions",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "ebltao2r",
+    "t": [
+     2.2,
+     7.7
+    ],
+    "craft": 3,
+    "note": "Torn banner splits into two labelled verdicts"
+   },
+   {
+    "code": "c8a4gyaj",
+    "t": [
+     0.3,
+     3.7
+    ],
+    "craft": 2,
+    "note": "Slanted colour thirds wipe in, then slowly straighten"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "comparison",
+   "title-card",
+   "list-reveal"
+  ],
+  "tones": [
+   "bold-loud",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "reveal-by-shape-wipe",
+   "stagger-cascade",
+   "other:skew-to-level",
+   "split-panels",
+   "shape-morph",
+   "path-draw-stroke"
+  ],
+  "communicates": "Categories or a verdict: these parts are different and each has a name.",
+  "why_it_works": "Large flat colour regions are the clearest possible grouping; tearing or wiping them in, then resolving to order (straightening, separating), turns a division into a small story.",
+  "visual_elements": "Full-height colour panels or a single banner that tears into halves; labels per region.",
+  "layout": "Thirds or halves; panels fill the frame. Landscape preferred.",
+  "sequence": [
+   "Panels sweep in at an angle in quick succession (or a banner cracks along a jagged line)",
+   "Each region gets its colour and label",
+   "Whole composition slowly rotates level (or the halves drift apart with tethered labels)"
+  ],
+  "timing": {
+   "duration_s": "0.5–1.7 per stage",
+   "pacing": "Two-speed: fast wipes, slow resolve."
+  },
+  "easing": "Wipes on LIB out.quart; straighten on LIB inOut.sine over ~1.7 s; drift apart on LIB inOut.cubic.",
+  "motion_character": "Fast entry, slow resolve.",
+  "typography": "Labels set upright only after the composition levels.",
+  "camera_3d": null,
+  "audio": "Swipes then a long tonal swell; crack sound for the tear. (recommendation; clips were not listened to)",
+  "suitable_for": "categories, pros/cons, good/bad verdicts",
+  "unsuitable_for": "content with more than 4 categories",
+  "complexity": 2,
+  "requirements": "theme colours (meaning colours for verdicts)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "PanelDivision",
+   "props": {
+    "regions": "{colour, label}[]",
+    "entry": "skew-wipe|tear",
+    "resolve": "level|separate"
+   },
+   "build": [
+    "Skew-wipe: container rotate(-12deg); panels clip-path inset from left with react(i) offsets.",
+    "Resolve: container rotate → 0 on LIB['inOut.sine'].",
+    "Tear: two SVG polygons sharing a jagged edge; translate apart; recolour with Environment meaning tints."
+   ]
+  },
+  "variations": [
+   "slanted thirds straighten",
+   "torn banner splits into red/green verdicts"
+  ],
+  "combines_with": [
+   "U-COMP-MIRRORED-FLANKS",
+   "U-COMP-FIXED-ANCHOR-SWAP"
+  ],
+  "aliases": [
+   "c8a4gyaj#0",
+   "ebltao2r#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-STEPPED-TIME-COLLAGE",
+  "name": "Layout animated at a deliberately low frame rate",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 2,
+   "instances": 2
+  },
+  "sources": [
+   {
+    "code": "rcfjoiqd",
+    "t": [
+     0.0,
+     1.6
+    ],
+    "craft": 3,
+    "note": "Stepped-time Swiss layout build"
+   },
+   {
+    "code": "o9b9o7c1",
+    "t": [
+     0.0,
+     2.8
+    ],
+    "craft": 2,
+    "note": "Jittering comment wall as a living backdrop"
+   }
+  ],
+  "genres": [
+   "2d-motion-graphics",
+   "kinetic-typography",
+   "history-documentary",
+   "social-creator"
+  ],
+  "use_cases": [
+   "intro",
+   "title-card",
+   "announcement",
+   "social-post",
+   "testimonial-quote"
+  ],
+  "tones": [
+   "retro-nostalgic",
+   "minimal-editorial",
+   "playful",
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "other:stepped-posterized-motion",
+   "continuous-loop",
+   "other:stepped-frame-rate"
+  ],
+  "communicates": "Handmade, print-like character: designed, not generated.",
+  "why_it_works": "Posterised time (updating every 2–4 frames) evokes stop-motion and print craft; snapping elements into a Swiss grid or jittering a static wall makes graphic layouts feel alive without smooth digital motion.",
+  "visual_elements": "Rules, blocks, dots, grids, flag or photo fragments; tilted comment cards.",
+  "layout": "Swiss print layout with an open area for the headline; or a full-frame wall of tilted cards. Landscape.",
+  "sequence": [
+   "Grid and rules slide and snap into place at ~8–12 fps",
+   "Blocks and accents follow",
+   "Headline settles in the open space",
+   "Wall variant: each card jitters 1–2 px on a stepped rhythm"
+  ],
+  "timing": {
+   "duration_s": "~1.6 build",
+   "pacing": "Opening build then a living hold."
+  },
+  "easing": "Any ease (C.land envelope) sampled on a stepped clock; jitter via noise1 sampled every 2–3 frames.",
+  "motion_character": "Choppy on purpose; crisp snaps.",
+  "typography": "Grotesk headline in a modular grid.",
+  "camera_3d": null,
+  "audio": "Click or typewriter ticks on the steps. (recommendation; clips were not listened to)",
+  "suitable_for": "editorial, design-led brands, retro print looks",
+  "unsuitable_for": "luxury or calm product pieces",
+  "complexity": 1,
+  "requirements": "none beyond layout primitives",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SteppedLayout",
+   "props": {
+    "step": "frames per update (2–4)",
+    "children": "layout elements"
+   },
+   "build": [
+    "Use fq = floor(frame/step)*step for all tweens in the subtree.",
+    "Elements: tween(fq, s_i, d_i, ...) with C.land.",
+    "Jitter wall: offset = round(noise1(fq*0.3, seed)*2) px."
+   ]
+  },
+  "variations": [
+   "Swiss layout build",
+   "jittering wall of comment cards"
+  ],
+  "combines_with": [
+   "U-COMP-FIXED-ANCHOR-SWAP",
+   "U-COMP-TACTILE-PAPER-ASSEMBLY"
+  ],
+  "aliases": [
+   "rcfjoiqd#0",
+   "o9b9o7c1#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "signature",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-GOBO-LIGHT-PATTERN",
+  "name": "Fixed window-shadow pattern over a moving product",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "bxm98q37",
+    "t": [
+     0.0,
+     9.0
+    ],
+    "craft": 3,
+    "note": "Window-gobo shadows on a flat lay"
+   }
+  ],
+  "genres": [
+   "product-ad",
+   "social-creator",
+   "history-documentary"
+  ],
+  "use_cases": [
+   "timeline",
+   "product-hero",
+   "testimonial-quote"
+  ],
+  "tones": [
+   "minimal-editorial",
+   "premium-luxury",
+   "calm"
+  ],
+  "tags": [
+   "other:shadow-gobo"
+  ],
+  "communicates": "Natural light, a real place, a calm moment.",
+  "why_it_works": "A fixed light pattern (window frame shadows) that does not move with the product proves the product is in a physical space and adds depth and mood at almost no cost.",
+  "visual_elements": "Flat-lay surface, product, hard window-frame shadows.",
+  "layout": "Shadows cross the frame diagonally; product placed in a lit pane. Both aspects.",
+  "sequence": [
+   "Set shadow overlay fixed to the frame",
+   "Product moves underneath",
+   "Optional slow shadow drift for time passing"
+  ],
+  "timing": {
+   "duration_s": "static (whole scene)",
+   "pacing": "Lighting layer under an entire scene."
+  },
+  "easing": "If drifting, linear; otherwise none.",
+  "motion_character": "Still light, moving object.",
+  "typography": null,
+  "camera_3d": "Overlay sits above the product, multiply blend.",
+  "audio": "Ambient room tone. (recommendation; clips were not listened to)",
+  "suitable_for": "product flat lays, lifestyle and beauty, cosy brands",
+  "unsuitable_for": "dark neon tech looks",
+  "complexity": 1,
+  "requirements": "shadow mask (procedural)",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "GoboOverlay",
+   "props": {
+    "pattern": "window|blinds|leaves",
+    "angle": "deg",
+    "softness": "px",
+    "opacity": "0..1"
+   },
+   "build": [
+    "SVG of window mullions, blurred by softness, rotated by angle.",
+    "mix-blend-mode multiply over the product layer.",
+    "Keep it frame-fixed (not inside the moving group)."
+   ]
+  },
+  "variations": [
+   "blinds stripes",
+   "slow drift for time-lapse feel"
+  ],
+  "combines_with": [
+   "U-COMP-TACTILE-PAPER-ASSEMBLY",
+   "U-COMP-HAND-PRESENTS-OBJECT"
+  ],
+  "aliases": [
+   "bxm98q37#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-SELECTION-BOX-FRAME",
+  "name": "Design-tool selection box snaps around the subject",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "4inf7wr8",
+    "t": [
+     0.6,
+     1.8
+    ],
+    "craft": 3,
+    "note": "Editor selection box frames the subject as it lands"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "kinetic-typography"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "intro",
+   "title-card"
+  ],
+  "tones": [
+   "energetic",
+   "bold-loud"
+  ],
+  "tags": [
+   "other:editor-selection-box",
+   "scale-burst"
+  ],
+  "communicates": "This is designed, edited, selected: a creator's or designer's view.",
+  "why_it_works": "The dashed bounding box with handles is a recognised tool affordance; snapping it around the subject says 'this is the object of focus' in the language of design software.",
+  "visual_elements": "Dashed rectangle with corner handles, a cut-out subject.",
+  "layout": "Box hugs the subject bounds; disappears on the next move. Both aspects.",
+  "sequence": [
+   "Subject scales up",
+   "Selection box snaps around it, resizing with it",
+   "Box disappears on the next pan"
+  ],
+  "timing": {
+   "duration_s": "~0.8",
+   "pacing": "Accent on one entrance."
+  },
+  "easing": "Subject on C.land; box follows with drag() lag of 1–2 frames.",
+  "motion_character": "Precise and snappy.",
+  "typography": null,
+  "camera_3d": null,
+  "audio": "Click on the snap. (recommendation; clips were not listened to)",
+  "suitable_for": "designer and creator content, tool tutorials",
+  "unsuitable_for": "non-design audiences who won't read the reference",
+  "complexity": 1,
+  "requirements": "subject bounds",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "SelectionBox",
+   "props": {
+    "target": "rect over time",
+    "handles": "boolean",
+    "dash": "px"
+   },
+   "build": [
+    "Box rect = target rect + padding, lagging via drag().",
+    "Handles: small squares at corners and midpoints.",
+    "Fade out over 3 f on the next move."
+   ]
+  },
+  "variations": [
+   "multiple selected items",
+   "box with a size readout"
+  ],
+  "combines_with": [
+   "U-COMP-FRAME-BREAKOUT"
+  ],
+  "aliases": [
+   "4inf7wr8#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-STEP-COLUMN-SCROLL",
+  "name": "Stacked step column scrolled from start to end label",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "u75273i4",
+    "t": [
+     0.1,
+     1.8
+    ],
+    "craft": 2,
+    "note": "Stacked clip column scrolled from start label to end label"
+   }
+  ],
+  "genres": [
+   "slideshow-photo-montage",
+   "social-creator"
+  ],
+  "use_cases": [
+   "process-steps",
+   "timeline",
+   "social-post"
+  ],
+  "tones": [
+   "energetic"
+  ],
+  "tags": [
+   "stagger-cascade",
+   "trail-motion-blur"
+  ],
+  "communicates": "A journey from A to B, every step included.",
+  "why_it_works": "Aligning steps into one column and scrolling it past the frame makes the viewer travel through the process; pinned start and end labels frame it as a complete arc.",
+  "visual_elements": "Clip panels, a start label and an end label.",
+  "layout": "Single vertical column; portrait-native.",
+  "sequence": [
+   "Panels slide in on a diagonal stair-step",
+   "They align into one column",
+   "Column scrolls up past the frame",
+   "Labels pinned to first and last panels"
+  ],
+  "timing": {
+   "duration_s": "~1.7",
+   "pacing": "One quick journey beat."
+  },
+  "easing": "Stair-step entries on C.land; scroll on LIB inOut.cubic with motion blur.",
+  "motion_character": "Fast and continuous.",
+  "typography": "Start/end labels short (e.g. 'Day 1' / 'Day 30' style, written originally).",
+  "camera_3d": null,
+  "audio": "Riser across the scroll. (recommendation; clips were not listened to)",
+  "suitable_for": "transformations, progress, timelines",
+  "unsuitable_for": "landscape layouts",
+  "complexity": 1,
+  "requirements": "N clips",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "StepColumn",
+   "props": {
+    "panels": "ReactNode[]",
+    "startLabel": "string",
+    "endLabel": "string"
+   },
+   "build": [
+    "Panels enter from x offset i*40 to 0 with react(i).",
+    "Column y tween from 0 to -(totalHeight - H) with LIB['inOut.cubic'].",
+    "Add vertical blur proportional to speed."
+   ]
+  },
+  "variations": [
+   "horizontal version for landscape"
+  ],
+  "combines_with": [
+   "U-COMP-RECENTERING-ROW-BUILD",
+   "U-COMP-HEADER-DOCKS"
+  ],
+  "aliases": [
+   "u75273i4#0"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ },
+ {
+  "id": "U-COMP-NESTED-FRAME-PARALLAX",
+  "name": "Nested outline frames drift at different rates",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "x3q4wt9q",
+    "t": [
+     0.0,
+     2.77
+    ],
+    "craft": 3,
+    "note": "Nested outline frames with layered parallax"
+   }
+  ],
+  "genres": [
+   "kinetic-typography",
+   "social-creator"
+  ],
+  "use_cases": [
+   "list-reveal",
+   "outro-cta",
+   "hook-opener"
+  ],
+  "tones": [
+   "bold-loud",
+   "urgent",
+   "minimal-editorial"
+  ],
+  "tags": [
+   "parallax-layers"
+  ],
+  "communicates": "Depth and focus around the content, like looking through layers.",
+  "why_it_works": "Several thin outlines around the content moving at slightly different scales create parallax depth without any 3D assets and keep a still frame breathing.",
+  "visual_elements": "Three thin outline rectangles nested around the content.",
+  "layout": "Centred; works in portrait and landscape.",
+  "sequence": [
+   "Content placed",
+   "Outlines nest around it",
+   "Each outline swells/drifts at its own rate in perspective"
+  ],
+  "timing": {
+   "duration_s": "~0.7 swells, continuous",
+   "pacing": "Background life under a held frame."
+  },
+  "easing": "C.drift sine-like swells with per-layer phase offsets.",
+  "motion_character": "Soft breathing.",
+  "typography": null,
+  "camera_3d": "Slight perspective tilt to the outline stack.",
+  "audio": "Ambient pad. (recommendation; clips were not listened to)",
+  "suitable_for": "title holds, quote cards",
+  "unsuitable_for": "already busy frames",
+  "complexity": 1,
+  "requirements": "none",
+  "tools": [
+   "remotion",
+   "svg"
+  ],
+  "recipe": {
+   "component": "NestedFrames",
+   "props": {
+    "count": "number",
+    "gap": "px",
+    "amp": "scale amplitude"
+   },
+   "build": [
+    "For layer k: scale = 1 + k*gap + amp*sin(frame*0.05 + k)",
+    "1px stroke in theme line colour."
+   ]
+  },
+  "variations": [
+   "rounded frames",
+   "colour per layer"
+  ],
+  "combines_with": [
+   "U-COMP-CORNER-FRAMING-PROPS",
+   "U-COMP-TYPE-BEHIND-SUBJECT"
+  ],
+  "aliases": [
+   "x3q4wt9q#1"
+  ],
+  "basis": "estimated",
+  "notes": "Timings estimated from frame sheets.",
+  "tier_proposed": "occasional",
+  "max_craft": 3
+ },
+ {
+  "id": "U-COMP-FRONT-LOADED-OVERLAY",
+  "name": "Build every overlay fast, then get out of the way",
+  "family": "COMP",
+  "tier": "occasional",
+  "frequency": {
+   "clips": 1,
+   "instances": 1
+  },
+  "sources": [
+   {
+    "code": "h4vx45br",
+    "t": [
+     0.1,
+     1.6
+    ],
+    "craft": 2,
+    "note": "Speaker-first overlay: build fast, then get out of the way"
+   }
+  ],
+  "genres": [
+   "social-creator",
+   "product-ad"
+  ],
+  "use_cases": [
+   "hook-opener",
+   "testimonial-quote",
+   "feature-showcase"
+  ],
+  "tones": [
+   "warm-friendly",
+   "bold-loud"
+  ],
+  "tags": [
+   "collage-pop",
+   "stagger-cascade"
+  ],
+  "communicates": "The speaker is the content; graphics support, then step back.",
+  "why_it_works": "Building all overlay graphics in the first ~1.5 s and freezing them means no motion competes with the presenter's speech afterwards; attention returns to the face.",
+  "visual_elements": "Headline, glow, cards over talking-head footage.",
+  "layout": "Overlays in the top and side margins; face zone kept clear. Portrait.",
+  "sequence": [
+   "All overlay elements build within ~1.5 s (measured hold start)",
+   "Everything freezes",
+   "Presenter talks over the static layout"
+  ],
+  "timing": {
+   "duration_s": "~1.5 build (measured), then hold",
+   "pacing": "Front-loaded per section."
+  },
+  "easing": "Fast C.land entries with tight react(i) stagger.",
+  "motion_character": "Burst then stillness.",
+  "typography": "Headline top; no animated captions competing.",
+  "camera_3d": null,
+  "audio": "One whoosh at the build; then voice only. (recommendation; clips were not listened to)",
+  "suitable_for": "talking-head creator content",
+  "unsuitable_for": "pure motion pieces with no speaker",
+  "complexity": 1,
+  "requirements": "footage with a speaker",
+  "tools": [
+   "remotion"
+  ],
+  "recipe": {
+   "component": "OverlayBurst",
+   "props": {
+    "children": "ReactNode[]",
+    "buildFrames": "number (~45)"
+   },
+   "build": [
+    "Distribute child start frames across buildFrames with react(i).",
+    "No idle animation after buildFrames.",
+    "Keep face safe area from theme ASPECTS."
+   ]
+  },
+  "variations": [
+   "overlays update only on section changes"
+  ],
+  "combines_with": [
+   "U-COMP-BACKDROP-RECEDE",
+   "U-COMP-FIXED-ANCHOR-SWAP"
+  ],
+  "aliases": [
+   "h4vx45br#0"
+  ],
+  "basis": "measured",
+  "notes": "Some timing measured from motion strips; rest estimated.",
+  "tier_proposed": "occasional",
+  "max_craft": 2
+ }
+]

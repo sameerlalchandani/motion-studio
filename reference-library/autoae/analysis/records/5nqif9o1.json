@@ -1,0 +1,89 @@
+{
+  "code": "5nqif9o1",
+  "title": "3-Screen Showcase with Dynamic 3D Camera Motion",
+  "folder": "autoae-templates-10",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–9.07 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three rounded image cards in a row, with focus shifting between them as the row slides",
+    "purpose": "showcase three screenshots, clips or products",
+    "audience": "YouTube and promo viewers",
+    "genre": ["2d-motion-graphics", "slideshow-photo-montage"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["corporate-clean", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "row of three 16:9 cards; the focused card is ~25% larger and centred, neighbours smaller and dimmer at the sides",
+    "palette_note": "near-black ground with a soft radial vignette; images supply all colour",
+    "lighting": "soft drop shadow under cards",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "focused card > neighbours"
+  },
+  "typography": {
+    "present": false,
+    "faces": "none",
+    "weights_scale": "n/a",
+    "placement": "n/a",
+    "line_breaks": "n/a",
+    "kinetic": ["static"],
+    "readability": "n/a"
+  },
+  "motion": {
+    "summary": "A single card blurs in, grows, then shrinks as two neighbours appear beside it. The row then slides left and right so each card takes a turn as the large centre card, with motion blur on each shift, before settling back on the middle.",
+    "techniques": ["carousel-wheel", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "smooth ease-in-out on each shift (est.)",
+    "timing": "intro card 0.1–1.8 s; row forms ~2.4 s; shift right-to-left ~3.4–4.3 s; fast double shift ~4.6–5.4 s; slow return 6.0–7.8 s; hold 7.83–9.1 s (hold measured, shifts from strip peaks)",
+    "principles": "follow-through: the focused card scales up slightly after it lands at centre",
+    "relationships": "focus is position-driven: whichever card reaches centre scales up, others scale down"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "slow intro, three focus shifts of varying speed, held end"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "flat 2D; the '3D camera' reads as 2D pan plus scale",
+    "parallax": "none visible",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation", "ending"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "hero card alone"},
+      {"t": 2.4, "role": "explanation", "what": "row of three appears"},
+      {"t": 7.83, "role": "ending", "what": "row settles on centre card"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cards in a 3D layer row with a camera trucking sideways, or a null moving the row with scale linked to x distance",
+    "remotion_approach": "map each card's scale to |x - centre| after translating the row with interpolate; blur filter proportional to velocity",
+    "assets_needed": "three images",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Distance-to-centre scaling in a sliding card row",
+      "technique_tags": ["carousel-wheel", "trail-motion-blur"],
+      "t_start": 2.4, "t_end": 7.8,
+      "what": "A row of cards slides sideways; each card's size depends on how close it is to the centre, so focus flows smoothly from card to card.",
+      "why_it_works": "One rule drives all the hierarchy, so the viewer always knows which item is 'on' without labels or highlights.",
+      "sequence": ["row of three with centre card enlarged", "row slides one step", "new centre card grows, old one shrinks", "repeat, then settle on the middle"],
+      "timing_easing": "~0.8 s per step, ease-in-out with velocity blur (est.)",
+      "requirements": "3+ equal-ratio images",
+      "suitable_for": "feature lists, portfolios, product variants",
+      "unsuitable_for": "items that need text alongside",
+      "variations": "curved arc row (cover flow); captions that follow the centre card",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "smooth but long for what it does; the varied shift speeds feel arbitrary and there's no copy",
+  "notable": false
+}

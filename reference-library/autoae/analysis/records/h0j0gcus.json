@@ -1,0 +1,79 @@
+{
+  "code": "h0j0gcus",
+  "title": "Data Trend Line Animation Single Metric Drop",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–4.03 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a dark-red glass chart card with a line that spikes then falls, pink down-arrows drifting around it, and two glossy spheres at the left",
+    "purpose": "single-metric 'X goes down' claim (time, cost, effort)",
+    "audience": "social viewers; productivity or SaaS audiences",
+    "genre": ["data-viz-infographic", "saas-software-demo"],
+    "use_case": ["stat-highlight", "chart-story"],
+    "tone": ["techy-futuristic", "dramatic-cinematic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; chart card centred-right in the upper half; caption above the card; spheres overlapping the left edge and lower-left corner",
+    "palette_note": "black ground, card graded from dark maroon to bright red at the bottom, pale yellow line, pink arrows, chrome-white spheres with lilac-blue rim light",
+    "lighting": "card glows from the bottom edge; spheres have soft studio reflections",
+    "depth": "layered-2.5d",
+    "texture": "glass-like card gradient",
+    "hierarchy": "falling line > arrows > caption > spheres"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans (Poppins-like), medium (est.)",
+    "weights_scale": "~2.5% W single line",
+    "placement": "top-centre above the card",
+    "line_breaks": "one short line, swapped once",
+    "kinetic": ["swap-replace", "blur-in"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "The chart card shrinks in from full frame while two spheres roll in from the left and bottom. Pink arrows drift downward around the card as the line draws on, spiking first and then falling in steps, and at the end the card drops out leaving only the spheres and caption.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "continuous-loop"],
+    "easing": "card scale-in ease-out; line draw roughly linear; card exit ease-in (end flow spike) (est.)",
+    "timing": "card settles 0.1–1.0 s; arrows 1.2 s onward; line draws 1.5–3.3 s; caption swap ~2.5 s; card exits 3.5–3.9 s (est. from sheet and strip)",
+    "principles": "anticipation: the line rises first, so the drop reads stronger",
+    "relationships": "arrows share the line's downward direction, reinforcing the message"
+  },
+  "editing": {"shot_count": 1, "transitions": [{"t": 3.6, "type": "push-slide", "duration": 0.3, "basis": "estimated", "note": "card exits downward"}], "rhythm": "single beat with a quick exit"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "flat card with 3D-looking spheres", "parallax": "slight", "lighting_materials": "chrome spheres, glowing glass card"},
+  "graphics": ["line-chart", "arrows-callouts", "3d-object", "kpi-card"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "proof"],
+    "beats": [
+      {"t": 1.6, "role": "setup", "what": "caption names the product"},
+      {"t": 3.2, "role": "proof", "what": "line has fallen; caption states the drop"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rounded rectangle with gradient and inner glow; line with Trim Paths; arrow layers with looping Y drift; pre-rendered spheres",
+    "remotion_approach": "div card with linear-gradient and box-shadow; SVG polyline dashoffset; arrows with (frame*speed)%range translateY and opacity; spheres as radial-gradient divs",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Spike-then-fall line with drifting direction arrows",
+      "technique_tags": ["path-draw-stroke", "continuous-loop"],
+      "t_start": 1.2, "t_end": 3.3,
+      "what": "A line draws upward to a peak and then falls in steps, while small arrows in an accent colour drift downward all around the chart.",
+      "why_it_works": "The ambient arrows say 'down' before the line finishes, and the early spike makes the decline more dramatic.",
+      "sequence": ["empty axes", "arrows begin drifting down", "line draws up to a peak", "line steps down to a low end point", "caption states the result"],
+      "timing_easing": "~1.8 s line draw, near-linear (est.)",
+      "requirements": "one metric with a down story",
+      "suitable_for": "cost, time or error reduction claims",
+      "unsuitable_for": "precise reporting",
+      "variations": "arrows up and a rising line for growth; arrows converge on the end point",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "moody card and on-message arrows, but the chrome spheres are decorative noise and the chart has no labels",
+  "notable": false
+}

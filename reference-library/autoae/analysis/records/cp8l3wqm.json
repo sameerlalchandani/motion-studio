@@ -1,0 +1,95 @@
+{
+  "code": "cp8l3wqm",
+  "title": "Interactive Card with Hand-Drawn Highlight",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–5.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a cut-out hand holds an ID-style card; the view pushes in and a second hand circles the portrait with a pen",
+    "purpose": "introduce a person or brand with a 'look at this' hand-made emphasis",
+    "audience": "social creators, personal brands",
+    "genre": ["social-creator", "personal-intro-portfolio"],
+    "use_case": ["team-intro", "hook-opener"],
+    "tone": ["playful", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; card held from the right edge in the upper half, later pushed in to fill most of the width",
+    "palette_note": "off-white speckled paper ground; greyscale photo hands and portrait; one violet accent (logo disc and pen stroke)",
+    "lighting": "flat; soft drop shadow under the card",
+    "depth": "layered-2.5d",
+    "texture": "speckled paper grain",
+    "hierarchy": "circled portrait > title > subtitle"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold grotesk caps for name/title, small regular sans subtitle (est.)",
+    "weights_scale": "title ~6% W, label under photo ~7% W, subtitle ~2% W",
+    "placement": "on the card: photo left, text right",
+    "line_breaks": "title + subtitle lines",
+    "kinetic": ["static"],
+    "readability": "medium; card text is cropped after the push-in"
+  },
+  "motion": {
+    "summary": "A hand slides the card in from the right with blur and holds it with a tiny drift. The view then jumps closer and tilts, a pen hand enters, scribbles a circle around the portrait and leaves; the card keeps rotating gently.",
+    "techniques": ["hand-gesture-prop", "path-draw-stroke", "collage-pop", "trail-motion-blur"],
+    "easing": "fast ease-out on the card entry; push-in ease-in-out; stroke draws at a hand-like uneven speed (est.)",
+    "timing": "card in 0.2–0.6 s; hold 0.53–2.0 s (measured); push-in ~2.0–2.5 s; pen hand in ~2.8 s, circle drawn ~3.0–3.4 s, hand out ~3.6 s; slow drift to 5.0 s",
+    "principles": "follow-through: card keeps drifting after the push; overlap: pen enters before the push settles",
+    "relationships": "the pen hand moves with the card, so the stroke stays locked to the portrait"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 2.0, "type": "zoom-through", "duration": 0.5, "basis": "estimated", "note": "push-in from medium to close on the card"}],
+    "rhythm": "reveal, hold, emphasise"
+  },
+  "camera_3d": {"moves": ["push-in", "dutch-roll"], "perspective": "flat collage with slight rotation", "parallax": "none", "lighting_materials": "photo cut-outs"},
+  "graphics": ["photo-frames", "hand-drawn-doodle", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis"],
+    "beats": [{"t": 0.6, "role": "setup", "what": "card held up"}, {"t": 3.2, "role": "emphasis", "what": "portrait circled by hand"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) cut-out hand PNGs parented to the card; trim-path stroke for the circle; 2D scale/rotation keyframes for the push",
+    "remotion_approach": "card + hand group with spring translateX; parent scale/rotate for the push; SVG path with strokeDashoffset for the circle; pen PNG following the path's point at length",
+    "assets_needed": "two cut-out hand photos (holding, writing), card art, portrait",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "FX",
+      "name": "Cut-out hand circles the key detail with a live pen stroke",
+      "technique_tags": ["hand-gesture-prop", "path-draw-stroke"],
+      "t_start": 2.8, "t_end": 3.6,
+      "what": "A photographic hand holding a pen enters, draws a loose circle around the important element in an accent colour and exits, leaving the stroke.",
+      "why_it_works": "A visible hand makes the emphasis feel human and deliberate; the wobble of the circle reads as hand-made, not UI.",
+      "sequence": ["pen hand slides in from the edge", "stroke draws around the target, slightly overshooting its start", "hand exits", "stroke stays"],
+      "timing_easing": "stroke ~0.4 s, uneven speed; hand in/out ~0.3 s each (est.)",
+      "requirements": "cut-out hand-with-pen photo, path around the target",
+      "suitable_for": "highlighting a face, a price, a clause, a chart point",
+      "unsuitable_for": "slick corporate looks",
+      "variations": "underline, arrow or tick instead of a circle",
+      "basis": "estimated"
+    },
+    {
+      "family": "COMP",
+      "name": "Held-object collage on grain paper",
+      "technique_tags": ["collage-pop", "hand-gesture-prop"],
+      "t_start": 0.2, "t_end": 2.5,
+      "what": "Greyscale hands present a flat graphic as if it were a physical card, on a speckled paper ground, with one colour accent.",
+      "why_it_works": "Greyscale photo plus one accent colour gives a tactile editorial collage feel cheaply.",
+      "sequence": ["hand + card slide in with blur", "hold with micro drift", "push closer with a slight tilt"],
+      "timing_easing": "entry ~0.4 s ease-out (est.)",
+      "requirements": "hand cut-outs, grain texture",
+      "suitable_for": "intros, profiles, product cards",
+      "unsuitable_for": "dark tech themes",
+      "variations": "hand holds a phone, ticket, or photo",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "tactile collage and the hand-drawn circle are charming and reusable; layout crops the text after the push",
+  "notable": false
+}

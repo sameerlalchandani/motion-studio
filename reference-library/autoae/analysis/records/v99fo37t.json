@@ -1,0 +1,104 @@
+{
+  "code": "v99fo37t",
+  "title": "UI Selector Animation Highlight from 1 Scrolling Text List",
+  "folder": "autoae-templates-05",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–14.97 s) + motion strip; timing cross-checked with 1 strip of landscape variant x2z2bbc5 3.2–4.4 s @15fps (19 frames)",
+  "content": {
+    "subject": "a vertical list of month names on a curved drum that steps one item at a time past a fixed pointer",
+    "purpose": "picker/selector beat that lands on one item from a list (month, option, category)",
+    "audience": "social and explainer viewers; UI-style content",
+    "genre": ["kinetic-typography", "ui-ux-walkthrough"],
+    "use_case": ["list-reveal", "timeline", "section-transition"],
+    "tone": ["minimal-editorial", "calm"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; fixed play-triangle pointer at left-middle; list column hugs the left third and bends along an arc so items above and below curve away",
+    "palette_note": "near-black #141414 ground; list in mid greys; the selected item alone goes pure white",
+    "lighting": "none; depth implied by grey falloff",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "selected item (white, larger) > neighbouring items (grey) > far items (dim, cut off by frame)"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded geometric sans, medium weight (Inter/SF-like, est.)",
+    "weights_scale": "list items ~5% W; selected item scales ~1.2x and switches to semibold white (est.)",
+    "placement": "left-aligned column, centre item at mid-height",
+    "line_breaks": "one word per row, ~11 rows visible",
+    "kinetic": ["slide-in", "highlight-box", "swap-replace"],
+    "readability": "high; each selection holds ~2 s"
+  },
+  "motion": {
+    "summary": "The list scrolls in from the bottom along a curved path, then steps up one row at a time like a picker wheel. Each step snaps fast, then the item under the pointer brightens and grows before relaxing back to grey ahead of the next step.",
+    "techniques": ["carousel-wheel", "ease-out-entrance", "glow-pulse"],
+    "easing": "fast snap with strong ease-in-out per step, no overshoot (measured on variant strip); highlight swell is slower ease-out (est.)",
+    "timing": "intro scroll 0.4–1.6 s; steps at ~3.6, 5.8, 8.1, 10.4, 12.8 s (flow peaks, measured from strip); each step ~0.2 s (measured: 3.60–3.80 s on variant); highlight peaks ~1.2 s after each step",
+    "principles": "anticipation absent; follow-through: highlight swell lags the scroll, so the eye reads 'arrive, then confirm'",
+    "relationships": "all rows share one vertical vector but bend on an arc (x offset by distance from centre); pointer is fixed, list moves"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 0.4, "type": "none", "duration": 0, "basis": "estimated", "note": "list scrolls on from empty frame with pointer already present"}],
+    "rhythm": "regular metronome: ~2.3 s per step, short snaps between long holds"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "faked cylinder: rows offset in x along an arc, no true perspective",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["icons"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "emphasis", "loop"],
+    "beats": [
+      {"t": 0.8, "role": "setup", "what": "list scrolls on past the pointer"},
+      {"t": 3.6, "role": "emphasis", "what": "first step lands, item brightens"},
+      {"t": 12.8, "role": "payoff", "what": "last step lands on the final item"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layer per item parented to a null; position keyframes on the null with easy ease; x-offset via expression from y distance; highlight via scale+fill keyframes on the active layer",
+    "remotion_approach": "map items to rows; translateY = (i - activeIndex) * rowH with spring per step; translateX = k * (dy/rowH)^2 for the arc; active row interpolates scale/colour on a delayed spring",
+    "assets_needed": "none; a pointer glyph",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "UI",
+      "name": "Curved picker wheel stepping past a fixed pointer",
+      "technique_tags": ["carousel-wheel", "ease-out-entrance"],
+      "t_start": 3.4, "t_end": 13.2,
+      "what": "A text list arranged on a bent column moves up exactly one row at a time while a pointer stays put. Rows further from the centre swing out sideways, so the list reads like a drum.",
+      "why_it_works": "The fixed pointer gives the eye an anchor, and the arc makes a flat list feel physical without any 3D.",
+      "sequence": ["hold on the current item", "list snaps up one row in ~0.2 s", "new item sits under the pointer", "hold ~2 s, repeat"],
+      "timing_easing": "0.2 s snap, ease-in-out, steps every ~2.3 s (measured from strip and flow peaks)",
+      "requirements": "an ordered list of short labels, one pointer glyph",
+      "suitable_for": "months, plans, options, countdowns of categories, 'which one?' hooks",
+      "unsuitable_for": "long phrases; lists over ~20 items",
+      "variations": "horizontal wheel; slot-machine random spin before landing; numbers instead of words",
+      "basis": "measured"
+    },
+    {
+      "family": "TXT",
+      "name": "Delayed confirm swell on the selected row",
+      "technique_tags": ["highlight-box", "glow-pulse"],
+      "t_start": 3.8, "t_end": 5.8,
+      "what": "After a row lands under the pointer it grows slightly and flips to bright white, then fades back to grey before the next step. The swell starts after the scroll stops.",
+      "why_it_works": "Separating 'move' from 'select' gives two readable beats instead of one blur.",
+      "sequence": ["scroll stops", "~0.5 s later the row scales ~1.2x and turns white", "holds", "relaxes to grey just before the next step"],
+      "timing_easing": "swell ~0.6 s ease-out, release ~0.4 s (est.)",
+      "requirements": "a selected state distinct from the rest (colour + weight)",
+      "suitable_for": "selectors, quizzes, menus, tab bars",
+      "unsuitable_for": "fast cutdowns under 1 s per item",
+      "variations": "pill background grows behind the row; underline draws instead",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "clean restraint and a nice cheap trick (arc offset) for depth; monotone and repetitive, no real payoff at the end",
+  "notable": false
+}

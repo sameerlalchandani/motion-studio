@@ -1,0 +1,432 @@
+{
+  "video": "video_012",
+  "topic": "Why a 16 GB Apple Silicon Mac beats a 32 GB PC: separate buildings with couriers vs one SoC with a shared meeting table (unified memory)",
+  "sampling": "4 contact sheets at 1 fps (63 frames) + 20 frame_strip close-ups (18 at 30 fps, 2 at 15 fps; 775 frames, about 26 s frame by frame) + measure_frame.py on 9 frames. Shots 5, 7 (18.3-21.2, 22.5-25.5), 17 and 19 internals are from the sheets only (est.).",
+  "shots": [
+    {
+      "id": 1, "start": 0.0, "end": 4.83,
+      "narration": "Why can a new Mac with only 16 gigs of RAM humiliate a PC with twice as much?",
+      "visual_concept": "Live benchmark race: silver MacBook (M5) vs dark gaming laptop (Intel Core Ultra 7). Mac counter runs ~3x faster, hits 100% with a green check. RAM sizes as big numerals under each laptop.",
+      "layout": "No narrator. Laptop pair centred in 0.30-0.62 H, chip stickers above each screen on tethers, '16 GB' / '32 GB' numerals under each laptop. Caption centred at 0.188 H.",
+      "elements": ["laptop-3d-render-pair", "live-percent-counter", "chip-sticker-badge", "ram-size-numeral", "progress-bar-on-screen"],
+      "caption_style": "keyword-box (blue: 16, humiliate, twice)",
+      "animations": [
+        {"what": "laptop pair enters", "type": "fly-in + motion blur", "from": "left (Mac) and right-bottom (PC)", "start": 0.0, "end": 0.4, "easing": "ease-out, already at speed on frame 0", "basis": "measured: f0-f12, burst 0.03-0.47 peak 0.07", "notes": "no overshoot"},
+        {"what": "race counters", "type": "linear live counter", "start": 0.0, "end": 3.0, "easing": "linear", "basis": "measured: Mac 8->56 over 39 f (1.23 %/f), PC 3->19 (0.41 %/f), ratio ~3.0", "notes": "red digits for PC, white then green for Mac"},
+        {"what": "M5 sticker pops out of the Mac screen", "type": "sticker pop-out on tether", "start": 0.63, "end": 0.8, "easing": "ease-out", "basis": "measured: f19-f24", "notes": "Intel sticker does the same at ~3.3 s (burst 3.27-3.5, est.)"},
+        {"what": "16 GB / 32 GB numerals", "type": "blur-in", "start": 1.5, "end": 1.6, "easing": "n/a", "basis": "estimated from sheets; 32 GB lands on 'twice' (3.84)", "notes": "these numerals persist into shot 19 and 20"}
+      ],
+      "transition_out": {"type": "hero-promote: stickers and numerals fade (f147-149), Mac exits bottom-left, PC scales to centre", "duration": 0.27, "basis": "measured f147-f155"},
+      "sfx_guess": "candidate tick/whoosh at 1.51-1.61 (0.19-0.27 s from nearest word start); otherwise unverifiable",
+      "pattern_ids": ["OBJ-FLYIN-BLUR", "TXT-LIVE-COUNTER", "OBJ-STICKER-POPOUT", "CAP-WORD-BLUR-IN", "CAP-KEYWORD-SELECT-BOX", "TRN-HERO-PROMOTE"]
+    },
+    {
+      "id": 2, "start": 4.83, "end": 7.6,
+      "narration": "To get it, you have to look at how a normal computer works.",
+      "visual_concept": "The PC laptop closes its lid, flips over to its underside, then the bottom panel comes off to show the motherboard.",
+      "layout": "Single centred object, 0.30-0.62 H. Still no narrator.",
+      "elements": ["laptop-3d-render", "laptop-underside", "motherboard-topdown"],
+      "caption_style": "keyword-box (blue: computer)",
+      "animations": [
+        {"what": "lid closes while laptop centres", "type": "3D hinge close + scale up", "start": 5.0, "end": 5.23, "easing": "ease-in-out", "basis": "measured: f150-f157"},
+        {"what": "laptop flips to underside", "type": "rotate ~180 deg about horizontal axis", "start": 5.47, "end": 5.7, "easing": "ease-in-out, settles by f175", "basis": "measured: f164-f171", "notes": "flow peak 44,698 px/s at 5.57 is a flip artefact"},
+        {"what": "bottom panel removed to reveal board", "type": "panel lift + fade", "start": 6.2, "end": 6.9, "easing": "ease-out (est.)", "basis": "estimated from sheets 6-7 s"}
+      ],
+      "transition_out": {"type": "continuous: camera tilts board from top-down to isometric (into shot 3)", "duration": 0.43, "basis": "measured f243-f256"},
+      "sfx_guess": "unverifiable (transients 4.86-5.9 all near words)",
+      "pattern_ids": ["OBJ-FLIP-REVEAL-UNDERSIDE", "CAP-KEYWORD-SELECT-BOX"]
+    },
+    {
+      "id": 3, "start": 7.6, "end": 9.1,
+      "narration": "Picture a huge company.",
+      "visual_concept": "Motherboard tilts to an isometric view and its components extrude into buildings: the board becomes a city (company campus).",
+      "layout": "Narrator rises into the bottom zone f234-f239. Stage moves up to 0.26-0.62 H.",
+      "elements": ["motherboard-isometric", "component-buildings"],
+      "caption_style": "keyword-box (blue: company.)",
+      "animations": [
+        {"what": "board tilts top-down -> isometric, chassis fades", "type": "camera orbit", "start": 8.1, "end": 8.53, "easing": "ease-in-out", "basis": "measured: f243-f256, burst 7.77-8.53 peak mid"},
+        {"what": "components extrude into buildings", "type": "vertical extrude", "start": 8.2, "end": 8.6, "easing": "ease-out (est.)", "basis": "measured start f246, settle ~f258"}
+      ],
+      "transition_out": {"type": "continuous push-in to processor building", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-ORBIT-REVEAL", "DIA-BOARD-CITY-EXTRUDE"]
+    },
+    {
+      "id": 4, "start": 9.1, "end": 11.4,
+      "narration": "The processor, the brain, is in one building.",
+      "visual_concept": "Processor building's windows light purple (CPU colour); camera pushes in on it. Label: PROCESSOR / Core Ultra 7 255HX / the brain.",
+      "layout": "Building centre-right; label top-left of stage at 0.29-0.32 H, x 98-358 px, on a hairline leader to the building.",
+      "elements": ["component-building", "lit-window-facade", "leader-label-3-line"],
+      "caption_style": "keyword-box legend-coloured (purple: processor)",
+      "animations": [
+        {"what": "windows light purple", "type": "facade fill-in", "start": 9.2, "end": 9.47, "easing": "linear-ish", "basis": "measured: f276-f284"},
+        {"what": "push-in on building", "type": "camera dolly", "start": 9.5, "end": 10.17, "easing": "ease-in-out", "basis": "measured: f285-f305, burst 9.13-10.1"},
+        {"what": "label lines", "type": "line-by-line blur-in", "start": 9.17, "end": 10.27, "easing": "2-frame blur", "basis": "measured: line 1 f275, line 2 f282, line 3 'the brain' f308 (spoken 10.04)"}
+      ],
+      "transition_out": {"type": "truck pan to GPU building", "duration": 0.83, "basis": "measured via burst 11.37-12.2 (ease-in-out)"},
+      "sfx_guess": "candidate at 9.34 (0.18 s from word; windows lighting)",
+      "pattern_ids": ["DIA-BOARD-CITY-EXTRUDE", "CAP-KEYWORD-LEGEND-COLOUR", "TXT-LEADER-CALLOUT", "CAM-ZOOM-DIVE"]
+    },
+    {
+      "id": 5, "start": 11.4, "end": 15.2,
+      "narration": "The graphics card, the eyes, is in another with its own little archive.",
+      "visual_concept": "Green GPU building (RTX 5060 Laptop GPU, 'the eyes') with an eye-like lens on its side; its VRAM annex (GDDR7 8 GB) lights on 'archive'.",
+      "layout": "Building centre, label top-left, second label bottom-left for the annex.",
+      "elements": ["component-building", "lit-window-facade", "leader-label-3-line", "annex-block"],
+      "caption_style": "keyword-box legend-coloured (green: graphics; yellow-green: archive)",
+      "animations": [
+        {"what": "pan to GPU building and green fill", "type": "truck + facade fill-in", "start": 11.37, "end": 12.2, "easing": "ease-in-out", "basis": "measured burst; fill est."},
+        {"what": "annex label + light", "type": "blur-in + glow", "start": 14.6, "end": 14.9, "easing": "n/a", "basis": "estimated from sheets"}
+      ],
+      "transition_out": {"type": "truck pan to RAM building (events 15.467 is this pan, not a cut)", "duration": 0.53, "basis": "measured f456-f472"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-BOARD-CITY-EXTRUDE", "CAM-TRUCK-PAN", "CAP-KEYWORD-LEGEND-COLOUR", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 6, "start": 15.2, "end": 18.3,
+      "narration": "And the RAM, the main archives, is somewhere else again.",
+      "visual_concept": "RAM building (wide low block) lights gold. Label RAM · 32 GB / 2x DDR5 SO-DIMM / the main archives. Pull-out to show all three buildings far apart.",
+      "layout": "Label bottom-left of stage. Wide shot holds three buildings in 0.30-0.60 H.",
+      "elements": ["component-building", "lit-window-facade", "leader-label-3-line"],
+      "caption_style": "keyword-box legend-coloured (gold: RAM); blue: else",
+      "animations": [
+        {"what": "gold facade fill", "type": "facade fill-in", "start": 15.73, "end": 15.83, "easing": "fast", "basis": "measured: f472-f475"},
+        {"what": "pull-out to wide", "type": "camera dolly out", "start": 17.53, "end": 18.03, "easing": "ease-in-out", "basis": "measured via burst"}
+      ],
+      "transition_out": {"type": "continuous (same set)", "duration": 0.0, "basis": "estimated"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-BOARD-CITY-EXTRUDE", "CAP-KEYWORD-LEGEND-COLOUR", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 7, "start": 18.3, "end": 25.5,
+      "narration": "So when they work on the same file, they have to make photocopies and send couriers down a narrow highway. It's slow and it wastes energy.",
+      "visual_concept": "FILE tags pop on two buildings; a photocopier spits pages ('COPY'); courier scooters ride a road between buildings. Camera snaps down to street level: PCIe 5.0 x16 / 64 GB/s 'the narrow highway' vs GPU MEMORY 384 GB/s. Couriers queue; the road glows orange-hot on 'energy'.",
+      "layout": "Wide isometric, then street-level close-up filling 0.26-0.62 H; small mono labels on the board surface.",
+      "elements": ["file-tag", "photocopier-prop", "paper-sheets", "courier-scooters", "road-trace", "spec-label", "heat-glow"],
+      "caption_style": "keyword-box (blue: photocopies, narrow, slow, energy)",
+      "animations": [
+        {"what": "copier outputs pages, 'COPY' tag", "type": "stack spawn", "start": 21.5, "end": 21.6, "easing": "n/a", "basis": "measured: f645-f647"},
+        {"what": "snap zoom to street level", "type": "3 one-frame scale jumps ~4 f apart with slow drift between", "start": 21.83, "end": 22.13, "easing": "stepped", "basis": "measured: jumps at f655->656, f659->660, f663->664 (events 21.9, 22.033)"},
+        {"what": "couriers drive", "type": "linear travel along road", "start": 22.1, "end": 25.1, "easing": "linear", "basis": "estimated"}
+      ],
+      "transition_out": {"type": "rush pull-out back up through the city (accelerating), then in-place board swap", "duration": 0.9, "basis": "measured f765-f797"},
+      "sfx_guess": "unverifiable (transients 19.09-25.86 all within 0.1 s of words)",
+      "pattern_ids": ["CAM-SNAP-ZOOM-STEPS", "DIA-BOARD-CITY-EXTRUDE", "TXT-SPEC-LABEL-FADE"]
+    },
+    {
+      "id": 8, "start": 25.5, "end": 27.1,
+      "narration": "But on an Apple Silicon chip,",
+      "visual_concept": "Camera rushes back up to a top-down view of the PC board in its chassis; the board dissolves in place into the Apple M5 package on the same chassis; a thin ring ripples out from the chip.",
+      "layout": "Chassis centred 0.30-0.55 H.",
+      "elements": ["motherboard-topdown", "m5-package-render", "ripple-ring", "guide-hairlines"],
+      "caption_style": "keyword-box (blue: Apple)",
+      "animations": [
+        {"what": "rush pull-out", "type": "camera dolly out, accelerating", "start": 25.57, "end": 26.43, "easing": "ease-in", "basis": "measured f767-f792; events 25.77-26.27 are this move"},
+        {"what": "board swap", "type": "in-place cross-dissolve", "start": 26.43, "end": 26.57, "easing": "linear", "basis": "measured f793-f797"},
+        {"what": "ring ripple", "type": "expanding thin circle, fades", "start": 26.67, "end": 26.87, "easing": "ease-out", "basis": "measured f801-f806"}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-ZOOM-DIVE", "TRN-BLUR-DISSOLVE", "FX-RIPPLE-SPREAD"]
+    },
+    {
+      "id": 9, "start": 27.1, "end": 29.87,
+      "narration": "they broke all of that. It's called an SoC,",
+      "visual_concept": "Fracture guide rectangles flash, then the whole laptop chassis and board shatter into shards that tumble away, leaving only the M5 package floating on black. Sheen sweeps it. Bracket label 'SoC' on the left.",
+      "layout": "Chip centred ~0.30-0.48 H, 330 px wide (est.).",
+      "elements": ["m5-package-render", "shatter-shards", "bracket-label"],
+      "caption_style": "keyword-box (blue: broke, SoC.)",
+      "animations": [
+        {"what": "fracture guides", "type": "hairline rectangles flash", "start": 27.23, "end": 27.33, "easing": "n/a", "basis": "measured f817-f820"},
+        {"what": "chassis shatters away", "type": "shards rotate and fall outward with blur", "start": 27.37, "end": 27.8, "easing": "ease-in", "basis": "measured f821-f834; burst 27.27-27.8 ease-in"},
+        {"what": "sheen", "type": "diagonal specular sweep", "start": 28.33, "end": 28.5, "easing": "linear", "basis": "measured f850-f855; second sheen f883-f887"},
+        {"what": "SoC bracket label", "type": "hairline bracket + blur-in", "start": 29.1, "end": 29.17, "easing": "n/a", "basis": "measured f873-f875"}
+      ],
+      "transition_out": {"type": "continuous (lid wipe)", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate at 28.11 (0.17 s from word), weak",
+      "pattern_ids": ["FX-SHATTER-ISOLATE", "FX-SHEEN-SWEEP", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 10, "start": 29.87, "end": 34.9,
+      "narration": "a system on a chip. The processor and the graphics are one chip now, with the memory right beside them.",
+      "visual_concept": "The M5 lid wipes away to reveal a die-shot floorplan. On each spoken name its region tints in the legend colour: CPU purple, GPU green, memory packages gold. Labels: SoC System on a Chip, CPU · 10 CORES, GPU, ONE DIE, UNIFIED MEMORY · 16 GB, ON THE SAME PACKAGE.",
+      "layout": "Chip centred, labels on hairline brackets below and left.",
+      "elements": ["m5-package-render", "die-floorplan", "region-tint", "bracket-label"],
+      "caption_style": "keyword-box legend-coloured (blue: System, one; green: graphics)",
+      "animations": [
+        {"what": "lid wipe reveal", "type": "left-to-right hard wipe with bright edge line", "start": 29.9, "end": 30.17, "easing": "linear-ish", "basis": "measured f897-f905"},
+        {"what": "bracket label types 'System on a Chip'", "type": "type-on", "start": 29.9, "end": 30.6, "easing": "n/a", "basis": "estimated from sheets 35-36 s and strip"},
+        {"what": "CPU region tints purple", "type": "region colour fill", "start": 31.13, "end": 31.3, "easing": "fast fade", "basis": "measured start f935"},
+        {"what": "GPU and memory tints", "type": "region colour fill", "start": 31.9, "end": 33.9, "easing": "fast fade", "basis": "estimated from sheets (32, 34 s)"}
+      ],
+      "transition_out": {"type": "continuous push-in", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-REGION-TINT-LEGEND", "TXT-LEADER-CALLOUT", "CAP-KEYWORD-LEGEND-COLOUR"]
+    },
+    {
+      "id": 11, "start": 34.9, "end": 38.9,
+      "narration": "The RAM is literally soldered a few millimeters from the brain. No more couriers.",
+      "visual_concept": "Slow push-in to the gold memory packages; on 'soldered' one package hinges up to show its solder-ball grid, then lies back. A tiny dimension bracket marks the gap to the die; three bright traces draw between memory and die on 'brain'.",
+      "layout": "Macro of the package filling the stage width.",
+      "elements": ["memory-package", "solder-ball-grid", "dimension-bracket", "trace-lines", "leader-label"],
+      "caption_style": "keyword-box (gold: RAM; blue: millimeters; red: couriers)",
+      "animations": [
+        {"what": "push-in", "type": "camera dolly", "start": 34.97, "end": 37.2, "easing": "ease-in-out", "basis": "measured burst"},
+        {"what": "sheen on memory", "type": "specular sweep", "start": 35.9, "end": 36.03, "easing": "linear", "basis": "measured f1077-f1081"},
+        {"what": "package flips up to show solder balls", "type": "hinge lift", "start": 36.03, "end": 36.2, "easing": "ease-out", "basis": "measured f1081-f1086; lies back f1098-f1102"},
+        {"what": "dimension bracket", "type": "draw-on", "start": 37.0, "end": 37.17, "easing": "n/a", "basis": "measured f1110-f1115"},
+        {"what": "traces draw", "type": "line draw", "start": 37.7, "end": 37.8, "easing": "n/a", "basis": "measured f1131-f1134"}
+      ],
+      "transition_out": {"type": "continuous push into the memory package", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["CAM-ZOOM-DIVE", "OBJ-FLIP-REVEAL-UNDERSIDE", "DIA-DIMENSION-CALLOUT", "FX-SHEEN-SWEEP", "CAP-KEYWORD-LEGEND-COLOUR"]
+    },
+    {
+      "id": 12, "start": 38.9, "end": 43.9,
+      "narration": "Now everyone sits around the same meeting table. The processor puts a document on the table.",
+      "visual_concept": "Camera dives into the gold memory package; a round disc embosses out of its surface, the camera tilts to an oblique view and the disc is now a round meeting table labelled UNIFIED MEMORY 16 GB. CPU (purple) and GPU (green) die-monitors slide up to it like chairs. A paper document lands on the table.",
+      "layout": "Table centred 0.30-0.52 H; CPU bottom-left, GPU bottom-right; label top-centre.",
+      "elements": ["memory-package", "round-table", "cpu-monitor", "gpu-monitor", "document-paper", "top-label"],
+      "caption_style": "keyword-box (blue: everyone, document)",
+      "animations": [
+        {"what": "dive into memory package", "type": "camera push", "start": 39.37, "end": 39.73, "easing": "ease-in-out", "basis": "measured f1180-f1191"},
+        {"what": "disc embosses", "type": "ghost circle brightens to solid rim", "start": 39.73, "end": 39.97, "easing": "ease-out", "basis": "measured f1192-f1199"},
+        {"what": "tilt to oblique", "type": "camera orbit", "start": 40.23, "end": 40.37, "easing": "ease-in-out", "basis": "measured f1207-f1211"},
+        {"what": "CPU/GPU monitors arrive", "type": "slide in from lower corners", "start": 40.3, "end": 41.4, "easing": "ease-out", "basis": "estimated; burst 40.13-41.43 ease-out"},
+        {"what": "document drops on table", "type": "drop-in", "start": 42.43, "end": 42.77, "easing": "ease-out", "basis": "measured via burst (est. frames)"}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate at 39.72 (strength 1.58, 0.12 s from 'everyone'), coincides with the emboss start",
+      "pattern_ids": ["DIA-MORPH-INTO-METAPHOR", "CAM-ZOOM-DIVE", "CAM-ORBIT-REVEAL", "TXT-SPEC-LABEL-FADE"]
+    },
+    {
+      "id": 13, "start": 43.9, "end": 47.2,
+      "narration": "And right away, the graphics can read it without making a copy.",
+      "visual_concept": "A thin green beam leaves the GPU monitor, travels across the table and hits the document; the document's lines highlight green one by one. On 'copy' a red dashed empty slot with a red X appears next to the document.",
+      "layout": "Same table set.",
+      "elements": ["read-beam", "document-highlight", "ghost-slot-dashed", "red-x"],
+      "caption_style": "keyword-box legend-coloured (green: graphics; red: copy.)",
+      "animations": [
+        {"what": "beam travels GPU -> document", "type": "comet line", "start": 44.8, "end": 45.4, "easing": "linear", "basis": "measured f1344-f1362, lands on 'read' 45.34"},
+        {"what": "lines highlight green", "type": "highlighter wipe per line, ~2-3 f/line", "start": 45.5, "end": 46.2, "easing": "linear", "basis": "measured from f1365"},
+        {"what": "ghost slot + X", "type": "dashed rect draw + X", "start": 46.4, "end": 46.7, "easing": "n/a", "basis": "estimated from sheet 47 s"}
+      ],
+      "transition_out": {"type": "continuous", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "candidate at 46.02 (0.12 s from word), weak",
+      "pattern_ids": ["FX-READ-BEAM-HIGHLIGHT", "DIA-GHOST-SLOT-ZERO", "CAP-KEYWORD-LEGEND-COLOUR"]
+    },
+    {
+      "id": 14, "start": 47.2, "end": 49.5,
+      "narration": "Zero copies, zero couriers.",
+      "visual_concept": "A glossy red 3D '0' drops into the empty copy slot with a ring ripple and a COPIES leader label; a red wireframe courier scooter appears under the table and a second '0' drops onto it (COURIERS).",
+      "layout": "Zeros sit right of the document and bottom-centre between the monitors.",
+      "elements": ["zero-numeral-3d", "ghost-slot-dashed", "wireframe-courier", "ripple-ring", "leader-label"],
+      "caption_style": "keyword-box legend-coloured (red: copies., couriers.)",
+      "animations": [
+        {"what": "'0' drops into slot", "type": "fall + squash + ring", "start": 47.43, "end": 47.6, "easing": "ease-in fall, impact ring ease-out to f1440", "basis": "measured f1423-f1429 (spoken 'Zero' 47.38)"},
+        {"what": "COPIES label", "type": "leader + blur-in", "start": 47.7, "end": 47.73, "easing": "n/a", "basis": "measured f1431"},
+        {"what": "wireframe courier then second '0'", "type": "outline fade + drop", "start": 48.37, "end": 48.6, "easing": "ease-in", "basis": "measured f1451-f1458"}
+      ],
+      "transition_out": {"type": "reverse unwind: table sinks back into the package, pull-out, lid returns", "duration": 1.3, "basis": "measured f1488-f1526"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-GHOST-SLOT-ZERO", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 15, "start": 49.5, "end": 50.9,
+      "narration": "That's a big reason",
+      "visual_concept": "The metaphor unwinds: table and players fade and sink into the gold package, camera pulls out to the whole chip, tints drain and the M5 lid crossfades back.",
+      "layout": "Chip grows back to full width.",
+      "elements": ["round-table", "memory-package", "m5-package-render"],
+      "caption_style": "standard",
+      "animations": [
+        {"what": "table sinks and fades", "type": "reverse emboss", "start": 49.6, "end": 50.13, "easing": "ease-in-out", "basis": "measured f1488-f1504"},
+        {"what": "pull-out to whole chip", "type": "camera dolly out", "start": 50.17, "end": 50.57, "easing": "ease-out", "basis": "measured f1505-f1517"},
+        {"what": "lid returns", "type": "cross-dissolve", "start": 50.6, "end": 50.77, "easing": "linear", "basis": "measured f1518-f1523"}
+      ],
+      "transition_out": {"type": "snap scale-down (1-frame jump to ~40% then continues shrinking)", "duration": 0.03, "basis": "measured f1526->f1527 (events 50.9)"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["DIA-MORPH-INTO-METAPHOR", "CAM-ZOOM-DIVE", "CAM-SNAP-ZOOM-STEPS"]
+    },
+    {
+      "id": 16, "start": 50.9, "end": 52.2,
+      "narration": "these chips run heavy video editing apps",
+      "visual_concept": "The small chip drops into an open MacBook's x-ray logic board (labels LOGIC BOARD, APPLE M5); the screen powers on with a Final Cut Pro timeline (label FINAL CUT PRO).",
+      "layout": "Laptop centred 0.30-0.62 H.",
+      "elements": ["m5-package-render", "laptop-3d-render", "xray-logic-board", "redrawn-app-ui", "leader-label"],
+      "caption_style": "keyword-box (blue: chips, video)",
+      "animations": [
+        {"what": "laptop rises from below", "type": "fly-in + motion blur", "start": 50.93, "end": 51.1, "easing": "ease-out", "basis": "measured f1528-f1533"},
+        {"what": "chip drops into board", "type": "absorb / dock", "start": 51.13, "end": 51.3, "easing": "ease-in", "basis": "measured f1534-f1539"},
+        {"what": "screen powers on + sheen", "type": "2-frame cut-on + specular sweep", "start": 51.47, "end": 51.63, "easing": "n/a", "basis": "measured f1544-f1549"}
+      ],
+      "transition_out": {"type": "swap to second laptop with LM Studio (est.)", "duration": 0.3, "basis": "estimated; burst 52.1-52.73"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["OBJ-ABSORB-INTO", "OBJ-FLYIN-BLUR", "UI-REDRAWN-INTERFACE", "FX-SHEEN-SWEEP", "TXT-LEADER-CALLOUT"]
+    },
+    {
+      "id": 17, "start": 52.2, "end": 53.9,
+      "narration": "or AI models",
+      "visual_concept": "MacBook running LM Studio with a live % counter ('Unified memory, in plain words' prompt).",
+      "layout": "Laptop centred.",
+      "elements": ["laptop-3d-render", "redrawn-app-ui", "live-percent-counter"],
+      "caption_style": "keyword-box (blue: AI)",
+      "animations": [
+        {"what": "counter runs", "type": "live counter", "start": 52.5, "end": 53.9, "easing": "linear (est.)", "basis": "estimated from sheets"}
+      ],
+      "transition_out": {"type": "pull-out to two-laptop race (est.)", "duration": 0.5, "basis": "estimated; burst 53.23-53.8"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-REDRAWN-INTERFACE", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 18, "start": 53.9, "end": 56.8,
+      "narration": "right on your laptop, ridiculously smoothly,",
+      "visual_concept": "Second race: MacBook Air M5 2026 vs Lenovo Legion 5. A LocalScore source tag and horizontal bar chart (Qwen2.5 14B generation tokens/s): Apple M4 16 GB 9.0 green vs RTX 4060 Ti 8 GB 3.5 red. A green '2.6x' stamp slams onto the bars.",
+      "layout": "Laptops top half of stage, bars + source tag below, ~0.45-0.60 H.",
+      "elements": ["laptop-3d-render-pair", "live-percent-counter", "horizontal-bar-chart", "source-footnote", "verdict-stamp", "ripple-ring"],
+      "caption_style": "keyword-box (blue: laptop,)",
+      "animations": [
+        {"what": "source tag + row labels", "type": "blur-in", "start": 54.37, "end": 54.53, "easing": "n/a", "basis": "measured f1631-f1636"},
+        {"what": "bars + counters grow", "type": "bar grow with synced numbers", "start": 54.53, "end": 54.93, "easing": "expo-out (est. from value spacing)", "basis": "measured f1636-f1648: 1.9, 3.4, 4.8, 5.9, 6.8, 7.5, 8.0, 8.4, 8.7, 8.8, 8.9, 9.0"},
+        {"what": "2.6x stamp", "type": "oversize slam at ~-20 deg + ring", "start": 55.0, "end": 55.13, "easing": "ease-in to impact", "basis": "measured f1650-f1653, ring f1656-f1661"}
+      ],
+      "transition_out": {"type": "cut/swap back to hero laptops (est.)", "duration": 0.0, "basis": "estimated from sheets"},
+      "sfx_guess": "candidate at 54.54 (strength 1.85, 0.12 s from word) = bar start",
+      "pattern_ids": ["DIA-BAR-COUNT", "OBJ-STAMP-SLAM", "TXT-SOURCE-FOOTNOTE", "TXT-LIVE-COUNTER"]
+    },
+    {
+      "id": 19, "start": 56.8, "end": 57.5,
+      "narration": "even with less RAM on paper.",
+      "visual_concept": "Callback to the opening race pair with the 16 GB / 32 GB numerals.",
+      "layout": "As shot 1, smaller.",
+      "elements": ["laptop-3d-render-pair", "ram-size-numeral", "live-percent-counter"],
+      "caption_style": "keyword-box (blue: less)",
+      "animations": [],
+      "transition_out": {"type": "laptops fade out (4 f) under persistent GB numerals, chip and PC parts fade/pop in", "duration": 0.13, "basis": "measured f1723-f1729"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["TXT-LIVE-COUNTER", "OBJ-OVERLAY-RESLOT"]
+    },
+    {
+      "id": 20, "start": 57.5, "end": 61.5,
+      "narration": "What matters isn't just how much memory you have. It's who gets to share it.",
+      "visual_concept": "Under the same numerals: the M5 package (16 GB) vs the PC's separate parts (CPU, GPU, RAM stick, VRAM chips, 32 GB). '8 GB' tags the VRAM. On 'share' the M5's CPU and GPU regions beam light into the shared memory while the PC parts show red break marks between them.",
+      "layout": "Chip left, parts cluster right, numerals under each, ~0.30-0.52 H.",
+      "elements": ["m5-package-render", "pc-parts-cluster", "ram-size-numeral", "light-beams", "red-break-mark"],
+      "caption_style": "keyword-box legend-coloured (gold: memory; blue: share)",
+      "animations": [
+        {"what": "PC parts pop in", "type": "stagger pop, ~1 f apart", "start": 57.63, "end": 57.8, "easing": "ease-out", "basis": "measured f1729-f1734"},
+        {"what": "sheen on chip", "type": "specular sweep", "start": 57.9, "end": 58.03, "easing": "linear", "basis": "measured f1737-f1741"},
+        {"what": "share beams", "type": "light beams + tint", "start": 60.3, "end": 60.5, "easing": "n/a", "basis": "estimated from sheets 60-61 s"}
+      ],
+      "transition_out": {"type": "stage fades to black in 2 frames", "duration": 0.07, "basis": "measured f1844-f1846"},
+      "sfx_guess": "candidate at 57.89 (0.13 s from word) = chip sheen",
+      "pattern_ids": ["OBJ-STAGGER-POP", "OBJ-OVERLAY-RESLOT", "FX-SHEEN-SWEEP", "DIA-REGION-TINT-LEGEND"]
+    },
+    {
+      "id": 21, "start": 61.5, "end": 62.74,
+      "narration": "Follow for the next one.",
+      "visual_concept": "Profile pill (avatar, speedy_devv, white Follow button) blurs in and flips to grey Following.",
+      "layout": "Pill centred at ~0.50 H; caption at 0.188 H.",
+      "elements": ["profile-follow-pill"],
+      "caption_style": "keyword-box (blue: Follow)",
+      "animations": [
+        {"what": "pill blurs in", "type": "blur-in", "start": 61.63, "end": 61.67, "easing": "n/a", "basis": "measured f1849-f1850"},
+        {"what": "Follow -> Following", "type": "button state flip with press dip", "start": 61.93, "end": 62.0, "easing": "n/a", "basis": "measured f1858-f1860"}
+      ],
+      "transition_out": {"type": "end", "duration": 0.0, "basis": "measured"},
+      "sfx_guess": "unverifiable",
+      "pattern_ids": ["UI-FOLLOW-ENDCARD", "CAP-KEYWORD-SELECT-BOX"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "CAP-KEYWORD-LEGEND-COLOUR", "name": "Keyword selection box tinted in the stage legend colour", "time_range": "9.17-61.0",
+      "description": "Same 2-handle selection box as CAP-KEYWORD-SELECT-BOX, but stroke, fill and handles take the colour of the entity on stage: purple = CPU, green = GPU, gold = RAM/memory, red = the bad thing (couriers, copies). Neutral keywords keep the default blue. The caption becomes a live legend for the diagram.",
+      "sequence": ["word blurs in (1 f)", "box builds 2-3 f later in the entity colour", "stage element of the same colour lights within ~0.1-0.3 s"],
+      "duration_s": 0.1, "easing": "as CAP-KEYWORD-SELECT-BOX",
+      "visual_requirements": "a fixed colour legend per concept, defined once and reused by caption and stage",
+      "reproduction": "Pass a legend key to the caption word; box component reads stroke/fill from a theme map {cpu:'#B888E8', gpu:'#88B828', ram:'#E8C858', bad:'#E84868', neutral:'#4878D8'}",
+      "measurements": {"colors": ["purple stroke ~#B888E8, fill ~#281838", "green stroke ~#88B828, fill ~#182808", "gold stroke ~#E8C858, fill ~#282808", "red stroke ~#E84868, fill ~#280808", "blue stroke ~#4878D8, fill ~#081828"], "position": "caption centre 0.188 H"},
+      "basis": "measured (f265, f300, f370, f500, f1170, f1405; colours quantised to 16-level bins)"
+    },
+    {
+      "id": "OBJ-FLIP-REVEAL-UNDERSIDE", "name": "Object flips or hinges up to show its underside", "time_range": "5.0-5.83, 36.03-36.73",
+      "description": "To say 'look inside / how it's attached', the object is turned over instead of cut to a new view. The laptop closes and flips 180 deg to its vented underside; later a memory package hinges up on one edge to show its solder-ball grid, then lies back.",
+      "sequence": ["f150-157: lid closes while scaling to centre", "f164-171: flip about horizontal axis", "f175: settled", "(memory) f1081-1086 hinge up, f1098-1102 back down"],
+      "duration_s": 0.23, "easing": "ease-in-out for the flip, ease-out for the hinge",
+      "visual_requirements": "3D render (or two-sided card) with a detailed underside",
+      "reproduction": "Remotion/three: rotateX via interpolate with Easing.inOut(Easing.cubic) over 7 f; swap to back face at 90 deg if using 2D cards",
+      "measurements": {"position": "centred, 0.30-0.62 H"},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-BOARD-CITY-EXTRUDE", "name": "Circuit board becomes an isometric city", "time_range": "8.1-25.5",
+      "description": "Top-down motherboard tilts to isometric and its chips extrude into buildings (processor tower, GPU block, long RAM block). Each building's windows light in its legend colour when named, with a 3-line label (role / real part / metaphor). Traces become roads that carry courier scooters.",
+      "sequence": ["f243-256: tilt", "f246-258: extrude", "per building: windows fill 4-8 f, label lines blur in on words"],
+      "duration_s": 0.45, "easing": "ease-in-out tilt, ease-out extrude",
+      "visual_requirements": "real board layout redrawn as isometric blocks with window grids; legend colours",
+      "reproduction": "three.js/R3F boxes extruded from a board texture; window emissive colour animated per building",
+      "measurements": {"label": "x 98-358 px, two rows 22-25 px tall, #DADADA / #ADADAD"},
+      "basis": "measured"
+    },
+    {
+      "id": "CAM-SNAP-ZOOM-STEPS", "name": "Stepped snap zoom", "time_range": "21.83-22.13, 50.9",
+      "description": "Instead of a smooth push, framing jumps in 1-frame scale steps (~1.4-1.6x each) every ~4 frames with slow drift between, landing at street level. The same 1-frame snap is used outward at 50.9 (full chip to ~40%).",
+      "sequence": ["f655->656 jump", "f659->660 jump", "f663->664 jump to street level"],
+      "duration_s": 0.3, "easing": "stepped",
+      "visual_requirements": "high-res scene that survives 3-4x scale",
+      "reproduction": "scale = base * 1.5^floor((frame-start)/4) plus a small linear drift",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "FX-SHATTER-ISOLATE", "name": "Surroundings shatter away to isolate the hero", "time_range": "27.23-27.8",
+      "description": "On 'broke', hairline fracture rectangles flash over the chassis, then everything except the hero chip breaks into angular shards that rotate and fall outward with blur and fade, leaving the chip alone on black.",
+      "sequence": ["f817-820 fracture guides", "f821 shards separate", "f834 black around chip"],
+      "duration_s": 0.47, "easing": "ease-in (gravity)",
+      "visual_requirements": "background layer split into Voronoi/rect shards; hero on its own layer",
+      "reproduction": "pre-cut shard polygons; per-shard random rotation and outward + down velocity, opacity to 0, motion blur",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-REGION-TINT-LEGEND", "name": "Die regions tint in legend colours as they are named", "time_range": "29.9-34.0, 60.3",
+      "description": "A lid wipe (8 f, bright edge line) reveals a die-shot floorplan; then each functional region floods with its legend colour on the spoken word (CPU purple, GPU green, memory gold) and gets a bracket label. The tints are reused later as the 'sharing' beams.",
+      "sequence": ["f897-905 wipe", "f935 CPU purple", "~f956 GPU green", "~f1016 memory gold"],
+      "duration_s": 0.2, "easing": "fast fade per region",
+      "visual_requirements": "die-shot style floorplan with region masks",
+      "reproduction": "region masks over a die image; mix-blend colour layer opacity 0->0.8 over 4-6 f on word timestamps",
+      "measurements": {"colors": ["purple ~#B888E8", "green ~#88B828", "gold ~#E8C858"]},
+      "basis": "measured (wipe, CPU); estimated (GPU, memory)"
+    },
+    {
+      "id": "DIA-MORPH-INTO-METAPHOR", "name": "Real part morphs into the metaphor object and back", "time_range": "39.37-41.4, 49.6-50.77",
+      "description": "The camera dives into the memory package; a disc embosses out of its surface and a tilt turns it into a round meeting table labelled UNIFIED MEMORY. CPU and GPU arrive as monitors-on-stands. After the payoff the whole thing plays in reverse back to the chip, so the metaphor is shown to be the chip.",
+      "sequence": ["f1180-1191 dive", "f1192-1199 emboss", "f1207-1211 tilt", "reverse f1488-1523"],
+      "duration_s": 1.0, "easing": "ease-in-out",
+      "visual_requirements": "metaphor object textured with the real part's surface (same gold, same part numbers)",
+      "reproduction": "share one texture between chip face and table top; animate extrusion + camera pitch; reverse the same timeline for exit",
+      "measurements": {},
+      "basis": "measured"
+    },
+    {
+      "id": "FX-READ-BEAM-HIGHLIGHT", "name": "Reader beam then line-by-line highlight", "time_range": "44.8-46.2",
+      "description": "A thin comet beam in the reader's legend colour (green GPU) travels from the reader to the shared document; on arrival the document's lines highlight in that colour one by one. Shows access without copying.",
+      "sequence": ["f1344 beam leaves GPU", "f1362 hits document", "f1365+ line highlights ~2-3 f each"],
+      "duration_s": 1.0, "easing": "linear",
+      "visual_requirements": "document card with distinct text lines",
+      "reproduction": "SVG path with animated stroke-dashoffset + glow; highlight rects scaleX 0->1 staggered",
+      "measurements": {"colors": ["green ~#88B828"]},
+      "basis": "measured"
+    },
+    {
+      "id": "DIA-GHOST-SLOT-ZERO", "name": "Absence shown as a red ghost slot filled by a dropped zero", "time_range": "46.4-48.6",
+      "description": "Where the old way would put a copy, a red dashed empty rectangle with an X appears (and a red wireframe courier). On 'Zero' a glossy red 3D '0' drops into the slot, squashes, sends a ring ripple, and a leader label names it (COPIES, COURIERS).",
+      "sequence": ["ghost slot + X", "f1423-1428 '0' falls", "f1429 impact + ring to f1440", "f1431 label"],
+      "duration_s": 0.2, "easing": "ease-in fall, ease-out ring",
+      "visual_requirements": "3D numeral asset, dashed red outline style",
+      "reproduction": "translateY with Easing.in(Easing.quad) over 6 f, scaleY 0.9 squash on impact frame, ring scale 1->2 opacity 1->0 over 10 f",
+      "measurements": {"colors": ["red ~#E84868"]},
+      "basis": "measured"
+    }
+  ]
+}

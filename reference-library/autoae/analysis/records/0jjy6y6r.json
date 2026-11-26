@@ -1,0 +1,85 @@
+{
+  "code": "0jjy6y6r",
+  "title": "Chronological Timeline Animation to 1 Title Reveal",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–4.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a vertical year ruler scrolls upward with motion blur, tilts and whips out, leaving a glowing stage where a title types on",
+    "purpose": "time-travel style opener that lands on a title",
+    "audience": "history, documentary and retrospective content",
+    "genre": ["history-documentary", "maps-timelines-geo"],
+    "use_case": ["timeline", "title-card", "intro"],
+    "tone": ["dramatic-cinematic", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; vertical ruler line right of centre with year labels on its left; title centred after the exit",
+    "palette_note": "black frame with deep rust-orange radial glow, burnt-orange ruler and ticks, white condensed year numerals, white thin title",
+    "lighting": "central warm glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "year numerals > ruler > title"
+  },
+  "typography": {
+    "present": true,
+    "faces": "condensed bold grotesk numerals (Bebas-like) + geometric sans regular title (est.)",
+    "weights_scale": "years ~12% W condensed bold; title ~6% W regular",
+    "placement": "years left of the ruler; title centred",
+    "line_breaks": "one year per tick; title single line",
+    "kinetic": ["typewriter", "other:scroll-roll"],
+    "readability": "years readable only when slowed; title high"
+  },
+  "motion": {
+    "summary": "Years scroll up a ruler fast with vertical blur, decelerating as the frame pulls back, then the ruler tilts and flings out of frame. A beat later the title types on in the empty glow.",
+    "techniques": ["trail-motion-blur", "ease-out-entrance"],
+    "easing": "ease-in-out scroll peaking ~0.7 s; snap tilt-out ~1.3–1.6 s (strip second hump) (est.)",
+    "timing": "scroll 0.0–1.2 s; tilt and exit 1.2–1.6 s; title types 1.9–3.0 s; hold to 5.0 s (estimated from sheet and strip)",
+    "principles": "anticipation: the scroll slows before the fling",
+    "relationships": "ruler and labels move as one strip"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.3, "type": "whip-pan", "duration": 0.3, "basis": "estimated", "note": "ruler tilts and whips out, clearing the frame"}],
+    "rhythm": "fast scroll, snap exit, slow title"
+  },
+  "camera_3d": {
+    "moves": ["pull-out", "dutch-roll"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["timeline"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 0.5, "role": "hook", "what": "years racing by"}, {"t": 3.0, "role": "reveal", "what": "title complete"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) long text/ruler precomp with position keyframes and motion blur, rotation on exit, typewriter preset",
+    "remotion_approach": "column of year divs translated by interpolate with ease; blur via filter proportional to velocity; rotate and translate on exit",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "TRN",
+      "name": "Year ruler races, then flings out to clear the title stage",
+      "technique_tags": ["trail-motion-blur", "whip-pan"],
+      "t_start": 0.0, "t_end": 1.6,
+      "what": "A vertical scale of years scrolls quickly with blur, slows to land on a target year, then tilts and is thrown off frame.",
+      "why_it_works": "Rolling years read instantly as time travel; flinging the ruler away makes the title feel like the destination.",
+      "sequence": ["years scroll fast", "scroll decelerates", "ruler tilts", "ruler exits fast", "title types"],
+      "timing_easing": "~1.2 s scroll, ~0.3 s exit (est.)",
+      "requirements": "list of years, a ruler line",
+      "suitable_for": "history intros, 'X years ago', anniversaries",
+      "unsuitable_for": "precise date comparisons",
+      "variations": "horizontal ruler; stops and highlights the target year",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "punchy idea, but the empty glow and plain typed title feel unfinished",
+  "notable": false
+}

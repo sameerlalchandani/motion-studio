@@ -1,0 +1,79 @@
+{
+  "code": "s85iaia1",
+  "title": "3D Logo Drop Animation with Bowl Effect",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 14 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "logo-stamped spheres drop into a bowl and pile up, then a tagline fades in above",
+    "purpose": "playful logo sting",
+    "audience": "food, lifestyle or kids brands; creators",
+    "genre": ["logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["playful", "warm-friendly"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "bowl centred low; three spheres piled in it; one-line tagline above",
+    "palette_note": "dark olive-charcoal ground with a soft top glow; green bowl; purple glossy spheres with cream logo marks; green tagline",
+    "lighting": "top spotlight, glossy specular on spheres",
+    "depth": "true-3d",
+    "texture": "subtle ground noise",
+    "hierarchy": "spheres > tagline > bowl"
+  },
+  "typography": {
+    "present": true,
+    "faces": "plain sans, regular (est.)",
+    "weights_scale": "~4% H",
+    "placement": "top-centre above bowl",
+    "line_breaks": "one line",
+    "kinetic": ["blur-in", "scale-pop"],
+    "readability": "medium; low contrast green on dark"
+  },
+  "motion": {
+    "summary": "Spheres drop into a bowl one after another, bouncing and jostling as they land while the bowl dips and recovers. Once the pile settles, the tagline scales up softly above.",
+    "techniques": ["physics-drop", "elastic-bounce", "squash-stretch"],
+    "easing": "gravity-like ease-in drops with bounces; bowl reacts with a dip (est.)",
+    "timing": "drops ~0.3, ~0.8, ~1.5 s (flow spikes); tagline 1.8–2.4 s; hold 2.2–4.0 s (from strip)",
+    "principles": "follow-through: bowl dips and recovers on each landing; overlap: earlier spheres shift when the next lands",
+    "relationships": "spheres collide with each other and the bowl"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three impact beats then hold"},
+  "camera_3d": {"moves": ["static"], "perspective": "3D perspective, slight high angle", "parallax": "n/a", "lighting_materials": "glossy plastic spheres, matte bowl"},
+  "graphics": ["3d-object", "logo"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "payoff"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "first sphere lands"},
+      {"t": 2.37, "role": "payoff", "what": "pile + tagline"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) pre-rendered 3D (C4D/Element) rigid-body sim, or 3D layers with bounce expressions",
+    "remotion_approach": "R3F with a physics lib (rapier/cannon) for spheres into a hemisphere collider; logo as texture decal",
+    "assets_needed": "logo texture",
+    "complexity": 3
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Branded objects rain into a container and pile up",
+      "technique_tags": ["physics-drop", "elastic-bounce"],
+      "t_start": 0.3, "t_end": 2.2,
+      "what": "Several logo-stamped objects drop one by one into a vessel, bounce, knock each other and come to rest in a pile.",
+      "why_it_works": "Physical weight and collisions feel tactile and playful; the pile is a satisfying end state.",
+      "sequence": ["empty vessel", "object 1 drops and bounces", "object 2–3 land, jostling the pile", "pile settles, tagline appears"],
+      "timing_easing": "~0.5 s between drops, gravity ease-in + bounce (est.)",
+      "requirements": "a 3D or physics setup; logo as texture",
+      "suitable_for": "playful brands, food, toys, giveaways",
+      "unsuitable_for": "serious or corporate idents",
+      "variations": "coins into a jar; letters into a box",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun physical idea; muddy colour pairing and plain tagline drag it down",
+  "notable": false
+}

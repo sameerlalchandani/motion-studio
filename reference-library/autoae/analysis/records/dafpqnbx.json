@@ -1,0 +1,89 @@
+{
+  "code": "dafpqnbx",
+  "title": "Central Text Pull Animation with 2 Video Nodes Visual Flowchart Style",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 16 frames (0.10–9.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a central text pill that whips out a curvy rope to fetch a video frame above it, then another below",
+    "purpose": "link one statement to two supporting clips",
+    "audience": "creators and explainer viewers",
+    "genre": ["2d-motion-graphics", "social-creator"],
+    "use_case": ["comparison", "feature-showcase", "title-card"],
+    "tone": ["playful", "energetic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; white pill label at centre; one video frame above, one below, stacked on the vertical axis",
+    "palette_note": "black to red diagonal gradient; white pill with red caps text; white rope; dark placeholder video frames",
+    "lighting": "corner glow",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "central pill > two video frames > rope"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold sans caps (est.)",
+    "weights_scale": "~2.5% W inside the pill",
+    "placement": "centre",
+    "line_breaks": "one line",
+    "kinetic": ["scale-pop"],
+    "readability": "high"
+  },
+  "motion": {
+    "summary": "A vertical line opens sideways into a white pill and the label scales up. A flexible white rope then lashes out of the pill like a whip, grabs a video frame off-screen and yanks it into place above; a second rope does the same below, and each rope retracts.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "follow-through-overlap"],
+    "easing": "rope whips out fast with an S-curve, frames arrive with ease-out (est.)",
+    "timing": "pill 0.1–0.9 s (flow peak ~0.4 s); rope 1 1.2–2.5 s; frame 1 lands ~2.5 s (flow peak ~2.6 s); rope 2 3.0–3.6 s; frame 2 lands ~3.6 s (flow peak ~3.6 s); hold 3.63–10 s (measured hold)",
+    "principles": "follow-through: the rope keeps waving after it hooks the frame",
+    "relationships": "the pill is the anchor; ropes connect it to each node, giving a flowchart reading"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "three snappy beats then a long hold"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "orthographic 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["video-footage-frames", "flow-diagram"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "explanation"],
+    "beats": [
+      {"t": 0.6, "role": "setup", "what": "central statement appears"},
+      {"t": 2.5, "role": "explanation", "what": "first clip pulled in"},
+      {"t": 3.6, "role": "explanation", "what": "second clip pulled in"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) rope as a shape path with animated bezier handles and trim paths; frames on position keyframes timed to rope tip",
+    "remotion_approach": "SVG cubic path whose control points oscillate with damped sine; dashoffset to extend/retract; frame translateY linked to rope tip progress",
+    "assets_needed": "two clips",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Whip rope fetches content into place",
+      "technique_tags": ["path-draw-stroke", "follow-through-overlap"],
+      "t_start": 1.2, "t_end": 3.6,
+      "what": "A flexible line lashes out from an anchor element, hooks something off-screen and pulls it into its slot, then retracts.",
+      "why_it_works": "The rope makes the connection between the anchor and each item visible and gives arrivals a cause, which feels more alive than a plain slide-in.",
+      "sequence": ["rope extends from anchor in an S-curve toward the edge", "item appears at the rope tip", "rope pulls item to its slot", "rope wiggles and retracts"],
+      "timing_easing": "~0.6–1.2 s per fetch, fast out, ease-out arrival (est.)",
+      "requirements": "an anchor element and 1–4 items",
+      "suitable_for": "linking a topic to examples, mind maps, playful explainers",
+      "unsuitable_for": "dense diagrams; serious data",
+      "variations": "rope stays as a permanent connector line; items fetched from all four sides",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "fun physical idea; execution is thin (generic red gradient, small placeholder frames, long hold)",
+  "notable": false
+}

@@ -1,0 +1,79 @@
+{
+  "code": "mqe46i3b",
+  "title": "Dynamic 3-Thumbnail Drop Sequence howtoai-style",
+  "folder": "autoae-templates-11",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 15 frames (0.10–6.13 s) + motion strip; no close-up",
+  "content": {
+    "subject": "video thumbnails dropping one by one onto a tilted plane, stacking, then the top one gets a title and view count",
+    "purpose": "show a series of videos or thumbnails, ending on one featured video",
+    "audience": "YouTube creators",
+    "genre": ["social-creator", "ui-ux-walkthrough"],
+    "use_case": ["feature-showcase", "list-reveal"],
+    "tone": ["energetic", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "isometric-like tilted plane; cards land centre-frame in a stack; caption under the top card",
+    "palette_note": "near-black ground; violet/indigo thumbnails; thin yellow outline glow on landing; white caption; red view meta",
+    "lighting": "thin yellow edge glow on the landing card",
+    "depth": "true-3d",
+    "texture": "none",
+    "hierarchy": "top card > caption > stacked cards"
+  },
+  "typography": {
+    "present": true,
+    "faces": "UI sans (est.)",
+    "weights_scale": "caption small (~1.5% H)",
+    "placement": "under the card, on the same tilted plane",
+    "line_breaks": "title line + meta line",
+    "kinetic": ["typewriter"],
+    "readability": "low-medium; small and tilted"
+  },
+  "motion": {
+    "summary": "Thumbnails fall onto a tilted floor plane one after another, each landing on the last with a short yellow outline flash. The stack then settles to the final card, and its title and meta line type in beneath it on the same plane.",
+    "techniques": ["physics-drop", "glow-pulse", "stagger-cascade"],
+    "easing": "drops ease-in to landing with a small settle (est.)",
+    "timing": "drop 1 0–0.6 s; drop 2 ~1.0–1.7 s; drop 3 ~2.2–2.9 s; caption ~3.5 s; hold 3.53–6.17 s measured",
+    "principles": "follow-through: cards slide slightly after landing",
+    "relationships": "each new card covers the last; all share one plane"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "three drops ~1.1 s apart, then a long hold"},
+  "camera_3d": {"moves": ["pull-out"], "perspective": "3D tilted plane (isometric-like)", "parallax": "none", "lighting_materials": "flat cards with edge glow"},
+  "graphics": ["photo-frames", "social-ui", "ui-cards"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal"],
+    "beats": [
+      {"t": 0.4, "role": "setup", "what": "first thumbnail lands"},
+      {"t": 3.6, "role": "reveal", "what": "featured video caption"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) 3D layers on a rotated null; Z/Y position drops with ease; stroke glow flash; text on the same 3D plane",
+    "remotion_approach": "container with rotateX(55deg) rotateZ(-30deg); cards translateZ from high to 0 with spring; outline opacity flash on landing",
+    "assets_needed": "three thumbnails",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "OBJ",
+      "name": "Cards drop onto a tilted floor and stack, with a landing flash",
+      "technique_tags": ["physics-drop", "glow-pulse"],
+      "t_start": 0.0, "t_end": 2.9,
+      "what": "Flat cards fall onto an isometric floor one after another; each lands with a thin outline flash and covers the last.",
+      "why_it_works": "The floor angle makes 2D thumbnails feel like physical objects, and the stacking shows quantity.",
+      "sequence": ["card falls from above onto plane", "outline flashes on contact", "next card falls onto it", "repeat"],
+      "timing_easing": "~0.6 s per drop, ~1.1 s apart (est.)",
+      "requirements": "uniform-aspect cards",
+      "suitable_for": "video series, portfolio drops, 'here are N examples'",
+      "unsuitable_for": "content that must be read flat",
+      "variations": "fan out after stacking; drop with slight random rotation",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "the tilted floor gives depth cheaply and the landing flash is a nice beat; caption is too small to read",
+  "notable": false
+}

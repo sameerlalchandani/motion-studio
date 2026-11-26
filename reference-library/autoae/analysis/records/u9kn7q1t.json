@@ -1,0 +1,89 @@
+{
+  "code": "u9kn7q1t",
+  "title": "Liquid Logo Reveal Animation Flowing Water Circle with Main & Sub Text",
+  "folder": "autoae-templates-06",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a logo inside a ring; a progress stroke sweeps round the ring while liquid rises with a wavy surface to fill the circle, then drains and the stroke retracts",
+    "purpose": "loopable loader-style logo ident with title and subline",
+    "audience": "brands and creators needing a soft logo sting or loading loop",
+    "genre": ["logo-brand-ident", "2d-motion-graphics"],
+    "use_case": ["logo-reveal", "intro"],
+    "tone": ["calm", "techy-futuristic"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; ring ~14% W upper-centre, small subline and title stacked below",
+    "palette_note": "charcoal ground with faint concentric halos; magenta logo, stroke and liquid; grey ring track; tiny grey subline over magenta title",
+    "lighting": "soft magenta glow on the full ring; small white specular streak on the liquid surface",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "ring + logo > title > subline"
+  },
+  "typography": {
+    "present": true,
+    "faces": "bold geometric sans caps (est.)",
+    "weights_scale": "title ~2.5% W bold magenta; subline ~1% W grey",
+    "placement": "centred under the ring",
+    "line_breaks": "two stacked short lines",
+    "kinetic": ["static"],
+    "readability": "medium; type small"
+  },
+  "motion": {
+    "summary": "A magenta stroke grows clockwise around the ring while liquid fills the circle from the bottom with a sloshing, tilted surface, until the ring is full and the logo is submerged. The liquid then drains with the same wave and the stroke unwinds, returning to the opening frame for a seamless loop.",
+    "techniques": ["liquid-blob", "path-draw-stroke", "continuous-loop", "mask-reveal"],
+    "easing": "slow ease-in-out fill and drain; surface wobble continuous (est.)",
+    "timing": "fill 0.3–3.2 s; full and still ~3.2–4.3 s; drain 4.3–7.2 s; back to start ~7.4–8.0 s (est. from sheet; strip shows two broad motion humps)",
+    "principles": "follow-through in the sloshing surface; symmetry between fill and drain",
+    "relationships": "stroke progress and liquid level move together like a loader"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [],
+    "rhythm": "one slow breath in and out, loopable"
+  },
+  "camera_3d": {
+    "moves": ["static"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "glossy liquid with a specular streak"
+  },
+  "graphics": ["logo", "progress-ring"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "loop"],
+    "beats": [
+      {"t": 0.3, "role": "setup", "what": "stroke starts, liquid begins to rise"},
+      {"t": 3.5, "role": "reveal", "what": "ring full and glowing"},
+      {"t": 7.4, "role": "loop", "what": "back to the empty ring with logo"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) wave-warped solid masked by a circle with position keyframes for level; Trim Paths on the ring stroke",
+    "remotion_approach": "SVG clipPath circle; liquid as a path whose top edge is a sine wave with time-based phase, translateY for level; ring stroke via strokeDashoffset tied to the same progress",
+    "assets_needed": "logo SVG",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "LOGO",
+      "name": "Loader ring fills with sloshing liquid, then drains for a loop",
+      "technique_tags": ["liquid-blob", "path-draw-stroke"],
+      "t_start": 0.3, "t_end": 7.4,
+      "what": "A circular badge acts like a loading gauge: its outline stroke and an internal liquid level rise together until full, then reverse.",
+      "why_it_works": "Pairing a crisp stroke with an organic liquid surface makes a familiar loader feel alive; the reverse makes it loop without a cut.",
+      "sequence": ["stroke starts at 12 o'clock", "liquid rises with tilted wave", "ring full, glow peaks", "liquid drains, stroke unwinds", "back to start"],
+      "timing_easing": "~3 s fill, ~1 s hold, ~3 s drain, ease-in-out (est.)",
+      "requirements": "circular badge, a mark that reads on both empty and full",
+      "suitable_for": "loading screens, logo stings, progress metaphors",
+      "unsuitable_for": "fast cuts; complex logos that disappear under the fill",
+      "variations": "liquid colour inverts the logo where it overlaps; fill tied to a percentage counter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "smooth, satisfying liquid and a clean loop; small type and generic placement keep it stock",
+  "notable": false
+}

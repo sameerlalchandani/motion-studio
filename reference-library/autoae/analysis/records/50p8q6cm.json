@@ -1,0 +1,80 @@
+{
+  "code": "50p8q6cm",
+  "title": "Footage Reveal with 3-Text Wiggle Animation",
+  "folder": "autoae-templates-08",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 9 frames (0.10–3.00 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a footage card shrinks to centre, three text lines build around it, then the card drops away to leave a big middle word",
+    "purpose": "social title card that hands over from a clip to a headline",
+    "audience": "short-form creators",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["title-card", "section-transition"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; three-tier type stack: small line top, giant word centre (full width), small line bottom; footage card sits on top of the giant word",
+    "palette_note": "charcoal ground; lime-to-yellow gradient on the small lines, orange-to-yellow gradient on the giant word; footage placeholder is the only cool colour",
+    "lighting": "soft centre vignette, drop shadow under the card",
+    "depth": "layered-2.5d",
+    "texture": "none",
+    "hierarchy": "giant middle word > footage card > small lines"
+  },
+  "typography": {
+    "present": true,
+    "faces": "rounded heavy display sans for the big word, semi-bold rounded sans for small lines (est.)",
+    "weights_scale": "big word ~95% W wide, ~25% H tall; small lines ~6% H",
+    "placement": "centred three-tier stack",
+    "line_breaks": "3 lines, the middle one a single word",
+    "kinetic": ["typewriter", "scale-pop", "kinetic-stack"],
+    "readability": "high once the card leaves (from ~2.2 s)"
+  },
+  "motion": {
+    "summary": "A full-frame clip shrinks into a small rounded card at centre while the text stack builds around and behind it. The card then slips down and out, uncovering the giant word, and the lines keep a small wiggle.",
+    "techniques": ["scale-burst", "ease-out-entrance", "continuous-loop"],
+    "easing": "fast ease-out on the shrink; ease-in on the card's exit (est.)",
+    "timing": "shrink 0–0.4 s (flow peak ~0.2 s); top line 0.4–0.8 s; giant word ~1.0–1.2 s; bottom line ~1.2–1.5 s; card exits 1.6–2.1 s; hold 2.1–2.8 s (peaks and hold measured from strip, rest estimated)",
+    "principles": "overlap: text lines start while the card is still settling; the card exit uses anticipation (small rise before the drop) (est.)",
+    "relationships": "the card occludes the giant word, so its exit doubles as the word's reveal"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 0.0, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "full-frame footage shrinks into a card"}, {"t": 1.6, "type": "push-slide", "duration": 0.5, "basis": "estimated", "note": "card drops out of frame to reveal the word"}],
+    "rhythm": "fast in, quick build, short hold"
+  },
+  "camera_3d": {"moves": ["static"], "perspective": "orthographic 2D", "parallax": "none", "lighting_materials": "n/a"},
+  "graphics": ["video-footage-frames"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "reveal"],
+    "beats": [{"t": 0.0, "role": "hook", "what": "full-frame clip shrinks"}, {"t": 2.0, "role": "reveal", "what": "card leaves, giant word fully visible"}]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) footage precomp with scale/position keyframes and rounded mask; text layers with typewriter animator and wiggle expression",
+    "remotion_approach": "Video in a rounded div interpolating from 100% to ~25% scale; text stack with z-index under the card; card translateY exit with Easing.in; tiny noise-driven rotate on text",
+    "assets_needed": "one video clip",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "COMP",
+      "name": "Shrinking clip occludes the headline, then leaves to reveal it",
+      "technique_tags": ["scale-burst", "mask-reveal"],
+      "t_start": 0.0, "t_end": 2.1,
+      "what": "The opening clip collapses into a card that parks on top of the main word while the supporting lines build. When the card drops away the word is revealed at full size.",
+      "why_it_works": "The footage keeps attention during the text build, and its exit gives the key word a reveal moment without any extra effect.",
+      "sequence": ["clip full-frame shrinks to a centred card", "top line types on", "giant word appears behind the card", "bottom line appears", "card exits downward, word revealed"],
+      "timing_easing": "shrink ~0.4 s ease-out; card exit ~0.5 s ease-in (est.)",
+      "requirements": "one clip, a three-tier type stack",
+      "suitable_for": "episode titles, topic cards after a cold open",
+      "unsuitable_for": "long headlines that cannot be a single giant word",
+      "variations": "card flies up instead; card shrinks into a letter's counter",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "the occlude-then-reveal idea is useful; gradient fills and typewriter lines are stock",
+  "notable": false
+}

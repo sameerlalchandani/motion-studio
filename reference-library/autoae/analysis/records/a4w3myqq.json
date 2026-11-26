@@ -1,0 +1,108 @@
+{
+  "code": "a4w3myqq",
+  "title": "Retro Energetic Typography Opener",
+  "folder": "autoae-templates-02",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.33 s) + motion strip; no close-up",
+  "content": {
+    "subject": "three short typographic statements over grungy textured still-life plates (editing tools, an old TV with barbed wire, a ship's wheel on paper)",
+    "purpose": "punchy retro statement opener with a tagline split across scenes",
+    "audience": "editors, creators, music-led social",
+    "genre": ["kinetic-typography", "social-creator"],
+    "use_case": ["hook-opener", "intro", "title-card"],
+    "tone": ["retro-nostalgic", "energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "mid",
+    "composition": "portrait; big condensed caps left-aligned in the upper-middle over a full-bleed prop plate; small kicker words stacked beside a script-ish light word",
+    "palette_note": "desaturated greens, greys and paper cream; sage-green accent stripe; type filled with photo/texture, occasional RGB fringe",
+    "lighting": "harsh top light with shadows on props, light leaks between scenes",
+    "depth": "layered-2.5d",
+    "texture": "grain, paper, halftone, scratched film",
+    "hierarchy": "big condensed word > small kicker > light italic word"
+  },
+  "typography": {
+    "present": true,
+    "faces": "heavy condensed grotesk caps (Bebas-like) + light condensed lowercase (est.)",
+    "weights_scale": "hero word ~12% W; kicker ~3% H; light word ~6% H",
+    "placement": "left-aligned, middle band",
+    "line_breaks": "1-2 words per line, mixed sizes stacked",
+    "kinetic": ["letter-stagger", "split-reveal", "kinetic-stack"],
+    "readability": "high; each statement ~1.5-2.5 s"
+  },
+  "motion": {
+    "summary": "Each scene drops a heavy condensed word over a textured prop photo, with smaller words stacking around it and letters revealing left to right. Scenes change through bright light-leak flashes and a few glitch blocks, cut to what look like musical hits.",
+    "techniques": ["stagger-cascade", "mask-reveal", "light-sweep"],
+    "easing": "snappy ease-out on type, hard hits on cuts (est.)",
+    "timing": "scene 1 0.0–1.0 s; flash-out ~1.0–1.3 s with cuts at ~1.0 and ~1.3 s; scene 2 type 1.9–3.4 s with small glitch spikes ~2.6–3.3 s; light-leak and cut ~3.9 s; scene 3 letters 4.4–5.6 s; hold to 7.38 s (measured cut/peak positions from strip, beats estimated)",
+    "principles": "overlap: kicker words arrive while the hero word is still revealing",
+    "relationships": "type is locked to the frame while plates slide or scale behind"
+  },
+  "editing": {
+    "shot_count": 4,
+    "transitions": [
+      {"t": 1.0, "type": "flash-white", "duration": 0.3, "basis": "estimated", "note": "overexposed light-leak wash"},
+      {"t": 2.9, "type": "glitch", "duration": 0.4, "basis": "estimated", "note": "pink block and RGB split hit on the hero word"},
+      {"t": 3.9, "type": "flash-white", "duration": 0.4, "basis": "estimated", "note": "lens-flare light leak into the last scene"}
+    ],
+    "rhythm": "fast hits on what look like beats, then a long final hold"
+  },
+  "camera_3d": {
+    "moves": ["push-in", "pan"],
+    "perspective": "2D plates",
+    "parallax": "barbed wire foreground over the TV plate",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["photo-frames", "other:tv-mockup"],
+  "audio": {"present": true, "notes": "not listened; cuts and glitch spikes are spaced like beat hits"},
+  "story": {
+    "structure": ["hook", "emphasis", "payoff"],
+    "beats": [
+      {"t": 0.5, "role": "hook", "what": "first two-word statement"},
+      {"t": 3.4, "role": "emphasis", "what": "contrast statement with a light word"},
+      {"t": 5.6, "role": "payoff", "what": "single-word answer"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers with track-matte textures, light-leak stock overlays in screen mode, glitch preset on hits",
+    "remotion_approach": "text with background-clip:text on a texture; per-letter clip-path reveal; light-leak video overlay with mix-blend-mode screen; glitch as offset RGB copies on hit frames",
+    "assets_needed": "prop photos, grain/light-leak overlays, paper textures",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Texture-filled condensed word with stacked kickers",
+      "technique_tags": ["letter-stagger", "kinetic-stack"],
+      "t_start": 1.9, "t_end": 3.4,
+      "what": "A huge condensed word filled with photo texture reveals letter by letter, while small caps kickers and a thin lowercase word stack beside it to finish the phrase.",
+      "why_it_works": "The size and weight contrast gives one sentence three levels of emphasis, and texture fill ties type to the gritty plate.",
+      "sequence": ["kicker words in small caps", "light lowercase word slides in", "hero word reveals letter by letter", "brief glitch hit"],
+      "timing_easing": "~1.5 s total, letters ~0.05 s apart (est.)",
+      "requirements": "condensed heavy face, light companion face, texture",
+      "suitable_for": "manifesto lines, music-led openers",
+      "unsuitable_for": "clean corporate pieces",
+      "variations": "the hero word fill is live footage",
+      "basis": "estimated"
+    },
+    {
+      "family": "TRN",
+      "name": "Light-leak flash between prop scenes",
+      "technique_tags": ["flash-white", "light-sweep"],
+      "t_start": 0.9, "t_end": 1.4,
+      "what": "Scenes swap under an overexposed warm-white light leak that blows out the frame for a few frames.",
+      "why_it_works": "It hides the cut and adds analogue film energy on the beat.",
+      "sequence": ["highlights bloom", "frame washes near white", "next scene emerges as it fades"],
+      "timing_easing": "~0.3-0.4 s (est.)",
+      "requirements": "light-leak overlay",
+      "suitable_for": "retro, music-cut edits",
+      "unsuitable_for": "clean UI or brand pieces",
+      "variations": "colour-tinted leaks; film-burn edges",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 3,
+  "craft_note": "confident type scale and texture, good beat feel; flares and glitch are dated and plates are generic stock",
+  "notable": false
+}

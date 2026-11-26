@@ -1,0 +1,109 @@
+{
+  "code": "olj6ytsc",
+  "title": "3D Word Wheel Promo 10-Card Carousel & Logo Reveal",
+  "folder": "autoae-templates-01",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–20.97 s) + motion strip + 1 strip 14.2–16.6 s @8fps (19 frames)",
+  "content": {
+    "subject": "a typed statement, a vertical wheel of category words that ticks through options, a spinning 3D ring of footage cards, and a logo lock-up",
+    "purpose": "brand promo: sets a playful line, lists everything the product covers, shows sample work, closes on the logo",
+    "audience": "creators and marketers evaluating a motion-template product",
+    "genre": ["kinetic-typography", "logo-brand-ident", "3d-motion-product-viz"],
+    "use_case": ["intro", "list-reveal", "feature-showcase", "logo-reveal"],
+    "tone": ["techy-futuristic", "playful"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "landscape; sentence centred, then shifts left as a fixed prefix while a vertical word column sits right of a bullet dot; card ring centred; logo centred",
+    "palette_note": "deep indigo ground with a slow diagonal electric-blue light band; white type; card ring brings green-photo thumbnails; frosted glass tile for the mark",
+    "lighting": "soft diagonal gradient sweep, frosted-glass highlight on the logo tile",
+    "depth": "mixed",
+    "texture": "glass blur on the tile; motion blur on fast spins",
+    "hierarchy": "active wheel word > prefix > faded neighbour words"
+  },
+  "typography": {
+    "present": true,
+    "faces": "neutral grotesque sans (Inter-like), regular weight; wordmark bold (est.)",
+    "weights_scale": "sentence ~3% W; active wheel word ~5% W with neighbours shrinking and fading by distance",
+    "placement": "prefix left of centre, wheel column right of a dot; logo lock-up centred",
+    "line_breaks": "single lines",
+    "kinetic": ["typewriter", "swap-replace", "counter-roll"],
+    "readability": "high for the active word; neighbour words are decorative"
+  },
+  "motion": {
+    "summary": "A line types on, swaps to a row of small tool icons, then collapses to a short prefix. A vertical word drum ticks through categories in quick steps, then the scene whips into a fast-spinning ring of footage cards that slows, collapses into one glass card and reveals the logo.",
+    "techniques": ["carousel-wheel", "orbit-rotation", "card-flip", "trail-motion-blur", "ease-out-entrance"],
+    "easing": "wheel ticks ease-out with a crisp stop; ring spin decelerates; collapse is ease-in-out (strip measured)",
+    "timing": "typed line 1.0–3.0 s; icon swap ~4.2 s; prefix ~6.9 s; wheel ticks ~7.5–11.5 s at roughly 0.5 s each (motion spikes); ring 12.0–14.5 s; ring collapses 14.5–15.0 s; glass tile turns face-on 15.0–15.4 s; tile fades and wordmark slides out from the mark 15.9–16.5 s (strip measured); hold 16.5–21.0 s",
+    "principles": "anticipation: the drum shows upcoming words faded above and below; follow-through: the ring keeps a little spin as it narrows into the single card",
+    "relationships": "prefix stays fixed while the drum moves, so the sentence reads 'to play · <word>' each tick"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [
+      {"t": 11.9, "type": "zoom-through", "duration": 0.4, "basis": "estimated", "note": "wheel words blur away as the card ring spins in"},
+      {"t": 14.5, "type": "morph", "duration": 0.9, "basis": "measured", "note": "ring collapses into one card which becomes the logo tile"}
+    ],
+    "rhythm": "slow typed opening, metronomic ticks, one big spin, long logo hold"
+  },
+  "camera_3d": {
+    "moves": ["static", "orbit"],
+    "perspective": "3D perspective for the drum and ring; flat for type",
+    "parallax": "none",
+    "lighting_materials": "frosted glass card material, flat-lit thumbnail cards"
+  },
+  "graphics": ["icons", "video-footage-frames", "ui-cards", "logo", "gradient-blob"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["hook", "explanation", "proof", "reveal", "ending"],
+    "beats": [
+      {"t": 1.37, "role": "hook", "what": "playful sentence types on"},
+      {"t": 8.37, "role": "explanation", "what": "category drum ticks through what the product makes"},
+      {"t": 12.57, "role": "proof", "what": "ring of sample footage cards spins"},
+      {"t": 15.4, "role": "reveal", "what": "glass logo tile"},
+      {"t": 16.77, "role": "ending", "what": "wordmark lock-up holds"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) text layers on a 3D null rotated on X for the drum with opacity/scale falloff expressions; 3D card layers arranged on a cylinder with a rotating parent null; CC Glass or fast blur for the glass tile",
+    "remotion_approach": "drum: map item index to angle, rotateX + translateZ per word, opacity by |angle|, step the angle with spring per tick; ring: N cards placed by rotateY(i*36deg) translateZ(r) in a preserve-3d container, rotate and then interpolate r to 0; backdrop-filter blur for the glass tile",
+    "assets_needed": "10 footage thumbnails, logo mark and wordmark",
+    "complexity": 4
+  },
+  "patterns": [
+    {
+      "family": "TXT",
+      "name": "Fixed prefix plus ticking word drum",
+      "technique_tags": ["carousel-wheel", "counter-roll"],
+      "t_start": 7.5, "t_end": 11.6,
+      "what": "A short phrase stays put on the left while a vertical drum of words on the right steps one item at a time. Words above and below the active one shrink and fade with distance, like a 3D cylinder.",
+      "why_it_works": "One sentence reads several ways without retyping, and the visible neighbours promise there is more.",
+      "sequence": ["prefix slides left to make room", "drum fades in with the first item active", "drum steps one item per beat", "drum blurs out as the next scene enters"],
+      "timing_easing": "~0.5 s per tick, ease-out stop (est. from strip spikes)",
+      "requirements": "6–10 short items; a stem phrase",
+      "suitable_for": "category lists, 'we make X' statements, feature roll-calls",
+      "unsuitable_for": "items longer than ~3 words",
+      "variations": "accelerating ticks that land on a final word; horizontal drum; numbers instead of words",
+      "basis": "estimated"
+    },
+    {
+      "family": "LOGO",
+      "name": "Card ring collapses into a single glass logo tile",
+      "technique_tags": ["carousel-wheel", "morph", "card-flip"],
+      "t_start": 14.2, "t_end": 16.5,
+      "what": "A spinning ring of cards speeds up and narrows until all cards overlap as one, which flips edge-on and returns as a frosted glass tile with the mark. The tile then fades as the wordmark slides out beside the mark.",
+      "why_it_works": "The sample work literally condenses into the brand, a clear 'all of this comes from us' message in under two seconds.",
+      "sequence": ["ring spin peaks with motion blur", "radius shrinks to zero", "single card turns edge-on", "returns face-on as a glass tile with the mark", "tile dissolves, wordmark slides out"],
+      "timing_easing": "collapse ~0.5 s ease-in; flip ~0.4 s ease-out; wordmark ~0.4 s ease-out (measured from strip)",
+      "requirements": "a set of thumbnails; a logo mark",
+      "suitable_for": "portfolio or template promos, app-store style outros",
+      "unsuitable_for": "brands with no visual work to show",
+      "variations": "ring collapses into a phone screen; cards fly into the mark one by one",
+      "basis": "measured"
+    }
+  ],
+  "craft_score": 4,
+  "craft_note": "clean, disciplined type and two strong 3D devices with smooth easing; the long 4 s logo hold and generic blue gradient are stock",
+  "notable": true
+}

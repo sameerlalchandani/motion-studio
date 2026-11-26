@@ -1,0 +1,73 @@
+{
+  "code": "lvfcary0",
+  "title": "Financial Growth Animation with App Balance Counter & Money Rain",
+  "folder": "autoae-templates-04",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 17 frames (0.10–7.67 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a phone with a banking-app balance rises into frame, the balance counts up while banknotes fall in front and behind",
+    "purpose": "sell a money/earning promise with a visibly rising balance",
+    "audience": "fintech, side-hustle and finance creators",
+    "genre": ["business-finance", "saas-software-demo"],
+    "use_case": ["stat-highlight", "app-demo", "hook-opener"],
+    "tone": ["energetic", "bold-loud"]
+  },
+  "visual": {
+    "theme": "light",
+    "composition": "portrait; phone mockup bottom-centre, cropped at the bottom; large royal-blue circle behind the phone; headline + subline top-left",
+    "palette_note": "pale grey ground, saturated royal-blue disc and buttons, white app card, near-black type; banknotes add grey-green texture",
+    "lighting": "flat UI; banknotes motion-blurred and defocused at different depths",
+    "depth": "layered-2.5d",
+    "texture": "photographic banknotes over flat UI",
+    "hierarchy": "balance number > headline > phone chrome > notes"
+  },
+  "typography": {
+    "present": true,
+    "faces": "geometric sans, bold caps headline + medium subline; UI sans in the app (est.)",
+    "weights_scale": "headline bold ~9% W; subline ~5% W; balance ~10% W inside card",
+    "placement": "headline top-left; balance centred in the app card",
+    "line_breaks": "2-word headline, 3-word subline",
+    "kinetic": ["counter-roll", "word-by-word", "blur-in"],
+    "readability": "headline high; balance partly obscured by notes late in the clip"
+  },
+  "motion": {
+    "summary": "The phone and its blue disc rise from below together while the balance starts counting. The headline fades in word by word, the subline follows, and a growing rain of banknotes falls across the frame as the number climbs to its final value.",
+    "techniques": ["ease-out-entrance", "particle-burst", "physics-drop", "continuous-loop"],
+    "easing": "ease-out rise of phone (est.); counter runs linear-ish in steps",
+    "timing": "phone rise 0.1–1.3 s; headline 1.0–1.6 s; subline ~3.0 s; counter climbs 0.4–5.1 s then locks; notes start ~2.0 s and densify to the end (est. from sheet + rising strip)",
+    "principles": "follow-through: notes keep falling after the number stops, prolonging the feeling of abundance",
+    "relationships": "disc and phone move as one unit; notes in front and behind the phone sandwich it in depth"
+  },
+  "editing": {"shot_count": 1, "transitions": [], "rhythm": "quick rise, then a steady build with no holds (motion never drops)"},
+  "camera_3d": {"moves": ["static"], "perspective": "flat UI with depth-of-field on notes", "parallax": "notes at different sizes/blur fall at different speeds", "lighting_materials": "n/a"},
+  "graphics": ["phone-mockup", "app-screen", "counter-number", "geometric-shapes"],
+  "audio": {"present": false, "notes": ""},
+  "story": {"structure": ["hook", "proof", "payoff"], "beats": [{"t": 0.4, "role": "hook", "what": "phone with balance rises"}, {"t": 1.5, "role": "setup", "what": "headline lands"}, {"t": 5.1, "role": "payoff", "what": "counter locks at final balance under note rain"}]},
+  "production": {
+    "likely_ae_technique": "(inferred) phone mockup precomp with position ease; slider-driven number expression; banknote particle system (CC Particle World/Particular) with depth blur",
+    "remotion_approach": "phone + disc in one spring()-driven container; balance via interpolate(frame) formatted with Intl.NumberFormat; banknote rain as N seeded divs with random x, speed, rotation and blur by depth layer",
+    "assets_needed": "banknote cut-out image, app UI",
+    "complexity": 2
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Counter climbs inside a UI while rewards rain through depth",
+      "technique_tags": ["counter-number", "particle-burst", "physics-drop"],
+      "t_start": 0.4, "t_end": 7.6,
+      "what": "A balance inside an app card counts up while reward objects fall in front of and behind the device at several depths, getting denser as the number grows.",
+      "why_it_works": "The number gives a concrete claim, and the falling objects turn it into a felt reward; depth layering keeps the rain from looking like a flat overlay.",
+      "sequence": ["device rises with a backing shape", "number starts ticking", "headline lands top-left", "objects begin to fall, sparse", "rain densifies as the number nears target", "number locks, rain continues"],
+      "timing_easing": "count ~4.7 s; rain ramps over ~3 s (est.)",
+      "requirements": "device/UI mock, a falling-object sprite, a target number",
+      "suitable_for": "fintech, cashback, earnings or follower-growth claims",
+      "unsuitable_for": "serious finance or trust-led brands (reads as hype)",
+      "variations": "coins, hearts or followers instead of notes; rain bursts on each digit milestone",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear claim and good depth on the rain, but generic stock look; notes eventually bury the key number",
+  "notable": false
+}

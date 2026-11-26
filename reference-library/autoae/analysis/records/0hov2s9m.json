@@ -1,0 +1,89 @@
+{
+  "code": "0hov2s9m",
+  "title": "0X100x Style Dynamic Market Trend Character",
+  "folder": "autoae-templates-03",
+  "variant_of": null,
+  "variant_note": null,
+  "sampling": "sheet 13 frames (0.10–3.97 s) + motion strip; no close-up",
+  "content": {
+    "subject": "a minimal bubble-head character beside a green area chart that peaks and flips into a red decline",
+    "purpose": "show a market top or reversal moment in a finance explainer",
+    "audience": "finance and trading content viewers",
+    "genre": ["business-finance", "data-viz-infographic"],
+    "use_case": ["chart-story", "stat-highlight"],
+    "tone": ["dramatic-cinematic", "minimal-editorial"]
+  },
+  "visual": {
+    "theme": "dark",
+    "composition": "portrait; character upper-left at first, chart rising across lower-right; after the move the peak sits centre-left with a white vertical marker and the character is cropped at the right edge",
+    "palette_note": "pure black; violet-lit character; chart fills are neon green and blood red gradients fading to black; red label type",
+    "lighting": "violet rim/top light on the character, gradient falloff in area fills",
+    "depth": "flat-2d",
+    "texture": "none",
+    "hierarchy": "peak marker > red/green split > label > character"
+  },
+  "typography": {
+    "present": true,
+    "faces": "humanist sans regular (est.)",
+    "weights_scale": "one label ~6% W",
+    "placement": "upper-left above the peak",
+    "line_breaks": "one line",
+    "kinetic": ["word-by-word", "other:baseline-settle"],
+    "readability": "high; holds ~1.3 s"
+  },
+  "motion": {
+    "summary": "A green area chart climbs in front of the character. The view then swings to centre the peak, a white vertical line drops through it and the far side fills red as the trend reverses, with the label settling above.",
+    "techniques": ["path-draw-stroke", "ease-out-entrance", "other:colour-split-at-peak"],
+    "easing": "chart grows ease-out; camera reframe ease-in-out (est.)",
+    "timing": "green climb 0.3–1.4 s; reframe ~1.4–2.1 s (flow peak ~1.9 s); label 2.0–2.4 s; hold 2.73–4.0 s (measured hold from metrics; rest estimated)",
+    "principles": "anticipation: the chart's steep last segment sets up the turn; follow-through: reframe settles softly",
+    "relationships": "character is a bystander that gets pushed aside as the chart takes over the frame"
+  },
+  "editing": {
+    "shot_count": 1,
+    "transitions": [{"t": 1.5, "type": "push-slide", "duration": 0.6, "basis": "estimated", "note": "in-shot reframe moves character out and peak to centre"}],
+    "rhythm": "slow rise, one dramatic swing, long hold"
+  },
+  "camera_3d": {
+    "moves": ["pan", "push-in"],
+    "perspective": "flat 2D",
+    "parallax": "none",
+    "lighting_materials": "n/a"
+  },
+  "graphics": ["line-chart", "illustration-character"],
+  "audio": {"present": false, "notes": ""},
+  "story": {
+    "structure": ["setup", "reveal", "emphasis"],
+    "beats": [
+      {"t": 0.5, "role": "setup", "what": "market climbing"},
+      {"t": 2.0, "role": "reveal", "what": "peak marker and red reversal"},
+      {"t": 2.4, "role": "emphasis", "what": "label locks"}
+    ]
+  },
+  "production": {
+    "likely_ae_technique": "(inferred) shape paths with trim and gradient fills, 2D camera move or parent null, character as simple shapes",
+    "remotion_approach": "SVG area path revealed with clip-path width; second red path mirrored; parent group translate/scale for reframe",
+    "assets_needed": "none",
+    "complexity": 1
+  },
+  "patterns": [
+    {
+      "family": "DATA",
+      "name": "Reframe to the peak, then split the trend green/red",
+      "technique_tags": ["other:colour-split-at-peak", "path-draw-stroke"],
+      "t_start": 1.3, "t_end": 2.4,
+      "what": "Once a rising area chart reaches its high, the view recentres on that point, a vertical marker drops through it and the other side fills red as a falling series.",
+      "why_it_works": "The colour flip at a single vertical line makes 'this is the turning point' instantly readable without numbers.",
+      "sequence": ["green series reaches a sharp high", "frame swings so the high is centre", "white vertical line through the peak", "red falling area fills to the right", "label settles"],
+      "timing_easing": "~1 s, ease-in-out reframe (est.)",
+      "requirements": "area chart, one marker line",
+      "suitable_for": "market tops, before/after events, turning points",
+      "unsuitable_for": "neutral or multi-series data",
+      "variations": "red to green for a recovery; marker labelled with a date",
+      "basis": "estimated"
+    }
+  ],
+  "craft_score": 2,
+  "craft_note": "clear reversal idea, but crude gradient fills and a placeholder character look unfinished",
+  "notable": false
+}

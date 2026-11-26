@@ -74,3 +74,15 @@
 - Science, abstract and audio coverage in the collection is thin.
 - The battery-cold-v2 portrait-dark notes are still pending from the user.
 - The ElevenLabs VO for battery-cold-v2 is still a placeholder.
+
+## Phase 9–10 result: GitHub and portability (verified 27 Nov 2026)
+- **Pushed:** private GitHub repo `ai-motion-design-studio`, branch `main`. `git ls-remote` showed the remote head equal to the local commit. Visibility: PRIVATE.
+- **Fresh-clone check** (lightweight install, Windows 11), run on a new clone from GitHub:
+  - 2,987 files
+  - `npm ci`: exit 0
+  - `npx tsc --noEmit`: exit 0
+  - `remotion still gallery-a-kinetic-headline-portrait-dark`: rendered
+  - `check_autoae_records.py`: 1,085 checked, 0 problems
+  - `check_universal_patterns.py`: all 12 families OK
+  - `build_universal_index.py`: reproduced 395 patterns
+- **Not tested:** the full install (re-fetching ~1.5 GB of source media from Drive), and macOS/Linux.

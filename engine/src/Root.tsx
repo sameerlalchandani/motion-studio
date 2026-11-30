@@ -5,6 +5,7 @@ import "./style/fonts";
 import { PilotVideo, DURATION as PILOT_DURATION } from "./projects/pilot-cold-battery/Video";
 import { ThreeLab } from "./three/Lab";
 import { BatteryColdV2Compositions } from "./projects/battery-cold-v2";
+import { LoopFilmCompositions } from "./projects/loop-film";
 import { GalleryACompositions } from "./gallery/GalleryA";
 import { GalleryBCompositions } from "./gallery/GalleryB";
 import { V1Compositions } from "./validation/V1";
@@ -25,6 +26,7 @@ export const RemotionRoot: React.FC = () => (
     <ThreeLab />
     {/* v2 example: 4 variants */}
     <BatteryColdV2Compositions />
+    <LoopFilmCompositions />
     {/* Training 02 component library gallery (read-only showcase) */}
     <GalleryACompositions />
     <GalleryBCompositions />

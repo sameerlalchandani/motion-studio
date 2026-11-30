@@ -24,17 +24,17 @@ export const RING: Record<AspectName, RingLayout> = {
 const K = BOTTLE.ringTube / BOTTLE.ringR;
 export const RING_THICKNESS = (2 * K) / (1 + K);
 
-type Pose = { target: [number, number, number]; dist: number; elev: number };
-const HERO: Record<AspectName, Pose> = {
+export type Pose = { target: [number, number, number]; dist: number; elev: number };
+export const HERO: Record<AspectName, Pose> = {
   // portrait: bottle centred in the stage band under the supers; landscape: bottle in the left third
   portrait: { target: [0, 1.84, 0], dist: 13.4, elev: 0.33 },
   landscape: { target: [1.05, 1.42, 0], dist: 9.6, elev: 0.33 },
 };
 
-/** Top-down pose that puts the cap ring at RING.cx/cy with radius s0 × (app ring centre-line radius). */
-export const topPose = (a: AspectName): Pose => {
+/** Top-down pose that puts the cap ring at RING.cx/cy with radius s0 × (app ring centre-line radius); pass scale 1 to match the app ring after its pull-back. */
+export const topPose = (a: AspectName, scale?: number): Pose => {
   const { W, H } = ASPECTS[a];
-  const L = RING[a];
+  const L = { ...RING[a], s0: scale ?? RING[a].s0 };
   const R = L.D / 2;
   const r = R - (R * RING_THICKNESS) / 2;
   const wpp = BOTTLE.ringR / (r * L.s0); // world units per px on the cap plane
@@ -45,7 +45,7 @@ export const topPose = (a: AspectName): Pose => {
   return { target: [x, BOTTLE.capTop, z], dist: d, elev: Math.PI / 2 - 1e-4 };
 };
 
-const toCam = (p: Pose): StudioCamera => ({
+export const toCam = (p: Pose): StudioCamera => ({
   position: [p.target[0], p.target[1] + p.dist * Math.sin(p.elev), p.target[2] + p.dist * Math.cos(p.elev)],
   target: p.target,
   fov: FOV,

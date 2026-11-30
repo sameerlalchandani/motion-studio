@@ -1,12 +1,14 @@
 """Mix voiceover + cue-placed Earshot SFX + an optional ducked music bed, master it and mux it.
 
 Usage:
-  python -P scripts/audio/mix.py <video.mp4> --cues projects/<slug>/cues.json --vo voiceover.wav
+  python -P scripts/audio/mix.py <video.mp4> --cues projects/<slug>/cues.json [--vo voiceover.wav]
          [--music bed.mp3] [--words words.json] --out final.mp4
          [--stems DIR] [--music-start 0] [--music-rel -9] [--duck-db 9] [--sfx-trim 0] [--seed 0]
 
 What it does
   1. VO is gain-matched to --vo-lufs (default -16 LUFS integrated) as the level reference.
+     Without --vo (supers-only or music-led pieces) --vo-lufs is still the reference level that
+     SFX and music are set against, and nothing is ducked.
   2. Each cue picks a take from assets/sfx/earshot/manifest.json (round-robin per kind, so
      repeats never use the same take twice in a row, plus a small seeded level jitter), is
      levelled by short-term loudness relative to the VO (KIND table), panned (equal power),
@@ -298,7 +300,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video")
     ap.add_argument("--cues", required=True)
-    ap.add_argument("--vo", required=True)
+    ap.add_argument("--vo", help="voiceover WAV (omit for a VO-free piece)")
     ap.add_argument("--music")
     ap.add_argument("--words", help="words.json from align_voiceover.py: duck from word spans")
     ap.add_argument("--out", required=True)
@@ -332,15 +334,17 @@ def main():
     n_total = int(round(vdur * SR))
 
     # ---- VO (the level reference)
-    vo_raw = level_vo(load_audio(a.vo), a.vo_comp)
-    vo_l = integrated_lufs(vo_raw)
     vo = np.zeros((n_total, 2), dtype=np.float32)
-    s0 = int(round(a.vo_offset * SR))
-    seg = vo_raw[: max(0, n_total - s0)] * undb(a.vo_lufs - vo_l)
-    vo[s0:s0 + len(seg)] = seg
-    if s0 + len(vo_raw) > n_total:
-        print(f"WARN VO runs {(s0 + len(vo_raw) - n_total) / SR:.2f} s past the picture; trimmed", file=sys.stderr)
-    vo = fade(vo, 0, int(0.01 * SR)) if s0 + len(vo_raw) > n_total else vo
+    vo_l = None
+    if a.vo:
+        vo_raw = level_vo(load_audio(a.vo), a.vo_comp)
+        vo_l = integrated_lufs(vo_raw)
+        s0 = int(round(a.vo_offset * SR))
+        seg = vo_raw[: max(0, n_total - s0)] * undb(a.vo_lufs - vo_l)
+        vo[s0:s0 + len(seg)] = seg
+        if s0 + len(vo_raw) > n_total:
+            print(f"WARN VO runs {(s0 + len(vo_raw) - n_total) / SR:.2f} s past the picture; trimmed", file=sys.stderr)
+        vo = fade(vo, 0, int(0.01 * SR)) if s0 + len(vo_raw) > n_total else vo
 
     # ---- SFX
     sfx, placed = place_sfx(sheet, n_total, a.vo_lufs, TakePool(manifest, a.seed), a.sfx_trim)
@@ -360,11 +364,16 @@ def main():
         if a.words:
             mask, rate, spans = speech_mask_from_words(load_json(a.words), n_total)
             src = f"words.json ({len(spans)} speech spans)"
-        else:
+        elif a.vo:
             mask, rate = speech_mask_from_vo(vo, n_total, a.vo_lufs)
             src = "VO-keyed envelope gate"
-        music = mus * duck_curve(mask, rate, n_total, a.duck_db)
-        duck_info = {"source": src, "depth_db": a.duck_db}
+        else:
+            mask, rate, src = None, None, None
+        if mask is not None:
+            music = mus * duck_curve(mask, rate, n_total, a.duck_db)
+            duck_info = {"source": src, "depth_db": a.duck_db}
+        else:
+            music = mus
 
     premix = vo + sfx + music
     for name, x in (("vo", vo), ("sfx", sfx), ("music", music), ("premix", premix)):
@@ -387,7 +396,7 @@ def main():
     v2, _, _ = probe_video(out)
     report = {
         "video": str(video), "out": str(out), "stems": str(stems),
-        "vo_input_lufs": round(vo_l, 2), "vo_lufs": a.vo_lufs, "music": a.music, "ducking": duck_info,
+        "vo_input_lufs": round(vo_l, 2) if vo_l is not None else None, "vo_lufs": a.vo_lufs, "music": a.music, "ducking": duck_info,
         "master": {"drive_db": mres["drive_db"], "limiter_max_gr_db": mres["limiter_max_gr_db"],
                    "premix_tp_db": round(true_peak_db(premix), 2), "pass1_ebur128": mres["pass1"], "normalization_type": mres["pass2"].get("normalization_type")},
         "measured": meas,
@@ -399,7 +408,7 @@ def main():
     print(f"{'frame':>5} {'t':>6}  {'kind':10} {'take':28} {'start':>7} {'gain':>6} {'pan':>5} {'peak':>6}  note")
     for r in placed:
         print(f"{r['frame']:5d} {r['t']:6.2f}  {r['kind']:10} {r['take']:28} {r['start_s']:7.3f} {r['gain_db']:6.1f} {r['pan']:5.2f} {r['peak_dbfs']:6.1f}  {r['note']}")
-    print(f"VO {vo_l:.1f} -> {a.vo_lufs} LUFS | music: {Path(a.music).name if a.music else 'none'}"
+    print(f"VO {f'{vo_l:.1f} -> {a.vo_lufs} LUFS' if vo_l is not None else f'none (reference {a.vo_lufs} LUFS)'} | music: {Path(a.music).name if a.music else 'none'}"
           f"{' | duck ' + str(a.duck_db) + ' dB from ' + duck_info['source'] if duck_info else ''}")
     print(f"master: loudnorm two-pass, {mres['pass2'].get('normalization_type')}, drive {mres['drive_db']:+.1f} dB into the TP limiter (max GR {mres['limiter_max_gr_db']:.1f} dB)")
     print(f"MEASURED (ebur128 on {out.name}): I {meas['I']:.1f} LUFS | LRA {meas['LRA']:.1f} LU | TP {meas['TP']:.1f} dBTP"

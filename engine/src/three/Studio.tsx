@@ -175,7 +175,7 @@ const usePoolTexture = () =>
     return tex;
   }, []);
 
-const Floor: React.FC<{ theme: ThemeName; y: number; look: Look }> = ({ theme, y, look }) => {
+const Floor: React.FC<{ theme: ThemeName; y: number; look: Look; fade: number }> = ({ theme, y, look, fade }) => {
   const t = THEMES[theme];
   const pool = usePoolTexture();
   const shadow = `rgb(${t.shadowRgb})`;
@@ -189,12 +189,12 @@ const Floor: React.FC<{ theme: ThemeName; y: number; look: Look }> = ({ theme, y
       {/* key-light pool on the floor (ties object to ground; lightest under the object) */}
       <mesh position={[0, y - 0.01, -0.3]} rotation={[-Math.PI / 2, 0, 0]} scale={[9, 6, 1]} renderOrder={-2}>
         <planeGeometry args={[1, 1]} />
-        <meshBasicMaterial color={poolColor} alphaMap={pool} transparent opacity={look.pool} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color={poolColor} alphaMap={pool} transparent opacity={look.pool * fade} depthWrite={false} toneMapped={false} />
       </mesh>
       {/* wide ambient occlusion */}
-      <ContactShadows position={[0, y - 0.004, 0]} scale={9} resolution={512} blur={3.2} far={3.2} near={0.01} opacity={t.ambientShadowOpacity} color={shadow} renderOrder={-1} />
+      <ContactShadows position={[0, y - 0.004, 0]} scale={9} resolution={512} blur={3.2} far={3.2} near={0.01} opacity={t.ambientShadowOpacity * fade} color={shadow} renderOrder={-1} />
       {/* tight contact shadow */}
-      <ContactShadows position={[0, y, 0]} scale={5} resolution={1024} blur={1.1} far={0.9} near={0.01} opacity={t.contactShadowOpacity} color={shadow} renderOrder={-1} />
+      <ContactShadows position={[0, y, 0]} scale={5} resolution={1024} blur={1.1} far={0.9} near={0.01} opacity={t.contactShadowOpacity * fade} color={shadow} renderOrder={-1} />
     </>
   );
 };
@@ -208,10 +208,12 @@ export type StudioProps = {
   camera: StudioCamera;
   /** world-space y of the floor the shadows fall on */
   floorY: number;
+  /** 0..1 multiplier on the floor pool and contact shadows (fade them out for an overhead view that must match a flat 2D ground) */
+  floorFade?: number;
   children: React.ReactNode;
 };
 
-export const Studio: React.FC<StudioProps> = ({ theme, width, height, camera, floorY, children }) => {
+export const Studio: React.FC<StudioProps> = ({ theme, width, height, camera, floorY, floorFade = 1, children }) => {
   const look = LOOKS[theme];
   const hdr = useHdr(look.hdri);
   if (!hdr) return null;
@@ -227,7 +229,7 @@ export const Studio: React.FC<StudioProps> = ({ theme, width, height, camera, fl
       <StudioEnvironment hdr={hdr} look={look} />
       <directionalLight color={look.key.color} intensity={look.key.intensity} position={look.key.position} />
       <spotLight color={look.rim.color} intensity={look.rim.intensity} position={look.rim.position} angle={0.6} penumbra={1} decay={0} />
-      <Floor theme={theme} y={floorY} look={look} />
+      <Floor theme={theme} y={floorY} look={look} fade={floorFade} />
       {children}
     </ThreeCanvas>
   );

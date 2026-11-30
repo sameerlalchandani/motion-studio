@@ -59,7 +59,8 @@ export const sipAt = (f: number) => {
   const k = up * (1 - down);
   // a short settle after landing (8 f of tiny compression, read as contact)
   const settle = f >= F.setDown + 12 && f < F.setDown + 20 ? Math.sin(((f - F.setDown - 12) / 8) * Math.PI) * -0.006 : 0;
-  return { lift: 0.42 * k + settle, tip: 0.5 * k };
+  // tip kept small: a big tip toward the lens read as a camera move rather than a sip
+  return { lift: 0.42 * k + settle, tip: 0.34 * k };
 };
 
 /** Cold tint pool strength in the Environment (follows the light, never decorative). */

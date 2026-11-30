@@ -207,7 +207,7 @@ export const Bottle3D: React.FC<Bottle3DProps> = ({ theme, type, glow, arc, posi
       {arcGeo ? (
         <group rotation={[0, Math.PI / 2 - rotation[1], 0]} position={[0, capTop, 0]}>
           <mesh geometry={arcGeo} rotation={[Math.PI / 2, 0, 0]}>
-            <meshStandardMaterial color={f.data} emissive={dataCol} emissiveIntensity={1} toneMapped={false} />
+            <meshBasicMaterial color={dataCol} toneMapped={false} />
           </mesh>
         </group>
       ) : null}
@@ -253,11 +253,12 @@ const useSoftDisc = () =>
  * (top-left-front): a tight contact pool under the base and a long soft cast toward back-right.
  * Both shrink and fade as the bottle lifts. Colour = the theme's shadow tint (warm on paper).
  */
-export const FloorShadow: React.FC<{ theme: ThemeName; lift: number }> = ({ theme, lift }) => {
+export const FloorShadow: React.FC<{ theme: ThemeName; lift: number; fade?: number }> = ({ theme, lift, fade = 1 }) => {
   const t = THEMES[theme];
   const disc = useSoftDisc();
   const col = useMemo(() => new THREE.Color(`rgb(${t.shadowRgb})`), [t.shadowRgb]);
   const k = 1 / (1 + Math.max(0, lift) * 4);
+  const o = Math.max(0, Math.min(1, fade));
   const cast = { x: 0.55, z: -0.84 }; // back-right on the floor, away from the key
   const yaw = Math.atan2(-cast.z, cast.x); // rotY(yaw) maps the plane's long (x) axis onto `cast`
   const castLen = 2.2;
@@ -265,12 +266,12 @@ export const FloorShadow: React.FC<{ theme: ThemeName; lift: number }> = ({ them
     <>
       <mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.25 / k, 1.25 / k, 1]} renderOrder={-1}>
         <planeGeometry args={[BOTTLE.bodyR * 2, BOTTLE.bodyR * 2]} />
-        <meshBasicMaterial color={col} alphaMap={disc} transparent opacity={t.contactShadowOpacity * 1.1 * k} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color={col} alphaMap={disc} transparent opacity={t.contactShadowOpacity * 1.1 * k * o} depthWrite={false} toneMapped={false} />
       </mesh>
       <group position={[cast.x * castLen * 0.42, 0.001, cast.z * castLen * 0.42]} rotation={[0, yaw, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={-1}>
           <planeGeometry args={[castLen, BOTTLE.bodyR * 2.6]} />
-          <meshBasicMaterial color={col} alphaMap={disc} transparent opacity={t.ambientShadowOpacity * 0.75 * k} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial color={col} alphaMap={disc} transparent opacity={t.ambientShadowOpacity * 0.75 * k * o} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
     </>
